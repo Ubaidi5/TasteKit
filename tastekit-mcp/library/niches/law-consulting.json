@@ -1,0 +1,580 @@
+{
+ "id": "law-consulting",
+ "name": "Law firms, consultancies, accountants & finance advisors",
+ "aliases": [
+  "law firm",
+  "legal",
+  "solicitors",
+  "attorneys",
+  "consulting",
+  "accounting",
+  "bookkeeping",
+  "financial advisor",
+  "wealth management",
+  "advisory",
+  "lawyer",
+  "consultancy",
+  "accountant",
+  "tax",
+  "agency for finance",
+  "lawyers",
+  "consultant",
+  "audit firm",
+  "management consulting",
+  "recruitment agency"
+ ],
+ "audienceExpectations": "Visitors judge credibility in seconds: who are the people, what are the credentials, who else trusts them, and how do I make contact without commitment. Big firms are judged on insight/thought-leadership and people search; SME and online-service brands on clear pricing, free consultation and client logos.",
+ "references": [
+  {
+   "name": "Linklaters",
+   "url": "https://www.linklaters.com",
+   "source": "live",
+   "fonts": {
+    "display": "Public Sans",
+    "body": "Public Sans",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#AF005F",
+    "#6D6D6D",
+    "#D1D1D1",
+    "#F1F1F1",
+    "#35002E",
+    "#FFFFFF"
+   ],
+   "whatMakesItDistinct": "Magenta/berry (#AF005F) as a single brand accent on greys; a free font (Public Sans via next/font) carries a top-tier global firm.",
+   "layoutNotes": "Rotating hero banner of image slides with 'Learn more'; primary nav 'Find a Lawyer / Expertise / Insights / Our Firm / Your Career' with mega-menu; image cards with sector tags for client impact; full-width expertise CTA panel; global team/locations block; analyst rankings in footer; contact only via footer link, no form."
+  },
+  {
+   "name": "Goodwin",
+   "url": "https://www.goodwinlaw.com",
+   "source": "live",
+   "fonts": {
+    "display": "Chaparral Pro Display (Adobe Typekit)",
+    "body": "Proxima Nova (Adobe Typekit)",
+    "other": [
+     "Chaparral Pro"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#EFF0ED",
+    "#C4C4C4",
+    "#F8951E",
+    "#F6AD45"
+   ],
+   "whatMakesItDistinct": "Old-style serif (Chaparral) headlines with Proxima Nova body and a warm amber accent against stone-grey neutrals.",
+   "layoutNotes": "Typekit delivered; serif display for headings."
+  },
+  {
+   "name": "Latham & Watkins",
+   "url": "https://www.lw.com",
+   "source": "live",
+   "fonts": {
+    "display": "Avenir Next",
+    "body": "Avenir Next",
+    "other": [
+     "Lato"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#0059B3",
+    "#1D4F76",
+    "#296896",
+    "#AC0000",
+    "#BCC3CA",
+    "#67768B"
+   ],
+   "whatMakesItDistinct": "Corporate blue with a red alert accent and single-family Avenir Next; search-driven site (Coveo/atomic search components in CSS).",
+   "layoutNotes": "Search-centric information architecture."
+  },
+  {
+   "name": "Clifford Chance",
+   "url": "https://www.cliffordchance.com",
+   "source": "live",
+   "fonts": {
+    "display": "New Baskerville (W01 Bold Italic)",
+    "body": "Helvetica Neue (W02 light/bold)",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#FFFFFF",
+    "#CCCCCC",
+    "#999999",
+    "#45A5DA",
+    "#EBEBEB"
+   ],
+   "whatMakesItDistinct": "Black and white monochrome with a cyan highlight; Baskerville italic for editorial accent over Helvetica Neue.",
+   "layoutNotes": "Light-weight Helvetica Neue throughout (--fontFamilies-light)."
+  },
+  {
+   "name": "Pilot",
+   "url": "https://www.pilot.com",
+   "source": "live",
+   "fonts": {
+    "display": "Euclid Circular B",
+    "body": "Euclid Circular B",
+    "other": [
+     "Space Mono",
+     "La Belle Aurore"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#5F2EE5",
+    "#281350",
+    "#E9E7ED",
+    "#E7DDC9",
+    "#3C2D89",
+    "#F891FF",
+    "#DAE9F3"
+   ],
+   "whatMakesItDistinct": "Bookkeeping/finance brand that uses saturated purple + cream + pink with a handwritten script accent and monospace labels; deliberately un-corporate.",
+   "layoutNotes": "Header sign in/get started; hero headline + sub + 'Explore what we do'; 'trusted by' logo strip + case-study links directly under hero; 50/50 people-and-software explainer with 3 feature blocks; problem statement as founder questions; three advisor profile cards with quotes; four use-case cards; customer stories (problem/solution/result + quote + video); free resources cards; final CTA with three paths; footer disclaimer 'not a public accounting firm'. No pricing on page, no embedded scheduler."
+  },
+  {
+   "name": "Bench",
+   "url": "https://www.bench.co",
+   "source": "live",
+   "fonts": {
+    "display": "Circular Std",
+    "body": "Circular Std Book",
+    "other": [
+     "Inter"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#121316",
+    "#0A5AC2",
+    "#062D60",
+    "#5A5E68",
+    "#CACDD2",
+    "#E5E2D6"
+   ],
+   "whatMakesItDistinct": "Bookkeeping startup: royal blue on warm sand (#E5E2D6) with Circular; token --bp-ink #121316.",
+   "layoutNotes": "Webflow-style marketing page."
+  },
+  {
+   "name": "LegalZoom",
+   "url": "https://www.legalzoom.com",
+   "source": "live",
+   "fonts": {
+    "display": "Quincy CF",
+    "body": "Work Sans",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#252424",
+    "#F45A27",
+    "#F5F2EE",
+    "#E9E6E2",
+    "#FBFAF8",
+    "#FFB70E"
+   ],
+   "whatMakesItDistinct": "Online legal services using a warm serif (Quincy CF) and Work Sans on cream with orange CTA; softens legal formality.",
+   "layoutNotes": "Product-category tiles, pricing and attorney-assist CTAs."
+  },
+  {
+   "name": "Rocket Lawyer",
+   "url": "https://www.rocketlawyer.com",
+   "source": "live",
+   "fonts": {
+    "display": "Montserrat",
+    "body": "Open Sans",
+    "other": [
+     "Pretendard Std Variable"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#FDF8ED",
+    "#F6D68F",
+    "#E12015",
+    "#1D1C1A",
+    "#E8E8E3",
+    "#40A9FF"
+   ],
+   "whatMakesItDistinct": "Warm cream with red CTA; shows the common free-font Montserrat/Open Sans legal-SaaS default.",
+   "layoutNotes": "Next.js with Tailwind-like tokens."
+  },
+  {
+   "name": "NerdWallet",
+   "url": "https://www.nerdwallet.com",
+   "source": "live",
+   "fonts": {
+    "display": "Chronicle Display",
+    "body": "Gotham / Plus Jakarta Sans Variable",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#008254",
+    "#A8EA4C",
+    "#02427E",
+    "#005FB9",
+    "#F7F7F7",
+    "#E3FAF2"
+   ],
+   "whatMakesItDistinct": "Personal-finance publisher with green as the money colour plus a lime highlight and editorial serif display.",
+   "layoutNotes": "Content-led comparison and tools."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "clear statement of who you help and what for",
+   "practice areas / services",
+   "named lawyers/advisors with credentials and photos",
+   "proof (client logos, rankings, case results, regulation numbers)",
+   "contact / free consultation CTA with phone",
+   "insights / thought leadership",
+   "regulatory disclaimer (not legal advice, SRA/bar number, not a CPA firm)"
+  ],
+  "niceToHave": [
+   "case studies in problem/solution/result format",
+   "pricing or fee structure",
+   "client testimonials with named roles",
+   "people search / Find a lawyer",
+   "office locations",
+   "resources/guides download",
+   "careers"
+  ],
+  "typicalOrder": [
+   "header (nav + contact)",
+   "hero statement",
+   "client logos / rankings",
+   "services/expertise",
+   "people",
+   "case studies or insights",
+   "testimonials",
+   "final CTA with 2-3 paths",
+   "footer with regulatory text"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "logo-strip-under-hero",
+   "name": "Client logos directly under hero",
+   "description": "'Trusted by' line and a single row of greyscale client logos (6-8) immediately beneath the hero so credibility lands before the first scroll.",
+   "seenOn": [
+    "Pilot"
+   ]
+  },
+  {
+   "id": "people-first-nav",
+   "name": "People-first navigation",
+   "description": "Primary nav includes 'Find a Lawyer' next to Expertise/Insights; mega-menu lists sectors, services and locations in three columns; search always visible.",
+   "seenOn": [
+    "Linklaters",
+    "Latham & Watkins"
+   ]
+  },
+  {
+   "id": "advisor-profile-cards",
+   "name": "Advisor profile cards as testimonials",
+   "description": "Three cards, each with photo, name, title and a short first-person quote about how they work; humanises a service business.",
+   "seenOn": [
+    "Pilot"
+   ]
+  },
+  {
+   "id": "problem-solution-result",
+   "name": "Case study triptych",
+   "description": "Each customer story broken into labelled Problem / Solution / Result with one metric and a named quote; 'Read story' link.",
+   "seenOn": [
+    "Pilot"
+   ]
+  },
+  {
+   "id": "tagged-image-cards",
+   "name": "Image cards with sector tags",
+   "description": "Row of equal cards: photo, headline, 2-3 small tags (sector, service) and a 'Find out more' link; used for insights and client impact.",
+   "seenOn": [
+    "Linklaters"
+   ]
+  },
+  {
+   "id": "three-path-final-cta",
+   "name": "Three-path closing CTA",
+   "description": "Closing section offers three buttons: talk to a person, learn the approach, start now - catering to different readiness levels.",
+   "seenOn": [
+    "Pilot"
+   ]
+  },
+  {
+   "id": "footer-regulatory",
+   "name": "Regulatory footer",
+   "description": "Footer carries disclaimer, regulator registration, privacy and complaints links; essential trust element in legal/financial.",
+   "seenOn": [
+    "Pilot",
+    "Knight Frank"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Public Sans",
+    "body": "Public Sans",
+    "site": "Linklaters"
+   },
+   {
+    "display": "Chaparral Pro Display",
+    "body": "Proxima Nova",
+    "site": "Goodwin"
+   },
+   {
+    "display": "Avenir Next",
+    "body": "Avenir Next",
+    "site": "Latham & Watkins"
+   },
+   {
+    "display": "New Baskerville",
+    "body": "Helvetica Neue",
+    "site": "Clifford Chance"
+   },
+   {
+    "display": "Euclid Circular B",
+    "body": "Euclid Circular B + Space Mono",
+    "site": "Pilot"
+   },
+   {
+    "display": "Circular Std",
+    "body": "Circular Std Book",
+    "site": "Bench"
+   },
+   {
+    "display": "Quincy CF",
+    "body": "Work Sans",
+    "site": "LegalZoom"
+   },
+   {
+    "display": "Chronicle Display",
+    "body": "Gotham",
+    "site": "NerdWallet"
+   }
+  ],
+  "trends": [
+   "Traditional firms: restrained single sans or classical serif (Baskerville/Chaparral) with lots of whitespace",
+   "Modern advisory/fintech: geometric sans (Circular, Euclid) plus a mono for labels",
+   "Serif display for 'human' online services (Quincy, Chronicle)",
+   "Body colour near-black or dark grey, small text 16-18px for readability"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Source Serif 4",
+    "body": "Public Sans",
+    "source": "google",
+    "why": "Closest free route to a Baskerville/Chaparral + grotesk traditional-firm voice; both are very legible.",
+    "personality": [
+     "traditional",
+     "authoritative"
+    ]
+   },
+   {
+    "display": "Libre Caslon Text",
+    "body": "Inter Tight",
+    "source": "google",
+    "why": "Old-style serif gravitas with a compact UI sans for tables and fee schedules.",
+    "personality": [
+     "classic",
+     "institutional"
+    ]
+   },
+   {
+    "display": "Sentient",
+    "body": "General Sans",
+    "source": "fontshare",
+    "why": "Modern serif with warmth (like Quincy/Chronicle) for boutique and online legal services.",
+    "personality": [
+     "approachable",
+     "modern"
+    ]
+   },
+   {
+    "display": "Plus Jakarta Sans",
+    "body": "IBM Plex Mono (labels)",
+    "source": "google",
+    "why": "Fintech-advisory look: geometric sans with mono metadata, echoing Pilot's Euclid + Space Mono.",
+    "personality": [
+     "fintech",
+     "precise"
+    ]
+   }
+  ],
+  "avoid": [
+   "Times New Roman / Georgia default stack",
+   "Script signatures and gold gradient scales-of-justice",
+   "Playfair Display + Lato 'lawyer' template",
+   "Letter-spaced all-caps nav in light weight (illegible)"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Linklaters",
+    "colors": [
+     "#AF005F",
+     "#6D6D6D",
+     "#D1D1D1",
+     "#F1F1F1"
+    ],
+    "mood": "berry on neutral greys, confident corporate"
+   },
+   {
+    "site": "Pilot",
+    "colors": [
+     "#5F2EE5",
+     "#281350",
+     "#E9E7ED",
+     "#E7DDC9",
+     "#F891FF"
+    ],
+    "mood": "purple + cream, startup-friendly"
+   },
+   {
+    "site": "Bench",
+    "colors": [
+     "#0A5AC2",
+     "#062D60",
+     "#121316",
+     "#E5E2D6"
+    ],
+    "mood": "royal blue on sand"
+   },
+   {
+    "site": "Latham & Watkins",
+    "colors": [
+     "#0059B3",
+     "#1D4F76",
+     "#AC0000"
+    ],
+    "mood": "classic corporate blue"
+   },
+   {
+    "site": "Clifford Chance",
+    "colors": [
+     "#000000",
+     "#FFFFFF",
+     "#45A5DA"
+    ],
+    "mood": "monochrome + cyan"
+   },
+   {
+    "site": "LegalZoom",
+    "colors": [
+     "#252424",
+     "#F45A27",
+     "#F5F2EE"
+    ],
+    "mood": "warm cream + orange"
+   },
+   {
+    "site": "NerdWallet",
+    "colors": [
+     "#008254",
+     "#A8EA4C",
+     "#02427E"
+    ],
+    "mood": "money green + lime"
+   }
+  ],
+  "principles": [
+   "Navy/blue is expected but the distinctive firms pick one unexpected hue (berry, purple, green)",
+   "Warm neutral backgrounds (sand/cream) humanise advisory services",
+   "Restrained palette of 3-4 colours; accent only for links and CTAs",
+   "AA-contrast body text; avoid grey on grey for disclaimers"
+  ],
+  "avoid": [
+   "Navy + gold on parchment",
+   "Dark mahogany/leather textures",
+   "Rainbow practice-area colour coding"
+  ]
+ },
+ "imagery": [
+  "Real lawyers/advisors in candid, well-lit offices or on-site, not handshake stock",
+  "Editorial photography and illustration for insights (rather than gavel/scales imagery)",
+  "Greyscale or monochrome client logos",
+  "Duotone brand-colour overlays on people photos (big firms)",
+  "Illustrations or hand-drawn accents for friendly advisory (Pilot)",
+  "Data charts/report covers for insights"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "hero slide rotation with pause control (large firms)",
+   "mega-menu fade/slide",
+   "logo marquee",
+   "accordion FAQ",
+   "tab switching for services"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "calm",
+   "precise",
+   "plain-english",
+   "authoritative-without-jargon"
+  ],
+  "patterns": [
+   "Lead with the client's question ('Should I hire a...?') then answer",
+   "Outcome and metric in case studies",
+   "Named people, titles and jurisdictions",
+   "Free first consultation stated explicitly"
+  ],
+  "avoid": [
+   "Legalese in headlines",
+   "'World-class' without evidence",
+   "Guarantees of outcomes (regulated)",
+   "Stock 'we are passionate about justice'"
+  ]
+ },
+ "components": [
+  "people/lawyer search with filters (sector, location, language)",
+  "practice-area mega-menu",
+  "attorney profile card (photo, bar admissions, languages, direct phone)",
+  "consultation request form (name, matter type, brief description, consent)",
+  "calendar scheduler for free call",
+  "fee/pricing tier table",
+  "case-result card with metric",
+  "insight article card with author and tags",
+  "regulatory disclaimer block",
+  "client logo marquee",
+  "ranking badges (Chambers/Legal 500) with year"
+ ],
+ "cliches": [
+  "Gavel, scales of justice and columns imagery",
+  "Navy-and-gold palette with serif all-caps firm name",
+  "Stock handshake in suits",
+  "'Experienced. Aggressive. Results.' headline",
+  "Dark hero video of city skyline at night"
+ ],
+ "conversion": [
+  "Visible phone number and one low-commitment CTA (free consultation / talk to our team)",
+  "Logos and named rankings above the fold",
+  "Named people with credentials",
+  "Case studies with real metrics",
+  "Short enquiry form with privacy/consent text and expected response time",
+  "Transparent pricing for productised services (bookkeeping, formation)"
+ ],
+ "sources": [
+  "https://www.linklaters.com",
+  "https://www.goodwinlaw.com",
+  "https://www.lw.com",
+  "https://www.cliffordchance.com",
+  "https://www.pilot.com",
+  "https://www.bench.co",
+  "https://www.legalzoom.com",
+  "https://www.rocketlawyer.com",
+  "https://www.nerdwallet.com",
+  "https://www.clio.com/uk/blog/best-law-firm-websites/",
+  "https://www.plugandplaydesign.co.uk/best-law-firm-web-design-2025/",
+  "https://lawyerist.com/news/best-law-firm-websites-2026/",
+  "Cooley, McKinsey, Slaughter and May, Freshfields, Vanguard, Wealthfront, Betterment blocked or returned no usable HTML. Hexes are most-frequent values in fetched HTML/CSS."
+ ]
+}

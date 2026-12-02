@@ -1,0 +1,123 @@
+// End-to-end test: talks to the built server over stdio AND over HTTP
+// exactly like Claude/Cursor would.
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { spawn } from "node:child_process";
+import assert from "node:assert/strict";
+
+const brief = {
+  product: "A CLI + API that deploys Python ML models to GPUs in one command",
+  audience: "ML engineers at startups",
+  goal: "Sign up / start a trial",
+  pageType: "Landing page",
+  vibe: "technical, precise, dark",
+  motion: "Expressive",
+  theme: "Dark",
+  brand: "#22C55E",
+  stack: "Next.js + Tailwind",
+};
+
+const SLOP = `<html><body><div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-center">
+<h1 class="text-center">🚀 Unlock the power of AI</h1><p class="text-center">Seamless, cutting-edge solutions to supercharge your workflow. Lorem ipsum.</p>
+<div class="grid md:grid-cols-3"><div class="rounded-2xl shadow-lg"><div class="rounded-full bg-indigo-100">⚡</div></div>
+<div class="rounded-2xl shadow-lg"><div class="rounded-full bg-indigo-100">🔒</div></div><div class="rounded-2xl shadow-lg">x</div></div>
+<button class="bg-indigo-600 transition-all hover:scale-105">Get started</button><img src="https://via.placeholder.com/300"></div>
+<style>body{font-family: Inter, sans-serif}</style></body></html>`;
+
+const GOOD = `<html><head><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>:root{--bg:#08090A;--text:#EDEDEF;--accent:#22C55E;--font-display:"Geist"} body{background:var(--bg);color:var(--text);font-family:"Geist",sans-serif}
+.btn{transition:transform .2s} @media (prefers-reduced-motion: reduce){*{transition:none!important}}</style></head>
+<body><main><h1>Deploy a model to an H100 in 41 seconds.</h1><pre><code>gpu deploy ./model --gpu h100</code></pre>
+<a class="btn" href="/signup">Start free</a><img src="/term.png" alt="Terminal showing a deploy"></main></body></html>`;
+
+async function exercise(client, label) {
+  const tools = (await client.listTools()).tools.map((t) => t.name).sort();
+  assert.deepEqual(tools, ["audit_ui", "get_color_palette", "get_design_spec", "get_layout_patterns", "get_motion_recipes", "get_niche_playbook", "get_typography", "list_directions", "recommend_directions", "start_design_brief"]);
+  const prompts = (await client.listPrompts()).prompts.map((p) => p.name);
+  assert.ok(prompts.includes("design"));
+
+  const call = async (name, args = {}) => {
+    const r = await client.callTool({ name, arguments: args });
+    assert.ok(!r.isError, `${name} returned error: ${r.content?.[0]?.text}`);
+    return r.content[0].text;
+  };
+
+  const interview = await call("start_design_brief", { request: "make me a landing page" });
+  assert.match(interview, /\[vibe\]/);
+
+  const recs = await call("recommend_directions", brief);
+  assert.match(recs, /Best match: Dev Noir/, "dev tool brief should pick Dev Noir first");
+
+  const spec = await call("get_design_spec", { directionId: "dev-noir", ...brief });
+  assert.match(spec, /--accent: #22C55E/i, "brand colour must override accent");
+  assert.match(spec, /Design DNA #/);
+  assert.match(spec, /× Developer tool|× Developer/i, "dev tool brief should detect the developer-tool niche");
+  assert.match(spec, /Page composition/);
+  assert.match(spec, /Tailwind mapping/);
+  const fontsInSpec = spec.match(/- Display: \*\*([^*]+)\*\*/)?.[1];
+  assert.ok(fontsInSpec, "spec names a display font");
+  for (const bad of ["Inter", "Roboto", "Poppins", "Montserrat", "Manrope"]) assert.notEqual(fontsInSpec, bad, `display font must not be AI-default ${bad}`);
+
+  // Same brand → same DNA; different brand in same niche → different fonts at least sometimes.
+  const again = await call("get_design_spec", { directionId: "dev-noir", ...brief });
+  assert.equal(again.match(/Design DNA #(\w+)/)[1], spec.match(/Design DNA #(\w+)/)[1], "DNA is stable for a brand");
+  const displays = new Set();
+  for (const name of ["Kiln", "Forgeline", "Stackyard", "Quarry", "Tinplate", "Wireframe Labs"]) {
+    const s2 = await call("get_design_spec", { directionId: "dev-noir", ...brief, product: `${name} — a CLI + API that deploys Python ML models to GPUs` });
+    displays.add(s2.match(/- Display: \*\*([^*]+)\*\*/)?.[1]);
+  }
+  assert.ok(displays.size >= 3, `different brands should get varied fonts, got ${[...displays].join(", ")}`);
+
+  const niche = await call("get_niche_playbook", { niche: "organic coffee shop in Lahore" });
+  assert.match(niche, /Niche playbook: .*(Coffee|Café)/i);
+  const ty = await call("get_typography", { product: "Organic coffee shop", vibe: "warm, playful, premium" });
+  assert.match(ty, /fonts\.googleapis\.com|fontshare/);
+  const pal = await call("get_color_palette", { product: "fintech app", vibe: "trustworthy", brand: "#0B5FFF" });
+  assert.match(pal, /--accent: #0B5FFF/);
+  const lay = await call("get_layout_patterns", { section: "hero" });
+  assert.match(lay, /GENERIC/);
+  assert.match(spec, /typewriter-terminal/);
+  assert.equal((spec.match(/const io = new IntersectionObserver/g) ?? []).length <= 1, true, "shared observer printed once");
+
+  const recipes = await call("get_motion_recipes", { ids: ["marquee"] });
+  assert.match(recipes, /@keyframes marquee/);
+
+  const bad = await call("audit_ui", { code: SLOP });
+  const badScore = Number(bad.match(/audit: (\d+)/)[1]);
+  for (const rule of ["purple-gradient", "generic-font", "slop-copy", "lorem", "emoji-heading", "three-card-grid", "no-reduced-motion", "transition-all", "img-alt"])
+    assert.ok(bad.includes(rule), `slop audit should flag ${rule}`);
+
+  const overused = await call("audit_ui", { code: `<link href="https://fonts.googleapis.com/css2?family=Manrope&display=swap"><style>body{font-family:"Manrope"}</style>` });
+  assert.ok(overused.includes("overused-font"), "audit flags AI-default fonts");
+  const good = await call("audit_ui", { code: GOOD, directionId: "dev-noir", fonts: ["Geist"] });
+  const goodScore = Number(good.match(/audit: (\d+)/)[1]);
+  assert.ok(goodScore >= 90, `good page should score >=90, got ${goodScore}\n${good}`);
+
+  const badDir = await client.callTool({ name: "get_design_spec", arguments: { directionId: "nope", product: "x", vibe: "y" } });
+  assert.ok(badDir.isError);
+
+  console.log(`✔ ${label}: 10 tools, prompt, recommend, spec, recipes, audit (slop ${badScore}/100 vs clean ${goodScore}/100)`);
+  return spec;
+}
+
+// stdio
+const stdio = new Client({ name: "e2e", version: "1" });
+await stdio.connect(new StdioClientTransport({ command: "node", args: ["dist/index.js"], stderr: "ignore" }));
+const spec = await exercise(stdio, "stdio");
+await stdio.close();
+
+// http
+const PORT = 3999;
+const proc = spawn("node", ["dist/http.js"], { env: { ...process.env, PORT: String(PORT) }, stdio: ["ignore", "ignore", "pipe"] });
+await new Promise((res) => proc.stderr.on("data", (d) => d.toString().includes("TasteKit") && res()));
+try {
+  const http = new Client({ name: "e2e", version: "1" });
+  await http.connect(new StreamableHTTPClientTransport(new URL(`http://localhost:${PORT}/mcp`)));
+  await exercise(http, "http");
+  await http.close();
+} finally {
+  proc.kill();
+}
+
+if (process.argv.includes("--print-spec")) console.log("\n" + spec);

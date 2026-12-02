@@ -1,0 +1,129 @@
+{
+  "id": "saas",
+  "name": "SaaS (B2B / B2C software products)",
+  "aliases": ["saas", "software", "web app", "productivity tool", "b2b software", "platform", "project management", "crm"],
+  "audienceExpectations": "Visitors are evaluating whether the product fits their workflow in under a minute: they want to SEE the real product UI, understand who it is for, check pricing and integrations, and start a trial or book a demo. B2B buyers also scan for social proof, security and changelog/velocity signals.",
+  "references": [
+    {
+      "name": "Linear", "url": "https://linear.app", "source": "live",
+      "fonts": { "display": "Inter Variable", "body": "Inter Variable", "other": ["a monospace via --font-monospace (family name not resolved)"], "verified": true },
+      "palette": ["#08090a", "#e2e4e7", "#9c9da1", "#2e2e32", "#8fa4ff", "#55cdff"],
+      "whatMakesItDistinct": "Proof that Inter is fine when everything around it is disciplined: near-black #08090a canvas, tight neutral grey ramp, accent colour used sparingly inside product mockups rather than as page decoration. Real product screens (issue view, backlog board, threaded discussion, code review) are the entire visual language; no stock illustration.",
+      "layoutNotes": "Announcement pill > hero H1 + one-line tagline with big product mockup and NO hero CTA > logo strip > intro with three numbered 'Fig 0.1-0.3' cards (figure-caption styling) > alternating feature blocks each with small eyebrow label, H2, description, 'Learn more' link and a UI mockup > changelog list with dated entries > two testimonials + customer count > single closing CTA (Get started / Contact sales). Primary buttons appear only at the bottom."
+    },
+    {
+      "name": "Notion", "url": "https://www.notion.com", "source": "live",
+      "fonts": { "display": "Die Grotesk (DieGrotesk-Var.woff2)", "body": "NotionInter (self-hosted Inter variant)", "other": [], "verified": true },
+      "palette": [],
+      "whatMakesItDistinct": "Pairs a custom-licensed display grotesk with self-hosted Inter for body, so the marketing page has a recognisable voice while the app UI stays neutral. (Colour hexes not extracted: page CSS did not expose tokens in the fetched HTML.)",
+      "layoutNotes": "Font files observed in page source only; section order not recorded."
+    },
+    {
+      "name": "Cal.com", "url": "https://cal.com", "source": "live",
+      "fonts": { "display": "Cal Sans", "body": "system/--font-sans stack (family not resolved)", "other": [], "verified": true },
+      "palette": ["#242424", "#fafafa", "#171717", "#e5e7eb", "#22c55e"],
+      "whatMakesItDistinct": "Open-source brand with a proprietary geometric display face (Cal Sans, now openly released) that carries the whole identity on an otherwise greyscale page; green is reserved for 'available/booked' states.",
+      "layoutNotes": "Only font and colour data captured; section order not recorded."
+    },
+    {
+      "name": "Raycast", "url": "https://www.raycast.com", "source": "live",
+      "fonts": { "display": "Inter", "body": "Inter", "other": ["Instrument Serif", "Geist Mono", "JetBrains Mono", "VT323"], "verified": true },
+      "palette": ["#000000", "#111214", "#0c0d0f", "#ff6363", "#56c2ff", "#d8d8d8", "#070d4f"],
+      "whatMakesItDistinct": "A single warm red (#ff6363) on near-black, with an italic-serif accent face (Instrument Serif) and mono/pixel faces mixed in for a hacker-keyboard personality; fake macOS windows with a --window-font-family variable show the product in context.",
+      "layoutNotes": "Dark canvas, product windows as hero imagery; section order not recorded."
+    },
+    {
+      "name": "Ghost", "url": "https://ghost.org", "source": "live",
+      "fonts": { "display": "Inter Display", "body": "Inter Variable", "other": [], "verified": true },
+      "palette": ["#15171a", "#ff247d", "#e5e7eb", "#9ca3af", "#cbd5e1"],
+      "whatMakesItDistinct": "Uses Inter's optical 'Display' cut for headlines (tighter, more refined than regular Inter) and a single hot-pink accent against #15171a ink.",
+      "layoutNotes": "Section order not recorded."
+    },
+    {
+      "name": "Figma", "url": "https://www.figma.com", "source": "live",
+      "fonts": { "display": "figmaSans (custom)", "body": "figmaSans (custom)", "other": ["figmaMono (custom)"], "verified": true },
+      "palette": [],
+      "whatMakesItDistinct": "Fully custom sans + mono pair declared through --global-font-sans / --global-font-mono, with SF Pro Display as fallback: a big-company example of owning typography instead of defaulting to Inter.",
+      "layoutNotes": "Section order not recorded."
+    },
+    {
+      "name": "Arc (The Browser Company)", "url": "https://arc.net", "source": "live",
+      "fonts": { "display": "--fonts-softSans (custom, name unresolved)", "body": "--fonts-sans", "other": ["Space Mono (Google Fonts)"], "verified": false },
+      "palette": [],
+      "whatMakesItDistinct": "Soft rounded custom sans plus Space Mono for labels; consumer-warm rather than enterprise-cold.",
+      "layoutNotes": "Not analysed beyond font variables."
+    },
+    {
+      "name": "Plausible Analytics", "url": "https://plausible.io", "source": "live",
+      "fonts": { "display": "unverified", "body": "unverified", "other": [], "verified": false },
+      "palette": ["#1a202c", "#6b7280", "#e5e7eb", "#374151"],
+      "whatMakesItDistinct": "Indie, anti-surveillance positioning; plain grey Tailwind palette. Fonts not found in the CSS fetched.",
+      "layoutNotes": "Not analysed."
+    }
+  ],
+  "sections": {
+    "mustHave": ["hero with real product screenshot or live UI", "what-it-does in one sentence for a named audience", "feature blocks each with a product visual", "social proof (customer logos or quotes with name+role)", "pricing or 'talk to sales' path", "closing CTA", "security/integrations or changelog signal"],
+    "niceToHave": ["changelog preview", "customer count / stats band", "interactive demo", "comparison vs alternatives", "docs/API link in nav"],
+    "typicalOrder": ["announcement pill", "hero + product mockup", "logo strip", "intro / value statement", "feature blocks (alternating)", "changelog or integrations", "testimonials / stats", "closing CTA", "footer directory"]
+  },
+  "layoutPatterns": [
+    { "id": "mockup-as-hero", "name": "Product UI as hero image", "description": "Headline and one-line sub at top (left-aligned or centred), directly beneath a large, cropped, real-looking app screen that bleeds off the container edge or fades into the background. No hero illustration, no stock photo.", "seenOn": ["Linear", "Raycast"] },
+    { "id": "no-hero-cta-close-cta", "name": "CTA deferred to the end", "description": "Linear shows no button in the hero and places the only CTA pair (primary + secondary 'contact sales') in a closing block; works when the product mockup does the persuading.", "seenOn": ["Linear"] },
+    { "id": "figure-caption-cards", "name": "Numbered 'Fig' value cards", "description": "Value props presented as small captioned figures (Fig 0.1, 0.2, 0.3) rather than icon-in-circle cards, each with its own mini-diagram.", "seenOn": ["Linear"] },
+    { "id": "eyebrow-h2-link-mockup", "name": "Eyebrow / H2 / learn-more / mockup block", "description": "Repeated feature block: small uppercase eyebrow, H2, 1-2 sentence description, text 'Learn more' link, then a different UI mockup per block (board, thread, code review) instead of identical screenshots.", "seenOn": ["Linear"] },
+    { "id": "changelog-on-homepage", "name": "Changelog as proof of velocity", "description": "A short dated list of recent releases with links and a 'View all' link replaces generic feature lists.", "seenOn": ["Linear"] },
+    { "id": "dark-single-accent", "name": "Near-black canvas with one saturated accent", "description": "Background #08090a-#111214, text in two greys, one accent colour (coral #ff6363, periwinkle, etc.) used for CTAs and highlights only.", "seenOn": ["Linear", "Raycast"] }
+  ],
+  "typography": {
+    "observed": [
+      { "display": "Inter Variable", "body": "Inter Variable", "site": "Linear" },
+      { "display": "Die Grotesk", "body": "NotionInter", "site": "Notion" },
+      { "display": "Cal Sans", "body": "system sans", "site": "Cal.com" },
+      { "display": "Inter + Instrument Serif accent", "body": "Inter", "site": "Raycast" },
+      { "display": "Inter Display", "body": "Inter Variable", "site": "Ghost" },
+      { "display": "figmaSans", "body": "figmaSans", "site": "Figma" }
+    ],
+    "trends": [
+      "Inter is still everywhere but the strong sites self-host a variable cut and tighten tracking (negative letter-spacing) on large sizes; weak sites just use default Inter at 700.",
+      "Custom/proprietary display faces (Cal Sans, Die Grotesk, figmaSans) are used for identity while body stays neutral.",
+      "A single serif or italic-serif accent word inside a sans headline (Instrument Serif at Raycast).",
+      "Monospace used for metadata, eyebrows, keyboard shortcuts and version numbers.",
+      "Headlines in 40-72px with line-height ~1.0-1.1 and body at 15-17px in a muted grey."
+    ],
+    "recommendedPairings": [
+      { "display": "Geist", "body": "Geist Mono", "source": "google", "why": "Clean, product-like pair with good numerals; less default than Inter.", "personality": ["technical", "neutral", "modern"] },
+      { "display": "Instrument Serif", "body": "Inter", "source": "google", "why": "Serif accent for one key word over a neutral sans body, as seen at Raycast.", "personality": ["editorial", "warm"] },
+      { "display": "Bricolage Grotesque", "body": "Hanken Grotesk", "source": "google", "why": "Characterful variable-width display with a quiet body face for consumer-leaning SaaS.", "personality": ["friendly", "distinctive"] },
+      { "display": "Satoshi", "body": "General Sans", "source": "fontshare", "why": "Geometric-humanist pair close in feel to Cal Sans-style identities, free commercial licence.", "personality": ["modern", "confident"] },
+      { "display": "IBM Plex Sans", "body": "IBM Plex Mono", "source": "google", "why": "Engineered, slightly retro; good for ops/infra-leaning SaaS.", "personality": ["serious", "technical"] }
+    ],
+    "avoid": ["Default Inter 700 headline + Inter 400 body with no tracking or size contrast", "Poppins/Montserrat on 'friendly' SaaS", "Gradient-filled text on every H1", "Space Grotesk as the automatic 'techy' choice"]
+  },
+  "color": {
+    "observedPalettes": [
+      { "site": "Linear", "colors": ["#08090a", "#2e2e32", "#9c9da1", "#e2e4e7", "#8fa4ff"], "mood": "near-black, restrained, product-first" },
+      { "site": "Raycast", "colors": ["#000000", "#111214", "#ff6363", "#56c2ff", "#d8d8d8"], "mood": "dark with hot coral accent" },
+      { "site": "Ghost", "colors": ["#15171a", "#ff247d", "#e5e7eb"], "mood": "ink + single pink" },
+      { "site": "Cal.com", "colors": ["#171717", "#242424", "#fafafa", "#22c55e"], "mood": "greyscale with status green" }
+    ],
+    "principles": ["Neutral ramp does 90% of the work; one accent for actions and highlights.", "Let the product screenshot carry the colour.", "Use off-black (#08090a-#171717) and off-white (#fafafa), not pure #000/#fff, for large areas (Raycast does use pure black, so choose deliberately)."],
+    "avoid": ["Purple-to-blue gradient hero backgrounds", "Rainbow gradient glows behind mockups", "Five accent colours across feature cards"]
+  },
+  "imagery": ["Real or realistic product UI, cropped at the container edge, sometimes with a subtle top-edge fade", "A different screen per feature (board, thread, code, settings) rather than one repeated dashboard", "Customer portrait photos with name and role for testimonials", "Simple diagrams/figures with captions instead of stock illustration", "Fake OS windows (Raycast) as context frames"],
+  "motion": { "typicalLevel": "subtle", "patterns": ["Mockup parallax/fade-in on scroll", "Hover states on nav and cards only", "Animated product states (cursor, command palette typing) in the hero", "No scroll-jacking"] },
+  "copyVoice": { "tones": ["direct", "confident", "understated"], "patterns": ["Headline states what the tool is for a named workflow in under 8 words", "Feature headings are verbs about the user's job, not adjectives about the product", "Customer quotes name the team and a concrete outcome"], "avoid": ["'Supercharge', 'unlock', 'seamless', 'revolutionize'", "'All-in-one platform for modern teams'", "Three-word taglines with commas"] },
+  "components": ["command palette demo", "changelog list", "pricing table with monthly/annual toggle", "logo strip", "testimonial cards with role", "integrations grid", "keyboard-shortcut chips (kbd)", "status pills"],
+  "cliches": [
+    "Purple/indigo-to-blue gradient hero with blurred glow blobs",
+    "Inter for everything at default tracking",
+    "Three equal icon-in-circle feature cards under the hero",
+    "Bento grid of 6 unrelated tiles with a different gradient each",
+    "Logo wall of grey logos directly under hero with 'Trusted by 10,000+ teams'",
+    "Centered hero with pill badge 'New: AI features', two buttons and a stock dashboard image",
+    "Stats band of '99.9% / 10k+ / 4.9' with no source",
+    "Gradient text on headlines, glassmorphism cards, floating 3D blobs",
+    "Testimonial carousel with anonymous 5-star quotes"
+  ],
+  "conversion": ["Seeing the real product UI quickly", "Clear pricing or an honest 'contact sales' path", "Free trial/start without card as primary, demo as secondary", "Changelog and docs signals trust", "One CTA label repeated consistently"],
+  "sources": ["https://linear.app", "https://www.notion.com", "https://cal.com", "https://www.raycast.com", "https://ghost.org", "https://www.figma.com", "https://arc.net", "https://plausible.io", "https://www.telerik.com/blogs/font-strategies-fintech-websites-apps"]
+}

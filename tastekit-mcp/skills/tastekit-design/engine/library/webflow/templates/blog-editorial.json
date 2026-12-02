@@ -1,0 +1,1164 @@
+{
+ "category": "blog-editorial",
+ "sourcePage": "https://webflow.com/templates/category/blog-and-editorial-websites",
+ "templates": [
+  {
+   "name": "Matter",
+   "templateUrl": "https://webflow.com/templates/html/matter-magazine-website-template",
+   "previewUrl": "https://matter-magazine.webflow.io",
+   "designer": "Medium Rare",
+   "mood": "print fashion-culture magazine, strict black-white",
+   "theme": "light",
+   "typography": {
+    "families": [
+     {
+      "family": "Syne",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       700,
+       800
+      ]
+     },
+     {
+      "family": "Sentient",
+      "source": "custom",
+      "role": "body",
+      "weights": [
+       300,
+       400
+      ]
+     },
+     {
+      "family": "Switzer",
+      "source": "custom",
+      "role": "accent",
+      "weights": [
+       500,
+       600
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Syne",
+      "size": "54px (40px <=991, 32px <=479)",
+      "weight": 700,
+      "lineHeight": "1em",
+      "case": "upper",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Syne",
+      "size": "40px",
+      "weight": 700,
+      "lineHeight": "1em",
+      "case": "upper",
+      "style": "normal"
+     },
+     "h3": {
+      "family": "Syne",
+      "size": "28px",
+      "weight": 700,
+      "lineHeight": "1.1em",
+      "case": "upper",
+      "style": "normal"
+     },
+     "h4": {
+      "family": "Syne",
+      "size": "21px",
+      "weight": 700,
+      "lineHeight": "1.1em",
+      "case": "upper"
+     },
+     "eyebrow": {
+      "family": "Syne",
+      "size": "24px (.section-title, between 1px black rules top+bottom, 20px padding)",
+      "weight": 800,
+      "lineHeight": "1.1em",
+      "case": "upper",
+      "note": "section labels are lowercase words in HTML ('featured', 'latest') uppercased by CSS"
+     },
+     "body": {
+      "family": "Sentient",
+      "size": "16px",
+      "weight": 400,
+      "lineHeight": "24px",
+      "case": "none",
+      "style": "normal"
+     },
+     "bodyLarge": {
+      "family": "Sentient",
+      "size": "28px",
+      "weight": 300,
+      "lineHeight": "36px",
+      "style": "italic",
+      "note": ".large-text: whole intro/dek sentences in light italic serif, never a single word"
+     },
+     "nav": {
+      "family": "Switzer",
+      "size": "14px",
+      "lineHeight": "20px",
+      "style": "normal"
+     },
+     "button": {
+      "family": "Syne",
+      "size": "12px",
+      "weight": 700,
+      "lineHeight": "20px",
+      "case": "upper",
+      "note": "black fill, 4px radius, 12px 24px padding"
+     },
+     "caption": {
+      "family": "Switzer",
+      "size": "12px",
+      "weight": 600,
+      "lineHeight": "20px",
+      "note": ".fine-print-link: category + 'by Author' byline under images"
+     },
+     "bigNumber": {}
+    },
+    "scaleRatio": "h1/body ~3.4x; the real 'hero' is the 120px-high logo image masthead",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 5,
+      "lines": 2,
+      "case": "upper (CSS)",
+      "emphasis": "none; cover-story title set white over full-bleed photo, bottom-left 48px",
+      "example": "Romy Lee: Your Inner..."
+     },
+     {
+      "where": "section",
+      "words": 1,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "preceded by a separate line of 28px light-italic serif lead-in ('Explore the' / 'Visit the' / 'Follow us') then the 1-word caps grotesk label",
+      "example": "Explore the / CHANNELS"
+     },
+     {
+      "where": "section",
+      "words": 1,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "none; 24px/800 caps label sandwiched between two full-width 1px black rules",
+      "example": "FEATURED"
+     },
+     {
+      "where": "card",
+      "words": 4,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "none; dek in serif below, byline in 12px sans below that",
+      "example": "Long live the..."
+     }
+    ],
+    "hierarchyDevices": [
+     "three-family role split: wide grotesk caps = headings, serif = reading text, neutral sans 12-14px = metadata/UI",
+     "lead-in phrase in italic serif on its OWN line above a caps label (style contrast is line-level, not word-level)",
+     "section labels boxed between 1px black hairlines top and bottom",
+     "card titles vary h3 (28px) vs h4 (21px) to rank stories inside one grid",
+     "bylines and categories at 12px semi-bold sans create a clear third tier",
+     "links styled italic 600 globally, then reset to normal in nav/cards"
+    ],
+    "notes": "Headings are short and labels are single nouns; the italic serif is a reading voice (deks, intros, blockquote 28px/300 italic), never a highlighted word inside a headline."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#ffffff",
+      "role": "bg",
+      "share": "~70%"
+     },
+     {
+      "hex": "#000000",
+      "role": "text",
+      "share": "~15% (text, rules, buttons, badges)"
+     },
+     {
+      "hex": "#000000",
+      "role": "inverse",
+      "share": "~10% (wide-story band, footer, nav menu overlay, search modal)"
+     },
+     {
+      "hex": "#00000026",
+      "role": "border",
+      "share": "hairlines"
+     },
+     {
+      "hex": "#ececec",
+      "role": "surface",
+      "share": "~2%, product image wells + category pill hover"
+     }
+    ],
+    "hueCount": 0,
+    "accentUsage": "No accent at all. Colour comes only from photography.",
+    "sectionBackgrounds": "white throughout, one full-width black band for the cover story, black footer",
+    "imageryRole": "images carry all colour; full-bleed cover image up to 796px tall",
+    "notes": "Pure black (not near-black) and pure white; border is black at 15% alpha."
+   },
+   "layout": {
+    "sections": [
+     "nav: 3-column grid 1fr auto 1fr (quick links left, logo centre, cart/menu right), transparent then white when sticky",
+     "masthead: 120px-tall logo image, sticky at top:24px, overlapping next block by -60px",
+     "social bar: full width between 1px black rules, 20px padding, space-between",
+     "cover story: full-bleed (max 1680px) image on black band, title block max 532px absolute bottom:48px left:48px",
+     "featured: section-title rule-label, grid 300px | 1fr, 48px gap",
+     "latest: halves and thirds grids of image + caps title + serif dek + byline",
+     "channels: italic lead-in + caps label, 4-column category grid",
+     "shop teaser, social image strip of 5, black footer 96px top padding with grid 416px | 1fr"
+    ],
+    "grid": "max-width 1680px; fixed side columns (300px, 416px, 532px) mixed with 1fr; reading column 648px",
+    "radius": "0 on cards/images; 4px buttons; 200px pills for badges and category filters",
+    "borders": "1px solid black rules framing section titles, social bar and breadcrumbs; 15% black hairlines between sections",
+    "spacing": ".section 72px top/bottom; reduced 48px; cover-story 120px top; footer 96px/48px",
+    "cards": "no cards: image + text stacked directly on white, no box, no shadow",
+    "nav": "centered logo, Switzer 14px links, full-screen black side menu with 40px caps Syne links",
+    "footer": "black, logo + 3 link columns max 648px, uppercase 14px supplemental links",
+    "imagery": "editorial photography full-colour; product images on #ececec wells; one thumbnail rotated (rotate-right class)"
+   },
+   "distinctive": [
+    "logo is the hero: sticky oversized masthead that the cover story slides under",
+    "headline register is caps wide grotesk while every paragraph is serif: newspaper-like split",
+    "italic serif used for whole lead-in lines and deks, never mid-headline",
+    "section names framed by double hairlines like a printed section header",
+    "fixed-pixel sidebar columns (300px) next to fluid columns instead of equal 12-col splits"
+   ],
+   "templateyBits": [
+    "lorem/placeholder deks",
+    "shop/cart bolted onto a magazine"
+   ]
+  },
+  {
+   "name": "Poster",
+   "templateUrl": "https://webflow.com/templates/html/poster-blog-website-template",
+   "previewUrl": "https://poster-press.webflow.io",
+   "designer": "Ty Hughey",
+   "mood": "poster-scale caps, calm grey paper",
+   "theme": "light",
+   "typography": {
+    "families": [
+     {
+      "family": "Creato Display",
+      "source": "custom",
+      "role": "display",
+      "weights": [
+       300,
+       400,
+       500,
+       700
+      ]
+     },
+     {
+      "family": "Butler",
+      "source": "custom",
+      "role": "accent",
+      "weights": [
+       200,
+       300,
+       400,
+       500
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Creato Display",
+      "size": "11.55vw (.hero-large-heading; 15vw <=991)",
+      "weight": 500,
+      "lineHeight": "0.8",
+      "tracking": "-0.05vw",
+      "case": "upper",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Creato Display",
+      "size": "3.5rem (.heading-style-h2)",
+      "weight": 500,
+      "lineHeight": "1.1",
+      "case": "upper",
+      "style": "normal"
+     },
+     "h3": {
+      "family": "Creato Display",
+      "size": "2rem (.heading-style-h3)",
+      "weight": 400,
+      "lineHeight": "1.25",
+      "case": "none"
+     },
+     "h4": {
+      "family": "Creato Display",
+      "size": "1.5rem",
+      "weight": 400,
+      "lineHeight": "1.4",
+      "case": "none"
+     },
+     "eyebrow": {
+      "family": "Creato Display",
+      "size": "1.15rem (.text-size-regular)",
+      "weight": 400,
+      "note": "category tag: small pill (.tag) 0.3rem radius on #f8f8f8 laid over the image corner"
+     },
+     "body": {
+      "family": "Creato Display",
+      "size": "1rem",
+      "weight": 400,
+      "lineHeight": "1.5"
+     },
+     "bodyLarge": {
+      "family": "Creato Display",
+      "size": "2rem (.text-size-large)",
+      "lineHeight": "1.3"
+     },
+     "nav": {
+      "family": "Creato Display",
+      "size": "1rem",
+      "weight": 400,
+      "note": "links as 0.3rem-radius chips; current = #ededed fill"
+     },
+     "button": {
+      "family": "Creato Display",
+      "size": "1rem",
+      "weight": 400,
+      "note": "#222 fill, 0.4rem radius, .45rem 1rem padding"
+     },
+     "caption": {
+      "family": "Creato Display",
+      "size": ".875rem",
+      "note": "figcaption on #ededed strip"
+     },
+     "bigNumber": {
+      "family": "Creato Display",
+      "size": "13.25vw (.footer_text) / 9.8vw marquee (.loop-text_size)",
+      "weight": 500,
+      "lineHeight": "0.85-0.9",
+      "case": "upper"
+     }
+    },
+    "scaleRatio": "hero ~11.5vw vs 16px body = ~10x at 1440; section h2 3.5x",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 2,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "second word in Butler serif (upright, weight 400) at same size",
+      "example": "FEATURED PRESS"
+     },
+     {
+      "where": "section",
+      "words": 3,
+      "lines": 2,
+      "case": "upper",
+      "emphasis": "forced <br>; line 2 swapped to Butler upright serif",
+      "example": "FRESH OFF / THE PRESS"
+     },
+     {
+      "where": "section",
+      "words": 2,
+      "lines": 2,
+      "case": "upper",
+      "emphasis": "line 2 in Butler",
+      "example": "FEATURED / ARTICLES"
+     },
+     {
+      "where": "card",
+      "words": 7,
+      "lines": 2,
+      "case": "sentence/title",
+      "emphasis": "none; 1.5-2rem weight 400",
+      "example": "Improving Sleep Hygiene for..."
+     },
+     {
+      "where": "footer",
+      "words": 1,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "none; 13.25vw wordmark, line-height .85",
+      "example": "POSTER"
+     }
+    ],
+    "hierarchyDevices": [
+     "case switch: all section headings UPPERCASE, all article titles sentence/title case at weight 400",
+     "font switch at LINE level (line 2 serif upright) instead of one italic word; never italic",
+     "viewport-scaled hero and footer words (11.55vw, 13.25vw) with line-height 0.8-0.85 so caps nearly touch",
+     "horizontal marquee band of 9.8vw 'SUBSCRIBE' as section divider",
+     "weight contrast is small (500 vs 400); size and case do the work"
+    ],
+    "notes": "Uses a two-face caps lockup, which is close to the AI trick but differs: upright not italic, a whole line/phrase not one word, all caps, same weight."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#f8f8f8",
+      "role": "bg",
+      "share": "~65% (section panels)"
+     },
+     {
+      "hex": "#ededed",
+      "role": "surface",
+      "share": "~20% (page wrapper visible between rounded panels, nav chip, marquee band)"
+     },
+     {
+      "hex": "#222222",
+      "role": "text",
+      "share": "~10% (text, buttons, overlays #2223/#2226)"
+     },
+     {
+      "hex": "#e7e7e7",
+      "role": "border",
+      "share": "hairlines"
+     },
+     {
+      "hex": "#666666",
+      "role": "muted",
+      "share": "secondary text via opacity .8"
+     },
+     {
+      "hex": "#2d62ff",
+      "role": "accent",
+      "share": "<1%, defined as link colour/focus only"
+     },
+     {
+      "hex": "#dd23bb",
+      "role": "accent",
+      "share": "0% visible, tertiary token unused on home"
+     }
+    ],
+    "hueCount": 1,
+    "accentUsage": "Effectively none on the page; brand blue reserved for focus/links in rich text.",
+    "sectionBackgrounds": "all #f8f8f8 panels with 0.4rem rounded corners floating on #ededed; one #ededed marquee band",
+    "imageryRole": "photos carry colour; image overlays darken with #222 at 20-40%",
+    "notes": "Two near-identical greys (#f8f8f8 vs #ededed) create depth with no shadows."
+   },
+   "layout": {
+    "sections": [
+     "nav: bottom-bordered bar, links as small rounded chips",
+     "hero: min-height 100vh; giant 2-word caps title centred at top (3vw top padding), below it a full-width row of image banners (0.4rem radius) with tag chip top-left and title bottom-right",
+     "fresh off the press: 2-line caps heading + 3 post cards (3:2 image, tag over image, title max 20rem)",
+     "subscribe teaser, featured articles (2 large), marquee 'SUBSCRIBE' 9.8vw band",
+     "featured categories: 2x2 list with icon tiles",
+     "about 'We write for you' 5.5rem caps block, instagram strip",
+     "footer: rounded-top panel with 13.25vw wordmark"
+    ],
+    "grid": "container-large 103rem; 2-col and 4-col grids; text measures in ch (30-40ch)",
+    "radius": "0.4rem regular, 0.3rem small",
+    "borders": "1px #ededed bottom rule on almost every section",
+    "spacing": "padding-section-large 5rem; hero top 6.25rem; spacer-huge 6rem",
+    "cards": "no box: rounded 3:2 image + text below, tag chip overlaid on image",
+    "nav": "simple left logo + chip links + search icon in 1px bordered square",
+    "footer": "giant wordmark spanning width, thin bottom bar with links",
+    "imagery": "lifestyle photos object-fit cover, always rounded 0.4rem"
+   },
+   "distinctive": [
+    "page assembled from rounded #f8f8f8 slabs on an #ededed ground, like stacked paper",
+    "headlines are viewport-sized caps with line-height 0.8",
+    "serif used as the 'second voice' for a whole line, upright, in caps",
+    "running marquee of one caps word as a section break",
+    "measures set in ch (30ch, 35ch, 40ch) for editorial line lengths"
+   ],
+   "templateyBits": [
+    "Finsweet client-first utility class system with unused brand blue/pink tokens",
+    "stock lifestyle article topics"
+   ]
+  },
+  {
+   "name": "Digest 128",
+   "templateUrl": "https://webflow.com/templates/html/digest128-magazine-website-template",
+   "previewUrl": "https://digest-128.webflow.io/home-1",
+   "designer": "128.digital",
+   "mood": "loud dark magazine, wide geometric caps",
+   "theme": "dark",
+   "typography": {
+    "families": [
+     {
+      "family": "Unbounded",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       400,
+       600,
+       700
+      ]
+     },
+     {
+      "family": "Work Sans",
+      "source": "google",
+      "role": "body",
+      "weights": [
+       400,
+       500
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Unbounded",
+      "size": "100px (125px >=1440, 60px mobile) .home-1-title",
+      "weight": 600,
+      "lineHeight": "1.2em",
+      "case": "upper",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Unbounded",
+      "size": "54px",
+      "weight": 600,
+      "lineHeight": "1.2em",
+      "case": "capitalize",
+      "style": "normal"
+     },
+     "h3": {
+      "family": "Unbounded",
+      "size": "42px",
+      "weight": 600,
+      "lineHeight": "1.2em"
+     },
+     "h4": {
+      "family": "Unbounded",
+      "size": "30px (card titles .h4-link 32px)",
+      "weight": 600,
+      "lineHeight": "1.2em"
+     },
+     "eyebrow": {
+      "family": "Unbounded",
+      "size": "52px (66px large) .banner-text",
+      "weight": 600,
+      "lineHeight": "1em",
+      "case": "upper",
+      "note": "kicker 'Welcome to' set nearly as big as the title, in a .25fr|1fr grid"
+     },
+     "body": {
+      "family": "Work Sans",
+      "size": "16px",
+      "weight": 400,
+      "lineHeight": "1.5em",
+      "note": "paragraph colour #535353"
+     },
+     "bodyLarge": {
+      "family": "Work Sans",
+      "size": "18-20px",
+      "lineHeight": "1.5em"
+     },
+     "nav": {
+      "family": "Unbounded",
+      "size": "14px",
+      "lineHeight": "20px"
+     },
+     "button": {
+      "family": "Unbounded",
+      "size": "16px",
+      "tracking": "0.5px",
+      "case": "none",
+      "note": "red fill, 1px white border, asymmetric padding 16px 72px 16px 22px (space for arrow)"
+     },
+     "caption": {
+      "family": "Unbounded",
+      "size": "14px",
+      "note": ".category tag: 1px red outline, 5px 10px padding, square"
+     },
+     "bigNumber": {
+      "family": "Unbounded",
+      "size": "140px (160px large) .big-text-title",
+      "weight": 600,
+      "lineHeight": "1.2em",
+      "note": "OUTLINED: color transparent + -webkit-text-stroke cream or red"
+     }
+    },
+    "scaleRatio": "h1/body ~6-8x; h2 3.4x",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 3,
+      "lines": 2,
+      "case": "upper",
+      "emphasis": "kicker line ('Welcome to') + 1-word brand name, both caps Unbounded 600; no style mixing",
+      "example": "WELCOME TO / DIGEST"
+     },
+     {
+      "where": "section",
+      "words": 2,
+      "lines": 1,
+      "case": "capitalize",
+      "emphasis": "none; white on #1a1a1a",
+      "example": "Top Picks"
+     },
+     {
+      "where": "section",
+      "words": 2,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "outlined (stroke-only) giant text 140-160px",
+      "example": "FOLLOW US"
+     },
+     {
+      "where": "card",
+      "words": 4,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "none; red outlined category tag above",
+      "example": "Beauty Trends for 2024"
+     }
+    ],
+    "hierarchyDevices": [
+     "one very wide display face (Unbounded) for everything except paragraphs, so hierarchy is purely size",
+     "outlined stroke text for decorative mega-words instead of colour or italics",
+     "title case on h2, caps on h1 and kicker",
+     "colour role split: headings white/#1a1a1a, paragraphs #535353, links/tags red",
+     "framed list blocks (1px 50%-white borders) give order to article lists"
+    ],
+    "notes": "Nav, links and list items also use the display face, making the whole page feel set in one voice."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#1a1a1a",
+      "role": "bg",
+      "share": "~70% (nearly every home section is dark)"
+     },
+     {
+      "hex": "#ffffff",
+      "role": "text",
+      "share": "~12%"
+     },
+     {
+      "hex": "#c33823",
+      "role": "accent",
+      "share": "~4% (buttons, category tag outlines, hover, outlined text variant)"
+     },
+     {
+      "hex": "#fffcf5",
+      "role": "surface",
+      "share": "light-section variant + outline stroke colour"
+     },
+     {
+      "hex": "#535353",
+      "role": "muted",
+      "share": "paragraphs on light"
+     },
+     {
+      "hex": "#ffffff80",
+      "role": "border",
+      "share": "hairline frames on dark"
+     },
+     {
+      "hex": "#040913",
+      "role": "inverse",
+      "share": "alt home (home-4) navy-black"
+     },
+     {
+      "hex": "#a18761",
+      "role": "surface",
+      "share": "occasional brown band"
+     },
+     {
+      "hex": "#fff2b3",
+      "role": "surface",
+      "share": "pricing cards only"
+     }
+    ],
+    "hueCount": 2,
+    "accentUsage": "single brick red, used on small things (tags, buttons, hovers), never on large fills except one services card",
+    "sectionBackgrounds": "home-1 all #1a1a1a; hero darkened image with gradient overlay #1a1a1a75; other demos alternate cream #fffcf5",
+    "imageryRole": "photos carry colour, darkened under gradient in hero",
+    "notes": "Warm cream (#fffcf5) instead of beige; red is a brick (#c33823), not a saturated brand red."
+   },
+   "layout": {
+    "sections": [
+     "nav: dark bar 15px padding, logo 40px high, Unbounded 14px links with dropdowns",
+     "hero: padding-top 150px; full image + dark gradient overlay; grid 1fr | .25fr: left = kicker/title grid (.25fr|1fr) + 20px white description; right = slider of article cards with 70px circular arrow buttons",
+     "popular topics: 3 category cards centred heading",
+     "From Vision to Reality: text right max 480px",
+     "Top Picks / Latest: list blocks with 1px translucent borders, image 300x200 left + tag + title + excerpt",
+     "Our Authors: 100px round avatars",
+     "Follow Us: 140px outlined text band + instagram",
+     "footer dark, 3 link columns, newsletter"
+    ],
+    "grid": "base-container max 1360px; fractional grids (1fr .25fr, 1fr .5fr, .5fr 1fr)",
+    "radius": "0 mostly; 100px circles for arrows/avatars; 10px/20px only on optional buttons/pricing",
+    "borders": "1px #ffffff80 on dark list blocks, 1px black on light blocks; borders form a table-like lattice",
+    "spacing": ".section 80px; banners 150-180px top",
+    "cards": "bordered rectangles (no radius, no shadow), image + outlined tag + title",
+    "nav": "dark, logo left, links centre-right, cart",
+    "footer": "dark #1a1a1a, 60px padding, 14px 70%-white copyright",
+    "imagery": "full-colour photos in hard rectangles"
+   },
+   "distinctive": [
+    "outlined giant text as a section heading",
+    "kicker set almost as large as the title, aligned on a fractional grid",
+    "brick red only on tiny elements against near-black",
+    "list blocks drawn as a lattice of translucent hairlines"
+   ],
+   "templateyBits": [
+    "template landing page as home, 5 demo homes",
+    "Lato/Bricolage/Ysabeau/Vina Sans loaded but barely used",
+    "generic section names (Top Picks, Latest, Our Authors)"
+   ]
+  },
+  {
+   "name": "Gazette",
+   "templateUrl": "https://webflow.com/templates/html/gazette-blog-website-template",
+   "previewUrl": "https://gazette-template.webflow.io",
+   "designer": "Telio Templates",
+   "mood": "arty gen-z zine, mid-grey monochrome",
+   "theme": "mixed",
+   "typography": {
+    "families": [
+     {
+      "family": "Switzer",
+      "source": "custom",
+      "role": "display",
+      "weights": [
+       100,
+       200,
+       300,
+       400,
+       500,
+       600,
+       700,
+       800,
+       900
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Switzer",
+      "size": "18.2vw (17rem >=1440) .display-title",
+      "weight": 800,
+      "lineHeight": "100%",
+      "tracking": "-0.65vw (-0.6rem)",
+      "case": "upper",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Switzer",
+      "size": "2.625rem base; article titles 2rem/400 (featured) and 1.5rem/300 (grid)",
+      "weight": 800,
+      "lineHeight": "100%",
+      "tracking": "-0.05rem / -0.1rem / -0.075rem"
+     },
+     "h3": {
+      "family": "Switzer",
+      "size": "6rem .article-callout-text-style",
+      "weight": 700,
+      "tracking": "-0.3rem"
+     },
+     "eyebrow": {
+      "family": "Switzer",
+      "size": "0.75rem",
+      "weight": 300,
+      "tracking": "-0.02rem",
+      "case": "upper",
+      "note": "article meta 'Category / date / 6 min.' in grey on white"
+     },
+     "body": {
+      "family": "Switzer",
+      "size": "1rem",
+      "weight": 300,
+      "lineHeight": "1 (100%), rich text 120%",
+      "tracking": "-0.01rem"
+     },
+     "bodyLarge": {
+      "family": "Switzer",
+      "size": "4.375rem .huge-text-style",
+      "weight": 400,
+      "lineHeight": "120%",
+      "tracking": "-0.25rem",
+      "note": "manifesto paragraph with inline image pills"
+     },
+     "nav": {
+      "family": "Switzer",
+      "size": "inherits 1rem; open menu 2.5rem/300 tracking -0.075rem",
+      "weight": 300
+     },
+     "button": {
+      "family": "Switzer",
+      "size": "1.25rem (small .875rem)",
+      "weight": 400,
+      "tracking": "-0.03rem",
+      "note": "pill 100vw radius, #e2e2e2 on grey; text duplicates for roll-up hover"
+     },
+     "caption": {
+      "family": "Switzer",
+      "size": "1.25rem .text-lined-1/2",
+      "note": "two-word label split by a horizontal line: 'Who' ---- 'We are'"
+     },
+     "bigNumber": {
+      "family": "Switzer",
+      "size": "1.25rem '/01' indexes + 13vw (11.7rem) category names",
+      "weight": 400,
+      "tracking": "-1vw on 13vw names"
+     }
+    },
+    "scaleRatio": "display ~16x body; article titles only 1.5-2x body",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 1,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "per-letter spans animated up; trailing ® at 9vw weight 400 as superscript",
+      "example": "GAZETTE®"
+     },
+     {
+      "where": "section",
+      "words": 26,
+      "lines": 4,
+      "case": "sentence",
+      "emphasis": "inline image pills (img-span) inserted between words instead of styled words",
+      "example": "We are passionate about..."
+     },
+     {
+      "where": "section",
+      "words": 1,
+      "lines": 1,
+      "case": "none",
+      "emphasis": "'/01' index number + 13vw word, tracking -1vw",
+      "example": "/01 Art"
+     },
+     {
+      "where": "card",
+      "words": 10,
+      "lines": 2,
+      "case": "sentence",
+      "emphasis": "none; light 300 weight, negative tracking",
+      "example": "Lorem ipsum dolor sit"
+     }
+    ],
+    "hierarchyDevices": [
+     "one family, hierarchy by extreme size jumps (1rem -> 4.375rem -> 13vw -> 18.2vw) and weight (300 body, 800 display)",
+     "tracking scales with size: -0.01rem body, -0.25rem at 70px, -1vw at 13vw",
+     "article titles deliberately LIGHT (300/400) so the display word owns boldness",
+     "slash-numbered indexes (/01 /02) and tiny caps meta rows",
+     "label-line-label micro composition ('Who' — rule — 'We are') as section eyebrow",
+     "inline photos inside running text as the 'emphasis' device"
+    ],
+    "notes": "Body line-height 1.0 is unusual; rich text loosens to 120%."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#6b6b6b",
+      "role": "bg",
+      "share": "~55% (body, nav)"
+     },
+     {
+      "hex": "#e2e2e2",
+      "role": "surface",
+      "share": "~25% (callout section, newsletter, buttons, value cards)"
+     },
+     {
+      "hex": "#e2e2e2",
+      "role": "text",
+      "share": "text on grey"
+     },
+     {
+      "hex": "#ffffff",
+      "role": "surface",
+      "share": "~10% (article info panels, author cards)"
+     },
+     {
+      "hex": "#6b6b6b",
+      "role": "inverse",
+      "share": "text on light panels"
+     },
+     {
+      "hex": "#c5c5c5",
+      "role": "muted",
+      "share": "hover states"
+     }
+    ],
+    "hueCount": 0,
+    "accentUsage": "No hue anywhere; only greys. Status colours only in forms.",
+    "sectionBackgrounds": "grey page; light-grey #e2e2e2 callout band and newsletter box; white info panels under images",
+    "imageryRole": "photos are the only colour; image reveal uses grey overlay blocks",
+    "notes": "Mid-grey (#6b6b6b) as the BACKGROUND is the signature: neither light nor dark mode."
+   },
+   "layout": {
+    "sections": [
+     "nav: 1.5rem padding, 1px #e2e2e2 bottom border, pill search input",
+     "hero: full-width 18.2vw wordmark left-aligned, ® superscript; below, space-between row of two 17rem/1.25rem sub-texts left and right, 10rem bottom margin",
+     "featured: 12-col grid, 1 large article (32.5rem image + white info panel 2.25rem padding) then 6 smaller",
+     "callout band #e2e2e2 'Discover all of our articles' 6rem/700",
+     "who we are: label-line-label + 4.375rem manifesto with inline image pills + pill button",
+     "categories: list of /01-/04 + 13vw words with hover image",
+     "newsletter: #e2e2e2 box, 2.5rem input and button pills",
+     "footer 3-column links"
+    ],
+    "grid": "max-width 80rem; 12-col grid with 0 gap (panels butt together)",
+    "radius": "0 on images/panels; pills (100vw) on every button and input",
+    "borders": "nav bottom 1px; thin .line dividers in labels",
+    "spacing": "hero bottom 10rem; panels 3.75rem; newsletter 3.75rem",
+    "cards": "image directly above a flat white text panel, no gap, no shadow, no radius",
+    "nav": "logo + category links + pill search",
+    "footer": "on grey, 3 link columns, small pill newsletter",
+    "imagery": "full colour photos, revealed by sliding grey overlays"
+   },
+   "distinctive": [
+    "mid-grey #6b6b6b page with light-grey type: a 'third mode'",
+    "manifesto paragraph at 70px with photo pills embedded between words",
+    "wordmark split into per-letter spans with a registered mark as ornament",
+    "zero-gap grid where white info panels butt against images",
+    "huge-but-light category list (400 weight, -1vw tracking) with slash indexes"
+   ],
+   "templateyBits": [
+    "lorem ipsum article titles",
+    "duplicated button text for roll-hover is a common Webflow trick"
+   ]
+  },
+  {
+   "name": "Relinked",
+   "templateUrl": "https://webflow.com/templates/html/rellinked-website-template",
+   "previewUrl": "https://relinked-template.webflow.io",
+   "designer": "Flowversity",
+   "mood": "dark tech newsletter, ruled columns",
+   "theme": "dark",
+   "typography": {
+    "families": [
+     {
+      "family": "Vend Sans",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       400,
+       500
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Vend Sans",
+      "size": "3.125rem",
+      "weight": 500,
+      "lineHeight": "110%",
+      "tracking": "0.01em",
+      "case": "none",
+      "style": "normal",
+      "note": "text-wrap: balance"
+     },
+     "h2": {
+      "family": "Vend Sans",
+      "size": "2.5rem",
+      "weight": 500,
+      "lineHeight": "120%",
+      "tracking": "0.01em"
+     },
+     "h3": {
+      "family": "Vend Sans",
+      "size": "2rem",
+      "weight": 500,
+      "lineHeight": "140%",
+      "tracking": "0.01em"
+     },
+     "h4": {
+      "family": "Vend Sans",
+      "size": "1.75rem",
+      "weight": 500,
+      "lineHeight": "140%"
+     },
+     "eyebrow": {
+      "family": "Vend Sans",
+      "size": "inherits ~1rem",
+      "weight": 400,
+      "note": "category label box: 1px #2a2c30 border, #191b1f fill, .5rem padding, icon + word, 0 radius"
+     },
+     "body": {
+      "family": "Vend Sans",
+      "size": "1rem",
+      "weight": 400,
+      "lineHeight": "150%",
+      "tracking": "0.01em",
+      "note": "#d6d6d6 on #0a0a0a"
+     },
+     "bodyLarge": {
+      "family": "Vend Sans",
+      "size": "1.75rem (.text-size-huge / .text-reveal_text)",
+      "lineHeight": "120%"
+     },
+     "nav": {
+      "family": "Vend Sans",
+      "size": "1rem",
+      "weight": 400,
+      "note": "#d6d6d6, current = white 500"
+     },
+     "button": {
+      "family": "Vend Sans",
+      "size": "1rem",
+      "weight": 400,
+      "note": "#f9fafa fill, #0a0a0a text, 0 radius, .75rem 1.5rem; hover red"
+     },
+     "caption": {
+      "family": "Vend Sans",
+      "size": ".875rem / .75rem",
+      "lineHeight": "150%"
+     },
+     "bigNumber": {
+      "family": "Vend Sans",
+      "size": "4rem .number_number",
+      "weight": 500,
+      "lineHeight": "100%",
+      "note": "optional red variant"
+     }
+    },
+    "scaleRatio": "h1/body ~3x (deliberately small hero type)",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 6,
+      "lines": 2,
+      "case": "title",
+      "emphasis": "none; balanced wrap, ends with full stop",
+      "example": "Daily Tech Breakthroughs, Trends..."
+     },
+     {
+      "where": "card",
+      "words": 9,
+      "lines": 2,
+      "case": "title",
+      "emphasis": "none; size variant by card slot (1.25rem / 1.75rem / 2.5rem)",
+      "example": "Building Your Own Personal..."
+     },
+     {
+      "where": "section",
+      "words": 3,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "none; 1.75rem",
+      "example": "Join our Newsletter"
+     }
+    ],
+    "hierarchyDevices": [
+     "card-slot sizing: the same title component at 1.25 / 1.75 / 2.5rem depending on prominence",
+     "colour step: headings pure white, body #d6d6d6, meta #6c6d70",
+     "boxed category labels with icon instead of coloured tags",
+     "one weight jump only (400 -> 500)",
+     "hero headline ends with a period, reads like a dek"
+    ],
+    "notes": "Modest, information-dense; hierarchy comes from layout position and card size, not typographic drama."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#0a0a0a",
+      "role": "bg",
+      "share": "~75%"
+     },
+     {
+      "hex": "#191b1f",
+      "role": "surface",
+      "share": "~8% (labels, foreground blocks)"
+     },
+     {
+      "hex": "#191b1f",
+      "role": "border",
+      "share": "1px column rules + section dividers"
+     },
+     {
+      "hex": "#2a2c30",
+      "role": "border",
+      "share": "label outlines"
+     },
+     {
+      "hex": "#ffffff",
+      "role": "text",
+      "share": "headings"
+     },
+     {
+      "hex": "#d6d6d6",
+      "role": "muted",
+      "share": "body"
+     },
+     {
+      "hex": "#6c6d70",
+      "role": "muted",
+      "share": "placeholders/meta"
+     },
+     {
+      "hex": "#f9fafa",
+      "role": "inverse",
+      "share": "~2% buttons"
+     },
+     {
+      "hex": "#e04f48",
+      "role": "accent",
+      "share": "~1%, hover states, link hover, accent stat"
+     }
+    ],
+    "hueCount": 1,
+    "accentUsage": "coral red only on hover and one stat; at rest the page is greyscale",
+    "sectionBackgrounds": "all #0a0a0a; content column bounded by fixed vertical 1px rules with diagonal-line SVG hatching outside",
+    "imageryRole": "tech product photos give colour; category tiles darkened with 60% black overlay",
+    "notes": "Token named 'purple' actually holds #e04f48: accent chosen late."
+   },
+   "layout": {
+    "sections": [
+     "nav: 3-col grid 1fr 1fr 1fr, bottom 1px border, inside the 82rem ruled column",
+     "hero: left-aligned h1 (max 50rem) + 1rem intro, followed immediately by featured cards (2 large 289px images, then 3-6 list cards with .6fr|1fr image-left)",
+     "category tiles 4-col with overlay",
+     "latest grid 3-col + sidebar-like list",
+     "stats/number cards, text-reveal statement 1.75rem",
+     "footer: newsletter split 1fr 1fr with background image + 50% overlay, then 2fr 1fr 1fr 1fr link grid in bordered cells"
+    ],
+    "grid": "container 82rem with 1.5rem global padding; 12/4/3/2-col utility grids; 2fr 1fr splits",
+    "radius": "0 everywhere (radius tokens set to 0rem); pills only for avatars",
+    "borders": "page-length vertical hairlines framing the column; every section separated by 1px #191b1f",
+    "spacing": "section padding 6.25rem regular, 8.75rem large",
+    "cards": "no box; image (fixed 237/289px height) + label row + title + excerpt; horizontal variant image .6fr",
+    "nav": "logo, centre links, search icon right",
+    "footer": "bordered cell grid like a spreadsheet",
+    "imagery": "photos object-fit cover, hard edges"
+   },
+   "distinctive": [
+    "content lives inside a fixed ruled column; outside the rules is a diagonal hatch pattern",
+    "radius tokens explicitly zeroed: everything square",
+    "small, balanced headline that reads like a newspaper dek",
+    "boxed icon labels rather than coloured category chips"
+   ],
+   "templateyBits": [
+    "generic tech-news copy and AI topics",
+    "near-black + one red accent is a common default",
+    "variable-driven design system with many unused tokens"
+   ]
+  }
+ ],
+ "categoryPatterns": {
+  "typography": [
+   "Headlines are either a single word / brand name at viewport scale (Poster 11.55vw, Gazette 18.2vw, Digest 100-125px, Poster footer 13.25vw) or plain-language article titles 6-10 words at 1.25-2.5rem; there is little in between (4/5)",
+   "Section headings are 1-3 words, often a single noun (FEATURED, LATEST, Top Picks, Channels) (5/5)",
+   "UPPERCASE for display/section labels, sentence or title case for article titles: case itself encodes rank (4/5: Matter, Poster, Digest, Gazette)",
+   "Article titles are lighter than display type (Gazette 300-400 vs 800; Poster 400 vs 500; Relinked 500 only) (4/5)",
+   "Tight display leading 0.8-1.0 with negative tracking that grows with size (Gazette -0.65vw, Poster -0.05vw, Matter 1em) (4/5)",
+   "Metadata tier is tiny (0.75-0.875rem / 12-14px) sans: category, date, read time, 'by Author' (5/5)",
+   "When a second face appears it owns a whole role or whole line (Matter serif = all reading text; Poster Butler = line 2 of a caps lockup), never one word mid-sentence (2/2 that mix)",
+   "Single-family systems are common (Gazette Switzer, Relinked Vend Sans, Digest effectively Unbounded) and get hierarchy from size/weight/case alone (3/5)"
+  ],
+  "color": [
+   "Achromatic base with zero or one accent: Matter 0, Gazette 0, Poster ~0 visible, Relinked coral on hover only, Digest brick red on small items (5/5)",
+   "Photography supplies the colour; UI stays greyscale (5/5)",
+   "Greys are chosen deliberately and paired: #f8f8f8/#ededed (Poster), #6b6b6b/#e2e2e2 (Gazette), #0a0a0a/#191b1f/#2a2c30 (Relinked)",
+   "Background changes are tonal (grey-to-lighter-grey panel, one black band) not hue changes (4/5)",
+   "Pure #000/#fff appear (Matter) alongside near-blacks (#1a1a1a, #222, #0a0a0a); no beige anywhere"
+  ],
+  "layout": [
+   "Hairline rules do the structural work: section labels between rules, ruled columns, bordered list lattices (5/5)",
+   "Cards are not boxes: image + text stacked on the page background, or image + flat panel butted together, never shadows (5/5)",
+   "Radius is 0 or very small (0.3-0.4rem, 4px), with pills reserved for tags/buttons (5/5)",
+   "Hero = masthead/wordmark or giant word, with stories immediately below or beside it (4/5)",
+   "Asymmetric fixed+fluid columns (300px|1fr, 416px|1fr, 1fr|.25fr, 2fr 1fr) rather than equal halves (4/5)",
+   "Footer reuses the masthead: giant wordmark (Poster) or dark logo block (Matter, Digest) (3/5)"
+  ],
+  "antiSlop": [
+   "Do not put a single italic serif word inside a sans headline. If you want two voices, give the second face a whole role (all body text, all deks) or a whole line in a stacked lockup, set upright",
+   "Make case carry rank: CAPS for mastheads and section labels, sentence case for article titles",
+   "Section headings: 1-3 words, often one noun. Use the space for a rule-framed label rather than a slogan",
+   "Use a dramatic size gap (10-16x body) for one word only (wordmark/hero), then drop straight to 1.5-2.5rem titles; skip the mid-size 'tagline headline'",
+   "Make article titles lighter weight (300-400) than display type, and let tracking tighten as size grows (-0.01rem body to -1vw at 13vw)",
+   "Add a tiny third tier of metadata: 12-14px sans for category / date / read time / byline, optionally with /01 indexes",
+   "Run the UI in greys only; let photos be the colour. If you need an accent, keep it under 3% and on tags/hover",
+   "Use paired tonal greys for depth (#f8f8f8 on #ededed, #e2e2e2 on #6b6b6b) instead of shadows or gradients",
+   "Draw structure with 1px rules (above/below section labels, between list items, around the content column)",
+   "For emphasis try non-type devices: outlined stroke text, inline photo pills inside a paragraph, a registered-mark superscript, a marquee band, a lead-in line in a different style above the heading"
+  ]
+ }
+}

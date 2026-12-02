@@ -1,0 +1,246 @@
+{
+  "id": "architecture-studio",
+  "name": "Architecture studio / interior design",
+  "aliases": ["architect", "architecture firm", "interior designer", "interior design studio", "design studio", "landscape architecture", "urbanism", "residential developer"],
+  "audienceExpectations": "Prospective clients, developers, journalists and job-seekers want to judge taste and track record in seconds: large, quiet project imagery, a clear project index with typology/location/year, and a credible 'who are we / how do we work' statement. They expect restraint; the site is a frame for the buildings, not a statement in itself. Developer-facing sites (residential complexes) also need unit/plan/location/contact flows.",
+  "references": [
+    {
+      "name": "BIG (Bjarke Ingels Group)", "url": "https://www.big.dk", "source": "live",
+      "fonts": { "display": "everett", "body": "everett", "other": ["font-mono var also declared"], "verified": true },
+      "palette": ["#000000", "#ffffff", "#898989", "#767676", "#e5e7eb"],
+      "whatMakesItDistinct": "Homepage is essentially a long list of project names with imagery; a single neutral grotesque and a black/white/grey palette lets the buildings carry all colour. Tailwind-based build (CSS vars --color-big-gray #898989).",
+      "layoutNotes": "Nav: Projects, News, About, Sustainability, People, Careers, Contact. Home = stacked project entries (h2 per project) rather than a marketing hero."
+    },
+    {
+      "name": "Snøhetta", "url": "https://snohetta.com", "source": "live",
+      "fonts": { "display": "Dovre", "body": "Dovre", "other": [], "verified": true },
+      "palette": ["#ffffff", "#000000", "#f3f3f3", "#dfdfdf", "#757575", "#42ff00", "#1e1e1e"],
+      "whatMakesItDistinct": "Near-monochrome system with ONE electric green accent (--color-accent #42ff00) and a full dark-theme token set (--color-background/--color-foreground/--color-stroke swap). One proprietary grotesque.",
+      "layoutNotes": "Mega-menu nav: People / Process / Projects, then General, Studios, Disciplines (Architecture, Landscape, Interior, Product), More (Calendar, Awards, Books, Foundation). Home: short transdisciplinary statement, Disciplines, Latest News, Upcoming Events, Our process, Sustainability."
+    },
+    {
+      "name": "Herzog & de Meuron", "url": "https://www.herzogdemeuron.com", "source": "live",
+      "fonts": { "display": "Geometric", "body": "SuisseWorks", "other": ["Gravity"], "verified": true },
+      "palette": ["#ffffff", "#000000", "#888888", "#111111", "#eeeeee", "#999999"],
+      "whatMakesItDistinct": "Strictly tokenised light/dark pair (--background-light #fff / --color-light #000; --background-dark #111 / --color-dark #eee) with greys #888/#999. Three custom faces, serif (Suisse Works) used for text.",
+      "layoutNotes": "Minimal: wordmark h1 only, image-led. WordPress/Tailwind build with PhotoSwipe lightbox (--pswp vars)."
+    },
+    {
+      "name": "Heatherwick Studio", "url": "https://www.heatherwick.com", "source": "live",
+      "fonts": { "display": "Heatherwick (custom)", "body": "Plantin", "other": ["Relative"], "verified": true },
+      "palette": ["#292b2c", "#ffffff", "#f4f3ef", "#313131", "#949494"],
+      "whatMakesItDistinct": "Warm off-white #f4f3ef and soft charcoal #292b2c instead of pure black; Plantin (classic book serif) for statements paired with 'Relative' grotesque UI. Warmth suits a studio that designs objects as well as buildings.",
+      "layoutNotes": "Nav: About, News, Ideas, Sustainability, Video, Shop, People, Jobs, Contact; secondary type filter Buildings / Public Space / Transport / Objects / Concepts. H1 is a one-line mission sentence, then supporting statements."
+    },
+    {
+      "name": "Studiopepe", "url": "https://www.studiopepe.info", "source": "live",
+      "fonts": { "display": "Suisse Serif", "body": "Suisse Int'l", "other": [], "verified": true },
+      "palette": ["#faf8f3", "#000000", "#ffffff"],
+      "whatMakesItDistinct": "Interior studio using a warm paper background (#faf8f3) with Suisse sans + Suisse Serif pairing from a single type family; Flickity carousel for project imagery.",
+      "layoutNotes": "WordPress build; carousel-driven imagery."
+    },
+    {
+      "name": "MVRDV", "url": "https://www.mvrdv.com", "source": "live",
+      "fonts": { "display": "DIN condensed (Adobe Fonts: din-condensed / urw-din-condensed)", "body": "din-2014 / source-sans-pro", "other": ["urw-din-semi-condensed"], "verified": true },
+      "palette": ["#ffffff", "#ebebeb", "#d3d3d3", "#7d7d7d", "#476db7"],
+      "whatMakesItDistinct": "DIN family in condensed + regular widths via Typekit gives an engineering/signage feel; accent blue #476db7 only for links.",
+      "layoutNotes": "Dense, grid-based image tiles with light-grey placeholders."
+    },
+    {
+      "name": "Cobe", "url": "https://www.cobe.dk", "source": "live",
+      "fonts": { "display": "Kosmos", "body": "Kosmos", "other": [], "verified": true },
+      "palette": ["#2b333f", "#73859f", "#121212", "#66a8cc"],
+      "whatMakesItDistinct": "Cool slate blue-greys (#2b333f / #73859f) rather than neutral black, giving a Nordic urbanism tone; video embeds (VideoJS) and Swiper for project media.",
+      "layoutNotes": "Tailwind; hero video/imagery, project carousels."
+    },
+    {
+      "name": "Studio Ilse", "url": "https://www.studioilse.com", "source": "live",
+      "fonts": { "display": "Baskervville (Google Fonts)", "body": "Studioilse-Book / Studioilse-Light / Studioilse-Medium (custom)", "other": [], "verified": true },
+      "palette": ["#000000", "#ffffff", "#fbe3e4", "#e6efc2", "#f0f0f0"],
+      "whatMakesItDistinct": "Interior/furniture studio with pastel blush #fbe3e4 and pale lime #e6efc2 panels against black type; Baskerville-style serif is a free Google font.",
+      "layoutNotes": "WordPress; colour-block panels per collection."
+    },
+    {
+      "name": "SANTAL", "url": "https://santalarch.com", "source": "awwwards",
+      "fonts": { "display": "Helvetica", "body": "Helvetica", "other": [], "verified": true },
+      "palette": ["#f2f0f0", "#0f0f0f", "#df9102", "#bfbfbf", "#000000"],
+      "whatMakesItDistinct": "Awwwards Site of the Day (15 Nov 2026) built with ONE font (Helvetica) and warm off-white #f2f0f0 / near-black #0f0f0f, hairline rules (#f2f0f00d at ~5% alpha) and a single amber #df9102. Nuxt + Lenis smooth scroll + Swiper.",
+      "layoutNotes": "Nav: Philosophy, Works, Services, Process, Company, Contact. Hero as a rotating three-word triad (Bold / Confident / Quiet), then principle statements (Intent Before Image, Engineering as Foundation, Material Intelligence, Detail as Discipline), Featured Projects, Services list (Strategic Consulting, Design Foundation, Project Development, Delivery Support)."
+    },
+    {
+      "name": "STILL / FORM", "url": "https://stillform.homes", "source": "awwwards",
+      "fonts": { "display": "Instrument Serif", "body": "Familjen Grotesk", "other": [], "verified": true },
+      "palette": ["#2a2725", "#ede6d6", "#ffffff", "#3fa85b"],
+      "whatMakesItDistinct": "Honorable Mention. Warm charcoal #2a2725 + parchment #ede6d6 (not pure black/white), with a free serif/grotesk pair (both Google Fonts). Section headlines are short sentence-case phrases rather than labels.",
+      "layoutNotes": "Nav: Residence, Stays, Tour, Contact. Hero line 'Space, Considered.', then alternating image+phrase sections ('Full View', 'Rooms that hold the evening light', 'A different way to stay'), closing 'Step inside.' CTA. Swiper for galleries."
+    },
+    {
+      "name": "ZZDP Architecten", "url": "https://www.zzdp.nl", "source": "awwwards",
+      "fonts": { "display": "PP Neue Machina", "body": "Helvetica Now Display", "other": [], "verified": true },
+      "palette": ["#656657", "#ebeae1", "#ffffff", "#8746e3", "#1a1630", "#b5b899"],
+      "whatMakesItDistinct": "Olive-grey text #656657 on warm bone #ebeae1 with a surprising violet accent #8746e3; Lenis smooth scroll. Dutch-language heritage firm (70+ years) positioned through legacy values.",
+      "layoutNotes": "Nav: Home, Projecten, Over ons, Nieuws en inzichten, Vacatures, Contact. Home: ZZDP wordmark, belief statement, Ons Werk, Nieuws, Ons Verhaal / values (heritage, partners, entrepreneurial mentality, intentional design, precision), history."
+    },
+    {
+      "name": "PDA Architecture", "url": "https://pda.archi/en", "source": "awwwards",
+      "fonts": { "display": "SequelSans", "body": "SequelSans", "other": [], "verified": true },
+      "palette": ["#f0f4f7", "#161616", "#eceae5", "#d4dae0", "#242c31"],
+      "whatMakesItDistinct": "Honorable Mention + Developer Award. Cool blue-grey #f0f4f7 paired with warm stone #eceae5 and ink #161616; single sans family.",
+      "layoutNotes": "Renovation-focused Paris practice; project-led, English/French."
+    },
+    {
+      "name": "Patmos", "url": "https://patmos.studio", "source": "awwwards",
+      "fonts": { "display": "Patmos Serif (custom)", "body": "acumin-pro / neue-haas-grotesk-display (Adobe Fonts)", "other": ["Shippori Mincho B1 + Noto Sans JP (Google Fonts, JP text)"], "verified": true },
+      "palette": ["#ffffff", "#000000", "#f5f5f5", "#8f8f8f", "#787878", "#131313", "#e0e0e0"],
+      "whatMakesItDistinct": "Honorable Mention. Complete light AND dark token set (--color-bg/#fff vs #000, --color-fg-muted #8f8f8f vs #444) — theme is a first-class feature; bilingual DE/JP typography.",
+      "layoutNotes": "Tagline-driven; muted-grey secondary text; bilingual type stack."
+    },
+    {
+      "name": "Belgrade Arbor", "url": "https://belgradearbor.rs/en", "source": "awwwards",
+      "fonts": { "display": "editorialOld (Editorial Old / PP Editorial Old)", "body": "Work Sans", "other": [], "verified": true },
+      "palette": ["#fdfbef", "#2e3a26", "#3e562e", "#60735c", "#ccbf99", "#fff4d6"],
+      "whatMakesItDistinct": "Site of the Day (17 Oct 2026). Developer-marketing site for a residential complex using vanilla #fdfbef + pine-green #2e3a26 and a serif display; much more 'hospitality' than 'architecture office'.",
+      "layoutNotes": "Nav: Home, 3D Experience, Residences, Business, Retail Spaces, Location, Amenities, Contact, About the investor. Sections: facade identity story, prestige-living pitch, Location, Residences."
+    },
+    {
+      "name": "Snarkitecture", "url": "https://www.snarkitecture.com", "source": "live",
+      "fonts": { "display": "Arial Monospaced Snark (custom)", "body": "Arial Monospaced Snark", "other": [], "verified": true },
+      "palette": ["#ffffff", "#000000", "#d3d3d3"],
+      "whatMakesItDistinct": "Entire site set in a custom monospaced Arial; zero colour. Proof that a single customised mono voice reads as distinctive for an experimental studio.",
+      "layoutNotes": "Very light page (41 KB HTML), list-like index."
+    },
+    {
+      "name": "Lacaton & Vassal", "url": "https://www.lacatonvassal.com", "source": "live",
+      "fonts": { "display": "Verdana, Arial, Helvetica (system stack)", "body": "Verdana", "other": [], "verified": true },
+      "palette": ["#000000", "#f9fafa", "#ffffff", "#e9eaea", "#4ea5f1"],
+      "whatMakesItDistinct": "Pritzker-winning practice ships a plain system-font site; the work is the only decoration. Shows that 'anti-design' is an accepted register in this niche.",
+      "layoutNotes": "Functional index, minimal styling."
+    }
+  ],
+  "sections": {
+    "mustHave": ["project index (name, typology, location, year)", "project detail with image sequence + facts list (client, area, status, team)", "studio statement / approach", "people / team", "contact + address(es)", "news / publications"],
+    "niceToHave": ["awards", "careers", "sustainability statement", "process", "disciplines / services", "books / shop", "calendar / events", "3D tour (developer sites)", "language switch"],
+    "typicalOrder": ["wordmark nav + menu", "hero (one project image or one-sentence statement)", "featured projects", "approach / philosophy", "disciplines or services", "news", "contact / footer with addresses"]
+  },
+  "layoutPatterns": [
+    { "id": "project-name-index", "name": "Project name index as the homepage", "description": "Home is a vertical list of project entries (h2 name + small meta: location, year, typology), each with a wide image. No marketing hero. Optionally the list swaps to a text-only table with a floating image preview following the cursor on desktop; on mobile each row shows its image inline.", "seenOn": ["BIG (Bjarke Ingels Group)"] },
+    { "id": "one-sentence-statement-hero", "name": "One-sentence studio statement hero", "description": "First screen is a 2-3 line statement set large (4-6vw) in the studio's sans or serif, with the nav minimal above. Followed immediately by project imagery. Reads as confidence rather than a pitch.", "seenOn": ["Heatherwick Studio", "Snøhetta", "ZZDP Architecten"] },
+    { "id": "word-triad-hero", "name": "Three-word principle triad", "description": "Hero cycles or stacks three single-word adjectives (e.g. Bold / Confident / Quiet) in huge type over imagery, followed by a numbered list of principles with one-line explanations.", "seenOn": ["SANTAL"] },
+    { "id": "sentence-case-section-lines", "name": "Short poetic section headlines", "description": "Each section opens with a short sentence-case line ('Rooms that hold the evening light') instead of a label like 'Gallery'. Image left/right alternate, caption small.", "seenOn": ["STILL / FORM"] },
+    { "id": "discipline-filter-subnav", "name": "Typology filter sub-nav", "description": "Projects listing has a horizontal secondary nav of typologies (Buildings, Public Space, Transport, Objects, Concepts) filtering the grid without page reload; active item underlined.", "seenOn": ["Heatherwick Studio", "Snøhetta"] },
+    { "id": "light-dark-token-pair", "name": "Light/dark token pair", "description": "Define --bg/--fg/--muted/--stroke twice (light, dark) on :root and [data-theme=dark]; hairline 1px strokes at ~5-15% alpha. The same project imagery sits on both.", "seenOn": ["Herzog & de Meuron", "Patmos", "Snøhetta"] },
+    { "id": "single-accent-on-neutral", "name": "Single hyper-saturated accent on a neutral system", "description": "Everything is black/white/grey except ONE accent (electric green, amber, violet) used only for hover, focus, active-state dots or one tag.", "seenOn": ["Snøhetta", "SANTAL", "ZZDP Architecten"] },
+    { "id": "facts-sidebar-case-study", "name": "Project facts sidebar", "description": "Project page: full-bleed hero image, then two columns - sticky narrow facts list (location, year, client, area, status, collaborators, photo credit) beside a long image sequence with occasional captions. Prev/next project links at bottom.", "seenOn": ["common across the niche (pattern inferred from typical structure, not verified per site)"] },
+    { "id": "developer-site-anchor-nav", "name": "Developer site with residences/amenities/location anchors", "description": "For a single building/complex: sticky nav of Home / 3D / Residences / Business / Retail / Location / Amenities / Contact; each section a full-width story block; residence cards with area range and a 'request plans' CTA.", "seenOn": ["Belgrade Arbor"] }
+  ],
+  "typography": {
+    "observed": [
+      { "display": "everett", "body": "everett", "site": "BIG" },
+      { "display": "Dovre", "body": "Dovre", "site": "Snøhetta" },
+      { "display": "Geometric", "body": "SuisseWorks", "site": "Herzog & de Meuron" },
+      { "display": "Heatherwick", "body": "Plantin + Relative", "site": "Heatherwick Studio" },
+      { "display": "Suisse Serif", "body": "Suisse Int'l", "site": "Studiopepe" },
+      { "display": "DIN condensed", "body": "DIN 2014 / Source Sans Pro", "site": "MVRDV" },
+      { "display": "Baskervville", "body": "Studioilse (custom)", "site": "Studio Ilse" },
+      { "display": "Helvetica", "body": "Helvetica", "site": "SANTAL" },
+      { "display": "Instrument Serif", "body": "Familjen Grotesk", "site": "STILL / FORM" },
+      { "display": "PP Neue Machina", "body": "Helvetica Now Display", "site": "ZZDP" },
+      { "display": "editorialOld", "body": "Work Sans", "site": "Belgrade Arbor" },
+      { "display": "Arial Monospaced Snark", "body": "same", "site": "Snarkitecture" }
+    ],
+    "trends": [
+      "One neutral grotesque used for everything (BIG, Snøhetta, SANTAL, PDA) - hierarchy by size and grey value, not by font change",
+      "Neo-grotesque (Helvetica/Suisse/Neue Haas family) is the most common body voice; paid Suisse/Neue Haas appear on 5+ sites",
+      "Serif only for statements or intro paragraphs (Plantin, Suisse Works, Baskervville, Instrument Serif), never for UI",
+      "Muted greys for meta text (#757575, #898989, #8f8f8f) - low-contrast meta is an aesthetic signature (check AA when copying)",
+      "Mono used rarely and deliberately (Snarkitecture) for an experimental studio voice"
+    ],
+    "recommendedPairings": [
+      { "display": "Instrument Serif", "body": "Familjen Grotesk", "source": "google", "why": "Verified on a real award-listed architecture site; calm editorial serif for statements, plain grotesk for meta.", "personality": ["residential", "warm", "editorial"] },
+      { "display": "Inter Tight", "body": "Inter Tight", "source": "google", "why": "Free stand-in for the one-neutral-grotesque pattern (BIG/SANTAL/PDA); lean on weight 500 and size for hierarchy.", "personality": ["rigorous", "monochrome", "institutional"] },
+      { "display": "Hanken Grotesk", "body": "Newsreader", "source": "google", "why": "Free look-alike for the Suisse + Suisse Serif / Geometric + Suisse Works pairing.", "personality": ["Swiss", "refined", "gallery"] },
+      { "display": "Familjen Grotesk", "body": "Familjen Grotesk", "source": "google", "why": "Slightly quirky grotesk for small interior/design studios wanting character without a display face.", "personality": ["interior", "friendly-modern"] },
+      { "display": "Archivo Narrow", "body": "Source Sans 3", "source": "google", "why": "Free look-alike for MVRDV's DIN condensed + humanist sans combination.", "personality": ["engineering", "urbanism", "signage"] },
+      { "display": "Space Mono", "body": "Space Grotesk", "source": "google", "why": "Free route to the experimental mono voice (Snarkitecture-style) for conceptual studios.", "personality": ["experimental", "conceptual"] },
+      { "display": "Baskervville", "body": "Hanken Grotesk", "source": "google", "why": "Studio Ilse verified Baskervville; pairs with a plain sans for interior/furniture studios.", "personality": ["interior", "classic-soft"] }
+    ],
+    "avoid": [
+      "Cormorant Garamond + Manrope / Playfair + DM Sans 'luxury' default - not seen on any verified architecture site",
+      "Display/script or rounded fonts - nothing in the verified set uses them",
+      "Different heading and body font AND a third accent font; the real sites rarely exceed two families"
+    ]
+  },
+  "color": {
+    "observedPalettes": [
+      { "site": "BIG", "colors": ["#000000", "#ffffff", "#898989"], "mood": "neutral stage for buildings" },
+      { "site": "Snøhetta", "colors": ["#ffffff", "#000000", "#f3f3f3", "#dfdfdf", "#42ff00"], "mood": "neutral + signal green accent" },
+      { "site": "Heatherwick Studio", "colors": ["#292b2c", "#f4f3ef", "#ffffff"], "mood": "warm off-white, soft charcoal" },
+      { "site": "SANTAL", "colors": ["#f2f0f0", "#0f0f0f", "#df9102"], "mood": "quiet monochrome, amber spark" },
+      { "site": "STILL / FORM", "colors": ["#2a2725", "#ede6d6", "#ffffff"], "mood": "residential, parchment" },
+      { "site": "ZZDP", "colors": ["#656657", "#ebeae1", "#8746e3"], "mood": "olive-grey heritage + violet accent" },
+      { "site": "Belgrade Arbor", "colors": ["#fdfbef", "#2e3a26", "#60735c", "#ccbf99"], "mood": "forest/vanilla, hospitality" },
+      { "site": "Cobe", "colors": ["#2b333f", "#73859f", "#121212"], "mood": "Nordic slate" }
+    ],
+    "principles": [
+      "Let imagery carry colour: UI is black/white/one grey ramp plus at most one accent",
+      "Prefer warm off-whites (#f4f3ef, #f2f0f0, #ebeae1, #ede6d6) to #fff and soft near-blacks (#0f0f0f, #292b2c, #2a2725) to #000 for residential/interior; keep pure b/w for institutional firms",
+      "Hairline borders 1px at 5-15% alpha for grids, tables and nav dividers instead of boxes/shadows",
+      "Ship both light and dark token sets if the work photographs well on both"
+    ],
+    "avoid": ["Gradient blobs or coloured shadows", "Brand-blue buttons / SaaS accents", "Beige + terracotta 'AI interior' palette applied regardless of the work", "More than one accent colour"]
+  },
+  "imagery": [
+    "Large full-bleed architectural photography, minimal text overlay; consistent grading across a project",
+    "Mix of exterior context shots, interior details and plan/section drawings on case-study pages",
+    "Models and drawings treated as first-class images (grey placeholders #d3d3d3/#ebebeb while loading)",
+    "Video loops (VideoJS on Cobe) for atmosphere, never autoplay with sound",
+    "Credit photographers; captions in small mono/grotesk"
+  ],
+  "motion": {
+    "typicalLevel": "subtle",
+    "patterns": [
+      "Lenis-style smooth scroll (found on SANTAL and ZZDP)",
+      "Image fade/scale-in on scroll; clip-path or mask reveals on project tiles",
+      "Swiper/Flickity carousels for project galleries (Cobe, Studiopepe, STILL / FORM)",
+      "Menu overlay or mega-menu open/close (Snøhetta)",
+      "Gimmick risk: 3D fly-throughs and WebGL hero scenes are only appropriate for developer/sales sites (Belgrade Arbor 3D Experience), not studio portfolios"
+    ]
+  },
+  "copyVoice": {
+    "tones": ["measured", "confident", "factual", "occasionally poetic"],
+    "patterns": [
+      "Mission as one declarative sentence about people/places/ideas",
+      "Principle lists with 2-4 word noun phrases ('Detail as Discipline')",
+      "Project meta as terse facts: location, year, typology, status",
+      "Short poetic section lines for residential/hospitality work"
+    ],
+    "avoid": ["'We craft bespoke spaces that inspire' filler", "Superlatives and award-chasing copy in hero", "Generic service lists with icons"]
+  },
+  "components": [
+    "Project index row (name / typology / location / year) with hover image preview",
+    "Typology filter sub-nav",
+    "Facts list (definition list) on project page",
+    "Image sequence with caption and credit",
+    "Prev/next project footer link",
+    "Mega-menu with discipline/studio columns",
+    "Language switch (EN/DE/JP/FR/NL seen)",
+    "Residence/unit card with area range (developer sites)",
+    "Address block per studio office"
+  ],
+  "cliches": [
+    "Cormorant serif headline + 'Crafting spaces that inspire' + beige palette",
+    "Hero with centred headline over darkened image and a pill 'View Projects' button",
+    "Three icon cards for Design / Build / Manage",
+    "Testimonial carousel with 5 stars",
+    "Gradient overlays and glassmorphism cards over building photos"
+  ],
+  "conversion": [
+    "Primary action is a commission enquiry: persistent Contact link in nav, studio email/phone visible in footer",
+    "Credibility via project index depth, typologies and awards rather than testimonials",
+    "Developer sites: 'request plans/price list' tied to each residence card",
+    "Careers page is a major secondary action for large firms"
+  ],
+  "sources": [
+    "https://www.big.dk", "https://snohetta.com", "https://www.herzogdemeuron.com", "https://www.heatherwick.com", "https://www.studiopepe.info", "https://www.mvrdv.com", "https://www.cobe.dk", "https://www.studioilse.com", "https://santalarch.com", "https://stillform.homes", "https://www.zzdp.nl", "https://pda.archi/en", "https://patmos.studio", "https://belgradearbor.rs/en", "https://www.snarkitecture.com", "https://www.lacatonvassal.com", "https://www.awwwards.com/websites/architecture/"
+  ]
+}

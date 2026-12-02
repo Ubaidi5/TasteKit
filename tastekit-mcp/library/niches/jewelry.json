@@ -1,0 +1,520 @@
+{
+ "id": "jewelry",
+ "name": "Jewelry, watches, accessories",
+ "aliases": [
+  "jewellery",
+  "fine jewelry",
+  "watches",
+  "rings",
+  "accessories",
+  "necklaces",
+  "jewelry",
+  "watch",
+  "gold",
+  "silver",
+  "earrings",
+  "necklace",
+  "bangles",
+  "diamond"
+ ],
+ "audienceExpectations": "Shoppers want close-up detail, metal/size choice, clear pricing, gifting guidance and reassurance (materials, returns, engraving, ring sizing). Gifting drives much traffic.",
+ "references": [
+  {
+   "name": "Mejuri",
+   "url": "https://www.mejuri.com",
+   "source": "live",
+   "fonts": {
+    "display": "KapraNeue",
+    "body": "KapraNeue",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#ffffff",
+    "#000000",
+    "#68675e",
+    "#79786c",
+    "#b2b0a1",
+    "#ebebe8",
+    "#f3f3f3"
+   ],
+   "whatMakesItDistinct": "Warm grey scale (#68675e to #f3f3f3) as tokens rather than pure greys. Nav: All Jewelry, Sale, Holiday Gifts, Best Sellers, New In, Collections, Essentials, Get Inspired. Gift tiles by persona (Maximalist, Minimalist, Sentimentalist, One Who Has Everything) and stores/piercing-studio/events services block.",
+   "layoutNotes": "Order seen: promo bar, nav, hero (pausable, desktop/mobile art), brand statement, gift persona tiles, stores & services, sustainability progress, footer with Mejuri+ signup."
+  },
+  {
+   "name": "Missoma",
+   "url": "https://www.missoma.com",
+   "source": "live",
+   "fonts": {
+    "display": "Ivy Presto (Typekit)",
+    "body": "Helvetica",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#951d12",
+    "#ffffff",
+    "#000000"
+   ],
+   "whatMakesItDistinct": "Serif display (Ivy Presto) over Helvetica; deep red #951d12 as promo background.",
+   "layoutNotes": "Mini-cart with custom empty state; nav trending captions in Helvetica."
+  },
+  {
+   "name": "Ring Concierge",
+   "url": "https://ringconcierge.com",
+   "source": "live",
+   "fonts": {
+    "display": "Ivy Presto Headline",
+    "body": "Aktiv Grotesk Ex",
+    "other": [
+     "Schibsted Grotesk",
+     "AktivGrotesk"
+    ],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Fine-jewellery bespoke: serif headline (IvyPrestoHeadline) with extended Aktiv Grotesk for UI; Schibsted Grotesk (free) listed as body family fallback.",
+   "layoutNotes": "Serif + extended grotesque contrast."
+  },
+  {
+   "name": "Catbird",
+   "url": "https://catbirdnyc.com",
+   "source": "live",
+   "fonts": {
+    "display": "Denton Condensed",
+    "body": "Lucia",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#2a2a2a",
+    "#ffffff"
+   ],
+   "whatMakesItDistinct": "Condensed display (Denton Condensed) with Lucia body; buttons in #2a2a2a.",
+   "layoutNotes": "Condensed headline type with soft-black buttons."
+  },
+  {
+   "name": "Vrai",
+   "url": "https://vrai.com",
+   "source": "live",
+   "fonts": {
+    "display": "Mendes (custom/paid)",
+    "body": "Mendes body",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#f7f7f7"
+   ],
+   "whatMakesItDistinct": "Single custom family 'mendes'; theme-color #f7f7f7 (light grey).",
+   "layoutNotes": "Lab-grown diamond brand with single custom family."
+  },
+  {
+   "name": "Ana Luisa",
+   "url": "https://analuisa.com",
+   "source": "live",
+   "fonts": {
+    "display": "Rigatoni (serif)",
+    "body": "Mulish",
+    "other": [
+     "Bebas",
+     "Carol",
+     "MiniBlock",
+     "Accumin"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#ffe853",
+    "#ffffff"
+   ],
+   "whatMakesItDistinct": "Rigatoni serif headings with Mulish (free) body; yellow #ffe853 button accent; ships many custom display fonts for campaign graphics (Bebas, Carol, MiniBlock...).",
+   "layoutNotes": "Free Mulish body + bold yellow button accent."
+  },
+  {
+   "name": "Jenny Bird",
+   "url": "https://www.jenny-bird.com",
+   "source": "live",
+   "fonts": {
+    "display": "Figtree (Google)",
+    "body": "Figtree",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#119d52",
+    "#000000",
+    "#ffffff"
+   ],
+   "whatMakesItDistinct": "Free Figtree throughout; green announcement bar #119d52 and black popup.",
+   "layoutNotes": "Single free family with strong green promo bar."
+  },
+  {
+   "name": "Gorjana",
+   "url": "https://www.gorjana.com",
+   "source": "live",
+   "fonts": {
+    "display": "Adobe Fonts (Typekit kit org6wyq)",
+    "body": "unverified",
+    "other": [],
+    "verified": false
+   },
+   "palette": [
+    "#7c041b",
+    "#ffffff"
+   ],
+   "whatMakesItDistinct": "Burgundy #7c041b block backgrounds; heading size token 42px desktop / 38px mobile, letterspacing 1px.",
+   "layoutNotes": "Typekit-delivered fonts; family names not exposed in HTML."
+  },
+  {
+   "name": "Mociun",
+   "url": "https://www.mociun.com",
+   "source": "live",
+   "fonts": {
+    "display": "Beausite Slick Light",
+    "body": "Beausite Fit Light",
+    "other": [],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Artisan boutique using two optical variants of a single light family (Beausite Fit / Slick).",
+   "layoutNotes": "Light-weight single family."
+  },
+  {
+   "name": "MVMT (watches)",
+   "url": "https://www.mvmt.com",
+   "source": "live",
+   "fonts": {
+    "display": "Brandon Grotesque (Typekit)",
+    "body": "Brandon Grotesque",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#1a1818",
+    "#333333",
+    "#ffffff"
+   ],
+   "whatMakesItDistinct": "Heading accent font Brandon Grotesque; ink #1a1818.",
+   "layoutNotes": "Watch brand, geometric sans."
+  },
+  {
+   "name": "Loewe",
+   "url": "https://www.loewe.com",
+   "source": "live",
+   "fonts": {
+    "display": "Loewe / Avus",
+    "body": "Avus (Poppins for some)",
+    "other": [],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Luxury house with proprietary Avus family.",
+   "layoutNotes": "Proprietary type; reference for luxury-leather accessories."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "hero",
+   "best sellers grid with metal/size selector",
+   "gift guide",
+   "materials & care",
+   "ring/size guide",
+   "returns/warranty",
+   "reviews"
+  ],
+  "niceToHave": [
+   "stores/piercing studio",
+   "engraving",
+   "stacking builder",
+   "sustainability",
+   "bridal/appointment booking"
+  ],
+  "typicalOrder": [
+   "promo bar",
+   "nav",
+   "hero",
+   "brand statement",
+   "gift persona tiles",
+   "services/stores",
+   "sustainability",
+   "footer"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "gift-by-persona",
+   "name": "Gift tiles by recipient persona",
+   "description": "Four large tiles labelled by personality type (not price) linking to curated gift edits.",
+   "seenOn": [
+    "Mejuri"
+   ]
+  },
+  {
+   "id": "metal-swatch-card",
+   "name": "Card with metal swatches + hover swap",
+   "description": "Product-card shows packshot on soft grey; row of metal swatches (gold/silver/rose); hover swaps to worn image; quick-add asks for size (ring/length).",
+   "seenOn": [
+    "Mejuri"
+   ]
+  },
+  {
+   "id": "warm-grey-scale",
+   "name": "Warm grey token ladder",
+   "description": "Surface tones go #f3f3f3, #ebebe8, #b2b0a1, #79786c, #68675e - warm greys so gold looks richer than on cool grey.",
+   "seenOn": [
+    "Mejuri"
+   ]
+  },
+  {
+   "id": "serif-over-grotesque",
+   "name": "Serif headline + extended grotesque UI",
+   "description": "Fine jewellery: high-contrast serif headline for brand voice, wide grotesque for nav/prices/buttons.",
+   "seenOn": [
+    "Ring Concierge",
+    "Missoma"
+   ]
+  },
+  {
+   "id": "services-strip",
+   "name": "Stores & services strip",
+   "description": "Block after gifting promoting physical stores, piercing studio, events, shown as 3 cards.",
+   "seenOn": [
+    "Mejuri"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "KapraNeue",
+    "body": "KapraNeue",
+    "site": "Mejuri"
+   },
+   {
+    "display": "Ivy Presto",
+    "body": "Helvetica",
+    "site": "Missoma"
+   },
+   {
+    "display": "Ivy Presto Headline",
+    "body": "Aktiv Grotesk Ex",
+    "site": "Ring Concierge"
+   },
+   {
+    "display": "Denton Condensed",
+    "body": "Lucia",
+    "site": "Catbird"
+   },
+   {
+    "display": "Rigatoni",
+    "body": "Mulish",
+    "site": "Ana Luisa"
+   },
+   {
+    "display": "Figtree",
+    "body": "Figtree",
+    "site": "Jenny Bird"
+   },
+   {
+    "display": "Beausite Slick",
+    "body": "Beausite Fit",
+    "site": "Mociun"
+   },
+   {
+    "display": "Brandon Grotesque",
+    "body": "Brandon Grotesque",
+    "site": "MVMT"
+   }
+  ],
+  "trends": [
+   "High-contrast serif headline + neutral grotesque for fine jewellery",
+   "Condensed display for playful independents (Catbird)",
+   "Light weights for boutique feel",
+   "Warm greys instead of pure greys"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Gloock",
+    "body": "Albert Sans",
+    "source": "google",
+    "why": "High-contrast display serif in Ivy Presto spirit",
+    "personality": [
+     "refined",
+     "fine jewellery"
+    ]
+   },
+   {
+    "display": "Fraunces",
+    "body": "Figtree",
+    "source": "google",
+    "why": "Figtree is a verified live choice (Jenny Bird); Fraunces gives character",
+    "personality": [
+     "warm",
+     "accessible"
+    ]
+   },
+   {
+    "display": "Boska",
+    "body": "Switzer",
+    "source": "fontshare",
+    "why": "Free Fontshare serif + grotesque",
+    "personality": [
+     "editorial",
+     "modern"
+    ]
+   },
+   {
+    "display": "Big Shoulders Display",
+    "body": "Mulish",
+    "source": "google",
+    "why": "Condensed display like Catbird, with Mulish (verified on Ana Luisa)",
+    "personality": [
+     "playful",
+     "independent"
+    ]
+   },
+   {
+    "display": "Syne",
+    "body": "Hanken Grotesk",
+    "source": "google",
+    "why": "Wide display for modern watch/accessory brands",
+    "personality": [
+     "contemporary",
+     "tech"
+    ]
+   }
+  ],
+  "avoid": [
+   "Gold gradient text",
+   "Script wedding fonts for UI",
+   "Cormorant Garamond default"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Mejuri",
+    "colors": [
+     "#ffffff",
+     "#f3f3f3",
+     "#ebebe8",
+     "#b2b0a1",
+     "#79786c",
+     "#68675e",
+     "#000000"
+    ],
+    "mood": "warm stone greys"
+   },
+   {
+    "site": "Ana Luisa",
+    "colors": [
+     "#000000",
+     "#ffe853",
+     "#ffffff"
+    ],
+    "mood": "black with bright yellow button"
+   },
+   {
+    "site": "Missoma",
+    "colors": [
+     "#951d12",
+     "#ffffff",
+     "#000000"
+    ],
+    "mood": "deep red accent"
+   },
+   {
+    "site": "Jenny Bird",
+    "colors": [
+     "#119d52",
+     "#000000",
+     "#ffffff"
+    ],
+    "mood": "green promo"
+   }
+  ],
+  "principles": [
+   "Neutral backgrounds so metal and stone colour pops",
+   "Warm greys over cool greys",
+   "One accent for promos, not the whole theme"
+  ],
+  "avoid": [
+   "Gold #d4af37 as page accent everywhere",
+   "Black + gold luxury cliché on every site",
+   "Pastel gradient hero"
+  ]
+ },
+ "imagery": [
+  "Macro packshot on soft grey/stone background",
+  "On-body close crops (ear, wrist, neck)",
+  "Stacked/layered styling shots",
+  "Ring-on-hand for scale",
+  "Video clips of sparkle/movement"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "Pausable hero (Mejuri exposes a pause control)",
+   "Hover swap packshot to worn image",
+   "Cart drawer",
+   "Metal swatch crossfade"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "everyday-wear confident",
+   "gift-giver empathetic",
+   "fine-jewellery calm"
+  ],
+  "patterns": [
+   "Brand statement as one-line mission",
+   "Gifting by personality type",
+   "Materials listed as facts (14k solid gold, vermeil)"
+  ],
+  "avoid": [
+   "Vague 'timeless elegance' claims",
+   "Unsupported ethical claims"
+  ]
+ },
+ "components": [
+  "Metal swatches",
+  "Ring size selector with size-guide modal",
+  "Engraving input",
+  "Stack/bundle builder",
+  "Gift note/wrap option",
+  "Wishlist heart",
+  "Appointment/stores finder",
+  "Materials & care accordion"
+ ],
+ "cliches": [
+  "Cormorant Garamond + Manrope/Inter pairing as the default 'premium' signal",
+  "Hero with centred serif headline over a blurred gradient and two buttons",
+  "Identical 4-column card grid with rounded-xl shadowed cards, no price/variant logic",
+  "Fake star ratings and invented testimonials",
+  "Beige + gold palette applied to every brand regardless of category",
+  "Gold gradients",
+  "Diamond-sparkle particle animations"
+ ],
+ "conversion": [
+  "Gift guides by persona and price",
+  "Size guidance and free returns",
+  "Close-up detail and on-body photos",
+  "Materials transparency",
+  "Stores/appointments for high-ticket"
+ ],
+ "sources": [
+  "https://www.mejuri.com",
+  "https://www.missoma.com",
+  "https://ringconcierge.com",
+  "https://catbirdnyc.com",
+  "https://vrai.com",
+  "https://analuisa.com",
+  "https://www.jenny-bird.com",
+  "https://www.gorjana.com",
+  "https://www.mociun.com",
+  "https://www.mvmt.com",
+  "https://www.loewe.com"
+ ]
+}

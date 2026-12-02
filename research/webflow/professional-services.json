@@ -1,0 +1,493 @@
+{
+  "category": "professional-services",
+  "sourcePage": "https://webflow.com/templates/category/professional-services-websites",
+  "templates": [
+    {
+      "name": "Statute",
+      "templateUrl": "https://webflow.com/templates/html/statute-law-firm-website-template",
+      "previewUrl": "https://statute-template.webflow.io",
+      "designer": "Riffmax",
+      "mood": "institutional, architectural, green, caps-heavy",
+      "theme": "light",
+      "typography": {
+        "families": [
+          { "family": "Raleway", "source": "custom", "role": "display", "weights": [500, 600, 700] },
+          { "family": "Frank Ruhl Libre", "source": "custom", "role": "body", "weights": [300, 400, 500, 600, 700, 900] }
+        ],
+        "roles": {
+          "h1": { "family": "Raleway", "size": "64px (.heading-huge)", "weight": 700, "lineHeight": "100%", "tracking": "-1px", "case": "upper", "style": "normal" },
+          "h2": { "family": "Raleway", "size": "56px base; section titles use .heading-medium 32px", "weight": 700, "lineHeight": "110%", "tracking": "-1px (base) / 0 (.heading-medium)", "case": "upper (base h2) / as typed (.heading-medium)", "style": "normal" },
+          "h3": { "family": "Raleway", "size": "24px (.heading-small) / 20px (.heading-tiny) for card titles", "weight": 600, "lineHeight": "120% / 140%", "tracking": "0", "case": "none", "style": "normal" },
+          "eyebrow": { "family": "Frank Ruhl Libre", "size": "18px (.text-regular.is-white-60)", "weight": 400, "lineHeight": "160%", "case": "none", "style": "normal", "color": "rgba(255,255,255,.6)" },
+          "body": { "family": "Frank Ruhl Libre", "size": "18px", "weight": 400, "lineHeight": "160%", "color": "#222" },
+          "bodyLarge": { "family": "Raleway", "size": "48px (.text-xlarge statement paragraph)", "weight": 500, "lineHeight": "120%", "tracking": "-1px" },
+          "nav": { "family": "Raleway", "size": "40px (full-screen overlay menu .menu-link, white on #005e41)", "weight": 500, "lineHeight": "120%", "tracking": "-1px" },
+          "button": { "family": "Raleway", "size": "12px", "weight": 600, "lineHeight": "100%", "case": "upper", "note": "min-height 64px, min-width 176px, padding 8px 32px, square corners" },
+          "caption": { "family": "Raleway", "size": "12px (.uppercase labels like 'call us', 'about us →')", "weight": 600, "lineHeight": "100%", "case": "upper" },
+          "bigNumber": { "family": "Raleway", "size": "128px (.text-huge, used for CTA word 'Need Help?')", "weight": 600, "lineHeight": "100%", "tracking": "-6px", "color": "#005e41", "note": "mix-blend-mode multiply, shifted left -6.66% so it hangs off the container" }
+        },
+        "scaleRatio": "h1/body 3.6x; statement 2.7x body; CTA display word 7x body",
+        "headlines": [
+          { "where": "hero", "words": 4, "lines": 3, "case": "typed lowercase, rendered ALL CAPS via CSS, ends with a full stop", "emphasis": "none", "example": "labor and employment specialists." },
+          { "where": "section (statement)", "words": 30, "lines": 4, "case": "sentence", "emphasis": "colour-dimming: key nouns stay #222, connective phrases wrapped in spans at rgba(34,34,34,.2)", "example": "You need a trusted partner" },
+          { "where": "section", "words": 1, "lines": 1, "case": "lowercase single word", "emphasis": "none", "example": "locations" },
+          { "where": "cta", "words": 2, "lines": 1, "case": "title", "emphasis": "pure scale: 128px vs 48px sub-statement", "example": "Need Help?" }
+        ],
+        "hierarchyDevices": [
+          "Serif body + sans display inverted from the usual (serif is the reading face, geometric-ish sans carries all headings)",
+          "Dim-the-filler statement paragraph: one 48px paragraph where 70% of words are 20% opacity grey and only nouns are full ink",
+          "Huge scale jump in CTA: 128px word with -6px tracking breaking the container edge",
+          "Section titles are tiny 32px single lowercase words, so the content blocks below carry the weight",
+          "12px uppercase Raleway labels with → arrows instead of buttons inside cards",
+          "Colour as level: h3 in #005e41 green vs body #222"
+        ],
+        "notes": "Fonts self-hosted via @font-face (Google families uploaded). No italic used anywhere in headings."
+      },
+      "color": {
+        "tokens": [
+          { "hex": "#F2F7F5 (rgba(0,94,65,.05) on white)", "role": "bg", "share": "~55%" },
+          { "hex": "#005E41", "role": "surface/brand (hero panel, menu overlay, green headings, CTA gradient end)", "share": "~20%" },
+          { "hex": "#FFFFFF", "role": "surface (nav, footer)", "share": "~10%" },
+          { "hex": "#222222", "role": "text", "share": "~8%" },
+          { "hex": "rgba(0,94,65,.1)", "role": "card tint level 2", "share": "~4%" },
+          { "hex": "#00AC5A", "role": "accent (buttons, CTA gradient)", "share": "~3%" },
+          { "hex": "rgba(34,34,34,.1)", "role": "border", "share": "hairlines" }
+        ],
+        "hueCount": 1,
+        "accentUsage": "Single green hue in two values: deep #005e41 for surfaces/heads and bright #00ac5a only for primary buttons and the CTA gradient. Cards differ only by green tint opacity (5% vs 10%) and button rows by black 5%/10%.",
+        "sectionBackgrounds": "Whole page sits on a 5% green tint; hero left half solid deep green; CTA band is linear-gradient(#fff 12%, #00ac5a 12%, #005e41) so the giant word sits across a hard white/green edge.",
+        "imageryRole": "One full-bleed photo filling the right half of the 100vh hero; no other imagery on home. Colour comes from the green system, not photos.",
+        "notes": "Monochrome-plus-opacity system: every surface is the same green at different alpha."
+      },
+      "layout": {
+        "sections": [
+          "nav: fixed bar, white, bottom hairline rgba(34,34,34,.1); menu opens as full-screen #005e41 overlay with 40px links",
+          "hero: 100vh (max 1120px) split; left 50% solid #005e41 panel with padding 10%, vertically centred: 18px white-60 eyebrow, 64px caps h1 (max-width 436px), square green 64px-tall button; right 50% cover photo",
+          "statement: container-small (10% side padding), single 48px paragraph max-width 820px with dimmed filler words",
+          "locations: 32px lowercase title, 3 columns gap 2px; each card = h3 address + two stacked full-width 80px tinted button rows ('call us', 'email us')",
+          "discover: 6-column grid of tinted cards, 2px gaps, min-height 288px, padding 48px 32px, title top / caps arrow label bottom (space-between)",
+          "cta: 128px 'Need Help?' bleeding left over white→green gradient, 48px white sub-statement, translucent outlined button",
+          "footer: white, border-top hairline, 96px padding, office columns (city + T/F phone lines), bottom bar 80px with hairline"
+        ],
+        "grid": "max-width 1728px, side padding 3.33% (container) or 10% (container-small); card grids use 2px gutters",
+        "radius": "0",
+        "borders": "1px rgba(34,34,34,.1) hairlines on nav and footer only; cards separated by 2px gaps, not borders",
+        "spacing": "spacer divs 96px / 192px / 240px between sections; footer 96px top/bottom",
+        "cards": "Flat tinted rectangles (green 5% or 10%), no shadow, no radius, 2px gaps forming a tiled mosaic",
+        "nav": "Logo + hamburger; full-screen green overlay menu with 40px stacked links",
+        "footer": "Light, hairline-ruled, office directory with phone/fax lines, tiny 12px legal row",
+        "imagery": "Single editorial photo in hero half; inner pages swap a hero-image class per page"
+      },
+      "distinctive": [
+        "Statement paragraph that greys out filler words to 20% so the sentence reads as a headline of nouns",
+        "Lowercase source copy forced to CAPS and ending with a period in the hero",
+        "Mosaic of tinted tiles with 2px gaps instead of bordered/shadowed cards",
+        "Full-width 80px 'button rows' stacked under each location card",
+        "128px CTA word with -6px tracking deliberately hanging off the left edge with multiply blend",
+        "Serif body copy under sans display — reversed from the default AI pairing"
+      ],
+      "templateyBits": [
+        "Split hero half-colour/half-photo is a common law-firm trope",
+        "Hamburger-only navigation on desktop hides content"
+      ]
+    },
+    {
+      "name": "Avvocati",
+      "templateUrl": "https://webflow.com/templates/html/avvocati-law-firm-website-template",
+      "previewUrl": "https://avvocati.webflow.io",
+      "designer": "Men at Code",
+      "mood": "light, red-and-ink, geometric, editorial",
+      "theme": "light",
+      "typography": {
+        "families": [
+          { "family": "Archivo", "source": "google", "role": "display", "weights": [300, 400, 500, 600, 700] }
+        ],
+        "roles": {
+          "h1": { "family": "Archivo", "size": "3.8em (~61px)", "weight": 300, "lineHeight": "1.3em", "tracking": "normal", "case": "none (Title Case copy)", "style": "normal", "color": "#c81816" },
+          "h2": { "family": "Archivo", "size": "2.2em (~35px)", "weight": 300, "lineHeight": "1.3em", "case": "none", "style": "italic", "color": "#797779", "note": "whole h2 line is italic grey, used as the hero sub-headline — italic is a role, not an accent word" },
+          "h3": { "family": "Archivo", "size": "2em (section titles .heading 2.1em)", "weight": 700, "lineHeight": "1.3em", "color": "#292529" },
+          "eyebrow": { "family": "Archivo", "size": ".9em (.role team labels)", "weight": 600, "case": "upper", "color": "#c81816" },
+          "body": { "family": "Archivo", "size": "1em (16px)", "weight": 400, "lineHeight": "1.5em", "color": "#000 on p / #292529 base" },
+          "bodyLarge": { "family": "Archivo", "size": "1.8em (.subtitle)", "weight": 300, "lineHeight": "1.4em", "color": "#797779" },
+          "nav": { "family": "Archivo", "size": "1em", "weight": 400, "note": "padding 20px, hover translateY(-3px)" },
+          "button": { "family": "Archivo", "size": "1em", "weight": 400, "note": "solid #c81816, padding 12px 20px, square; secondary = 1px red outline" },
+          "caption": { "family": "Archivo", "size": "1em", "weight": 400, "color": "#797779", "note": "blog date rotated 90deg beside card" },
+          "bigNumber": { "family": "Archivo", "size": "3em (.number on values page)", "weight": 500, "lineHeight": "1.4em", "color": "#c81816" }
+        },
+        "scaleRatio": "h1/body 3.8x; section h3 2x; subtitle 1.8x",
+        "headlines": [
+          { "where": "hero", "words": 8, "lines": 2, "case": "Title Case, comma, forced <br> line break", "emphasis": "none inside the line; the entire h1 is light-weight red", "example": "Fighting for Justice," },
+          { "where": "hero sub", "words": 5, "lines": 1, "case": "Title Case", "emphasis": "whole line italic light grey", "example": "Trusted Legal Counsel in" },
+          { "where": "section", "words": 3, "lines": 1, "case": "sentence", "emphasis": "bold 700 dark title stacked over a 1.8em light 300 grey subtitle", "example": "Meet our team" }
+        ],
+        "hierarchyDevices": [
+          "Weight inversion: the biggest text (h1) is the lightest (300) and coloured; smaller section titles are 700 ink",
+          "Two-part section headers: short bold label + long light grey subtitle of near-equal size",
+          "Colour as level: red for h1, role labels and numbers; grey for subtitles; ink for titles",
+          "Single family, all hierarchy from weight 300/600/700 and colour",
+          "Rotated (90deg) date labels on blog cards"
+        ],
+        "notes": "Uses em units off a 16px root. One typeface for everything."
+      },
+      "color": {
+        "tokens": [
+          { "hex": "#FAFAFA", "role": "bg", "share": "~45%" },
+          { "hex": "#FFFFFF", "role": "surface (section-white, nav, footer-info)", "share": "~35%" },
+          { "hex": "#292529", "role": "text / card borders", "share": "~8%" },
+          { "hex": "#C81816", "role": "accent (h1, buttons, red boxes, full red CTA band)", "share": "~8%" },
+          { "hex": "#797779", "role": "muted (subtitles, h2, dates)", "share": "~3%" },
+          { "hex": "#9D1412", "role": "accent hover", "share": "<1%" },
+          { "hex": "#FFEAEA / #F7EEEE", "role": "accent tint (labels, secondary hover)", "share": "<1%" }
+        ],
+        "hueCount": 1,
+        "accentUsage": "Red is used loudly but geometrically: as solid squares (15vh/10vh/7vh 'red-box' blocks) pinned to image corners, as the h1 colour, as one full-bleed red CTA section (15vh padding), and as a screen-blend overlay on photos.",
+        "sectionBackgrounds": "Alternates #fafafa and #fff; one full red band (section-red) near the end.",
+        "imageryRole": "Team photos fully desaturated (filter saturate(0%)); some images get a red screen-blend overlay at 69% opacity — imagery is turned into the brand red rather than carrying its own colour.",
+        "notes": "Off-black #292529 has a slight purple cast, avoiding pure #000 except on paragraph text."
+      },
+      "layout": {
+        "sections": [
+          "nav: white bar, min-height 5rem, padding 0 2.5rem, logo left, links + red button right",
+          "hero: 6-column grid; image spans cols 1–3 (100vh, object-position bottom), text block spans cols 3–7 overlapping the image edge; padding-left 100px; h1 red light, h2 italic grey, paragraph 500px wide aligned right; 25vw×15vh #fafafa shape cut into image bottom-right; 'Discover more' circular text + arrow (20vh) at bottom",
+          "intro + team: 8-col grid; left fixed 40vw column with light subtitle statement and button; 6 team cards 60vh tall with 1px #292529 border, greyscale photo 35vh, red caps role, 1.4em name",
+          "practices: 4-col grid, padding 0 5vw, 1px ink-bordered tiles 20vw wide with 15vh line icons and centred title + description; last tile is solid red 'Discover More'",
+          "cta: centred 600px stack 'Request a Case Evaluation' in red with outline button",
+          "insights: blog cards 40vh square with rotated date and red arrow square",
+          "footer: 3-col grid gap 100px, padding 10vh 5vw 20vh; bottom info bar white"
+        ],
+        "grid": "CSS grid 6 or 8 equal columns, full-bleed with vw/vh-based padding (5vw)",
+        "radius": "0 (only 5px on tiny tag labels)",
+        "borders": "1px #292529 full borders on team and practice cards; underline-only form fields (1px, 2px red on focus)",
+        "spacing": "sections padding 10vh top/bottom; red section 15vh; grids margin 100px",
+        "cards": "Outlined rectangles, 1px dark border, no fill/shadow, centred content",
+        "nav": "Light horizontal bar with lift-on-hover links",
+        "footer": "Light, 3 columns, generous 20vh bottom padding",
+        "imagery": "Greyscale portraits; stock still-life in hero; red square blocks layered on image corners"
+      },
+      "distinctive": [
+        "Hero headline in light 300 weight and brand red rather than heavy black",
+        "Solid red squares sized in vh used as compositional punctuation on image corners",
+        "Text column overlaps the hero photo across a shared grid column",
+        "Desaturated team photos + red screen-blend overlays make photos part of the palette",
+        "Blog dates rotated 90° along the card edge"
+      ],
+      "templateyBits": [
+        "Practice-area icon grid with centred title + 1-line description",
+        "Title Case hero slogan with a comma ('X, One Y at a Time') is a stock law-firm formula"
+      ]
+    },
+    {
+      "name": "Insurancer",
+      "templateUrl": "https://webflow.com/templates/html/insurancer-website-template",
+      "previewUrl": "https://insurancer-wbs.webflow.io",
+      "designer": "Webestica",
+      "mood": "friendly fintech bento, green and lime",
+      "theme": "light",
+      "typography": {
+        "families": [
+          { "family": "Lora", "source": "google", "role": "display", "weights": [400, 500, 600] },
+          { "family": "Geist", "source": "custom", "role": "body", "weights": [400, 500] }
+        ],
+        "roles": {
+          "h1": { "family": "Lora", "size": "44px (.hero-title-left; base h1 52px; inner heroes 60px)", "weight": 500, "lineHeight": "1.2em", "tracking": "normal", "case": "none (sentence case)", "style": "normal", "color": "#131716" },
+          "h2": { "family": "Lora", "size": "42px", "weight": 500, "lineHeight": "1.2em", "case": "none" },
+          "h3": { "family": "Lora", "size": "36px base; card titles 24px (.insurance-title)", "weight": 500, "lineHeight": "1.3em" },
+          "eyebrow": {},
+          "body": { "family": "Geist", "size": "16px", "weight": 500, "lineHeight": "1.6em", "color": "#4b4e4d" },
+          "bodyLarge": { "family": "Geist", "size": "20px (.text-lead)", "weight": 500, "lineHeight": "1.5em" },
+          "nav": { "family": "Geist", "size": "18px", "weight": 500, "note": "padding 5px 15px inside a white 7px-radius bar" },
+          "button": { "family": "Geist", "size": "16px", "weight": 500, "lineHeight": "1.4em", "note": "pill radius 50px, padding 14px 34px" },
+          "caption": { "family": "Geist", "size": "14px (.text-small)", "weight": 500, "lineHeight": "1.4em" },
+          "bigNumber": { "family": "Lora", "size": "34px (.hero-counter-title) / 48px (.hero-counter-title-lg)", "weight": 500, "lineHeight": "1em", "note": "unit or digits coloured #086047 via span" }
+        },
+        "scaleRatio": "h1/body 2.75x (hero) — deliberately modest",
+        "headlines": [
+          { "where": "hero", "words": 6, "lines": 2, "case": "sentence", "emphasis": "last word wrapped in an unstyled span (no visible change)", "example": "Protect your future with" },
+          { "where": "section", "words": 3, "lines": 1, "case": "sentence", "emphasis": "none", "example": "Comprehensive insurance solutions" },
+          { "where": "section", "words": 7, "lines": 2, "case": "sentence, question mark", "emphasis": "none; sticky left column", "example": "Why choose us for" },
+          { "where": "cta", "words": 4, "lines": 1, "case": "sentence, question", "emphasis": "colour word: one noun in lime #c9f493 on deep green", "example": "Ready to secure your" }
+        ],
+        "hierarchyDevices": [
+          "Serif display at medium 500 weight, never bold — calm authority from the face, not weight",
+          "Small headline (44px) inside a white card; hierarchy built by card containment rather than size",
+          "Stats set in the display serif with only the % / + or digits in brand green",
+          "Text-mark utility: lime highlight background (#c9f493) behind words instead of italics",
+          "Body is weight 500 grey #4b4e4d so headings in near-black #131716 separate by colour"
+        ],
+        "notes": "Has a .text-italic utility but the home page never uses it."
+      },
+      "color": {
+        "tokens": [
+          { "hex": "#F2F4F4", "role": "bg", "share": "~50%" },
+          { "hex": "#FFFFFF", "role": "surface (cards, nav bar)", "share": "~28%" },
+          { "hex": "#131716", "role": "text / headings / black button", "share": "~6%" },
+          { "hex": "#4B4E4D", "role": "muted body", "share": "~5%" },
+          { "hex": "#086047", "role": "primary (buttons, CTA panel, footer form panel)", "share": "~6%" },
+          { "hex": "#207059", "role": "primary hover / inputs on green", "share": "~1%" },
+          { "hex": "#C9F493", "role": "accent lime (bento card, card hover fill, highlighted CTA word)", "share": "~3%" },
+          { "hex": "#B4C8FF", "role": "secondary accent periwinkle (bento card, button hover)", "share": "~2%" },
+          { "hex": "#E6E6E6", "role": "border", "share": "hairlines" }
+        ],
+        "hueCount": 3,
+        "accentUsage": "Deep green carries primary actions; lime and periwinkle appear only as two bento tiles in the hero and as hover fills — pastel accents are surfaces, never text.",
+        "sectionBackgrounds": "All sections on cool grey #f2f4f4; contrast comes from white cards floating on it and one deep-green CTA/footer panel.",
+        "imageryRole": "Photos in rounded 7px tiles inside the bento; colour mostly from flat lime/periwinkle tiles.",
+        "notes": "Cool grey bg instead of beige — avoids the warm-cream default."
+      },
+      "layout": {
+        "sections": [
+          "nav: transparent wrapper, padding 30px; inner white 7px-radius bar with 3-col grid (links | logo centre | contact button)",
+          "hero: grid .9fr/1fr gap 30px; left white card (padding 30px): h1 44px, paragraph, pill buttons, 2 stat counters pinned to bottom; right 2×2 bento: photo, periwinkle 'download app' tile, lime reviews tile with avatar stack and 48px '200+'",
+          "insurance types: centred title (70% width), 3 image cards with 1px #e6e6e6 border, hover turns lime",
+          "about/why: sticky left title column + right stack of white feature rows (padding 40px, icon + title + text)",
+          "testimonials: slider",
+          "cta: deep green split panel with lime-coloured word",
+          "faqs: centred title, accordion",
+          "footer: 2-col grid 1fr/.5fr: white link card + deep-green newsletter card; copyright row with hairline"
+        ],
+        "grid": "max-width 1680px (container) / 1320 / 1020, 30px side padding, 30px gutters",
+        "radius": "7px cards, 50px pill buttons, 50% avatars",
+        "borders": "1px #e6e6e6 on insurance cards; hairline above copyright",
+        "spacing": "section padding 100px top/bottom",
+        "cards": "White 7px-radius panels on grey, no shadow; bento arrangement in hero",
+        "nav": "Floating white rounded bar with centred logo",
+        "footer": "Two side-by-side rounded panels (white + green)",
+        "imagery": "Lifestyle photos cropped into rounded tiles"
+      },
+      "distinctive": [
+        "Hero is a bento of tiles with two pastel colours that never appear as text",
+        "Lora serif at 500 weight for all headings, small sizes — gentle not grand",
+        "Stats where only the unit glyph is green ('99%' with green %)",
+        "Cool grey canvas + white cards instead of warm beige",
+        "Footer split into two rounded cards"
+      ],
+      "templateyBits": [
+        "Bento hero with avatar stack + '200+' reviews tile is a 2024 SaaS cliché",
+        "CTA uses the one-coloured-word trick",
+        "Generic 4-up 'why choose us' feature list"
+      ]
+    },
+    {
+      "name": "Amplus",
+      "templateUrl": "https://webflow.com/templates/html/amplus-website-template",
+      "previewUrl": "https://amplus-wbs.webflow.io",
+      "designer": "Webestica",
+      "mood": "warm, precise, consultancy dashboard",
+      "theme": "mixed",
+      "typography": {
+        "families": [
+          { "family": "Montserrat", "source": "google", "role": "display", "weights": [500, 600] }
+        ],
+        "roles": {
+          "h1": { "family": "Montserrat", "size": "2.875rem (46px)", "weight": 500, "lineHeight": "1.1em", "tracking": "normal", "case": "none (sentence)", "style": "normal", "color": "#262322" },
+          "h2": { "family": "Montserrat", "size": "2.5rem (40px)", "weight": 500, "lineHeight": "1.2em" },
+          "h3": { "family": "Montserrat", "size": "2rem (32px)", "weight": 500, "lineHeight": "1.2em" },
+          "eyebrow": { "family": "Montserrat", "size": ".875rem (.advantage-section-title)", "weight": 500, "case": "none", "note": "small centred plain label, not caps" },
+          "body": { "family": "Montserrat", "size": "1rem", "weight": 500, "lineHeight": "1.5em", "color": "#59524f" },
+          "bodyLarge": {},
+          "nav": { "family": "Montserrat", "size": "1rem", "weight": 500, "lineHeight": "1.3em", "note": "margin .625rem 1.25rem" },
+          "button": { "family": "Montserrat", "size": "1rem", "weight": 500, "lineHeight": "1.2em", "note": "radius .625rem (10px), padding .9375rem 1.25rem" },
+          "caption": { "family": "Montserrat", "size": ".625rem (case-study category chip) / .875rem chips", "weight": 500 },
+          "bigNumber": { "family": "Montserrat", "size": "1.75rem h4 (.statistics-number, orange) / h4 size for hero overlay counter", "weight": 600, "lineHeight": "1.1em", "color": "#f55107" }
+        },
+        "scaleRatio": "h1/body 2.9x — compressed scale; h1 to h6 steps 46/40/32/28/24/20px",
+        "headlines": [
+          { "where": "hero", "words": 8, "lines": 2, "case": "sentence", "emphasis": "none", "example": "Built for leaders who" },
+          { "where": "section", "words": 8, "lines": 2, "case": "sentence", "emphasis": "none; centred, max-width 80%", "example": "Your ally in smarter" },
+          { "where": "section", "words": 9, "lines": 2, "case": "sentence", "emphasis": "none", "example": "Solving your business problems" },
+          { "where": "section label", "words": 3, "lines": 1, "case": "sentence", "emphasis": "small 14px label above a chip cloud", "example": "Problems you're facing" }
+        ],
+        "hierarchyDevices": [
+          "Tight 6-step scale (46→20px) all at weight 500: hierarchy from placement and containers, not size",
+          "Headings dark #262322 vs body warm grey #59524f",
+          "Orange reserved for numbers (stats) — numerals become the loudest typographic element",
+          "Chip clouds (.advantage-info-title 14px on #f4f2e8 pills) list services instead of headings",
+          "1px vertical dividers between stats (grid 1fr 1px 1fr 1px 1fr)",
+          "Left-border 1px rule on 'why choose' items in a dark panel"
+        ],
+        "notes": "Single family Montserrat at medium weight throughout; no italic, no caps."
+      },
+      "color": {
+        "tokens": [
+          { "hex": "#F4F2E8", "role": "bg", "share": "~50%" },
+          { "hex": "#FFFFFB", "role": "surface (cards, chips)", "share": "~15%" },
+          { "hex": "#E8E4D6", "role": "surface-2 (counter strip, CTA, tabs)", "share": "~8%" },
+          { "hex": "#262322", "role": "headings / dark panels (why-choose, CTA)", "share": "~15%" },
+          { "hex": "#59524F", "role": "body text", "share": "~4%" },
+          { "hex": "#F55107", "role": "accent (primary button, stat numbers, service hover border)", "share": "~2%" },
+          { "hex": "#FEEA9D", "role": "secondary accent (active tab)", "share": "~1%" },
+          { "hex": "#DAD8D0", "role": "border", "share": "hairlines" },
+          { "hex": "#A29691", "role": "muted", "share": "<1%" }
+        ],
+        "hueCount": 2,
+        "accentUsage": "Orange is tiny: primary button, three stat numbers, hover border. Butter yellow only on the selected tab.",
+        "sectionBackgrounds": "Cream page; dark #262322 rounded panels inset as whole sections (why-choose, industries tab bar, CTA) — dark blocks float inside the cream rather than full-bleed bands.",
+        "imageryRole": "Warm-toned business photography in 10px-radius frames; small 160×90 thumbnails in case-study rows.",
+        "notes": "All neutrals are warm (red-brown undertone), including the 'black' #151413."
+      },
+      "layout": {
+        "sections": [
+          "nav: transparent, padding 1.875rem, 3.125rem tall",
+          "hero: grid 1fr/.75fr — h1 left, description + button right on the same baseline row; below, image grid 1fr/.75fr (left image with overlaid counter chip + case-study link card bottom; right image); then #e8e4d6 counter strip with icon + text items",
+          "about: centred 80% title, 3 benefit items",
+          "why choose: dark #262322 rounded panel, padding 3.125rem, 3-col items with 1px left rules, gap 80px",
+          "advantage: 'Problems you're facing' 4 small icon tiles → decorative connector lines → 'Out-of-the-box solutions' chip cloud",
+          "services: 4-col bordered cards (1px #dad8d0, radius 10px, gap 80px between title and footer of card), orange border on hover",
+          "industries: dark tab bar overlapping a cream panel (margin-top -130px)",
+          "statistics: centred title, 3 stats with 1px vertical dividers and small 120×100 images",
+          "cta, case studies, how we work, testimonials"
+        ],
+        "grid": "max-width 1500px (1260 / 980 variants), side padding 1.875rem, 10px gutters in hero",
+        "radius": "10px (lg) panels/images, 5px (md), 3px (sm) chips",
+        "borders": "1px #dad8d0 card borders; 1px vertical stat dividers; 1px left rules on list items",
+        "spacing": "section padding 8.125rem (130px)",
+        "cards": "Bordered cream cards with large internal gap so title sits top and link bottom; chips as pills",
+        "nav": "Minimal transparent bar",
+        "footer": "Light, grid",
+        "imagery": "Business photography in 10px-rounded frames, often with small UI chips overlaid"
+      },
+      "distinctive": [
+        "Hero headline is small (46px) and shares a row with the paragraph — the image grid is the hero",
+        "Problem→solution diagram made of tiles, hairline connectors and chip cloud",
+        "Dark sections are inset rounded panels inside the cream page",
+        "Stats separated by 1px vertical rules, numbers in the only accent colour",
+        "Very large gaps inside cards (80–190px) separating title from footer"
+      ],
+      "templateyBits": [
+        "Montserrat everywhere",
+        "Counter strip with icons ('10+ years', 'Certified experts')",
+        "Orange-on-cream is a frequent AI palette"
+      ]
+    },
+    {
+      "name": "Hairflow",
+      "templateUrl": "https://webflow.com/templates/html/hairflow-barber-website-template-a949c",
+      "previewUrl": "https://hairflow.webflow.io",
+      "designer": "Vik Studio",
+      "mood": "warm clinic, gold and charcoal, square",
+      "theme": "light",
+      "typography": {
+        "families": [
+          { "family": "Metropolis", "source": "custom", "role": "display", "weights": [400, 500, 600] },
+          { "family": "Hind", "source": "google", "role": "body", "weights": [400] }
+        ],
+        "roles": {
+          "h1": { "family": "Metropolis", "size": "62px (54px ≤991)", "weight": 600, "lineHeight": "1.2em", "tracking": "normal", "case": "none (sentence, one mid-line capital)", "style": "normal", "color": "#272727" },
+          "h2": { "family": "Metropolis", "size": "36.5px", "weight": 600, "lineHeight": "1.4em" },
+          "h3": { "family": "Metropolis", "size": "23px", "weight": 600, "lineHeight": "1.5em" },
+          "eyebrow": { "family": "Metropolis", "size": "19px (.h4 used above h1)", "weight": 600, "lineHeight": "1.7em", "case": "none" },
+          "body": { "family": "Hind", "size": "16px (.p2) / 18px (.p1)", "weight": 400, "lineHeight": "28px / 34px", "color": "#595959" },
+          "bodyLarge": { "family": "Hind", "size": "18px", "weight": 400, "lineHeight": "34px" },
+          "nav": { "family": "Metropolis", "size": "15px", "weight": 500, "lineHeight": "24px", "color": "#272727" },
+          "button": { "family": "Metropolis", "size": "14–15px", "weight": 500, "note": "fixed 215×52px blocks, square corners, gold #dfa245 or charcoal #272727" },
+          "caption": { "family": "Metropolis", "size": "15px (.h6 tab / anchor labels)", "weight": 600, "lineHeight": "1.6em" },
+          "bigNumber": { "family": "Metropolis", "size": "19px (.h4 stat titles in hero blocks)", "weight": 600, "note": "stats are small semibold lines, not giant numerals" }
+        },
+        "scaleRatio": "h1/body 3.9x; utility classes .h1–.h6 decoupled from tag (h3–h6 tags reuse .h2 class)",
+        "headlines": [
+          { "where": "hero", "words": 7, "lines": 2, "case": "sentence with a capital mid-line, ends with period", "emphasis": "none", "example": "Life isn't perfect but" },
+          { "where": "hero eyebrow", "words": 7, "lines": 1, "case": "Title, starts with '#1'", "emphasis": "numeral-led claim", "example": "#1 Ranked Hair Clinic" },
+          { "where": "section", "words": 3, "lines": 1, "case": "sentence", "emphasis": "none", "example": "Our treatment options" },
+          { "where": "section", "words": 5, "lines": 1, "case": "sentence, numeral inside", "emphasis": "numeral as hook", "example": "95% Proven results!" }
+        ],
+        "hierarchyDevices": [
+          "Visual class decoupled from semantic tag: every section title is .h2 36.5px regardless of h2/h3/h4/h5/h6",
+          "Hero contains an index: 6 treatment anchor links in 2 columns, 15px semibold, each with a 1px bottom rule",
+          "Numeral-led eyebrows and stat lines ('#1', '8.4 M+', '95%')",
+          "Contrast between geometric sans display and humanist Hind body at generous 34px leading",
+          "Gold fill states (active tab, buttons, 2px gold underline on experience badge)"
+        ],
+        "notes": "Metropolis self-hosted; no italics, no caps anywhere."
+      },
+      "color": {
+        "tokens": [
+          { "hex": "#FAF3E8", "role": "bg (hero, treatments, results, contact)", "share": "~45%" },
+          { "hex": "#FFFCF8 / #FFFCF9", "role": "bg alt (about, team)", "share": "~20%" },
+          { "hex": "#FFFFFF", "role": "surface (stat blocks, tabs, form)", "share": "~8%" },
+          { "hex": "#DFA245", "role": "accent gold (buttons, active tab, two full-bleed bands: steps + testimonials)", "share": "~15%" },
+          { "hex": "#272727", "role": "text / top utility bar / secondary button", "share": "~5%" },
+          { "hex": "#595959", "role": "muted body", "share": "~3%" },
+          { "hex": "#171717", "role": "footer bg", "share": "~4%" }
+        ],
+        "hueCount": 1,
+        "accentUsage": "Gold is a full surface colour, not just a button: two entire sections are gold with a texture image; also active tab fill and primary button.",
+        "sectionBackgrounds": "Alternates warm cream #faf3e8 and near-white #fffcf8; two gold bands; near-black footer; 45px charcoal utility bar above nav.",
+        "imageryRole": "Hero uses a large cutout portrait (45% width, 740px tall, overflowing to 130%) on a textured background; images are warm-toned.",
+        "notes": "Warm cream + gold + charcoal; soft shadow 0 20px 60px rgba(0,0,0,.05) on white blocks."
+      },
+      "layout": {
+        "sections": [
+          "utility bar: 45px #272727 strip with phone, address and social icons",
+          "nav: 115px tall transparent over hero, links + 215×52 gold button",
+          "hero: cream textured bg; left 55% text (eyebrow, h1, 2-col list of 6 treatment anchor links with hairlines, gold + charcoal phone buttons); right 45% tall cutout image",
+          "stat blocks: 3-col white boxes (padding 50px, soft shadow) translated -129px up to overlap hero bottom",
+          "about: image 545×511 with white experience badge (2px gold bottom border) overlapping, text right max 545px",
+          "treatments: tab menu of white 165×110 tiles (active = gold) above 50/50 text+image panel",
+          "steps: gold band, 3 steps with charcoal pill step numbers",
+          "transplant / results / team / testimonials (gold band) / contact form overlapping image",
+          "footer: #171717, 4 columns"
+        ],
+        "grid": "max-width 1160px, 15px side padding, 30px gutters",
+        "radius": "0 on blocks and buttons; 40px pills for step numbers; 50% avatars",
+        "borders": "1px rgba(39,39,39,.1) under hero anchor links; 2px gold underline on badges",
+        "spacing": "sections 90–100px top/bottom (about 175px bottom)",
+        "cards": "Square white boxes with very soft large shadow, centred icon + title + text",
+        "nav": "Utility bar + transparent main nav",
+        "footer": "Dark, 4 columns",
+        "imagery": "Cutout people on textured backgrounds; overlapping badges"
+      },
+      "distinctive": [
+        "Hero includes a scannable 2-column index of services with hairline rules — content, not decoration",
+        "Gold used as whole-section background twice, not just for buttons",
+        "Stat boxes pulled up over the hero edge (-129px)",
+        "Fixed-size square buttons (215×52) in gold and charcoal paired",
+        "Tag-independent type classes keep all section titles one consistent size"
+      ],
+      "templateyBits": [
+        "Lorem-style stat descriptions and 3 icon stat boxes",
+        "Top utility bar with phone/address is dated",
+        "Soft-shadow white cards"
+      ]
+    }
+  ],
+  "categoryPatterns": {
+    "typography": [
+      "Zero of 5 use the one-italic-word headline trick; Avvocati italicises an entire sub-headline line as a role, never one word",
+      "Hero h1 sizes are modest: 44–64px (Insurancer 44, Amplus 46, Avvocati ~61, Hairflow 62, Statute 64); none use viewport-scaled giant type in the hero",
+      "Headline weight is mid or light, not black: 500 (Insurancer, Amplus), 600 (Hairflow), 300 (Avvocati); only Statute uses 700 and pairs it with CAPS",
+      "Hero headlines are 4–8 words over 2–3 lines; section titles are 1–3 word labels or 7–9 word sentences, no punchy fragments",
+      "Numbers carry emphasis: stats are where the accent colour lives (Amplus orange numbers, Insurancer green units, Avvocati red numbers, Hairflow '#1 / 95%' eyebrows)",
+      "Body copy sits in muted grey (#4b4e4d, #59524f, #595959, #797779) with headings near-black, so colour value does part of the hierarchy",
+      "Single-family systems are common (Avvocati Archivo, Amplus Montserrat) — hierarchy from weight and colour only",
+      "When a serif appears it is either the calm display (Lora 500) or the body (Frank Ruhl Libre) — never an accent word"
+    ],
+    "color": [
+      "Exactly one brand hue per site in 4 of 5 (green, red, green, gold); Insurancer adds two pastel tile colours used only as surfaces",
+      "Accent share is small (2–8%) except where it becomes a full surface band (Statute hero half, Avvocati red CTA, Hairflow gold bands)",
+      "Backgrounds are tinted off-whites, not pure white: green-tint #f2f7f5, #fafafa, cool #f2f4f4, cream #f4f2e8, #faf3e8; matching the hue temperature of the brand colour",
+      "Opacity tints of the brand colour (5%/10%) used for cards instead of extra hues (Statute)",
+      "Photos are subordinated to the palette: greyscale + red screen overlay (Avvocati), cutouts on textured brand bg (Hairflow)"
+    ],
+    "layout": [
+      "Hero is almost always a 2-part split (text vs image/bento) — 5 of 5 — but with an overlap/offset: text crosses image column (Avvocati), stats pulled up over hero (Hairflow), bento tiles (Insurancer), image grid below headline row (Amplus), 100vh half-colour (Statute)",
+      "Stats/credentials strip immediately after or inside the hero in 4 of 5",
+      "Radius splits cleanly: law/clinic use 0 (Statute, Avvocati, Hairflow); insurance/finance use 7–10px panels + pill or 10px buttons",
+      "Cards are separated by tints and 2px gaps or 1px rules, rarely by shadows (only Hairflow uses a soft 0 20px 60px 5% shadow)",
+      "Section padding 90–130px or 10vh; spacer elements 96/192/240px",
+      "Footer often holds office/contact directory (phones, cities) rather than marketing"
+    ],
+    "antiSlop": [
+      "Never put one word in serif italic. Create emphasis with: (a) dimming filler words to 20% opacity in a long statement, (b) colouring only the numeral or unit in a stat, (c) a whole-line role change (italic grey sub-headline), (d) scale jump on a 1–2 word CTA (e.g. 128px vs 48px)",
+      "Keep hero h1 at 44–64px, weight 300–600, 4–8 words; let images, panels or a service index carry the hero instead of a giant headline",
+      "Try inversions: lightest weight on the biggest text (Avvocati 300 h1), serif for body and sans for display (Statute), CAPS + trailing full stop",
+      "Section titles can be a single lowercase word at 32px — content blocks below do the talking",
+      "Use one brand hue at 2–3 values plus alpha tints (5%, 10%, 20%) instead of adding accent colours",
+      "Put the accent colour on numbers, active states and one full-bleed band — not on random words",
+      "Tint the off-white background toward the brand hue (green-white, cool grey, cream) instead of default beige",
+      "Tile cards with 2px gaps or 1px ink outlines; drop drop-shadows; pick 0 radius for law/medical gravitas",
+      "Put real navigation content in the hero (a 2-column list of services with hairline rules) instead of a vague tagline",
+      "Overlap something: stats boxes pulled -120px into the hero, text column crossing the image column, badges hanging off photo corners",
+      "Use stacked full-width 'button rows' or caps labels with → instead of pill buttons inside cards"
+    ]
+  }
+}

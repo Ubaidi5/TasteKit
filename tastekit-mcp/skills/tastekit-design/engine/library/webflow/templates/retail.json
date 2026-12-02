@@ -1,0 +1,1072 @@
+{
+ "category": "retail",
+ "sourcePage": "https://webflow.com/templates/category/retail-and-e-commerce-websites",
+ "templates": [
+  {
+   "name": "Modévo",
+   "templateUrl": "https://webflow.com/templates/html/modvo-website-template",
+   "previewUrl": "https://modevo-fashion.webflow.io",
+   "designer": "DotThemes (footer credit)",
+   "mood": "dark streetwear poster, condensed caps",
+   "theme": "dark",
+   "typography": {
+    "families": [
+     {
+      "family": "Anton",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       400
+      ]
+     },
+     {
+      "family": "Instrument Sans",
+      "source": "google",
+      "role": "body",
+      "weights": [
+       400,
+       500,
+       600,
+       700
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Anton",
+      "size": "142px (token --all-heading--h1)",
+      "weight": 400,
+      "lineHeight": "120%",
+      "case": "upper",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Anton",
+      "size": "96px; section variants 80–96px (summer-title), 56–64px (customer-title)",
+      "weight": 400,
+      "lineHeight": "120%",
+      "case": "upper",
+      "style": "normal"
+     },
+     "h3": {
+      "family": "Anton",
+      "size": "64px",
+      "weight": 400,
+      "lineHeight": "125%",
+      "case": "capitalize",
+      "style": "normal"
+     },
+     "h4": {
+      "family": "Anton",
+      "size": "48px",
+      "weight": 400,
+      "lineHeight": "129%"
+     },
+     "eyebrow": {
+      "family": "Instrument Sans",
+      "size": "18px (medium-paragraph)",
+      "weight": 400,
+      "lineHeight": "161%",
+      "case": "none",
+      "note": "colour #ffffffb3 (white 70%), sentence case, no tracking"
+     },
+     "body": {
+      "family": "Instrument Sans",
+      "size": "16px",
+      "weight": 400,
+      "lineHeight": "162.5%"
+     },
+     "bodyLarge": {
+      "family": "Instrument Sans",
+      "size": "24px (paragraph-l), 20px hero variant",
+      "weight": 400,
+      "lineHeight": "141%",
+      "note": "colour white-70 or #bfbfbf"
+     },
+     "nav": {
+      "family": "Instrument Sans",
+      "size": "16px",
+      "weight": 400,
+      "case": "none",
+      "note": "white, underline on hover/current instead of colour change"
+     },
+     "button": {
+      "family": "Anton",
+      "size": "32px (button-2-link), pill button text 24px Instrument Sans",
+      "weight": 400,
+      "lineHeight": "131%",
+      "note": "big CTA set in the display face, not small UI sans"
+     },
+     "caption": {
+      "family": "Instrument Sans",
+      "size": "16px/26px footer headings",
+      "case": "upper",
+      "note": "#6b7280 grey footer column headers"
+     },
+     "bigNumber": {
+      "family": "Anton",
+      "note": "counter section uses display face; exact size not read"
+     }
+    },
+    "scaleRatio": "≈9x (142/16)",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 4,
+      "lines": 2,
+      "case": "all caps (except last word 'Collection' typed in title case but rendered upper)",
+      "emphasis": "none by style — split into two h1 elements: line 1 pinned left, line 2 pinned right (margin-left:auto), absolutely positioned 100px above bottom of a 3-image grid",
+      "example": "FRESH SUMMER / LOOK…"
+     },
+     {
+      "where": "section (collection)",
+      "words": 2,
+      "lines": 2,
+      "case": "upper",
+      "emphasis": "second word in a span coloured #bfbfbf (light grey) vs white first word; heading pulled -200px left so it overlaps the image column; a digit '0' replaces a letter in the first word",
+      "example": "ho0dies, sweatshirts"
+     },
+     {
+      "where": "section",
+      "words": 5,
+      "lines": 2,
+      "case": "upper",
+      "emphasis": "none; preceded by 18px white-70 sans line + 24px sans line (two-tier lead-in)",
+      "example": "Your statement look…"
+     },
+     {
+      "where": "section (reviews)",
+      "words": 6,
+      "lines": 2,
+      "case": "upper",
+      "emphasis": "none, centred 56px",
+      "example": "Why Our Customers…"
+     }
+    ],
+    "hierarchyDevices": [
+     "One condensed display face at weight 400 for ALL headings h1–h6 and even CTA links; hierarchy is pure size steps 142/96/64/48/32/24",
+     "Contrast of family: condensed caps display vs relaxed 162% line-height sans body",
+     "Position as emphasis: hero headline split into two lines aligned to opposite edges",
+     "Tone-on-tone colour word: second word in #bfbfbf grey instead of italic",
+     "Overlap: heading physically overlaps the image (-200px margin, z-index)",
+     "Muted lead-in text at 70% white opacity above headings instead of tracked eyebrow labels"
+    ],
+    "notes": "No serif, no italic anywhere. Body text muted by opacity (white 70%) rather than separate grey hexes."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#000000",
+      "role": "bg",
+      "share": "~75% (body bg is var(--black))"
+     },
+     {
+      "hex": "#ffffff",
+      "role": "text (headings, nav)",
+      "share": "~10%"
+     },
+     {
+      "hex": "#ffffffb3",
+      "role": "muted body text",
+      "share": "~5%"
+     },
+     {
+      "hex": "#bfbfbf",
+      "role": "secondary headline word / hero paragraph",
+      "share": "~2%"
+     },
+     {
+      "hex": "#6b7280",
+      "role": "footer column headers",
+      "share": "<1%"
+     },
+     {
+      "hex": "#121212",
+      "role": "surface",
+      "share": "small"
+     },
+     {
+      "hex": "#f0efeb",
+      "role": "light warm surface/text",
+      "share": "small"
+     }
+    ],
+    "hueCount": 0,
+    "accentUsage": "No chromatic accent at all; colour comes entirely from product photography",
+    "sectionBackgrounds": "all black; no alternation",
+    "imageryRole": "images carry 100% of hue; full-colour fashion photos with 20px radius",
+    "notes": "Pure achromatic system: black, white, opacity whites, two greys."
+   },
+   "layout": {
+    "sections": [
+     "nav: logo left, 6 text links, 'Cart' as a word not icon",
+     "hero: 3-column image grid (gap 22px, max-width 1247px), middle image pushed down 100px; two-line Anton h1 absolutely overlaid 100px from bottom, line 1 flush left, line 2 flush right",
+     "video section: wide lightbox image, padding 100px top/60 bottom",
+     "logo marquee: image items 290px wide, 66px gap, edge gradient fades, 31px vertical padding",
+     "collection: 2-col grid .85fr/1fr, gap 50px, padding-top 160px; image with 25px black label text on it; overlapping 2-word heading; 24px paragraph; Anton text CTA",
+     "summer collection: small lead-ins + 80–96px heading + 4 product cards",
+     "testimonials: centred 56px heading, rating line, 'View all products'",
+     "footer: phone + email as large links, 4 columns with uppercase grey headers"
+    ],
+    "grid": "container max-width 1441px, side padding 40px; spacing token space-horizontal 100px",
+    "radius": "20px images (14px tablet), 100px pill buttons, 3px small bits",
+    "borders": "1px #ffffff26 hairline under product description; otherwise none",
+    "spacing": "hero padding 100px top/bottom; collection padding-top 160px; marquee 31px",
+    "cards": "image-first product cards, rounded 20px, no borders/shadows",
+    "nav": "white text on black, underline active state",
+    "footer": "contact details big, then link columns with grey uppercase headers, credit line",
+    "imagery": "rounded full-colour photo tiles, staggered vertical offsets"
+   },
+   "distinctive": [
+    "Hero headline split across two elements aligned to opposite edges, overlaid on a staggered photo grid",
+    "Heading overlapping the image with a negative 200px margin",
+    "CTA links set in the 32px display face rather than a small button",
+    "Second headline word dimmed to #bfbfbf as the only emphasis",
+    "All headings weight 400 — condensed face supplies the weight"
+   ],
+   "templateyBits": [
+    "Logo marquee with edge gradients",
+    "Testimonial heading 'Why our customers keep coming back' is stock copy",
+    "Pill buttons with arrow icon"
+   ]
+  },
+  {
+   "name": "Koombi",
+   "templateUrl": "https://webflow.com/templates/html/koombi-shop-website-template",
+   "previewUrl": "https://koombi-template.webflow.io/home-variants/home-v1",
+   "mood": "Swiss utilitarian apparel, quiet blue",
+   "theme": "light",
+   "typography": {
+    "families": [
+     {
+      "family": "Inter",
+      "source": "custom",
+      "role": "display",
+      "weights": [
+       400,
+       600,
+       700
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Inter",
+      "size": "64px base h1 / hero uses .heading-large 32px (28px tablet, 24px mobile)",
+      "weight": 700,
+      "lineHeight": "110% / 120%",
+      "tracking": "-3px at 64px; -1.5px at 32px",
+      "case": "none",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Inter",
+      "size": "48px base; category tiles use heading-large 32px",
+      "weight": 700,
+      "lineHeight": "120%",
+      "tracking": "-2px"
+     },
+     "h3": {
+      "family": "Inter",
+      "size": "32px base; heading-small 20px w600",
+      "weight": 700,
+      "lineHeight": "120%",
+      "tracking": "-1.5px (20px: -1px)"
+     },
+     "eyebrow": {
+      "family": "Inter",
+      "size": "12px (text-tiny)",
+      "weight": 700,
+      "lineHeight": "165%",
+      "case": "none",
+      "note": "sits inside a solid #001fcc blue tag box, white text, padding 4px 8px, min-height 24px, square corners"
+     },
+     "body": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": 400,
+      "lineHeight": "175%"
+     },
+     "bodyLarge": {
+      "family": "Inter",
+      "size": "64px statement text (text-huge)",
+      "weight": 700,
+      "lineHeight": "110%",
+      "tracking": "-3px",
+      "note": "the largest type on the home page is a paragraph-length statement, not the h1"
+     },
+     "nav": {
+      "family": "Inter",
+      "size": "14px",
+      "weight": 700,
+      "note": "mega-menu: bold group titles, regular 14px items"
+     },
+     "button": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": 700,
+      "note": "black block button min 112x40, white text, no radius"
+     },
+     "caption": {
+      "family": "Inter",
+      "size": "12px",
+      "lineHeight": "165%",
+      "note": "colour rgba(0,0,0,.4)"
+     },
+     "bigNumber": {}
+    },
+    "scaleRatio": "4x (64/16) at most; hero h1 only 2x body",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 8,
+      "lines": 3,
+      "case": "sentence",
+      "emphasis": "none; full stop at end; 32px bold in a white box (max-width 240px) on top of a 54vw photo",
+      "example": "Organic cotton is a…"
+     },
+     {
+      "where": "section (statement)",
+      "words": 20,
+      "lines": 3,
+      "case": "sentence",
+      "emphasis": "none; 64px bold -3px tracking, max-width 848px; followed by a blue tag box holding a 12px bold footnote",
+      "example": "Durability is crucial…"
+     },
+     {
+      "where": "section (category tiles)",
+      "words": 1,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "none; 32px bold label at bottom of grey tile",
+      "example": "Hoodies"
+     },
+     {
+      "where": "newsletter",
+      "words": 4,
+      "lines": 1,
+      "case": "sentence",
+      "emphasis": "none, 20px semibold, ends with period",
+      "example": "Get down with Koombi."
+     }
+    ],
+    "hierarchyDevices": [
+     "Inverted hierarchy: hero h1 is small (32px) inside a box while a sentence-length statement is the 64px moment",
+     "Negative tracking scales with size (-3px @64, -2px @48, -1.5px @32, -1px @20–24, 0 @14)",
+     "Solid colour label boxes (blue tag) instead of tracked caps eyebrows",
+     "Full stops on headlines make them read as statements",
+     "Single family, weight 700 for all display, 400 body; no italic, no serif"
+    ],
+    "notes": "Very small type palette (12/14/16/20/24/32/48/64). Body line-height unusually loose (175%) against tight 110% display."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#ffffff",
+      "role": "bg / nav / hero card",
+      "share": "~45%"
+     },
+     {
+      "hex": "rgba(0,0,0,.04)",
+      "role": "page bg & tile surface (≈#f5f5f5)",
+      "share": "~35%"
+     },
+     {
+      "hex": "#000000",
+      "role": "text, buttons, footer bg",
+      "share": "~15%"
+     },
+     {
+      "hex": "#001fcc",
+      "role": "accent: tags, primary button, section headings on index",
+      "share": "~2%"
+     },
+     {
+      "hex": "#e00009",
+      "role": "sale/discount tag & errors only",
+      "share": "<1%"
+     },
+     {
+      "hex": "rgba(0,0,0,.1)",
+      "role": "border hairlines",
+      "share": "lines"
+     },
+     {
+      "hex": "rgba(255,255,255,.6)",
+      "role": "footer muted text",
+      "share": "small"
+     }
+    ],
+    "hueCount": 2,
+    "accentUsage": "Saturated ultramarine #001fcc only on small rectangular tags and the add-to-cart button; red only for discount badges",
+    "sectionBackgrounds": "near-white page with grey tiles; black footer as the one inverted band",
+    "imageryRole": "cut-out product shots on grey tiles + one full-bleed lifestyle hero; photos carry warmth",
+    "notes": "Black-and-transparency tokens (p1 opacity 04/10/20/40/80) rather than named greys."
+   },
+   "layout": {
+    "sections": [
+     "nav: 80px tall, white, 1px rgba(0,0,0,.1) bottom border, brand cell 160px wide with right border (cell-like nav)",
+     "hero: full-width photo, height 54vw (max 1120px), padding 64px; white card top-left (padding 32px) with blue tag, 32px h1, black button",
+     "spacer 128px",
+     "statement: 64px bold paragraph max 848px + blue footnote tag aligned right",
+     "blocks: 2-col grid gap 16px of grey tiles 45vw tall (max 896px), product cut-out centred, 32px label at bottom",
+     "newsletter: 20px heading + form",
+     "footer: black, large 20px white contact links, 16px bold column headers"
+    ],
+    "grid": "fluid container, padding 32/24/16px; 2-col tile grid with 16px gap",
+    "radius": "0 on tags/buttons/tiles (3–4px only on inputs)",
+    "borders": "1px rgba(0,0,0,.1) hairlines in nav cells",
+    "spacing": "spacer-large 128px (96 tablet); padding tokens 64/32/24/16",
+    "cards": "flat grey tiles, no border, no shadow, no radius, very tall",
+    "nav": "cell grid with hairline dividers, mega menu",
+    "footer": "black block",
+    "imagery": "isolated products on light grey"
+   },
+   "distinctive": [
+    "Largest type is a sentence-long brand statement, not the hero h1",
+    "Hero headline in a small white box over the photo instead of giant overlay type",
+    "Square solid-colour tags as the labelling system",
+    "Tight negative tracking proportional to size",
+    "Tiles 45vw tall – the product gets huge room"
+   ],
+   "templateyBits": [
+    "Inter-only",
+    "Newsletter block",
+    "Mega-menu link lists"
+   ]
+  },
+  {
+   "name": "Sweet Spot",
+   "templateUrl": "https://webflow.com/templates/html/sweetspot-shop-website-template",
+   "previewUrl": "https://sweet-spot-store.webflow.io",
+   "mood": "concept-store catalogue, ruled, flat",
+   "theme": "light",
+   "typography": {
+    "families": [
+     {
+      "family": "Inter",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       400,
+       600
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Inter",
+      "size": "hero 12.9vw (20vw tablet, 24.5vw mobile); base h1 20px",
+      "weight": 400,
+      "lineHeight": "0.9",
+      "case": "upper",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Inter",
+      "size": "20px",
+      "weight": 400,
+      "lineHeight": "1.3",
+      "case": "none"
+     },
+     "h3": {
+      "family": "Inter",
+      "size": "product names – inherit small sizes",
+      "weight": 400
+     },
+     "eyebrow": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": 400,
+      "note": "brand names above product titles in #c8c8c8 grey – colour, not size or caps"
+     },
+     "body": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": 400,
+      "lineHeight": "1.2–1.3"
+     },
+     "nav": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": 400,
+      "note": "section headings in mega-menu weight 600"
+     },
+     "button": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": 400,
+      "lineHeight": "1",
+      "note": "yellow #ffd237 bg, black text, radius 5px; most CTAs are text links with animated underline + arrow"
+     },
+     "caption": {
+      "family": "Inter",
+      "size": "16px",
+      "note": "category names in #c8c8c8"
+     },
+     "bigNumber": {}
+    },
+    "scaleRatio": "≈11.6x for the hero word (12.9vw ≈ 186px at 1440), but everything else lives between 16 and 20px (1.25x)",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 2,
+      "lines": 2,
+      "case": "upper",
+      "emphasis": "none; regular weight 400, lh 0.9, one word per line, left column of a split hero",
+      "example": "FINE / GOODS"
+     },
+     {
+      "where": "section",
+      "words": 2,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "none; 20px regular, paired with a 'Shop All' text link on the same baseline",
+      "example": "New In"
+     }
+    ],
+    "hierarchyDevices": [
+     "Binary scale: one gigantic vw-sized word block, then everything 16–20px — no mid sizes",
+     "Giant type set in REGULAR weight 400, size alone carries it",
+     "Grey (#c8c8c8) vs black for secondary vs primary info (brand vs product name)",
+     "1px black rules separating every zone — structure from lines, not type size",
+     "Section headings are small labels with a link at the opposite end of the row"
+    ],
+    "notes": "Single-family, two weights. Tight 1.2 body leading gives a catalogue/price-list feel."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#ffffff",
+      "role": "bg",
+      "share": "~80%"
+     },
+     {
+      "hex": "#000000",
+      "role": "text, 1px rules",
+      "share": "~10%"
+     },
+     {
+      "hex": "#f6f6f8",
+      "role": "product image surface (light-grey)",
+      "share": "~5%"
+     },
+     {
+      "hex": "#c8c8c8",
+      "role": "muted text: brand & category names",
+      "share": "~1%"
+     },
+     {
+      "hex": "#01bb6b",
+      "role": "accent: top announcement banner bg",
+      "share": "~1%"
+     },
+     {
+      "hex": "#ffd237",
+      "role": "accent: buttons, category hover overlay",
+      "share": "~1% (more on hover)"
+     },
+     {
+      "hex": "#e3e3e3",
+      "role": "border (mid-grey)",
+      "share": "lines"
+     }
+    ],
+    "hueCount": 2,
+    "accentUsage": "Two unrelated loud accents, each with ONE job: green only for the shipping banner strip, yellow only for buttons and full-tile hover overlays",
+    "sectionBackgrounds": "all white; separation by black hairlines",
+    "imageryRole": "contained product photos (object-fit contain, 90% width) on pale grey; photos bring colour",
+    "notes": "Accents are not harmonised with a palette – they behave like retail signage."
+   },
+   "layout": {
+    "sections": [
+     "announcement bar: green, white 16px text, 8px padding",
+     "nav: white, 1px black bottom border, 'Shop' trigger opens big mega menu with category list + product previews",
+     "hero: 3-col grid 1fr | min-content | 1fr — left: giant 2-line word + 64%-wide paragraph + underlined text link with arrow; middle: black vertical line; right: category image list; 1px black bottom border",
+     "category/product rows: 4-col grid, border-top 1px black, each tile info block with 1px top rule and 10px padding",
+     "footer: white, 20px padding, 80px gaps"
+    ],
+    "grid": "full-bleed; 4-col product grid with zero gap and hairline dividers",
+    "radius": "0 on tiles; 5px buttons; 999rem pills rare",
+    "borders": "1px solid #000 everywhere (19 border-bottom, 15 border-top rules) – the defining device",
+    "spacing": "tight: 10–20px internal padding, category intro 10vh top/bottom",
+    "cards": "no cards — ruled cells in a grid; hover turns the whole cell yellow",
+    "nav": "single rule bar, mega menu",
+    "footer": "plain white, ruled",
+    "imagery": "products contained, not cropped, on pale grey"
+   },
+   "distinctive": [
+    "Hero word in regular weight at 12.9vw — huge but not bold",
+    "Black vertical line as its own grid column",
+    "Everything else held to 16–20px: a two-size system",
+    "Hairline-ruled grid instead of cards",
+    "Hover floods a tile with flat yellow"
+   ],
+   "templateyBits": [
+    "Cookie banner + newsletter pop-up",
+    "Inter"
+   ]
+  },
+  {
+   "name": "Vessa",
+   "templateUrl": "https://webflow.com/templates/html/vessa-website-template",
+   "previewUrl": "https://vessa-template.webflow.io",
+   "mood": "soft boutique fashion, airy neutral",
+   "theme": "light",
+   "typography": {
+    "families": [
+     {
+      "family": "Albert Sans",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       400,
+       500
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Albert Sans",
+      "size": "hero-title 88px (46/32/24 down breakpoints); base h1 48px",
+      "weight": 400,
+      "lineHeight": "100%",
+      "case": "upper",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Albert Sans",
+      "size": "38px (36/34)",
+      "weight": 400,
+      "lineHeight": "150%",
+      "case": "none"
+     },
+     "h3": {
+      "family": "Albert Sans",
+      "size": "28px (26/24)",
+      "weight": 400,
+      "lineHeight": "150%",
+      "note": "mission statement paragraph set as h3"
+     },
+     "h5": {
+      "family": "Albert Sans",
+      "size": "18px; perk-title 20px",
+      "weight": 400,
+      "lineHeight": "150%",
+      "note": "product names forced to 400 via .weight-400"
+     },
+     "eyebrow": {
+      "family": "Albert Sans",
+      "size": "14px",
+      "weight": 400,
+      "lineHeight": "100%",
+      "case": "upper",
+      "note": ".subtitle – no letter-spacing set"
+     },
+     "body": {
+      "family": "Albert Sans",
+      "size": "16px",
+      "weight": 400,
+      "lineHeight": "170%",
+      "note": "#333"
+     },
+     "nav": {
+      "family": "Albert Sans",
+      "size": "16px",
+      "weight": 400,
+      "note": "text roll-over: duplicate label slides in on hover"
+     },
+     "button": {
+      "family": "Albert Sans",
+      "size": "14px",
+      "weight": 400,
+      "lineHeight": "100%",
+      "note": "pill 50px radius, 1px black outline, padding 8px 8px 8px 22px, ends in 25px circular arrow chip"
+     },
+     "caption": {
+      "family": "Albert Sans",
+      "size": "14px (body-small)",
+      "lineHeight": "150%"
+     },
+     "bigNumber": {
+      "family": "Albert Sans",
+      "size": "body-scale '50+' next to avatar stack",
+      "note": "stat kept small, paired with 14px caption"
+     }
+    },
+    "scaleRatio": "5.5x (88/16); section headings only 2.4x",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 3,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "no style change; phrase repeated 3x side by side as a horizontal band (z-index -1, behind the hero image) ending with an asterisk glyph",
+      "example": "Wear Your Confidence *"
+     },
+     {
+      "where": "section",
+      "words": 2,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "none; preceded by 14px uppercase eyebrow",
+      "example": "Our Collection"
+     },
+     {
+      "where": "section (mission)",
+      "words": 18,
+      "lines": 3,
+      "case": "sentence",
+      "emphasis": "none; 28px regular",
+      "example": "Our mission is to…"
+     },
+     {
+      "where": "promo cards",
+      "words": 5,
+      "lines": 2,
+      "case": "sentence",
+      "emphasis": "none; exclamation mark",
+      "example": "Seasonal Sale – Up to…"
+     }
+    ],
+    "hierarchyDevices": [
+     "Everything weight 400 (max 500); hierarchy from size + case only",
+     "Hero headline used as a repeating texture band behind the photo, not as a readable block",
+     "Typographic ornament (asterisk) as separator instead of styled words",
+     "Very open leading on h2/h3 (150%) reads editorial and calm",
+     "Uppercase 14px eyebrow above every Title Case h2"
+    ],
+    "notes": "Light weights + generous 170% body leading give the 'soft boutique' tone without serif."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#ffffff",
+      "role": "bg / nav",
+      "share": "~65%"
+     },
+     {
+      "hex": "#000000",
+      "role": "headings, button outlines, footer bg",
+      "share": "~12%"
+     },
+     {
+      "hex": "#333333",
+      "role": "body text",
+      "share": "~5%"
+     },
+     {
+      "hex": "#eee8e6",
+      "role": "warm blush surface (gallery band, arrow chips)",
+      "share": "~10%"
+     },
+     {
+      "hex": "#f3f1ec",
+      "role": "bg2 warm off-white surface",
+      "share": "~4%"
+     },
+     {
+      "hex": "#e9eff5",
+      "role": "pale blue sale card",
+      "share": "~2%"
+     },
+     {
+      "hex": "#999999",
+      "role": "footer text / muted",
+      "share": "~2%"
+     },
+     {
+      "hex": "#0000001a",
+      "role": "border hairlines (perk cards)",
+      "share": "lines"
+     }
+    ],
+    "hueCount": 2,
+    "accentUsage": "No saturated accent; two pastel surfaces (blush #eee8e6, ice-blue #e9eff5) used as card/section grounds",
+    "sectionBackgrounds": "mostly white, one blush gallery band, black footer",
+    "imageryRole": "fashion photos carry colour; pastel surfaces echo skin/denim tones",
+    "notes": "Accent-free system: contrast via black outline pills on white."
+   },
+   "layout": {
+    "sections": [
+     "nav: white, 17px vertical padding, text links with roll-over duplicate",
+     "hero: min-height 730px, padding-top 165px left 77px; repeating uppercase phrase band behind; left column 407px max paragraph + 'Shop Now' pill; '50+' stat + caption; mini product cards",
+     "categories: eyebrow + h2 + 4 category cards",
+     "featured products: eyebrow + h2 + 3 product cards",
+     "perks: 4 columns, each 1px top border, 20px title + paragraph",
+     "gallery band: #eee8e6 bg, 40px padding",
+     "mission: 28px statement + 2 paragraphs + About link",
+     "latest products: 8 cards",
+     "2 promo cards (one blue)",
+     "footer: black, #999 text"
+    ],
+    "grid": "container max-width 1336px, 20px side padding",
+    "radius": "50px pills, 100% circles; images/cards mostly square",
+    "borders": "1px #0000001a top rules on perk items",
+    "spacing": "section padding 150px desktop / 100 tablet / 80 landscape / 60 portrait (tokens)",
+    "cards": "image + title + price, no border/shadow",
+    "nav": "light minimal",
+    "footer": "black block, grey text",
+    "imagery": "fashion photography; small floating mini-cards in hero"
+   },
+   "distinctive": [
+    "Hero phrase repeated as a texture band behind the image",
+    "Asterisk glyph as typographic ornament",
+    "150px section padding – very slow rhythm",
+    "Weight never exceeds 500",
+    "Perks separated by hairline top rules, not icon boxes"
+   ],
+   "templateyBits": [
+    "'50+ satisfied customers' avatar stack",
+    "4 perks with Free Shipping / Fast Delivery",
+    "Pill button with arrow chip"
+   ]
+  },
+  {
+   "name": "Sseraskin",
+   "templateUrl": "https://webflow.com/templates/html/sseraskin-website-template",
+   "previewUrl": "https://sseraskin.webflow.io",
+   "mood": "clinical-calm skincare, warm cream",
+   "theme": "light",
+   "typography": {
+    "families": [
+     {
+      "family": "Libre Baskerville",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       400
+      ]
+     },
+     {
+      "family": "Geist",
+      "source": "google",
+      "role": "body",
+      "weights": [
+       300,
+       400
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Libre Baskerville",
+      "size": "48px",
+      "weight": 400,
+      "lineHeight": "1.2",
+      "case": "none",
+      "style": "normal",
+      "note": "cream #fbf8f3 on hero photo; CSS asks weight 300 (token 'regular') — face only has 400"
+     },
+     "h2": {
+      "family": "Libre Baskerville",
+      "size": "40px",
+      "weight": 400,
+      "lineHeight": "1.2",
+      "case": "title",
+      "note": "centred by default, .left variant"
+     },
+     "h3": {
+      "family": "Libre Baskerville",
+      "size": "32px",
+      "weight": 400,
+      "lineHeight": "1.2"
+     },
+     "h4": {
+      "family": "Libre Baskerville",
+      "size": "22px",
+      "weight": 400,
+      "lineHeight": "1.2",
+      "note": "used for prices and category names"
+     },
+     "h5": {
+      "family": "Libre Baskerville",
+      "size": "18px",
+      "weight": 400,
+      "lineHeight": "1.3",
+      "note": "product names; testimonial quotes switch to Geist via .sans-serif"
+     },
+     "eyebrow": {
+      "family": "Geist",
+      "size": "16px",
+      "weight": 300,
+      "case": "title",
+      "note": ".section-label: pill chip bg #eae2d7, text #362925, padding 4px 8px, radius 6px; hero label: 14px on rgba cream 8% bg"
+     },
+     "body": {
+      "family": "Geist",
+      "size": "16px",
+      "weight": 300,
+      "lineHeight": "1.4",
+      "note": "colour #745f57 brown"
+     },
+     "nav": {
+      "family": "Geist",
+      "size": "16px",
+      "weight": 300,
+      "note": "current item weight 400"
+     },
+     "button": {
+      "family": "Geist",
+      "size": "16px",
+      "note": "40px tall; label slides up on hover (duplicate text)"
+     },
+     "caption": {
+      "family": "Geist",
+      "size": "14px (p2)",
+      "note": "meta labels like 'Rate', 'Product in Use'"
+     },
+     "bigNumber": {
+      "family": "Geist",
+      "size": "16px",
+      "note": "ratings '4.8' kept at body size in brown-500"
+     }
+    },
+    "scaleRatio": "3x (48/16)",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 5,
+      "lines": 2,
+      "case": "title",
+      "emphasis": "none; comma splits two noun phrases",
+      "example": "Gentle Clinical Formulas…"
+     },
+     {
+      "where": "section",
+      "words": 5,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "none; colon structure, preceded by label chip",
+      "example": "Just In: Fresh…"
+     },
+     {
+      "where": "section",
+      "words": 7,
+      "lines": 2,
+      "case": "title",
+      "emphasis": "none; left-aligned variant",
+      "example": "Find the Perfect Step…"
+     }
+    ],
+    "hierarchyDevices": [
+     "Family swap by role: serif for headings/product names/prices, light sans for everything functional",
+     "Inversion: testimonial quotes in sans while UI metadata uses serif prices",
+     "Serif set only at regular weight; light 300 sans body makes the serif feel darker",
+     "Label chips (filled cream-500 pills) above each h2 instead of tracked caps",
+     "Modest scale 48/40/32/22/18/16 — calm, no shouting; colour step brown-500 headings vs brown-400 body",
+     "Punctuation structure (colon, comma) instead of styled words"
+    ],
+    "notes": "No italic anywhere despite having a serif. Title Case headlines throughout."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#fbf8f3",
+      "role": "bg (cream-300); also hero text",
+      "share": "~65%"
+     },
+     {
+      "hex": "#f7f1e8",
+      "role": "surface (cream-400)",
+      "share": "~10%"
+     },
+     {
+      "hex": "#eae2d7",
+      "role": "label chips, borders, nav text on dark (cream-500)",
+      "share": "~5%"
+     },
+     {
+      "hex": "#745f57",
+      "role": "body text (brown-400)",
+      "share": "~8%"
+     },
+     {
+      "hex": "#362925",
+      "role": "headings, product tags, dark surfaces (brown-500)",
+      "share": "~10%"
+     },
+     {
+      "hex": "#6d5236",
+      "role": "secondary brown detail",
+      "share": "<1%"
+     }
+    ],
+    "hueCount": 1,
+    "accentUsage": "No accent – a single warm brown hue ramp (3 creams, 2–3 browns); darkest brown acts as 'accent' on tags",
+    "sectionBackgrounds": "cream throughout; hero and category tiles are photos with cream text overlaid",
+    "imageryRole": "soft beige product/skin photography matches palette",
+    "notes": "Monochrome warm ramp; no black, no white."
+   },
+   "layout": {
+    "sections": [
+     "nav: transparent over hero, cream text links + 'Bag' word",
+     "hero: full-bleed photo, label chip + 48px serif h1 + paragraph + button bottom-left; floating featured-product card",
+     "new arrivals: label chip, centred h2, product cards (brand in serif 14px, name 18px serif, desc, price 22px serif)",
+     "categories: left-aligned h2, 5 photo tiles with cream serif names, staggered top/bottom aligned labels",
+     "testimonials: sans quotes + meta grid (name / product / rate)",
+     "products bundle section",
+     "footer"
+    ],
+    "grid": "container max-width 1440px, padding 48px, gaps 48px",
+    "radius": "12px dominant (cards/images), 6px chips, 4px tags",
+    "borders": "minimal",
+    "spacing": "token scale 2–888px; sections margin 80px top / 128px bottom",
+    "cards": "rounded 12px image cards on cream-400, text below",
+    "nav": "overlay transparent",
+    "footer": "not inspected",
+    "imagery": "warm, low-contrast, skin and product close-ups"
+   },
+   "distinctive": [
+    "Prices and product names in the serif — the serif is the 'shop' voice",
+    "Testimonial quotes in sans (opposite of the usual)",
+    "Category labels alternately pinned top/bottom of tiles",
+    "Single-hue brown ramp, no black or white",
+    "Hover duplicates text and slides it up instead of changing colour"
+   ],
+   "templateyBits": [
+    "Label chip above every heading",
+    "Rounded 12px everywhere",
+    "Title Case marketing headlines"
+   ]
+  }
+ ],
+ "categoryPatterns": {
+  "typography": [
+   "4 of 5 use a SINGLE family or a display+body pair where headings stay at weight 400–500 (Modévo, Sweet Spot, Vessa, Sseraskin); only Koombi uses bold 700",
+   "0 of 5 use the italic-word trick; only Modévo styles a word differently and does it with grey colour (#bfbfbf), not italic",
+   "Retail heroes are either very short (2–4 words, caps, huge: Modévo 142px, Sweet Spot 12.9vw, Vessa 88px) or deliberately small (Koombi 32px in a box, Sseraskin 48px)",
+   "Big display type is commonly regular weight: Sweet Spot 400 at 12.9vw, Vessa 400 at 88px, Anton 400",
+   "Body line-height is either loose (162–175%: Modévo, Koombi, Vessa) or catalogue-tight (1.2–1.4: Sweet Spot, Sseraskin)",
+   "Eyebrows are never tracked-out mono: they are filled chips/tags (Koombi, Sseraskin), plain 14px caps (Vessa) or opacity-muted sentences (Modévo)",
+   "Product meta hierarchy by colour, not size: brand name grey (#c8c8c8) above black product name"
+  ],
+  "color": [
+   "3 of 5 have no saturated accent at all (Modévo, Vessa, Sseraskin); product photography is the colour",
+   "When accents exist they have one narrow job each (Koombi blue = tags/buttons, red = discounts; Sweet Spot green = banner, yellow = buttons/hover)",
+   "Muted text made by opacity of the main ink (white 70%, black 4/10/40/80%) rather than extra greys",
+   "Section backgrounds rarely alternate; one inverted black footer is the norm",
+   "Neutrals are pure (#000/#fff/#f5f5f5) for fashion basics, warm ramp (#fbf8f3→#362925) for beauty"
+  ],
+  "layout": [
+   "Product imagery dominates: tall tiles (Koombi 45vw), staggered photo grids (Modévo), contained products on grey (Sweet Spot, Koombi)",
+   "Cards have no shadow; separation is by hairline rules (Sweet Spot, Vessa perks) or flat grey surfaces",
+   "Text CTAs and word links ('Cart', 'Bag', 'Shop the latest' + underline) replace icon buttons",
+   "Radius is polarised: 0 (Koombi, Sweet Spot) or a single consistent value (12px Sseraskin, 20px Modévo)",
+   "Section padding ranges 100–160px desktop with spacer tokens (Koombi 128, Vessa 150, Modévo 100/160)"
+  ],
+  "antiSlop": [
+   "Never italicise one word; if a word needs emphasis, dim the OTHER words or change its colour to a grey of the same ink",
+   "Set giant display type at weight 400 and let size do the work; reserve bold for a single-family Swiss system",
+   "Pick a binary scale for shops: one huge headline moment + everything else 16–24px (Sweet Spot) instead of evenly stepped h1–h6",
+   "Consider making the biggest type a sentence-long brand statement and keeping the hero h1 small in a box over the photo (Koombi)",
+   "Split a hero headline into two lines aligned to opposite edges, overlapping a photo grid (Modévo)",
+   "Use filled rectangular/pill tags in the accent colour as eyebrows instead of letter-spaced caps",
+   "Tie negative tracking to size: about -0.047em at 64px, -0.04em at 48px, 0 at 14px",
+   "Let product photos carry hue; keep UI achromatic or a one-hue ramp; give any accent exactly one job",
+   "Use 1px black rules and ruled grids instead of rounded shadowed product cards",
+   "Use punctuation (full stop, colon, comma, asterisk) for headline rhythm instead of style mixing",
+   "Write 'Cart'/'Bag' as words; use underline-on-hover text links for secondary CTAs"
+  ]
+ }
+}

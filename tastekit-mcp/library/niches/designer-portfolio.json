@@ -1,0 +1,665 @@
+{
+ "id": "designer-portfolio",
+ "name": "Designer / developer personal portfolio",
+ "aliases": [
+  "portfolio",
+  "personal site",
+  "ui designer",
+  "product designer",
+  "frontend developer",
+  "creative developer",
+  "illustrator",
+  "freelancer",
+  "design engineer",
+  "designer",
+  "developer portfolio",
+  "resume",
+  "personal portfolio",
+  "personal website",
+  "cv",
+  "writer portfolio"
+ ],
+ "audienceExpectations": "Recruiters, hiring managers, studios and potential clients skim for who you are, what you make and proof (selected work with outcome), then look for how to contact you. Peers (other designers/devs) judge craft through details: typography, micro-interactions and code quality. A 10-second read of role + 3-6 projects + contact wins.",
+ "references": [
+  {
+   "name": "Dennis Snellenberg",
+   "url": "https://www.dennissnellenberg.com",
+   "source": "live",
+   "fonts": {
+    "display": "Dennis Sans (custom)",
+    "body": "Dennis Sans",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#1c1d20",
+    "#141517",
+    "#ffffff",
+    "#455ce9",
+    "#999d9e",
+    "#e9eaeb",
+    "#e0d9d1"
+   ],
+   "whatMakesItDistinct": "Token set: dark #1C1D20, gradient-friendly blue #455CE9, light grey #E9EAEB, with distinct border tokens for light/dark. Opening hero cycles the greeting word through many languages (Hello, Bonjour, Ciao, Olá...) before settling.",
+   "layoutNotes": "Hero greeting cycle -> Work list (project names as big rows: TWICE, The Damai, FABRIC...) -> about/contact. Multiple CSS files; GSAP-style hover motion likely (not verified)."
+  },
+  {
+   "name": "Olivier Larose",
+   "url": "https://www.olivierlarose.com",
+   "source": "live",
+   "fonts": {
+    "display": "PP Editorial New",
+    "body": "Neue Montreal",
+    "other": [
+     "PP Supply Mono",
+     "PP Mondwest",
+     "Great Vibes"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#121212",
+    "#ebebeb",
+    "#f2f2f2",
+    "#7d7d7d",
+    "#8a8a8a"
+   ],
+   "whatMakesItDistinct": "Creative-developer portfolio: five typefaces used as expressive variation (editorial serif, grotesque, mono, pixel, script) on a plain #121212 / #ebebeb base. Heading letters are spaced into spans ('O livier L arose').",
+   "layoutNotes": "Nav: Blog, Contact. Intro: name + 'Independent Design / Engineer, Based in Montreal', then 'Selected projects'."
+  },
+  {
+   "name": "Henry From Online",
+   "url": "https://www.henry.codes",
+   "source": "live",
+   "fonts": {
+    "display": "Louize Display",
+    "body": "Neue Montreal",
+    "other": [
+     "Louize",
+     "Manuka"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#2a2722",
+    "#fafafa",
+    "#030303",
+    "#ebcb8b",
+    "#81a1c1",
+    "#666666"
+   ],
+   "whatMakesItDistinct": "Personal site as digital garden: content types Articles, Notes, Micro, Case Studies and a 'now' + Availability block. Three theme token sets (light #fafafa/#2a2722, warm dark #2a2722, black #030303) and a mustard #ebcb8b callout.",
+   "layoutNotes": "Nav lists content types with one-line definitions. Selected works list: client name + 'Read the case study' (Stripe, YouTube, The New York Times, Matter, Uber Eats x Taco Bell). Sections: about the author, now, availability, contact, elsewhere."
+  },
+  {
+   "name": "Rauno Freiberg",
+   "url": "https://www.rauno.me",
+   "source": "live",
+   "fonts": {
+    "display": "X (custom face)",
+    "body": "X",
+    "other": [
+     "JetBrains Mono",
+     "Georgia fallback"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#ffffff",
+    "#ff484c",
+    "#fafafa"
+   ],
+   "whatMakesItDistinct": "Design-engineer site, black/white with a single red #FF484C; sections: Craft, Projects. Opens with a one-sentence identity line (interaction designer working with Vercel).",
+   "layoutNotes": "Tiny page (35 KB). Statement -> DD (details) -> Craft -> Projects. Text-first, interactions are the portfolio."
+  },
+  {
+   "name": "Paco Coursey",
+   "url": "https://paco.me",
+   "source": "live",
+   "fonts": {
+    "display": "Inter",
+    "body": "Inter",
+    "other": [
+     "Newsreader",
+     "Sohne",
+     "mono var"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#ffffff",
+    "#000000",
+    "#1c1c1c",
+    "#fcfcfc",
+    "#f0f0f0",
+    "#e0e0e0"
+   ],
+   "whatMakesItDistinct": "10 KB HTML. Radix-style alpha scale (--black-a1..a12) for every grey; sections are just Building, Projects, Writing, Now, Connect.",
+   "layoutNotes": "Single text column with headings: Building / Projects / Writing / Now / Connect."
+  },
+  {
+   "name": "Josh W. Comeau",
+   "url": "https://www.joshwcomeau.com",
+   "source": "live",
+   "fonts": {
+    "display": "Wotfard",
+    "body": "Wotfard",
+    "other": [
+     "Cartograph CF (mono)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#0d0f12",
+    "#4242fa",
+    "#ffd500",
+    "#e8f1fc",
+    "#454d54",
+    "#c20544",
+    "#ff9d00"
+   ],
+   "whatMakesItDistinct": "Educator/blog hybrid: indigo #4242fa + yellow #ffd500 with full dark mode (#0d0f12); content grouped as Articles & Tutorials, Browse By Category, Popular Content, Interactive Courses.",
+   "layoutNotes": "Nav: categories, courses, goodies, About."
+  },
+  {
+   "name": "Emil Kowalski",
+   "url": "https://emilkowal.ski",
+   "source": "live",
+   "fonts": {
+    "display": "Serif / serifInline (custom)",
+    "body": "Sans (custom)",
+    "other": [
+     "Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#f8f8f8",
+    "#f5f4f4",
+    "#0b0b09",
+    "#989898",
+    "#d6d6d6",
+    "#252525",
+    "#23863a"
+   ],
+   "whatMakesItDistinct": "Four custom type roles (Sans, Serif, serifInline, Mono) on a restrained warm-grey ramp (--color-gray-100 #fdfdfc ... ) with a green link token #23863a.",
+   "layoutNotes": "Compact text index of projects/courses/writing."
+  },
+  {
+   "name": "Bruno Simon",
+   "url": "https://bruno-simon.com",
+   "source": "live",
+   "fonts": {
+    "display": "Amatic SC (Google)",
+    "body": "Nunito (Google)",
+    "other": [
+     "Pally (Fontshare)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#ffceca",
+    "#251f2b",
+    "#d5ff95",
+    "#1d1721",
+    "#c21515",
+    "#46123b",
+    "#ff6a7c"
+   ],
+   "whatMakesItDistinct": "Portfolio is a drivable 3D world; fonts are free (Google Amatic SC + Nunito; Pally from Fontshare). Awwwards Site of the Month (Jan 2026 per Awwwards listing).",
+   "layoutNotes": "Entirely game-like; not reproducible as a normal page. Gimmick/showpiece, only for creative developers."
+  },
+  {
+   "name": "Cassie Evans",
+   "url": "https://www.cassie.codes",
+   "source": "live",
+   "fonts": {
+    "display": "system-ui stack",
+    "body": "system-ui stack",
+    "other": [
+     "Courier New (mono)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#ffffff",
+    "#1e1e1e",
+    "#2a2a2a"
+   ],
+   "whatMakesItDistinct": "System fonts only, no external CSS; relies on animated SVG for personality.",
+   "layoutNotes": "Small page (40 KB) with inline CSS."
+  },
+  {
+   "name": "Lusion",
+   "url": "https://www.lusion.co",
+   "source": "live",
+   "fonts": {
+    "display": "Aeonik",
+    "body": "Aeonik",
+    "other": [
+     "IBM Plex Mono (Google)",
+     "LusionMono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#ffffff",
+    "#f0f1fa",
+    "#c1ff00",
+    "#1a2ffb",
+    "#2b2e3a",
+    "#ff4c41"
+   ],
+   "whatMakesItDistinct": "3D/WebGL studio often cited as portfolio inspiration; off-white #f0f1fa, acid green #c1ff00, electric blue #1a2ffb. Tokens named --color-off-white / --color-green / --color-blue.",
+   "layoutNotes": "Statement: 3D visual storytelling and interactive web; newsletter. WebGL-driven (showpiece)."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "identity line (name + role + location/availability)",
+   "selected work (3-8 projects with year + role + one-line outcome)",
+   "contact / email",
+   "about"
+  ],
+  "niceToHave": [
+   "case study pages",
+   "writing / notes / digital garden",
+   "now page",
+   "availability indicator",
+   "elsewhere links (GitHub, Read.cv, LinkedIn)",
+   "clients list",
+   "resume download",
+   "playground / experiments",
+   "testimonials (sparingly)",
+   "services"
+  ],
+  "typicalOrder": [
+   "nav (name left; Work, About, Contact right)",
+   "hero identity line",
+   "selected work list/grid",
+   "about / approach",
+   "writing or experiments",
+   "contact / footer with email + local time"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "typographic-name-hero",
+   "name": "Typographic identity hero",
+   "description": "First viewport is only type: name or role at 8-14vw in the display font, one supporting line (role, city, 'working with X'). Optional greeting-cycle in multiple languages. No portrait or illustration needed. Fallback to static text when prefers-reduced-motion.",
+   "seenOn": [
+    "Dennis Snellenberg",
+    "Olivier Larose",
+    "Rauno Freiberg"
+   ]
+  },
+  {
+   "id": "project-index-list",
+   "name": "Project index as big text rows",
+   "description": "Selected work is a vertical list: each row = project title at 4-8vw, small meta right (role, year), 1px divider between rows. On hover, a preview image/video follows the cursor (position:fixed element moved with lerp) and other rows dim to 40% opacity. On touch devices show the image inline under the title.",
+   "seenOn": [
+    "Dennis Snellenberg",
+    "Henry From Online"
+   ]
+  },
+  {
+   "id": "case-study-with-read-link",
+   "name": "Selected works with explicit 'Read the case study'",
+   "description": "Each work row names the client and offers a 'Read the case study' link; long-form case study pages carry the narrative (problem, role, process, outcome) while the home only lists.",
+   "seenOn": [
+    "Henry From Online"
+   ]
+  },
+  {
+   "id": "content-type-nav",
+   "name": "Digital-garden content-type navigation",
+   "description": "Nav lists content types with a one-line definition each (Articles - polished essays, Notes - seedlings, Micro - fleeting, Case Studies - long-form) plus a 'now' block and availability line.",
+   "seenOn": [
+    "Henry From Online"
+   ]
+  },
+  {
+   "id": "text-only-minimal",
+   "name": "Single-column text index",
+   "description": "No imagery: sections Building / Projects / Writing / Now / Connect as plain lists in one column ~560px wide, links underlined on hover, theme via alpha-scale greys. Fast (10 KB HTML).",
+   "seenOn": [
+    "Paco Coursey",
+    "Rauno Freiberg"
+   ]
+  },
+  {
+   "id": "multi-font-expressive",
+   "name": "Multi-typeface voice",
+   "description": "Four or five faces used as deliberate variation inside one headline or footer: editorial serif for the intro, grotesque for body, mono for meta, a pixel/script face for one accent word.",
+   "seenOn": [
+    "Olivier Larose"
+   ]
+  },
+  {
+   "id": "token-themes",
+   "name": "Semantic tokens with 2-3 themes",
+   "description": "--color-text/--color-background/--color-text-mid/--color-border-light defined for light, warm dark and black; switcher in footer.",
+   "seenOn": [
+    "Henry From Online",
+    "Dennis Snellenberg"
+   ]
+  },
+  {
+   "id": "3d-world-portfolio",
+   "name": "3D/game world portfolio (gimmick)",
+   "description": "Portfolio is a WebGL scene the visitor navigates. Great for creative developers' reputation, poor for recruiters (slow, inaccessible, not skimmable). Always provide a plain-HTML alt route.",
+   "seenOn": [
+    "Bruno Simon",
+    "Lusion"
+   ]
+  },
+  {
+   "id": "email-as-cta",
+   "name": "Email address as the CTA",
+   "description": "Footer headline is an email address or 'Let's talk' linking to mailto, plus local time and social links; no contact form.",
+   "seenOn": [
+    "Dennis Snellenberg",
+    "Henry From Online"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Dennis Sans",
+    "body": "Dennis Sans",
+    "site": "Dennis Snellenberg"
+   },
+   {
+    "display": "PP Editorial New",
+    "body": "Neue Montreal",
+    "site": "Olivier Larose"
+   },
+   {
+    "display": "Louize Display",
+    "body": "Neue Montreal",
+    "site": "Henry From Online"
+   },
+   {
+    "display": "X (custom)",
+    "body": "X + JetBrains Mono",
+    "site": "Rauno Freiberg"
+   },
+   {
+    "display": "Inter",
+    "body": "Inter + Newsreader",
+    "site": "Paco Coursey"
+   },
+   {
+    "display": "Wotfard",
+    "body": "Wotfard + Cartograph CF mono",
+    "site": "Josh W. Comeau"
+   },
+   {
+    "display": "Amatic SC",
+    "body": "Nunito",
+    "site": "Bruno Simon"
+   },
+   {
+    "display": "Aeonik",
+    "body": "Aeonik + IBM Plex Mono",
+    "site": "Lusion"
+   },
+   {
+    "display": "system-ui",
+    "body": "system-ui + Courier New",
+    "site": "Cassie Evans"
+   }
+  ],
+  "trends": [
+   "Neue Montreal / Aeonik / Suisse-style grotesques for body and UI",
+   "Editorial serifs (PP Editorial New, Louize) as contrast on one headline or intro line",
+   "Mono accent for metadata, years, local time (JetBrains Mono, IBM Plex Mono, PP Supply Mono)",
+   "Custom/bespoke type on top-tier personal sites (Dennis Sans, 'X', Emil's four roles)",
+   "Oversized type (8-14vw) for name or section titles with tight negative tracking",
+   "Free faces used well also win (Amatic + Nunito on Bruno Simon)"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Instrument Serif",
+    "body": "Inter Tight",
+    "source": "google",
+    "why": "Free equivalent of the editorial-serif + neo-grotesque contrast (PP Editorial New + Neue Montreal; Louize + Neue Montreal).",
+    "personality": [
+     "editorial",
+     "designer-led",
+     "refined"
+    ]
+   },
+   {
+    "display": "Satoshi",
+    "body": "Satoshi",
+    "source": "fontshare",
+    "why": "Free Fontshare geometric-grotesque close in spirit to Neue Montreal/Aeonik for single-family minimal sites.",
+    "personality": [
+     "modern",
+     "clean",
+     "product-designer"
+    ]
+   },
+   {
+    "display": "General Sans",
+    "body": "JetBrains Mono",
+    "source": "fontshare",
+    "why": "Neutral UI sans + mono metadata, matches Rauno/Josh Comeau-style design-engineer sites.",
+    "personality": [
+     "design-engineer",
+     "technical",
+     "calm"
+    ]
+   },
+   {
+    "display": "Fraunces",
+    "body": "Karla",
+    "source": "google",
+    "why": "Verified Fraunces + Karla on a music site; warm opsz serif works for illustrators and people-first designers.",
+    "personality": [
+     "warm",
+     "illustrator",
+     "friendly"
+    ]
+   },
+   {
+    "display": "Space Grotesk",
+    "body": "IBM Plex Mono",
+    "source": "google",
+    "why": "Free technical pairing for creative developers (Lusion-style Aeonik + Plex Mono).",
+    "personality": [
+     "webgl",
+     "creative-dev",
+     "tech"
+    ]
+   },
+   {
+    "display": "Newsreader",
+    "body": "Inter",
+    "source": "google",
+    "why": "Verified Inter + Newsreader on Paco Coursey; best for writing-forward portfolios.",
+    "personality": [
+     "writer-designer",
+     "quiet",
+     "content-first"
+    ]
+   },
+   {
+    "display": "Anton",
+    "body": "Inter",
+    "source": "google",
+    "why": "Condensed display for brash graphic designers/illustrators wanting poster-type energy.",
+    "personality": [
+     "graphic",
+     "loud"
+    ]
+   }
+  ],
+  "avoid": [
+   "Inter-only everything with a purple gradient headline (SaaS default)",
+   "Cormorant/Playfair serif + Manrope 'luxury' pairing - not seen in verified portfolios",
+   "Gradient-text name, glowing blobs, 'Hi, I'm X 👋' hero",
+   "Script fonts for the name (Great Vibes appears only as one accent on Olivier Larose, not a template)"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Dennis Snellenberg",
+    "colors": [
+     "#1c1d20",
+     "#455ce9",
+     "#e9eaeb",
+     "#999d9e"
+    ],
+    "mood": "dark/blue, product studio"
+   },
+   {
+    "site": "Olivier Larose",
+    "colors": [
+     "#121212",
+     "#ebebeb"
+    ],
+    "mood": "plain monochrome"
+   },
+   {
+    "site": "Henry From Online",
+    "colors": [
+     "#2a2722",
+     "#fafafa",
+     "#ebcb8b"
+    ],
+    "mood": "warm dark/cream, mustard callout"
+   },
+   {
+    "site": "Rauno Freiberg",
+    "colors": [
+     "#000000",
+     "#ffffff",
+     "#ff484c"
+    ],
+    "mood": "b/w + red"
+   },
+   {
+    "site": "Josh W. Comeau",
+    "colors": [
+     "#0d0f12",
+     "#4242fa",
+     "#ffd500"
+    ],
+    "mood": "indigo + yellow, playful"
+   },
+   {
+    "site": "Bruno Simon",
+    "colors": [
+     "#ffceca",
+     "#251f2b",
+     "#d5ff95"
+    ],
+    "mood": "pink, aubergine, lime - game"
+   },
+   {
+    "site": "Lusion",
+    "colors": [
+     "#f0f1fa",
+     "#c1ff00",
+     "#1a2ffb"
+    ],
+    "mood": "acid + electric"
+   }
+  ],
+  "principles": [
+   "Start from two neutrals (ink + paper) and add ONE accent; accent usage under 5% of the screen",
+   "Warm-tinted neutrals (#2a2722, #fafafa) read as more human than pure b/w",
+   "Provide dark mode as a token swap rather than separate styling",
+   "Alpha-scale greys (Radix style) keep text/border contrast consistent across themes"
+  ],
+  "avoid": [
+   "Purple-to-blue gradients",
+   "Neon glow on dark #0a0a0a hero",
+   "Every project card a different pastel"
+  ]
+ },
+ "imagery": [
+  "Project thumbnails as real product screenshots/device-less crops or short muted loops; not Dribbble mock-up frames",
+  "Consistent aspect ratio (4:3 or 16:10) in indexes, full-bleed for case study hero",
+  "Process artefacts (sketches, system diagrams, prototypes) in case studies",
+  "Small portrait only if it adds personality",
+  "SVG illustration/animation can replace photography entirely (Cassie Evans)"
+ ],
+ "motion": {
+  "typicalLevel": "expressive",
+  "patterns": [
+   "Text reveal on load (lines or letters sliding up from a mask) - words are split into spans in the HTML on several sites",
+   "Greeting/role cycling hero text",
+   "Hover: cursor-following preview image on project rows (buildable with a fixed element + lerped transform)",
+   "Magnetic buttons / circle cursor (Dennis Snellenberg-style) - nice but optional",
+   "Smooth scroll (Lenis), page transitions, section colour changes",
+   "Gimmicks: full WebGL worlds, custom cursors on every element, scroll-jacking, long preloaders"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "direct",
+   "personable",
+   "understated",
+   "specific"
+  ],
+  "patterns": [
+   "Identity in one line: role + where + who you work with ('interaction designer working with X')",
+   "Project line = what it is + what you did + result, never adjectives",
+   "Availability stated plainly with a date or status",
+   "Contact CTA as a plain email or 'Let's talk'"
+  ],
+  "avoid": [
+   "'Passionate designer crafting delightful experiences'",
+   "Skill bars/percentages",
+   "Lorem-like three-pillars sections",
+   "Emoji waves"
+  ]
+ },
+ "components": [
+  "Project index row with hover preview",
+  "Greeting/role text cycler",
+  "Availability badge (Open to work / Booking Q2)",
+  "Local time + city in footer",
+  "Theme switcher (light/dark/black)",
+  "Case study template with sticky TOC",
+  "Selected clients/employers list",
+  "'Now' block",
+  "Content-type filter for writing/notes"
+ ],
+ "cliches": [
+  "Gradient hero with floating 3D shapes and 'Hi, I'm ... 👋'",
+  "Skills section with progress bars and tech-logo grid",
+  "Three-card 'Services' row with icon tiles",
+  "Dribbble-style case-study cards with device mock-ups and no outcome",
+  "Cormorant/Playfair headline + Manrope/Inter body on beige"
+ ],
+ "conversion": [
+  "Email address visible without scrolling or clicking",
+  "Availability status and typical engagement type",
+  "Case studies with measurable outcome and the person's specific role",
+  "Fast load and no friction (no gated PDFs)",
+  "Social proof via named clients/employers rather than testimonials"
+ ],
+ "sources": [
+  "https://www.dennissnellenberg.com",
+  "https://www.olivierlarose.com",
+  "https://www.henry.codes",
+  "https://www.rauno.me",
+  "https://paco.me",
+  "https://www.joshwcomeau.com",
+  "https://emilkowal.ski",
+  "https://bruno-simon.com",
+  "https://www.cassie.codes",
+  "https://www.lusion.co",
+  "https://www.awwwards.com/inspiration_search/winner_category_portfolio/",
+  "https://dribbble.com/tags/architecture_website (returned empty page)",
+  "https://www.behance.net (403 blocked)"
+ ]
+}

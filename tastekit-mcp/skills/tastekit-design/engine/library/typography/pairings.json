@@ -1,0 +1,3947 @@
+[
+ {
+  "id": "roastery-slab-ledger",
+  "display": "Besley",
+  "body": "Albert Sans",
+  "accent": "Courier Prime",
+  "personality": [
+   "warm",
+   "crafted",
+   "honest"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant"
+  ],
+  "contrast": "Victorian Clarendon headlines over a clean Nordic sans; typewriter for origin/tasting notes",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Courier Prime 13px uppercase 0.04em for origin, altitude, process"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "cafe-poster-gothic",
+  "display": "League Gothic",
+  "body": "Karla",
+  "accent": "Caveat",
+  "personality": [
+   "nostalgic",
+   "americana",
+   "friendly"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant"
+  ],
+  "contrast": "tall condensed poster caps vs friendly quirky grotesque; handwritten specials only",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0.01em",
+   "displayCase": "uppercase",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Karla 12px uppercase 0.1em; Caveat 24px for chalkboard specials"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "soft-serif-cafe",
+  "display": "Young Serif",
+  "body": "Hanken Grotesk",
+  "accent": null,
+  "personality": [
+   "warm",
+   "bookish",
+   "cozy"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant",
+   "furniture-home"
+  ],
+  "contrast": "heavy soft old-style display over crisp neutral grotesk",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.015em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Hanken Grotesk 12px uppercase 0.08em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "groovy-cafe-script",
+  "display": "Kola",
+  "body": "Supreme",
+  "accent": "Telma",
+  "personality": [
+   "playful",
+   "retro",
+   "sunny"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant"
+  ],
+  "contrast": "70s display + modern grotesk keeps the retro from tipping into costume; script only for a single sticker word",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Supreme 12px uppercase 0.08em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "bistro-didone-menu",
+  "display": "Gloock",
+  "body": "Libre Franklin",
+  "accent": null,
+  "personality": [
+   "sharp",
+   "classic",
+   "parisian"
+  ],
+  "bestFor": [
+   "restaurant",
+   "editorial-media"
+  ],
+  "contrast": "single-weight high-contrast serif over American gothic; menus get Franklin small caps",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Libre Franklin 12px uppercase 0.12em 600, dotted leaders to prices in tabular nums"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "trattoria-goudy",
+  "display": "Sorts Mill Goudy",
+  "body": "Commissioner",
+  "accent": null,
+  "personality": [
+   "antique",
+   "warm",
+   "italianate"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "contrast": "old-style Goudy italic for dish names, flared humanist sans for details",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Commissioner 12px uppercase 0.1em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "neon-diner",
+  "display": "Monoton",
+  "body": "Barlow",
+  "accent": "Barlow Condensed",
+  "personality": [
+   "retro",
+   "diner",
+   "loud"
+  ],
+  "bestFor": [
+   "restaurant",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "neon inline deco for the name only; DIN-like Barlow keeps menus readable",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0.02em",
+   "displayCase": "uppercase",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Barlow Condensed 14px uppercase 0.06em 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "izakaya-mincho",
+  "display": "Zen Old Mincho",
+  "body": "Hedvig Letters Sans",
+  "accent": null,
+  "personality": [
+   "quiet",
+   "refined",
+   "japanese"
+  ],
+  "bestFor": [
+   "restaurant",
+   "hotel-travel",
+   "beauty-skincare",
+   "health-clinic"
+  ],
+  "contrast": "mincho serif with generous spacing over a single-weight quirky sans",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.75,
+   "labelStyle": "Hedvig Letters Sans 12px uppercase 0.14em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "deli-fat-face",
+  "display": "Ultra",
+  "body": "Work Sans",
+  "accent": "Rubik Mono One",
+  "personality": [
+   "loud",
+   "cheerful",
+   "signage"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "contrast": "fat Clarendon headlines like shop signage over sturdy grotesque",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Rubik Mono One 12px uppercase 0.04em on coloured stickers"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "pantry-bricolage",
+  "display": "Bricolage Grotesque",
+  "body": "Petrona",
+  "accent": null,
+  "personality": [
+   "warm",
+   "quirky",
+   "crafted"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe",
+   "nonprofit"
+  ],
+  "contrast": "expressive optical-size grotesk headline over a calm warm text serif (inverse of the usual serif-over-sans)",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.035em",
+   "displayCase": "none",
+   "bodySize": "18px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Bricolage Grotesque 12px uppercase 0.08em 600 (opsz 12)"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "fishwife-tin",
+  "display": "Petrona",
+  "body": "Albert Sans",
+  "accent": null,
+  "personality": [
+   "warm",
+   "editorial",
+   "coastal"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe",
+   "furniture-home"
+  ],
+  "contrast": "warm text serif headlines in italic with a Scandinavian geometric sans",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Albert Sans 12px uppercase 0.1em 600"
+  },
+  "seenOn": [
+   "eatfishwife.com (Petrona + Albert Sans alongside paid Recoleta)"
+  ]
+ },
+ {
+  "id": "olive-oil-fraunces-soft",
+  "display": "Recia",
+  "body": "Mulish",
+  "accent": null,
+  "personality": [
+   "sunny",
+   "crafted",
+   "soft"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe",
+   "beauty-skincare"
+  ],
+  "contrast": "soft contemporary serif (a less-seen Fraunces alternative) over a minimal sans",
+  "setting": {
+   "displayWeight": 500,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Mulish 12px uppercase 0.12em 700"
+  },
+  "seenOn": [
+   "brightland.co uses the close variant Fraunces + Muli (Mulish)"
+  ]
+ },
+ {
+  "id": "juicy-shrikhand",
+  "display": "Shrikhand",
+  "body": "Gabarito",
+  "accent": null,
+  "personality": [
+   "juicy",
+   "playful",
+   "bold"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "contrast": "fat italic display (Gujarati-inspired) + bold geometric with personality",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Gabarito 13px uppercase 0.06em 700"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "swiss-saas",
+  "display": "Hanken Grotesk",
+  "body": "Hanken Grotesk",
+  "accent": "Fragment Mono",
+  "personality": [
+   "precise",
+   "calm",
+   "swiss"
+  ],
+  "bestFor": [
+   "saas",
+   "law-consulting",
+   "architecture-studio"
+  ],
+  "contrast": "single-family neo-grotesk; contrast from size/weight jumps and a grotesk-mono for metadata",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.035em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Fragment Mono 12px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "saas-host-sentient",
+  "display": "Host Grotesk",
+  "body": "Sentient",
+  "accent": "Geist Mono",
+  "personality": [
+   "confident",
+   "thoughtful",
+   "modern"
+  ],
+  "bestFor": [
+   "saas",
+   "ai-product"
+  ],
+  "contrast": "crisp grotesk headlines + contemporary serif for long-form/feature copy and quotes",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.03em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Geist Mono 12px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "saas-supreme-switzer",
+  "display": "Supreme",
+  "body": "Switzer",
+  "accent": "Azeret Mono",
+  "personality": [
+   "neutral",
+   "premium",
+   "clean"
+  ],
+  "bestFor": [
+   "saas",
+   "fintech"
+  ],
+  "contrast": "two Fontshare grotesks: Supreme's sharper display vs Switzer's Swiss body",
+  "setting": {
+   "displayWeight": 500,
+   "displayTracking": "-0.03em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Azeret Mono 12px uppercase 0.04em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "rethink-friendly-saas",
+  "display": "Rethink Sans",
+  "body": "Rethink Sans",
+  "accent": "DM Mono",
+  "personality": [
+   "friendly",
+   "crisp",
+   "approachable"
+  ],
+  "bestFor": [
+   "saas",
+   "edtech"
+  ],
+  "contrast": "single-family; 800 tight headlines vs 400 body",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.04em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "DM Mono 12px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "funnel-product",
+  "display": "Funnel Display",
+  "body": "Funnel Sans",
+  "accent": null,
+  "personality": [
+   "quirky",
+   "friendly",
+   "modern"
+  ],
+  "bestFor": [
+   "saas",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "contrast": "superfamily: odd display cuts vs calm text cut",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.03em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Funnel Sans 12px uppercase 0.08em 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "railway-serif-dev",
+  "display": "IBM Plex Serif",
+  "body": "Inter Tight",
+  "accent": "JetBrains Mono",
+  "personality": [
+   "technical",
+   "trustworthy",
+   "crafted"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "saas"
+  ],
+  "contrast": "engineered serif headlines give a dev product warmth; tight grotesk UI; code in a real code mono",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "JetBrains Mono 12px uppercase 0.04em"
+  },
+  "seenOn": [
+   "railway.com"
+  ]
+ },
+ {
+  "id": "plex-superfamily",
+  "display": "IBM Plex Sans",
+  "body": "IBM Plex Sans",
+  "accent": "IBM Plex Mono",
+  "personality": [
+   "technical",
+   "corporate",
+   "rational"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "fintech",
+   "ai-product",
+   "law-consulting"
+  ],
+  "contrast": "one superfamily (Sans/Serif/Mono/Condensed) for everything; personality from Plex's squared curves",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "IBM Plex Mono 12px uppercase 0.08em"
+  },
+  "seenOn": [
+   "ibm.com",
+   "zed.dev (Plex Sans + Plex Serif)"
+  ]
+ },
+ {
+  "id": "bun-archivo-martian",
+  "display": "Archivo",
+  "body": "Archivo",
+  "accent": "Martian Mono",
+  "personality": [
+   "bold",
+   "fast",
+   "technical"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "fintech",
+   "automotive",
+   "photographer-portfolio"
+  ],
+  "contrast": "Archivo at condensed width (wdth 62) for headlines vs normal width body; wide mono for code",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Martian Mono 12px uppercase 0.04em (wdth 87.5)"
+  },
+  "seenOn": [
+   "bun.sh"
+  ]
+ },
+ {
+  "id": "redhat-superfamily",
+  "display": "Red Hat Display",
+  "body": "Red Hat Text",
+  "accent": "Red Hat Mono",
+  "personality": [
+   "friendly",
+   "corporate",
+   "open"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "saas",
+   "law-consulting"
+  ],
+  "contrast": "optical pair: Display for 24px+, Text for body, matching Mono",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Red Hat Mono 12px uppercase 0.06em"
+  },
+  "seenOn": [
+   "redhat.com"
+  ]
+ },
+ {
+  "id": "mona-hubot-github",
+  "display": "Mona Sans",
+  "body": "Mona Sans",
+  "accent": "Hubot Sans",
+  "personality": [
+   "confident",
+   "technical",
+   "versatile"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "saas",
+   "fitness-gym"
+  ],
+  "contrast": "Mona at wdth 125 / 800 for headlines, wdth 100 for body; Hubot's squarer forms for labels",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.03em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Hubot Sans 12px uppercase 0.08em 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "recursive-casual-dev",
+  "display": "Recursive",
+  "body": "Recursive",
+  "accent": null,
+  "personality": [
+   "playful",
+   "technical",
+   "flexible"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "edtech"
+  ],
+  "contrast": "one variable family: CASL 1 for headings, CASL 0 MONO 0 body, MONO 1 for code",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Recursive MONO=1 12px uppercase 0.04em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "terminal-retro-dev",
+  "display": "VT323",
+  "body": "Hanken Grotesk",
+  "accent": "Fragment Mono",
+  "personality": [
+   "nostalgic",
+   "technical",
+   "fun"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "pixel terminal headline at 64px+ against a clean grotesk body",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Fragment Mono 12px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "ai-sentient-mono",
+  "display": "Sentient",
+  "body": "Switzer",
+  "accent": "Sometype Mono",
+  "personality": [
+   "thoughtful",
+   "calm",
+   "human"
+  ],
+  "bestFor": [
+   "ai-product",
+   "editorial-media"
+  ],
+  "contrast": "contemporary serif headlines make AI feel human; Swiss body; quiet mono for model/specs",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Sometype Mono 12px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "ai-hubot-dot",
+  "display": "Doto",
+  "body": "Host Grotesk",
+  "accent": "Geist Mono",
+  "personality": [
+   "device-like",
+   "technical",
+   "precise"
+  ],
+  "bestFor": [
+   "ai-product",
+   "developer-tool",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "dot-matrix numerals/hero word over a crisp grotesk",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "0.02em",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Geist Mono 12px uppercase 0.06em"
+  },
+  "seenOn": [
+   "nothing.tech (similar: paid Ndot dot-matrix + Geist/Geist Mono)"
+  ]
+ },
+ {
+  "id": "ai-newsreader-research",
+  "display": "Newsreader",
+  "body": "Hanken Grotesk",
+  "accent": "IBM Plex Mono",
+  "personality": [
+   "research",
+   "serious",
+   "trustworthy"
+  ],
+  "bestFor": [
+   "ai-product",
+   "editorial-media",
+   "edtech",
+   "health-clinic",
+   "hotel-travel"
+  ],
+  "contrast": "research-paper serif (opsz display) over Swiss grotesk; mono for metrics",
+  "setting": {
+   "displayWeight": 500,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "18px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "IBM Plex Mono 12px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "readex-bilingual-ai",
+  "display": "Readex Pro",
+  "body": "Readex Pro",
+  "accent": null,
+  "personality": [
+   "modern",
+   "bilingual",
+   "friendly"
+  ],
+  "bestFor": [
+   "ai-product",
+   "saas",
+   "edtech"
+  ],
+  "contrast": "Arabic+Latin designed together so both scripts share weight/colour",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.7,
+   "labelStyle": "Readex Pro 12px uppercase 0.08em (Latin only)"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "fintech-schibsted-tabular",
+  "display": "Schibsted Grotesk",
+  "body": "Onest",
+  "accent": "Tabular",
+  "personality": [
+   "confident",
+   "trustworthy",
+   "clear"
+  ],
+  "bestFor": [
+   "fintech",
+   "saas"
+  ],
+  "contrast": "sturdy newsy grotesk headlines + calm civic body; Tabular for balances",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.025em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Tabular 13px tabular-nums for amounts; labels Onest 12px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "fintech-serif-ledger",
+  "display": "Source Serif 4",
+  "body": "Public Sans",
+  "accent": "IBM Plex Mono",
+  "personality": [
+   "trustworthy",
+   "editorial",
+   "calm"
+  ],
+  "bestFor": [
+   "fintech",
+   "law-consulting",
+   "real-estate"
+  ],
+  "contrast": "display-opsz serif headlines signal 'institution', civic grotesk body, mono for figures",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "IBM Plex Mono 12px uppercase 0.06em; prices tabular-nums"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "fintech-golos-numbers",
+  "display": "Golos Text",
+  "body": "Golos Text",
+  "accent": "Azeret Mono",
+  "personality": [
+   "clean",
+   "civic",
+   "precise"
+  ],
+  "bestFor": [
+   "fintech",
+   "health-clinic"
+  ],
+  "contrast": "single-family civic grotesk; mono for numbers and IDs",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Azeret Mono 12px uppercase 0.04em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "web3-unbounded-mono",
+  "display": "Unbounded",
+  "body": "Hanken Grotesk",
+  "accent": "Martian Mono",
+  "personality": [
+   "futuristic",
+   "bold",
+   "wide"
+  ],
+  "bestFor": [
+   "fintech",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "very wide display vs neutral body; wide mono for hashes",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.03em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Martian Mono 12px uppercase 0.04em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "web3-technor-chakra",
+  "display": "Technor",
+  "body": "Rethink Sans",
+  "accent": "Silkscreen",
+  "personality": [
+   "futuristic",
+   "hud",
+   "gaming"
+  ],
+  "bestFor": [
+   "fintech",
+   "ai-product"
+  ],
+  "contrast": "squared techno caps over a fresh grotesk; pixel labels for status",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "0.02em",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Silkscreen 10px uppercase 0.04em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "web3-michroma-grid",
+  "display": "Michroma",
+  "body": "Sofia Sans",
+  "accent": "Chivo Mono",
+  "personality": [
+   "precise",
+   "automotive",
+   "cool"
+  ],
+  "bestFor": [
+   "fintech",
+   "fitness-gym"
+  ],
+  "contrast": "extended caps at small sizes look engineered; condensed-friendly Sofia body",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0.06em",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Chivo Mono 12px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "fashion-imbue-stack",
+  "display": "Imbue",
+  "body": "Supreme",
+  "accent": null,
+  "personality": [
+   "fashion",
+   "dramatic",
+   "tall"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "beauty-skincare",
+   "photographer-portfolio"
+  ],
+  "contrast": "condensed didone stacks at 120px+ with leading 0.9 vs clean grotesk product copy",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.01em",
+   "displayCase": "uppercase",
+   "bodySize": "15px",
+   "bodyLineHeight": 1.5,
+   "labelStyle": "Supreme 11px uppercase 0.14em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "fashion-bodoni-grotesk",
+  "display": "Bodoni Moda",
+  "body": "Switzer",
+  "accent": null,
+  "personality": [
+   "luxurious",
+   "editorial",
+   "crisp"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "jewelry"
+  ],
+  "contrast": "didone at opsz 96 for hero, Swiss grotesk small caps-style nav",
+  "setting": {
+   "displayWeight": 500,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "15px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Switzer 11px uppercase 0.16em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "fashion-blackletter-street",
+  "display": "Grenze Gotisch",
+  "body": "Archivo Narrow",
+  "accent": "Fragment Mono",
+  "personality": [
+   "streetwear",
+   "gothic",
+   "edgy"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "blackletter mastheads cut against condensed grotesk product grid",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "15px",
+   "bodyLineHeight": 1.5,
+   "labelStyle": "Fragment Mono 11px uppercase 0.08em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "fashion-zodiak-mono",
+  "display": "Zodiak",
+  "body": "Hanken Grotesk",
+  "accent": "Sometype Mono",
+  "personality": [
+   "sharp",
+   "editorial",
+   "modern"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "editorial-media"
+  ],
+  "contrast": "ball-terminal high-contrast serif + clean grotesk + plain mono for SKU/size",
+  "setting": {
+   "displayWeight": 300,
+   "displayTracking": "-0.03em",
+   "displayCase": "none",
+   "bodySize": "15px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Sometype Mono 11px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "fashion-melodrama-wide",
+  "display": "Melodrama",
+  "body": "Panchang",
+  "accent": null,
+  "personality": [
+   "theatrical",
+   "bold",
+   "campaign"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "photographer-portfolio"
+  ],
+  "contrast": "tall theatrical display vs extended grotesk labels — width contrast",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.02em",
+   "displayCase": "uppercase",
+   "bodySize": "15px",
+   "bodyLineHeight": 1.5,
+   "labelStyle": "Panchang 11px uppercase 0.08em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "y2k-britney",
+  "display": "Britney",
+  "body": "Albert Sans",
+  "accent": "Pixelify Sans",
+  "personality": [
+   "y2k",
+   "pop",
+   "playful"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "bubbly Y2K display + clean body; pixel accents for drops/countdowns",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "15px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Pixelify Sans 12px uppercase 0.04em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "skincare-gloock-hanken",
+  "display": "Gloock",
+  "body": "Albert Sans",
+  "accent": null,
+  "personality": [
+   "clinical",
+   "refined",
+   "sharp"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "health-clinic",
+   "jewelry"
+  ],
+  "contrast": "single-weight high-contrast serif, airy geometric body; lots of whitespace",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.65,
+   "labelStyle": "Albert Sans 11px uppercase 0.14em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "beauty-italiana-tenor",
+  "display": "Italiana",
+  "body": "Tenor Sans",
+  "accent": null,
+  "personality": [
+   "delicate",
+   "minimal",
+   "feminine"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "jewelry"
+  ],
+  "contrast": "hairline didone caps over a flared humanist; both single-weight, so hierarchy by size/spacing",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0.06em",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.7,
+   "labelStyle": "Tenor Sans 11px uppercase 0.18em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "beauty-bonny-soft",
+  "display": "Bonny",
+  "body": "Author",
+  "accent": null,
+  "personality": [
+   "warm",
+   "soft",
+   "retro"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "restaurant",
+   "coffee-cafe",
+   "health-clinic"
+  ],
+  "contrast": "soft 70s serif with a humanist grotesk body",
+  "setting": {
+   "displayWeight": 500,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Author 12px uppercase 0.1em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "beauty-boska-italic",
+  "display": "Boska",
+  "body": "Switzer",
+  "accent": null,
+  "personality": [
+   "sharp",
+   "sensual",
+   "editorial"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "fashion-ecommerce",
+   "jewelry"
+  ],
+  "contrast": "sharp wedge-serif italic words inside roman headlines; Swiss body",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Switzer 11px uppercase 0.14em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "jewel-ibarra-signature",
+  "display": "Ibarra Real Nova",
+  "body": "Hanken Grotesk",
+  "accent": "Mrs Saint Delafield",
+  "personality": [
+   "refined",
+   "classical",
+   "intimate"
+  ],
+  "bestFor": [
+   "jewelry",
+   "hotel-travel"
+  ],
+  "contrast": "18th-c. transitional for collections; signature script used once as monogram",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.7,
+   "labelStyle": "Hanken Grotesk 11px uppercase 0.2em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "jewel-bodoni-sc",
+  "display": "Bodoni Moda",
+  "body": "EB Garamond",
+  "accent": "Bodoni Moda SC",
+  "personality": [
+   "formal",
+   "heritage",
+   "luxurious"
+  ],
+  "bestFor": [
+   "jewelry",
+   "fashion-ecommerce"
+  ],
+  "contrast": "didone display with Garamond body; true small caps for nav/labels",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "18px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Bodoni Moda SC 13px 0.08em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "jewel-gambetta-quiet",
+  "display": "Gambetta",
+  "body": "Switzer",
+  "accent": null,
+  "personality": [
+   "quiet",
+   "elegant",
+   "modern"
+  ],
+  "bestFor": [
+   "jewelry",
+   "hotel-travel",
+   "real-estate",
+   "restaurant"
+  ],
+  "contrast": "crisp transitional (a Cormorant replacement with real weights) over Swiss grotesk",
+  "setting": {
+   "displayWeight": 300,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.7,
+   "labelStyle": "Switzer 11px uppercase 0.18em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "furniture-familjen",
+  "display": "Familjen Grotesk",
+  "body": "Familjen Grotesk",
+  "accent": "Fragment Mono",
+  "personality": [
+   "nordic",
+   "quirky",
+   "honest"
+  ],
+  "bestFor": [
+   "furniture-home",
+   "architecture-studio"
+  ],
+  "contrast": "single-family; distinct j/g at 56px+; mono for dimensions and materials",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.03em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Fragment Mono 12px uppercase 0.04em for W×D×H"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "furniture-erode-switzer",
+  "display": "Erode",
+  "body": "Switzer",
+  "accent": null,
+  "personality": [
+   "warm",
+   "crafted",
+   "calm"
+  ],
+  "bestFor": [
+   "furniture-home",
+   "beauty-skincare",
+   "health-clinic"
+  ],
+  "contrast": "flared warm serif with neutral Swiss body",
+  "setting": {
+   "displayWeight": 500,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.65,
+   "labelStyle": "Switzer 11px uppercase 0.12em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "furniture-hedvig-pair",
+  "display": "Hedvig Letters Serif",
+  "body": "Hedvig Letters Sans",
+  "accent": null,
+  "personality": [
+   "editorial",
+   "nordic",
+   "understated"
+  ],
+  "bestFor": [
+   "furniture-home",
+   "designer-portfolio",
+   "creative-agency"
+  ],
+  "contrast": "single-weight serif/sans twins; hierarchy by size and case only",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Hedvig Letters Sans 12px uppercase 0.1em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "agency-anybody-kinetic",
+  "display": "Anybody",
+  "body": "Anybody",
+  "accent": "Space Mono",
+  "personality": [
+   "kinetic",
+   "bold",
+   "experimental"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "one variable family animated across wdth 50→150 on scroll; mono for case-study metadata",
+  "setting": {
+   "displayWeight": 900,
+   "displayTracking": "-0.04em",
+   "displayCase": "uppercase",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.5,
+   "labelStyle": "Space Mono 12px uppercase 0.04em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "agency-tanker-switzer",
+  "display": "Tanker",
+  "body": "Switzer",
+  "accent": "Fragment Mono",
+  "personality": [
+   "brutal",
+   "confident",
+   "graphic"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "fitness-gym",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "single-weight heavy condensed stacked caps vs Swiss body",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Fragment Mono 12px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "agency-syne-hanken",
+  "display": "Syne",
+  "body": "Hanken Grotesk",
+  "accent": null,
+  "personality": [
+   "artsy",
+   "eccentric",
+   "bold"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "designer-portfolio",
+   "jewelry"
+  ],
+  "contrast": "Syne 800's extra width for 1–3 word headlines vs neutral grotesk",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.03em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Hanken Grotesk 12px uppercase 0.1em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "agency-cabinet-sentient",
+  "display": "Cabinet Grotesk",
+  "body": "Sentient",
+  "accent": null,
+  "personality": [
+   "friendly",
+   "editorial",
+   "bold"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "editorial-media"
+  ],
+  "contrast": "chunky quirky grotesk 800 headlines with an italic-rich serif body",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.035em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Cabinet Grotesk 12px uppercase 0.08em 700"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "agency-dela-mono",
+  "display": "Dela Gothic One",
+  "body": "Karla",
+  "accent": "Space Mono",
+  "personality": [
+   "brutal",
+   "poster",
+   "loud"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "ultra-heavy gothic headline with quirky grotesk body",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Space Mono 12px uppercase 0.04em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "portfolio-xanh-serif-mono",
+  "display": "Xanh Mono",
+  "body": "Karla",
+  "accent": null,
+  "personality": [
+   "quirky",
+   "literary",
+   "personal"
+  ],
+  "bestFor": [
+   "designer-portfolio",
+   "editorial-media"
+  ],
+  "contrast": "serif-mono italic display gives a writerly portfolio voice; Karla body",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Xanh Mono 13px"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "portfolio-switzer-mono",
+  "display": "Switzer",
+  "body": "Switzer",
+  "accent": "Sometype Mono",
+  "personality": [
+   "minimal",
+   "precise",
+   "quiet"
+  ],
+  "bestFor": [
+   "designer-portfolio",
+   "architecture-studio",
+   "photographer-portfolio",
+   "ai-product",
+   "automotive",
+   "beauty-skincare"
+  ],
+  "contrast": "single-family Swiss grid; mono captions for project index",
+  "setting": {
+   "displayWeight": 500,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "15px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Sometype Mono 11px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "portfolio-instrument-sans-boska",
+  "display": "Boska",
+  "body": "Instrument Sans",
+  "accent": null,
+  "personality": [
+   "editorial",
+   "sharp",
+   "personal"
+  ],
+  "bestFor": [
+   "designer-portfolio",
+   "creative-agency"
+  ],
+  "contrast": "sharp italic serif for name/headline over condensed-width grotesk",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.025em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Instrument Sans 12px uppercase 0.08em (wdth 85)"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "film-six-caps",
+  "display": "Six Caps",
+  "body": "Courier Prime",
+  "accent": null,
+  "personality": [
+   "cinematic",
+   "tall",
+   "dramatic"
+  ],
+  "bestFor": [
+   "photographer-portfolio",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "ultra-condensed caps fill tall frames like film titles; screenplay mono body",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0.02em",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Courier Prime 12px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "film-antonio-spectral",
+  "display": "Antonio",
+  "body": "Spectral",
+  "accent": null,
+  "personality": [
+   "refined",
+   "cinematic",
+   "quiet"
+  ],
+  "bestFor": [
+   "photographer-portfolio",
+   "hotel-travel"
+  ],
+  "contrast": "thin condensed caps titles vs elegant light serif captions",
+  "setting": {
+   "displayWeight": 200,
+   "displayTracking": "0.04em",
+   "displayCase": "uppercase",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.65,
+   "labelStyle": "Antonio 12px uppercase 0.14em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "film-stardom-deco",
+  "display": "Stardom",
+  "body": "Hanken Grotesk",
+  "accent": "Courier Prime",
+  "personality": [
+   "glamorous",
+   "retro",
+   "marquee"
+  ],
+  "bestFor": [
+   "photographer-portfolio",
+   "music-artist",
+   "event-conference",
+   "restaurant"
+  ],
+  "contrast": "marquee display over neutral grotesk; typewriter credits",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Courier Prime 12px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "architect-syncopate",
+  "display": "Syncopate",
+  "body": "Hanken Grotesk",
+  "accent": "Fragment Mono",
+  "personality": [
+   "architectural",
+   "minimal",
+   "wide"
+  ],
+  "bestFor": [
+   "architecture-studio",
+   "real-estate"
+  ],
+  "contrast": "wide caps used small (13–16px, +0.2em) as structure, big grotesk headlines in 300",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "0.2em",
+   "displayCase": "uppercase",
+   "bodySize": "15px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Fragment Mono 11px uppercase 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "architect-encode-expanded",
+  "display": "Encode Sans Expanded",
+  "body": "Source Serif 4",
+  "accent": null,
+  "personality": [
+   "structural",
+   "editorial",
+   "calm"
+  ],
+  "bestFor": [
+   "architecture-studio",
+   "law-consulting"
+  ],
+  "contrast": "expanded grotesk headlines vs text serif project descriptions",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Encode Sans Expanded 11px uppercase 0.1em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "architect-reem-kufi",
+  "display": "Reem Kufi",
+  "body": "IBM Plex Sans Arabic",
+  "accent": null,
+  "personality": [
+   "geometric",
+   "architectural",
+   "bilingual"
+  ],
+  "bestFor": [
+   "architecture-studio",
+   "hotel-travel",
+   "real-estate"
+  ],
+  "contrast": "geometric Kufi display with matching Plex Arabic/Latin body",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.8,
+   "labelStyle": "IBM Plex Sans Arabic 12px uppercase 0.08em (Latin)"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "realestate-bespoke",
+  "display": "Bespoke Serif",
+  "body": "Bespoke Sans",
+  "accent": null,
+  "personality": [
+   "trustworthy",
+   "elegant",
+   "contemporary"
+  ],
+  "bestFor": [
+   "real-estate",
+   "hotel-travel",
+   "law-consulting"
+  ],
+  "contrast": "Fontshare superfamily serif/sans; shared proportions keep listings coherent",
+  "setting": {
+   "displayWeight": 500,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Bespoke Sans 12px uppercase 0.1em 500; prices tabular-nums"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "realestate-forum-public",
+  "display": "Forum",
+  "body": "Public Sans",
+  "accent": null,
+  "personality": [
+   "stately",
+   "civic",
+   "calm"
+  ],
+  "bestFor": [
+   "real-estate",
+   "law-consulting"
+  ],
+  "contrast": "roman-caps display gives heritage; civic grotesk keeps listings legible",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0.04em",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Public Sans 12px uppercase 0.1em 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "realestate-libre-caslon",
+  "display": "Libre Caslon Display",
+  "body": "Albert Sans",
+  "accent": null,
+  "personality": [
+   "heritage",
+   "refined",
+   "warm"
+  ],
+  "bestFor": [
+   "real-estate",
+   "jewelry",
+   "editorial-media"
+  ],
+  "contrast": "Caslon display at 64px+ with Scandinavian sans",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.65,
+   "labelStyle": "Albert Sans 11px uppercase 0.16em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "hotel-gilda-spectral",
+  "display": "Gilda Display",
+  "body": "Spectral",
+  "accent": null,
+  "personality": [
+   "romantic",
+   "quiet",
+   "refined"
+  ],
+  "bestFor": [
+   "hotel-travel",
+   "beauty-skincare",
+   "health-clinic"
+  ],
+  "contrast": "low-contrast display serif + light screen serif — all-serif calm",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "18px",
+   "bodyLineHeight": 1.7,
+   "labelStyle": "Spectral 12px uppercase 0.16em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "hotel-limelight-deco",
+  "display": "Limelight",
+  "body": "Libre Franklin",
+  "accent": null,
+  "personality": [
+   "deco",
+   "glamour",
+   "jazz-age"
+  ],
+  "bestFor": [
+   "hotel-travel",
+   "restaurant",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "deco display for property name only; Franklin for details",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0.02em",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Libre Franklin 12px uppercase 0.14em 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "travel-zodiak-albert",
+  "display": "Zodiak",
+  "body": "Albert Sans",
+  "accent": null,
+  "personality": [
+   "adventurous",
+   "editorial",
+   "bright"
+  ],
+  "bestFor": [
+   "hotel-travel",
+   "editorial-media"
+  ],
+  "contrast": "heavy ball-terminal serif (800) for destinations, airy sans body",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.03em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Albert Sans 12px uppercase 0.1em 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "spa-recia-ranade",
+  "display": "Recia",
+  "body": "Ranade",
+  "accent": null,
+  "personality": [
+   "calm",
+   "warm",
+   "organic"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "health-clinic"
+  ],
+  "contrast": "warm contemporary serif at light weight + soft humanist sans",
+  "setting": {
+   "displayWeight": 300,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.7,
+   "labelStyle": "Ranade 12px uppercase 0.14em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "yoga-amulya",
+  "display": "Gambarino",
+  "body": "Amulya",
+  "accent": null,
+  "personality": [
+   "serene",
+   "soft",
+   "airy"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "health-clinic"
+  ],
+  "contrast": "single-weight elegant serif over soft humanist with italics",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.75,
+   "labelStyle": "Amulya 12px uppercase 0.12em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "wellness-chillax",
+  "display": "Chillax",
+  "body": "Afacad Flux",
+  "accent": null,
+  "personality": [
+   "laid-back",
+   "friendly",
+   "soft"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "health-clinic",
+   "fitness-gym",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "contrast": "soft rounded display with calm humanist body",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.65,
+   "labelStyle": "Afacad Flux 12px uppercase 0.1em 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "gym-big-shoulders",
+  "display": "Big Shoulders",
+  "body": "Barlow",
+  "accent": "Barlow Condensed",
+  "personality": [
+   "industrial",
+   "loud",
+   "athletic"
+  ],
+  "bestFor": [
+   "fitness-gym",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "heavy condensed caps (opsz 72) like stadium signage; DIN-ish body",
+  "setting": {
+   "displayWeight": 900,
+   "displayTracking": "0",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Barlow Condensed 14px uppercase 0.06em 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "gym-panchang-wide",
+  "display": "Panchang",
+  "body": "Supreme",
+  "accent": "Tabular",
+  "personality": [
+   "wide",
+   "powerful",
+   "modern"
+  ],
+  "bestFor": [
+   "fitness-gym",
+   "fintech"
+  ],
+  "contrast": "extended caps vs normal-width grotesk; tabular figures for stats/timers",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.02em",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Tabular 14px tabular-nums for stats"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "sport-sofia-condensed",
+  "display": "Sofia Sans Extra Condensed",
+  "body": "Sofia Sans",
+  "accent": null,
+  "personality": [
+   "fast",
+   "dense",
+   "athletic"
+  ],
+  "bestFor": [
+   "fitness-gym",
+   "editorial-media"
+  ],
+  "contrast": "width family: extra-condensed 900 stacked headlines + regular-width body",
+  "setting": {
+   "displayWeight": 900,
+   "displayTracking": "-0.01em",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Sofia Sans 12px uppercase 0.08em 700"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "clinic-atkinson",
+  "display": "Atkinson Hyperlegible Next",
+  "body": "Atkinson Hyperlegible Next",
+  "accent": null,
+  "personality": [
+   "accessible",
+   "honest",
+   "calm"
+  ],
+  "bestFor": [
+   "health-clinic",
+   "nonprofit",
+   "edtech"
+  ],
+  "contrast": "single-family designed for low vision; hierarchy by weight and size only",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "18px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Atkinson Hyperlegible Next 13px 600 (no all-caps for accessibility)"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "clinic-newsreader-onest",
+  "display": "Newsreader",
+  "body": "Onest",
+  "accent": null,
+  "personality": [
+   "reassuring",
+   "human",
+   "clear"
+  ],
+  "bestFor": [
+   "health-clinic",
+   "law-consulting"
+  ],
+  "contrast": "humane news serif for headlines/doctor bios, civic sans for forms",
+  "setting": {
+   "displayWeight": 500,
+   "displayTracking": "-0.015em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Onest 13px 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "clinic-parkinsans",
+  "display": "Parkinsans",
+  "body": "Public Sans",
+  "accent": null,
+  "personality": [
+   "friendly",
+   "clear",
+   "caring"
+  ],
+  "bestFor": [
+   "health-clinic",
+   "nonprofit"
+  ],
+  "contrast": "quirky-but-clear charity grotesk headlines with neutral civic body",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Public Sans 13px 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "law-caslon-hanken",
+  "display": "Libre Caslon Text",
+  "body": "Hanken Grotesk",
+  "accent": null,
+  "personality": [
+   "trustworthy",
+   "traditional",
+   "clear"
+  ],
+  "bestFor": [
+   "law-consulting",
+   "editorial-media"
+  ],
+  "contrast": "Caslon gives gravitas without Playfair cliché; grotesk keeps it current",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.65,
+   "labelStyle": "Hanken Grotesk 12px uppercase 0.12em 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "consult-brygada",
+  "display": "Brygada 1918",
+  "body": "Switzer",
+  "accent": null,
+  "personality": [
+   "intelligent",
+   "literary",
+   "distinct"
+  ],
+  "bestFor": [
+   "law-consulting",
+   "editorial-media"
+  ],
+  "contrast": "distinctive historic serif and italic over Swiss body",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.015em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Switzer 12px uppercase 0.1em 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "accounting-plex-serif",
+  "display": "IBM Plex Serif",
+  "body": "IBM Plex Sans",
+  "accent": "IBM Plex Mono",
+  "personality": [
+   "rational",
+   "precise",
+   "trustworthy"
+  ],
+  "bestFor": [
+   "law-consulting",
+   "fintech",
+   "developer-tool"
+  ],
+  "contrast": "Plex superfamily with serif display",
+  "setting": {
+   "displayWeight": 500,
+   "displayTracking": "-0.015em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "IBM Plex Mono 12px uppercase 0.06em"
+  },
+  "seenOn": [
+   "zed.dev (Plex Sans + Plex Serif)"
+  ]
+ },
+ {
+  "id": "course-alegreya",
+  "display": "Alegreya",
+  "body": "Alegreya Sans",
+  "accent": null,
+  "personality": [
+   "literary",
+   "warm",
+   "scholarly"
+  ],
+  "bestFor": [
+   "edtech",
+   "editorial-media"
+  ],
+  "contrast": "calligraphic superfamily serif/sans",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "18px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Alegreya Sans 13px uppercase 0.08em 700"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "course-gabarito-literata",
+  "display": "Gabarito",
+  "body": "Literata",
+  "accent": null,
+  "personality": [
+   "energetic",
+   "bookish",
+   "approachable"
+  ],
+  "bestFor": [
+   "edtech",
+   "nonprofit"
+  ],
+  "contrast": "bold geometric headings with a reading serif for lessons",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.03em",
+   "displayCase": "none",
+   "bodySize": "18px",
+   "bodyLineHeight": 1.65,
+   "labelStyle": "Gabarito 12px uppercase 0.08em 700"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "course-lexend",
+  "display": "Lexend",
+  "body": "Lexend",
+  "accent": "Kalam",
+  "personality": [
+   "readable",
+   "friendly",
+   "encouraging"
+  ],
+  "bestFor": [
+   "edtech",
+   "health-clinic"
+  ],
+  "contrast": "reading-proficiency family; handwritten annotations for teacher notes",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.65,
+   "labelStyle": "Kalam 20px for margin notes"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "hindi-tiro-mukta",
+  "display": "Tiro Devanagari Hindi",
+  "body": "Mukta",
+  "accent": null,
+  "personality": [
+   "literary",
+   "bilingual",
+   "indian"
+  ],
+  "bestFor": [
+   "edtech",
+   "editorial-media",
+   "nonprofit"
+  ],
+  "contrast": "Devanagari serif headings + Devanagari humanist sans body, both with Latin",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "18px",
+   "bodyLineHeight": 1.75,
+   "labelStyle": "Mukta 13px 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "hindi-anek-hind",
+  "display": "Anek Devanagari",
+  "body": "Hind",
+  "accent": null,
+  "personality": [
+   "modern",
+   "bilingual",
+   "compact"
+  ],
+  "bestFor": [
+   "saas",
+   "music-artist",
+   "event-conference",
+   "edtech"
+  ],
+  "contrast": "condensed Devanagari display (wdth 75) with Hind body",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.7,
+   "labelStyle": "Hind 13px 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "urdu-gulzar-nastaliq",
+  "display": "Gulzar",
+  "body": "Noto Nastaliq Urdu",
+  "accent": null,
+  "personality": [
+   "poetic",
+   "traditional",
+   "urdu"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "restaurant",
+   "nonprofit"
+  ],
+  "contrast": "display Nastaliq for headlines, reading Nastaliq for body; generous line-height 2.2",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "19px",
+   "bodyLineHeight": 2.2,
+   "labelStyle": "Vazirmatn 13px for UI chrome where Nastaliq is too tall"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "arabic-amiri-vazir",
+  "display": "Amiri",
+  "body": "Vazirmatn",
+  "accent": null,
+  "personality": [
+   "classical",
+   "bilingual",
+   "clear"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "law-consulting",
+   "fintech"
+  ],
+  "contrast": "classical naskh headlines over a clean modern Arabic sans body",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.8,
+   "labelStyle": "Vazirmatn 13px 500"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "arabic-kufi-tech",
+  "display": "Noto Kufi Arabic",
+  "body": "Vazirmatn",
+  "accent": "IBM Plex Mono",
+  "personality": [
+   "modern",
+   "geometric",
+   "bilingual"
+  ],
+  "bestFor": [
+   "saas",
+   "fintech",
+   "ai-product"
+  ],
+  "contrast": "geometric Kufi display with naskh-like sans body",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.8,
+   "labelStyle": "IBM Plex Mono 12px (Latin codes)"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "nonprofit-climate",
+  "display": "Climate Crisis",
+  "body": "Public Sans",
+  "accent": null,
+  "personality": [
+   "urgent",
+   "activist",
+   "clear"
+  ],
+  "bestFor": [
+   "nonprofit"
+  ],
+  "contrast": "YEAR-axis melting display animated on scroll; civic body for facts",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.01em",
+   "displayCase": "uppercase",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Public Sans 12px uppercase 0.08em 700"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "nonprofit-franklin-newsreader",
+  "display": "Libre Franklin",
+  "body": "Newsreader",
+  "accent": null,
+  "personality": [
+   "urgent",
+   "trustworthy",
+   "journalistic"
+  ],
+  "bestFor": [
+   "nonprofit",
+   "editorial-media"
+  ],
+  "contrast": "heavy Franklin headlines (newsprint urgency) + reading serif",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "18px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Libre Franklin 12px uppercase 0.1em 700"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "community-bricolage-karla",
+  "display": "Bricolage Grotesque",
+  "body": "Karla",
+  "accent": null,
+  "personality": [
+   "warm",
+   "human",
+   "grassroots"
+  ],
+  "bestFor": [
+   "nonprofit",
+   "edtech"
+  ],
+  "contrast": "expressive optical grotesk + friendly quirky body",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.03em",
+   "displayCase": "none",
+   "bodySize": "17px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Karla 12px uppercase 0.1em 700"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "gig-poster-anton",
+  "display": "Anton",
+  "body": "Work Sans",
+  "accent": "Space Mono",
+  "personality": [
+   "loud",
+   "urgent",
+   "poster"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fitness-gym",
+   "photographer-portfolio"
+  ],
+  "contrast": "impact caps at 15vw with 0.85 leading vs light grotesk; mono for dates/venues",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Space Mono 13px uppercase 0.04em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "club-jacquard",
+  "display": "Jacquard 24",
+  "body": "Hanken Grotesk",
+  "accent": "Workbench",
+  "personality": [
+   "digital-gothic",
+   "underground",
+   "edgy"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fashion-ecommerce"
+  ],
+  "contrast": "pixel blackletter wordmark + clean grotesk + scanline accents",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Workbench 14px uppercase"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "festival-bungee",
+  "display": "Bungee",
+  "body": "Rethink Sans",
+  "accent": null,
+  "personality": [
+   "signage",
+   "festive",
+   "urban"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "contrast": "signage caps (can run vertically) vs fresh grotesk",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0.02em",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "Bungee 12px uppercase 0.04em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "metal-unifraktur",
+  "display": "UnifrakturMaguntia",
+  "body": "Archivo Narrow",
+  "accent": null,
+  "personality": [
+   "heavy",
+   "gothic",
+   "raw"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fashion-ecommerce"
+  ],
+  "contrast": "blackletter masthead vs condensed grotesk lineups",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.5,
+   "labelStyle": "Archivo Narrow 13px uppercase 0.06em 600"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "magazine-noto-display",
+  "display": "Noto Serif Display",
+  "body": "Source Serif 4",
+  "accent": "Fragment Mono",
+  "personality": [
+   "editorial",
+   "authoritative",
+   "crisp"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "fashion-ecommerce"
+  ],
+  "contrast": "condensed high-contrast display (wdth 62.5) with text serif — all-serif magazine",
+  "setting": {
+   "displayWeight": 600,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "19px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Fragment Mono 11px uppercase 0.08em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "newsroom-schibsted-newsreader",
+  "display": "Schibsted Grotesk",
+  "body": "Newsreader",
+  "accent": null,
+  "personality": [
+   "journalistic",
+   "confident",
+   "clear"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "nonprofit"
+  ],
+  "contrast": "newsroom grotesk headlines + reading serif body",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.025em",
+   "displayCase": "none",
+   "bodySize": "19px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Schibsted Grotesk 12px uppercase 0.08em 700"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "pitchfork-style",
+  "display": "Gloock",
+  "body": "PT Serif",
+  "accent": "Fragment Mono",
+  "personality": [
+   "editorial",
+   "music",
+   "critical"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "sharp display serif + workhorse text serif; grotesk-mono metadata",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "18px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Fragment Mono 12px uppercase 0.06em"
+  },
+  "seenOn": [
+   "pitchfork.com (PT Serif + Fragment Mono with paid display)"
+  ]
+ },
+ {
+  "id": "literary-ebgaramond",
+  "display": "EB Garamond",
+  "body": "EB Garamond",
+  "accent": null,
+  "personality": [
+   "literary",
+   "timeless",
+   "quiet"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "law-consulting",
+   "jewelry"
+  ],
+  "contrast": "single-family Garamond: italic display, roman body, small caps labels, old-style figures",
+  "setting": {
+   "displayWeight": 500,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "20px",
+   "bodyLineHeight": 1.55,
+   "labelStyle": "EB Garamond small caps (font-variant: all-small-caps) 0.06em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "zine-epilogue-courier",
+  "display": "Epilogue",
+  "body": "Courier Prime",
+  "accent": "Reenie Beanie",
+  "personality": [
+   "scrappy",
+   "zine",
+   "diy"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "creative-agency",
+   "designer-portfolio"
+  ],
+  "contrast": "heavy grotesk + typewriter body; scrawled notes",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "-0.04em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Reenie Beanie 24px for annotations"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "velvetyne-basteleur",
+  "display": "Basteleur",
+  "body": "Hanken Grotesk",
+  "accent": null,
+  "personality": [
+   "strange",
+   "poetic",
+   "artsy"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "designer-portfolio",
+   "music-artist",
+   "event-conference"
+  ],
+  "contrast": "idiosyncratic Velvetyne serif (Moonlight/Bold) against a neutral grotesk",
+  "setting": {
+   "displayWeight": 700,
+   "displayTracking": "-0.01em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Hanken Grotesk 12px uppercase 0.1em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "league-ostrich",
+  "display": "Ostrich Sans",
+  "body": "Junction",
+  "accent": null,
+  "personality": [
+   "indie",
+   "nostalgic",
+   "tall"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "music-artist",
+   "event-conference",
+   "designer-portfolio"
+  ],
+  "contrast": "League of Moveable Type pair: tall condensed caps + humanist Junction body",
+  "setting": {
+   "displayWeight": 800,
+   "displayTracking": "0.02em",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Junction 12px uppercase 0.1em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "dev-departure",
+  "display": "Departure Mono",
+  "body": "Hanken Grotesk",
+  "accent": "Commit Mono",
+  "personality": [
+   "retro-tech",
+   "precise",
+   "indie"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "ai-product"
+  ],
+  "contrast": "pixel-mono display, grotesk body, Commit Mono for code",
+  "setting": {
+   "displayWeight": 400,
+   "displayTracking": "0",
+   "displayCase": "uppercase",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Commit Mono 12px"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "ortica-studio",
+  "display": "Ortica",
+  "body": "Switzer",
+  "accent": "Necto Mono",
+  "personality": [
+   "calligraphic",
+   "artsy",
+   "studio"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "architecture-studio",
+   "designer-portfolio"
+  ],
+  "contrast": "Collletttivo calligraphic serif (Linear/Angular) vs Swiss grotesk and mono",
+  "setting": {
+   "displayWeight": 300,
+   "displayTracking": "-0.02em",
+   "displayCase": "none",
+   "bodySize": "16px",
+   "bodyLineHeight": 1.6,
+   "labelStyle": "Necto Mono 12px uppercase 0.04em"
+  },
+  "seenOn": []
+ },
+ {
+  "id": "ai-product-newsreader-inter-tight",
+  "display": "Newsreader",
+  "body": "Inter Tight",
+  "accent": null,
+  "personality": [
+   "thoughtful",
+   "editorial",
+   "human"
+  ],
+  "bestFor": [
+   "ai-product",
+   "fintech"
+  ],
+  "contrast": "Editorial serif headings on a warm paper background, in the Anthropic/Cursor direction.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "ai-product-fraunces-hanken-grotesk",
+  "display": "Fraunces",
+  "body": "Hanken Grotesk",
+  "accent": null,
+  "personality": [
+   "warm",
+   "approachable"
+  ],
+  "bestFor": [
+   "ai-product",
+   "coffee-cafe",
+   "furniture-home"
+  ],
+  "contrast": "Soft, warm serif with optical sizes; avoids cold-tech feel.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "ai-product-space-mono-dm-sans",
+  "display": "Space Mono",
+  "body": "DM Sans",
+  "accent": null,
+  "personality": [
+   "technical",
+   "playful"
+  ],
+  "bestFor": [
+   "ai-product"
+  ],
+  "contrast": "Mono-led labels over a clean sans for dev-facing model tools.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "architecture-studio-instrument-serif-familjen-grotesk",
+  "display": "Instrument Serif",
+  "body": "Familjen Grotesk",
+  "accent": null,
+  "personality": [
+   "residential",
+   "warm",
+   "editorial"
+  ],
+  "bestFor": [
+   "architecture-studio"
+  ],
+  "contrast": "Verified on a real award-listed architecture site; calm editorial serif for statements, plain grotesk for meta.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "architecture-studio-inter-tight-inter-tight",
+  "display": "Inter Tight",
+  "body": "Inter Tight",
+  "accent": null,
+  "personality": [
+   "rigorous",
+   "monochrome",
+   "institutional"
+  ],
+  "bestFor": [
+   "architecture-studio",
+   "music-artist"
+  ],
+  "contrast": "Free stand-in for the one-neutral-grotesque pattern (BIG/SANTAL/PDA); lean on weight 500 and size for hierarchy.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "architecture-studio-hanken-grotesk-newsreader",
+  "display": "Hanken Grotesk",
+  "body": "Newsreader",
+  "accent": null,
+  "personality": [
+   "swiss",
+   "refined",
+   "gallery"
+  ],
+  "bestFor": [
+   "architecture-studio"
+  ],
+  "contrast": "Free look-alike for the Suisse + Suisse Serif / Geometric + Suisse Works pairing.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "architecture-studio-archivo-narrow-source-sans-3",
+  "display": "Archivo Narrow",
+  "body": "Source Sans 3",
+  "accent": null,
+  "personality": [
+   "engineering",
+   "urbanism",
+   "signage"
+  ],
+  "bestFor": [
+   "architecture-studio"
+  ],
+  "contrast": "Free look-alike for MVRDV's DIN condensed + humanist sans combination.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "architecture-studio-space-mono-space-grotesk",
+  "display": "Space Mono",
+  "body": "Space Grotesk",
+  "accent": null,
+  "personality": [
+   "experimental",
+   "conceptual"
+  ],
+  "bestFor": [
+   "architecture-studio"
+  ],
+  "contrast": "Free route to the experimental mono voice (Snarkitecture-style) for conceptual studios.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "automotive-instrument-serif-hanken-grotesk",
+  "display": "Instrument Serif",
+  "body": "Hanken Grotesk",
+  "accent": null,
+  "personality": [
+   "luxury",
+   "calm"
+  ],
+  "bestFor": [
+   "automotive",
+   "event-conference"
+  ],
+  "contrast": "Luxury EV direction: refined serif display with a quiet sans for specs.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "automotive-unbounded-manrope",
+  "display": "Unbounded",
+  "body": "Manrope",
+  "accent": null,
+  "personality": [
+   "sporty",
+   "futuristic"
+  ],
+  "bestFor": [
+   "automotive"
+  ],
+  "contrast": "Wide, modern display for performance or sport EV brands; Manrope for readable specs.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "automotive-fraunces-figtree",
+  "display": "Fraunces",
+  "body": "Figtree",
+  "accent": null,
+  "personality": [
+   "outdoor",
+   "warm"
+  ],
+  "bestFor": [
+   "automotive",
+   "beauty-skincare",
+   "jewelry"
+  ],
+  "contrast": "Warm outdoor/adventure brand direction in the Rivian + Canela vein.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "beauty-skincare-gambetta-satoshi",
+  "display": "Gambetta",
+  "body": "Satoshi",
+  "accent": null,
+  "personality": [
+   "clinical-luxury",
+   "calm"
+  ],
+  "bestFor": [
+   "beauty-skincare"
+  ],
+  "contrast": "Old-style serif headings like Tatcha/Ritual with clean geometric body",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "beauty-skincare-albert-sans-albert-sans",
+  "display": "Albert Sans",
+  "body": "Albert Sans",
+  "accent": null,
+  "personality": [
+   "clean",
+   "fragrance"
+  ],
+  "bestFor": [
+   "beauty-skincare"
+  ],
+  "contrast": "Actually loaded by Vitruvi; single family with wide weight range",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "beauty-skincare-bricolage-grotesque-inter-tight",
+  "display": "Bricolage Grotesque",
+  "body": "Inter Tight",
+  "accent": null,
+  "personality": [
+   "bold",
+   "youthful"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "creative-agency"
+  ],
+  "contrast": "Expressive display for youth-leaning makeup",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "coffee-cafe-cabinet-grotesk-satoshi",
+  "display": "Cabinet Grotesk",
+  "body": "Satoshi",
+  "accent": null,
+  "personality": [
+   "bold",
+   "contemporary"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "edtech",
+   "fintech",
+   "kids-toys"
+  ],
+  "contrast": "Characterful display grotesk plus clean body for bold-colour roasters.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "coffee-cafe-young-serif-instrument-sans",
+  "display": "Young Serif",
+  "body": "Instrument Sans",
+  "accent": null,
+  "personality": [
+   "heritage",
+   "friendly"
+  ],
+  "bestFor": [
+   "coffee-cafe"
+  ],
+  "contrast": "Heritage serif punch with a clean sans, close to Windsor + GT Flexa feel.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "creative-agency-instrument-serif-instrument-sans",
+  "display": "Instrument Serif",
+  "body": "Instrument Sans",
+  "accent": null,
+  "personality": [
+   "editorial",
+   "brand-studio",
+   "modern"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "restaurant",
+   "wedding"
+  ],
+  "contrast": "Free family the real agency Instrument also uses (their custom versions share the names); editorial serif italics against clean sans.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "creative-agency-space-grotesk-space-mono",
+  "display": "Space Grotesk",
+  "body": "Space Mono",
+  "accent": null,
+  "personality": [
+   "technical",
+   "creative-dev"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "music-artist"
+  ],
+  "contrast": "Technical/serif-less mono layer like Studio Freight / Lusion-type studios (both Google).",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "creative-agency-gambarino-general-sans",
+  "display": "Gambarino",
+  "body": "General Sans",
+  "accent": null,
+  "personality": [
+   "editorial",
+   "brand identity"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "furniture-home",
+   "kids-toys"
+  ],
+  "contrast": "Free serif display + neo-grotesque counterpart to Saol + Neue Montreal.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "creative-agency-archivo-manrope",
+  "display": "Archivo",
+  "body": "Manrope",
+  "accent": null,
+  "personality": [
+   "versatile",
+   "product-design"
+  ],
+  "bestFor": [
+   "creative-agency"
+  ],
+  "contrast": "Manrope is verified on Cuberto; Archivo adds width range for large headlines.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "designer-portfolio-instrument-serif-inter-tight",
+  "display": "Instrument Serif",
+  "body": "Inter Tight",
+  "accent": null,
+  "personality": [
+   "editorial",
+   "designer-led",
+   "refined"
+  ],
+  "bestFor": [
+   "designer-portfolio"
+  ],
+  "contrast": "Free equivalent of the editorial-serif + neo-grotesque contrast (PP Editorial New + Neue Montreal; Louize + Neue Montreal).",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "designer-portfolio-general-sans-jetbrains-mono",
+  "display": "General Sans",
+  "body": "JetBrains Mono",
+  "accent": null,
+  "personality": [
+   "design-engineer",
+   "technical",
+   "calm"
+  ],
+  "bestFor": [
+   "designer-portfolio"
+  ],
+  "contrast": "Neutral UI sans + mono metadata, matches Rauno/Josh Comeau-style design-engineer sites.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "designer-portfolio-fraunces-karla",
+  "display": "Fraunces",
+  "body": "Karla",
+  "accent": null,
+  "personality": [
+   "warm",
+   "illustrator",
+   "friendly"
+  ],
+  "bestFor": [
+   "designer-portfolio",
+   "music-artist"
+  ],
+  "contrast": "Verified Fraunces + Karla on a music site; warm opsz serif works for illustrators and people-first designers.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "designer-portfolio-space-grotesk-ibm-plex-mono",
+  "display": "Space Grotesk",
+  "body": "IBM Plex Mono",
+  "accent": null,
+  "personality": [
+   "webgl",
+   "creative-dev",
+   "tech"
+  ],
+  "bestFor": [
+   "designer-portfolio",
+   "fashion-ecommerce"
+  ],
+  "contrast": "Free technical pairing for creative developers (Lusion-style Aeonik + Plex Mono).",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "designer-portfolio-newsreader-inter",
+  "display": "Newsreader",
+  "body": "Inter",
+  "accent": null,
+  "personality": [
+   "writer-designer",
+   "quiet",
+   "content-first"
+  ],
+  "bestFor": [
+   "designer-portfolio"
+  ],
+  "contrast": "Verified Inter + Newsreader on Paco Coursey; best for writing-forward portfolios.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "designer-portfolio-anton-inter",
+  "display": "Anton",
+  "body": "Inter",
+  "accent": null,
+  "personality": [
+   "graphic",
+   "loud"
+  ],
+  "bestFor": [
+   "designer-portfolio",
+   "event-conference"
+  ],
+  "contrast": "Condensed display for brash graphic designers/illustrators wanting poster-type energy.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "developer-tool-geist-geist-mono",
+  "display": "Geist",
+  "body": "Geist Mono",
+  "accent": null,
+  "personality": [
+   "technical",
+   "clean"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "saas"
+  ],
+  "contrast": "Open-source, the same system Vercel uses; excellent code/UI cohesion.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "developer-tool-archivo-martian-mono",
+  "display": "Archivo",
+  "body": "Martian Mono",
+  "accent": null,
+  "personality": [
+   "playful",
+   "fast"
+  ],
+  "bestFor": [
+   "developer-tool"
+  ],
+  "contrast": "Exactly the free pair Bun uses; width axis in Archivo allows expressive headings.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "developer-tool-bricolage-grotesque-jetbrains-mono",
+  "display": "Bricolage Grotesque",
+  "body": "JetBrains Mono",
+  "accent": null,
+  "personality": [
+   "quirky",
+   "friendly"
+  ],
+  "bestFor": [
+   "developer-tool"
+  ],
+  "contrast": "Characterful display for a mascot-style brand with a developer-trusted mono.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "developer-tool-switzer-commit-mono",
+  "display": "Switzer",
+  "body": "Commit Mono",
+  "accent": null,
+  "personality": [
+   "precise",
+   "minimal"
+  ],
+  "bestFor": [
+   "developer-tool"
+  ],
+  "contrast": "Swiss grotesk with a neutral mono (Commit Mono is OFL) similar to the Clerk/Resend feel.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "edtech-gabarito-figtree",
+  "display": "Gabarito",
+  "body": "Figtree",
+  "accent": null,
+  "personality": [
+   "friendly",
+   "energetic"
+  ],
+  "bestFor": [
+   "edtech"
+  ],
+  "contrast": "Rounded geometric display + Figtree body (as Preply) for youth and language apps.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "fashion-ecommerce-familjen-grotesk-instrument-sans",
+  "display": "Familjen Grotesk",
+  "body": "Instrument Sans",
+  "accent": null,
+  "personality": [
+   "modern",
+   "editorial",
+   "neutral"
+  ],
+  "bestFor": [
+   "fashion-ecommerce"
+  ],
+  "contrast": "Quirky-but-clean grotesque heading with neutral body, closest free feel to Maison Neue/Styrene single-family retail",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "fintech-familjen-grotesk-ibm-plex-sans",
+  "display": "Familjen Grotesk",
+  "body": "IBM Plex Sans",
+  "accent": null,
+  "personality": [
+   "modern",
+   "stable"
+  ],
+  "bestFor": [
+   "fintech"
+  ],
+  "contrast": "Characterful grotesk with a robust body face and Plex Mono available for numbers.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "fintech-bricolage-grotesque-dm-sans",
+  "display": "Bricolage Grotesque",
+  "body": "DM Sans",
+  "accent": null,
+  "personality": [
+   "friendly",
+   "bold"
+  ],
+  "bestFor": [
+   "fintech",
+   "restaurant"
+  ],
+  "contrast": "Heavy, friendly display for consumer wallets/neobanks.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "fitness-gym-barlow-condensed-inter-tight",
+  "display": "Barlow Condensed",
+  "body": "Inter Tight",
+  "accent": null,
+  "personality": [
+   "loud",
+   "energetic",
+   "value"
+  ],
+  "bestFor": [
+   "fitness-gym"
+  ],
+  "contrast": "Classic condensed athletic display with tight-metric body; free analogue of Interstate/Druk pairing.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "fitness-gym-anton-archivo",
+  "display": "Anton",
+  "body": "Archivo",
+  "accent": null,
+  "personality": [
+   "aggressive",
+   "streetwear"
+  ],
+  "bestFor": [
+   "fitness-gym"
+  ],
+  "contrast": "Anton approximates ultra-condensed Druk; Archivo is a robust sans with width axis.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "fitness-gym-clash-display-switzer",
+  "display": "Clash Display",
+  "body": "Switzer",
+  "accent": null,
+  "personality": [
+   "modern",
+   "boutique",
+   "confident"
+  ],
+  "bestFor": [
+   "fitness-gym"
+  ],
+  "contrast": "Contemporary boutique-studio feel; Switzer is the exact body used by Solidcore.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "fitness-gym-fraunces-general-sans",
+  "display": "Fraunces",
+  "body": "General Sans",
+  "accent": null,
+  "personality": [
+   "premium",
+   "wellness",
+   "club"
+  ],
+  "bestFor": [
+   "fitness-gym"
+  ],
+  "contrast": "Premium athletic-club register like Life Time: serif display on cream with clean body.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "furniture-home-instrument-sans-jetbrains-mono",
+  "display": "Instrument Sans",
+  "body": "JetBrains Mono",
+  "accent": null,
+  "personality": [
+   "modern",
+   "technical"
+  ],
+  "bestFor": [
+   "furniture-home"
+  ],
+  "contrast": "Sans headline with mono spec labels, Floyd-style",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "furniture-home-newsreader-schibsted-grotesk",
+  "display": "Newsreader",
+  "body": "Schibsted Grotesk",
+  "accent": null,
+  "personality": [
+   "literary",
+   "quiet"
+  ],
+  "bestFor": [
+   "furniture-home"
+  ],
+  "contrast": "Text serif headings and grotesque body for a considered feel",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "furniture-home-bricolage-grotesque-figtree",
+  "display": "Bricolage Grotesque",
+  "body": "Figtree",
+  "accent": null,
+  "personality": [
+   "friendly",
+   "dtc"
+  ],
+  "bestFor": [
+   "furniture-home",
+   "kids-toys"
+  ],
+  "contrast": "Playful modular-furniture DTC feel",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "health-clinic-fraunces-instrument-sans",
+  "display": "Fraunces",
+  "body": "Instrument Sans",
+  "accent": null,
+  "personality": [
+   "warm",
+   "premium",
+   "human"
+  ],
+  "bestFor": [
+   "health-clinic",
+   "hotel-travel"
+  ],
+  "contrast": "Soft-wonk serif gives the warmth of Ivar/Domaine/Teodor; Instrument Sans is calm and legible at small sizes.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "health-clinic-gambetta-general-sans",
+  "display": "Gambetta",
+  "body": "General Sans",
+  "accent": null,
+  "personality": [
+   "gentle",
+   "modern"
+  ],
+  "bestFor": [
+   "health-clinic"
+  ],
+  "contrast": "Humanist serif with slightly wedge terminals mirrors Muoto-style warmth; General Sans is clean for UI.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "health-clinic-figtree-figtree",
+  "display": "Figtree",
+  "body": "Figtree",
+  "accent": null,
+  "personality": [
+   "approachable",
+   "consumer-health"
+  ],
+  "bestFor": [
+   "health-clinic"
+  ],
+  "contrast": "Single-family friendly sans, closest free analogue to the one-family Headspace/Cerebral approach.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "hotel-travel-erode-general-sans",
+  "display": "Erode",
+  "body": "General Sans",
+  "accent": null,
+  "personality": [
+   "warm",
+   "design-led"
+  ],
+  "bestFor": [
+   "hotel-travel"
+  ],
+  "contrast": "Soft contemporary serif + friendly grotesk for boutique/social-hotel warmth.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "kids-toys-fredoka-nunito",
+  "display": "Fredoka",
+  "body": "Nunito",
+  "accent": null,
+  "personality": [
+   "playful",
+   "friendly"
+  ],
+  "bestFor": [
+   "kids-toys"
+  ],
+  "contrast": "Rounded friendly, in same spirit as Rubik/Poppins toy brands",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "kids-toys-rubik-rubik",
+  "display": "Rubik",
+  "body": "Rubik",
+  "accent": null,
+  "personality": [
+   "sturdy",
+   "toy"
+  ],
+  "bestFor": [
+   "kids-toys"
+  ],
+  "contrast": "Used verbatim by Grimm's",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "law-consulting-libre-caslon-text-inter-tight",
+  "display": "Libre Caslon Text",
+  "body": "Inter Tight",
+  "accent": null,
+  "personality": [
+   "classic",
+   "institutional"
+  ],
+  "bestFor": [
+   "law-consulting"
+  ],
+  "contrast": "Old-style serif gravitas with a compact UI sans for tables and fee schedules.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "law-consulting-sentient-general-sans",
+  "display": "Sentient",
+  "body": "General Sans",
+  "accent": null,
+  "personality": [
+   "approachable",
+   "modern"
+  ],
+  "bestFor": [
+   "law-consulting"
+  ],
+  "contrast": "Modern serif with warmth (like Quincy/Chronicle) for boutique and online legal services.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "music-artist-anton-space-grotesk",
+  "display": "Anton",
+  "body": "Space Grotesk",
+  "accent": null,
+  "personality": [
+   "loud",
+   "club",
+   "bold"
+  ],
+  "bestFor": [
+   "music-artist"
+  ],
+  "contrast": "Free equivalent of Druk/Alternate Gothic condensed headlines over a technical sans; fits electronic, hip-hop, festival.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "music-artist-unbounded-space-grotesk",
+  "display": "Unbounded",
+  "body": "Space Grotesk",
+  "accent": null,
+  "personality": [
+   "indie",
+   "experimental",
+   "playful"
+  ],
+  "bestFor": [
+   "music-artist"
+  ],
+  "contrast": "Verified on Big Thief; wide rounded display for experimental/indie acts.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "music-artist-bebas-neue-libre-franklin",
+  "display": "Bebas Neue",
+  "body": "Libre Franklin",
+  "accent": null,
+  "personality": [
+   "label",
+   "punk",
+   "poster"
+  ],
+  "bestFor": [
+   "music-artist"
+  ],
+  "contrast": "Libre Franklin verified on Ninja Tune; Bebas Neue supplies a condensed poster voice for labels.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "nonprofit-source-serif-4-inter",
+  "display": "Source Serif 4",
+  "body": "Inter",
+  "accent": null,
+  "personality": [
+   "bookish",
+   "trustworthy",
+   "humane"
+  ],
+  "bestFor": [
+   "nonprofit"
+  ],
+  "contrast": "Observed at Room to Read (Source Serif) and GiveDirectly/Wikimedia (Inter); credible storytelling plus readable UI.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "nonprofit-fraunces-public-sans",
+  "display": "Fraunces",
+  "body": "Public Sans",
+  "accent": null,
+  "personality": [
+   "warm",
+   "civic"
+  ],
+  "bestFor": [
+   "nonprofit"
+  ],
+  "contrast": "Warm display serif for emotive impact numerals with a civic-grade body face.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "nonprofit-erode-satoshi",
+  "display": "Erode",
+  "body": "Satoshi",
+  "accent": null,
+  "personality": [
+   "gentle",
+   "contemporary"
+  ],
+  "bestFor": [
+   "nonprofit"
+  ],
+  "contrast": "Soft contemporary serif for foundations and arts/conservation causes.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "photographer-portfolio-inter-tight-inter",
+  "display": "Inter Tight",
+  "body": "Inter",
+  "accent": null,
+  "personality": [
+   "neutral",
+   "gallery",
+   "editorial"
+  ],
+  "bestFor": [
+   "photographer-portfolio"
+  ],
+  "contrast": "Free stand-in for Helvetica/Univers/Neue Haas Grotesk single-family sites; use weight and size for hierarchy.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "photographer-portfolio-eb-garamond-inter",
+  "display": "EB Garamond",
+  "body": "Inter",
+  "accent": null,
+  "personality": [
+   "fine-art",
+   "architectural",
+   "refined"
+  ],
+  "bestFor": [
+   "photographer-portfolio"
+  ],
+  "contrast": "Verified combination on TERAKAWA; classic serif titles with a clean UI sans.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "photographer-portfolio-cormorant-garamond-space-mono",
+  "display": "Cormorant Garamond",
+  "body": "Space Mono",
+  "accent": null,
+  "personality": [
+   "fine-art",
+   "analogue",
+   "archival"
+  ],
+  "bestFor": [
+   "photographer-portfolio"
+  ],
+  "contrast": "Verified Cormorant (Sally Mann) + mono caption layer (Courier-like).",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "real-estate-newsreader-instrument-sans",
+  "display": "Newsreader",
+  "body": "Instrument Sans",
+  "accent": null,
+  "personality": [
+   "prime",
+   "editorial",
+   "quiet-luxury"
+  ],
+  "bestFor": [
+   "real-estate"
+  ],
+  "contrast": "Close in spirit to Tiempos/Freight editorial headlines with a neutral Swiss-style UI face.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "real-estate-boska-satoshi",
+  "display": "Boska",
+  "body": "Satoshi",
+  "accent": null,
+  "personality": [
+   "boutique",
+   "contemporary"
+  ],
+  "bestFor": [
+   "real-estate",
+   "wedding"
+  ],
+  "contrast": "Contemporary high-contrast serif with a modern grotesk: boutique agency and new-development feel.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "real-estate-bricolage-grotesque-hanken-grotesk",
+  "display": "Bricolage Grotesque",
+  "body": "Hanken Grotesk",
+  "accent": null,
+  "personality": [
+   "friendly",
+   "modern",
+   "local"
+  ],
+  "bestFor": [
+   "real-estate",
+   "saas"
+  ],
+  "contrast": "Character-rich sans for friendly modern brokerages, avoiding the serif luxury cliche.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "restaurant-young-serif-figtree",
+  "display": "Young Serif",
+  "body": "Figtree",
+  "accent": null,
+  "personality": [
+   "heritage",
+   "warm",
+   "convivial"
+  ],
+  "bestFor": [
+   "restaurant"
+  ],
+  "contrast": "Chunky old-style serif near Cheltenham warmth with a friendly humanist sans.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "saas-satoshi-general-sans",
+  "display": "Satoshi",
+  "body": "General Sans",
+  "accent": null,
+  "personality": [
+   "modern",
+   "confident"
+  ],
+  "bestFor": [
+   "saas"
+  ],
+  "contrast": "Geometric-humanist pair close in feel to Cal Sans-style identities, free commercial licence.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "saas-ibm-plex-sans-ibm-plex-mono",
+  "display": "IBM Plex Sans",
+  "body": "IBM Plex Mono",
+  "accent": null,
+  "personality": [
+   "serious",
+   "technical"
+  ],
+  "bestFor": [
+   "saas"
+  ],
+  "contrast": "Engineered, slightly retro; good for ops/infra-leaning SaaS.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "wedding-newsreader-figtree",
+  "display": "Newsreader",
+  "body": "Figtree",
+  "accent": null,
+  "personality": [
+   "romantic",
+   "editorial"
+  ],
+  "bestFor": [
+   "wedding"
+  ],
+  "contrast": "Text-serif warmth like Plantin/New Spirit, avoiding Playfair.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ },
+ {
+  "id": "wedding-gloock-hanken-grotesk",
+  "display": "Gloock",
+  "body": "Hanken Grotesk",
+  "accent": null,
+  "personality": [
+   "fashion",
+   "elevated"
+  ],
+  "bestFor": [
+   "wedding"
+  ],
+  "contrast": "High-contrast but sturdier display serif similar to Canela/Didot mood.",
+  "setting": {},
+  "seenOn": [],
+  "from": "niche-research"
+ }
+]

@@ -1,0 +1,1231 @@
+{
+ "category": "portfolio-agency",
+ "sourcePage": "https://webflow.com/templates/category/portfolio-and-agency-websites",
+ "sourceNote": "Category grid is rendered client-side (no template links in static HTML); templates were found via WebSearch of webflow.com/templates/html/* pages in this category, preview URLs read from each template page. Values below were read from the live *.webflow.io HTML and the shared Webflow CSS file of each site.",
+ "templates": [
+  {
+   "name": "Agencieos",
+   "templateUrl": "https://webflow.com/templates/html/agencieos-agency-website-template",
+   "previewUrl": "https://agency-portfolio-template.webflow.io/agency-demo/home",
+   "designer": "Fouroom (credited in footer)",
+   "mood": "dark, quiet, editorial, big-agency confidence",
+   "theme": "dark",
+   "typography": {
+    "families": [
+     {
+      "family": "system-ui stack (-apple-system, Segoe UI, Roboto, Helvetica Neue)",
+      "source": "system",
+      "role": "display",
+      "weights": [
+       400,
+       500,
+       600,
+       700
+      ]
+     },
+     {
+      "family": "Inter",
+      "source": "custom",
+      "role": "body",
+      "weights": [
+       300,
+       400,
+       500,
+       600,
+       700,
+       800
+      ]
+     },
+     {
+      "family": "Baskervville",
+      "source": "google",
+      "role": "accent",
+      "weights": [
+       400
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "system-ui",
+      "size": "4.5vw (5vw >=1440, 5.5vw >=1920, 3rem tablet, 2rem phone)",
+      "weight": 600,
+      "lineHeight": "1.15",
+      "tracking": "-0.03em (-0.06em when uppercase)",
+      "case": "none",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "system-ui",
+      "size": "2.25rem (2.5rem >=1440, 2.75rem >=1920)",
+      "weight": 500,
+      "lineHeight": "1.1",
+      "tracking": "-0.02em",
+      "case": "none",
+      "style": "normal"
+     },
+     "h3": {
+      "family": "Baskervville (.display-3.serif)",
+      "size": "inherits h5 1.25rem",
+      "weight": 400,
+      "lineHeight": "1.3",
+      "tracking": "0",
+      "case": "none",
+      "style": "italic"
+     },
+     "eyebrow": {
+      "family": "system-ui",
+      "size": "0.75rem (.caption / .category-holder, with 8px coloured dot)",
+      "weight": 500,
+      "lineHeight": "1.3",
+      "case": "none"
+     },
+     "body": {
+      "family": "system-ui",
+      "size": "1rem (1.125rem >=1440, 1.25rem >=1920)",
+      "weight": 400,
+      "lineHeight": "1.5",
+      "tracking": "0.3px"
+     },
+     "nav": {
+      "family": "system-ui",
+      "size": "0.75rem caption",
+      "weight": 500,
+      "lineHeight": "1",
+      "tracking": "0.04em",
+      "case": "upper"
+     },
+     "button": {
+      "family": "system-ui",
+      "size": "0.75rem",
+      "weight": 400,
+      "lineHeight": "1",
+      "case": "none",
+      "notes": "pill (100px radius), bg #333333f2, padding 12px 20px, fill-wipe hover in #0070c9"
+     },
+     "caption": {
+      "family": "system-ui",
+      "size": "0.75rem",
+      "weight": 500,
+      "lineHeight": "1.3"
+     },
+     "bigNumber": {
+      "family": "system-ui",
+      "size": "0.625rem superscript index (.sup) next to 4vw service words",
+      "weight": 400
+     },
+     "display0": {
+      "family": "system-ui",
+      "size": "11vw (10vw >=1440)",
+      "weight": "500/600",
+      "lineHeight": "0.9",
+      "tracking": "-0.05em",
+      "case": "upper"
+     },
+     "marqueeWords": {
+      "family": "system-ui",
+      "size": "4vw (.link-moving-typo)",
+      "weight": "500/600",
+      "lineHeight": "1",
+      "tracking": "-0.03em",
+      "case": "upper"
+     }
+    },
+    "scaleRatio": "h1/body ~4.3x at 1440 (72px/18px); display-0 ~8x; section h2 only ~2.2x body",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 10,
+      "lines": 2,
+      "case": "sentence",
+      "emphasis": "none; centred, ends with a full stop",
+      "example": "We are a collective..."
+     },
+     {
+      "where": "section (work intro)",
+      "words": 8,
+      "lines": 2,
+      "case": "sentence",
+      "emphasis": "none; hard line break chosen by designer (two text nodes)",
+      "example": "Our goal is to change"
+     },
+     {
+      "where": "section (services)",
+      "words": 5,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "a horizontal marquee of service names at 4vw, separated by 5vw x 1px hairline dashes, each with superscript 01-05",
+      "example": "Design and branding 01"
+     },
+     {
+      "where": "project card",
+      "words": 2,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "small uppercase h4 name, then a full serif-italic sentence below as the 'dek'",
+      "example": "Common Ground"
+     },
+     {
+      "where": "footer",
+      "words": 1,
+      "lines": 1,
+      "case": "none",
+      "emphasis": "city names set as display-2 headlines (Montreal / New York) with address caption beside",
+      "example": "Montreal"
+     }
+    ],
+    "hierarchyDevices": [
+     "Size jumps are modest for sections (h2 ~2.5rem) but the hero and marquee use viewport units (4.5-11vw), so 'big' is reserved for 1-2 moments per page",
+     "Uppercase used for short labels/names (project names, nav, service marquee) and sentence case for statements - case signals role",
+     "Serif italic (Baskervville) is applied to a WHOLE secondary line (the project description under an uppercase name), never to one word inside a headline",
+     "Superscript numerals (01-05) on service words as index marks",
+     "Tight negative tracking scales with size: -0.01em (display-3) -> -0.02em (h2) -> -0.03em (h1) -> -0.05/-0.06em (uppercase display)",
+     "Hairline vertical rule (.line-left, 1px) between split panels instead of cards"
+    ],
+    "notes": "Display face is the OS system-ui stack - no 'brand font' at all; personality comes from size, tracking and case. DM Sans is requested via WebFont loader but not referenced in the CSS."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#0d0d11",
+      "role": "bg",
+      "share": "~65%"
+     },
+     {
+      "hex": "#121217",
+      "role": "surface (grey/dark-grey panels, footer)",
+      "share": "~15%"
+     },
+     {
+      "hex": "#ffffff",
+      "role": "text + one inverted white split panel",
+      "share": "~12%"
+     },
+     {
+      "hex": "#333333f2",
+      "role": "button fill / outlines",
+      "share": "~1%"
+     },
+     {
+      "hex": "#0070c9",
+      "role": "accent (button hover wipe only)",
+      "share": "<1%"
+     },
+     {
+      "hex": "#bbaf9a",
+      "role": "tan panel option (inner pages)",
+      "share": "0-5%"
+     },
+     {
+      "hex": "#ff4b27",
+      "role": "red option",
+      "share": "<1%"
+     }
+    ],
+    "hueCount": 1,
+    "accentUsage": "effectively none at rest; blue only appears as hover fill on buttons; category dots carry per-project colour",
+    "sectionBackgrounds": "near-black throughout, two values (#0d0d11 / #121217) alternate; one white half-panel in the 'story' split section inverts text to black",
+    "imageryRole": "full-bleed video showreel and 80vh project images carry all the colour",
+    "notes": "Palette also defines tan #bbaf9a, green-grey #adb2a9, slate-grey #8f9bbd as muted panel colours for other demos - desaturated, never saturated brights."
+   },
+   "layout": {
+    "sections": [
+     "nav: transparent bar, logo centred absolutely, links split left/right in two groups, uppercase 0.75rem tracking 0.04em, underline-grow hover",
+     "hero: 75vh, sticky, one centred sentence h1 (max ~10 words), scroll-down line at bottom; no image, no button",
+     "showreel: full-width 80vh video with circular play button",
+     "work: centred 2-line h2, then 2-col no-gap grid (row gap 7rem) of 80vh images with name (uppercase) + serif italic dek + coloured category dot",
+     "services: 100vh section, short centred h2 + infinite horizontal line of uppercase 4vw service words with superscripts and hairline dashes",
+     "story: 50/50 split, image left, white panel right with black h2 and text link",
+     "news: centred h2 + display-3 subtitle, list rows (category dot, date caption, title)",
+     "newsletter: 50/50 split on dark grey with hairline divider",
+     "footer: city names as headlines + address captions, 6-col grid"
+    ],
+    "grid": "6-col CSS grid (grid-6, gap 3rem), container 992px -> 1200px (>=1440) -> 1680px (>=1920); hero pads 12rem 6rem 6rem",
+    "radius": "0 on images; pill (100px) on buttons and dots",
+    "borders": "1px hairlines: vertical split divider, horizontal 5vw dashes in marquee, hover underlines on links",
+    "spacing": "section padding 6rem (6vw >=1440; 3rem tablet; 2rem phone)",
+    "cards": "none - projects are bare image + text stacks",
+    "nav": "centred logo, two link clusters, uppercase micro type",
+    "footer": "dark grey, cities as display headings",
+    "imagery": "large cropped photography/video, 80vh tall, skew-on-load reveal"
+   },
+   "distinctive": [
+    "Hero is just one long sentence with a full stop - no subheading, no CTA, no image",
+    "System font as display face, made expensive with -0.03em tracking and vw sizing",
+    "Services shown as a giant uppercase ticker with superscript indexes instead of icon cards",
+    "Footer headline is the office cities, not a CTA",
+    "Serif italic only as a full-line 'dek' role under uppercase names"
+   ],
+   "templateyBits": [
+    "Lorem-level news list and generic 'Subscribe to our newsletter' split",
+    "Preloader + skew-on-load animations on every block"
+   ]
+  },
+  {
+   "name": "Jordon",
+   "templateUrl": "https://webflow.com/templates/html/jordon-portfolio-website-template",
+   "previewUrl": "https://jordon-template.webflow.io/",
+   "designer": "Airframe Studio",
+   "mood": "dark, condensed, poster-like freelancer",
+   "theme": "dark",
+   "typography": {
+    "families": [
+     {
+      "family": "Antonio",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       100,
+       400,
+       700
+      ]
+     },
+     {
+      "family": "Plus Jakarta Sans",
+      "source": "google",
+      "role": "body",
+      "weights": [
+       400,
+       600
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Antonio",
+      "size": "3.5rem (base h1); hero wordmark .big-text 34vw -> 26rem (>=1280) -> 28rem (>=1440)",
+      "weight": "400 (wordmark 700)",
+      "lineHeight": "1.2 (wordmark 1)",
+      "tracking": "2px",
+      "case": "upper (copy is typed in caps)",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Antonio",
+      "size": "3rem",
+      "weight": 400,
+      "lineHeight": "1.2",
+      "tracking": "2px",
+      "case": "upper"
+     },
+     "h3": {
+      "family": "Antonio",
+      "size": "2.5rem",
+      "weight": 400,
+      "lineHeight": "1.2",
+      "tracking": "2px",
+      "case": "upper"
+     },
+     "h4": {
+      "family": "Antonio",
+      "size": "2rem",
+      "weight": 400,
+      "lineHeight": "1.3",
+      "tracking": "2px",
+      "case": "upper"
+     },
+     "eyebrow": {
+      "family": "Antonio",
+      "size": "1.25rem (.text-banner-small in marquee)",
+      "weight": 100,
+      "tracking": "1px",
+      "case": "upper"
+     },
+     "body": {
+      "family": "Plus Jakarta Sans",
+      "size": "1rem",
+      "weight": 400,
+      "lineHeight": "1.5"
+     },
+     "bodyLarge": {
+      "family": "Plus Jakarta Sans",
+      "size": "1.125rem",
+      "weight": 400,
+      "lineHeight": "1.5"
+     },
+     "nav": {
+      "family": "Plus Jakarta Sans",
+      "size": "1rem",
+      "weight": 400,
+      "case": "none",
+      "notes": "colour #b0b0b0, includes email and 'X'/'Ig' as text links"
+     },
+     "button": {
+      "family": "Plus Jakarta Sans",
+      "size": "1rem",
+      "weight": 400,
+      "notes": "pill 50px radius, off-white fill + dark text, or ghost with 1px off-white border; padding .75rem 1.5rem"
+     },
+     "caption": {
+      "family": "Plus Jakarta Sans",
+      "size": "1rem footer links",
+      "weight": 600
+     },
+     "bigNumber": {
+      "family": "Antonio",
+      "size": "6rem (.home-announcement-banner-heading)",
+      "weight": 400,
+      "case": "upper"
+     },
+     "projectTitle": {
+      "family": "Plus Jakarta Sans",
+      "size": "1.5rem (.heading-style-h5)",
+      "weight": 400,
+      "lineHeight": "1.4",
+      "case": "upper (typed)"
+     }
+    },
+    "scaleRatio": "h2 3x body; banner 6x; wordmark ~28x (448px/16px)",
+    "headlines": [
+     {
+      "where": "hero wordmark",
+      "words": 1,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "name only, 28rem Antonio 700 in muted silver #b0b0b0, pushed up -78px and right so it bleeds off the top/edge",
+      "example": "JORDON"
+     },
+     {
+      "where": "hero statement",
+      "words": 6,
+      "lines": 2,
+      "case": "upper",
+      "emphasis": "none; left column of a 1fr 1fr grid, paragraph in right column",
+      "example": "Crafting stunning websites..."
+     },
+     {
+      "where": "section",
+      "words": 2,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "none, centred",
+      "example": "Recent works"
+     },
+     {
+      "where": "banner",
+      "words": 8,
+      "lines": 2,
+      "case": "upper",
+      "emphasis": "two single-line nowrap 6rem lines; first left-aligned off-white, second right-aligned (align-self:flex-end) in teal #1e5f59 - colour change applies to the WHOLE line",
+      "example": "Turn your idea..."
+     },
+     {
+      "where": "feature columns",
+      "words": 2,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "none; 2rem labels over plain lists",
+      "example": "Expertise"
+     }
+    ],
+    "hierarchyDevices": [
+     "One condensed display family at a single weight (400) for every heading; hierarchy = size only (6rem / 3.5 / 3 / 2.5 / 2rem) plus 2px tracking",
+     "Weight extremes reserved for two special roles: 700 for the giant wordmark, 100 (hairline) for the marquee tags",
+     "All-caps everywhere in display, sentence-case sans in body - case contrast instead of style contrast",
+     "Second line of a two-line banner shifted to the right edge and recoloured teal - position + colour on a full line",
+     "Muted wordmark (#b0b0b0, same as body text) so the giant name is texture, not a shout"
+    ],
+    "notes": "Grey body text (#b0b0b0) vs off-white headings (#eceff0) gives a 2-step text hierarchy on near-black."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#0e1011",
+      "role": "bg",
+      "share": "~80%"
+     },
+     {
+      "hex": "#191b1d",
+      "role": "surface (footer, divider lines)",
+      "share": "~8%"
+     },
+     {
+      "hex": "#eceff0",
+      "role": "text headings + primary button fill",
+      "share": "~5%"
+     },
+     {
+      "hex": "#b0b0b0",
+      "role": "muted body text + wordmark",
+      "share": "~5%"
+     },
+     {
+      "hex": "#1e5f59",
+      "role": "accent (marquee band bg + one banner line)",
+      "share": "~3%"
+     },
+     {
+      "hex": "#2d2d2d",
+      "role": "border/charcoal",
+      "share": "<1%"
+     }
+    ],
+    "hueCount": 1,
+    "accentUsage": "a deep desaturated teal used as a full-width marquee strip and one headline line; never on buttons",
+    "sectionBackgrounds": "all the same near-black; only the teal marquee strip and #191b1d footer break it",
+    "imageryRole": "16:9 project images carry colour; tiled 150px 'box' pattern PNG over top 70vh of hero as texture",
+    "notes": "Accent is dark and low-chroma (teal #1e5f59), not a neon - it reads as a second neutral."
+   },
+   "layout": {
+    "sections": [
+     "giant wordmark band above the nav (name in 28rem type, cropped)",
+     "nav: logo, text links incl. email and 'X' / 'Ig', pill 'Book a Free Call'",
+     "hero: 2-col grid (gap 5rem) - caps statement left, intro paragraph right; padding 7rem",
+     "teal marquee strip of uppercase hairline-weight service tags (gap 3rem)",
+     "recent works: centred caps h2, then single-column stack of full-width 16:9 images with caps title, paragraph and 'View Project' link (huge vertical gaps)",
+     "two-line 6rem banner (left / right aligned)",
+     "3-col list: Expertise / Trusted by / What people say - plain text lists, no cards",
+     "footer: #191b1d, centred link row, 1px divider, credit"
+    ],
+    "grid": "container 80rem, side padding 5%, 2-col hero and 3-col feature grid",
+    "radius": "0 on images; pill buttons",
+    "borders": "1px #191b1d divider in footer only",
+    "spacing": "padding-section-large 7rem top/bottom",
+    "cards": "none",
+    "nav": "plain text links, email as a nav item",
+    "footer": "centred link row, dark surface",
+    "imagery": "16:9 cover crops, one per row"
+   },
+   "distinctive": [
+    "Name as a cropped, muted 28rem wordmark bleeding off the top of the page",
+    "Single condensed face (Antonio) at weight 400 doing all heading work - no bold",
+    "Hairline (100) caps in the marquee vs 700 in the wordmark: weight extremes as roles",
+    "Two-line banner with the second line pushed right and recoloured",
+    "Client list and testimonials as plain text columns instead of logos/cards"
+   ],
+   "templateyBits": [
+    "Lorem ipsum project descriptions",
+    "Marquee of service tags is a common freelancer-template device"
+   ]
+  },
+  {
+   "name": "Portum 128",
+   "templateUrl": "https://webflow.com/templates/html/portum128-agency-website-template",
+   "previewUrl": "https://portum-128.webflow.io/home-1",
+   "designer": "128 Digital",
+   "mood": "loud, playful, tilted, stickered",
+   "theme": "mixed",
+   "typography": {
+    "families": [
+     {
+      "family": "Syne",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       500,
+       600,
+       700
+      ]
+     },
+     {
+      "family": "Inter",
+      "source": "google",
+      "role": "body",
+      "weights": [
+       300,
+       400,
+       500
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Syne",
+      "size": "80px base; hero .size 100px (>=1280) / 120px (>=1440); 65px tablet, 50px phone",
+      "weight": 700,
+      "lineHeight": "1.1em (1em in hero)",
+      "tracking": "0",
+      "case": "none",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Syne",
+      "size": "54px (62px >=1280)",
+      "weight": 600,
+      "lineHeight": "1.1em",
+      "tracking": "-1.86px",
+      "case": "capitalize (Title Case forced by CSS)"
+     },
+     "h3": {
+      "family": "Syne",
+      "size": "30px",
+      "weight": 700,
+      "lineHeight": "1.2em",
+      "tracking": "-0.96px"
+     },
+     "h4": {
+      "family": "Syne",
+      "size": "28px",
+      "weight": 700,
+      "lineHeight": "1.2em"
+     },
+     "eyebrow": {
+      "family": "Inter",
+      "size": "20px rotated -90deg (author name) / date rotated -90deg",
+      "weight": 500
+     },
+     "body": {
+      "family": "Inter",
+      "size": "18px",
+      "weight": 300,
+      "lineHeight": "1.5em",
+      "tracking": "0.18px",
+      "colour": "#e9e5ddcc"
+     },
+     "nav": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": 400,
+      "case": "capitalize",
+      "colour": "#ffffffb3"
+     },
+     "button": {
+      "family": "Inter",
+      "size": "20px",
+      "weight": 400,
+      "tracking": "-0.6px",
+      "case": "upper",
+      "notes": "pill 80px radius, min-height 52px, padding 4px 24px 4px 4px with a circle icon on the left; mint #7afaa0 or #dadacc fill"
+     },
+     "caption": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": 300
+     },
+     "bigNumber": {
+      "family": "Syne",
+      "size": "56px",
+      "weight": 500,
+      "lineHeight": "1.1em",
+      "tracking": "-1.68px",
+      "notes": "trailing '+' coloured mint #7afaa0"
+     },
+     "marquee": {
+      "family": "Inter",
+      "size": "40px (50px >=1280)",
+      "weight": 500,
+      "lineHeight": "1em",
+      "case": "upper",
+      "notes": "three rows rotated -8.4deg: solid white, transparent with 1px text-stroke, 40% opacity"
+     },
+     "sticker": {
+      "family": "Syne",
+      "size": "26px",
+      "weight": 600,
+      "notes": "principle statements in mint/peach blocks rotated -4deg / +2deg"
+     }
+    },
+    "scaleRatio": "h1/body ~6.7x (120/18); h2 3.4x",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 3,
+      "lines": 2,
+      "case": "title",
+      "emphasis": "line 1 is a separate div with an inline icon image before the word; line 2 is the h1; both identical 120px Syne 700 - emphasis by an image glyph, not a style change",
+      "example": "Limitless / Design Solutions"
+     },
+     {
+      "where": "section",
+      "words": 4,
+      "lines": 2,
+      "case": "title (CSS capitalize)",
+      "emphasis": "none",
+      "example": "Where Creativity & Expertise..."
+     },
+     {
+      "where": "section",
+      "words": 5,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "none",
+      "example": "What Can I Do..."
+     },
+     {
+      "where": "section",
+      "words": 1,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "two words set solid (no space)",
+      "example": "KeyPrinciples"
+     }
+    ],
+    "hierarchyDevices": [
+     "Rotation: marquee tilted -8.4deg, sticker blocks -4/+2deg, vertical (-90deg) author name and blog dates",
+     "Outline text (-webkit-text-stroke 1px) as a whole marquee row alternating with solid and 40%-opacity rows",
+     "Counters: 56px Syne numerals with a coloured '+' suffix as the only colour accent in the block",
+     "Background swap per section (dark #111113 <-> cream #e5e5d5) changes text colour and resets hierarchy",
+     "Negative tracking proportional to size (-1.86px at 54px, -1.68px at 56px, -0.96px at 30px)"
+    ],
+    "notes": "Body copy is light (300) and 80%-alpha cream on dark so the bold Syne headings dominate without needing a third weight."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#111113",
+      "role": "bg (dark sections)",
+      "share": "~50%"
+     },
+     {
+      "hex": "#e5e5d5",
+      "role": "bg (hero, principles, blog) light cream",
+      "share": "~30%"
+     },
+     {
+      "hex": "#f5f5eb",
+      "role": "heading text on dark",
+      "share": "~4%"
+     },
+     {
+      "hex": "#e9e5ddcc",
+      "role": "body text on dark (80% alpha)",
+      "share": "~4%"
+     },
+     {
+      "hex": "#7afaa0",
+      "role": "accent mint (CTA, '+', stickers, card hover bg)",
+      "share": "~5%"
+     },
+     {
+      "hex": "#fed0ab",
+      "role": "secondary accent peach (alternate stickers)",
+      "share": "~2%"
+     },
+     {
+      "hex": "#d6d6c6",
+      "role": "surface (project cards on dark)",
+      "share": "~4%"
+     },
+     {
+      "hex": "#ff643d",
+      "role": "orange (defined, sparingly)",
+      "share": "<1%"
+     }
+    ],
+    "hueCount": 3,
+    "accentUsage": "mint is used generously but in discrete objects (pill CTA, number suffix, rotated sticker blocks, green slab behind tilted project cards)",
+    "sectionBackgrounds": "alternates dark / cream with torn/curved PNG edge images (image-bgr-top / -bottom) between them",
+    "imageryRole": "cut-out portrait on the right of the hero; project images inside warm-grey cards with 8px radius",
+    "notes": "Warm greys (#d6d6c6, #dadacc, #e5e5d5) instead of pure white - the 'light' is olive-cream."
+   },
+   "layout": {
+    "sections": [
+     "nav: logo, dropdown menus, mint pill 'LET'S TALK' with circle icon",
+     "hero: cream bg with texture image, min-height 720px; left 55% = icon + word line, 120px h1 line, small paragraph absolutely placed, author name rotated -90deg; right = large cut-out image pushed -6% off the edge",
+     "tilted triple marquee band (solid / outline / faded) crossing the transition into dark",
+     "about: image block with rotated bg slab + 'talk' round button, h2 + paragraph",
+     "services: counters (3.460+, 1.452+, 15+) and a mint 'Certified UX' tag; list of service rows with 150x100 thumb, h3, project count, circle arrow",
+     "portfolio grid: cards #d6d6c6 radius 8px that lift off a mint slab on hover, name + discipline + circle arrow",
+     "principles on cream: h2 + quote + CTA left, four rotated mint/peach sticker statements right",
+     "blog on cream with vertical date column"
+    ],
+    "grid": "container 1200px -> 1360px (>=1440), padding 15px; hero content 55% width",
+    "radius": "8px cards/stickers, 4px thumbs/tags, pill buttons, 50% circle buttons",
+    "borders": "1px circle outlines on arrow buttons",
+    "spacing": "section 80px (130px >=1280); bottom 180-250px on cream sections to make room for torn edges",
+    "cards": "warm grey #d6d6c6 cards, 8px radius, 8px inner padding, mint slab underneath revealed on hover",
+    "nav": "dark bar, capitalised 16px links at 70% white",
+    "footer": "not inspected in detail",
+    "imagery": "cut-out person, textured backgrounds, illustrated edge transitions"
+   },
+   "distinctive": [
+    "Two-line hero where the first line is preceded by an inline image glyph instead of a styled word",
+    "Rotations everywhere as a consistent motif (-8.4deg marquee, -4/+2deg stickers, -90deg labels)",
+    "Marquee rows alternate fill / outline / 40% opacity - texture made of type",
+    "Warm cream (#e5e5d5) instead of white, mint + peach accents instead of a single brand colour",
+    "Counter '+' suffix is the accent colour - the colour marks the unit, not a word"
+   ],
+   "templateyBits": [
+    "Counters block (3.460+ clients) and 'Certified UX Professional' badge",
+    "Title-case forced on every h2 via CSS",
+    "Lots of decoration (stickers, torn edges) could feel busy"
+   ]
+  },
+  {
+   "name": "Agencia",
+   "templateUrl": "https://webflow.com/templates/html/agencia-agency-website-template",
+   "previewUrl": "https://agencia-template.webflow.io/",
+   "designer": "Flow Ninja",
+   "mood": "dark, thin, numbered, gallery-like",
+   "theme": "dark",
+   "typography": {
+    "families": [
+     {
+      "family": "Stmarie",
+      "source": "custom",
+      "role": "display",
+      "weights": [
+       100
+      ]
+     },
+     {
+      "family": "Plus Jakarta Text",
+      "source": "custom",
+      "role": "body",
+      "weights": [
+       300,
+       400,
+       500,
+       700
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Stmarie (.st-font)",
+      "size": "7vw (45px phone)",
+      "weight": 100,
+      "lineHeight": "1.2em",
+      "tracking": "0",
+      "case": "none",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Plus Jakarta Text (Stmarie when .st-font)",
+      "size": "5vw (40px tablet, 35px phone)",
+      "weight": 300,
+      "lineHeight": "1.1em",
+      "case": "none"
+     },
+     "h3": {
+      "family": "Plus Jakarta Text",
+      "size": "4vw",
+      "weight": 300,
+      "lineHeight": "1.2em"
+     },
+     "h4": {
+      "family": "Plus Jakarta Text",
+      "size": "3.2vw (project names)",
+      "weight": 300,
+      "lineHeight": "1.2em"
+     },
+     "h6": {
+      "family": "Plus Jakarta Text",
+      "size": "1.7vw",
+      "weight": 400,
+      "lineHeight": "1.4em"
+     },
+     "eyebrow": {
+      "family": "Plus Jakarta Text",
+      "size": "20px (.label.big section numbers 01-06), 16px normal",
+      "weight": 300,
+      "tracking": "0.5px",
+      "case": "upper",
+      "colour": "#a4a4a4"
+     },
+     "body": {
+      "family": "Plus Jakarta Text",
+      "size": "16px (p), 14px base",
+      "weight": 300,
+      "lineHeight": "1.4em (p) / 1.6em"
+     },
+     "nav": {
+      "family": "Plus Jakarta Text",
+      "size": "14px",
+      "weight": 300,
+      "colour": "#a4a4a4"
+     },
+     "button": {
+      "family": "Plus Jakarta Text",
+      "size": "14px",
+      "weight": 300,
+      "tracking": "0.5px",
+      "notes": "no box: text + 25px circle-arrow SVG at right, padding 5px 35px 5px 0"
+     },
+     "caption": {
+      "family": "Plus Jakarta Text",
+      "size": "12px footer links",
+      "weight": 300,
+      "colour": "#a4a4a4"
+     }
+    },
+    "scaleRatio": "h1/body ~6.3x at 1440 (100px/16px); everything in vw so ratio grows with viewport",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 10,
+      "lines": 3,
+      "case": "sentence",
+      "emphasis": "font swap: base text in Stmarie 100, three key nouns are inline links in Plus Jakarta Text 300 with a small red bird SVG at the top-right and image-reveal on hover",
+      "example": "We are Agencia."
+     },
+     {
+      "where": "split section",
+      "words": 5,
+      "lines": 2,
+      "case": "sentence",
+      "emphasis": "none; centred, ends with full stop, small orange circle icon pinned at its bottom-right",
+      "example": "Helping brands create unique..."
+     },
+     {
+      "where": "work",
+      "words": 7,
+      "lines": 2,
+      "case": "sentence",
+      "emphasis": "last word as featured link (font swap)",
+      "example": "Take a look..."
+     },
+     {
+      "where": "manifesto",
+      "words": 8,
+      "lines": 3,
+      "case": "sentence",
+      "emphasis": "leading asterisk; alternate phrases swap Stmarie <-> Plus Jakarta Text",
+      "example": "*Helping companies"
+     }
+    ],
+    "hierarchyDevices": [
+     "Every section starts with a grey uppercase index number (01-06) - numbering instead of eyebrow words",
+     "Ultra-thin weights (100 / 300) at huge vw sizes; weight never goes bold, so size alone ranks",
+     "Hairline separation lines (#363636 track with a white fill that animates) above meta labels",
+     "Meta set as two-line micro text ('est. 2014,' / 'Berlin') in a 1fr side column of a 3fr 1fr hero grid",
+     "Font-family swap (thin display <-> light grotesk) marks clickable keywords - emphasis = interactivity, not decoration",
+     "Small accent circles (#dd3b00) attached to headings as punctuation"
+    ],
+    "notes": "This template DOES mix styles inside headlines, but the mixed words are links with hover image previews, and the swap is display-thin -> grotesk-light (both quiet), not sans-bold -> serif-italic."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#000000",
+      "role": "bg (via fixed 200px tiled dark noise pattern PNG)",
+      "share": "~80%"
+     },
+     {
+      "hex": "#ffffff",
+      "role": "text, link underlines, line fill",
+      "share": "~10%"
+     },
+     {
+      "hex": "#a4a4a4",
+      "role": "muted (labels, nav, footer)",
+      "share": "~3%"
+     },
+     {
+      "hex": "#363636",
+      "role": "border/line track",
+      "share": "~1%"
+     },
+     {
+      "hex": "#646464",
+      "role": "hero bottom border",
+      "share": "<1%"
+     },
+     {
+      "hex": "#dd3b00",
+      "role": "accent (small circle icons, project hover badge, focus)",
+      "share": "~1%"
+     }
+    ],
+    "hueCount": 1,
+    "accentUsage": "burnt orange only in 4vw circular icon badges and the 10vw project-hover arrow circle",
+    "sectionBackgrounds": "all the same dark textured background (fixed attachment), sections separated only by hairlines and full-bleed images",
+    "imageryRole": "images carry all colour; 50/50 full-bleed split images at 90vh; hover-reveal images in hero",
+    "notes": "Grain/noise texture instead of flat black."
+   },
+   "layout": {
+    "sections": [
+     "nav: fixed transparent, logo left, 5 grey text links, 3-dot menu button",
+     "hero: 95vh, content bottom-aligned; grid 3fr 1fr - label '01' + line + 'est. 2014, Berlin' meta in side column, 3-line thin h1 spanning; floating 20vw x 40vh image swaps on link hover; scroll indicator",
+     "two split sections 1fr 1fr: full-bleed 90vh image one side, centred number + 2-line h2 + text-arrow button other side (alternating sides)",
+     "clients: '04' + line + h6 'Our / Clients', two logo rows scrolling opposite directions",
+     "work: '05' + h2 (max 50vw), 5-col staggered grid of 60vh tall images with name, category/date row and animated line",
+     "manifesto: centred 60vw h2 with asterisk, two small statements with icons, text button",
+     "awards: image + list rows (30px number col | name | detail) separated by 1px white lines",
+     "footer: 4-col then 3-col grids, 12px grey links"
+    ],
+    "grid": "fluid full width with 50px side padding; hero 3fr 1fr; work 5 columns gap 6vw",
+    "radius": "0 everywhere except circular icons",
+    "borders": "1px hairlines: hero bottom #646464, separation lines #363636/#fff, award rows 1px #fff",
+    "spacing": "section padding 12vh 50px (50px 25px phone)",
+    "cards": "none",
+    "nav": "minimal, grey 300-weight links",
+    "footer": "dense multi-column, tiny grey type",
+    "imagery": "tall portrait crops (60vh), full-bleed split images"
+   },
+   "distinctive": [
+    "Numbered sections 01-06 in grey caps as the only eyebrow system",
+    "Display weight 100 at 7vw - hierarchy from scale with no bold anywhere",
+    "Buttons are just text + circular arrow icon, no fill, no border",
+    "Hero meta (founding year, city) as a footnote-like side column",
+    "Grain texture background with fixed attachment",
+    "Award list as ruled table rows"
+   ],
+   "templateyBits": [
+    "Hover-image-reveal on hero keywords is a well-known agency trope",
+    "Opposite-direction logo marquee"
+   ]
+  },
+  {
+   "name": "Portfolifa",
+   "templateUrl": "https://webflow.com/templates/html/portfolifa-portfolio-website-template",
+   "previewUrl": "https://portfolifa-template.webflow.io/",
+   "designer": "Flowmance (credited in footer)",
+   "mood": "hot orange, sticky-scroll, personal",
+   "theme": "mixed",
+   "typography": {
+    "families": [
+     {
+      "family": "Switzer",
+      "source": "fontshare (self-hosted @font-face)",
+      "role": "display",
+      "weights": [
+       100,
+       200,
+       300,
+       400,
+       500,
+       600,
+       700,
+       900
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Switzer",
+      "size": "43px (.title-1), 30px phone",
+      "weight": 500,
+      "lineHeight": "1.1",
+      "tracking": "0",
+      "case": "none",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Switzer",
+      "size": "60px (.title-2 section) / 60px (.project-title-2 on images)",
+      "weight": 600,
+      "lineHeight": "1.2 / 1",
+      "case": "none"
+     },
+     "h3": {
+      "family": "Switzer",
+      "size": "50px (.main-title)",
+      "weight": 600,
+      "lineHeight": "1.1"
+     },
+     "eyebrow": {
+      "family": "Switzer",
+      "size": "18px",
+      "weight": 500,
+      "notes": "parenthesised labels like '(Approach)', '(Let's Talk)'",
+      "case": "none"
+     },
+     "body": {
+      "family": "Switzer",
+      "size": "18px",
+      "weight": 500,
+      "lineHeight": "1.3",
+      "colour": "#888a8b"
+     },
+     "nav": {
+      "family": "Switzer",
+      "size": "18px",
+      "weight": 500,
+      "case": "upper",
+      "notes": "white, 2px bottom border at 20% white"
+     },
+     "button": {
+      "family": "Switzer",
+      "size": "18px",
+      "weight": 600,
+      "notes": "pill 40px radius, padding 27px 49px, lime #8ce607 fill on orange, white text"
+     },
+     "caption": {
+      "family": "Switzer",
+      "size": "17px",
+      "weight": 400,
+      "notes": "date chips: 1px white border pill"
+     },
+     "bigNumber": {
+      "family": "Switzer",
+      "size": "140px (.title-1.big-dark, nowrap) / 120px (._6) / 100px blog title",
+      "weight": 500
+     },
+     "footerHeadline": {
+      "family": "Switzer",
+      "size": "78px centred, max-width 80%",
+      "weight": 500
+     },
+     "serviceChips": {
+      "family": "Switzer",
+      "size": "20px",
+      "weight": 400,
+      "lineHeight": "1",
+      "notes": "black boxes, padding 15px 30px, alternating rounded (30px) and square corners"
+     }
+    },
+    "scaleRatio": "hero h1 only 2.4x body (43/18); section titles 3.3x; display moments 7.8x (140/18)",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 2,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "none; followed by three more full-sentence h1s at the same 43px size stacked 50px apart - a flat list of statements, no size jump",
+      "example": "Jasper's World"
+     },
+     {
+      "where": "section",
+      "words": 7,
+      "lines": 2,
+      "case": "sentence",
+      "emphasis": "none, ends with full stop",
+      "example": "Motion crafting brand voices..."
+     },
+     {
+      "where": "section",
+      "words": 2,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "none, centred",
+      "example": "Featured Work"
+     },
+     {
+      "where": "footer",
+      "words": 8,
+      "lines": 2,
+      "case": "sentence",
+      "emphasis": "none, centred 78px white on orange, preceded by '(Let's Talk)'",
+      "example": "Time to chat..."
+     }
+    ],
+    "hierarchyDevices": [
+     "One family (Switzer) only; hierarchy from size (43 -> 60 -> 78 -> 140px) and weight 500 vs 600",
+     "Parenthesised micro-labels '(Approach)' as eyebrows instead of caps-tracked eyebrows",
+     "Hero deliberately small (43px) and repetitive - the sticky portrait image and orange field do the shouting",
+     "Project names set 60px white with soft text-shadow directly on stacked sticky full-height images",
+     "Services as black chip blocks with alternating rounded/square corners - shape rhythm as hierarchy"
+    ],
+    "notes": "Cuprum is requested via WebFont loader but not referenced in CSS. Body default weight is 700 but paragraphs are reset to 500 grey."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#e66007",
+      "role": "bg (hero gradient start, sky-blue token)",
+      "share": "~15%"
+     },
+     {
+      "hex": "#e64d07",
+      "role": "bg (gradient 25%)",
+      "share": "~10%"
+     },
+     {
+      "hex": "#e64007",
+      "role": "bg (gradient 50%)",
+      "share": "~10%"
+     },
+     {
+      "hex": "#e63a07",
+      "role": "bg (gradient 75%, fixed footer)",
+      "share": "~15%"
+     },
+     {
+      "hex": "#e63407",
+      "role": "bg (gradient end)",
+      "share": "~5%"
+     },
+     {
+      "hex": "#000000",
+      "role": "bg dark section + service chips",
+      "share": "~25%"
+     },
+     {
+      "hex": "#ffffff",
+      "role": "text on orange/black",
+      "share": "~8%"
+     },
+     {
+      "hex": "#ececec",
+      "role": "text light (subheads, chip text)",
+      "share": "~3%"
+     },
+     {
+      "hex": "#888a8b",
+      "role": "muted paragraph",
+      "share": "~3%"
+     },
+     {
+      "hex": "#8ce607",
+      "role": "accent lime (CTA buttons only)",
+      "share": "~2%"
+     }
+    ],
+    "hueCount": 2,
+    "accentUsage": "lime #8ce607 only on pill CTAs ('Download My Resume', 'Write a Message')",
+    "sectionBackgrounds": "orange vertical gradient across a 400vh hero (5 near-identical oranges, so it reads as one hot colour with subtle shift), then a black blog section, then a fixed 100vh orange footer revealed underneath",
+    "imageryRole": "portrait and project shots sit on the orange; colour comes from the field, not the images",
+    "notes": "Token names (cornflower-blue, royal-blue...) were renamed from a base kit but all hold oranges - the whole page is one hue in 5 steps."
+   },
+   "layout": {
+    "sections": [
+     "nav: logo, three uppercase links with 2px translucent underline, cart icon",
+     "hero: 400vh orange gradient, 1.2fr 1fr grid; left = name + three 43px statement h1s + lime CTA; right = sticky portrait + small centred location line",
+     "works intro: 60px 2-line statement, black service chips in a row, 0.6fr 1fr about grid with '(Approach)' label",
+     "featured work: centred title, 5 sticky full-height (90vh) project images stacking with stepped top offsets 12/14/16/18/20vh, names in 60px white",
+     "dark section: 'Latest Insight' + blog rows with bordered date pills and a fixed hover image frame",
+     "footer: fixed full-screen orange reveal with '(Let's Talk)', 78px centred question, lime CTA"
+    ],
+    "grid": "container 1200px (1400px variant), side padding 5%",
+    "radius": "30px on chips/date pills and hover image frame; pill buttons; images square",
+    "borders": "1px white pill outlines on date chips; 2px 20%-white nav underlines",
+    "spacing": "section padding 120px 5% (80px tablet)",
+    "cards": "stacking sticky full-bleed image cards, no frames",
+    "nav": "uppercase 18px white links with translucent underlines",
+    "footer": "fixed reveal, full viewport orange, centred",
+    "imagery": "cut-out portrait, full-height project shots"
+   },
+   "distinctive": [
+    "Entire page in one saturated hue (5 orange steps) with lime used only on CTAs",
+    "Hero headline intentionally small (43px) and repeated as a list of claims",
+    "Parenthetical labels '(Approach)' as eyebrows",
+    "Sticky stacking project cards with stepped top offsets",
+    "Service chips alternate rounded and square corners",
+    "Fixed-position footer revealed like a curtain"
+   ],
+   "templateyBits": [
+    "Lime-on-orange CTA is loud and could read as generic 'creative' template",
+    "Lorem ipsum about text; ecommerce cart in a portfolio nav"
+   ]
+  }
+ ],
+ "categoryPatterns": {
+  "typography": [
+   "4 of 5 use ONE display family across all heading levels (system-ui, Antonio, Syne, Switzer; Agencia pairs two quiet faces); none uses a serif-italic word inside a sans headline",
+   "Headline size is set in viewport units or very large px on at least one moment per page (4.5-11vw, 7vw, 28rem wordmark, 120px, 140px) while ordinary section h2s stay at 2.25-3.9rem - big type is rationed to 1-2 moments",
+   "Negative tracking scales with size (-0.01em small -> -0.03em h1 -> -0.05/-0.06em uppercase display; Syne -1.86px at 54px); condensed caps face goes the other way (+2px)",
+   "Headlines are full sentences ending with a full stop (Agencieos, Agencia, Portfolifa) or short ALL-CAPS labels (Jordon, Agencieos project names) - case signals role",
+   "Eyebrows are not tracked caps words: they are index numbers (01-06), superscript numerals, parenthesised labels '(Approach)', coloured dots + category, or rotated vertical text",
+   "Body is light/quiet: weight 300 (Portum, Agencia) or muted grey (#b0b0b0, #888a8b, #e9e5ddcc) so headings dominate without heavy weights",
+   "Weight extremes used as roles: hairline 100 (Agencia display, Jordon marquee) and 700 for a single wordmark"
+  ],
+  "color": [
+   "4 of 5 are dark-first (near-black #0d0d11 / #0e1011 / #111113 / black texture); light sections appear as inverted bands or a warm cream (#e5e5d5), never pure #fff page",
+   "Hue count is 1-2: neutrals plus one accent at 1-5% (blue hover only, dark teal strip, burnt-orange circles, lime CTA, mint objects)",
+   "Accents live in discrete objects (circle icons, '+' suffix, a marquee strip, stickers, CTA pill) - not in headline words",
+   "Images/video carry the colour; the UI stays neutral",
+   "When colour is bold it fills the whole field (Portfolifa all-orange in 5 steps) rather than being sprinkled"
+  ],
+  "layout": [
+   "No card grids with shadows: projects are bare full-bleed or tall images (60-90vh) with text below/over",
+   "Marquee/ticker of services or tags appears in 4 of 5 (uppercase, sometimes tilted, outlined, or with superscripts)",
+   "50/50 split sections with full-bleed image on one side (Agencieos, Agencia) and hairline dividers",
+   "Section padding is generous and relative: 6rem/6vw, 7rem, 12vh, 120px, 130px",
+   "Hairline 1px rules and separation lines instead of boxes; radius is 0 on images and pill only on buttons/chips",
+   "Footers make a statement: office cities as headlines, fixed full-screen reveal, or big centred question"
+  ],
+  "antiSlop": [
+   "Do NOT style one word differently inside a headline. If emphasis is needed, change a WHOLE line (colour/position: second line right-aligned and recoloured) or attach an object (inline image glyph, small accent circle, superscript index)",
+   "Pick one display family and rank headings by size only; keep a single heading weight (400 Antonio, 600 system-ui, 100 Stmarie) and reserve extreme weights for one special role",
+   "Ration giant type: one vw-sized moment (hero sentence or wordmark, 5-11vw or 20rem+) and keep section h2s around 2.25-3.5rem",
+   "Write hero headlines as either a full sentence with a full stop (8-11 words, 2-3 lines) or a 1-3 word name/label in caps - avoid the 4-6 word slogan",
+   "Use tracking as a dial: -0.03em at h1, -0.05em on uppercase display, +2px only for condensed caps",
+   "Replace tracked-caps eyebrows with numbered sections (01, 02...), parenthetical labels, superscript indexes or coloured category dots",
+   "Keep body copy quieter than headings via weight 300 or a muted grey/alpha colour, not via smaller size only",
+   "Dark near-black (#0d0d11-#111113) or warm cream (#e5e5d5) base; at most one accent hue at 1-5% applied to objects, not words; or go all-in on one saturated field colour",
+   "No shadowed cards: full-bleed or tall images, hairline rules, 0 radius on imagery, pill radius only on buttons/chips",
+   "Add one physical/odd gesture: rotated labels or stickers, cropped wordmark bleeding off-canvas, outline-text marquee row, fixed footer reveal"
+  ]
+ }
+}

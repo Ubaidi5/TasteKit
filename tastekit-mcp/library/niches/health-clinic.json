@@ -1,0 +1,611 @@
+{
+ "id": "health-clinic",
+ "name": "Health clinic / dentist / therapist / telehealth",
+ "aliases": [
+  "clinic",
+  "dentist",
+  "dental",
+  "therapy",
+  "telehealth",
+  "mental health",
+  "primary care",
+  "wellness clinic",
+  "dermatology",
+  "doctor",
+  "hospital",
+  "therapist",
+  "pharmacy",
+  "physio",
+  "telemedicine",
+  "physiotherapy",
+  "dermatologist",
+  "diagnostic lab",
+  "lab tests",
+  "nutritionist",
+  "fertility"
+ ],
+ "audienceExpectations": "Visitors are anxious or time-poor and want to know within seconds: do you treat my problem, can I afford it / is my insurance accepted, who are the clinicians, and how fast can I be seen. The primary action is booking or checking eligibility; every other element exists to lower perceived risk.",
+ "references": [
+  {
+   "name": "Spring Health",
+   "url": "https://www.springhealth.com",
+   "source": "live",
+   "fonts": {
+    "display": "Muoto (trial/licensed, @font-face 'Muoto 205 Tf')",
+    "body": "GT Standard (S/M/L)",
+    "other": [
+     "Libre Baskerville"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#01382E",
+    "#068262",
+    "#00CC76",
+    "#F8F6F2",
+    "#150C06",
+    "#FF9555"
+   ],
+   "whatMakesItDistinct": "Deep forest green with warm off-white (#F8F6F2) background and a single orange outline accent; reads as calm corporate-benefit rather than clinical blue.",
+   "layoutNotes": "Header with single 'Get started' button; hero H1 + sub + one CTA + full-width photo; stats bar (reach, plan counts, per-session price); three service cards (therapy/self-guided/coaching); insurer + employer logo circles; outcome numerals (92% improvement, 4.8/5) + dated testimonial cards; repeat CTA; employer 'request a demo' split; FAQ accordion. All member CTAs route to one registration URL."
+  },
+  {
+   "name": "Parsley Health",
+   "url": "https://parsleyhealth.com",
+   "source": "live",
+   "fonts": {
+    "display": "Teodor (serif)",
+    "body": "Euclid Circular B",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#284849",
+    "#F8F6F2",
+    "#FCFBFA",
+    "#477568",
+    "#C8E4DB",
+    "#6FB29F"
+   ],
+   "whatMakesItDistinct": "Muted sage/teal on warm cream with a serif display face; premium functional-medicine feel. Includes a comparison table against primary care / functional / concierge clinics.",
+   "layoutNotes": "Hero question-led headline; two paired offer cards (membership vs lab-review visit); star rating + single long-tenure testimonial; condition grid with symptom tags; credentials bullets; comparison table; FAQ where pricing lives. No inline form, insurance-eligibility check then plan-specific join pages."
+  },
+  {
+   "name": "Tia",
+   "url": "https://www.asktia.com",
+   "source": "live",
+   "fonts": {
+    "display": "Inferi",
+    "body": "Basis Grotesque (regular/bold/mono)",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#282725",
+    "#FCF4E9",
+    "#831A4A",
+    "#F95647",
+    "#EF308D",
+    "#765454"
+   ],
+   "whatMakesItDistinct": "Cream background with raspberry/plum and coral accents and an editorial serif; unusually warm and feminine for healthcare.",
+   "layoutNotes": "Hero with bullet value points + paired CTAs (book appointment / find clinic) + insurance prompt; six service cards each with booking CTA; four big trust stats; symptom-navigator icon tiles; numbered 4-step how-it-works; two plan comparison cards; care-team credibility; locations (in-person cities + virtual states); newsletter; FAQ."
+  },
+  {
+   "name": "Hinge Health",
+   "url": "https://www.hingehealth.com",
+   "source": "live",
+   "fonts": {
+    "display": "brownLL (Lineto)",
+    "body": "DM Sans",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#10331F",
+    "#FDFAF5",
+    "#CFFB4E",
+    "#0066FF",
+    "#FFC500",
+    "#DFE9DB"
+   ],
+   "whatMakesItDistinct": "Forest green + warm paper white with an acid-lime highlight; health-tech that avoids blue.",
+   "layoutNotes": "Palette built from a forest-green scale (CSS vars --color-forest-50..400) plus lime accent; DM Sans as workhorse body."
+  },
+  {
+   "name": "Talkspace",
+   "url": "https://www.talkspace.com",
+   "source": "live",
+   "fonts": {
+    "display": "Exposure (variable)",
+    "body": "Oldschool Grotesk",
+    "other": [
+     "Quarto"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#005C65",
+    "#E1F0EE",
+    "#F4F6FA",
+    "#FFB8B2",
+    "#FAD9CE",
+    "#263159"
+   ],
+   "whatMakesItDistinct": "Teal CTA with blush-pink panel backgrounds and a quirky display serif/variable face; friendly rather than clinical.",
+   "layoutNotes": "Webflow build; CSS vars name tokens (--cta-primary #005c65, pink-bg, dark-text #314d5c)."
+  },
+  {
+   "name": "Maven Clinic",
+   "url": "https://www.mavenclinic.com",
+   "source": "live",
+   "fonts": {
+    "display": "Ivar Display / Ivar Headline",
+    "body": "Helvetica Now Text / Helvetica Now Display",
+    "other": [
+     "Proxima Nova",
+     "Basis Grotesque Mono Pro"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#013126",
+    "#035748",
+    "#028C74",
+    "#58EDA2",
+    "#F5FFF9",
+    "#FACCCB"
+   ],
+   "whatMakesItDistinct": "Full green ramp (deepest to lightest) plus pink and electric mint; serif display over neo-grotesque body.",
+   "layoutNotes": "Webflow; named tokens --primary--deepest-green, --electric-green etc."
+  },
+  {
+   "name": "Cerebral",
+   "url": "https://www.cerebral.com",
+   "source": "live",
+   "fonts": {
+    "display": "Poppins / Mozaichum (custom)",
+    "body": "Inter",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#5A4B84",
+    "#D2D4F2",
+    "#1C1E21",
+    "#F9F7F2",
+    "#EDEDED"
+   ],
+   "whatMakesItDistinct": "Muted violet and lavender on warm off-white, mainstream Inter+Poppins stack that is the telehealth default.",
+   "layoutNotes": "Next.js + Tailwind with swiper carousels."
+  },
+  {
+   "name": "Curology",
+   "url": "https://www.curology.com",
+   "source": "live",
+   "fonts": {
+    "display": "Skintype Display Alt",
+    "body": "Skintype Text",
+    "other": [
+     "Grey LL",
+     "Quadrant Text"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#6F5CFF",
+    "#332E54",
+    "#1D1D44",
+    "#6554E8",
+    "#FFFFFF",
+    "#EDEDF0"
+   ],
+   "whatMakesItDistinct": "Saturated periwinkle brand violet with deep indigo text, custom geometric (Avant-Garde-like) face; full --cur-color-* token system in CSS.",
+   "layoutNotes": "Typekit-delivered fonts; design tokens exposed as --cur-color-border-brand etc."
+  },
+  {
+   "name": "Headspace",
+   "url": "https://www.headspace.com",
+   "source": "live",
+   "fonts": {
+    "display": "Headspace Apercu (custom)",
+    "body": "Headspace Apercu",
+    "other": [
+     "Apercu Pro Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#FFFFFF",
+    "#44423F",
+    "#2D2C2B",
+    "#0040EA",
+    "#F9F4F2",
+    "#0061EF"
+   ],
+   "whatMakesItDistinct": "Single-family system (customised Apercu) with warm-grey text instead of black and bright blue CTA.",
+   "layoutNotes": "Heavy illustration-led brand; text colour #44423F rather than pure black."
+  },
+  {
+   "name": "Zeel",
+   "url": "https://www.zeel.com",
+   "source": "live",
+   "fonts": {
+    "display": "Domaine Display Italic",
+    "body": "HK Grotesk (Light/Medium/SemiBold/Bold)",
+    "other": [
+     "Roboto Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#0A7938",
+    "#C2C2C2",
+    "#F2F2F2",
+    "#507EA4",
+    "#646464",
+    "#3B959F"
+   ],
+   "whatMakesItDistinct": "On-demand booking marketplace: high-contrast italic Domaine accent words in headlines over clean grotesk.",
+   "layoutNotes": "Mantine-based UI tokens for the booking app; marketing uses italic serif accents."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "hero with one primary action (book / check coverage)",
+   "insurance/coverage or pricing statement",
+   "clinician credentials / care team",
+   "outcome or satisfaction proof",
+   "how it works (3-4 steps)",
+   "services/conditions grid",
+   "FAQ accordion",
+   "location/virtual availability",
+   "contact + emergency disclaimer"
+  ],
+  "niceToHave": [
+   "comparison table vs alternatives",
+   "symptom navigator tiles",
+   "employer/B2B split CTA",
+   "newsletter",
+   "dated patient testimonials",
+   "partner/insurer logos",
+   "app download badges"
+  ],
+  "typicalOrder": [
+   "header (single CTA)",
+   "hero (H1 + sub + CTA + photo)",
+   "stats bar",
+   "services cards",
+   "coverage/insurance",
+   "outcomes + testimonials",
+   "how it works",
+   "care team",
+   "locations",
+   "employer CTA",
+   "FAQ",
+   "footer w/ legal & crisis line"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "single-cta-routing",
+   "name": "Single registration funnel",
+   "description": "Every CTA on the page (header, hero, mid-page, closing) points to the same sign-up/eligibility URL; no inline forms. Header carries only one button. Employer/B2B gets a separate secondary 'request a demo' button.",
+   "seenOn": [
+    "Spring Health",
+    "Parsley Health"
+   ]
+  },
+  {
+   "id": "stats-bar-under-hero",
+   "name": "Trust stats bar directly under hero",
+   "description": "3-4 large numerals (reach, satisfaction rating, clinical improvement %, plan count) in a single row with 1-line descriptors, placed immediately after the hero so proof precedes feature detail.",
+   "seenOn": [
+    "Spring Health",
+    "Tia"
+   ]
+  },
+  {
+   "id": "symptom-navigator",
+   "name": "Symptom / condition tile grid",
+   "description": "Row or grid of icon or tag tiles named by symptom (not by specialty), each linking to a condition page, closing with a 'see all' link. Lets anxious visitors self-identify.",
+   "seenOn": [
+    "Tia",
+    "Parsley Health"
+   ]
+  },
+  {
+   "id": "numbered-how-it-works",
+   "name": "4-step numbered process",
+   "description": "Four numbered steps (check coverage, choose care, book, start plan) with a paired CTA under it.",
+   "seenOn": [
+    "Tia"
+   ]
+  },
+  {
+   "id": "plan-vs-alternatives-table",
+   "name": "Comparison vs alternatives",
+   "description": "Table that sets the service against 2-3 alternative care models (primary care, concierge, etc.) with check/dash cells, placed before FAQ.",
+   "seenOn": [
+    "Parsley Health"
+   ]
+  },
+  {
+   "id": "faq-holds-pricing",
+   "name": "Pricing disclosed in FAQ",
+   "description": "Costs, copays and insurance caveats live in the FAQ accordion rather than a pricing table; hero CTA is eligibility check.",
+   "seenOn": [
+    "Parsley Health",
+    "Spring Health"
+   ]
+  },
+  {
+   "id": "eyebrow-h2",
+   "name": "Uppercase eyebrow + H2 rhythm",
+   "description": "Each section opens with a small uppercase tracking eyebrow label above the H2; alternates full-width bands and card grids.",
+   "seenOn": [
+    "Spring Health"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Muoto",
+    "body": "GT Standard",
+    "site": "Spring Health"
+   },
+   {
+    "display": "Teodor",
+    "body": "Euclid Circular B",
+    "site": "Parsley Health"
+   },
+   {
+    "display": "Inferi",
+    "body": "Basis Grotesque",
+    "site": "Tia"
+   },
+   {
+    "display": "brownLL",
+    "body": "DM Sans",
+    "site": "Hinge Health"
+   },
+   {
+    "display": "Exposure",
+    "body": "Oldschool Grotesk",
+    "site": "Talkspace"
+   },
+   {
+    "display": "Ivar Display",
+    "body": "Helvetica Now",
+    "site": "Maven Clinic"
+   },
+   {
+    "display": "Poppins",
+    "body": "Inter",
+    "site": "Cerebral"
+   },
+   {
+    "display": "Domaine Display Italic",
+    "body": "HK Grotesk",
+    "site": "Zeel"
+   },
+   {
+    "display": "Headspace Apercu",
+    "body": "Headspace Apercu",
+    "site": "Headspace"
+   }
+  ],
+  "trends": [
+   "Warm humanist serif or quirky display for headlines over a neutral grotesk body (Teodor/Ivar/Domaine + Euclid/Helvetica/HK Grotesk)",
+   "Italic serif accent words inside sans headlines",
+   "Mostly paid/custom faces: the free look-alikes should be warm, not geometric-cold",
+   "Body text colour is warm dark (#44423F, #314D5C) rather than #000"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Fraunces",
+    "body": "Instrument Sans",
+    "source": "google",
+    "why": "Soft-wonk serif gives the warmth of Ivar/Domaine/Teodor; Instrument Sans is calm and legible at small sizes.",
+    "personality": [
+     "warm",
+     "premium",
+     "human"
+    ]
+   },
+   {
+    "display": "Newsreader",
+    "body": "Hanken Grotesk",
+    "source": "google",
+    "why": "Quiet editorial serif for credibility (functional medicine, therapy) with a friendly neutral body.",
+    "personality": [
+     "trustworthy",
+     "editorial",
+     "calm"
+    ]
+   },
+   {
+    "display": "Gambetta",
+    "body": "General Sans",
+    "source": "fontshare",
+    "why": "Humanist serif with slightly wedge terminals mirrors Muoto-style warmth; General Sans is clean for UI.",
+    "personality": [
+     "gentle",
+     "modern"
+    ]
+   },
+   {
+    "display": "Figtree",
+    "body": "Figtree",
+    "source": "google",
+    "why": "Single-family friendly sans, closest free analogue to the one-family Headspace/Cerebral approach.",
+    "personality": [
+     "approachable",
+     "consumer-health"
+    ]
+   }
+  ],
+  "avoid": [
+   "Inter-only with blue gradient (default telehealth/AI look)",
+   "Playfair Display + Lato for 'wellness'",
+   "Thin light-weight grotesks at body size (accessibility for older/anxious readers)",
+   "All-caps display headings, which feel clinical/shouty for therapy"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Spring Health",
+    "colors": [
+     "#01382E",
+     "#068262",
+     "#00CC76",
+     "#F8F6F2",
+     "#FF9555"
+    ],
+    "mood": "forest, calm, benefit-corporate"
+   },
+   {
+    "site": "Hinge Health",
+    "colors": [
+     "#10331F",
+     "#FDFAF5",
+     "#CFFB4E",
+     "#0066FF"
+    ],
+    "mood": "forest + acid lime, energetic health-tech"
+   },
+   {
+    "site": "Maven Clinic",
+    "colors": [
+     "#013126",
+     "#028C74",
+     "#58EDA2",
+     "#F5FFF9",
+     "#FACCCB"
+    ],
+    "mood": "green ramp with pink"
+   },
+   {
+    "site": "Talkspace",
+    "colors": [
+     "#005C65",
+     "#E1F0EE",
+     "#FFB8B2",
+     "#263159"
+    ],
+    "mood": "teal + blush, friendly"
+   },
+   {
+    "site": "Tia",
+    "colors": [
+     "#282725",
+     "#FCF4E9",
+     "#831A4A",
+     "#F95647"
+    ],
+    "mood": "cream + raspberry, feminine editorial"
+   },
+   {
+    "site": "Curology",
+    "colors": [
+     "#6F5CFF",
+     "#332E54",
+     "#1D1D44"
+    ],
+    "mood": "periwinkle/indigo, skincare-modern"
+   }
+  ],
+  "principles": [
+   "Green (forest to mint) dominates the better-funded brands, not clinical blue",
+   "Warm off-white / cream (#F8F6F2, #FDFAF5, #FCF4E9) as page background instead of pure white",
+   "One saturated accent for CTAs only, plus one tint for panel backgrounds",
+   "Dark text is a warm near-black, never #000",
+   "Keep CTA contrast >= 4.5:1, since users are stressed and often older"
+  ],
+  "avoid": [
+   "Medical cross + sky-blue + white",
+   "Teal-to-purple gradient blobs",
+   "Pure red anywhere near the main flow (reads as emergency)"
+  ]
+ },
+ "imagery": [
+  "Real patients/clinicians photographed in natural light, candid not stock-handshake (Spring Health, Tia full-width hero photos)",
+  "Illustrated, flat-colour characters for mental-health apps (Headspace)",
+  "Product/UI screenshots in a phone frame for telehealth apps",
+  "Warm duotone or cream-tinted backgrounds behind cut-out portraits",
+  "Clinician headshots with credentials caption (MD, PsyD, DDS) in grid"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "accordion open/close on FAQ",
+   "gentle fade-up on section entry",
+   "carousel for testimonials (swiper)",
+   "number count-up on stats optional",
+   "no auto-playing hero video with sound"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "reassuring",
+   "plain-language",
+   "non-judgemental",
+   "benefit-first"
+  ],
+  "patterns": [
+   "Headline pairs the problem state with a promise of continuity ('find X. keep Y.') in two short sentences",
+   "Questions as FAQ headings in the user's own words",
+   "Reassurance micro-copy under the CTA (takes ~2 min, no commitment, check coverage free)",
+   "Outcome stated with a number and sample basis"
+  ],
+  "avoid": [
+   "Cure/guarantee language",
+   "Jargon (modalities, holistic paradigm)",
+   "Fake urgency countdowns",
+   "Stock phrase 'your journey to wellness'"
+  ]
+ },
+ "components": [
+  "insurance / coverage eligibility checker (select insurer, state)",
+  "appointment slot picker with next-available times",
+  "provider card (photo, credentials, languages, next availability, accepts insurance)",
+  "symptom tile grid",
+  "stats bar",
+  "dated testimonial card with first name + initial",
+  "comparison table",
+  "step timeline",
+  "FAQ accordion",
+  "crisis/emergency line banner in footer",
+  "location + 'virtual in these states' list"
+ ],
+ "cliches": [
+  "Hero stock photo of smiling doctor with stethoscope and teal gradient overlay",
+  "Blue + white + green leaf icon",
+  "Three icon cards 'Fast, Easy, Affordable'",
+  "Unverifiable '#1 rated' claims",
+  "Floating glassmorphism cards over blurred hospital photo"
+ ],
+ "conversion": [
+  "Single persistent primary CTA (book / check coverage) in header and repeated after each major block",
+  "Coverage and price clarity early (insurance logos, per-session price, copay note)",
+  "Named clinicians with credentials and real availability",
+  "Outcome numbers + dated, specific testimonials",
+  "Low-friction first step (eligibility check before account creation)",
+  "FAQ that handles insurance, cost, cancellation, scope"
+ ],
+ "sources": [
+  "https://www.springhealth.com",
+  "https://parsleyhealth.com",
+  "https://www.asktia.com",
+  "https://www.hingehealth.com",
+  "https://www.talkspace.com",
+  "https://www.mavenclinic.com",
+  "https://www.cerebral.com",
+  "https://www.curology.com",
+  "https://www.headspace.com",
+  "https://www.zeel.com",
+  "Colour hexes are the most frequent hex values/CSS custom properties found in each site's fetched HTML and linked CSS; they may include non-brand utility colours."
+ ]
+}

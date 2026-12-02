@@ -1,0 +1,1030 @@
+{
+ "about": "Synthesis of 30 Webflow templates (6 categories x 5) measured from their live CSS. Each system is a real, repeated way professional designers set type and colour. The engine composes typeSystem x labelSystem x emphasis x colorSystem per brand, so headlines stop defaulting to the AI '4-6 words + one italic serif word' slogan.",
+ "findings": [
+  "0 of 30 templates puts a single italic/serif word inside a sans headline (the #1 AI tell). When two faces meet, the second takes a whole line, a whole role (body, prices, quotes) or a whole heading level.",
+  "Display type is mostly REGULAR or LIGHT weight (400/300/100, or variable 350). Bold display is the exception, not the default.",
+  "Hierarchy is made by size jumps, case, colour of a whole line/clause, position (split alignment, hanging off the edge) and attached objects (numbers, dots, images) — not by mixing styles inside a phrase.",
+  "Scales are polarised: one giant moment (11-28vw wordmark, 128-180px) then everything drops to 20-56px, OR a strict small modular scale (h1 only 2.5-4x body) with big type reserved for a footer wordmark or ghost numerals.",
+  "Hero headlines are either a 1-3 word name/label, or a full sentence (8-25 words) ending in a full stop. The 4-6 word slogan is rare.",
+  "Negative tracking scales with size: ~0 at body, -0.02em at 40px, -0.04/-0.05em at 100px+, -0.06em on big caps. Serifs and condensed caps stay at 0 or go positive.",
+  "Section labels are mono, bracketed, numbered, ruled, side-column or chips — wide-tracked tiny caps eyebrows are rare.",
+  "Colour: 1-2 hues. Accent is 0-5% of the page with ONE job (buttons, units in stats, tags, hover), or it fills whole blocks/pages — never sprinkled. 8 of 30 have no hue at all; photos supply the colour.",
+  "Muted text is the text colour at 60-80% alpha, not a separate grey. Neutrals are tinted toward the brand hue (olive ink, aubergine ink, navy ink, brown ramp).",
+  "Sections rarely alternate backgrounds; depth comes from 1px hairlines and 2-3 close tones. Usually exactly one inverted band (footer or CTA)."
+ ],
+ "typeSystems": [
+  {
+   "id": "giant-wordmark-drop",
+   "name": "Giant wordmark, then a hard drop",
+   "from": [
+    "Gazette",
+    "Lumark",
+    "Jordon",
+    "Sweet Spot",
+    "Poster"
+   ],
+   "personality": [
+    "bold",
+    "confident",
+    "editorial",
+    "poster",
+    "modern",
+    "fashion",
+    "loud",
+    "cinematic"
+   ],
+   "needs": [
+    "sans",
+    "display"
+   ],
+   "h1": {
+    "size": "clamp(4.5rem, 16vw, 17rem)",
+    "weight": 600,
+    "lineHeight": 0.85,
+    "tracking": "-0.05em",
+    "case": "none"
+   },
+   "h2": {
+    "size": "clamp(1.75rem, 3vw, 2.75rem)",
+    "weight": 400,
+    "lineHeight": 1.05,
+    "tracking": "-0.02em",
+    "case": "none"
+   },
+   "body": {
+    "size": "16px",
+    "weight": 400,
+    "lineHeight": 1.45
+   },
+   "scale": "Two sizes only for display: the giant hero word(s) and a modest section size. No mid-size slogans anywhere.",
+   "headlineCopy": "Hero = the brand/product name or a 1-2 word label (may break across 2 lines, optional ® or index number). Section heads = 1-3 words, a plain noun ('Menu', 'Visit').",
+   "rules": [
+    "Let the hero word touch or bleed past the container edge.",
+    "Repeat the giant size once more only as a footer wordmark.",
+    "Body copy stays small and calm next to it."
+   ]
+  },
+  {
+   "id": "sentence-statement",
+   "name": "Full-sentence statement",
+   "from": [
+    "Agencieos",
+    "Koombi",
+    "Homvix",
+    "Statute",
+    "Techio"
+   ],
+   "personality": [
+    "calm",
+    "confident",
+    "editorial",
+    "trustworthy",
+    "modern",
+    "refined",
+    "precise",
+    "human"
+   ],
+   "needs": [
+    "sans",
+    "serif"
+   ],
+   "h1": {
+    "size": "clamp(2.25rem, 4.6vw, 4.5rem)",
+    "weight": 500,
+    "lineHeight": 1.08,
+    "tracking": "-0.035em",
+    "case": "none"
+   },
+   "h2": {
+    "size": "clamp(1.75rem, 3vw, 2.5rem)",
+    "weight": 500,
+    "lineHeight": 1.15,
+    "tracking": "-0.02em",
+    "case": "none"
+   },
+   "body": {
+    "size": "17px",
+    "weight": 400,
+    "lineHeight": 1.55
+   },
+   "scale": "Headline is a paragraph-length sentence at 3-4.5vw; ratio to body ~4x.",
+   "headlineCopy": "Hero = ONE complete sentence of 9-22 words that says what this is and for whom, ending with a full stop. Section heads may also be full sentences (10-14 words).",
+   "rules": [
+    "Never break the sentence into a slogan.",
+    "Max-width ~18-22ch per line so it sets as 3-4 lines.",
+    "Pair with a large (20-24px) intro paragraph rather than a tiny subline."
+   ]
+  },
+  {
+   "id": "condensed-caps-regular",
+   "name": "Condensed caps at regular weight",
+   "from": [
+    "Modévo",
+    "Jordon",
+    "Vessa",
+    "Miller Property"
+   ],
+   "personality": [
+    "bold",
+    "fashion",
+    "sporty",
+    "poster",
+    "energetic",
+    "confident",
+    "loud",
+    "streetwear"
+   ],
+   "needs": [
+    "condensed",
+    "display"
+   ],
+   "h1": {
+    "size": "clamp(3.5rem, 10vw, 9rem)",
+    "weight": 400,
+    "lineHeight": 0.95,
+    "tracking": "0.01em",
+    "case": "upper"
+   },
+   "h2": {
+    "size": "clamp(2.5rem, 6vw, 6rem)",
+    "weight": 400,
+    "lineHeight": 1,
+    "tracking": "0.01em",
+    "case": "upper"
+   },
+   "body": {
+    "size": "16px",
+    "weight": 400,
+    "lineHeight": 1.6
+   },
+   "scale": "Every heading level in the same condensed face at the same weight; only size changes.",
+   "headlineCopy": "Hero = 2-4 words in caps, stacked one per line. Sections = 1-3 caps words.",
+   "rules": [
+    "Never bold a condensed face: size does the work.",
+    "Body in a plain sans, sentence case, generous leading."
+   ]
+  },
+  {
+   "id": "modular-small-hero",
+   "name": "Strict modular scale, small hero",
+   "from": [
+    "Hardware",
+    "RadiusAI",
+    "Relinked",
+    "Nexon",
+    "Dwellis"
+   ],
+   "personality": [
+    "technical",
+    "precise",
+    "calm",
+    "minimal",
+    "developer",
+    "clean",
+    "trustworthy",
+    "modern"
+   ],
+   "needs": [
+    "sans"
+   ],
+   "h1": {
+    "size": "clamp(2.25rem, 3.6vw, 3.25rem)",
+    "weight": 400,
+    "lineHeight": 1.12,
+    "tracking": "-0.02em",
+    "case": "none"
+   },
+   "h2": {
+    "size": "clamp(1.75rem, 2.6vw, 2.5rem)",
+    "weight": 400,
+    "lineHeight": 1.15,
+    "tracking": "-0.015em",
+    "case": "none"
+   },
+   "body": {
+    "size": "15px",
+    "weight": 400,
+    "lineHeight": 1.5
+   },
+   "scale": "Every size computed from body x 1.26 (h1 = body x 1.26^5). One heading weight throughout.",
+   "headlineCopy": "Hero = plain sentence-case statement, 5-10 words, may be two short parallel sentences each ending in a full stop. Sections = one-word titles ('Features') + a row of concrete spec tags.",
+   "rules": [
+    "Big type is reserved for ONE place: a 12vw footer wordmark or 8-10rem ghost numerals at 5-8% opacity.",
+    "Set heading width by grid columns (5-8 of 12), not by ch."
+   ]
+  },
+  {
+   "id": "serif-upright-quiet",
+   "name": "Upright serif at regular weight",
+   "from": [
+    "Miller Property",
+    "Astera",
+    "Sseraskin",
+    "Insurancer",
+    "Matter"
+   ],
+   "personality": [
+    "refined",
+    "classic",
+    "calm",
+    "trustworthy",
+    "luxurious",
+    "literary",
+    "warm",
+    "heritage",
+    "elegant"
+   ],
+   "needs": [
+    "serif"
+   ],
+   "h1": {
+    "size": "clamp(2.5rem, 5vw, 4.25rem)",
+    "weight": 400,
+    "lineHeight": 1.05,
+    "tracking": "0em",
+    "case": "none"
+   },
+   "h2": {
+    "size": "clamp(1.9rem, 3.2vw, 2.75rem)",
+    "weight": 400,
+    "lineHeight": 1.1,
+    "tracking": "0em",
+    "case": "none"
+   },
+   "body": {
+    "size": "16px",
+    "weight": 300,
+    "lineHeight": 1.45
+   },
+   "scale": "Serif for headings, product names, prices and numbers; a light sans (300) for everything functional.",
+   "headlineCopy": "Hero = 5-12 words, sentence case, no italics. Prices/figures set in the serif at heading size.",
+   "rules": [
+    "Serif is NEVER italicised for emphasis.",
+    "Serif tracking stays 0; only the sans may go negative.",
+    "Quotes/testimonials may be set in the sans (counter-intuitive, reads designed)."
+   ]
+  },
+  {
+   "id": "serif-caps-masthead",
+   "name": "Serif caps masthead",
+   "from": [
+    "Miller Property",
+    "Statute",
+    "Matter"
+   ],
+   "personality": [
+    "classic",
+    "heritage",
+    "editorial",
+    "serious",
+    "luxurious",
+    "institutional"
+   ],
+   "needs": [
+    "serif"
+   ],
+   "h1": {
+    "size": "clamp(2.75rem, 7vw, 6.5rem)",
+    "weight": 400,
+    "lineHeight": 1.1,
+    "tracking": "0.01em",
+    "case": "upper"
+   },
+   "h2": {
+    "size": "clamp(1.75rem, 3.5vw, 3.25rem)",
+    "weight": 400,
+    "lineHeight": 1.15,
+    "tracking": "0.01em",
+    "case": "upper"
+   },
+   "body": {
+    "size": "18px",
+    "weight": 300,
+    "lineHeight": 1.4
+   },
+   "scale": "Caps = rank: mastheads and section titles in caps, item titles in sentence case one weight lighter.",
+   "headlineCopy": "Hero = 2-5 words in caps (a name, an address, a category). Item titles sentence case.",
+   "rules": [
+    "Use black/white alternation (or one ink + paper) for blocks.",
+    "Numbers (prices, years) set at h2 size in the serif."
+   ]
+  },
+  {
+   "id": "thin-display",
+   "name": "Hairline-weight display",
+   "from": [
+    "Agencia",
+    "Avvocati",
+    "Jordon (marquee)"
+   ],
+   "personality": [
+    "luxurious",
+    "refined",
+    "quiet",
+    "elegant",
+    "minimal",
+    "artsy",
+    "fashion"
+   ],
+   "needs": [
+    "sans",
+    "display"
+   ],
+   "h1": {
+    "size": "clamp(2.75rem, 7vw, 7rem)",
+    "weight": 200,
+    "lineHeight": 1.1,
+    "tracking": "-0.01em",
+    "case": "none"
+   },
+   "h2": {
+    "size": "clamp(2rem, 5vw, 4.5rem)",
+    "weight": 300,
+    "lineHeight": 1.15,
+    "tracking": "0em",
+    "case": "none"
+   },
+   "body": {
+    "size": "16px",
+    "weight": 300,
+    "lineHeight": 1.5
+   },
+   "scale": "Light weight inverted hierarchy: the biggest text is the lightest; small labels may be the boldest thing on the page.",
+   "headlineCopy": "Hero = 6-14 words, sentence case, may be a full sentence. Words can be links.",
+   "rules": [
+    "Needs a font with 100-300 weights (check the spec font's weights).",
+    "Contrast comes from colour (white on near-black) not weight."
+   ]
+  },
+  {
+   "id": "one-family-weight-ladder",
+   "name": "One family, weight ladder",
+   "from": [
+    "Avvocati",
+    "Amplus",
+    "Koombi",
+    "Portfolifa",
+    "Lumark"
+   ],
+   "personality": [
+    "clean",
+    "modern",
+    "confident",
+    "practical",
+    "friendly",
+    "professional",
+    "minimal"
+   ],
+   "needs": [
+    "sans"
+   ],
+   "h1": {
+    "size": "clamp(2.5rem, 5.5vw, 5rem)",
+    "weight": 600,
+    "lineHeight": 1.02,
+    "tracking": "-0.045em",
+    "case": "none"
+   },
+   "h2": {
+    "size": "clamp(1.75rem, 3.2vw, 3rem)",
+    "weight": 500,
+    "lineHeight": 1.1,
+    "tracking": "-0.03em",
+    "case": "none"
+   },
+   "body": {
+    "size": "17px",
+    "weight": 400,
+    "lineHeight": 1.6
+   },
+   "scale": "A single family; hierarchy only from size + a 3-step weight ladder (700/500/400 or 600/500/300) + ink vs muted.",
+   "headlineCopy": "Hero = 3-8 words, sentence case, ends with a full stop. Section heads = 2-6 words.",
+   "rules": [
+    "Tracking scales with size: -3px at 64px, -2px at 48px, -1px at 24px, 0 at 14px.",
+    "Body text in a muted ink (#4b4e4d-like, tinted)."
+   ],
+   "singleFamily": true
+  },
+  {
+   "id": "stacked-index-list",
+   "name": "Giant stacked list",
+   "from": [
+    "Lumark",
+    "Agencieos",
+    "Gazette"
+   ],
+   "personality": [
+    "editorial",
+    "portfolio",
+    "structured",
+    "bold",
+    "confident",
+    "architectural"
+   ],
+   "needs": [
+    "sans",
+    "display"
+   ],
+   "h1": {
+    "size": "clamp(3rem, 9vw, 8rem)",
+    "weight": 500,
+    "lineHeight": 0.92,
+    "tracking": "-0.05em",
+    "case": "upper"
+   },
+   "h2": {
+    "size": "clamp(2.5rem, 7vw, 6rem)",
+    "weight": 500,
+    "lineHeight": 0.95,
+    "tracking": "-0.05em",
+    "case": "upper"
+   },
+   "body": {
+    "size": "16px",
+    "weight": 400,
+    "lineHeight": 1.35
+   },
+   "scale": "Services / categories / menu groups are set as a stacked list of huge caps words with superscript index numbers (01-05).",
+   "headlineCopy": "Lists of 1-2 word items instead of paragraph features. Hero = name + one line of uppercase small text.",
+   "rules": [
+    "Superscript counters at ~0.2em of the item size.",
+    "Hairline between items; hover reveals an image."
+   ]
+  },
+  {
+   "id": "numbers-lead",
+   "name": "Numbers are the headlines",
+   "from": [
+    "Miller Property",
+    "Dwellis",
+    "Amplus",
+    "Hairflow",
+    "Homvix"
+   ],
+   "personality": [
+    "trustworthy",
+    "confident",
+    "precise",
+    "practical",
+    "professional",
+    "data"
+   ],
+   "needs": [
+    "sans",
+    "serif"
+   ],
+   "h1": {
+    "size": "clamp(2.25rem, 4.5vw, 4rem)",
+    "weight": 500,
+    "lineHeight": 1.05,
+    "tracking": "-0.03em",
+    "case": "none"
+   },
+   "h2": {
+    "size": "clamp(1.75rem, 3vw, 2.5rem)",
+    "weight": 500,
+    "lineHeight": 1.1,
+    "tracking": "-0.02em",
+    "case": "none"
+   },
+   "body": {
+    "size": "16px",
+    "weight": 400,
+    "lineHeight": 1.5
+   },
+   "scale": "Figures (price, %, rank, years, counts) set LARGER than the section headings (4-5rem); headings stay modest.",
+   "headlineCopy": "Lead sections with a real figure + a short plain caption. Hero may open with a fact ('#1 …', '4.9 / 5 from …').",
+   "rules": [
+    "Only the unit (%, +, Rs) or only the figure gets the accent colour, never both.",
+    "Never invent round numbers: mark figures [REPLACE] in a comment."
+   ]
+  },
+  {
+   "id": "split-two-line",
+   "name": "Two-line split headline",
+   "from": [
+    "Modévo",
+    "Jordon",
+    "Poster",
+    "Lumark"
+   ],
+   "personality": [
+    "fashion",
+    "editorial",
+    "confident",
+    "artsy",
+    "modern",
+    "dramatic"
+   ],
+   "needs": [
+    "sans",
+    "display",
+    "condensed"
+   ],
+   "h1": {
+    "size": "clamp(3rem, 9vw, 8.5rem)",
+    "weight": 500,
+    "lineHeight": 0.9,
+    "tracking": "-0.04em",
+    "case": "upper"
+   },
+   "h2": {
+    "size": "clamp(2rem, 4vw, 3.5rem)",
+    "weight": 500,
+    "lineHeight": 1,
+    "tracking": "-0.02em",
+    "case": "none"
+   },
+   "body": {
+    "size": "16px",
+    "weight": 400,
+    "lineHeight": 1.55
+   },
+   "scale": "Headline is exactly two short lines; line 2 is pushed to the opposite edge (or indented ~40%).",
+   "headlineCopy": "Hero = 2-4 words split over two lines (word or short phrase per line).",
+   "rules": [
+    "Line 2 may change colour (muted ink) or face (whole line in the second family, upright) — never a single word.",
+    "Images can sit in the gap between the two lines."
+   ]
+  }
+ ],
+ "labelSystems": [
+  {
+   "id": "mono-dot",
+   "name": "Mono label with a square dot",
+   "from": [
+    "Hardware",
+    "Mova",
+    "Agencieos"
+   ],
+   "personality": [
+    "technical",
+    "precise",
+    "modern",
+    "developer"
+   ],
+   "css": "font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em; display:inline-flex; gap:8px; align-items:center; ::before = 6-8px square in --accent",
+   "requiresMono": true
+  },
+  {
+   "id": "bracket-mono",
+   "name": "Bracketed mono label",
+   "from": [
+    "Dwellis",
+    "Agencieos"
+   ],
+   "personality": [
+    "architectural",
+    "editorial",
+    "precise",
+    "calm"
+   ],
+   "css": "[ABOUT US] — mono 13-14px uppercase at 60% opacity, no tracking",
+   "requiresMono": true
+  },
+  {
+   "id": "numbered",
+   "name": "Numbered sections",
+   "from": [
+    "Agencia",
+    "Lumark",
+    "Agencieos"
+   ],
+   "personality": [
+    "editorial",
+    "structured",
+    "portfolio",
+    "confident"
+   ],
+   "css": "01 — / (01) / 001 in body font 14-20px, tabular nums, muted; the section name follows in normal case"
+  },
+  {
+   "id": "ruled-title",
+   "name": "Title between hairlines",
+   "from": [
+    "Matter",
+    "Sweet Spot"
+   ],
+   "personality": [
+    "editorial",
+    "classic",
+    "newsy",
+    "crafted"
+   ],
+   "css": "section title 20-24px between 1px rules top and bottom, 16-20px padding; a 'See all' link right-aligned on the same row"
+  },
+  {
+   "id": "side-column",
+   "name": "Side-column label",
+   "from": [
+    "Astera",
+    "Portum 128"
+   ],
+   "personality": [
+    "calm",
+    "refined",
+    "editorial",
+    "architectural"
+   ],
+   "css": "1fr / 2fr grid: the section name sits in the narrow left column at h3 size, content on the right; or rotated -90deg in the margin"
+  },
+  {
+   "id": "chip-tag",
+   "name": "Filled chip label",
+   "from": [
+    "Koombi",
+    "Sseraskin",
+    "Homvix",
+    "RadiusAI"
+   ],
+   "personality": [
+    "friendly",
+    "product",
+    "soft",
+    "commerce",
+    "playful"
+   ],
+   "css": "small pill/box, 12-14px, sentence case, filled with a surface tint or the accent; no letter-spacing"
+  },
+  {
+   "id": "parenthesis",
+   "name": "Parenthesis label",
+   "from": [
+    "Agencieos"
+   ],
+   "personality": [
+    "quirky",
+    "artsy",
+    "creative",
+    "editorial"
+   ],
+   "css": "(Approach) — body font, normal case, muted, 14-16px"
+  },
+  {
+   "id": "plain-noun",
+   "name": "No label — plain noun heading",
+   "from": [
+    "Gazette",
+    "Sweet Spot",
+    "Hardware"
+   ],
+   "personality": [
+    "minimal",
+    "bold",
+    "raw",
+    "confident"
+   ],
+   "css": "drop eyebrows entirely; the section heading is one plain noun ('Menu', 'Latest')"
+  }
+ ],
+ "emphasisDevices": [
+  {
+   "id": "two-tone-line",
+   "name": "Second line / clause in muted ink",
+   "from": [
+    "Lumark",
+    "Modévo",
+    "Nexon",
+    "Jordon"
+   ],
+   "personality": [
+    "refined",
+    "modern",
+    "confident",
+    "editorial",
+    "calm"
+   ],
+   "how": "Whole second line or second sentence in --muted (or --accent), same font, same weight. Never a single word inside a line."
+  },
+  {
+   "id": "dimmed-connectors",
+   "name": "Dimmed connecting words",
+   "from": [
+    "Statute",
+    "Lumark"
+   ],
+   "personality": [
+    "editorial",
+    "serious",
+    "precise",
+    "refined"
+   ],
+   "how": "In a large statement paragraph, the key nouns stay full ink and the joining phrases drop to 20-35% opacity, so the sentence reads as nouns."
+  },
+  {
+   "id": "split-alignment",
+   "name": "Lines aligned to opposite edges",
+   "from": [
+    "Modévo",
+    "Jordon"
+   ],
+   "personality": [
+    "fashion",
+    "editorial",
+    "confident",
+    "dramatic"
+   ],
+   "how": "Line 1 flush left, line 2 flush right (or indented ~40%)."
+  },
+  {
+   "id": "inline-image",
+   "name": "Small image between words",
+   "from": [
+    "Gazette",
+    "Portum 128"
+   ],
+   "personality": [
+    "playful",
+    "editorial",
+    "modern",
+    "warm",
+    "artsy"
+   ],
+   "how": "A rounded image/video chip at cap height placed between words or before the first word of a big statement."
+  },
+  {
+   "id": "unit-accent",
+   "name": "Only the unit takes the accent",
+   "from": [
+    "Nexon",
+    "Insurancer",
+    "Amplus"
+   ],
+   "personality": [
+    "technical",
+    "trustworthy",
+    "precise",
+    "product"
+   ],
+   "how": "Stats: figure in ink, unit (%, +, x, Rs) in --accent; or the reverse — but one rule site-wide."
+  },
+  {
+   "id": "ghost-numerals",
+   "name": "Ghost numerals",
+   "from": [
+    "Hardware",
+    "Lumark"
+   ],
+   "personality": [
+    "technical",
+    "structured",
+    "calm",
+    "modern"
+   ],
+   "how": "8-10rem index numbers at 5-8% opacity behind cards or steps."
+  },
+  {
+   "id": "superscript-index",
+   "name": "Superscript counters",
+   "from": [
+    "Agencieos",
+    "Gazette"
+   ],
+   "personality": [
+    "editorial",
+    "portfolio",
+    "precise",
+    "artsy"
+   ],
+   "how": "Small 01-05 / ® / count set as superscript at 0.2-0.3em after big words or list items."
+  },
+  {
+   "id": "hanging-size-jump",
+   "name": "One phrase at a huge size, hanging off the edge",
+   "from": [
+    "Statute",
+    "Gazette"
+   ],
+   "personality": [
+    "bold",
+    "confident",
+    "dramatic",
+    "loud"
+   ],
+   "how": "A single 1-2 word phrase (CTA or section opener) at 8rem with -0.05em tracking, overhanging the left margin, above normal-size copy."
+  },
+  {
+   "id": "outlined-repeat",
+   "name": "Outlined / repeated band",
+   "from": [
+    "Digest 128",
+    "Vessa",
+    "Poster"
+   ],
+   "personality": [
+    "loud",
+    "poster",
+    "energetic",
+    "streetwear",
+    "playful"
+   ],
+   "how": "The hero phrase repeated 2-3x as a band (or outlined stroke text) behind the image or as a marquee."
+  },
+  {
+   "id": "whole-line-face-swap",
+   "name": "Whole line in the second family",
+   "from": [
+    "Poster",
+    "Matter"
+   ],
+   "personality": [
+    "editorial",
+    "literary",
+    "classic",
+    "refined"
+   ],
+   "how": "A two-line heading where line 2 (all of it) is set in the second family, upright, same weight/size. Never one word."
+  }
+ ],
+ "colorSystems": [
+  {
+   "id": "no-hue-photo-led",
+   "name": "No hue — photos carry colour",
+   "from": [
+    "Lumark",
+    "Miller Property",
+    "Matter",
+    "Modévo",
+    "Gazette",
+    "Hardware"
+   ],
+   "personality": [
+    "luxurious",
+    "editorial",
+    "minimal",
+    "architectural",
+    "fashion",
+    "bold",
+    "refined"
+   ],
+   "accentShare": "0-1%",
+   "rules": [
+    "Palette is ink + paper (+1 close surface). --accent = --text; buttons are solid ink.",
+    "Colour comes only from photography/illustration.",
+    "Muted text = ink at 55-65% alpha."
+   ],
+   "accentMode": "ink"
+  },
+  {
+   "id": "one-job-accent",
+   "name": "Accent with one job",
+   "from": [
+    "Koombi",
+    "Mova",
+    "Agencieos",
+    "Digest 128",
+    "Sweet Spot",
+    "Hardware"
+   ],
+   "personality": [
+    "modern",
+    "product",
+    "technical",
+    "commerce",
+    "confident",
+    "clean"
+   ],
+   "accentShare": "1-3%",
+   "rules": [
+    "Pick ONE job for the accent (primary buttons, OR tags, OR stat units, OR hover states) and use it nowhere else.",
+    "A second colour, if any, gets one different job (e.g. sale badge only).",
+    "No accent-tinted section backgrounds."
+   ],
+   "accentMode": "accent"
+  },
+  {
+   "id": "single-hue-ramp",
+   "name": "One hue ramp",
+   "from": [
+    "Sseraskin",
+    "Dwellis",
+    "Portfolifa",
+    "Statute"
+   ],
+   "personality": [
+    "warm",
+    "natural",
+    "calm",
+    "crafted",
+    "earthy",
+    "soft",
+    "organic",
+    "heritage"
+   ],
+   "accentShare": "whole page is the hue",
+   "rules": [
+    "Background, surfaces, borders, text and buttons are all steps of ONE hue (light ramp to deep ink).",
+    "Cards = the brand hue at 5% and 10% opacity.",
+    "No second hue."
+   ],
+   "accentMode": "ramp"
+  },
+  {
+   "id": "ink-matched-accent",
+   "name": "Accent + ink of the same hue family",
+   "from": [
+    "Homvix",
+    "Techio",
+    "Dwellis",
+    "Hairflow"
+   ],
+   "personality": [
+    "confident",
+    "friendly",
+    "modern",
+    "fresh",
+    "professional"
+   ],
+   "accentShare": "5-10%",
+   "rules": [
+    "The dark ink is a deep version of the accent's hue (olive ink for lime, midnight for sky, chocolate for sand).",
+    "The ink is used as an inverted band (testimonials/footer) with the accent as text on it."
+   ],
+   "accentMode": "accent"
+  },
+  {
+   "id": "accent-as-block",
+   "name": "Accent as big blocks, not sprinkles",
+   "from": [
+    "Astera",
+    "Avvocati",
+    "Hairflow",
+    "Portum 128"
+   ],
+   "personality": [
+    "bold",
+    "warm",
+    "confident",
+    "playful",
+    "dramatic"
+   ],
+   "accentShare": "8-15%",
+   "rules": [
+    "The accent appears as 1-2 large panels (half-width CTA, full-width band) and hairlines — not on small icons or many buttons.",
+    "Everything else stays neutral."
+   ],
+   "accentMode": "accent"
+  },
+  {
+   "id": "close-tone-depth",
+   "name": "Depth from close tones",
+   "from": [
+    "Poster",
+    "Gazette",
+    "Relinked",
+    "Nexon"
+   ],
+   "personality": [
+    "minimal",
+    "calm",
+    "technical",
+    "editorial",
+    "quiet"
+   ],
+   "accentShare": "0-1%",
+   "rules": [
+    "2-3 neighbouring tones (e.g. #0a0a0a/#191b1f/#2a2c30 or #ededed/#f8f8f8) make panels; no shadows.",
+    "Accent only on hover/focus."
+   ],
+   "accentMode": "ink"
+  },
+  {
+   "id": "full-bleed-hue",
+   "name": "The page IS the colour",
+   "from": [
+    "Portfolifa",
+    "Statute (hero half)",
+    "Hairflow"
+   ],
+   "personality": [
+    "loud",
+    "playful",
+    "gen-z",
+    "bold",
+    "energetic",
+    "creative",
+    "fun"
+   ],
+   "accentShare": "40-70%",
+   "rules": [
+    "One saturated hue fills most sections (allow 3-5 near steps of it); text is white or deep ink.",
+    "A second, contrasting colour only on the primary buttons.",
+    "One black or paper section breaks the run."
+   ],
+   "accentMode": "flood"
+  }
+ ],
+ "bannedTreatments": [
+  "serif-italic-word-in-grotesk"
+ ],
+ "antiSlop": [
+  "Never style a single word differently inside a headline (italic, serif, colour or highlight). Emphasis applies to a whole line, a whole clause, or an attached object.",
+  "Display type defaults to regular/light weight; reach for bold only if the type system says so.",
+  "Choose a scale strategy: one giant moment + modest rest, OR small strict modular scale. Never every heading at 'big slogan' size.",
+  "Hero copy is a name/label (1-3 words) OR a full sentence with a full stop — not a 4-6 word slogan.",
+  "Tracking tightens with size (≈ -0.05em at 100px+); serifs and condensed caps stay at 0.",
+  "Section labels: use the spec's label system; avoid letter-spaced tiny-caps eyebrows on every section.",
+  "Accent has ONE job (or fills big blocks). Muted text = ink at reduced alpha. Neutrals tinted toward the hue.",
+  "Separate sections with hairlines and close tones; at most one inverted band; no alternating beige/white stripes."
+ ]
+}

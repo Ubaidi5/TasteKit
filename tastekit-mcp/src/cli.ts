@@ -1,0 +1,173 @@
+#!/usr/bin/env node
+// TasteKit CLI — the same engine as the MCP server, for Claude skills,
+// scripts and CI. No runtime dependencies.
+//
+//   tastekit niche [id|text]
+//   tastekit typography --product "..." --vibe "..." [--brand "..."] [--variant N]
+//   tastekit palette   [--product "..."] [--vibe "..."] [--brand "#hex #hex"] [--mood id] [--variant N]
+//   tastekit layout    (--product "..." [--vibe "..."] | --section hero) [--variant N]
+//   tastekit directions [--product ... --vibe ... (recommend)]
+//   tastekit spec      --direction id --product "..." --vibe "..." [--audience --goal --pageType --theme --motion --brand --content --stack --variant]
+//   tastekit recipes   [id id ...]
+//   tastekit audit     <file...> [--direction id] [--fonts "A,B"]
+
+import { readFileSync } from "node:fs";
+import { DIRECTIONS, getDirection } from "./data/directions.js";
+import { audit, formatAudit } from "./lib/audit.js";
+import type { Brief } from "./lib/brief-utils.js";
+import { buildPalette, MOODS } from "./lib/color.js";
+import { brandHexes, composeDNA, diverseDNAs } from "./lib/compose.js";
+import { detectNiche, getNiche, library } from "./lib/library.js";
+import { recommend } from "./lib/recommend.js";
+import { layoutReport, nichePlaybook, paletteReport, typographyReport } from "./lib/reports.js";
+import { buildSpec, motionCatalog, motionRecipeDoc } from "./lib/spec.js";
+
+function parse(argv: string[]) {
+  const flags: Record<string, string> = {};
+  const pos: string[] = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith("--")) {
+      const k = a.slice(2);
+      const v = i + 1 < argv.length && !argv[i + 1].startsWith("--") ? argv[++i] : "true";
+      flags[k] = v;
+    } else pos.push(a);
+  }
+  return { flags, pos };
+}
+
+process.stdout.on("error", (e: NodeJS.ErrnoException) => {
+  if (e.code === "EPIPE") process.exit(0);
+  throw e;
+});
+
+const [cmd, ...rest] = process.argv.slice(2);
+const { flags, pos } = parse(rest);
+const variant = Number(flags.variant ?? 0) || 0;
+const out = (s: string) => process.stdout.write(s.endsWith("\n") ? s : s + "\n");
+const fail = (s: string): never => {
+  process.stderr.write(s + "\n");
+  process.exit(1);
+};
+
+const brief = (): Brief => ({
+  product: flags.product ?? "",
+  vibe: flags.vibe ?? "",
+  audience: flags.audience,
+  goal: flags.goal,
+  pageType: flags.pageType ?? flags["page-type"],
+  references: flags.references,
+  theme: flags.theme,
+  motion: flags.motion,
+  brand: flags.brand,
+  content: flags.content,
+  stack: flags.stack,
+});
+
+switch (cmd) {
+  case "niche": {
+    const q = pos.join(" ");
+    if (!q) {
+      out(library().niches.map((n) => `${n.id}\t${n.name}`).join("\n"));
+      break;
+    }
+    const n = getNiche(q) ?? detectNiche(q);
+    if (!n) fail(`No niche matched "${q}"`);
+    out(nichePlaybook(n!));
+    break;
+  }
+  case "typography": {
+    const b = brief();
+    if (!b.product) fail("--product is required");
+    const dna = composeDNA(b, flags.direction ? getDirection(flags.direction) : undefined, variant);
+    if (!dna.typography) fail("Typography library is empty");
+    out(typographyReport(dna.typography!, dna.niche));
+    break;
+  }
+  case "palette": {
+    const b = brief();
+    if (!b.product && !b.vibe && !b.brand && !flags.mood) {
+      out(MOODS.map((m) => `${m.id}\t${m.name} (${m.strategy}): ${m.personality.join(", ")}`).join("\n"));
+      break;
+    }
+    if (flags.mood) {
+      const forced = MOODS.find((x) => x.id === flags.mood);
+      if (!forced) fail(`Unknown mood "${flags.mood}". Valid: ${MOODS.map((x) => x.id).join(", ")}`);
+      out(paletteReport(buildPalette(forced!, brandHexes(b)), b.product ? detectNiche(b.product) : undefined));
+      break;
+    }
+    const dna = composeDNA(b, flags.direction ? getDirection(flags.direction) : undefined, variant);
+    out(paletteReport(dna.color, dna.niche, dna.colorSystem));
+    break;
+  }
+  case "layout": {
+    const lay = library().layout;
+    if (flags.section) {
+      const ps = Object.hasOwn(lay.sections, flags.section) ? lay.sections[flags.section] : undefined;
+      if (!ps) fail(`Unknown section. Valid: ${Object.keys(lay.sections).join(", ")}`);
+      out(layoutReport({ sections: ps!.map((p) => ({ slot: flags.section, pattern: p })) }, undefined, true));
+      break;
+    }
+    const b = brief();
+    if (!b.product) {
+      out(Object.entries(lay.sections).map(([k, v]) => `${k}\t${v.length}`).join("\n"));
+      break;
+    }
+    const dna = composeDNA(b, flags.direction ? getDirection(flags.direction) : undefined, variant);
+    out(layoutReport(dna.layout, dna.niche));
+    break;
+  }
+  case "directions": {
+    const b = brief();
+    if (!b.product) {
+      out(DIRECTIONS.map((d) => `${d.id}\t${d.name} — ${d.tagline}`).join("\n"));
+      break;
+    }
+    const { picks, wildcard } = recommend(b);
+    const all = [...picks, wildcard];
+    for (const { direction: d, dna, variant } of diverseDNAs(b, all.map((r) => getDirection(r.id)!))) {
+      const r = all.find((x) => x.id === d.id)!;
+      out(`${r.id}${variant ? ` (variant ${variant})` : ""}\t${r.name} — ${r.tagline}\n\tfonts: ${dna.typography ? `${dna.typography.display.family} + ${dna.typography.body.family}` : "—"} · colour: ${dna.color.mood.name} · why: ${r.why.join("; ") || "contrast option"}`);
+    }
+    break;
+  }
+  case "spec": {
+    const d = getDirection(flags.direction ?? "");
+    if (!d) fail(`--direction is required. Valid: ${DIRECTIONS.map((x) => x.id).join(", ")}`);
+    const b = brief();
+    if (!b.product || !b.vibe) fail("--product and --vibe are required");
+    out(buildSpec(d!, b, composeDNA(b, d, variant)));
+    break;
+  }
+  case "recipes": {
+    out(pos.length ? pos.map(motionRecipeDoc).join("\n\n") : motionCatalog());
+    break;
+  }
+  case "audit": {
+    if (!pos.length) fail("Pass one or more files to audit");
+    let code = "";
+    for (const f of pos) {
+      try {
+        code += readFileSync(f, "utf8") + "\n";
+      } catch (e) {
+        fail(`Can't read ${f}: ${(e as NodeJS.ErrnoException).code ?? (e as Error).message}`);
+      }
+    }
+    const fonts = flags.fonts ? flags.fonts.split(",").map((s) => s.trim()) : undefined;
+    const r = audit(code, flags.direction, fonts);
+    out(formatAudit(r));
+    if (r.issues.some((i) => i.severity === "error")) process.exitCode = 2;
+    break;
+  }
+  default:
+    out(`TasteKit CLI
+  niche [id|text]                     niche playbook (no arg: list)
+  typography --product --vibe         pick fonts for a brand
+  palette [--product --vibe --brand --mood]   light/dark palette
+  layout (--product | --section X)    page composition / section patterns
+  directions [--product --vibe]       list or recommend directions
+  spec --direction --product --vibe   full design spec (design DNA)
+  recipes [ids...]                    motion recipes
+  audit <files> [--fonts "A,B"]       anti-slop audit
+Common: --variant N re-rolls choices for the same brand.`);
+}

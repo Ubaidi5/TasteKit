@@ -1,0 +1,838 @@
+{
+ "id": "creative-agency",
+ "name": "Creative / branding / digital agency",
+ "aliases": [
+  "agency",
+  "design agency",
+  "branding studio",
+  "digital agency",
+  "web agency",
+  "creative studio",
+  "design studio",
+  "product design agency",
+  "studio",
+  "branding",
+  "marketing agency",
+  "production house",
+  "creative agency",
+  "branding agency",
+  "advertising agency",
+  "content studio"
+ ],
+ "audienceExpectations": "Prospective clients (marketing leads, founders) and talent judge an agency by the work shown and the sharpness of its positioning: what it makes, for whom, with what proof. They want a clear work index, services in plain language, a client roster and an easy 'let's talk' path. Peers and awards juries look for craft and motion, but the commercial visitor still needs a skimmable story.",
+ "references": [
+  {
+   "name": "Pentagram",
+   "url": "https://www.pentagram.com",
+   "source": "live",
+   "fonts": {
+    "display": "Plain",
+    "body": "NeueHaas (Neue Haas Grotesk) / Helvetica Neue",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#1a1a1a",
+    "#ffffff",
+    "#e3e4e5",
+    "#767676",
+    "#e61428",
+    "#f2f2f2"
+   ],
+   "whatMakesItDistinct": "Work-first archive with 'Discipline' and 'Sector' filters; plain neutral type (Plain) so the identities shown carry the colour; single red #e61428 accent. Dev grid-overlay variable (--grid-column-bg) exposes a column grid.",
+   "layoutNotes": "Nav: Work, About, News, Contact, Archive. Home: filter by discipline/sector then project feed, then latest projects; copyright '1972-2026'."
+  },
+  {
+   "name": "Locomotive",
+   "url": "https://www.locomotive.ca",
+   "source": "live",
+   "fonts": {
+    "display": "LocomotiveNew (custom)",
+    "body": "HelveticaNowDisplay",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#ffffff",
+    "#da382e",
+    "#312dfb",
+    "#f0f4f7",
+    "#d4dae0",
+    "#242c31"
+   ],
+   "whatMakesItDistinct": "Per-section theming via --color / --color-bg pairs (black/white, white/black, red #DA382E, blue #312DFB) so scrolling changes the whole page colour; playful emoji in the H1 and a merch store inside the agency site.",
+   "layoutNotes": "Nav: Work, Agency, Careers, Store, FR toggle, 'Let's talk'. Home: H1 'Digital-first Design Agency', Featured work (5-6 projects), All Work, Extras, Articles, Culture, Store."
+  },
+  {
+   "name": "Studio Freight (darkroom.engineering)",
+   "url": "https://www.studiofreight.com",
+   "source": "live",
+   "fonts": {
+    "display": "jjannon-regular",
+    "body": "publico-text-mono-roman",
+    "other": [
+     "publico-text-mono-semibold"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#fefdfc",
+    "#dadada",
+    "#1a1a1a",
+    "#9acd32",
+    "#457db6",
+    "#00ff6a"
+   ],
+   "whatMakesItDistinct": "Serif (Jannon) meets monospace (Publico Text Mono) in a tiny font system; Nuxt + Lenis smooth scroll (Lenis was created by this studio).",
+   "layoutNotes": "Nav: Home, Work, Info, News, Aeon, Contact. Hero: single H1 'Moving Missions Forward'."
+  },
+  {
+   "name": "Fantasy",
+   "url": "https://www.fantasy.co",
+   "source": "live",
+   "fonts": {
+    "display": "condensed (custom)",
+    "body": "sans (custom)",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#ffffff",
+    "#f2f2f2",
+    "#8a8a8a",
+    "#4167c5"
+   ],
+   "whatMakesItDistinct": "Theme tokens invert per section (--theme-background #000 / --theme-text #fff and the reverse, with 15/60/70% alpha text steps); big condensed display type.",
+   "layoutNotes": "H1 'Lead by Design'; services (Intelligent Systems, Digital Products, Brand Experiences); case study (Nike x LeBron); '25 years' claim; closing 'Let's talk'."
+  },
+  {
+   "name": "Instrument",
+   "url": "https://www.instrument.com",
+   "source": "live",
+   "fonts": {
+    "display": "Instrument Sans / Instrument Serif Italic",
+    "body": "Instrument Sans",
+    "other": [
+     "Instrument Mono (all custom)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#070708",
+    "#ffffff",
+    "#e8e8e9",
+    "#f2f8fa",
+    "#f9ff84",
+    "#fdedd3"
+   ],
+   "whatMakesItDistinct": "Own typeface family (Sans/Serif/Mono) and a --theme-background/--theme-accent-* variable system with faded/neutral/shade alpha steps; highlighter yellow #f9ff84.",
+   "layoutNotes": "Nav: Work, Services (Brand, Marketing, Product), About, Campaign, Careers, Latest, Contact. Home: Recent work, Client roster, Services, positioning line, Recent recognition, Our purpose, News, Get in touch."
+  },
+  {
+   "name": "Baunfire",
+   "url": "https://www.baunfire.com",
+   "source": "live",
+   "fonts": {
+    "display": "Avantt",
+    "body": "Graphik",
+    "other": [
+     "GT Super Text (serif)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#1c180e",
+    "#e4e4df",
+    "#f7efe9",
+    "#161615",
+    "#fafafa",
+    "#5d5d57"
+   ],
+   "whatMakesItDistinct": "Warm neutrals (#e4e4df, #f7efe9) with off-black #1c180e; Webflow tokens named --_typography---font--heading/serif/body and --_palette---neutral--*.",
+   "layoutNotes": "Webflow agency template-quality structure."
+  },
+  {
+   "name": "Build in Amsterdam",
+   "url": "https://www.buildinamsterdam.com",
+   "source": "live",
+   "fonts": {
+    "display": "RecklessNeue-Book",
+    "body": "NHaasGroteskTXPro",
+    "other": [
+     "NHaasGroteskDSPro"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#ffffff",
+    "#f2efe6",
+    "#c38133",
+    "#ba7160",
+    "#3c4cc7",
+    "#231f20"
+   ],
+   "whatMakesItDistinct": "Reckless Neue (serif with quirky curves) + Neue Haas Grotesk on off-white #F2EFE6 with named colours terracotta #C38133 and blue #3C4CC7. 'We build brands & digital flagship stores' positioning (ecommerce).",
+   "layoutNotes": "H1 positioning line, About, Our work, Explore."
+  },
+  {
+   "name": "Metalab",
+   "url": "https://www.metalab.com",
+   "source": "live",
+   "fonts": {
+    "display": "PP Eiko",
+    "body": "Basis Grotesque Pro",
+    "other": [
+     "Suisse Int'l",
+     "ABC Diatype Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#ffffff",
+    "#584dff",
+    "#cac5ca",
+    "#79767a",
+    "#313033",
+    "#ff6060"
+   ],
+   "whatMakesItDistinct": "Dark default with a full semantic text ramp (--text-bold #fff, --text-regular #cac5ca, --text-subtle #79767a) and inverted values for light, one electric indigo #584dff.",
+   "layoutNotes": "Single H1 'We make interfaces'."
+  },
+  {
+   "name": "Lusion",
+   "url": "https://www.lusion.co",
+   "source": "live",
+   "fonts": {
+    "display": "Aeonik",
+    "body": "Aeonik",
+    "other": [
+     "IBM Plex Mono",
+     "LusionMono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#f0f1fa",
+    "#000000",
+    "#c1ff00",
+    "#1a2ffb",
+    "#2b2e3a"
+   ],
+   "whatMakesItDistinct": "WebGL-first studio; off-white + acid green + electric blue.",
+   "layoutNotes": "Showpiece; statement about 3D visual storytelling."
+  },
+  {
+   "name": "makemepulse",
+   "url": "https://www.makemepulse.com",
+   "source": "live",
+   "fonts": {
+    "display": "Beatrice Display",
+    "body": "Biotif",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#0f0f0f",
+    "#f2f2f2",
+    "#bcbec0",
+    "#ea6161",
+    "#896fff",
+    "#23382c",
+    "#4c7036"
+   ],
+   "whatMakesItDistinct": "Per-case-study --color-primary theming (greens, greys, black); Nuxt + GSAP.",
+   "layoutNotes": "Nav: Home, Case studies, What we do, Who we are, News, Contact. Home: 'global creative studio', featured cases, Showreel, 'We also do games', News, newsletter."
+  },
+  {
+   "name": "Cuberto",
+   "url": "https://www.cuberto.com",
+   "source": "live",
+   "fonts": {
+    "display": "Suisse Intl",
+    "body": "Manrope",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#f1f3fa",
+    "#494949",
+    "#a0a3b4",
+    "#c1c2c8",
+    "#e3f5f3"
+   ],
+   "whatMakesItDistinct": "Services-led agency: hero 'Digital design & development agency', then services list, brands, selected work, why Cuberto, insights, FAQ. GSAP + WebGL + Webflow.",
+   "layoutNotes": "Services submenu: Digital Product Design, Web Design & Development, UX Research & UI Design, Brand Identity, Creative Development."
+  },
+  {
+   "name": "Unseen Studio",
+   "url": "https://www.unseen.co",
+   "source": "live",
+   "fonts": {
+    "display": "Saol Display",
+    "body": "Neue Montreal",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#212121",
+    "#ffffff",
+    "#000000",
+    "#0a0a0a",
+    "#d6d6d6",
+    "#efded9"
+   ],
+   "whatMakesItDistinct": "Serif display (Saol) + grotesque; minimal nav: Index, Projects, Contact; home headings Selected Projects and 'Say hello'.",
+   "layoutNotes": "WordPress; three-item nav."
+  },
+  {
+   "name": "Immersive Garden",
+   "url": "https://www.immersive-g.com",
+   "source": "live",
+   "fonts": {
+    "display": "PSTimes",
+    "body": "HelveticaNeueRegular",
+    "other": [
+     "HelveticaNeueLight"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#030303",
+    "#e8e8e8",
+    "#ffffff",
+    "#90ee90"
+   ],
+   "whatMakesItDistinct": "Serif + Helvetica on near-black #030303 / #e8e8e8; cursor colour and sound-toggle colour are CSS variables flipped per section (--cursor-color, --sound-color).",
+   "layoutNotes": "Immersive; WebGL/sound; showpiece."
+  },
+  {
+   "name": "Upperquad",
+   "url": "https://www.upperquad.com",
+   "source": "live",
+   "fonts": {
+    "display": "brutGrotesque",
+    "body": "national",
+    "other": [
+     "tiemposText",
+     "tiemposItalic",
+     "brutBook"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#fafaf8",
+    "#f0f0ec",
+    "#1a1a18",
+    "#68665e",
+    "#ff6b6b",
+    "#0c0f1a"
+   ],
+   "whatMakesItDistinct": "Warm off-white #fafaf8 / warm black #1a1a18 semantic tokens (surface, surface-alt, surface-inv, text-muted); Lenis. Positioning 'Building for what's next.' then case studies each with a one-line brief.",
+   "layoutNotes": "Nav: Work, About, Services, Contact. Home: H1, five projects each as name + one-line description (Gemini, Jigsaw, Afresh, This is Bears Ears, Hummingbird), 'Orchestrated expertise...' services line, 'In good company' logos."
+  },
+  {
+   "name": "Dogstudio",
+   "url": "https://dogstudio.co",
+   "source": "live",
+   "fonts": {
+    "display": "GT Sectra Display",
+    "body": "Gilroy / Heebo",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#9194a8",
+    "#ff4940",
+    "#d79a21",
+    "#ddbc6f",
+    "#00978c",
+    "#ff8f1d"
+   ],
+   "whatMakesItDistinct": "Serif display (GT Sectra) + geometric sans; many project-specific accent hexes imply per-case colouring.",
+   "layoutNotes": "Multidisciplinary creative studio; project-led."
+  },
+  {
+   "name": "Studio Feixen",
+   "url": "https://www.studiofeixen.ch",
+   "source": "live",
+   "fonts": {
+    "display": "studiofeixen-bold (custom)",
+    "body": "studiofeixen-regular (custom)",
+    "other": [
+     "studiofeixen-black",
+     "studiofeixen-book",
+     "studiofeixen-medium"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#f8f8f8",
+    "#2a2a2a",
+    "#3d87f1",
+    "#efefef",
+    "#fdfdfd"
+   ],
+   "whatMakesItDistinct": "Swiss branding studio with its own type family in five weights; light #f8f8f8 and blue #3d87f1.",
+   "layoutNotes": "WordPress."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "work index (filterable) with project + client + discipline",
+   "services in plain language",
+   "case studies with outcomes",
+   "client roster/logos",
+   "contact / 'let's talk' CTA",
+   "about / team"
+  ],
+  "niceToHave": [
+   "awards / recognition",
+   "news / journal",
+   "careers",
+   "showreel",
+   "newsletter",
+   "FAQ",
+   "process",
+   "store/merch (Locomotive)",
+   "language toggle",
+   "studio culture"
+  ],
+  "typicalOrder": [
+   "nav (logo, Work, Services, About, Contact)",
+   "hero positioning statement",
+   "featured work (4-6)",
+   "services",
+   "client roster",
+   "recognition / news",
+   "contact CTA + footer"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "positioning-line-hero",
+   "name": "One-line positioning hero",
+   "description": "H1 is a single sharp positioning phrase (what you make for whom) at 7-10vw, sometimes with a subtitle and showreel preview; nav small, Contact as the only filled element.",
+   "seenOn": [
+    "Metalab",
+    "Upperquad",
+    "Fantasy",
+    "Locomotive"
+   ]
+  },
+  {
+   "id": "featured-work-vertical-feed",
+   "name": "Featured work as a vertical feed",
+   "description": "4-6 projects each as a large media block (image or looping video) with project name and one-line description underneath; 'All work' link then opens a filterable index.",
+   "seenOn": [
+    "Locomotive",
+    "Upperquad",
+    "Pentagram",
+    "Instrument"
+   ]
+  },
+  {
+   "id": "discipline-sector-filter",
+   "name": "Discipline x sector filter on the archive",
+   "description": "Archive has two dropdown or chip filters (discipline, sector) that filter a uniform grid without reload; URL query-string state.",
+   "seenOn": [
+    "Pentagram"
+   ]
+  },
+  {
+   "id": "section-theme-switch",
+   "name": "Whole-page colour switching per section",
+   "description": "Each section declares data-theme with --color / --color-bg; IntersectionObserver swaps root vars so nav, cursor and background change colour while scrolling. Tokens: black, white, brand red, brand blue.",
+   "seenOn": [
+    "Locomotive",
+    "Fantasy",
+    "Immersive Garden",
+    "makemepulse"
+   ]
+  },
+  {
+   "id": "per-case-colour",
+   "name": "Per-case-study primary colour",
+   "description": "Case study page sets --color-primary from its own palette; list tiles hover into that colour.",
+   "seenOn": [
+    "makemepulse",
+    "Dogstudio"
+   ]
+  },
+  {
+   "id": "services-first-agency",
+   "name": "Services-first page",
+   "description": "Hero -> What we do (5 services with one-line descriptions) -> trusted-by logos -> selected work -> why us -> insights -> FAQ. Better for conversion than work-first.",
+   "seenOn": [
+    "Cuberto",
+    "Instrument"
+   ]
+  },
+  {
+   "id": "client-roster-and-recognition",
+   "name": "Client roster + Recognition strip",
+   "description": "Plain-text list of client names (no logos) followed by a list of awards with year/organisation.",
+   "seenOn": [
+    "Instrument",
+    "Upperquad"
+   ]
+  },
+  {
+   "id": "three-item-nav",
+   "name": "Ultra-minimal nav",
+   "description": "Only Index / Projects / Contact in nav; everything else lives in footer.",
+   "seenOn": [
+    "Unseen Studio"
+   ]
+  },
+  {
+   "id": "serif-plus-mono-system",
+   "name": "Serif + monospace type system",
+   "description": "Serif for headlines (Jannon), mono for body and meta, tiny scale; reads technical-editorial.",
+   "seenOn": [
+    "Studio Freight (darkroom.engineering)"
+   ]
+  },
+  {
+   "id": "webgl-showpiece",
+   "name": "WebGL / sound showpiece (gimmick for most)",
+   "description": "Full-viewport canvas, cursor-driven scenes, sound toggle. Wins awards but delays content; build only if the agency sells 3D.",
+   "seenOn": [
+    "Lusion",
+    "Immersive Garden"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Plain",
+    "body": "Neue Haas Grotesk",
+    "site": "Pentagram"
+   },
+   {
+    "display": "LocomotiveNew",
+    "body": "Helvetica Now Display",
+    "site": "Locomotive"
+   },
+   {
+    "display": "Jannon",
+    "body": "Publico Text Mono",
+    "site": "Studio Freight"
+   },
+   {
+    "display": "custom condensed",
+    "body": "custom sans",
+    "site": "Fantasy"
+   },
+   {
+    "display": "Instrument Serif Italic",
+    "body": "Instrument Sans",
+    "site": "Instrument"
+   },
+   {
+    "display": "Avantt",
+    "body": "Graphik + GT Super Text",
+    "site": "Baunfire"
+   },
+   {
+    "display": "Reckless Neue",
+    "body": "Neue Haas Grotesk Text",
+    "site": "Build in Amsterdam"
+   },
+   {
+    "display": "PP Eiko",
+    "body": "Basis Grotesque Pro",
+    "site": "Metalab"
+   },
+   {
+    "display": "Aeonik",
+    "body": "Aeonik + IBM Plex Mono",
+    "site": "Lusion"
+   },
+   {
+    "display": "Beatrice Display",
+    "body": "Biotif",
+    "site": "makemepulse"
+   },
+   {
+    "display": "Suisse Intl",
+    "body": "Manrope",
+    "site": "Cuberto"
+   },
+   {
+    "display": "Saol Display",
+    "body": "Neue Montreal",
+    "site": "Unseen Studio"
+   },
+   {
+    "display": "PS Times",
+    "body": "Helvetica Neue",
+    "site": "Immersive Garden"
+   },
+   {
+    "display": "brut Grotesque",
+    "body": "National + Tiempos",
+    "site": "Upperquad"
+   },
+   {
+    "display": "GT Sectra Display",
+    "body": "Gilroy / Heebo",
+    "site": "Dogstudio"
+   }
+  ],
+  "trends": [
+   "Studios commission or customise their own typeface (LocomotiveNew, Instrument family, Studio Feixen, Fantasy) - a custom face is the strongest identity signal",
+   "Serif display + neo-grotesque body is the most frequent pairing (Saol/Neue Montreal, Reckless/Neue Haas, PP Eiko/Basis, GT Sectra/Gilroy, PS Times/Helvetica)",
+   "Mono as metadata/caption layer (Publico Text Mono, IBM Plex Mono, ABC Diatype Mono)",
+   "Huge headlines with tight tracking, line-height 0.9-1.0, sentence case or uppercase",
+   "Almost every Awwwards-level agency uses a paid foundry font; free equivalents are required for TasteKit output"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Instrument Serif",
+    "body": "Instrument Sans",
+    "source": "google",
+    "why": "Free family the real agency Instrument also uses (their custom versions share the names); editorial serif italics against clean sans.",
+    "personality": [
+     "editorial",
+     "brand-studio",
+     "modern"
+    ]
+   },
+   {
+    "display": "Bricolage Grotesque",
+    "body": "Inter Tight",
+    "source": "google",
+    "why": "Characterful variable grotesque for the 'custom display face' feel when no bespoke font is available.",
+    "personality": [
+     "playful",
+     "distinctive",
+     "digital-first"
+    ]
+   },
+   {
+    "display": "Space Grotesk",
+    "body": "Space Mono",
+    "source": "google",
+    "why": "Technical/serif-less mono layer like Studio Freight / Lusion-type studios (both Google).",
+    "personality": [
+     "technical",
+     "creative-dev"
+    ]
+   },
+   {
+    "display": "Gambarino",
+    "body": "General Sans",
+    "source": "fontshare",
+    "why": "Free serif display + neo-grotesque counterpart to Saol + Neue Montreal.",
+    "personality": [
+     "editorial",
+     "brand identity"
+    ]
+   },
+   {
+    "display": "Clash Display",
+    "body": "Satoshi",
+    "source": "fontshare",
+    "why": "Bold display for expressive motion-led agencies; body in neutral grotesque.",
+    "personality": [
+     "expressive",
+     "bold"
+    ]
+   },
+   {
+    "display": "Archivo",
+    "body": "Manrope",
+    "source": "google",
+    "why": "Manrope is verified on Cuberto; Archivo adds width range for large headlines.",
+    "personality": [
+     "versatile",
+     "product-design"
+    ]
+   }
+  ],
+  "avoid": [
+   "Inter + gradient purple 'SaaS' look",
+   "Playfair/Cormorant + Manrope as a luxury default",
+   "Three or more display faces without a system",
+   "All-lowercase quirky fonts without legibility checks"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Pentagram",
+    "colors": [
+     "#1a1a1a",
+     "#ffffff",
+     "#e3e4e5",
+     "#e61428"
+    ],
+    "mood": "neutral stage + one red"
+   },
+   {
+    "site": "Locomotive",
+    "colors": [
+     "#000000",
+     "#ffffff",
+     "#da382e",
+     "#312dfb"
+    ],
+    "mood": "bold primaries per section"
+   },
+   {
+    "site": "Instrument",
+    "colors": [
+     "#070708",
+     "#e8e8e9",
+     "#f9ff84"
+    ],
+    "mood": "dark neutral + highlighter"
+   },
+   {
+    "site": "Build in Amsterdam",
+    "colors": [
+     "#f2efe6",
+     "#c38133",
+     "#3c4cc7",
+     "#231f20"
+    ],
+    "mood": "off-white, terracotta, blue"
+   },
+   {
+    "site": "Metalab",
+    "colors": [
+     "#000000",
+     "#cac5ca",
+     "#584dff"
+    ],
+    "mood": "dark with indigo"
+   },
+   {
+    "site": "Lusion",
+    "colors": [
+     "#f0f1fa",
+     "#c1ff00",
+     "#1a2ffb"
+    ],
+    "mood": "acid + electric"
+   },
+   {
+    "site": "Upperquad",
+    "colors": [
+     "#fafaf8",
+     "#1a1a18",
+     "#68665e"
+    ],
+    "mood": "warm neutral"
+   },
+   {
+    "site": "Baunfire",
+    "colors": [
+     "#1c180e",
+     "#e4e4df",
+     "#f7efe9"
+    ],
+    "mood": "warm neutral studio"
+   }
+  ],
+  "principles": [
+   "Neutral base + 1-2 saturated brand colours that flip per section or per project",
+   "Define semantic tokens (--theme-background, --theme-text, text-subtle alpha steps) so sections can invert",
+   "Dark default is common for interface/product studios; warm off-white for brand studios",
+   "Work imagery brings the variety - keep chrome calm"
+  ],
+  "avoid": [
+   "Rainbow gradients",
+   "Different accent on every UI element",
+   "Low-contrast greys below 4.5:1 for body text (many agency sites fail; do not copy)"
+  ]
+ },
+ "imagery": [
+  "Looping muted video previews for work tiles, still posters for reduced-motion",
+  "Project imagery cropped to a uniform ratio in feeds, full-bleed in case studies",
+  "Process/design-system screenshots, brand applications, packaging photography",
+  "3D renders for WebGL-oriented studios",
+  "Client logos as monochrome SVGs or plain text roster"
+ ],
+ "motion": {
+  "typicalLevel": "expressive",
+  "patterns": [
+   "Lenis smooth scrolling (Studio Freight, Upperquad)",
+   "GSAP-driven reveals and page transitions (makemepulse, Cuberto)",
+   "Section theme/colour switching on scroll",
+   "Line-by-line headline reveal; marquee of client names",
+   "Cursor follower with label ('View') on work tiles",
+   "Showreel opens as fullscreen overlay",
+   "WebGL image distortion on hover (Cuberto, Lusion) - gimmick unless core to the offer"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "confident",
+   "concise",
+   "slightly playful for digital-first studios",
+   "formal for large networks"
+  ],
+  "patterns": [
+   "Positioning as 'We [verb] [objects]' lists ('We make brands, products, websites, and campaigns')",
+   "Project meta as one-sentence brief: client + deliverable + what it enables",
+   "Quantified credibility ('25 years') instead of adjectives",
+   "Closing CTA as 'Let's talk' / 'Say hello' / 'Get in touch'"
+  ],
+  "avoid": [
+   "Award-winning-agency buzzwords in H1",
+   "'Full-service digital agency passionate about...'",
+   "Stock icons for each service"
+  ]
+ },
+ "components": [
+  "Work tile (media + name + one-liner) with hover cursor label",
+  "Discipline/sector filter",
+  "Client roster text list",
+  "Recognition/award list with year",
+  "Services accordion with sub-services",
+  "Showreel overlay player",
+  "Section theme switcher (IntersectionObserver)",
+  "Newsletter signup ('Liner Notes')",
+  "Language toggle (EN/FR)",
+  "Contact CTA button persistent in nav"
+ ],
+ "cliches": [
+  "'We craft digital experiences' + purple/blue gradient + floating UI cards",
+  "Three or four icon cards: Strategy / Design / Development",
+  "Testimonial carousel with headshots",
+  "Dark hero with glow orb and 'Get a quote' pill",
+  "Stock handshake/laptop imagery"
+ ],
+ "conversion": [
+  "Contact/Let's talk always visible in nav and as closing section",
+  "Named client roster and case outcomes build trust before contact",
+  "Specific services lists let buyers self-qualify (brand / product / marketing)",
+  "Newsletter and recognition as soft touchpoints",
+  "Careers link for talent audience"
+ ],
+ "sources": [
+  "https://www.pentagram.com",
+  "https://www.locomotive.ca",
+  "https://www.studiofreight.com",
+  "https://www.fantasy.co",
+  "https://www.instrument.com",
+  "https://www.baunfire.com",
+  "https://www.buildinamsterdam.com",
+  "https://www.metalab.com",
+  "https://www.lusion.co",
+  "https://www.makemepulse.com",
+  "https://www.cuberto.com",
+  "https://www.unseen.co",
+  "https://www.immersive-g.com",
+  "https://www.upperquad.com",
+  "https://dogstudio.co",
+  "https://www.studiofeixen.ch"
+ ]
+}

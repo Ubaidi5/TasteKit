@@ -1,0 +1,53 @@
+---
+name: tastekit-motion
+description: Use when adding animation, transitions, scroll effects, hover states, micro-interactions or 3D/WebGL (three.js, OGL, shaders) to a UI, or when choosing how much motion a page should have. Picks a motion system measured from award sites and 631 professional Webflow interactions, with tested vanilla/GSAP/CSS-native/WebGL recipes that are prefers-reduced-motion safe, and avoids AI motion habits (fade-up on everything, card lift on hover).
+---
+
+# TasteKit Motion
+
+Motion is a spectrum: **none → subtle → expressive → cinematic**. AI motion is easy to spot: every block fades up 20–30px on scroll, cards lift with a shadow on hover, numbers count up from 0, gradient blobs float. Professional motion is a *system*: one easing, a short list of patterns, and 1–3 deliberate moments per page.
+
+## How
+1. **Get the motion DNA.** MCP `get_design_spec` (its Motion section), or `node ../tastekit-design/engine/cli.js spec … --motion <level>`. It picks, seeded per brand:
+   - a **motion system** from [references/systems.md](references/systems.md), e.g. architectural single curve, fintech calm utility, agency cinematic, luxury slow reveal, kinetic type
+   - 3–5 **patterns** with tested code, from [references/patterns.md](references/patterns.md)
+   - an optional **WebGL signature** (cinematic, or expressive + futuristic/immersive briefs only)
+2. **By hand:** pick one system, then its patterns at or below the brief's level. Fill any gap with one hover pattern (`micro`) and, for expressive+, one text or image reveal. List or fetch code with MCP `get_motion_recipes` or `engine/cli.js recipes [ids]`.
+3. **Choose the lightest tool** from [references/tools.md](references/tools.md):
+   - CSS scroll-driven animations and View Transitions before libraries
+   - GSAP (3.x, all plugins free) for pins and timelines
+   - Lenis only on cinematic storytelling pages
+   - never AOS
+
+## Rules (measured)
+- **One easing per page.** Exits are faster than entrances.
+- **Durations** (median of 631 Webflow interactions):
+  - hovers 300–600ms
+  - clicks 250–500ms
+  - reveals 0.8–1.2s
+  - UI feedback ≤ 300ms
+- **Reveal 1–3 moments per page, not every section.** Award sites (BIG, Stripe, The Pudding) reveal almost nothing.
+- **Above-the-fold content is visible on first paint.** Never fade it in from opacity 0 waiting for scroll. A load sequence is fine if the text stays readable.
+- **Hover changes something inside a still frame:** label roll, fill sweep, image zoom 1.03–1.1 inside `overflow:hidden`, arrow swap. Don't lift the card with a shadow.
+- **Loops:**
+  - marquees at 20–40s linear, rotating badges at 10–20s
+  - pause them offscreen
+- **Animated properties:** only `transform`, `opacity`, `clip-path` and colour. Never `transition: all`.
+- **Reduced motion:**
+  - Hide content before animating only under `html.motion-ok`, which you set when `prefers-reduced-motion` is not `reduce`.
+  - GSAP code goes inside `gsap.matchMedia('(prefers-reduced-motion: no-preference)')`.
+  - Always include the global reduced-motion block.
+- **WebGL:**
+  - one per page
+  - cap DPR at 2
+  - pause offscreen and when the tab is hidden
+  - render one static frame for reduced motion
+  - CSS fallback when WebGL is unavailable
+  - never the LCP element
+- The audit flags `aos-fade-everything`, `reveal-everything`, `card-lift-hover`, `no-reduced-motion` and `transition-all`.
+
+## Files
+- [references/systems.md](references/systems.md): motion systems, real easings, measured stats and AI motion tells.
+- [references/patterns.md](references/patterns.md): index of patterns by group (text, image, scroll, page, cursor, micro, ambient, webgl), each with measured params, code, fallback and when not to use it.
+- [references/tools.md](references/tools.md): need → tool decisions, verified library versions and sizes, CSS-native recipes.
+- [references/recipes.md](references/recipes.md): the directions' original signature recipes (terminal typewriter, sticker wobble…).

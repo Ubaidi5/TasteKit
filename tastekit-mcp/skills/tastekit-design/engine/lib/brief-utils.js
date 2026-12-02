@@ -1,0 +1,35 @@
+// Brief helpers with no dependencies, so the CLI/skills engine can run without zod.
+export function motionLevel(brief) {
+    const raw = (brief.motion ?? "").toLowerCase().trim();
+    if (!raw)
+        return "subtle";
+    if (/^(?:none|no|static|still|off)\b\W*$/.test(raw) || /\b(?:none|no (?:animation|motion)s?|static|zero motion)\b/.test(raw))
+        return "none";
+    // Drop negated phrases ("no scroll jacking", "without wow effects") before looking for intent words.
+    const m = raw.replace(/\b(?:no|not|without|avoid|never)\s+[\w-]+(?:\s+[\w-]+)?/g, " ");
+    if (/\b(?:cinem\w*|wow|scroll[- ]?(?:driven|story|telling)|immersive)\b/.test(m))
+        return "cinematic";
+    if (/\b(?:expres\w*|playful|lots?|bold|lively)\b/.test(m))
+        return "expressive";
+    return "subtle";
+}
+export function themeChoice(brief, fallback) {
+    const raw = (brief.theme ?? "").toLowerCase();
+    const t = raw.replace(/\b(?:no|not|without|avoid|never)\s+(?:a\s+)?(?:dark|light)(?:\s+mode)?/g, (x) => x.replace(/dark|light/g, "_"));
+    if (/\b(?:both|toggle|switch|auto|system)\b/.test(t) || (/\bdark\b/.test(t) && /\blight\b/.test(t)))
+        return "both";
+    if (/\bdark\b/.test(t))
+        return "dark";
+    if (/\blight\b/.test(t))
+        return "light";
+    if (/no _/.test(t))
+        return raw.includes("dark") ? "light" : "dark";
+    return fallback;
+}
+export function tokenize(text) {
+    return text
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .split(/\s+/)
+        .filter((w) => w.length > 2);
+}

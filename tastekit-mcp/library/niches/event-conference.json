@@ -1,0 +1,649 @@
+{
+ "id": "event-conference",
+ "name": "Event / conference / festival / launch / meetup",
+ "aliases": [
+  "conference",
+  "festival",
+  "event",
+  "summit",
+  "meetup",
+  "launch event",
+  "expo",
+  "hackathon",
+  "concert",
+  "workshop",
+  "webinar",
+  "exhibition",
+  "gig",
+  "ticketing"
+ ],
+ "audienceExpectations": "Visitors need date, place, and a reason to buy a ticket in the first screen; then lineup/speakers, schedule, venue/travel and FAQ. Tech conferences are credibility-driven (speakers, topics, price tiers); music festivals are identity-driven (lineup poster, colour, tickets, sold-out states).",
+ "references": [
+  {
+   "name": "Figma Config",
+   "url": "https://config.figma.com",
+   "source": "live",
+   "fonts": {
+    "display": "figmaSans (proprietary, with SF Pro Display fallback)",
+    "body": "figmaSans",
+    "other": [
+     "figmaMono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#ffffff",
+    "#000000",
+    "#131313",
+    "#24cb71",
+    "#ff3737"
+   ],
+   "whatMakesItDistinct": "Black/white shell with Figma-green and red accents; mono for metadata.",
+   "layoutNotes": "Hero (tagline, dates/city, early-bird CTA), at-a-glance, why attend, what you'll learn, who you'll meet, what to expect, memorable moments from last year, FAQ, final register CTA."
+  },
+  {
+   "name": "Next.js Conf",
+   "url": "https://nextjs.org/conf",
+   "source": "live",
+   "fonts": {
+    "display": "Geist Sans",
+    "body": "Geist Sans",
+    "other": [
+     "Geist Mono",
+     "Geist Pixel Square/Circle"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#fafafa",
+    "#007aff",
+    "#de2670",
+    "#95bf47",
+    "#4b4c57"
+   ],
+   "whatMakesItDistinct": "Brand font family incl. experimental pixel variants; sponsor-colour accents; black/near-white.",
+   "layoutNotes": "Dev-conference landing: date, register, speakers, schedule."
+  },
+  {
+   "name": "Primavera Sound",
+   "url": "https://www.primaverasound.com",
+   "source": "live",
+   "fonts": {
+    "display": "Tiempos (serif)",
+    "body": "GT America Standard",
+    "other": [
+     "GT America Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#7dd6ad",
+    "#ffaf52",
+    "#efeae7",
+    "#4dc0b5",
+    "#18181b",
+    "#7c51e0",
+    "#fe808b"
+   ],
+   "whatMakesItDistinct": "Mint green (#7dd6ad) dominant, supported by orange, violet and pink on warm off-white; editorial serif with grotesk and mono - magazine-like for a festival.",
+   "layoutNotes": "Lineup, tickets, news; JS-rendered so structure not extracted."
+  },
+  {
+   "name": "Coachella",
+   "url": "https://www.coachella.com",
+   "source": "live",
+   "fonts": {
+    "display": "Perfectly Nineties (serif)",
+    "body": "Funnel Sans / Sweet Sans Pro",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#fefbf6",
+    "#127091",
+    "#294e2c",
+    "#ffa600",
+    "#ff5c1a",
+    "#00a3a6",
+    "#809c00",
+    "#ff809e"
+   ],
+   "whatMakesItDistinct": "Warm cream base with desert-sunset multicolour set; unexpected soft serif (Perfectly Nineties).",
+   "layoutNotes": "Status banner (passes sold out), hotel+pass bundle, Discover, LINEUP, Follow Along, FAQs."
+  },
+  {
+   "name": "SXSW",
+   "url": "https://sxsw.com",
+   "source": "live",
+   "fonts": {
+    "display": "Founders Grotesk (+ Condensed)",
+    "body": "Founders Grotesk Text",
+    "other": [
+     "Founders Grotesk Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#313131",
+    "#707070",
+    "#f0f0f0",
+    "#0693e3",
+    "#00d084"
+   ],
+   "whatMakesItDistinct": "Whole Founders Grotesk family (condensed display, text, mono) in a WordPress build; content-dense.",
+   "layoutNotes": "Value prop, track tiles (Innovation, Film & TV, Music, Comedy), partners, news. Nav: Badges, Hotels, Guides, FAQs, tracks, Schedule."
+  },
+  {
+   "name": "beyond tellerrand",
+   "url": "https://beyondtellerrand.com",
+   "source": "live",
+   "fonts": {
+    "display": "Lektorat Display",
+    "body": "Lektorat",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#1c1c1c",
+    "#ff72dd",
+    "#89d8e5",
+    "#ff215c",
+    "#96744c",
+    "#f3f1eb"
+   ],
+   "whatMakesItDistinct": "Quirky serif Lektorat with candy pink/cyan/red and brown-gold on cream/black - personality over polish.",
+   "layoutNotes": "Tagline, upcoming events, speaker history portraits, event themes (web design, typography, community, leadership, UX). Nav: Events, Friends, Blog, Photos."
+  },
+  {
+   "name": "Lollapalooza",
+   "url": "https://lollapalooza.com",
+   "source": "live",
+   "fonts": {
+    "display": "Anton (condensed), Oswald",
+    "body": "Golos Text / Inter",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#161616",
+    "#f8f1d4",
+    "#192819",
+    "#00ae99",
+    "#dbafe0",
+    "#32c3e2",
+    "#fb4a40"
+   ],
+   "whatMakesItDistinct": "Webflow build: heavy condensed Anton headlines over deep green-black with butter-cream and pastel accents.",
+   "layoutNotes": "Dates/location, lineup, tickets."
+  },
+  {
+   "name": "Bonnaroo",
+   "url": "https://www.bonnaroo.com",
+   "source": "live",
+   "fonts": {
+    "display": "Oswald",
+    "body": "Poppins / Inter",
+    "other": [
+     "Lexend Deca"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#151515",
+    "#192819",
+    "#7ebfbc",
+    "#fafafa",
+    "#3898ec"
+   ],
+   "whatMakesItDistinct": "Same Webflow template family as Lollapalooza (shared dark green #192819).",
+   "layoutNotes": "Lineup, tickets."
+  },
+  {
+   "name": "Roskilde Festival",
+   "url": "https://www.roskilde-festival.dk",
+   "source": "live",
+   "fonts": {
+    "display": "Roskilde-4000-VF custom variable font and Area Extended Extrablack",
+    "body": "Area Normal",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#0d0d0d",
+    "#e7e7e7",
+    "#b94d36",
+    "#ff7300",
+    "#f5f5f5"
+   ],
+   "whatMakesItDistinct": "Custom variable typeface made for the festival; rust-orange on greyscale.",
+   "layoutNotes": "Not analysed (JS-rendered)."
+  },
+  {
+   "name": "Rock Werchter",
+   "url": "https://www.rockwerchter.be",
+   "source": "live",
+   "fonts": {
+    "display": "Rock-Wechter (custom)",
+    "body": "Inter",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#5ecf5d",
+    "#fee27e",
+    "#fd8001",
+    "#f686c3",
+    "#04acfc",
+    "#ff989d",
+    "#a78eff"
+   ],
+   "whatMakesItDistinct": "Bright multi-hue candy palette with a custom display face.",
+   "layoutNotes": "Lineup, tickets, practical."
+  },
+  {
+   "name": "Boomtown",
+   "url": "https://www.boomtownfair.co.uk",
+   "source": "live",
+   "fonts": {
+    "display": "Now Breaks (custom)",
+    "body": "Open Sans",
+    "other": [
+     "Gotham",
+     "Barlow",
+     "Storica"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#2d2d2d",
+    "#ffd508",
+    "#00b8d6",
+    "#ff73c6",
+    "#bd6ef4"
+   ],
+   "whatMakesItDistinct": "World-building festival with custom display face and neon yellow/cyan/pink accents.",
+   "layoutNotes": "Chapter-based narrative, tickets."
+  },
+  {
+   "name": "TED",
+   "url": "https://www.ted.com",
+   "source": "live",
+   "fonts": {
+    "display": "Inter",
+    "body": "Inter",
+    "other": [
+     "Barlow (variable)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#eb0028",
+    "#121212",
+    "#f6f6f6",
+    "#ffa1e1",
+    "#1c54e5"
+   ],
+   "whatMakesItDistinct": "Red #eb0028 brand with Inter UI - media-library layout.",
+   "layoutNotes": "Talks grid."
+  },
+  {
+   "name": "CSS Day",
+   "url": "https://cssday.nl",
+   "source": "live",
+   "fonts": {
+    "display": "system/sans-serif",
+    "body": "sans-serif",
+    "other": [],
+    "verified": false
+   },
+   "palette": [
+    "#e3e2db",
+    "#c0b8b4"
+   ],
+   "whatMakesItDistinct": "Minimal, near-unstyled single-page conference site in warm grey; content-first.",
+   "layoutNotes": "Date/city, speakers, tickets."
+  },
+  {
+   "name": "Nameless Festival (awwwards HM 2026)",
+   "url": "https://www.awwwards.com/sites/nameless-festival",
+   "source": "awwwards",
+   "fonts": {
+    "display": "unverified",
+    "body": "unverified",
+    "other": [],
+    "verified": false
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Awwwards describes immersive sound/motion/interaction treatment.",
+   "layoutNotes": "Not fetched."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "name + dates + city/venue in hero",
+   "primary ticket/register CTA with price tier",
+   "speakers or lineup",
+   "schedule/agenda",
+   "venue & travel",
+   "FAQ"
+  ],
+  "niceToHave": [
+   "last year's highlights/photos",
+   "sponsors",
+   "code of conduct",
+   "hotel bundle",
+   "workshops",
+   "newsletter",
+   "volunteer/apply to speak",
+   "past talks archive"
+  ],
+  "typicalOrder": [
+   "hero (dates, city, tickets)",
+   "at-a-glance/why attend",
+   "speakers/lineup",
+   "schedule/tracks",
+   "venue/travel",
+   "tickets/pricing tiers",
+   "highlights from last year",
+   "sponsors",
+   "FAQ",
+   "final CTA + footer"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "dates-city-ticket-hero",
+   "name": "Date/city/ticket hero",
+   "description": "First viewport states event name, date range, city and one CTA with the current tier ('Early bird tickets'); everything else is secondary.",
+   "seenOn": [
+    "Figma Config",
+    "Next.js Conf"
+   ]
+  },
+  {
+   "id": "status-banner",
+   "name": "Status banner for sold-out/bundles",
+   "description": "Top-of-page banner states sale state ('Passes are sold out') with the next best action (bundle, waitlist).",
+   "seenOn": [
+    "Coachella"
+   ]
+  },
+  {
+   "id": "track-tiles",
+   "name": "Track/category tiles in nav",
+   "description": "Multi-discipline events expose tracks (Innovation, Film & TV, Music, Comedy) as the main nav and homepage tile row.",
+   "seenOn": [
+    "SXSW"
+   ]
+  },
+  {
+   "id": "condensed-poster-type",
+   "name": "Condensed poster type",
+   "description": "Anton/Oswald-style condensed uppercase headlines with huge scale on dark backgrounds, lineup set like a poster.",
+   "seenOn": [
+    "Lollapalooza",
+    "Bonnaroo"
+   ]
+  },
+  {
+   "id": "past-event-proof",
+   "name": "Last-year highlights as proof",
+   "description": "Section of photos/quotes/recaps from previous editions placed before the final register CTA.",
+   "seenOn": [
+    "Figma Config",
+    "beyond tellerrand"
+   ]
+  },
+  {
+   "id": "custom-festival-typeface",
+   "name": "Custom brand typeface",
+   "description": "Festival commissions its own display or variable font used across lineup and site.",
+   "seenOn": [
+    "Roskilde Festival",
+    "Rock Werchter",
+    "Boomtown"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "figmaSans",
+    "body": "figmaSans + figmaMono",
+    "site": "Figma Config"
+   },
+   {
+    "display": "Geist",
+    "body": "Geist + Geist Mono",
+    "site": "Next.js Conf"
+   },
+   {
+    "display": "Tiempos",
+    "body": "GT America + GT America Mono",
+    "site": "Primavera Sound"
+   },
+   {
+    "display": "Perfectly Nineties",
+    "body": "Funnel Sans",
+    "site": "Coachella"
+   },
+   {
+    "display": "Founders Grotesk Condensed",
+    "body": "Founders Grotesk Text",
+    "site": "SXSW"
+   },
+   {
+    "display": "Lektorat Display",
+    "body": "Lektorat",
+    "site": "beyond tellerrand"
+   },
+   {
+    "display": "Anton",
+    "body": "Golos Text / Inter",
+    "site": "Lollapalooza"
+   }
+  ],
+  "trends": [
+   "monospace for dates, tracks, speaker roles (Figma, Next.js, Primavera, SXSW)",
+   "festivals use condensed or custom display faces",
+   "tech conferences use their own product typeface",
+   "serifs (Tiempos, Perfectly Nineties) appearing on music festivals for an editorial feel"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Anton",
+    "body": "Inter",
+    "source": "google",
+    "why": "Poster-style condensed display used by major festivals; body stays neutral.",
+    "personality": [
+     "loud",
+     "festival",
+     "poster"
+    ]
+   },
+   {
+    "display": "Bricolage Grotesque",
+    "body": "Geist Mono (labels)",
+    "source": "google",
+    "why": "Characterful grotesk with mono metadata for design/tech conferences.",
+    "personality": [
+     "design-led",
+     "quirky"
+    ]
+   },
+   {
+    "display": "Instrument Serif",
+    "body": "Hanken Grotesk",
+    "source": "google",
+    "why": "Editorial serif like Tiempos for arts/music festivals.",
+    "personality": [
+     "editorial",
+     "arts"
+    ]
+   },
+   {
+    "display": "Clash Display",
+    "body": "Satoshi",
+    "source": "fontshare",
+    "why": "Bold contemporary display for launches and summits.",
+    "personality": [
+     "bold",
+     "contemporary"
+    ]
+   }
+  ],
+  "avoid": [
+   "Space Grotesk + purple gradient (AI-default conference look)",
+   "Montserrat everywhere",
+   "thin light weights over photography",
+   "neon synthwave grids unless the brand is genuinely retro"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Primavera Sound",
+    "colors": [
+     "#7dd6ad",
+     "#ffaf52",
+     "#efeae7",
+     "#7c51e0",
+     "#fe808b"
+    ],
+    "mood": "fresh, multicolour"
+   },
+   {
+    "site": "Coachella",
+    "colors": [
+     "#fefbf6",
+     "#127091",
+     "#294e2c",
+     "#ffa600",
+     "#ff5c1a",
+     "#ff809e"
+    ],
+    "mood": "desert sunset"
+   },
+   {
+    "site": "beyond tellerrand",
+    "colors": [
+     "#1c1c1c",
+     "#ff72dd",
+     "#89d8e5",
+     "#ff215c",
+     "#f3f1eb"
+    ],
+    "mood": "playful designer"
+   },
+   {
+    "site": "Lollapalooza",
+    "colors": [
+     "#161616",
+     "#f8f1d4",
+     "#192819",
+     "#00ae99",
+     "#dbafe0"
+    ],
+    "mood": "dark green + butter"
+   },
+   {
+    "site": "Figma Config",
+    "colors": [
+     "#000000",
+     "#ffffff",
+     "#24cb71",
+     "#ff3737"
+    ],
+    "mood": "stark product"
+   }
+  ],
+  "principles": [
+   "A tier-based system: one dominant brand colour per edition, refreshed each year",
+   "Warm off-white canvas (#fefbf6, #efeae7, #f3f1eb) is common even on loud festival sites",
+   "Strong CTA colour consistent across the page",
+   "Tech conferences stay near black/white with one signal accent"
+  ],
+  "avoid": [
+   "blue-to-purple gradient",
+   "glassmorphism cards on dark",
+   "too many equal-weight accents without hierarchy"
+  ]
+ },
+ "imagery": [
+  "Crowd and stage photography with real light, minimal over-processing",
+  "Speaker portraits in a consistent crop and background",
+  "Illustrated or typographic key art per edition",
+  "Last-year recap photos",
+  "3D/abstract keyart only for product launches"
+ ],
+ "motion": {
+  "typicalLevel": "expressive",
+  "patterns": [
+   "marquee/ticker of lineup names",
+   "scroll-triggered reveal of speakers",
+   "countdown",
+   "cursor or hover distortion on awwwards festival sites",
+   "sticky ticket CTA"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "energetic and direct (festivals)",
+   "informative with credibility (tech)",
+   "community/inclusive (design confs)"
+  ],
+  "patterns": [
+   "hero = event name + dates + city; tagline max one line",
+   "benefit sections framed as 'what you'll learn / who you'll meet'",
+   "CTA states the tier and urgency ('Early bird tickets')"
+  ],
+  "avoid": [
+   "'Join us for an unforgettable experience'",
+   "'world-class speakers'",
+   "'the future of X' with no specifics"
+  ]
+ },
+ "components": [
+  "countdown",
+  "ticket tier cards with deadline",
+  "speaker card (photo, name, role, talk)",
+  "lineup poster typography",
+  "schedule grid by day/track with filter",
+  "venue map",
+  "sponsor logo wall",
+  "FAQ accordion",
+  "sold-out/waitlist banner",
+  "add-to-calendar"
+ ],
+ "cliches": [
+  "purple-blue gradient hero with 3D blob",
+  "'Register now' + countdown over stock crowd photo",
+  "speaker cards with fake faces and identical bios",
+  "three icon boxes 'Network / Learn / Grow'",
+  "glow orbs and grid lines"
+ ],
+ "conversion": [
+  "Ticket CTA always visible with current tier and deadline",
+  "Dates and city in the first viewport",
+  "Speakers/lineup before price",
+  "Past-edition proof before final CTA",
+  "Clear sold-out/waitlist state"
+ ],
+ "sources": [
+  "https://config.figma.com",
+  "https://nextjs.org/conf",
+  "https://www.primaverasound.com",
+  "https://www.coachella.com",
+  "https://sxsw.com",
+  "https://beyondtellerrand.com",
+  "https://lollapalooza.com",
+  "https://www.bonnaroo.com",
+  "https://www.roskilde-festival.dk",
+  "https://www.rockwerchter.be",
+  "https://www.boomtownfair.co.uk",
+  "https://www.ted.com",
+  "https://cssday.nl",
+  "https://www.awwwards.com/sites/nameless-festival"
+ ]
+}

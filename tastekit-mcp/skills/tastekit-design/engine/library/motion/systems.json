@@ -1,0 +1,851 @@
+{
+ "systems": [
+  {
+   "id": "architectural-single-curve",
+   "name": "Architectural: one curve, one duration",
+   "personality": [
+    "precise",
+    "minimal",
+    "calm",
+    "technical"
+   ],
+   "description": "Easing: cubic-bezier(.45,0,.55,1) everywhere. Duration: 0.72-0.78s for layout, 0.2-0.3s for hover colour. What moves: layout itself (rows expand, images resize, lists reflow), smooth scroll tuned short (Lenis duration .72). What never moves: text (no splits, no reveals), cursor, decorative loops. Signature moment: the project index row that opens into a full image with the same curve as everything else.",
+   "patternIds": [
+    "accordion-media-expand",
+    "smooth-scroll-lenis",
+    "view-transition-mpa",
+    "link-underline-draw",
+    "hover-follow-image"
+   ],
+   "seenOn": [
+    "big.dk"
+   ]
+  },
+  {
+   "id": "fintech-calm-utility",
+   "name": "Fintech calm utility",
+   "personality": [
+    "precise",
+    "calm",
+    "product",
+    "technical"
+   ],
+   "description": "Easing: cubic-bezier(.25,1,.5,1) for colour/state, cubic-bezier(.16,0,.13,1) for popovers. Duration: 150-300ms UI, 4.5s for a single ambient shine. What moves: state (hover colour, menus, tabs via @property indices), one hero product visual. What never moves: copy, numbers that matter (no overshoot), the page on scroll. All transitions wrapped in prefers-reduced-motion:no-preference. Signature moment: a card with a slow linear shine, or a dropdown that slides 4px toward its trigger.",
+   "patternIds": [
+    "dropdown-slide-fade",
+    "press-feedback",
+    "counter-done-right",
+    "shine-sweep",
+    "drawer-sheet",
+    "header-hide-on-scroll",
+    "reveal-once-restrained"
+   ],
+   "seenOn": [
+    "stripe.com",
+    "mercury.com"
+   ]
+  },
+  {
+   "id": "tool-snappy",
+   "name": "Tool-snappy product UI",
+   "personality": [
+    "precise",
+    "technical",
+    "product",
+    "minimal"
+   ],
+   "description": "Easing: cubic-bezier(.19,1,.22,1) or (.16,1,.3,1) for UI, cubic-bezier(.32,.72,0,1) for sheets. Duration: 80-220ms (Linear .12s most common; Family 100/200/220ms), sheets 500ms. What moves: menus, sheets, press states, small icon transitions. What never moves: marketing headlines on scroll, cursor, backgrounds. Signature moment: a drawer that feels native on the web.",
+   "patternIds": [
+    "drawer-sheet",
+    "dropdown-slide-fade",
+    "press-feedback",
+    "view-transition-shared-element",
+    "sticky-cards-stack"
+   ],
+   "seenOn": [
+    "linear.app",
+    "family.co"
+   ]
+  },
+  {
+   "id": "agency-cinematic",
+   "name": "Agency cinematic",
+   "personality": [
+    "cinematic",
+    "crafted",
+    "bold",
+    "editorial"
+   ],
+   "description": "Easing: expo.out / power4.out (cubic-bezier(.19,1,.22,1)). Duration: 1-1.2s for reveals, up to 1.85-2s for big blocks, 4s for a 3D camera intro. What moves: headlines (SplitText masked lines), images (clip wipes), page transitions (view transitions .15s out / .5s in), smooth scroll, a contextual cursor. What never moves: body copy, nav once loaded, buttons (only fills). Signature moment: hero line reveal into a pinned horizontal case-study strip.",
+   "patternIds": [
+    "hero-load-sequence",
+    "line-mask-reveal",
+    "clip-wipe-reveal",
+    "smooth-scroll-lenis",
+    "horizontal-scroll-section",
+    "contextual-cursor",
+    "view-transition-mpa",
+    "button-fill-sweep",
+    "menu-clip-open"
+   ],
+   "seenOn": [
+    "locomotive.ca",
+    "lenis.dev",
+    "lusion.co",
+    "cuberto.com"
+   ]
+  },
+  {
+   "id": "editorial-quiet",
+   "name": "Editorial quiet",
+   "personality": [
+    "editorial",
+    "quiet",
+    "minimal",
+    "calm"
+   ],
+   "description": "Easing: cubic-bezier(.215,.61,.355,1) or plain ease. Duration: 150-300ms, nothing longer except a 1s chart transition. What moves: link underlines, colour, nav pill radius, data graphics responding to scroll. What never moves: headlines, images on scroll, the cursor, the page (native scroll). Signature moment: a sticky graphic that updates while captions scroll past.",
+   "patternIds": [
+    "link-underline-draw",
+    "sticky-media-swap",
+    "scroll-progress-bar",
+    "header-hide-on-scroll",
+    "film-grain-static"
+   ],
+   "seenOn": [
+    "pudding.cool",
+    "itsnicethat.com",
+    "acnestudios.com",
+    "ableton.com"
+   ]
+  },
+  {
+   "id": "playful-springy",
+   "name": "Playful springy",
+   "personality": [
+    "playful",
+    "friendly",
+    "loud",
+    "warm"
+   ],
+   "description": "Easing: cubic-bezier(.34,1.56,.64,1) overshoot for objects, linear for loops. Duration: .1-.3s for UI (Oatly .1s is its most common), .32s for data, 30s marquee. What moves: buttons (elastic tap), bars/stickers, marquees, Lottie illustrations. What never moves: body copy, forms, prices. Signature moment: chart bars that land with a 10% overshoot, or a magnetic CTA.",
+   "patternIds": [
+    "chart-bar-spring",
+    "magnetic-button",
+    "marquee-css",
+    "button-label-roll",
+    "char-cascade",
+    "press-feedback"
+   ],
+   "seenOn": [
+    "oatly.com",
+    "cuberto.com",
+    "graza.co"
+   ]
+  },
+  {
+   "id": "luxury-slow-reveal",
+   "name": "Luxury slow reveal",
+   "personality": [
+    "luxurious",
+    "fashion",
+    "quiet",
+    "crafted"
+   ],
+   "description": "Easing: cubic-bezier(.76,0,.24,1) for wipes, cubic-bezier(.19,1,.22,1) for zooms. Duration: 0.9-1.6s (slow is the luxury signal), hover 0.5-0.9s. What moves: images (clip wipes, contained zoom 1.04), one masked headline per page, page cross-fades. What never moves: product cards, prices, the cursor (native), nothing bounces. Signature moment: a full-bleed campaign image wiping open as the counter-scale settles.",
+   "patternIds": [
+    "clip-wipe-reveal",
+    "hover-zoom-contained",
+    "line-mask-reveal",
+    "view-transition-mpa",
+    "link-underline-draw",
+    "film-grain-static"
+   ],
+   "seenOn": [
+    "lemaire.fr",
+    "acnestudios.com",
+    "codrops LookbookHoverEffects",
+    "codrops ScrollAnimationsGrid"
+   ]
+  },
+  {
+   "id": "immersive-product",
+   "name": "Immersive product / studio",
+   "personality": [
+    "cinematic",
+    "product",
+    "technical",
+    "dramatic"
+   ],
+   "description": "Easing: none for scrub, power4.out for intros, cubic-bezier(.35,0,0,1) for UI. Duration: scroll-length driven; intros 1.4-4s. What moves: hero media parallax (yPercent 30 scrubbed), pinned product steps, WebGL scenes, preloader with real progress. What never moves: UI chrome, text inside pinned steps beyond a 20% shift. Signature moment: a pinned section where the product changes state as you scroll.",
+   "patternIds": [
+    "preloader-real-progress",
+    "pinned-steps",
+    "image-parallax-frame",
+    "headline-scale-on-scroll",
+    "text-fill-on-scroll",
+    "smooth-scroll-lenis"
+   ],
+   "seenOn": [
+    "lusion.co",
+    "heatherwick.com",
+    "nothing.tech",
+    "locomotive.ca"
+   ]
+  },
+  {
+   "id": "warm-hospitality",
+   "name": "Warm hospitality",
+   "personality": [
+    "warm",
+    "friendly",
+    "organic",
+    "calm"
+   ],
+   "description": "Easing: material cubic-bezier(.4,0,.2,1) and (0,0,.2,1). Duration: .15-.35s UI, .8s colour shifts. What moves: section background colour per menu/time-of-day, buttons, a gentle word rise on 1-2 headings, a slow marquee for opening news. What never moves: the menu/prices, booking form, the scroll (native). Signature moment: the page warming from cream to espresso as you scroll from breakfast to evening.",
+   "patternIds": [
+    "section-color-shift",
+    "word-rise-css",
+    "press-feedback",
+    "marquee-css",
+    "drawer-sheet",
+    "image-parallax-frame"
+   ],
+   "seenOn": [
+    "bluebottlecoffee.com",
+    "graza.co"
+   ]
+  },
+  {
+   "id": "kinetic-type",
+   "name": "Kinetic type / music",
+   "personality": [
+    "loud",
+    "energetic",
+    "bold",
+    "playful"
+   ],
+   "description": "Easing: power3.out for chars, linear for loops. Duration: .6-.7s per char with 20ms stagger, 20-30s marquees. What moves: type (char cascades, scramble on nav), marquees, background colour flips, a slow gradient behind the release artwork. What never moves: tour dates/ticket links, the player controls. Signature moment: the artist name cascading in once, then a marquee of release dates.",
+   "patternIds": [
+    "char-cascade",
+    "text-scramble",
+    "marquee-css",
+    "slow-gradient-drift",
+    "section-color-shift",
+    "hover-follow-image"
+   ],
+   "seenOn": [
+    "codrops TextCharacterAnimations",
+    "locomotive.ca (randomised char sequences)"
+   ]
+  }
+ ],
+ "easings": [
+  {
+   "name": "ease-out-expo",
+   "value": "cubic-bezier(.19,1,.22,1)",
+   "feel": "Fast launch, very long soft landing. The award-site default for reveals and hovers on images.",
+   "seenOn": [
+    "lenis.dev (--ease-out-expo token)",
+    "family.co img 220ms",
+    "itsnicethat.com",
+    "cuberto.com"
+   ]
+  },
+  {
+   "name": "ease-out-expo (easings.net)",
+   "value": "cubic-bezier(.16,1,.3,1)",
+   "feel": "Same family as above, slightly less abrupt start. Good for UI that must feel immediate.",
+   "seenOn": [
+    "cuberto.com (11 uses)",
+    "stripe.com",
+    "lusion.co"
+   ]
+  },
+  {
+   "name": "ease-out-quart-ish (Stripe)",
+   "value": "cubic-bezier(.25,1,.5,1)",
+   "feel": "Confident, quick settle. Stripe's button/colour curve.",
+   "seenOn": [
+    "stripe.com (88 uses, .3s)",
+    "graza.co",
+    "lemaire.fr",
+    "cuberto.com"
+   ]
+  },
+  {
+   "name": "ease-out-cubic",
+   "value": "cubic-bezier(.215,.61,.355,1)",
+   "feel": "Neutral, gentle. Workhorse for short UI transitions.",
+   "seenOn": [
+    "locomotive.ca (46 uses)",
+    "graza.co",
+    "itsnicethat.com"
+   ]
+  },
+  {
+   "name": "ease-out-cubic (easings.net)",
+   "value": "cubic-bezier(.33,1,.68,1)",
+   "feel": "Soft, slightly elastic-feeling deceleration.",
+   "seenOn": [
+    "stripe.com",
+    "mercury.com",
+    "heatherwick.com",
+    "acnestudios.com",
+    "codrops LookbookHoverEffects (.5s)"
+   ]
+  },
+  {
+   "name": "ease-out-quint",
+   "value": "cubic-bezier(.23,1,.32,1)",
+   "feel": "Snappier than cubic, smooth tail.",
+   "seenOn": [
+    "locomotive.ca",
+    "snohetta.com",
+    "gsap.com"
+   ]
+  },
+  {
+   "name": "ease-in-out-quad (BIG)",
+   "value": "cubic-bezier(.45,0,.55,1)",
+   "feel": "Symmetric, architectural, unhurried. BIG uses ONLY this at 0.78s for layout morphs.",
+   "seenOn": [
+    "big.dk (798 uses, 0.78s)",
+    "oatly.com"
+   ]
+  },
+  {
+   "name": "ease-in-out-cubic",
+   "value": "cubic-bezier(.65,0,.35,1)",
+   "feel": "Balanced state-to-state; good for colour/theme shifts.",
+   "seenOn": [
+    "stripe.com",
+    "graza.co",
+    "lemaire.fr"
+   ]
+  },
+  {
+   "name": "ease-in-out-quart",
+   "value": "cubic-bezier(.76,0,.24,1)",
+   "feel": "Dramatic: slow out, fast middle, slow in. Wipes, curtains, menus.",
+   "seenOn": [
+    "itsnicethat.com",
+    "mercury.com (0.76,0,0.24,1)",
+    "codrops demos"
+   ]
+  },
+  {
+   "name": "material standard",
+   "value": "cubic-bezier(.4,0,.2,1)",
+   "feel": "Familiar app-like; safe for product UI and hospitality.",
+   "seenOn": [
+    "bluebottlecoffee.com",
+    "basement.studio",
+    "snohetta.com",
+    "stripe.com",
+    "mercury.com",
+    "graza.co"
+   ]
+  },
+  {
+   "name": "material accelerate",
+   "value": "cubic-bezier(.4,0,1,1)",
+   "feel": "Exit curve - things leaving should accelerate away.",
+   "seenOn": [
+    "bluebottlecoffee.com",
+    "graza.co",
+    "lemaire.fr"
+   ]
+  },
+  {
+   "name": "iOS sheet (vaul)",
+   "value": "cubic-bezier(.32,.72,0,1)",
+   "feel": "Native-feeling drawer/sheet glide.",
+   "seenOn": [
+    "linear.app (.5s drawers)"
+   ]
+  },
+  {
+   "name": "Mercury popover",
+   "value": "cubic-bezier(.16,0,.13,1)",
+   "feel": "Slow start then decisive arrival; directional slide+fade on menus at .3s.",
+   "seenOn": [
+    "mercury.com (15 uses)"
+   ]
+  },
+  {
+   "name": "Lusion snap",
+   "value": "cubic-bezier(.35,0,0,1)",
+   "feel": "Weighted start, abrupt settle; crafted, mechanical.",
+   "seenOn": [
+    "lusion.co (32 uses, CTA background .5s / transform .4s)"
+   ]
+  },
+  {
+   "name": "Lusion out",
+   "value": "cubic-bezier(.4,0,.1,1)",
+   "feel": "Material-like with a longer tail.",
+   "seenOn": [
+    "lusion.co (32 uses)"
+   ]
+  },
+  {
+   "name": "Heatherwick",
+   "value": "cubic-bezier(.3,.86,.36,.95)",
+   "feel": "Quick rise, gentle finish; calm studio UI.",
+   "seenOn": [
+    "heatherwick.com (12 uses)"
+   ]
+  },
+  {
+   "name": "back-out (soft overshoot)",
+   "value": "cubic-bezier(.34,1.56,.64,1)",
+   "feel": "Friendly springy overshoot. Playful brands, data bars, magnetic return.",
+   "seenOn": [
+    "oatly.com (bar charts .32s)"
+   ]
+  },
+  {
+   "name": "Family overshoot",
+   "value": "cubic-bezier(.175,.885,.32,1.1)",
+   "feel": "Barely-there 10% overshoot - polish without bounce.",
+   "seenOn": [
+    "family.co (9 uses)"
+   ]
+  },
+  {
+   "name": "Cuberto elastic tap",
+   "value": "cubic-bezier(.34,4.56,.64,1)",
+   "feel": "Extreme overshoot applied to a tiny scale delta (1 -> .95) so it reads as an elastic 'boing', not a bounce.",
+   "seenOn": [
+    "cuberto.com round buttons (.6-.7s)"
+   ]
+  },
+  {
+   "name": "Lenis scroll easing",
+   "value": "js: t => Math.min(1, 1.001 - 2 ** (-10 * t))",
+   "feel": "Exponential out used for smooth-scroll interpolation (not a cubic-bezier).",
+   "seenOn": [
+    "lenis@1.3.27 dist default"
+   ]
+  },
+  {
+   "name": "GSAP power4.out / expo.out",
+   "value": "approx cubic-bezier(.165,.84,.44,1) / cubic-bezier(.19,1,.22,1)",
+   "feel": "Hero entrances, SplitText lines.",
+   "seenOn": [
+    "locomotive.ca (power4.out 4s camera)",
+    "gsap.com",
+    "codrops (ease:'expo')"
+   ]
+  },
+  {
+   "name": "GSAP 'none' (linear)",
+   "value": "linear",
+   "feel": "Mandatory for scrubbed tweens - easing belongs to the scroll, not the tween.",
+   "seenOn": [
+    "gsap.com (17)",
+    "heatherwick.com scrub",
+    "locomotive.ca"
+   ]
+  }
+ ],
+ "aiSlop": [
+  "Every section fades up 20-30px with ease-out 0.6s on scroll - uniform reveal on everything means no hierarchy; real sites reveal 1-3 things per page or nothing at all (BIG, Stripe, Pudding reveal no body blocks).",
+  "Animating above-the-fold content from opacity 0 - hides the LCP, delays first read, and is the clearest 'template' signal.",
+  "Cards that scale(1.05) + lift + shadow on hover - real sites scale the image inside a fixed frame by ~1.04 (or change colour) and leave the card still.",
+  "Numbers that count up from 0 on every stat - pros keep the real value in the HTML, use tabular-nums, and either do not animate or ease from ~80%.",
+  "Floating gradient blobs (purple/blue) drifting behind the hero - no measured award site in this sweep used them; ambient motion there is static grain (Lemaire) or one slow linear shine (Mercury).",
+  "One generic easing (ease / ease-out) at 0.3-0.6s for everything - real systems pick a signature curve (BIG .45,0,.55,1; Stripe .25,1,.5,1; Lusion .35,0,0,1) and two or three durations.",
+  "Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).",
+  "Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).",
+  "Typewriter / gradient-text shimmer on headlines and shimmering CTA buttons - reads as AI/SaaS template; no award site in the sample did it.",
+  "Custom cursor that hides the native cursor on a content or commerce site - only agencies (Cuberto) do contextual cursors, and they add labels, not just a lagging dot.",
+  "Very floaty smooth scroll (lerp ~0.05) - BIG tunes Lenis short (duration .72, wheelMultiplier 2.6); floatiness feels broken, not premium.",
+  "Staggering every child (heading, paragraph, button, image) of every block - stagger only siblings of the same kind, cap the tail (~5-12 items).",
+  "Infinite logo marquee as the default 'social proof' block on SaaS pages.",
+  "Parallax on text blocks - moving text away from the reading flow; pros parallax media inside a frame (Heatherwick yPercent 30 on hero video only).",
+  "Ignoring prefers-reduced-motion or implementing it as 'animation-duration: 0' while content stays hidden at opacity 0 - pros gate the hidden state itself (Stripe wraps transitions in prefers-reduced-motion:no-preference, 184 refs).",
+  "Fake preloader with a timed 0-100 counter on a static site.",
+  "Scroll-jacked pinned sections stacked back-to-back (pin + horizontal + sticky cards on one page) - pros use at most one 'big' scroll moment per page."
+ ],
+ "findings": [
+  "Sites measured (26 + 6 Codrops repos): lenis.dev, locomotive.ca, linear.app, stripe.com, mercury.com, lusion.co, cuberto.com, basement.studio, bluebottlecoffee.com, oatly.com, graza.co, big.dk, heatherwick.com, snohetta.com, ableton.com, pudding.cool, itsnicethat.com, acnestudios.com, lemaire.fr, nothing.tech, teenage.engineering, gsap.com, motion.dev, family.co, plus codrops/{TextCharacterAnimations, InlineHoverReveals, ScrollAnimationsGrid, LookbookHoverEffects, RepeatingImageTransition, EaseReverseClipMenu}. Blocked (403/SPA shell, no data): aesop.com, jacquemus.com, igloo.inc, obys.agency.",
+  "Niches covered: agency (Locomotive, Lusion, Cuberto, basement, darkroom), SaaS/product (Linear, Nothing, Teenage Engineering, motion.dev, gsap.com), fintech (Stripe, Mercury, Family), architecture (BIG, Heatherwick, Snøhetta), food/drink (Blue Bottle, Oatly, Graza), music (Ableton), editorial (The Pudding, It's Nice That), fashion (Acne Studios, Lemaire).",
+  "Signature-curve finding: the best sites have ONE dominant curve. BIG: cubic-bezier(.45,0,.55,1) x798 at 0.78s. Stripe: (.25,1,.5,1) x88 at .3s. Locomotive: (.215,.61,.355,1) x46. Lusion: (.35,0,0,1)+(.4,0,.1,1) x32 each. Heatherwick: (.3,.86,.36,.95). A TasteKit motion system should pick one curve + one exit curve, not mix.",
+  "Duration finding: product/fintech UI lives at 80-300ms (Linear .12s, Family 100/200/220ms, Oatly .1s, Blue Bottle .15s, Stripe .3s). Long durations (0.78-2s) appear only for layout morphs, image reveals and page-level transitions (BIG .78s, lenis.dev 1.2/1.85s, Locomotive 4s camera).",
+  "Exit faster than entry: lenis.dev view transitions old=.15s ease-in, new=.5s ease-out-expo delayed .15s; Codrops EaseReverseClipMenu reverses the close with a different (faster) ease.",
+  "Smooth scroll is common on agency/architecture sites (Lenis on lenis.dev, Locomotive, BIG, Heatherwick, Cuberto, Nothing) and absent from fintech/SaaS/editorial/e-commerce (Stripe, Linear, Mercury, Pudding, Acne, Lemaire, Blue Bottle). BIG tunes it short: duration .72, wheelMultiplier 2.6. Lenis 1.3.27 defaults: lerp .1, easing 1.001-2^(-10t).",
+  "GSAP versions in the wild: 3.14.2 (Locomotive, SplitText 3.14.2), 3.15.0 (Heatherwick, gsap.com), 3.11.0 (older bundles), 3.8.0 (Graza). Current verified: gsap 3.15.1 (2026-11-04; 4.0.0 is still beta). SplitText, ScrollTrigger, ScrambleTextPlugin and Flip are in the public npm package (verified file sizes on jsDelivr: gsap.min.js 73.4KB, ScrollTrigger.min.js 44.7KB, SplitText.min.js 8.0KB, ScrambleTextPlugin.min.js 11.7KB).",
+  "SplitText 3.13+ API in use: SplitText.create(el,{type,mask,autoSplit,onSplit}) - mask:'lines' replaces hand-made overflow wrappers; autoSplit re-splits on font load/resize; it sets aria-label for accessibility.",
+  "View Transitions are now mainstream on award sites: startViewTransition / ::view-transition found on lenis.dev, BIG, Nothing, Teenage Engineering, Mercury, Cuberto, basement, motion.dev. Prefer @view-transition{navigation:auto} for MPAs - zero JS.",
+  "CSS scroll-driven animations are used as progressive enhancement by Stripe, Mercury and Blue Bottle - always behind @supports (animation-timeline: scroll()). Never polyfill with scroll listeners for decorative effects.",
+  "Reduced motion: Stripe has 184 prefers-reduced-motion references and wraps whole transition blocks in (prefers-reduced-motion:no-preference). Lusion and Snøhetta have zero. Pattern in this catalog: hidden initial states only apply under a .motion-ok class set when reduced motion is off.",
+  "Ambient: grain is static (Lemaire --grain-opacity .12, 140px SVG tile, no animation). The only ambient loop on a fintech site is Mercury's 4.5s linear shine with a -1.5s delay. Marquees exist on Acne (header announcements), Graza, It's Nice That, Stripe, Linear.",
+  "Overshoot is used surgically: Oatly bars .32s cubic-bezier(.34,1.56,.64,1); Family (.175,.885,.32,1.1) ~10%; Cuberto (.34,4.56,.64,1) but only on a scale(.95) delta. Nobody overshoots menus or text.",
+  "Hover image zoom observed as image-inside-frame: Family img transform 220ms (.19,1,.22,1); Codrops Lookbook .5s (.33,1,.68,1). Card-level scale was not observed.",
+  "tabular-nums is near-universal (Stripe, Mercury, Linear, Family, Nothing, BIG, Locomotive, Snøhetta, basement, Oatly) - any animated or updating number must use it.",
+  "Contextual cursors: Cuberto annotates links with data-cursor-icon=\"arrow-up-right\"; mix-blend-mode:difference overlays on lenis.dev, Locomotive, Heatherwick, Ableton. Cursor effects are an agency-only signal in this sample.",
+  "Library versions used in code (verified on npm registry + jsDelivr, chosen >=2 weeks old): gsap@3.15.1, lenis@1.3.27 (lenis 1.3.28-1.3.30 are <10 days old), motion@14.14.0 available (motion.dev bundle 191KB UMD) but not required by any pattern here - every non-GSAP pattern is vanilla CSS/JS."
+ ],
+ "conventions": "Patterns that hide content before animating only do so under html.motion-ok (set by an inline script when prefers-reduced-motion is not 'reduce'), so no-JS and reduced-motion users always see content. GSAP patterns use gsap.matchMedia('(prefers-reduced-motion: no-preference)') so tweens/pins revert automatically. Loops pause offscreen via IntersectionObserver.",
+ "measured": {
+  "source": "631 interactions from 30 Webflow templates",
+  "durations": {
+   "all_triggered": {
+    "n": 532,
+    "median": 800,
+    "p25": 400,
+    "p75": 1000,
+    "min": 100,
+    "max": 60000
+   },
+   "by_trigger": {
+    "scroll-into-view": {
+     "n": 283,
+     "median": 1000,
+     "p25": 1000,
+     "p75": 1000,
+     "min": 200,
+     "max": 7000
+    },
+    "hover": {
+     "n": 152,
+     "median": 500,
+     "p25": 300,
+     "p75": 600,
+     "min": 100,
+     "max": 2000
+    },
+    "click": {
+     "n": 58,
+     "median": 300,
+     "p25": 262,
+     "p75": 475,
+     "min": 100,
+     "max": 1000
+    },
+    "load": {
+     "n": 24,
+     "median": 1000,
+     "p25": 600,
+     "p75": 1250,
+     "min": 300,
+     "max": 60000
+    },
+    "scroll-direction": {
+     "n": 8,
+     "median": 300,
+     "p25": 188,
+     "p75": 400,
+     "min": 150,
+     "max": 400
+    }
+   },
+   "scrollReveal_unique_per_template": {
+    "n": 47,
+    "median": 1000,
+    "p25": 600,
+    "p75": 1100,
+    "min": 200,
+    "max": 7000,
+    "note": "each distinct entrance duration counted once per template, so one preset reused 30x does not dominate"
+   },
+   "loops": {
+    "n": 26,
+    "median": 20000,
+    "p25": 2125,
+    "p75": 25000,
+    "min": 300,
+    "max": 120000
+   },
+   "loops_note": ">=10s = marquees/rotating badges/preloader ring (linear); <5s = wiggles, scroll indicators, before/after loop. Values: 300ms, 300ms, 500ms, 800ms, 1000ms, 1000ms, 2000ms, 2500ms, 4000ms, 10000ms, 10000ms, 15000ms, 20000ms, 20000ms, 20000ms, 20000ms, 23000ms, 25000ms, 25000ms, 25000ms, 25000ms, 30000ms, 30000ms, 40000ms, 40000ms, 120000ms"
+  },
+  "easings": [
+   {
+    "easing": "quart-out (~power3.out)",
+    "count": 190,
+    "templates": 16
+   },
+   {
+    "easing": "linear",
+    "count": 115,
+    "templates": 18
+   },
+   {
+    "easing": "css ease",
+    "count": 69,
+    "templates": 11
+   },
+   {
+    "easing": "sine-out",
+    "count": 36,
+    "templates": 5
+   },
+   {
+    "easing": "expo-out",
+    "count": 32,
+    "templates": 5
+   },
+   {
+    "easing": "quad-out (~power1.out)",
+    "count": 17,
+    "templates": 4
+   },
+   {
+    "easing": "quart-inOut (~power3.inOut)",
+    "count": 17,
+    "templates": 3
+   },
+   {
+    "easing": "quint-out (~power4.out)",
+    "count": 10,
+    "templates": 4
+   }
+  ],
+  "distances": [
+   {
+    "distance": "100px",
+    "count": 134
+   },
+   {
+    "distance": "20px",
+    "count": 29
+   },
+   {
+    "distance": "1.5rem",
+    "count": 14
+   },
+   {
+    "distance": "10%",
+    "count": 14
+   },
+   {
+    "distance": "40px",
+    "count": 12
+   },
+   {
+    "distance": "30px",
+    "count": 11
+   }
+  ],
+  "hoverScaleTo": [
+   {
+    "scale": "1.1",
+    "count": 20
+   },
+   {
+    "scale": "1",
+    "count": 14
+   },
+   {
+    "scale": "1.05",
+    "count": 12
+   },
+   {
+    "scale": "1.2",
+    "count": 4
+   },
+   {
+    "scale": "1.02",
+    "count": 4
+   },
+   {
+    "scale": "1.03",
+    "count": 4
+   }
+  ],
+  "triggers": [
+   {
+    "trigger": "scroll-into-view",
+    "count": 283,
+    "templates": 24
+   },
+   {
+    "trigger": "hover",
+    "count": 157,
+    "templates": 26
+   },
+   {
+    "trigger": "click",
+    "count": 67,
+    "templates": 28
+   },
+   {
+    "trigger": "scroll-scrub",
+    "count": 43,
+    "templates": 18
+   },
+   {
+    "trigger": "idle-loop",
+    "count": 26,
+    "templates": 16
+   },
+   {
+    "trigger": "load",
+    "count": 24,
+    "templates": 12
+   },
+   {
+    "trigger": "cursor-move",
+    "count": 15,
+    "templates": 9
+   },
+   {
+    "trigger": "scroll-direction",
+    "count": 8,
+    "templates": 4
+   },
+   {
+    "trigger": "scroll-out-of-view",
+    "count": 8,
+    "templates": 4
+   }
+  ],
+  "hoverPatterns": [
+   {
+    "pattern": "text/label roll (duplicate swaps by translateY 100%)",
+    "count": 31,
+    "templates": 9
+   },
+   {
+    "pattern": "overlay/reveal opacity",
+    "count": 28,
+    "templates": 11
+   },
+   {
+    "pattern": "image zoom inside card (scale 1.03-1.2)",
+    "count": 18,
+    "templates": 13
+   },
+   {
+    "pattern": "element scale (button press/grow)",
+    "count": 15,
+    "templates": 10
+   },
+   {
+    "pattern": "colour/background swap",
+    "count": 15,
+    "templates": 8
+   },
+   {
+    "pattern": "fill/underline grows width or height 0->100%",
+    "count": 13,
+    "templates": 8
+   },
+   {
+    "pattern": "nudge translateX 2-16px",
+    "count": 10,
+    "templates": 7
+   },
+   {
+    "pattern": "other",
+    "count": 9,
+    "templates": 7
+   },
+   {
+    "pattern": "icon rotate (15-45deg)",
+    "count": 6,
+    "templates": 5
+   },
+   {
+    "pattern": "filter change (grayscale/saturate/blur)",
+    "count": 6,
+    "templates": 4
+   },
+   {
+    "pattern": "arrow/icon swap (one exits, copy enters)",
+    "count": 4,
+    "templates": 1
+   },
+   {
+    "pattern": "lottie icon plays",
+    "count": 2,
+    "templates": 1
+   }
+  ],
+  "findings": [
+   "Scroll reveals are bimodal, not universal: 12 templates put an entrance on 10-28 blocks (amplus 27, avvocati 28, radiusai 24, portum 21, digest/modevo 19, homvix 18, vessa 17...), while 6 ship ZERO (poster-press, statute, hairflow, koombi, sweet-spot, nexon) and 7 more use only 1-3 (relinked, agency-portfolio, jordon, gazette, portfolifa, lumark, techio). The quiet group includes most of the cinematic/agency templates - they spend motion on 1-4 scrubbed or load moments instead.",
+   "The stock Webflow preset dominates mass reveals: SLIDE_EFFECT = opacity 0->1 + 100px travel, 1000ms, outQuart (134 of the measured entrance distances are exactly 100px, in 10 templates); authors only vary the delay (0-1000ms, usually 100-400ms). So even the 'default' pro entrance is longer (1s) and travels further (100px) than the AI default (0.5-0.6s, 20-30px) with a steep quart-out that settles early.",
+   "Hand-authored entrances use one site-wide recipe with varied units: 1.5rem/1000ms inOutQuart (dwellis), 20px/700ms ease (astera), 28px/300ms linear (matter), 10px/800ms cubic-bezier(.44,0,.12,.97) (relinked), 10% of element/1000ms ease (homvix), 3-4rem + blur 4px/1200ms outQuart (mova), 20vh/1500ms outExpo (agencia), 30-50px sine.out (sseraskin). Median entrance duration is 1000ms (p25 600, p75 1100 counting each distinct timing once per template).",
+   "Easing: quart-out (Webflow outQuart ~ GSAP power3.out) is the entrance workhorse in 16 templates; expo-out is the 'premium' curve (poster-press, agencia, millerproperty, lumark, portfolifa) at 500-2000ms. Many IX2 hovers leave easing empty, which the Webflow runtime plays as LINEAR (amplus, portum, modevo, hardware, matter). CSS transitions are almost all 200-400ms with default ease; custom cubic-beziers appear in only 7/30 sites, mostly easeOutQuint/Quart equivalents.",
+   "Hover is the most widespread trigger (IX hover interactions in 26/30 templates; median 500ms, p25 300, p75 600 - slower than typical CSS 200ms). The distinctive pro hover is the text/label ROLL (duplicate label, translateY 0->-100%, 300-800ms: poster-press, mova, sseraskin, millerproperty, vessa, homvix, radiusai, gazette) plus overlays, fills that grow width/height 0->100%, arrow swaps and 2-16px nudges. Zoom targets the IMAGE inside a clipped card (scale 1.05-1.2, mostly 1.1), not the whole card.",
+   "CSS :hover rules change color/background-color far more than transform (233 + 190 property changes vs 27 transform rules across 30 sites); lift-on-hover (translateY -2/-3px) shows up only in insurancer, avvocati and radiusai, and box-shadow hovers in 6 rules total. The AI 'card lifts with shadow' hover is essentially absent from pro templates.",
+   "Scroll-SCRUBBED motion is what separates cinematic templates (43 scrub interactions in 18 templates, but 1-4 per page): sticky stacked cards scaling 1->0.3-0.8 (portfolifa), image collage splitting apart + horizontal scroll band (modevo, vessa), category cards fanning out (digest), word-by-word text colour reveal (relinked), lightbox scaling 0.6->1->0.6 (millerproperty), masthead logo shrink (matter), 3D cube (lumark), parallax +/-5% to +/-15rem. Smoothing is high (50-96).",
+   "Cursor-driven motion is an agency/editorial marker (9 templates: agencia, agency-portfolio, gazette, portfolifa, modevo, homvix, statute, hardware, lumark): images, tooltips or a 'read/view' button follow the pointer with heavy smoothing (80-96) or magnetic buttons shift +/-5-24px. AI-favourite effects - floating gradient orbs, blur-in on everything, count-up numbers - appear essentially only in radiusai (an AI-product template whose custom script is itself generic), with count-ups also in lumark and homvix (odometer digits).",
+   "Loops are almost only marquees and badges (17 templates): logo/text marquees at 20-40s linear (60s in relinked), rotating circular badges 10-20s, a 120s preloader ring; short loops (0.3-4s) are tiny wiggles or scroll-indicator bobs. No decorative breathing/floating shapes except radiusai's CSS orbs.",
+   "Category differences: blog/editorial = few reveals, rich link hovers, one scrubbed masthead/text moment; agency = preloader curtains, cursor-follow, sticky scrubbed sections, outExpo, 1.5-2s durations; services (law/insurance) = either Webflow presets everywhere (avvocati, amplus, insurancer) or nothing but hover + hide-on-scroll nav (statute); real-estate = presets + grayscale/zoom image hovers + counters, lumark the cinematic outlier; retail = marquees, image zoom, label-roll/arrow-swap buttons, horizontal scroll bands; tech = blur/char-split reveals, Lottie icons, grid light-pulses (hardware) - yet nexon is completely static.",
+   "Library reality: all 30 run jQuery 3.5.1 + Webflow's own interaction runtime (IX2 in 27; the newer GSAP-based IX3 in 5). GSAP 3.15.0 is served from Webflow's CDN (cdn.prod.website-files.com/gsap/3.15.0) in 6 templates with ScrollTrigger (6) and SplitText (4); Lottie in 6; typed.js 2.0.10 in 1. Lenis, Swiper, Splide, three.js, Locomotive and Barba appear in NONE of the 30 pages - smooth-scroll hijacking and WebGL are not part of mainstream pro template motion.",
+   "Stagger is small and mostly faked with delays: IX2 'staggers' are hand-set delays 20-100ms apart on separate elements (insurancer 80/100/120/140ms, modevo 100/200/300ms, presets with 100-400ms); explicit GSAP staggers are 0.03s per character, 0.05-0.1s per word/line/logo, 0.12-0.2s for hero items. Choreographed sequences live in the load intro (lumark, agency-portfolio, agencia, gazette, mova), not in every section."
+  ]
+ },
+ "webglLibraries": [
+  {
+   "name": "three",
+   "version": "0.187.0",
+   "esmUrl": "https://cdn.jsdelivr.net/npm/three@0.187.0/+esm",
+   "addonsUrl": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+   "gzipKB": 186.3,
+   "license": "MIT",
+   "published": "2026-10-30",
+   "useFor": "Real 3D scenes only: GLB product viewers, PBR/clay lighting with shadows, extruded TextGeometry. Not for 2D shader backgrounds.",
+   "notes": "npm 0.187.0 ships only unminified build/three.module.js (129KB gz) + build/three.core.js (290KB gz) — there is no three.module.min.js in the package; jsDelivr auto-minifies on request but that file still imports the UNminified ./three.core.js (= 380KB gz total). Map \"three\" to the jsDelivr +esm bundle (one minified file, 186KB gz) and \"three/addons/\" to examples/jsm/ — addons import the bare \"three\" specifier so they share the same instance. Measured: GLTFLoader 26KB gz, RoomEnvironment 1.7KB, FontLoader+TextGeometry 3.3KB, RoundedBoxGeometry 2KB."
+  },
+  {
+   "name": "ogl",
+   "version": "1.0.11",
+   "esmUrl": "https://cdn.jsdelivr.net/npm/ogl@1.0.11/src/",
+   "gzipKB": 30,
+   "license": "Unlicense",
+   "published": "2025-01-27",
+   "useFor": "Lightweight 3D/2.5D: textured planes synced to DOM, flowmap hover, points/lines globes, terrain meshes, bent text planes. Import individual modules (core/Renderer.js, extras/Plane.js...).",
+   "notes": "Measured per-recipe import graphs: 18-22 small ES module files, 30-35KB gz total. Alternative single request: https://cdn.jsdelivr.net/npm/ogl@1.0.11/+esm (whole library, 38.4KB gz). Do not import src/index.js unbundled — it pulls every module (~60 files). Renderer.setSize() writes inline px width/height on the canvas, so recipes force width/height:100% !important in CSS."
+  },
+  {
+   "name": "webgl2 (native)",
+   "version": null,
+   "esmUrl": null,
+   "gzipKB": 0,
+   "license": "n/a",
+   "useFor": "Default for 2D full-screen shader effects (gradients, grain, lines, contours, dither, tunnel, metaballs, particles): ~60 lines of helper code, no download, fullscreen triangle from gl_VertexID (no buffers).",
+   "notes": "WebGL2 is available in all evergreen browsers incl. Safari 15+. Every recipe falls back to CSS when getContext(\"webgl2\") returns null."
+  },
+  {
+   "name": "cobe",
+   "version": "2.0.1",
+   "esmUrl": "https://cdn.jsdelivr.net/npm/cobe@2.0.1/+esm",
+   "gzipKB": 6,
+   "license": "MIT",
+   "published": "2026-03-19",
+   "useFor": "Alternative to globe-points when you need only a dotted globe + markers (no custom arcs/shaders). Not used by the recipes.",
+   "notes": "cobe 2.1.0 was published 2026-12-02 (same day as this research) — pinned to 2.0.1 per the \"version at least two weeks old\" rule."
+  },
+  {
+   "name": "curtainsjs",
+   "version": "8.1.6",
+   "esmUrl": "https://cdn.jsdelivr.net/npm/curtainsjs@8.1.6/+esm",
+   "gzipKB": 23.1,
+   "license": "MIT",
+   "published": "2024-05-02",
+   "useFor": "Alternative for DOM-image -> WebGL plane syncing (what scroll-image-planes does by hand with OGL). Not used by the recipes; last release May 2024.",
+   "notes": "Verified on npm registry; size measured from jsDelivr +esm."
+  }
+ ],
+ "webglRules": [
+  "Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.",
+  "Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.",
+  "Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.",
+  "LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type=\"module\" is deferred by default) and give 3D heroes a poster <img> with the same framing.",
+  "Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden=\"true\".",
+  "prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.",
+  "Pause when not visible: IntersectionObserver (rootMargin ~64px) + visibilitychange; cancel the rAF loop, do not just skip drawing. Interaction-driven effects (hover ripple, dither lens, particles, metaballs) stop their loop 1-7s after the last pointer event (idleAfter) so an idle page costs 0 GPU.",
+  "Cap devicePixelRatio at 2 (Math.min(devicePixelRatio, 2)); render soft effects below that (gradient 0.5x, tunnel 0.75x, full-screen cursor overlay 1x). Grain/dither/lines must stay at device resolution or they blur.",
+  "Mobile: hover effects are disabled on (hover:none) devices (show the plain image); reduce counts (particles 50%, globe points 50%, terrain 96² segments, shadow map 512²); use touch-action:pan-y on draggable canvases so vertical scrolling still works; never block scroll with a full-screen canvas that captures pointer events.",
+  "Clamp frame delta (<= 50ms) so returning to a tab does not jump the animation; drive motion from accumulated time, not from wall-clock, so pausing freezes cleanly.",
+  "Brand colours come from CSS custom properties resolved through a 2D canvas (works for hex, rgb, hsl, oklch). Re-read them on theme change. Every effect has a CSS fallback built from the same variables.",
+  "Fallback chain: no WebGL2 / context lost / CORS-tainted texture / font or model load failure => add .fx-fallback, hide canvas, keep the CSS version. Catch errors inside the frame callback (texImage2D on a tainted image throws there).",
+  "Accessibility of motion: no auto-playing radial/zoom motion (tunnel) behind reading content; vestibular triggers are forward motion, parallax and large-area scaling. Keep text on solid/low-contrast-variance areas; check contrast against the brightest and darkest colours the shader can produce, not the average.",
+  "Images used as textures need CORS headers (crossorigin=\"anonymous\" + Access-Control-Allow-Origin). Start WebGL only after the image is decoded so the canvas never flashes black over it.",
+  "three.js r187 specifics: PCFSoftShadowMap is removed (warns and falls back to PCFShadowMap) — use PCFShadowMap + light.shadow.radius or VSMShadowMap; TextGeometry uses \"depth\" (not \"height\"); NeutralToneMapping keeps brand hex colours closer than ACES; renderer.setSize(w, h, false) so three never writes inline canvas styles."
+ ]
+}

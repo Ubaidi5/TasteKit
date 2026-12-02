@@ -1,0 +1,655 @@
+{
+ "id": "fintech",
+ "name": "Fintech (banking apps, payments, investing, crypto)",
+ "aliases": [
+  "bank",
+  "neobank",
+  "payments",
+  "investing",
+  "trading app",
+  "crypto exchange",
+  "card",
+  "expense management",
+  "money transfer",
+  "banking",
+  "wallet",
+  "crypto",
+  "trading",
+  "insurance",
+  "loan",
+  "fintech",
+  "payment app",
+  "digital wallet",
+  "savings",
+  "saving",
+  "savings app",
+  "budget",
+  "budgeting",
+  "investment",
+  "investments",
+  "invest",
+  "stocks",
+  "exchange",
+  "remittance",
+  "loans",
+  "lending",
+  "credit card",
+  "personal finance",
+  "expense tracker",
+  "expenses",
+  "money app",
+  "salary advance",
+  "pension",
+  "zakat",
+  "halal investing",
+  "islamic finance",
+  "bnpl"
+ ],
+ "audienceExpectations": "Visitors need trust before delight: regulation/FDIC/licence information, clear fees and rates, and a fast route to open an account. They want to see the real app (balance, card, transfer flow) and concrete numbers (APY, fees, FX rate) in plain language.",
+ "references": [
+  {
+   "name": "Mercury",
+   "url": "https://mercury.com",
+   "source": "live",
+   "fonts": {
+    "display": "Arcadia Display (custom)",
+    "body": "Arcadia",
+    "other": [
+     "Tiempos Headline / Tiempos Fine (serif)",
+     "IBM Plex Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#272735",
+    "#535461",
+    "#fbfcfd",
+    "#f5f4fd",
+    "#f2f2f7",
+    "#dddde5",
+    "#8c92a4"
+   ],
+   "whatMakesItDistinct": "Ink-violet #272735 text on cool white, lavender-tinted neutrals, a serif (Tiempos) alongside the custom sans for editorial moments; looks like a private bank, not a startup.",
+   "layoutNotes": "Header with mega menu and Open account/Launch demo > hero with looping animation + email signup + regulatory note > 4-up product overview > customer testimonials with portraits (no logos) > alternating feature rows with UI illustrations > get-started cards > operations features > stats band (customers, volume, App Store rating) > security rows (FDIC coverage bar chart) > press cards > closing CTA > business/personal account split cards > footer with legal."
+  },
+  {
+   "name": "Stripe",
+   "url": "https://stripe.com",
+   "source": "live",
+   "fonts": {
+    "display": "sohne-var",
+    "body": "sohne-var",
+    "other": [
+     "Source Code Pro"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#533afd",
+    "#061b31",
+    "#f8fafd",
+    "#ffd601",
+    "#ee30fb",
+    "#ff6118"
+   ],
+   "whatMakesItDistinct": "Navy ink (#061b31) and an animated gradient mesh of its brand indigo, magenta and orange; credibility via dense, concrete product UI and code.",
+   "layoutNotes": "Not recorded."
+  },
+  {
+   "name": "Wise",
+   "url": "https://wise.com",
+   "source": "live",
+   "fonts": {
+    "display": "Wise Sans (custom)",
+    "body": "Inter",
+    "other": [
+     "Rubik",
+     "Noto Sans (CJK/Hebrew/Thai) for locales"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#163300",
+    "#9fe870",
+    "#e2f6d5",
+    "#d3f2c0",
+    "#ffd11a",
+    "#fadc65",
+    "#37517e",
+    "#ffffff"
+   ],
+   "whatMakesItDistinct": "Deep forest green (#163300) text on white with lime (#9fe870) and mint tints; heavy, tightly set custom display face; the currency converter is the hero.",
+   "layoutNotes": "Calculator/converter in the hero as the primary interaction."
+  },
+  {
+   "name": "Ramp",
+   "url": "https://ramp.com",
+   "source": "live",
+   "fonts": {
+    "display": "Lausanne (paid)",
+    "body": "IBM Plex Sans",
+    "other": [
+     "IBM Plex Mono",
+     "IBM Plex Sans JP"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#f4f2f0",
+    "#d2cecb",
+    "#1a1919",
+    "#0066ff",
+    "#5683d2",
+    "#18a957"
+   ],
+   "whatMakesItDistinct": "Warm stone (#f4f2f0) with near-black #1a1919 and a single electric blue (#0066ff); the finance-tool look without the typical navy-and-teal.",
+   "layoutNotes": "Not recorded."
+  },
+  {
+   "name": "Monzo",
+   "url": "https://monzo.com",
+   "source": "live",
+   "fonts": {
+    "display": "Monzo Sans Display",
+    "body": "Monzo Sans Text",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#091723",
+    "#112231",
+    "#f2f8f3",
+    "#d9ff6f",
+    "#ff4f40",
+    "#218fb7",
+    "#2eafc0"
+   ],
+   "whatMakesItDistinct": "Deep navy (#091723), pale mint-white (#f2f8f3), signature coral (#ff4f40) and acid lime (#d9ff6f) highlights; custom display/text sans pair.",
+   "layoutNotes": "Not recorded."
+  },
+  {
+   "name": "Brex",
+   "url": "https://www.brex.com",
+   "source": "live",
+   "fonts": {
+    "display": "Flecha (serif)",
+    "body": "Inter",
+    "other": [
+     "Bronzea",
+     "Space Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#15191e",
+    "#ffffff",
+    "#fcfcfd",
+    "#ff5900",
+    "#ff3d00",
+    "#8b8d98",
+    "#6f737b"
+   ],
+   "whatMakesItDistinct": "A serif display (Flecha) on a corporate finance product with a hot orange (#ff5900) accent on charcoal and white.",
+   "layoutNotes": "Not recorded."
+  },
+  {
+   "name": "Robinhood",
+   "url": "https://robinhood.com",
+   "source": "live",
+   "fonts": {
+    "display": "Capsule Sans Display / Maison Neue Extended",
+    "body": "Capsule Sans Text",
+    "other": [
+     "Capsule Sans Text Mono",
+     "Martina Plantijn (serif)",
+     "ITC Garamond Std",
+     "Instrument Serif",
+     "Geist"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#ccff00",
+    "#110e08",
+    "#35322d",
+    "#ffffff",
+    "#888784"
+   ],
+   "whatMakesItDistinct": "Neon lime (#ccff00) on warm black (#110e08) with serif display faces declared for editorial sections; a bold break from blue banking.",
+   "layoutNotes": "Not recorded."
+  },
+  {
+   "name": "N26",
+   "url": "https://n26.com",
+   "source": "live",
+   "fonts": {
+    "display": "N26 Extended (custom)",
+    "body": "N26 (custom)",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#ffffff",
+    "#faf8f5",
+    "#ede7e0",
+    "#ffdce1",
+    "#f5e1e3"
+   ],
+   "whatMakesItDistinct": "Warm sand and blush tints instead of white-and-blue; extended-width custom sans for headlines.",
+   "layoutNotes": "Not recorded."
+  },
+  {
+   "name": "Nubank",
+   "url": "https://nubank.com.br",
+   "source": "live",
+   "fonts": {
+    "display": "Nu Sans Display",
+    "body": "Graphik",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#5d0599",
+    "#3f026a",
+    "#af63fd",
+    "#cba5fd",
+    "#ecdfff",
+    "#f3efe6",
+    "#0b0019"
+   ],
+   "whatMakesItDistinct": "Brand purple ramp from #0b0019 to #ecdfff with a warm cream (#f3efe6): purple handled as a full tonal system, not a gradient.",
+   "layoutNotes": "Not recorded."
+  },
+  {
+   "name": "Revolut",
+   "url": "https://www.revolut.com",
+   "source": "live",
+   "fonts": {
+    "display": "unverified",
+    "body": "unverified",
+    "other": [],
+    "verified": false
+   },
+   "palette": [
+    "#ffffff",
+    "#f4f4f4",
+    "#0666eb",
+    "#1ac097",
+    "#fdf2e5",
+    "#fde9f3",
+    "#f4ebfd"
+   ],
+   "whatMakesItDistinct": "Large white pages with pastel tint panels (peach, pink, lilac) for product categories.",
+   "layoutNotes": "Not recorded; custom fonts not found in fetched markup."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "hero with open-account / get-started CTA and email or app-download",
+   "real app UI (card, balance, transfer)",
+   "rates, fees and limits stated with numbers",
+   "regulatory / insurance disclosure (FDIC, FCA, licences)",
+   "security explanation",
+   "product categories",
+   "customer proof",
+   "FAQ",
+   "footer legal text"
+  ],
+  "niceToHave": [
+   "calculator (FX, savings)",
+   "comparison vs banks",
+   "press logos",
+   "app-store rating",
+   "demo/tour",
+   "business vs personal switch"
+  ],
+  "typicalOrder": [
+   "header with open account",
+   "hero + signup",
+   "product overview",
+   "testimonials",
+   "feature rows with UI",
+   "rates/pricing",
+   "stats",
+   "security & protection",
+   "press",
+   "closing CTA",
+   "legal footer"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "calculator-hero",
+   "name": "Interactive calculator as hero",
+   "description": "Send/receive amounts and live rate/fee breakdown sit in the hero card instead of an illustration, so the first screen already demonstrates value.",
+   "seenOn": [
+    "Wise"
+   ]
+  },
+  {
+   "id": "private-bank-editorial",
+   "name": "Private-bank editorial feel",
+   "description": "Cool off-white page, ink-tinted text, a serif for select headlines or quotes, generous whitespace; photography is of customers with name and company type.",
+   "seenOn": [
+    "Mercury",
+    "Brex"
+   ]
+  },
+  {
+   "id": "numbers-over-adjectives",
+   "name": "Concrete numbers surface",
+   "description": "Specific figures ($0/month, a stated APY, % cashback, coverage amount) appear as large display numerals in rows or cards, backed by a visible disclaimer line.",
+   "seenOn": [
+    "Mercury"
+   ]
+  },
+  {
+   "id": "coverage-chart-security",
+   "name": "Security proven with a chart",
+   "description": "Instead of shield icons, a simple bar chart compares insured coverage limits; security rows alternate text and a diagram.",
+   "seenOn": [
+    "Mercury"
+   ]
+  },
+  {
+   "id": "pastel-category-panels",
+   "name": "Pastel tint panels per product",
+   "description": "Each product category sits on a full-width panel in a different soft tint (peach, pink, lilac), with phone/card mockup on one side.",
+   "seenOn": [
+    "Revolut"
+   ]
+  },
+  {
+   "id": "acid-accent-on-dark",
+   "name": "Single acid accent on near-black",
+   "description": "Warm near-black background with one acid colour (lime #ccff00 / #d9ff6f) for CTAs and numerals; reads as bold, consumer, youthful.",
+   "seenOn": [
+    "Robinhood",
+    "Monzo"
+   ]
+  },
+  {
+   "id": "regulatory-line-under-cta",
+   "name": "Regulatory microcopy directly under the CTA",
+   "description": "A small grey disclosure line (partner bank, insurance, risk) sits right under the signup field, plus a marketing opt-out checkbox; standard credibility device.",
+   "seenOn": [
+    "Mercury"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Arcadia Display",
+    "body": "Arcadia (+ Tiempos serif)",
+    "site": "Mercury"
+   },
+   {
+    "display": "Wise Sans",
+    "body": "Inter",
+    "site": "Wise"
+   },
+   {
+    "display": "Lausanne",
+    "body": "IBM Plex Sans",
+    "site": "Ramp"
+   },
+   {
+    "display": "Monzo Sans Display",
+    "body": "Monzo Sans Text",
+    "site": "Monzo"
+   },
+   {
+    "display": "Flecha",
+    "body": "Inter",
+    "site": "Brex"
+   },
+   {
+    "display": "Capsule Sans Display",
+    "body": "Capsule Sans Text",
+    "site": "Robinhood"
+   },
+   {
+    "display": "N26 Extended",
+    "body": "N26",
+    "site": "N26"
+   },
+   {
+    "display": "Nu Sans Display",
+    "body": "Graphik",
+    "site": "Nubank"
+   },
+   {
+    "display": "sohne-var",
+    "body": "sohne-var",
+    "site": "Stripe"
+   }
+  ],
+  "trends": [
+   "Every serious fintech brand uses a proprietary or licensed face; Inter appears only as body or fallback.",
+   "Serif accents (Tiempos at Mercury, Flecha at Brex, Martina Plantijn at Robinhood) to signal trust and warmth.",
+   "Display numerals large and tabular for rates and balances.",
+   "Extended or heavy grotesk for consumer brands (N26 Extended, Wise Sans, Robinhood Maison Neue Extended).",
+   "Mono used for account numbers and technical details (Plex Mono at Mercury/Ramp)."
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Newsreader",
+    "body": "Inter Tight",
+    "source": "google",
+    "why": "Serif + neutral sans in the Mercury/Brex vein for a private-bank tone.",
+    "personality": [
+     "trustworthy",
+     "editorial"
+    ]
+   },
+   {
+    "display": "Familjen Grotesk",
+    "body": "IBM Plex Sans",
+    "source": "google",
+    "why": "Characterful grotesk with a robust body face and Plex Mono available for numbers.",
+    "personality": [
+     "modern",
+     "stable"
+    ]
+   },
+   {
+    "display": "Bricolage Grotesque",
+    "body": "DM Sans",
+    "source": "google",
+    "why": "Heavy, friendly display for consumer wallets/neobanks.",
+    "personality": [
+     "friendly",
+     "bold"
+    ]
+   },
+   {
+    "display": "Cabinet Grotesk",
+    "body": "Satoshi",
+    "source": "fontshare",
+    "why": "Close in energy to Wise/N26 extended-weight consumer brands.",
+    "personality": [
+     "confident",
+     "youthful"
+    ]
+   },
+   {
+    "display": "Fraunces",
+    "body": "Geist",
+    "source": "google",
+    "why": "Warm serif for wealth/saving products with a crisp UI sans.",
+    "personality": [
+     "warm",
+     "premium"
+    ]
+   }
+  ],
+  "avoid": [
+   "Poppins/Montserrat on bank sites",
+   "Gold + navy 'luxury bank' with Playfair Display",
+   "Proportional numerals in rate tables",
+   "Crypto 'neon cyber' fonts (Orbitron, Rajdhani)"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Mercury",
+    "colors": [
+     "#272735",
+     "#535461",
+     "#f5f4fd",
+     "#fbfcfd",
+     "#dddde5"
+    ],
+    "mood": "ink-violet and cool white; private bank"
+   },
+   {
+    "site": "Wise",
+    "colors": [
+     "#163300",
+     "#9fe870",
+     "#e2f6d5",
+     "#ffd11a",
+     "#37517e"
+    ],
+    "mood": "forest green + lime"
+   },
+   {
+    "site": "Monzo",
+    "colors": [
+     "#091723",
+     "#f2f8f3",
+     "#ff4f40",
+     "#d9ff6f",
+     "#218fb7"
+    ],
+    "mood": "navy, mint, coral"
+   },
+   {
+    "site": "Ramp",
+    "colors": [
+     "#f4f2f0",
+     "#1a1919",
+     "#0066ff",
+     "#18a957"
+    ],
+    "mood": "warm stone + electric blue"
+   },
+   {
+    "site": "Robinhood",
+    "colors": [
+     "#110e08",
+     "#35322d",
+     "#ccff00"
+    ],
+    "mood": "warm black + lime"
+   },
+   {
+    "site": "Nubank",
+    "colors": [
+     "#0b0019",
+     "#3f026a",
+     "#5d0599",
+     "#af63fd",
+     "#ecdfff",
+     "#f3efe6"
+    ],
+    "mood": "purple tonal ramp + cream"
+   }
+  ],
+  "principles": [
+   "One ownable brand hue (lime, forest green, coral, orange) beats generic fintech blue.",
+   "Tint neutrals toward the brand (violet ink, warm stone, mint white).",
+   "Reserve red/green for gains/losses and status, not decoration.",
+   "Check AA contrast of small legal text on tinted panels."
+  ],
+  "avoid": [
+   "Navy + teal + gradient (default fintech)",
+   "Purple-pink gradient cards with glass blur",
+   "Gold accents on dark for 'wealth'",
+   "Green candlestick imagery"
+  ]
+ },
+ "imagery": [
+  "Real app screens with plausible, non-lorem data (merchants, amounts)",
+  "Physical card photographed or rendered with its real design",
+  "Customer portraits with name and business type",
+  "Simple bar/line charts as proof (coverage, savings growth)",
+  "Looping UI animations (money moving) instead of stock handshake photos"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "Looping hero animation showing product flow",
+   "Count-up of balances/stat figures",
+   "Card flip/tilt on hover",
+   "Calculator value transitions",
+   "Avoid parallax that delays reading legal copy"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "clear",
+   "reassuring",
+   "plain-english",
+   "numerate"
+  ],
+  "patterns": [
+   "Headline states the outcome plus one concrete number",
+   "Every claim paired with a visible footnote or disclosure",
+   "Verbs for CTAs: Open account, Get the app, Send money"
+  ],
+  "avoid": [
+   "'Banking reimagined'",
+   "'Revolutionising finance'",
+   "Unqualified 'best rates'",
+   "Emojis in regulated claims"
+  ]
+ },
+ "components": [
+  "rate/APY card",
+  "currency converter",
+  "card artwork preview",
+  "transaction list mock",
+  "FDIC/coverage chart",
+  "pricing/fee table",
+  "app-store badges with rating",
+  "business vs personal toggle",
+  "disclosure footnotes",
+  "stat band with source"
+ ],
+ "cliches": [
+  "Navy + teal + gradient hero with floating 3D coins and credit cards",
+  "Stock photo of smiling person holding phone",
+  "Three icon cards: Secure, Fast, Low fees",
+  "Glassmorphism dashboard mock with fake chart going up",
+  "Padlock/shield icons as the only security explanation",
+  "Purple-pink gradient on crypto landing pages with neon glow",
+  "Pie-chart and candlestick decorative graphics",
+  "Inter/Poppins everything",
+  "Testimonial carousel with unnamed first-name-only reviews"
+ ],
+ "conversion": [
+  "Email/phone field or app download directly in the hero",
+  "Specific rates and fees visible without clicking",
+  "Regulatory trust marks near the CTA",
+  "Product demo or calculator before signup",
+  "Short onboarding promise (minutes, no paperwork) when true"
+ ],
+ "sources": [
+  "https://mercury.com",
+  "https://stripe.com",
+  "https://wise.com",
+  "https://ramp.com",
+  "https://monzo.com",
+  "https://www.brex.com",
+  "https://robinhood.com",
+  "https://n26.com",
+  "https://nubank.com.br",
+  "https://www.revolut.com",
+  "https://www.telerik.com/blogs/font-strategies-fintech-websites-apps",
+  "https://dribbble.com (fintech tag search, concept-only, glassmorphism/dark-dashboard shots seen as Dribbble-only patterns)",
+  "https://maxibestof.one/websites/finance"
+ ]
+}

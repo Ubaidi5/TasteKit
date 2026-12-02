@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safar North — Small-group trips to Hunza, Skardu & Fairy Meadows</title>
+<meta name="description" content="Eight-person trips up the Karakoram Highway, with a driver who knows the road and guesthouses run by families. Departures from Islamabad every fortnight.">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Imbue:wght@400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=supreme@400,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
+<style>
+:root {
+  --font-display: "Imbue", Georgia, serif;
+  --font-body: "Supreme", system-ui, sans-serif;
+  --bg: #07090D;
+  --surface: #101317;
+  --text: #E3E8F0;
+  --muted: #9399A1;
+  --border: #1B1F27;
+  --accent: #D1AC5A;
+  --accent-text: #07090D;
+  --radius: 4px;
+  --ease: cubic-bezier(.35,0,0,1);
+  --pad: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, .display { font-family: var(--font-display); font-size: clamp(3.5rem, 10vw, 9rem); font-weight: 400; line-height: 0.95; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; font-synthesis: none; margin: 0; }
+h2 { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 6rem); font-weight: 400; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; font-synthesis: none; margin: 0; }
+body { font-size: 16px; font-weight: 400; line-height: 1.6; }
+h3 { font-family: var(--font-body); font-weight: 500; font-size: 1.15rem; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tone-2 { color: var(--muted); display: block; }
+.num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 15px; }
+.label { display: flex; gap: .6rem; align-items: baseline; margin-bottom: 1.25rem; font-size: 15px; }
+.label .num { font-size: 15px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { padding-inline: var(--pad); }
+section { border-top: 1px solid var(--border); }
+
+/* preloader: real asset progress */
+.pl { display: none; }
+.js .pl { display: grid; place-items: end start; position: fixed; inset: 0; z-index: 100; padding: var(--pad); background: var(--bg); color: var(--text); clip-path: inset(0 0 0 0); transition: clip-path .8s cubic-bezier(.76,0,.24,1); }
+.pl.is-done { clip-path: inset(0 0 100% 0); }
+.pl-num { font-family: var(--font-display); font-size: clamp(4rem, 14vw, 12rem); line-height: .9; font-variant-numeric: tabular-nums; }
+
+/* header + slide-out */
+.top { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 18px var(--pad); transition: transform .45s var(--ease); background: linear-gradient(to bottom, color-mix(in oklab, var(--bg) 80%, transparent), transparent); }
+.top.is-hidden { transform: translateY(-100%); }
+.logo { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; }
+.top-right { display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.75rem); font-size: 15px; }
+.next-dep { color: var(--muted); }
+.menu-btn { font: inherit; color: inherit; background: none; border: 1px solid var(--border); border-radius: var(--radius); padding: .5rem .9rem; cursor: pointer; }
+.panel { position: fixed; inset: 0 0 0 auto; width: min(40vw, 560px); z-index: 60; background: var(--surface); border-left: 1px solid var(--border); padding: 90px var(--pad) var(--pad); transform: translateX(100%); transition: transform .5s var(--ease); display: flex; flex-direction: column; gap: 2rem; }
+.panel.is-open { transform: none; }
+.panel.is-closing { transition-duration: .18s; }
+.panel ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.panel ol a { display: flex; gap: 1rem; align-items: baseline; text-decoration: none; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2.2rem, 4.5vw, 3.6rem); line-height: 1; }
+.panel ol a .num { font-family: var(--font-body); }
+.panel .close { align-self: flex-end; position: absolute; top: 22px; right: var(--pad); }
+.scrim { position: fixed; inset: 0; z-index: 55; background: #000a; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.scrim.is-on { opacity: 1; pointer-events: auto; }
+
+/* hero: WebGL terrain behind real DOM text */
+.fx { position: relative; isolation: isolate; overflow: hidden; }
+.fx > canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; opacity: 0; transition: opacity .9s cubic-bezier(.2,.7,.2,1); pointer-events: none; z-index: -1; }
+.fx.is-ready > canvas { opacity: 1; }
+.fx.fx-fallback > canvas { display: none; }
+@media (prefers-reduced-motion: reduce) { .fx > canvas { transition: none; } }
+.fx-terrain {
+  --fx-bg: #07090D; --fx-ground: #1a1f27; --fx-line: #8a7440; --fx-relief: 1.15; --fx-speed: .7;
+  min-height: 100svh; display: grid; align-content: end; padding: 120px var(--pad) clamp(28px, 5vw, 56px);
+  background: linear-gradient(to bottom, var(--fx-bg) 40%, var(--fx-ground));
+  border-top: 0;
+}
+.fx-terrain::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--bg) 0%, transparent 45%); pointer-events: none; }
+.hero-meta { display: flex; gap: 1.5rem; color: var(--muted); font-size: 15px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.hero h1 { max-width: 15ch; }
+.booking { margin-top: clamp(1.75rem, 4vw, 3rem); display: grid; grid-template-columns: 1.4fr 1fr .7fr auto; border: 1px solid var(--border); background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: blur(6px); border-radius: var(--radius); max-width: 980px; }
+.booking label { display: grid; gap: .15rem; padding: .85rem 1.1rem; border-right: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+.booking select { font: 500 16px var(--font-body); color: var(--text); background: transparent; border: 0; padding: 0; appearance: none; cursor: pointer; }
+.booking select option { background: var(--surface); }
+.booking .go { display: grid; align-content: center; padding: .85rem 1.4rem; background: var(--accent); color: var(--accent-text); text-decoration: none; font-weight: 500; border-radius: 0 var(--radius) var(--radius) 0; }
+.booking .go small { font-weight: 400; font-size: 13px; }
+
+/* statement: fills word-by-word */
+.statement { padding-block: clamp(5rem, 12vw, 11rem); }
+.tf { font-size: clamp(1.5rem, 3.2vw, 2.75rem); line-height: 1.22; max-width: 28ch; letter-spacing: -0.01em; }
+
+/* collections */
+.collections { padding-block: clamp(4rem, 9vw, 8rem); display: grid; gap: clamp(3rem, 6vw, 5rem); }
+.row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: .9rem; margin-bottom: 1.5rem; }
+.row-head p { color: var(--muted); font-size: 15px; }
+.trips { display: grid; grid-template-columns: 1.5fr 1fr 1fr; align-items: end; gap: clamp(16px, 2vw, 28px); list-style: none; margin: 0; padding: 0; }
+.trip a { text-decoration: none; display: grid; gap: .8rem; }
+.trip .frame { overflow: hidden; aspect-ratio: 1 / 1; border-radius: var(--radius); background: var(--surface); }
+.trips li:first-child .frame { aspect-ratio: 4 / 5; }
+.trip .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .trip a:hover .frame img, .trip a:focus-visible .frame img { transform: scale(1.06); } }
+.trip .meta { display: flex; justify-content: space-between; gap: 1rem; font-size: 15px; color: var(--muted); }
+.trip .price { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--text); }
+.trip .price small { font-family: var(--font-body); font-size: 13px; color: var(--muted); margin-right: .35rem; }
+
+/* route: pinned steps */
+.route { padding-block: clamp(4rem, 9vw, 8rem); display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.route .px { margin: 0; overflow: clip; aspect-ratio: 4 / 5; border-radius: var(--radius); }
+.px img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .px img { height: 120%; animation: px-y linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    @keyframes px-y { from { transform: translateY(-16.6%); } to { transform: translateY(0); } }
+  }
+}
+.pin-steps { list-style: none; margin: 0; padding: 0; }
+.pin-step { padding: 2.2rem 0; border-top: 1px solid var(--border); display: grid; gap: .6rem; }
+.pin-step .day { font-variant-numeric: tabular-nums; color: var(--accent); font-size: 15px; }
+.pin-step h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; letter-spacing: .01em; }
+.pin-step p { color: var(--muted); max-width: 44ch; }
+.pin-step .alt { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.route.is-pinned .pin-steps { display: grid; }
+.route.is-pinned .pin-step { grid-area: 1 / 1; border-top: 0; }
+
+/* accordion with image swap */
+.details { padding-block: clamp(4rem, 9vw, 8rem); display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 64px); }
+.acc { border-top: 1px solid var(--border); }
+.acc details { border-bottom: 1px solid var(--border); }
+.acc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; font-size: 1.2rem; font-weight: 500; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary .plus { transition: transform .4s var(--ease); color: var(--muted); }
+.acc details[open] summary .plus { transform: rotate(45deg); }
+.acc .body { padding: 0 0 1.4rem; color: var(--muted); display: grid; gap: .6rem; max-width: 52ch; }
+.acc .body ul { margin: 0; padding-left: 1.1rem; }
+.swap { position: relative; aspect-ratio: 7 / 6; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+.swap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s var(--ease); }
+.swap img.is-on { opacity: 1; }
+
+/* divider image */
+.divider { height: 60vh; overflow: hidden; border-top: 0; }
+.divider img { width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) { .divider.is-in img { animation: kb 20s ease-out both; } @keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } } }
+
+/* departures */
+.departures { padding-block: clamp(4rem, 9vw, 8rem); }
+.dep-head { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 4vw, 64px); align-items: end; margin-bottom: 2.5rem; }
+.dep-head p { color: var(--muted); max-width: 46ch; }
+.dep-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.dep-list li { display: grid; grid-template-columns: 1.1fr 2fr 1fr 1fr auto; gap: 1rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.dep-list .date { font-family: var(--font-display); font-size: 1.9rem; line-height: 1; text-transform: uppercase; }
+.dep-list .seats { color: var(--muted); }
+.dep-list .seats.low { color: var(--text); }
+.pick { font: 500 15px var(--font-body); color: var(--text); background: none; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem 1rem; cursor: pointer; overflow: clip; }
+.pick span { display: block; }
+.pick .roll { display: block; height: 1.3em; overflow: clip; line-height: 1.3; }
+.pick .roll > span { transition: transform .45s cubic-bezier(.16,1,.3,1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .pick:hover .roll > span, .pick:focus-visible .roll > span { transform: translateY(-100%); } }
+.pick[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* accent block CTA (the one big accent panel) */
+.cta-band { background: var(--accent); color: var(--accent-text); padding: clamp(3rem, 7vw, 6rem) var(--pad); display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 4vw, 64px); align-items: end; border-top: 0; }
+.cta-band h2 { color: var(--accent-text); }
+.cta-band form { display: grid; gap: .75rem; }
+.cta-band label { font-size: 14px; }
+.cta-band input { font: 16px var(--font-body); padding: .85rem 1rem; border: 1px solid #07090d55; background: #ffffff33; color: var(--accent-text); border-radius: var(--radius); }
+.cta-band input::placeholder { color: #07090daa; }
+.cta-band button { font: 500 16px var(--font-body); padding: 1rem 1.2rem; border: 0; background: var(--bg); color: var(--text); border-radius: var(--radius); cursor: pointer; display: flex; justify-content: space-between; }
+.cta-band .chosen { font-size: 15px; }
+.cta-band .ok { font-weight: 500; min-height: 1.6em; }
+.cta-band :focus-visible { outline-color: var(--bg); }
+
+/* proof */
+.proof { padding-block: clamp(4rem, 9vw, 8rem); display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 64px); }
+.score { font-family: var(--font-display); font-size: clamp(5rem, 10vw, 8rem); line-height: .9; }
+.verdict { font-size: 1.2rem; margin-top: .5rem; }
+.sources { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 1.25rem; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.15rem; }
+.bars li { display: grid; grid-template-columns: 9rem 1fr 3rem; gap: 1rem; align-items: center; font-size: 15px; }
+.bars .rule { height: 4px; background: var(--border); }
+.bars .rule i { display: block; height: 100%; background: var(--text); }
+.bars .v { text-align: right; font-variant-numeric: tabular-nums; }
+.quote { grid-column: 2; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); max-width: 60ch; }
+.quote p { color: var(--text); font-size: 1.15rem; margin-bottom: .6rem; }
+
+/* footer */
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 22px var(--pad); border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+.foot nav { display: flex; gap: 1.25rem; }
+
+@media (max-width: 860px) {
+  .next-dep { display: none; }
+  .panel { width: 100vw; }
+  .booking { grid-template-columns: 1fr 1fr; }
+  .booking label:first-child { grid-column: 1 / -1; border-right: 0; }
+  .booking label:nth-child(3) { border-right: 0; }
+  .booking label { border-bottom: 1px solid var(--border); }
+  .booking .go { grid-column: 1 / -1; border-radius: 0 0 var(--radius) var(--radius); }
+  .trips { grid-template-columns: 1fr 1fr; }
+  .trips li:nth-child(3) { display: none; }
+  .route, .details, .dep-head, .cta-band, .proof { grid-template-columns: 1fr; }
+  .route .px { aspect-ratio: 4 / 3; }
+  .dep-list li { grid-template-columns: 1fr auto; row-gap: .3rem; }
+  .dep-list .trip-name { grid-column: 1; }
+  .dep-list .price-c { display: none; }
+  .dep-list .pick { grid-row: 1 / span 3; grid-column: 2; }
+  .quote { grid-column: 1; }
+  .bars li { grid-template-columns: 7rem 1fr 2.5rem; }
+}
+@media (max-width: 520px) { .trips { grid-template-columns: 1fr; } .trips li:nth-child(3) { display: block; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<div class="pl" role="status" aria-live="polite"><span class="pl-num">000</span><span class="sr-only">Loading</span></div>
+
+<header class="top" id="top">
+  <a class="logo" href="#hero">Safar North</a>
+  <div class="top-right">
+    <span class="next-dep">Next departure 12 Apr · 3 seats</span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Menu</button>
+  </div>
+</header>
+<div class="scrim" data-close></div>
+<nav class="panel" id="panel" aria-label="Chapters" hidden>
+  <button class="menu-btn close" type="button" data-close>Close</button>
+  <ol>
+    <li><a href="#trips" data-close><span class="num">01</span>Trips</a></li>
+    <li><a href="#route" data-close><span class="num">02</span>The route</a></li>
+    <li><a href="#details" data-close><span class="num">03</span>Details</a></li>
+    <li><a href="#departures" data-close><span class="num">04</span>Departures</a></li>
+  </ol>
+  <p class="num">WhatsApp +92 300 555 0123 <!-- [REPLACE] --></p>
+</nav>
+
+<main>
+  <section class="hero fx fx-terrain" id="hero" data-fx="terrain-flyover" aria-labelledby="hero-title">
+    <canvas aria-hidden="true"></canvas>
+    <div class="hero-meta"><span>Islamabad → Karakoram Highway</span><span>8 people per trip</span><span>Apr – Oct</span></div>
+    <h1 id="hero-title">Hunza, Skardu <span class="tone-2">Fairy Meadows</span></h1>
+    <form class="booking" aria-label="Find a departure" onsubmit="return false">
+      <label>Trip
+        <select id="b-trip">
+          <option value="hunza">Hunza Valley · 6 days</option>
+          <option value="skardu">Skardu & Deosai · 8 days</option>
+          <option value="fairy">Fairy Meadows · 4 days</option>
+        </select>
+      </label>
+      <label>Month
+        <select id="b-month"><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option></select>
+      </label>
+      <label>Seats
+        <select id="b-seats"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+      </label>
+      <a class="go" href="#departures">See departures <small id="b-from">from Rs 68,000 per seat</small></a>
+    </form>
+  </section>
+
+  <section class="statement wrap" aria-label="How we travel">
+    <p class="tf" data-fill>We drive the Karakoram Highway with you, stop where the light is good, and sleep in guesthouses run by the families who built them. Eight people, one driver who has done the road four hundred times, no rushing to tick off viewpoints.</p>
+  </section>
+
+  <section class="collections wrap" id="trips" aria-labelledby="trips-title">
+    <div>
+      <p class="label"><span class="num">01</span><span id="trips-title">Trips</span></p>
+      <h2>Pick your pace</h2>
+    </div>
+    <div>
+      <div class="row-head"><h3>First time up north</h3><p>Short drives, easy walks, warm rooms</p></div>
+      <!-- [REPLACE] real trips, prices and ratings -->
+      <ul class="trips">
+        <li class="trip"><a href="#departures" data-trip="hunza">
+          <div class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=70&auto=format&fit=crop" alt="Snow peaks above a valley in evening light"></div>
+          <h3>Hunza Valley</h3>
+          <div class="meta"><span>6 days · 8 seats</span><span>4.9 / 5</span></div>
+          <p class="price"><small>from</small>Rs 68,000</p>
+        </a></li>
+        <li class="trip"><a href="#departures" data-trip="fairy">
+          <div class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=70&auto=format&fit=crop" alt="Mountain ridge with a high snow summit"></div>
+          <h3>Fairy Meadows</h3>
+          <div class="meta"><span>4 days · 8 seats</span><span>4.8 / 5</span></div>
+          <p class="price"><small>from</small>Rs 52,000</p>
+        </a></li>
+        <li class="trip"><a href="#departures" data-trip="skardu">
+          <div class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&q=70&auto=format&fit=crop" alt="Still lake below dark mountains"></div>
+          <h3>Skardu & Deosai</h3>
+          <div class="meta"><span>8 days · 8 seats</span><span>4.9 / 5</span></div>
+          <p class="price"><small>from</small>Rs 94,000</p>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="route wrap" id="route" aria-labelledby="route-title">
+    <figure class="px"><img loading="lazy" src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1200&q=70&auto=format&fit=crop" alt="Steep snow mountain face under a clear sky" width="1200" height="1500"></figure>
+    <div>
+      <p class="label"><span class="num">02</span><span id="route-title">The route · Hunza, 6 days</span></p>
+      <ol class="pin-steps">
+        <li class="pin-step"><span class="day">Day 1–2</span><h3>Islamabad to Chilas</h3><p>Early start on the Karakoram Highway, lunch in Besham, the Indus beside you all afternoon.</p><span class="alt">Sleep at 1,265 m</span></li>
+        <li class="pin-step"><span class="day">Day 3</span><h3>Nanga Parbat viewpoint</h3><p>We stop at Raikot Bridge at first light, then up to Karimabad by evening.</p><span class="alt">Sleep at 2,500 m</span></li>
+        <li class="pin-step"><span class="day">Day 4–5</span><h3>Altit, Attabad, Passu</h3><p>The old forts, a boat across Attabad lake, and a walk to the Passu cones. Two nights in the same room.</p><span class="alt">Sleep at 2,500 m</span></li>
+        <li class="pin-step"><span class="day">Day 6</span><h3>Back to Islamabad</h3><p>Or fly from Gilgit if the weather allows; we book both and cancel one.</p><span class="alt">Home by night</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="details wrap" id="details" aria-labelledby="details-title">
+    <div>
+      <p class="label"><span class="num">03</span><span>Details</span></p>
+      <h2 id="details-title">Before you pack</h2>
+      <div class="acc" style="margin-top:2rem">
+        <details open data-img="0"><summary>Who comes on a trip <span class="plus" aria-hidden="true">+</span></summary><div class="body"><p>Mostly people in their late twenties and thirties from Karachi and Lahore, travelling alone or in pairs. Women-only departures run once a month.</p></div></details>
+        <details data-img="1"><summary>What the price covers <span class="plus" aria-hidden="true">+</span></summary><div class="body"><ul><li>Transport from Islamabad in a Prado with one driver and one guide</li><li>Guesthouse rooms (twin share), breakfast and dinner</li><li>Boat at Attabad, entry fees, permits</li></ul><p>Not included: lunch, flights to Islamabad, tips.</p></div></details>
+        <details data-img="2"><summary>Altitude and safety <span class="plus" aria-hidden="true">+</span></summary><div class="body"><p>We gain height slowly, never more than 1,000 m in a day, and carry oxygen and a satellite messenger. The guide is first-aid certified. <!-- [REPLACE] certification --></p></div></details>
+        <details data-img="3"><summary>Changing or cancelling <span class="plus" aria-hidden="true">+</span></summary><div class="body"><p>Full refund up to 14 days before departure. If the highway closes, we move you to the next date at no cost.</p></div></details>
+      </div>
+    </div>
+    <div class="swap" aria-hidden="true">
+      <img class="is-on" loading="lazy" src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=1200&q=70&auto=format&fit=crop" alt="">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&q=70&auto=format&fit=crop" alt="">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1200&q=70&auto=format&fit=crop" alt="">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&q=70&auto=format&fit=crop" alt="">
+    </div>
+  </section>
+
+  <section class="divider" aria-label="Gallery">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=2000&q=70&auto=format&fit=crop" alt="Snow mountains under a starry night sky">
+  </section>
+
+  <section class="departures wrap" id="departures" aria-labelledby="dep-title">
+    <div class="dep-head">
+      <div>
+        <p class="label"><span class="num">04</span><span>Departures</span></p>
+        <h2 id="dep-title">Next seats</h2>
+      </div>
+      <p>Every trip leaves Islamabad at 6:00 from F-7. Pick a date to hold a seat for 48 hours; you pay 30% to confirm.</p>
+    </div>
+    <!-- [REPLACE] live departures -->
+    <ul class="dep-list" id="dep-list">
+      <li data-trip="hunza"><span class="date">12 Apr</span><span class="trip-name">Hunza Valley · 6 days</span><span class="seats low">3 seats left</span><span class="price-c">Rs 68,000</span><button class="pick" type="button" aria-pressed="false"><span class="roll"><span>Hold a seat</span><span aria-hidden="true">Hold a seat</span></span></button></li>
+      <li data-trip="fairy"><span class="date">19 Apr</span><span class="trip-name">Fairy Meadows · 4 days</span><span class="seats">6 seats left</span><span class="price-c">Rs 52,000</span><button class="pick" type="button" aria-pressed="false"><span class="roll"><span>Hold a seat</span><span aria-hidden="true">Hold a seat</span></span></button></li>
+      <li data-trip="hunza"><span class="date">26 Apr</span><span class="trip-name">Hunza Valley · women only</span><span class="seats">5 seats left</span><span class="price-c">Rs 68,000</span><button class="pick" type="button" aria-pressed="false"><span class="roll"><span>Hold a seat</span><span aria-hidden="true">Hold a seat</span></span></button></li>
+      <li data-trip="skardu"><span class="date">03 May</span><span class="trip-name">Skardu & Deosai · 8 days</span><span class="seats low">2 seats left</span><span class="price-c">Rs 94,000</span><button class="pick" type="button" aria-pressed="false"><span class="roll"><span>Hold a seat</span><span aria-hidden="true">Hold a seat</span></span></button></li>
+    </ul>
+  </section>
+
+  <section class="cta-band" aria-labelledby="hold-title">
+    <h2 id="hold-title">Hold your seat <span class="tone-2" style="color:#07090dbb">Pay 30% when we call</span></h2>
+    <form id="hold">
+      <p class="chosen" id="chosen" aria-live="polite">No date picked yet. Choose one above, or we'll suggest one.</p>
+      <label for="h-name">Name</label>
+      <input id="h-name" autocomplete="name" required>
+      <label for="h-phone">WhatsApp number</label>
+      <input id="h-phone" type="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required>
+      <button type="submit"><span>Hold for 48 hours</span><span aria-hidden="true">→</span></button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </section>
+
+  <section class="proof wrap" aria-labelledby="proof-title">
+    <div>
+      <p class="label"><span class="num">05</span><span id="proof-title">From people who went</span></p>
+      <!-- [REPLACE] real review figures -->
+      <p class="score">4.9</p>
+      <p class="verdict">Would go again</p>
+      <p class="num" style="margin-top:.4rem">212 verified travellers since 2022</p>
+      <div class="sources"><span>Google 4.9</span><span>Facebook 4.8</span><span>Tripadvisor 5.0</span></div>
+    </div>
+    <div>
+      <ul class="bars">
+        <li><span>Driving & safety</span><span class="rule"><i style="width:98%"></i></span><span class="v">4.9</span></li>
+        <li><span>Guesthouses</span><span class="rule"><i style="width:92%"></i></span><span class="v">4.6</span></li>
+        <li><span>Food</span><span class="rule"><i style="width:90%"></i></span><span class="v">4.5</span></li>
+        <li><span>Value</span><span class="rule"><i style="width:94%"></i></span><span class="v">4.7</span></li>
+      </ul>
+      <blockquote class="quote"><p>“First trip I've been on where nobody hurried us at Attabad. The driver knew which stall had the best chapshuro.”</p>— Mahnoor, Karachi, Hunza in October <!-- [REPLACE] --></blockquote>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Safar North · Islamabad</span>
+  <nav aria-label="Footer"><a href="#departures">Departures</a><a href="https://wa.me/923005550123">WhatsApp</a><a href="https://instagram.com/">Instagram</a></nav>
+  <span>Licensed tour operator, DTS reg. [REPLACE]</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+// Preloader driven by real asset progress (skipped on repeat visits / fast loads / reduced motion)
+(() => {
+  const el = document.querySelector('.pl'); if (!el) return;
+  let seen = false; try { seen = sessionStorage.getItem('pl') === '1'; } catch (e) {}
+  if (seen) { el.remove(); return; }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const out = el.querySelector('.pl-num');
+  const jobs = [...document.images].filter((i) => i.loading !== 'lazy').map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }));
+  jobs.push(document.fonts.ready);
+  let done = 0, shown = 0; const total = jobs.length, t0 = performance.now();
+  jobs.forEach((p) => p.then(() => done++));
+  setTimeout(() => { done = total; }, 6000);
+  const finish = () => {
+    try { sessionStorage.setItem('pl', '1'); } catch (e) {}
+    if (reduce || performance.now() - t0 < 300) { el.remove(); return; }
+    el.classList.add('is-done'); el.addEventListener('transitionend', () => el.remove(), { once: true });
+  };
+  (function frame() {
+    const target = Math.min(100, (done / total) * 100);
+    shown += (target - shown) * 0.18; if (target - shown < 0.5) shown = target;
+    out.textContent = String(Math.round(shown)).padStart(3, '0');
+    if (shown < 100) requestAnimationFrame(frame); else finish();
+  })();
+})();
+
+// Smooth scroll (desktop pointer only) synced with ScrollTrigger
+gsap.registerPlugin(ScrollTrigger, SplitText);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(pointer: coarse)').matches) {
+  const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  window.lenis = lenis;
+}
+
+// Header hides on scroll down, returns on scroll up
+(() => {
+  const top = document.querySelector('.top'); let last = scrollY;
+  addEventListener('scroll', () => { const y = scrollY; top.classList.toggle('is-hidden', y > last && y > 200); last = y; }, { passive: true });
+})();
+
+// Slide-out chapters: opens slower than it closes
+(() => {
+  const btn = document.querySelector('.top .menu-btn'), panel = document.getElementById('panel'), scrim = document.querySelector('.scrim');
+  const open = () => { panel.hidden = false; requestAnimationFrame(() => { panel.classList.remove('is-closing'); panel.classList.add('is-open'); }); scrim.classList.add('is-on'); btn.setAttribute('aria-expanded', 'true'); window.lenis?.stop(); panel.querySelector('a').focus(); };
+  const close = () => { panel.classList.add('is-closing'); panel.classList.remove('is-open'); scrim.classList.remove('is-on'); btn.setAttribute('aria-expanded', 'false'); window.lenis?.start(); setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 200); btn.focus({ preventScroll: true }); };
+  btn.addEventListener('click', open);
+  document.querySelectorAll('[data-close]').forEach((x) => x.addEventListener('click', close));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) close(); });
+})();
+
+const mm = gsap.matchMedia();
+// Paragraph fills word-by-word with scroll (the one read-along moment)
+mm.add('(prefers-reduced-motion: no-preference)', () => {
+  document.querySelectorAll('[data-fill]').forEach((el) => {
+    const split = SplitText.create(el, { type: 'words' });
+    gsap.fromTo(split.words, { opacity: 0.15 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: el, start: 'top 75%', end: 'bottom 45%', scrub: true } });
+    return () => split.revert();
+  });
+});
+// Pinned route: one day at a time (desktop only)
+mm.add('(prefers-reduced-motion: no-preference) and (min-width: 861px)', () => {
+  const sec = document.querySelector('.route'), steps = gsap.utils.toArray('.pin-step');
+  sec.classList.add('is-pinned');
+  gsap.set(steps.slice(1), { autoAlpha: 0, yPercent: 20 });
+  const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=' + steps.length * 80 + '%', pin: true, scrub: 0.6, snap: { snapTo: 1 / (steps.length - 1), duration: 0.4, ease: 'power2.inOut' } } });
+  steps.forEach((s, i) => { if (i) tl.to(steps[i - 1], { autoAlpha: 0, yPercent: -20 }).to(s, { autoAlpha: 1, yPercent: 0 }, '<'); });
+  return () => sec.classList.remove('is-pinned');
+});
+
+// Ken Burns on the divider when it arrives
+new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .2 }).observe(document.querySelector('.divider'));
+
+// Accordion: one open, image crossfades
+(() => {
+  const ds = [...document.querySelectorAll('.acc details')], imgs = [...document.querySelectorAll('.swap img')];
+  ds.forEach((d) => d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    ds.forEach((o) => { if (o !== d) o.open = false; });
+    imgs.forEach((im, i) => im.classList.toggle('is-on', i === +d.dataset.img));
+  }));
+})();
+
+// Booking bar → price, departures → hold form
+(() => {
+  const from = { hunza: 'Rs 68,000', skardu: 'Rs 94,000', fairy: 'Rs 52,000' };
+  const t = document.getElementById('b-trip'), f = document.getElementById('b-from');
+  t.addEventListener('change', () => { f.textContent = `from ${from[t.value]} per seat`; });
+  const chosen = document.getElementById('chosen'); let pick = null;
+  document.querySelectorAll('.dep-list .pick').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.dep-list .pick').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const li = b.closest('li'); pick = `${li.querySelector('.date').textContent}, ${li.querySelector('.trip-name').textContent}`;
+    chosen.textContent = `Holding: ${pick} · ${document.getElementById('b-seats').value} seat(s)`;
+    document.getElementById('hold').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  }));
+  document.getElementById('hold').addEventListener('submit', (e) => {
+    e.preventDefault(); if (!e.target.reportValidity()) return;
+    // [REPLACE] send to the booking backend / WhatsApp
+    document.getElementById('ok').textContent = `Done. We'll WhatsApp you within 2 hours${pick ? ` about ${pick}` : ''}.`;
+  });
+})();
+</script>
+<script type="importmap">{"imports": {"ogl/": "https://cdn.jsdelivr.net/npm/ogl@1.0.11/src/"}}</script>
+<script type="module">
+// ---- fx lifecycle: dpr cap, resize, offscreen/hidden pause, reduced motion, fallback ----
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
+function cssColor(el, name, fallback = '#888') {
+  // Resolves any CSS colour (hex, rgb, hsl, oklch...) to an sRGB 0..1 triplet via a 1px 2D canvas.
+  const v = getComputedStyle(el).getPropertyValue(name).trim() || fallback;
+  const c = (cssColor.ctx ||= Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true }));
+  c.clearRect(0, 0, 1, 1); c.fillStyle = fallback; c.fillStyle = v; c.fillRect(0, 0, 1, 1);
+  const d = c.getImageData(0, 0, 1, 1).data;
+  return [d[0] / 255, d[1] / 255, d[2] / 255];
+}
+function cssNum(el, name, fallback) {
+  const n = parseFloat(getComputedStyle(el).getPropertyValue(name));
+  return Number.isFinite(n) ? n : fallback;
+}
+function fxLifecycle(root, canvas, o) {
+  // o: { onResize(w,h,dpr), onFrame(time,dt), scale=1, maxDpr=2, startTime=0, idleAfter=0, viewport=false }
+  let raf = 0, visible = false, last = 0, time = o.startTime || 0, awakeUntil = Infinity, ready = false;
+  const scale = o.scale || 1;
+  function size() {
+    const r = o.viewport ? { width: innerWidth, height: innerHeight } : root.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, o.maxDpr || 2) * scale;
+    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    o.onResize(w, h, dpr, r.width, r.height);
+    if (!raf) draw(0);
+  }
+  function draw(dt) {
+    try { o.onFrame(time, dt); } catch (e) { cancelAnimationFrame(raf); raf = -1; fxFail(root, e); return; } // e.g. tainted texture
+    if (!ready) { ready = true; root.classList.add('is-ready'); }
+  }
+  function loop(now) {
+    if (raf === -1) return;
+    if (o.idleAfter && now > awakeUntil) { raf = 0; state(); return; }
+    raf = requestAnimationFrame(loop);
+    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0; // clamp so tab-switch doesn't jump
+    last = now; time += dt; draw(dt);
+  }
+  function state() { root.dataset.fxState = raf ? 'running' : REDUCED.matches ? 'static' : 'paused'; }
+  function update() {
+    if (raf === -1) return;
+    const run = visible && !document.hidden && !REDUCED.matches && performance.now() < awakeUntil;
+    if (run && !raf) { last = 0; raf = requestAnimationFrame(loop); }
+    else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (!run) draw(0); // reduced motion / paused: keep one correct static frame
+    state();
+  }
+  if (o.idleAfter) awakeUntil = performance.now() + o.idleAfter * 1000;
+  const ro = new ResizeObserver(size); o.viewport ? addEventListener('resize', size) : ro.observe(root);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }, { rootMargin: '64px' }).observe(root);
+  document.addEventListener('visibilitychange', update);
+  REDUCED.addEventListener('change', update);
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault(); cancelAnimationFrame(raf); raf = -1;
+    root.classList.add('fx-fallback'); root.dataset.fxState = 'lost';
+  });
+  size();
+  return {
+    get time() { return time; },
+    wake() { if (o.idleAfter) { awakeUntil = performance.now() + o.idleAfter * 1000; update(); } else if (!raf) draw(0); },
+    redraw() { if (!raf) draw(0); },
+  };
+}
+function fxFail(root, why) { root.classList.add('fx-fallback'); root.dataset.fxState = 'fallback'; if (why) console.warn('[fx]', why); }
+// ---- end lifecycle ----
+import { Renderer } from 'ogl/core/Renderer.js';
+import { Camera } from 'ogl/core/Camera.js';
+import { Program } from 'ogl/core/Program.js';
+import { Mesh } from 'ogl/core/Mesh.js';
+import { Plane } from 'ogl/extras/Plane.js';
+
+const root = document.querySelector('[data-fx="terrain-flyover"]');
+const canvas = root.querySelector('canvas');
+(() => {
+  let renderer;
+  try { renderer = new Renderer({ canvas, antialias: true, webgl: 2, powerPreference: 'low-power' }); } catch (e) { return fxFail(root, e); }
+  const gl = renderer.gl;
+  if (!gl || !renderer.isWebgl2) return fxFail(root, 'no webgl2');
+  const bg = cssColor(root, '--fx-bg');
+  gl.clearColor(bg[0], bg[1], bg[2], 1);
+  const camera = new Camera(gl, { fov: 40, near: 0.1, far: 40 });
+  camera.position.set(0, 2.1, 6); camera.lookAt([0, 0.2, -2]);
+  const small = innerWidth < 768;
+  const geometry = new Plane(gl, { width: 16, height: 16, widthSegments: small ? 96 : 160, heightSegments: small ? 96 : 160 });
+  const program = new Program(gl, {
+    vertex: `#version 300 es
+      in vec3 position; in vec2 uv;
+      uniform mat4 modelMatrix, modelViewMatrix, projectionMatrix; uniform float uTime, uRelief;
+      out vec3 vWorld; out float vH;
+      // gradient noise 3D (quintic fade), returns ~[-1,1]
+vec3 h3(vec3 p){ p = vec3(dot(p,vec3(127.1,311.7,74.7)), dot(p,vec3(269.5,183.3,246.1)), dot(p,vec3(113.5,271.9,124.6))); return fract(sin(p)*43758.5453)*2.0-1.0; }
+float gnoise(vec3 p){
+  vec3 i = floor(p), f = fract(p), u = f*f*f*(f*(f*6.0-15.0)+10.0);
+  float a = dot(h3(i), f),                    b = dot(h3(i+vec3(1,0,0)), f-vec3(1,0,0));
+  float c = dot(h3(i+vec3(0,1,0)), f-vec3(0,1,0)), d = dot(h3(i+vec3(1,1,0)), f-vec3(1,1,0));
+  float e = dot(h3(i+vec3(0,0,1)), f-vec3(0,0,1)), g = dot(h3(i+vec3(1,0,1)), f-vec3(1,0,1));
+  float k = dot(h3(i+vec3(0,1,1)), f-vec3(0,1,1)), l = dot(h3(i+vec3(1,1,1)), f-vec3(1,1,1));
+  return 1.7 * mix(mix(mix(a,b,u.x), mix(c,d,u.x), u.y), mix(mix(e,g,u.x), mix(k,l,u.x), u.y), u.z);
+}
+float fbm(vec3 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ s += a * gnoise(p); p = p * 2.03 + 17.1; a *= 0.5; } return s; }
+float hash12(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+      void main(){
+        vec3 p = position;                                   // plane in XY, rotated to XZ by the mesh
+        vec2 q = p.xy * 0.22 + vec2(0.0, uTime * 0.05);      // scroll the noise -> endless fly-over
+        float h = fbm(vec3(q, 1.7)) * 1.6 + 0.35 * gnoise(vec3(q * 3.1, 4.2));
+        h *= smoothstep(0.0, 3.0, abs(p.x)) * 0.7 + 0.3;     // flatter valley in the middle for legibility
+        p.z += h * uRelief;
+        vH = h * uRelief;
+        vec4 w = modelMatrix * vec4(p, 1.0); vWorld = w.xyz;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }`,
+    fragment: `#version 300 es
+      precision highp float;
+      in vec3 vWorld; in float vH; out vec4 o;
+      uniform vec3 uBg, uGround, uLine; uniform float uLevels;
+      void main(){
+        vec3 n = normalize(cross(dFdx(vWorld), dFdy(vWorld)));
+        float diff = clamp(dot(n, normalize(vec3(-0.4, 0.8, 0.35))), 0.0, 1.0);
+        vec3 col = uGround * (0.72 + 0.35 * diff);
+        float v = vH * uLevels, f = abs(fract(v - 0.5) - 0.5), fw = fwidth(v);
+        float line = 1.0 - smoothstep(fw * 0.6, fw * 1.6, f);
+        float idx = 1.0 - smoothstep(fw * 0.2, fw * 1.2, abs(fract(v / 5.0 - 0.5) - 0.5) * 5.0);
+        col = mix(col, uLine, max(line * 0.55, idx * 0.9));
+        float fog = smoothstep(4.0, 16.0, length(vWorld.xz - vec2(0.0, 6.0)));
+        o = vec4(mix(col, uBg, fog), 1.0);
+      }`,
+    uniforms: {
+      uTime: { value: 0 }, uRelief: { value: cssNum(root, '--fx-relief', 1) }, uLevels: { value: 7 },
+      uBg: { value: bg }, uGround: { value: cssColor(root, '--fx-ground') }, uLine: { value: cssColor(root, '--fx-line') },
+    },
+  });
+  const mesh = new Mesh(gl, { geometry, program });
+  mesh.rotation.x = -Math.PI / 2;
+  const speed = cssNum(root, '--fx-speed', 1);
+  const m = { x: 0, tx: 0 };
+  fxLifecycle(root, canvas, {
+    startTime: 20,
+    onResize: (w, h, dpr, cw, ch) => { renderer.dpr = dpr; renderer.setSize(cw, ch); camera.perspective({ aspect: cw / ch }); },
+    onFrame: (time) => {
+      m.x += (m.tx - m.x) * 0.04;
+      camera.position.x = m.x * 0.8; camera.lookAt([m.x * 0.3, 0.2, -2]);
+      program.uniforms.uTime.value = time * speed;
+      renderer.render({ scene: mesh, camera });
+    },
+  });
+  if (matchMedia('(hover: hover)').matches && !REDUCED.matches)
+    root.addEventListener('pointermove', (e) => { const r = root.getBoundingClientRect(); m.tx = (e.clientX - r.left) / r.width - 0.5; });
+})();
+</script>
+</body>
+</html>

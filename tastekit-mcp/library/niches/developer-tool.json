@@ -1,0 +1,668 @@
+{
+ "id": "developer-tool",
+ "name": "Developer tools (APIs, infra, CLIs, open source)",
+ "aliases": [
+  "devtool",
+  "api",
+  "sdk",
+  "cli",
+  "infrastructure",
+  "database",
+  "open source",
+  "hosting",
+  "framework",
+  "editor",
+  "ide",
+  "developer",
+  "developers",
+  "dev tool",
+  "deployment",
+  "devops",
+  "observability",
+  "code editor"
+ ],
+ "audienceExpectations": "Developers want proof it works: code they can copy, docs they can reach in one click, install command, pricing without a sales call, and signals of quality (benchmarks, GitHub activity, changelog). They distrust marketing fluff and judge craft by details like the monospace font and the terminal demo.",
+ "references": [
+  {
+   "name": "Vercel",
+   "url": "https://vercel.com",
+   "source": "live",
+   "fonts": {
+    "display": "Geist Sans",
+    "body": "Geist Sans",
+    "other": [
+     "Geist Mono",
+     "Geist Pixel (Circle, Grid, Line, Square, Triangle variants)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#0a0a0a",
+    "#fafafa",
+    "#eaeaea",
+    "#252525",
+    "#383838",
+    "#de2670"
+   ],
+   "whatMakesItDistinct": "Owns its typeface (Geist, open-source) and now ships a pixel-style Geist variant family for graphic accents. Strict black/white/grey with colour only in diagrams.",
+   "layoutNotes": "Section order not recorded."
+  },
+  {
+   "name": "Stripe",
+   "url": "https://stripe.com",
+   "source": "live",
+   "fonts": {
+    "display": "sohne-var (Söhne variable, paid Klim)",
+    "body": "sohne-var",
+    "other": [
+     "Source Code Pro (code)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#533afd",
+    "#635bff",
+    "#061b31",
+    "#f8fafd",
+    "#181818",
+    "#ffd601",
+    "#ee30fb",
+    "#ff6118"
+   ],
+   "whatMakesItDistinct": "Deep navy ink (#061b31) rather than black, pale blue-white (#f8fafd), and a saturated indigo (#533afd/#635bff) with magenta/orange/yellow ramps in the animated gradient mesh; developer credibility comes from live code beside product UI.",
+   "layoutNotes": "Section order not recorded (page is heavy JS)."
+  },
+  {
+   "name": "Supabase",
+   "url": "https://supabase.com",
+   "source": "live",
+   "fonts": {
+    "display": "unverified which family is --font-heading (declared: Inter, Manrope)",
+    "body": "Inter",
+    "other": [
+     "Source Code Pro",
+     "Manrope"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#3ecf8e",
+    "#15593b",
+    "#6b35dc",
+    "#bda4ff",
+    "#a0a0a0",
+    "#525252",
+    "#ffffff"
+   ],
+   "whatMakesItDistinct": "Green brand accent (#3ecf8e) on dark neutrals with a heading variable separate from body; community-driven content (launch weeks, GitHub stars) as proof.",
+   "layoutNotes": "Section order not recorded."
+  },
+  {
+   "name": "Neon",
+   "url": "https://neon.com",
+   "source": "live",
+   "fonts": {
+    "display": "Inter",
+    "body": "IBM Plex Sans",
+    "other": [
+     "Geist Mono",
+     "esbuild (custom display)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#00e599",
+    "#18191b",
+    "#242628",
+    "#303236",
+    "#494b50",
+    "#94979e",
+    "#c9cbcf"
+   ],
+   "whatMakesItDistinct": "Near-black greys (#18191b to #303236) with a single electric green (#00e599) accent; mixes IBM Plex Sans body with Geist Mono.",
+   "layoutNotes": "Section order not recorded."
+  },
+  {
+   "name": "Zed",
+   "url": "https://zed.dev",
+   "source": "live",
+   "fonts": {
+    "display": "IBM Plex Serif (plexSerif)",
+    "body": "IBM Plex Sans (plexSans)",
+    "other": [
+     "zedMono",
+     "writer (display face)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#171a1e",
+    "#1b1e23",
+    "#e7e8e5",
+    "#f0ece6",
+    "#4482f8",
+    "#084ccf",
+    "#dae4f8"
+   ],
+   "whatMakesItDistinct": "Warm bone (#f0ece6 / #e7e8e5) background alongside editor-dark panels, IBM Plex Serif for headings (rare in dev tools), and a custom mono. Hero is a large real editor screenshot with collaboration UI.",
+   "layoutNotes": "Nav (Sign up) > centered wordmark hero + Download CTA > large editor screenshot > product banner > feature cards with UI screenshots each with Learn More > text-only capability grid > ecosystem project cards > contributor avatar wall."
+  },
+  {
+   "name": "Bun",
+   "url": "https://bun.sh",
+   "source": "live",
+   "fonts": {
+    "display": "Archivo",
+    "body": "Archivo",
+    "other": [
+     "Martian Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#fbf0df",
+    "#f472b6",
+    "#0a0a0a",
+    "#111827",
+    "#6b7280"
+   ],
+   "whatMakesItDistinct": "Cream (#fbf0df) page with a mascot and benchmarks front and centre; Archivo + Martian Mono are both Google Fonts, giving a playful, speed-obsessed personality.",
+   "layoutNotes": "Section order not recorded."
+  },
+  {
+   "name": "Astro",
+   "url": "https://astro.build",
+   "source": "live",
+   "fonts": {
+    "display": "Obviously",
+    "body": "Inter",
+    "other": [
+     "MDIO (mono-ish display)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#eef0f9",
+    "#2f3854",
+    "#6b7aab",
+    "#54b9ff",
+    "#4bf3c8"
+   ],
+   "whatMakesItDistinct": "Blue-slate ink (#2f3854) on pale lavender-white (#eef0f9) with cyan and mint highlights; quirky wide display face (Obviously) for personality.",
+   "layoutNotes": "Section order not recorded."
+  },
+  {
+   "name": "Tailwind CSS",
+   "url": "https://tailwindcss.com",
+   "source": "live",
+   "fonts": {
+    "display": "Inter",
+    "body": "Inter",
+    "other": [
+     "IBM Plex Mono",
+     "Ubuntu Mono",
+     "Source (serif/sans, family unresolved)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#11121e",
+    "#fafafa",
+    "#38bdf8",
+    "#625fff"
+   ],
+   "whatMakesItDistinct": "Code and UI examples rendered live on the page as the visual content; dark ink (#11121e) with sky-blue (#38bdf8).",
+   "layoutNotes": "Section order not recorded."
+  },
+  {
+   "name": "Warp",
+   "url": "https://www.warp.dev",
+   "source": "live",
+   "fonts": {
+    "display": "Matter",
+    "body": "Matter",
+    "other": [
+     "Hack (mono)",
+     "JetBrains Mono (declared with Editorial variant)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#1a1522",
+    "#121212",
+    "#f8f5ee",
+    "#dedede",
+    "#6366f1"
+   ],
+   "whatMakesItDistinct": "Warm cream (#f8f5ee) alternating with plum-black (#1a1522), terminal UI with macOS traffic-light dots (#ff5f57, #febc2e) as a motif.",
+   "layoutNotes": "Section order not recorded."
+  },
+  {
+   "name": "Clerk",
+   "url": "https://clerk.com",
+   "source": "live",
+   "fonts": {
+    "display": "Suisse (Suisse Int'l)",
+    "body": "Suisse",
+    "other": [
+     "Söhne Mono",
+     "Geist Numbers"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#131316",
+    "#212126",
+    "#0a0a0b",
+    "#f7f7f8",
+    "#6c47ff",
+    "#64e5ff"
+   ],
+   "whatMakesItDistinct": "Paid Swiss grotesk with mono from the same foundry (Söhne Mono) and separate tabular numerals font for stats; violet (#6c47ff) is the brand but used with restraint against near-black.",
+   "layoutNotes": "Section order not recorded."
+  },
+  {
+   "name": "Resend",
+   "url": "https://resend.com",
+   "source": "live",
+   "fonts": {
+    "display": "Inter Website (self-hosted Inter)",
+    "body": "Inter Website",
+    "other": [
+     "Commit Mono Website"
+    ],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Self-hosted Inter + Commit Mono; strict black UI with code samples as hero. (Colour tokens not extracted.)",
+   "layoutNotes": "Not recorded."
+  },
+  {
+   "name": "PostHog",
+   "url": "https://posthog.com",
+   "source": "live",
+   "fonts": {
+    "display": "RoundHog (custom)",
+    "body": "Charter",
+    "other": [
+     "Source Code Pro",
+     "Computer Modern",
+     "Fairytale"
+    ],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Deliberately anti-corporate: custom rounded display, Charter serif body, a hedgehog mascot and playful 'desktop OS' metaphors; the opposite of the Vercel-clone look.",
+   "layoutNotes": "Not recorded."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "install command or code snippet in hero",
+   "docs link in nav",
+   "GitHub link/stars if open source",
+   "pricing with free tier",
+   "feature sections each with code or UI",
+   "changelog/blog",
+   "performance/benchmark or reliability proof"
+  ],
+  "niceToHave": [
+   "live demo/playground",
+   "framework/language tabs",
+   "status page link",
+   "customer logos with named use case",
+   "community/Discord",
+   "download buttons per OS"
+  ],
+  "typicalOrder": [
+   "nav (docs, pricing, GitHub, sign in)",
+   "hero with headline + install/CTA + code or product screenshot",
+   "proof (logos, benchmarks, stars)",
+   "feature blocks with code",
+   "integrations/frameworks",
+   "pricing teaser",
+   "changelog/blog",
+   "closing CTA",
+   "dense footer"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "install-command-hero",
+   "name": "Copyable install command in hero",
+   "description": "A single-line terminal chip (e.g. npm/curl command) with a copy icon sits beside or above the primary CTA, giving developers an immediate action without signup.",
+   "seenOn": [
+    "Bun",
+    "Warp"
+   ]
+  },
+  {
+   "id": "real-editor-screenshot-hero",
+   "name": "Large real product screenshot as the hero",
+   "description": "A full-width, high-resolution screenshot of the actual app (editor with file tree and collab thread) directly under a centred headline; no illustrations.",
+   "seenOn": [
+    "Zed"
+   ]
+  },
+  {
+   "id": "code-beside-product",
+   "name": "Code next to product UI",
+   "description": "Each feature section pairs a short code sample (API call, config) with the resulting UI or response, in tabs by language.",
+   "seenOn": [
+    "Stripe",
+    "Resend",
+    "Clerk"
+   ]
+  },
+  {
+   "id": "mono-labels-and-grid-lines",
+   "name": "Mono eyebrows and hairline grid",
+   "description": "Small uppercase mono labels as section eyebrows, 1px hairline borders dividing sections into a visible grid, tabular numerals for stats.",
+   "seenOn": [
+    "Vercel",
+    "Neon",
+    "Clerk"
+   ]
+  },
+  {
+   "id": "warm-bone-vs-terminal-dark",
+   "name": "Warm light page with dark product panels",
+   "description": "Page background is bone/cream (#f0ece6, #fbf0df, #f8f5ee) while embedded editors/terminals are dark; breaks the all-black dev-tool default.",
+   "seenOn": [
+    "Zed",
+    "Bun",
+    "Warp"
+   ]
+  },
+  {
+   "id": "mascot-personality",
+   "name": "Mascot or custom illustration as brand",
+   "description": "A single recurring mascot (bun, hedgehog) or hand-drawn element carries brand personality instead of abstract gradient shapes.",
+   "seenOn": [
+    "Bun",
+    "PostHog"
+   ]
+  },
+  {
+   "id": "contributor-wall",
+   "name": "Contributor / ecosystem avatar wall",
+   "description": "Rows of circular GitHub avatars and project logos as social proof for open-source tools.",
+   "seenOn": [
+    "Zed"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Geist Sans",
+    "body": "Geist Sans",
+    "site": "Vercel"
+   },
+   {
+    "display": "sohne-var",
+    "body": "sohne-var",
+    "site": "Stripe"
+   },
+   {
+    "display": "IBM Plex Serif",
+    "body": "IBM Plex Sans",
+    "site": "Zed"
+   },
+   {
+    "display": "Archivo",
+    "body": "Archivo",
+    "site": "Bun"
+   },
+   {
+    "display": "Obviously",
+    "body": "Inter",
+    "site": "Astro"
+   },
+   {
+    "display": "Matter",
+    "body": "Matter",
+    "site": "Warp"
+   },
+   {
+    "display": "Suisse",
+    "body": "Suisse",
+    "site": "Clerk"
+   },
+   {
+    "display": "RoundHog",
+    "body": "Charter",
+    "site": "PostHog"
+   },
+   {
+    "display": "Inter",
+    "body": "IBM Plex Sans",
+    "site": "Neon"
+   }
+  ],
+  "trends": [
+   "Brands increasingly publish or commission their own family (Geist, Cursor Gothic, zedMono).",
+   "Mono is the identity carrier: Geist Mono, Martian Mono, Commit Mono, Berkeley Mono, Source Code Pro.",
+   "Serif headings in dev tools (Zed, PostHog body Charter) as a deliberate break from the sans default.",
+   "Tabular numerals font for stats and pricing (Clerk's Geist Numbers).",
+   "Tight negative tracking on big headlines; 12-13px uppercase mono eyebrows."
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Geist",
+    "body": "Geist Mono",
+    "source": "google",
+    "why": "Open-source, the same system Vercel uses; excellent code/UI cohesion.",
+    "personality": [
+     "technical",
+     "clean"
+    ]
+   },
+   {
+    "display": "IBM Plex Serif",
+    "body": "IBM Plex Sans",
+    "source": "google",
+    "why": "Zed-style serif-over-sans with a matching Plex Mono available; less common in devtools.",
+    "personality": [
+     "considered",
+     "editorial"
+    ]
+   },
+   {
+    "display": "Archivo",
+    "body": "Martian Mono",
+    "source": "google",
+    "why": "Exactly the free pair Bun uses; width axis in Archivo allows expressive headings.",
+    "personality": [
+     "playful",
+     "fast"
+    ]
+   },
+   {
+    "display": "Bricolage Grotesque",
+    "body": "JetBrains Mono",
+    "source": "google",
+    "why": "Characterful display for a mascot-style brand with a developer-trusted mono.",
+    "personality": [
+     "quirky",
+     "friendly"
+    ]
+   },
+   {
+    "display": "Switzer",
+    "body": "Commit Mono",
+    "source": "fontshare",
+    "why": "Swiss grotesk with a neutral mono (Commit Mono is OFL) similar to the Clerk/Resend feel.",
+    "personality": [
+     "precise",
+     "minimal"
+    ]
+   }
+  ],
+  "avoid": [
+   "Inter + Fira Code with purple gradient",
+   "Mono font for body paragraphs (readability)",
+   "Terminal green-on-black 'hacker' theme",
+   "Orbitron/Exo for 'tech' flavour"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Vercel",
+    "colors": [
+     "#0a0a0a",
+     "#fafafa",
+     "#eaeaea",
+     "#252525",
+     "#de2670"
+    ],
+    "mood": "monochrome"
+   },
+   {
+    "site": "Stripe",
+    "colors": [
+     "#061b31",
+     "#f8fafd",
+     "#533afd",
+     "#ee30fb",
+     "#ff6118",
+     "#ffd601"
+    ],
+    "mood": "navy ink with vivid mesh gradient"
+   },
+   {
+    "site": "Neon",
+    "colors": [
+     "#18191b",
+     "#303236",
+     "#94979e",
+     "#00e599"
+    ],
+    "mood": "grey with single electric green"
+   },
+   {
+    "site": "Zed",
+    "colors": [
+     "#171a1e",
+     "#e7e8e5",
+     "#f0ece6",
+     "#4482f8"
+    ],
+    "mood": "bone + editor dark + blue"
+   },
+   {
+    "site": "Bun",
+    "colors": [
+     "#fbf0df",
+     "#0a0a0a",
+     "#f472b6"
+    ],
+    "mood": "cream and pink"
+   },
+   {
+    "site": "Astro",
+    "colors": [
+     "#eef0f9",
+     "#2f3854",
+     "#54b9ff",
+     "#4bf3c8"
+    ],
+    "mood": "slate with cyan/mint"
+   }
+  ],
+  "principles": [
+   "Brand = one signature colour (green #3ecf8e / #00e599, orange, pink) on a controlled neutral ramp.",
+   "Use ink-tinted neutrals (navy #061b31, plum #1a1522, slate #2f3854) instead of #000.",
+   "Syntax-highlighting palette is part of the brand; design it deliberately."
+  ],
+  "avoid": [
+   "Default Tailwind indigo-500 / violet gradients",
+   "Pure black with neon cyan/magenta glow",
+   "Rainbow hero blobs behind code window"
+  ]
+ },
+ "imagery": [
+  "Real code snippets and terminal sessions, set in the brand mono",
+  "Product UI screenshots at full resolution",
+  "Architecture diagrams in line-art",
+  "Mascot illustration (Bun, PostHog)",
+  "Benchmark charts with named baselines",
+  "Contributor avatars"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "Typed terminal/command animation",
+   "Scroll-linked mockup reveals",
+   "Copy-button micro-feedback",
+   "Gradient mesh animation (Stripe) as a rare expressive exception"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "literal",
+   "dry",
+   "technical",
+   "sometimes irreverent (posthog)"
+  ],
+  "patterns": [
+   "Headline says what it is in a noun phrase (database, runtime, editor) plus one differentiator",
+   "Specific numbers: ms, requests/sec, versions",
+   "Buttons say the action: Download, Get API key, Read the docs"
+  ],
+  "avoid": [
+   "'Build faster, ship smarter'",
+   "'Developer experience reimagined'",
+   "'Enterprise-grade' without specifics"
+  ]
+ },
+ "components": [
+  "copyable install command",
+  "language/framework tabs for code samples",
+  "syntax-highlighted code block with filename tab",
+  "terminal window with traffic-light dots",
+  "benchmark bar chart",
+  "GitHub stars badge",
+  "changelog list",
+  "pricing calculator",
+  "docs search with Cmd+K hint",
+  "status indicator"
+ ],
+ "cliches": [
+  "Black page, purple/blue gradient glow behind a fake terminal",
+  "Inter + JetBrains Mono, centered hero, two buttons",
+  "Three icon cards: Fast, Secure, Scalable",
+  "Bento grid of code-snippet tiles with gradient borders",
+  "Grid-dot or noise background texture on every section",
+  "Fake terminal output that has no real command",
+  "Logo wall of 12 unnamed companies",
+  "'Trusted by developers at' with no names or numbers",
+  "Animated beams/meteors/spotlight effects (copied from component libraries)"
+ ],
+ "conversion": [
+  "Copyable command or 'Get API key' without a sales gate",
+  "Docs one click from the hero",
+  "Free tier visible on pricing",
+  "Real, runnable code in the hero",
+  "Proof via benchmarks, GitHub stars, changelog cadence"
+ ],
+ "sources": [
+  "https://vercel.com",
+  "https://stripe.com",
+  "https://supabase.com",
+  "https://neon.com",
+  "https://zed.dev",
+  "https://bun.sh",
+  "https://astro.build",
+  "https://tailwindcss.com",
+  "https://www.warp.dev",
+  "https://clerk.com",
+  "https://resend.com",
+  "https://posthog.com",
+  "https://fly.io",
+  "https://deno.com",
+  "https://planetscale.com",
+  "https://railway.com"
+ ]
+}

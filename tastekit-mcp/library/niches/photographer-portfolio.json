@@ -1,0 +1,773 @@
+{
+ "id": "photographer-portfolio",
+ "name": "Photographer / videographer portfolio",
+ "aliases": [
+  "photographer",
+  "photography portfolio",
+  "videographer",
+  "filmmaker",
+  "cinematographer",
+  "photo studio",
+  "production company",
+  "photography"
+ ],
+ "audienceExpectations": "Art buyers, editors, brides/clients and commissioners want to see the strongest images immediately, browse by series or category, and find how to book or license. Text should be minimal; image load speed and a clean lightbox matter more than layout cleverness. Commercial photographers also need clients, services/pricing signals and a clear contact route.",
+ "references": [
+  {
+   "name": "Magnum Photos",
+   "url": "https://www.magnumphotos.com",
+   "source": "live",
+   "fonts": {
+    "display": "garamond-premier-pro-display / adobe-garamond-pro (Adobe Fonts)",
+    "body": "Univers / fira-sans (Adobe Fonts)",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#ebebeb",
+    "#302d2d",
+    "#b9b9b9",
+    "#287675",
+    "#006e7d"
+   ],
+   "whatMakesItDistinct": "Agency-scale editorial layout: Garamond display + Univers body (classic photo-journalism pairing) with teal accent #287675.",
+   "layoutNotes": "Nav groups: Stories (Arts & Culture, Theory & Practice, Newsroom, Chronicles, Photobook), Work With Magnum (Licensing, Partnerships, Editorial, Exhibitions, Education, Join). Swiper features."
+  },
+  {
+   "name": "Nadav Kander",
+   "url": "https://www.nadavkander.com",
+   "source": "live",
+   "fonts": {
+    "display": "Univers Next W01",
+    "body": "Univers Next W01",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#e6e6e6",
+    "#d9d9d9",
+    "#c0c0c0",
+    "#cccccc"
+   ],
+   "whatMakesItDistinct": "Entire site in a single Univers weight family on a pure grey scale (#e6e6e6 dominant) so the photographs set all colour. Archive-like navigation.",
+   "layoutNotes": "Nav: Studio Feed, Works in Series, Portraits, Commissions, Film, Archive, Monographs, Exhibitions & Talks, Essays & Reviews, News, Biography, Contact. Series-first rather than genre-first."
+  },
+  {
+   "name": "Alec Soth",
+   "url": "https://www.alecsoth.com",
+   "source": "live",
+   "fonts": {
+    "display": "Helvetica Neue",
+    "body": "Helvetica Neue",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#ffffff",
+    "#efa537",
+    "#f4c3cb",
+    "#4f4940"
+   ],
+   "whatMakesItDistinct": "Page chrome is white Helvetica; each project defines its own two CSS variables (--feature-background-color, --link-color) so a project page takes the colour of that series (orange #efa537, pink #F4C3CB with brown links #4F4940).",
+   "layoutNotes": "Nav: Menu, Alec Soth, Projects, Calendar, About, Contact. Per-project colour theming."
+  },
+  {
+   "name": "Chris Burkard",
+   "url": "https://www.chrisburkard.com",
+   "source": "live",
+   "fonts": {
+    "display": "Pathway Gothic One",
+    "body": "sofia-pro",
+    "other": [
+     "loveloblack (custom)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#242629",
+    "#3b3d42",
+    "#36363b",
+    "#6e7d82",
+    "#8f919c"
+   ],
+   "whatMakesItDistinct": "Adventure/commercial photographer: condensed Pathway Gothic One (free, Google) in caps over desaturated blue-grey dark theme #242629.",
+   "layoutNotes": "Dark, image-led (page structure not inspected)."
+  },
+  {
+   "name": "Peter McKinnon",
+   "url": "https://www.petermckinnon.com",
+   "source": "live",
+   "fonts": {
+    "display": "Volkhov",
+    "body": "Helvetica Neue (stack)",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#272727",
+    "#fafafa",
+    "#1e1e1e",
+    "#040404",
+    "#cc3b3b"
+   ],
+   "whatMakesItDistinct": "Squarespace-built site where the nav is just categories by subject: People, Places, Things, Clients, About, Connect, Shop. Volkhov serif (free Google font) as accent.",
+   "layoutNotes": "Category nav is subject-based (People / Places / Things) rather than genre-based."
+  },
+  {
+   "name": "Sally Mann",
+   "url": "https://www.sallymann.com",
+   "source": "live",
+   "fonts": {
+    "display": "Cormorant Garamond",
+    "body": "Helvetica Neue / Cabin",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#272727",
+    "#131313",
+    "#3e3e3e",
+    "#4a4a4a"
+   ],
+   "whatMakesItDistinct": "Fine-art photographer on Squarespace; Cormorant Garamond serif titles on near-black #131313 with grey #272727 panels.",
+   "layoutNotes": "Series-based galleries; monochrome UI."
+  },
+  {
+   "name": "Stephen Wilkes",
+   "url": "https://www.stephenwilkes.com",
+   "source": "live",
+   "fonts": {
+    "display": "linotype-didot-headline (Adobe Fonts)",
+    "body": "Work Sans",
+    "other": [
+     "StephenW (custom)",
+     "linotype-didot"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#454545",
+    "#807c7a",
+    "#e4002b",
+    "#313131"
+   ],
+   "whatMakesItDistinct": "High-contrast Didot headline with Work Sans (free) body and one saturated red #e4002b accent; WordPress.",
+   "layoutNotes": "Series-led (Day to Night etc. - not verified in HTML), image-forward."
+  },
+  {
+   "name": "Guido Mocafico",
+   "url": "https://www.guidomocafico.com",
+   "source": "live",
+   "fonts": {
+    "display": "BaskervilleOldFace (BaskervilleOldFacD)",
+    "body": "Courier / monospace",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#201f28",
+    "#868496",
+    "#5d5561",
+    "#ccc8e5",
+    "#ececec"
+   ],
+   "whatMakesItDistinct": "Still-life photographer using a Baskerville Old Face serif + Courier monospace pairing on a purple-tinted charcoal #201f28 with lavender-grey text #868496.",
+   "layoutNotes": "Compact 15 KB page; text menu + imagery."
+  },
+  {
+   "name": "Patricia Faure",
+   "url": "https://patriciafaure.com",
+   "source": "awwwards",
+   "fonts": {
+    "display": "Druk Condensed",
+    "body": "Special Elite (typewriter)",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#090909",
+    "#f9f9f9",
+    "#f50507",
+    "#ffd500",
+    "#e5e5e5",
+    "#494949",
+    "#feb8a8"
+   ],
+   "whatMakesItDistinct": "Photographer + print shop: Druk-style ultra-condensed caps headlines with a typewriter face (Special Elite is free on Google) and red/yellow accents.",
+   "layoutNotes": "Nav: New arrival, Photographies, Collections, Backstage, Book, Posters, Gifts, About. Collections named by theme (French Riviera, Sporting life, On the road, Poolside & seaside, Monochrome...). E-commerce-flavoured portfolio."
+  },
+  {
+   "name": "Production Portugal",
+   "url": "https://productionportugal.com",
+   "source": "awwwards",
+   "fonts": {
+    "display": "PP Eiko Italic",
+    "body": "Neue Haas Grotesk Display Pro",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#ff0080",
+    "#2e2e2e",
+    "#fafafa",
+    "#e5e5e5",
+    "#3ffbbf",
+    "#ff1972"
+   ],
+   "whatMakesItDistinct": "Site of the Day (18 Nov 2026). Film-production company site with hot-pink base #ff0080 + mint #3ffbbf and an italic display serif against neo-grotesque; Webflow.",
+   "layoutNotes": "Section background colour switches via --base-bg variable per block."
+  },
+  {
+   "name": "TERAKAWA Photo Office",
+   "url": "https://www.terakawaoffice.com/en/",
+   "source": "awwwards",
+   "fonts": {
+    "display": "EB Garamond",
+    "body": "Inter",
+    "other": [
+     "Noto Serif JP"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#fbfaf7",
+    "#141414",
+    "#3a3a3a",
+    "#6b6b6b",
+    "#f5f2ea",
+    "#7e6538",
+    "#c4b18a"
+   ],
+   "whatMakesItDistinct": "Architectural photographer who sells like a service: Google-fonts-only stack (EB Garamond / Inter / Noto Serif JP) with named tokens --ink, --paper, --accent #7e6538 (bronze). Language picker with 12 languages and downloadable folio PDF.",
+   "layoutNotes": "Nav: Works, Services, Pricing, About, Contact + Folio PDF + language. Sections: hero 'Architecture, as it truly is.', value statement, three reasons to work with us, detail, team, published rates, FAQ. Three.js/WebGL used."
+  },
+  {
+   "name": "Josué Pichot",
+   "url": "https://jozue.fr",
+   "source": "awwwards",
+   "fonts": {
+    "display": "Neue Haas Grotesk Display",
+    "body": "Neue Haas Grotesk Display",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#111319",
+    "#dcdcd9",
+    "#f73326",
+    "#f3f2f0",
+    "#2e2f37"
+   ],
+   "whatMakesItDistinct": "Honorable Mention. Art director + photographer; ink-navy #111319 with a single signal red #f73326 used for pills/hints; headline roles are split into separate spans (per-word animation).",
+   "layoutNotes": "Nav: About, Works, Contact, EN/FR. Hero: role line (art director + photographer, creative direction, product/brand design), 'selected works' count, 'let's talk', awards & archives, few words, partners."
+  },
+  {
+   "name": "Ondo Collective",
+   "url": "https://ondocollective.jp",
+   "source": "awwwards",
+   "fonts": {
+    "display": "Shippori Mincho (Google) + Ondo (custom)",
+    "body": "Poppins / Gen Interface JP",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#003c26",
+    "#002c1c",
+    "#f3e5de",
+    "#d5cac4",
+    "#c9d2c8",
+    "#c9ae82"
+   ],
+   "whatMakesItDistinct": "Honorable Mention. Deep forest-green #003c26 with pink-beige paper #f3e5de and brass #c9ae82; Japanese mincho serif display.",
+   "layoutNotes": "Filter UI (--color-filter-black overlay), bilingual."
+  },
+  {
+   "name": "HOLMCHROME",
+   "url": "https://holmchrome.byholm.co",
+   "source": "awwwards",
+   "fonts": {
+    "display": "Helvetica Neue / Arial Black (stack)",
+    "body": "Helvetica Neue stack",
+    "other": [
+     "monospace for meta"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#191919",
+    "#eceae4",
+    "#f2f2ef",
+    "#141414",
+    "#0a0a0a"
+   ],
+   "whatMakesItDistinct": "Honorable Mention. 4 KB HTML single-page portrait site; WebGL carries the image treatment, type is system Helvetica.",
+   "layoutNotes": "Single h1 wordmark; everything else canvas-driven."
+  },
+  {
+   "name": "KINORIA",
+   "url": "https://kinoria.studio",
+   "source": "awwwards",
+   "fonts": {
+    "display": "Archivo",
+    "body": "Archivo",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#f2ede4",
+    "#e8e2d6",
+    "#ffcdac",
+    "#5ad060",
+    "#cfc7bc",
+    "#050505"
+   ],
+   "whatMakesItDistinct": "Honorable Mention. Film-studio site in a single free Google family (Archivo) on warm paper #f2ede4 with peach #ffcdac and green #5ad060 accents; Three.js.",
+   "layoutNotes": "Canvas-heavy; no semantic headings in HTML."
+  },
+  {
+   "name": "Diane Desclaux",
+   "url": "https://dianedesclaux.com",
+   "source": "awwwards",
+   "fonts": {
+    "display": "FT System",
+    "body": "FT System",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#ffffff",
+    "#00ff84",
+    "#fafafa"
+   ],
+   "whatMakesItDistinct": "Black/white with one neon green #00ff84; single type family; Tailwind v4 tokens (--color-ink and alpha steps ink-80/ink-30).",
+   "layoutNotes": "Minimal text, image-first."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "curated portfolio (series or categories)",
+   "about/bio with portrait",
+   "contact/booking route with email",
+   "lightbox or full-screen viewer",
+   "clients/publications list"
+  ],
+  "niceToHave": [
+   "pricing or packages (commercial/wedding)",
+   "print shop / books",
+   "journal / studio feed",
+   "film reel",
+   "representation/agency link",
+   "language switch",
+   "folio PDF download",
+   "FAQ",
+   "awards"
+  ],
+  "typicalOrder": [
+   "minimal nav (name left, 3-5 links right)",
+   "hero image / slideshow / series grid",
+   "selected series",
+   "about snippet",
+   "clients",
+   "contact"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "name-wordmark-image-wall",
+   "name": "Wordmark + immediate image wall",
+   "description": "No hero copy: photographer's name (h1) small top-left, 3-5 nav links top-right, then edge-to-edge images (grid of series covers or a single fullscreen slideshow) that fill the viewport. Clicking opens series.",
+   "seenOn": [
+    "Nadav Kander",
+    "HOLMCHROME",
+    "Alec Soth"
+   ]
+  },
+  {
+   "id": "series-over-genre-nav",
+   "name": "Series/subject navigation instead of genres",
+   "description": "Primary nav lists projects ('Works in Series', 'Projects') or subjects (People / Places / Things) not commercial categories. Archive depth shown via Essays, Monographs, Exhibitions.",
+   "seenOn": [
+    "Nadav Kander",
+    "Alec Soth",
+    "Peter McKinnon"
+   ]
+  },
+  {
+   "id": "per-project-colour-vars",
+   "name": "Per-project colour theming",
+   "description": "Each project/series sets --page-bg / --link-color (or feature-background-color) on its page wrapper from the CMS; chrome stays neutral. Cheap to build and makes each series feel curated.",
+   "seenOn": [
+    "Alec Soth"
+   ]
+  },
+  {
+   "id": "sticky-services-sales-page",
+   "name": "Services-led single page for commercial photographers",
+   "description": "Hero statement -> reasons to hire (3) -> process/team -> published rates -> FAQ -> contact. Folio PDF download and language switch in nav. Treats photography as a professional service.",
+   "seenOn": [
+    "TERAKAWA Photo Office"
+   ]
+  },
+  {
+   "id": "typographic-name-split-hero",
+   "name": "Split-span role headline",
+   "description": "Hero is a large line of role words (art director + photographer) rendered as separate spans so they can be animated or staggered; small selected-works counter next to it. Fallback for reduced motion = plain static text.",
+   "seenOn": [
+    "Josué Pichot"
+   ]
+  },
+  {
+   "id": "shoppable-collections",
+   "name": "Collections + shop hybrid",
+   "description": "Nav pairs Photographies/Collections with Posters, Gifts, Book; collection tiles named by theme with a price on hover. Good where prints are the revenue.",
+   "seenOn": [
+    "Patricia Faure"
+   ]
+  },
+  {
+   "id": "grey-scale-ui",
+   "name": "Grey-scale-only UI",
+   "description": "UI uses only greys (#e6e6e6 / #c0c0c0 / #d9d9d9) so no colour competes with photographs; one weight of a neo-grotesque.",
+   "seenOn": [
+    "Nadav Kander"
+   ]
+  },
+  {
+   "id": "section-bg-switch",
+   "name": "Section background colour switching",
+   "description": "Each section sets --base-bg; page background tweens as sections scroll into view (hot pink to charcoal). Works for film/production brands, risky for stills.",
+   "seenOn": [
+    "Production Portugal"
+   ]
+  },
+  {
+   "id": "full-bleed-viewer-lightbox",
+   "name": "Full-viewport lightbox with keyboard nav",
+   "description": "Image opens in fixed black overlay, arrow keys/swipe to move, caption + counter bottom, Esc closes; images preloaded via srcset sized to viewport.",
+   "seenOn": [
+    "common across the niche (pattern; not verified per site)"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Garamond Premier Pro Display",
+    "body": "Univers",
+    "site": "Magnum Photos"
+   },
+   {
+    "display": "Univers Next",
+    "body": "Univers Next",
+    "site": "Nadav Kander"
+   },
+   {
+    "display": "Helvetica Neue",
+    "body": "Helvetica Neue",
+    "site": "Alec Soth"
+   },
+   {
+    "display": "Pathway Gothic One",
+    "body": "Sofia Pro",
+    "site": "Chris Burkard"
+   },
+   {
+    "display": "Volkhov",
+    "body": "Helvetica Neue",
+    "site": "Peter McKinnon"
+   },
+   {
+    "display": "Cormorant Garamond",
+    "body": "Helvetica Neue / Cabin",
+    "site": "Sally Mann"
+   },
+   {
+    "display": "Linotype Didot Headline",
+    "body": "Work Sans",
+    "site": "Stephen Wilkes"
+   },
+   {
+    "display": "Baskerville Old Face",
+    "body": "Courier",
+    "site": "Guido Mocafico"
+   },
+   {
+    "display": "Druk Condensed",
+    "body": "Special Elite",
+    "site": "Patricia Faure"
+   },
+   {
+    "display": "PP Eiko Italic",
+    "body": "Neue Haas Grotesk Display Pro",
+    "site": "Production Portugal"
+   },
+   {
+    "display": "EB Garamond",
+    "body": "Inter",
+    "site": "TERAKAWA Photo Office"
+   },
+   {
+    "display": "Neue Haas Grotesk Display",
+    "body": "same",
+    "site": "Josué Pichot"
+   },
+   {
+    "display": "Archivo",
+    "body": "Archivo",
+    "site": "KINORIA"
+   }
+  ],
+  "trends": [
+   "Neo-grotesque only (Helvetica/Univers/Neue Haas) is the dominant register for serious photographers; type stays small and neutral",
+   "Where there is a display voice it is either a high-contrast serif (Didot, Garamond, Cormorant) or an ultra-condensed grotesque (Druk, Pathway Gothic)",
+   "Serif italic display against neo-grotesque is the 2025-26 film/production trend (PP Eiko Italic)",
+   "Typewriter/mono details for captions and metadata (Courier, Special Elite)",
+   "Lots of builder defaults (Squarespace, Webflow, WordPress) - typography is often a default stack, so a considered pairing stands out"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Inter Tight",
+    "body": "Inter",
+    "source": "google",
+    "why": "Free stand-in for Helvetica/Univers/Neue Haas Grotesk single-family sites; use weight and size for hierarchy.",
+    "personality": [
+     "neutral",
+     "gallery",
+     "editorial"
+    ]
+   },
+   {
+    "display": "EB Garamond",
+    "body": "Inter",
+    "source": "google",
+    "why": "Verified combination on TERAKAWA; classic serif titles with a clean UI sans.",
+    "personality": [
+     "fine-art",
+     "architectural",
+     "refined"
+    ]
+   },
+   {
+    "display": "Anton",
+    "body": "Work Sans",
+    "source": "google",
+    "why": "Free stand-in for Druk / Pathway Gothic condensed caps over a neutral sans (Work Sans verified on Wilkes).",
+    "personality": [
+     "adventure",
+     "commercial",
+     "bold"
+    ]
+   },
+   {
+    "display": "Instrument Serif",
+    "body": "Inter",
+    "source": "google",
+    "why": "Free route to the serif-italic display + neo-grotesque film trend.",
+    "personality": [
+     "film",
+     "cinematic",
+     "modern-editorial"
+    ]
+   },
+   {
+    "display": "Cormorant Garamond",
+    "body": "Space Mono",
+    "source": "google",
+    "why": "Verified Cormorant (Sally Mann) + mono caption layer (Courier-like).",
+    "personality": [
+     "fine-art",
+     "analogue",
+     "archival"
+    ]
+   },
+   {
+    "display": "Archivo",
+    "body": "Archivo",
+    "source": "google",
+    "why": "Verified single-family use on KINORIA; width axis gives Archivo Narrow/Expanded variety.",
+    "personality": [
+     "studio",
+     "versatile"
+    ]
+   }
+  ],
+  "avoid": [
+   "Script/handwritten signature fonts as logo for serious editorial/commercial work",
+   "Decorative display faces competing with the images",
+   "Large body text: type is secondary to the photographs"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Nadav Kander",
+    "colors": [
+     "#e6e6e6",
+     "#d9d9d9",
+     "#c0c0c0"
+    ],
+    "mood": "grey archive"
+   },
+   {
+    "site": "Alec Soth",
+    "colors": [
+     "#ffffff",
+     "#efa537",
+     "#f4c3cb",
+     "#4f4940"
+    ],
+    "mood": "white chrome + per-series colour"
+   },
+   {
+    "site": "Chris Burkard",
+    "colors": [
+     "#242629",
+     "#3b3d42",
+     "#6e7d82"
+    ],
+    "mood": "dark blue-grey adventure"
+   },
+   {
+    "site": "TERAKAWA Photo Office",
+    "colors": [
+     "#fbfaf7",
+     "#141414",
+     "#7e6538"
+    ],
+    "mood": "paper, ink, bronze"
+   },
+   {
+    "site": "Josué Pichot",
+    "colors": [
+     "#111319",
+     "#dcdcd9",
+     "#f73326"
+    ],
+    "mood": "ink + signal red"
+   },
+   {
+    "site": "Ondo Collective",
+    "colors": [
+     "#003c26",
+     "#f3e5de",
+     "#c9ae82"
+    ],
+    "mood": "forest + blush paper"
+   },
+   {
+    "site": "KINORIA",
+    "colors": [
+     "#f2ede4",
+     "#ffcdac",
+     "#5ad060"
+    ],
+    "mood": "warm paper film studio"
+   },
+   {
+    "site": "Production Portugal",
+    "colors": [
+     "#ff0080",
+     "#2e2e2e",
+     "#3ffbbf"
+    ],
+    "mood": "bold production brand"
+   }
+  ],
+  "principles": [
+   "The photographs are the colour: use a neutral ramp (white, 2-3 greys, near-black) for the UI",
+   "If one accent exists it is a signal red/neon used for 1-2 elements (pill, link hover, counter)",
+   "Pick dark (#0a0a0a-#242629) for cinematic/atmospheric work; warm paper (#fbfaf7/#f2ede4) for fine-art/architecture/lifestyle",
+   "Name tokens semantically (--ink, --paper, --accent) as TERAKAWA does for easy theme swaps"
+  ],
+  "avoid": [
+   "Coloured backgrounds that clash with image grading",
+   "Gradients behind images",
+   "More than one accent"
+  ]
+ },
+ "imagery": [
+  "Series-driven sequencing with consistent grading; first image of each series chosen as cover",
+  "Mix of orientations handled via CSS grid with preserved aspect ratios - never crop faces/architecture awkwardly",
+  "Large (1600-2400px) JPG/AVIF with srcset; blur/colour placeholders while loading",
+  "Behind-the-scenes and process stills only as secondary content",
+  "Video: muted looping reel preview, full reel opens in overlay",
+  "Caption data: client, year, location in small mono/grotesk"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "Fade/translate image reveals on scroll; clip-path reveal for series covers",
+   "Fullscreen slideshow with slow crossfade or Ken Burns for hero",
+   "Lightbox slide transitions",
+   "Cursor-follow 'view' label or custom cursor on grid (common Awwwards trope, optional)",
+   "WebGL/Three.js image distortion/ripple (HOLMCHROME, KINORIA, TERAKAWA) - gimmick unless the site is itself the showpiece; must degrade to plain images",
+   "Gimmick: horizontal-scroll-jacked galleries and heavy preloaders hurt usability and LCP"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "spare",
+   "confident",
+   "professional",
+   "personal"
+  ],
+  "patterns": [
+   "Name + role in one line (Role + Role + Role)",
+   "Short value statements in first person for commercial work ('Architecture, as it truly is.' style: noun phrase + qualifier)",
+   "Series descriptions: 1-2 sentences, place, year, medium",
+   "Pricing/FAQ in plain language for service-led photographers"
+  ],
+  "avoid": [
+   "'Capturing moments that last a lifetime' wedding clichés",
+   "Passion/journey bios",
+   "Keyword-stuffed headings"
+  ]
+ },
+ "components": [
+  "Series grid with hover title",
+  "Full-viewport lightbox / viewer with keyboard + swipe",
+  "Category or subject filter",
+  "Client logos / publication list",
+  "Booking/enquiry form (date, type, location, budget)",
+  "Pricing table / packages (service-led)",
+  "Language picker",
+  "Folio PDF download",
+  "Print shop product tile",
+  "Contact block with representation (agency link)"
+ ],
+ "cliches": [
+  "Centered serif logo with a hero slideshow and 'Capturing life's moments' tagline",
+  "Masonry grid of unrelated stock-looking images with a heavy dark overlay",
+  "Glassmorphism cards over photos",
+  "Testimonials carousel + packages in three cards, gold accent",
+  "Autoplaying audio or heavy preloader percent counters"
+ ],
+ "conversion": [
+  "Visible, short route to booking/enquiry (email or form) on every page",
+  "Clear specialties and typical clients so buyers self-qualify",
+  "Published rates or package starting price (TERAKAWA-style) reduces back-and-forth",
+  "Downloadable folio / deck",
+  "Representation contact for art directors"
+ ],
+ "sources": [
+  "https://www.magnumphotos.com",
+  "https://www.nadavkander.com",
+  "https://www.alecsoth.com",
+  "https://www.chrisburkard.com",
+  "https://www.petermckinnon.com",
+  "https://www.sallymann.com",
+  "https://www.stephenwilkes.com",
+  "https://www.guidomocafico.com",
+  "https://patriciafaure.com",
+  "https://productionportugal.com",
+  "https://www.terakawaoffice.com/en/",
+  "https://jozue.fr",
+  "https://ondocollective.jp",
+  "https://holmchrome.byholm.co",
+  "https://kinoria.studio",
+  "https://dianedesclaux.com",
+  "https://www.awwwards.com/websites/photography/"
+ ]
+}

@@ -1,0 +1,495 @@
+{
+  "category": "technology",
+  "sourcePage": "https://webflow.com/templates/category/technology-websites",
+  "sourceNote": "Category page is client-rendered (no template list in HTML, WebFetch fails with header overflow); templates were found via WebSearch on webflow.com/templates/html/* and preview URLs read from each template page. All 5 are listed in technology-websites. Values read from each preview's shared Webflow CSS on cdn.prod.website-files.com. Shares are rough visual estimates from CSS/markup, not measured.",
+  "templates": [
+    {
+      "name": "Hardware",
+      "templateUrl": "https://webflow.com/templates/html/hardware-website-template",
+      "previewUrl": "https://hardware-technology-consulting-template.webflow.io",
+      "mood": "industrial, spec-sheet, quiet, engineered",
+      "theme": "dark",
+      "typography": {
+        "families": [
+          { "family": "BDO Grotesk", "source": "custom", "role": "display", "weights": ["variable, font-variation-settings wght 350 (headings and body), 375 (small)"] },
+          { "family": "DM Mono", "source": "google", "role": "mono", "weights": [500] }
+        ],
+        "roles": {
+          "h1": { "family": "BDO Grotesk", "size": "base 15px x 1.26^5 = ~60px (calc chain: --type-h1-size = h2 x scale-factor)", "weight": "wght 350 via font-variation-settings (font-weight:700 declared but overridden)", "lineHeight": "1.2em", "tracking": "0", "case": "none", "style": "normal" },
+          "h2": { "family": "BDO Grotesk", "size": "~47.6px (15 x 1.26^4); the hero <h1> actually uses class heading---h2", "weight": "wght 350", "lineHeight": "1.25em", "tracking": "0", "case": "none" },
+          "h3": { "family": "BDO Grotesk", "size": "~37.8px", "weight": "wght 350", "lineHeight": "1.3em", "tracking": "0", "notes": "used for full-paragraph testimonial quote, width 8 of 12 cols" },
+          "h5": { "family": "BDO Grotesk", "size": "~23.8px", "weight": "wght 350", "lineHeight": "1.35em", "notes": "used as 'long-text' statement paragraphs, width 5 cols" },
+          "eyebrow": { "family": "DM Mono", "size": "small = 15/1.26 = ~11.9px", "weight": 500, "lineHeight": "1.5em", "case": "upper", "notes": "class badge-text; preceded by an 8px white square 'dot'; .large variant = 15px, lh 1.3em" },
+          "body": { "family": "BDO Grotesk", "size": "15px", "weight": "wght 350", "lineHeight": "1.5em" },
+          "bodyLarge": { "family": "BDO Grotesk", "size": "~18.9px (lead = 15 x 1.26)", "weight": "wght 350", "lineHeight": "1.5em" },
+          "button": { "notes": "96px tall x min 240px wide blurred glass tiles, radius 4px, label top-left / arrow bottom-right (justify space-between, align flex-end)" },
+          "caption": { "family": "DM Mono", "size": "15px", "case": "upper", "notes": "image captions in a blurred #00000080 box, 3 cols wide, pinned bottom-left of image" },
+          "bigNumber": { "family": "DM Mono", "notes": "process/accordion numbers '01','02' are mono badge text at opacity .5, not big display numerals" }
+        },
+        "scaleRatio": "strict modular scale 1.26 (1.19 on tablet/mobile), base 15px (14px mobile); hero h ~3.2x body, max h1 4x",
+        "headlines": [
+          { "where": "hero", "words": 7, "lines": 2, "case": "sentence", "emphasis": "none; one weight, one colour; mono uppercase badge above it", "example": "Precise traceability across..." },
+          { "where": "section", "words": 1, "lines": 1, "case": "title (single word)", "emphasis": "none; one-word section titles ('Features', 'Customers') with mono spec tags beside them", "example": "Features" },
+          { "where": "section", "words": 2, "lines": 1, "case": "product name", "emphasis": "none", "example": "The CPX-9" },
+          { "where": "cta", "words": 3, "lines": 1, "case": "sentence with full stop", "emphasis": "none", "example": "Join the club." },
+          { "where": "section", "words": 20, "lines": 3, "case": "sentence", "emphasis": "none; h5-size paragraph used as the section 'headline'", "example": "We make design specifications..." }
+        ],
+        "hierarchyDevices": [
+          "light weight (wght 350) at every level: hierarchy is size only, along a strict 1.26 modular scale computed with calc()",
+          "two-family system: grotesk for statements, DM Mono uppercase for every label, tag, number, caption",
+          "grid-span as hierarchy: headings sized by column width (5-col, 6-col, 8-col) rather than max-width in ch",
+          "one-word section titles paired with a row of mono spec tags ('256-bit encrypted', '7 nanometer')",
+          "opacity .5 for secondary items (numbers, muted labels, hover-able big links) instead of a grey colour",
+          "8px square dots as registration marks at corners of panels and before titles"
+        ],
+        "notes": "No italics anywhere; full stop used on CTA. Body and heading share one variable font, separated purely by size."
+      },
+      "color": {
+        "tokens": [
+          { "hex": "#000000", "role": "bg", "share": "~80%" },
+          { "hex": "#ffffff", "role": "text", "share": "~12%" },
+          { "hex": "#ffffff80", "role": "muted", "share": "~3%" },
+          { "hex": "#ffffff40", "role": "border (hairlines, input borders)", "share": "~1%" },
+          { "hex": "#ffffff26", "role": "surface (glass buttons, blur 24px)", "share": "~2%" },
+          { "hex": "#0f5bff", "role": "accent (brand blue)", "share": "<1%" },
+          { "hex": "#555555 -> #868685", "role": "CTA band gradient (90deg)", "share": "~3%" }
+        ],
+        "hueCount": 1,
+        "accentUsage": "Blue #0f5bff only on one button variant (bg-brand), and as thin gradient lines (timeline/progress lines fading transparent->blue->transparent). Effectively monochrome.",
+        "sectionBackgrounds": "all black; sections separated by 1px #ffffff40 border-top; one grey-gradient CTA band ('grid-bg')",
+        "imageryRole": "full-bleed photography/video carries all colour; hero is 100svh image with a 50vw blurred dark panel (#0000001a + blur) holding the text bottom-left; wide 16:9 product section with top/bottom black scrim",
+        "notes": "Glass is used functionally (buttons, captions sit on photos), not decoratively."
+      },
+      "layout": {
+        "sections": [
+          "nav: sticky transparent bar, 68px tall, links left-aligned after logo with 24px gaps",
+          "hero: 100svh (max 1000px) full-bleed media; left 50vw frosted column, content justified to the bottom: dot + mono badge, then 2-line h1 at h2 size, then 96px-tall tile buttons",
+          "statement: h5-size paragraph 5 cols wide + mono label",
+          "prototype: paragraph + 01/02 mono numbers + captioned full-width image (caption box bottom-left)",
+          "wide product section: 16:9 image, product name h2 left + mono subtitle 4 cols right, mono feature tags along bottom",
+          "features: border-top, 'Features' one-word title left, 8 mono spec tags",
+          "testimonial: 8-col h3 quote, asymmetric padding (48 top / 192 bottom)",
+          "customers: border-top, list rows: mono company + muted mono sector + h5 summary 5 cols",
+          "CTA: grey gradient band, 'Join the club.'",
+          "footer: 4 link columns, details row with dots"
+        ],
+        "grid": "12-col, 24px gap, 36px window gutter, column widths computed in CSS vars (grid-N-column = calc from 100vw); full-bleed",
+        "radius": "4px (buttons); everything else 0",
+        "borders": "1px #ffffff40 border-top between sections; title-top sections start with a rule",
+        "spacing": "section base 96px; variants 48px (0.5x) / 192px (2x); deliberately asymmetric (48 top, 192 bottom) on many sections; mobile base 72px",
+        "cards": "none; content sits in rows separated by rules",
+        "nav": "transparent sticky, no pill, no background",
+        "footer": "black, 4 columns (Product/Company/Information/Contact), gap 6x24px between rows",
+        "imagery": "large industrial photography, full-bleed or full-width, captions overlaid in mono"
+      },
+      "distinctive": [
+        "Hero <h1> styled one step down (h2 size) and the heading font run at variable weight 350: confident by being quiet",
+        "Asymmetric section padding (0.5x top, 2x bottom) so sections feel like pages in a spec document",
+        "96px-tall rectangular buttons with label and arrow in opposite corners, like UI tiles",
+        "Mono uppercase spec tags as the main decorative element; no icons-in-circles",
+        "8px square 'registration dots' at panel corners",
+        "Everything sized in column spans computed from the 12-col grid"
+      ],
+      "templateyBits": [
+        "Generic 'Join the club.' CTA band with grey gradient",
+        "Footer is a standard 4-column link list"
+      ]
+    },
+    {
+      "name": "Nexon",
+      "templateUrl": "https://webflow.com/templates/html/nexon-website-template",
+      "previewUrl": "https://nexon-template.webflow.io/home-v2",
+      "mood": "developer-platform, dark, orange signal, dense",
+      "theme": "dark",
+      "typography": {
+        "families": [
+          { "family": "Syne", "source": "google", "role": "display", "weights": [700, 800] },
+          { "family": "DM Sans", "source": "google", "role": "body", "weights": [400, 500, 700] },
+          { "family": "DM Mono", "source": "google", "role": "mono", "weights": [400] },
+          { "family": "Material Symbols", "source": "google", "role": "accent", "weights": [400] }
+        ],
+        "roles": {
+          "h1": { "family": "Syne", "size": "3rem (48px); 2.5rem <=991px", "weight": 800, "lineHeight": "100%", "tracking": "normal", "case": "none" },
+          "h2": { "family": "Syne", "size": "2.5rem", "weight": 800, "lineHeight": "100%" },
+          "h3": { "family": "Syne", "size": "1.75rem", "weight": 700, "lineHeight": "128%" },
+          "h4": { "family": "Syne", "size": "1.25rem", "weight": 700, "lineHeight": "128%" },
+          "eyebrow": { "family": "DM Sans", "size": ".75rem", "lineHeight": "100%", "case": "upper", "notes": "small-tag: 1px solid #e65100 outline box, radius 4px, padding .4rem .5rem .25rem, text #e65100; muted variant grey border #212121 / text #757575" },
+          "body": { "family": "DM Sans", "size": "1rem", "weight": 400, "lineHeight": "144%", "color": "#eeeeee" },
+          "bodyLarge": { "family": "DM Sans", "size": "1.25rem", "lineHeight": "144%" },
+          "caption": { "family": "DM Sans", "size": ".875rem", "case": "upper", "notes": "text-size-small + allcaps + accent for live metric deltas ('up 12% vs last hour')" },
+          "button": { "family": "DM Sans", "notes": "min 10rem x 3rem, radius .75rem, solid #e65100 fill or glass (#0000001a + blur 20px, border #212121)" },
+          "bigNumber": { "family": "Syne", "size": "8rem (5rem mobile)", "weight": 800, "lineHeight": "100%", "notes": "'01/02/03' at opacity .05 as watermark behind feature cards; stats use h2 (2.5rem 800) with the unit ('%') in accent colour" },
+          "code": { "family": "DM Mono", "notes": "declared --font-family--code" }
+        },
+        "scaleRatio": "h1/body 3x; watermark numerals 8x",
+        "headlines": [
+          { "where": "hero", "words": 4, "lines": 1, "case": "title, two short sentences with full stops", "emphasis": "none in V2 hero; rhythm from two parallel 2-word sentences", "example": "Ship Faster. Scale Further." },
+          { "where": "section", "words": 3, "lines": 1, "case": "sentence", "emphasis": "last word in accent colour #e65100 (colour, same weight/font, never italic)", "example": "Advanced platform capabilities." },
+          { "where": "section", "words": 8, "lines": 2, "case": "sentence", "emphasis": "second sentence in accent colour", "example": "One push to main." },
+          { "where": "section", "words": 6, "lines": 1, "case": "sentence with full stop", "emphasis": "none", "example": "The tools engineers reach..." }
+        ],
+        "hierarchyDevices": [
+          "weight 800 on a wide, quirky display face (Syne) vs plain DM Sans body: the face itself is the voice",
+          "colour split: second clause/sentence in orange instead of italic",
+          "outlined orange uppercase micro-tags above every section heading",
+          "huge 5%-opacity Syne numerals as background watermarks",
+          "live-data fragments in the hero (metric values as h3 + accent allcaps delta) make the hero read like a dashboard",
+          "unit-in-accent trick on stats: '99.9' white + '%' orange"
+        ],
+        "notes": "Headings are small (48px) relative to typical SaaS; drama comes from weight 800 + line-height 1.0."
+      },
+      "color": {
+        "tokens": [
+          { "hex": "#050505", "role": "bg", "share": "~75%" },
+          { "hex": "#111111", "role": "surface (secondary bg)", "share": "~8%" },
+          { "hex": "#0000001a", "role": "glass card / nav bg with blur 20-40px", "share": "~5%" },
+          { "hex": "#eeeeee", "role": "text", "share": "~6%" },
+          { "hex": "#9e9e9e", "role": "muted (text secondary)", "share": "~2%" },
+          { "hex": "#757575", "role": "tertiary text", "share": "~1%" },
+          { "hex": "#212121", "role": "border (tertiary, most hairlines)", "share": "~1%" },
+          { "hex": "#e65100", "role": "accent (brand orange)", "share": "~3%" },
+          { "hex": "#f85b06", "role": "accent hover", "share": "<1%" }
+        ],
+        "hueCount": 1,
+        "accentUsage": "Orange on: tag outlines + text, buttons, icon glyphs, one clause per heading, units in stats, footer links. Used as a signal colour in many small places rather than one big block.",
+        "sectionBackgrounds": "all near-black; sections separated by 1px #212121 top/bottom borders; logo band has solid bg + borders",
+        "imageryRole": "no photography on V2 home; UI cards, icons and glass panels carry the page",
+        "notes": "Neutrals are a full Material grey ramp (#fafafa..#212121)."
+      },
+      "layout": {
+        "sections": [
+          "nav: floating fixed bar inset 1.25rem/1.75rem, radius 1.25rem, glass (#0000001a + blur 40px) with 1px #212121 border",
+          "hero: left-aligned stack (gap 2rem), padding-top 12rem; orange outline tag + 1-line h1 + live metric widgets (2.4M, 24ms)",
+          "stats strip: 4 cells, centered text, separated by 1px vertical rules (border-right), no padding section",
+          "features: tag + h2 with accent word; 3 cards with giant 5%-opacity numerals",
+          "logos band bordered top/bottom",
+          "products: 3 product cards with icon + muted tag + h4",
+          "workflow: centered heading, 4 steps with ghost numerals",
+          "solutions: tag + h2, cards with icon in 40px bordered glass square",
+          "CTA small: heading with accent clause",
+          "footer: border-top, link columns in orange, 2-col info grid"
+        ],
+        "grid": "max-width 1440px full, content containers 36/40/50rem; padding-global 2.5rem",
+        "radius": "tags 4px, buttons 12px, cards 18-20px, nav 20px",
+        "borders": "1px #212121 hairlines everywhere: section edges, stats dividers, card outlines",
+        "spacing": "section 8rem default, hero top 12rem, small 4rem/2.5rem; gaps 20/32/40px",
+        "cards": "glass: 1px #212121 border, #0000001a bg, blur 20px, inset shadow 0 4px 4px #0003, radius 1.25rem, padding 20px",
+        "nav": "floating glass pill-ish rectangle, not full-width",
+        "footer": "border-top; orange links; 2-column info grid",
+        "imagery": "icons (Material Symbols) in bordered squares; no stock photos"
+      },
+      "distinctive": [
+        "Syne at 800 as display face: wide, idiosyncratic letterforms give character without any italic",
+        "Outlined orange uppercase tags instead of pill eyebrows",
+        "Hero contains real-looking telemetry (values + 'up 12% vs last hour') rather than a dashboard screenshot",
+        "Ghost numerals at 5% opacity, 128px",
+        "Stats as a bordered 4-cell strip with the unit coloured"
+      ],
+      "templateyBits": [
+        "Glass cards + floating blurred nav are the standard 2024 dark-SaaS kit",
+        "'Trusted by teams' logo band"
+      ]
+    },
+    {
+      "name": "RadiusAI",
+      "templateUrl": "https://webflow.com/templates/html/radiusai-website-template",
+      "previewUrl": "https://radiusai.webflow.io",
+      "mood": "light, calm, green-tinted AI support",
+      "theme": "mixed",
+      "typography": {
+        "families": [
+          { "family": "Geist", "source": "google", "role": "display", "weights": [400, 500, 600, 700, 800] }
+        ],
+        "roles": {
+          "h1": { "family": "Geist", "size": "2.5rem (2.25 / 2rem smaller breakpoints)", "weight": 600, "lineHeight": "1.2em", "tracking": "-.08rem", "case": "none" },
+          "h2": { "family": "Geist", "size": "2.5rem", "weight": 600, "lineHeight": "1.2em", "tracking": "-.05rem" },
+          "h3": { "family": "Geist", "size": "2.5rem", "weight": 500, "lineHeight": "1.3em", "tracking": "0" },
+          "h5": { "family": "Geist", "size": "1.5rem", "weight": 500, "lineHeight": "1em" },
+          "eyebrow": { "family": "Geist", "notes": "class .title: pill (radius 999rem) with 1px #0000001a border, padding .3-.5rem; plain sentence-case text e.g. 'Impact at scale', 'Core Features'" },
+          "body": { "family": "Geist", "size": "1rem", "weight": 400, "lineHeight": "1.3em", "tracking": "-.01rem" },
+          "bodyLarge": { "family": "Geist", "size": "1.25rem", "weight": 500, "lineHeight": "1.5em", "tracking": "-.01em" },
+          "caption": { "family": "Geist", "size": ".75rem / .625rem / .5rem (mini/tiny/micro)", "weight": 400, "tracking": ".03em / .04em / .05em (tracking opens as size drops)" },
+          "button": { "notes": "pill (999rem), 1px #0000001a border; brand variant: #7fee64 bg, black text, square black 1.3rem icon box with arrow, padding .5rem 1rem" },
+          "bigNumber": { "family": "Geist", "notes": "stats ('150M+') set inside 12.5rem image-filled circles, white text" },
+          "footerWordmark": { "family": "Geist", "size": "12vw (14vw mobile)", "weight": 600, "lineHeight": "1em", "case": "upper", "notes": "white-to-transparent gradient clipped text over background video" }
+        },
+        "scaleRatio": "h1/body only 2.5x; footer wordmark ~12vw is the only giant type",
+        "headlines": [
+          { "where": "hero", "words": 5, "lines": 1, "case": "title-ish (product name + noun)", "emphasis": "none", "example": "Radius ai Agents for..." },
+          { "where": "section", "words": 4, "lines": 1, "case": "sentence with full stop", "emphasis": "none", "example": "The AI engineering workforce." },
+          { "where": "section", "words": 7, "lines": 2, "case": "sentence", "emphasis": "none", "example": "Self-improving support agents..." },
+          { "where": "section", "words": 2, "lines": 1, "case": "title", "emphasis": "none", "example": "Connect Anything" }
+        ],
+        "hierarchyDevices": [
+          "every heading is plain single-style Geist 600 with negative tracking (-.08rem h1, -.05rem h2); no mixed styles at all",
+          "tracking scale that inverts with size: big text tight (-0.06em ultra), small text open (+.05em micro)",
+          "bordered pill label above each h2 with a short sentence-case phrase",
+          "the hero headline is deliberately modest (40px); the biggest type on the page is the 12vw footer wordmark",
+          "content type ramp with named steps (big 1.5rem/600, huge 1.875rem/600, massive 2.125rem/700, powerful 2.5rem/700, ultra 3.875rem/800) used for card titles and numbers"
+        ],
+        "notes": "One family, nine weights; hierarchy by size + weight + tracking only."
+      },
+      "color": {
+        "tokens": [
+          { "hex": "#ffffff", "role": "bg", "share": "~60%" },
+          { "hex": "#f5f3f1", "role": "surface (warm off-white cards, bars, pricing)", "share": "~15%" },
+          { "hex": "#000000", "role": "text + dark button + footer bg", "share": "~15%" },
+          { "hex": "#777169", "role": "muted (warm grey)", "share": "~3%" },
+          { "hex": "#0000001a", "role": "border (hairline)", "share": "~1%" },
+          { "hex": "#41b779", "role": "accent green (text highlights, border tint #41b77926)", "share": "~1%" },
+          { "hex": "#7fee64", "role": "brand button fill (lime)", "share": "<1%" }
+        ],
+        "hueCount": 1,
+        "accentUsage": "Green appears only on a couple of text accents, one lime CTA button and a 15%-alpha border tint; the page is essentially black/white/warm-grey.",
+        "sectionBackgrounds": "white with warm #f5f3f1 panels; hero and footer use background video (dark), so the page bookends dark, middle light",
+        "imageryRole": "imagery (videos, textured webp in stat circles) carries most colour; UI is neutral",
+        "notes": "Warm neutrals (#f5f3f1, #777169) instead of cool slate greys are what keep it from looking like default Tailwind."
+      },
+      "layout": {
+        "sections": [
+          "nav: full-width bar, transparent, 1px bottom hairline",
+          "hero: bordered frame (1px left/right/bottom hairlines), 2-col grid with 0 gap; left column content pinned bottom-left (h1 + description + release pill); right column tabbed media 43rem tall, tab menu floating top",
+          "impact: pill label + h2 + 3 stat circles (12.5rem, image-filled)",
+          "features: pill + h2 + cards with title in text-size-giant",
+          "product intro: pill + h2 + 3 feature cards",
+          "statement: centered h2",
+          "core features, reviews, integrations, news: each pill + centered h2",
+          "footer: dark video bg, h2 + buttons, link columns, 12vw uppercase gradient wordmark"
+        ],
+        "grid": "max-width 81rem (84rem large), container side spacing 1.5rem/1rem/.85rem",
+        "radius": "pill (999rem) for labels and buttons; cards use rounded corners",
+        "borders": "1px #0000001a hairlines framing the hero and nav",
+        "spacing": "section spacing large 7.5rem (4.5/4/3.5rem on smaller), medium 5rem",
+        "cards": "warm off-white #f5f3f1 panels, no shadows",
+        "nav": "full-width with bottom hairline, pill buttons",
+        "footer": "dark video background, headline + CTA, columns, giant faded uppercase wordmark",
+        "imagery": "background videos and textured webp images inside circles and cards"
+      },
+      "distinctive": [
+        "Hero text pinned bottom-left of a hairline-framed half, opposite a tall tabbed media panel",
+        "Small, calm 40px h1 with -0.08rem tracking; scale saved for the footer wordmark",
+        "Warm off-white + warm grey neutrals with a single lime button",
+        "Stats inside image-textured circles rather than cards"
+      ],
+      "templateyBits": [
+        "Every section opens with the same bordered pill label + centered h2",
+        "Generic section list (features, reviews, integrations, news)",
+        "Gradient-faded giant footer wordmark is now common"
+      ]
+    },
+    {
+      "name": "Mova",
+      "templateUrl": "https://webflow.com/templates/html/mova-website-template",
+      "previewUrl": "https://mova-template.webflow.io",
+      "mood": "dark teal, technical calm, mono labels",
+      "theme": "dark",
+      "typography": {
+        "families": [
+          { "family": "Geist", "source": "google", "role": "display", "weights": [400, 500, 600] },
+          { "family": "Geist Mono", "source": "google", "role": "mono", "weights": [400] }
+        ],
+        "roles": {
+          "h1": { "family": "Geist", "size": "display 5rem (4.25rem tablet); section h1 style 4rem (3.5rem)", "weight": 500, "lineHeight": "1.1em", "tracking": "-.02em", "case": "none" },
+          "h2": { "family": "Geist", "size": "3rem (2.625rem)", "weight": 500, "lineHeight": "1.2em", "tracking": "-.02em" },
+          "h3": { "family": "Geist", "size": "2.5rem", "weight": 500 },
+          "h4": { "family": "Geist", "size": "2rem", "weight": 500, "lineHeight": "1.3em", "tracking": "-.01em" },
+          "h5": { "family": "Geist", "size": "1.5rem", "weight": 500, "lineHeight": "1.2em", "tracking": "0" },
+          "eyebrow": { "family": "Geist Mono", "size": "1rem", "case": "upper", "notes": "eyebrow_wrap: inline-flex, gap .5rem, preceded by a .375rem square marker in accent #7cdcfa" },
+          "body": { "family": "Geist", "size": "1.125rem (1rem tablet)", "weight": 400, "lineHeight": "1.5em", "color": "#f5f6f6b3 (70% light)" },
+          "bodyLarge": { "family": "Geist", "size": "1.25rem", "weight": 400, "lineHeight": "1.5em" },
+          "nav": { "family": "Geist", "size": ".875rem", "notes": "inside a floating pill nav" },
+          "caption": { "family": "Geist", "size": ".875rem", "case": "upper", "notes": "u-text-style-small is uppercase at 70% opacity colour" },
+          "button": { "family": "Geist", "size": "1.125rem", "weight": 500, "notes": "1px #7fffd1 border, bg #7fffd114 (8% tint), radius .75rem, padding 1rem 1.5rem" },
+          "formLabel": { "family": "Geist Mono", "size": ".875rem", "color": "#7cdcfa" }
+        },
+        "scaleRatio": "display/body ~4.4x; steps 80/64/48/40/32/24/20 px",
+        "headlines": [
+          { "where": "hero", "words": 6, "lines": 2, "case": "sentence", "emphasis": "none", "example": "Personalized training that moves..." },
+          { "where": "section", "words": 6, "lines": 2, "case": "sentence", "emphasis": "none; mono eyebrow with square marker above", "example": "Designed to help you..." },
+          { "where": "section", "words": 7, "lines": 2, "case": "sentence", "emphasis": "none", "example": "Training that adapts to..." },
+          { "where": "footer", "words": 6, "lines": 2, "case": "sentence", "emphasis": "none", "example": "Unlock the power of..." }
+        ],
+        "hierarchyDevices": [
+          "single weight (500) for all headings, hierarchy by size only, tracking -0.02em on large sizes",
+          "body copy dimmed to 70% alpha so plain 100% headings pop without a colour accent",
+          "Geist Mono uppercase eyebrow + 6px accent square as the section marker",
+          "uppercase small text for meta/captions",
+          "section heading can use a larger style than its tag (h2 tag with h1 style) – size chosen per section role"
+        ],
+        "notes": "Sentence case everywhere, no punctuation tricks, no mixed styles."
+      },
+      "color": {
+        "tokens": [
+          { "hex": "#071118", "role": "bg (blue-black)", "share": "~80%" },
+          { "hex": "#0c161df2", "role": "surface (nav)", "share": "~2%" },
+          { "hex": "#f5f6f6", "role": "text", "share": "~6%" },
+          { "hex": "#f5f6f6b3", "role": "muted body (70%)", "share": "~6%" },
+          { "hex": "#7cdcfa", "role": "accent cyan (eyebrow squares, labels, category chips, avatar rings)", "share": "~1%" },
+          { "hex": "#7cdcfa14", "role": "border/tint 8% (cards, nav, frames)", "share": "~3%" },
+          { "hex": "#7fffd1", "role": "brand mint (button borders; 8% fill)", "share": "<1%" },
+          { "hex": "#0d5d68", "role": "glow (radial gradients at 16% opacity)", "share": "~2%" }
+        ],
+        "hueCount": 2,
+        "accentUsage": "Two adjacent cool accents (cyan #7cdcfa, mint #7fffd1) used mostly as 8-16% alpha tints for borders and fills; full strength only in tiny markers and labels.",
+        "sectionBackgrounds": "all one dark; depth from radial teal glows (#0d5d68) at 16% opacity behind sections",
+        "imageryRole": "photography inside a double frame (outer 3rem radius tinted container, inner 2rem radius image, 13.1:7)",
+        "notes": "Accents are almost always alpha tints of the same hue, so the page reads tonal rather than accented."
+      },
+      "layout": {
+        "sections": [
+          "nav: fixed floating pill (radius 100vw), #0c161df2 + blur 12px, 1px 8%-cyan border, centered inline",
+          "hero: centered stack max 68ch, padding-top 10rem; display h1, paragraph max 60ch, stats banner (e.g. '100K+ workouts optimized'), then a wide framed image (frame padding 1rem, border 16% cyan, bg 8% cyan, radius 3rem; inner image radius 2rem)",
+          "benefits: mono eyebrow + h2 in h1 style + 3 centered icon cards",
+          "how it works: eyebrow + h2 + 3 steps (h5)",
+          "CTA row: heading + buttons",
+          "testimonials: eyebrow only",
+          "articles: title row (h1-style heading left, 'View all' right) + 3 cards",
+          "footer: big h1-style heading, columns, small uppercase bottom row"
+        ],
+        "grid": "u-container max 100rem, side margin 3rem (2rem tablet), gap 1.5rem",
+        "radius": ".75rem buttons/chips, 1.5rem main, 2rem cards/images, 3rem frames, pill nav",
+        "borders": "1px #7cdcfa14 on cards and nav; 1px #7cdcfa29 on hero frame",
+        "spacing": "section padding 6rem (4.5rem tablet); hero 10rem top / 4rem bottom",
+        "cards": "icon-card: 1px 8% cyan border, radius 2rem, padding 3rem 2rem, centered text, no fill",
+        "nav": "floating pill",
+        "footer": "dark, headline-led",
+        "imagery": "framed product/lifestyle photo, radial glow blobs"
+      },
+      "distinctive": [
+        "Accent used almost only as 8%/16% alpha tints, so borders glow faintly instead of shouting",
+        "Mono eyebrow with a tiny 6px square marker",
+        "Double-frame hero image (tinted outer bezel around inner image)",
+        "One heading weight (500) for the whole site"
+      ],
+      "templateyBits": [
+        "Centered hero + framed screenshot below is the default SaaS composition",
+        "Floating blurred pill nav",
+        "Radial glow blobs"
+      ]
+    },
+    {
+      "name": "Techio",
+      "templateUrl": "https://webflow.com/templates/html/techio-startup-website-template",
+      "previewUrl": "https://techio.webflow.io",
+      "mood": "corporate IT, light, navy and yellow, plain-spoken",
+      "theme": "light",
+      "typography": {
+        "families": [
+          { "family": "IBM Plex Sans", "source": "google", "role": "display", "weights": [400, 500, 600] }
+        ],
+        "roles": {
+          "h1": { "family": "IBM Plex Sans", "size": "3.2rem default; hero class heading-style_hero = 3.7em inside a wrapper set to font-size 1vw, i.e. 3.7vw (~53px at 1440)", "weight": 400, "lineHeight": "1", "tracking": "normal", "case": "none" },
+          "h2": { "family": "IBM Plex Sans", "size": "3rem (2.3rem tablet)", "weight": 400, "lineHeight": "1.1" },
+          "h3": { "family": "IBM Plex Sans", "weight": 500, "notes": "text-weight-medium on list items; mission statement h3 white on navy 1.9rem tablet" },
+          "eyebrow": { "family": "IBM Plex Sans", "size": "1.25rem", "weight": 600, "lineHeight": "1.5", "case": "upper", "notes": "h5.text-style-allcaps, colour navy; no pill, no marker" },
+          "body": { "family": "IBM Plex Sans", "size": "1rem", "weight": 400, "lineHeight": "1.5", "color": "#1c2143" },
+          "bodyLarge": { "family": "IBM Plex Sans", "size": "1.5rem / 1.6rem / 2rem (large/xlarge/xxlarge)", "weight": 400, "lineHeight": "1.3-1.4" },
+          "nav": { "family": "IBM Plex Sans", "weight": 500, "case": "none" },
+          "button": { "family": "IBM Plex Sans", "size": ".9rem", "weight": 500, "case": "upper", "notes": "square (no radius), navy #1c2143 fill, padding 1.2rem 2rem; yellow #ffbc56 variant for nav CTA and start" }
+        },
+        "scaleRatio": "h1/body ~3.3x; body-large steps blur into heading sizes (2rem xxlarge)",
+        "headlines": [
+          { "where": "hero", "words": 6, "lines": 2, "case": "sentence (lowercase second line)", "emphasis": "none in style; first line is a single word ending in a full stop, second line continues in the same size/weight", "example": "Innovative. solutions for..." },
+          { "where": "hero (option 2)", "words": 6, "lines": 2, "case": "sentence", "emphasis": "split across two h1 elements on two lines, same style", "example": "New challenges need" },
+          { "where": "section", "words": 10, "lines": 2, "case": "sentence", "emphasis": "none; long declarative h2 at weight 400", "example": "End-to-end solutions designed..." },
+          { "where": "section", "words": 13, "lines": 3, "case": "sentence with full stop and second sentence", "emphasis": "none", "example": "From fragmented to integrated." }
+        ],
+        "hierarchyDevices": [
+          "headings at weight 400 (h1 and h2), with bold (600) reserved for the small uppercase eyebrows: inverted weight hierarchy",
+          "vw-scaled hero type (1vw wrapper x 3.7em) so the headline grows with the viewport",
+          "one-word-plus-full-stop opener as the first line of the hero",
+          "long, sentence-length h2s (10-13 words) instead of punchy 4-word slogans",
+          "reverse panels: mission statement h3 in white on solid navy block"
+        ],
+        "notes": "Single family; no italics, no colour words."
+      },
+      "color": {
+        "tokens": [
+          { "hex": "#ffffff", "role": "bg", "share": "~60%" },
+          { "hex": "#1c2143", "role": "text + primary button + inverse panels (midnight blue)", "share": "~15%" },
+          { "hex": "#cbddff", "role": "surface / hairline (light steel blue; footer bg, borders)", "share": "~10%" },
+          { "hex": "#e7efff", "role": "surface tint (light blue)", "share": "~5%" },
+          { "hex": "#e4e4e4", "role": "neutral blocks (gainsboro graphic squares)", "share": "~3%" },
+          { "hex": "#81aafb", "role": "secondary accent (cornflower; current nav, colour blocks)", "share": "~2%" },
+          { "hex": "#ffbc56", "role": "accent (yellow CTA buttons, highlights)", "share": "~2%" }
+        ],
+        "hueCount": 2,
+        "accentUsage": "Yellow only on CTAs (nav CTA, start button, form submit) and a text-colour utility; cornflower for current nav item and decorative blocks.",
+        "sectionBackgrounds": "white with blue-tint panels; navy inverse block for the mission heading; footer on light steel blue",
+        "imageryRole": "lottie illustrations and flat geometric squares (8rem grey square offset off the hero edge), plus a full-width divider image",
+        "notes": "Navy replaces black for all text; blue-tinted neutrals rather than greys."
+      },
+      "layout": {
+        "sections": [
+          "nav: fixed white bar min-height 4rem, padding 3rem sides, medium-weight links, yellow CTA",
+          "hero: 2-col; text bottom-aligned left (h1 lines + bottom text/buttons), lottie graphic right, 8rem grey square bleeding off the right edge; padding-top 8rem, bottom 8rem",
+          "mission",
+          "solutions: uppercase label + long h2 + 3 solution columns with h3",
+          "full-width divider image",
+          "promise: label + h2 + grid of 30rem-tall items; first item a navy panel with white statement, others h3 medium bottom-aligned",
+          "process: label + long h2 + 3 steps",
+          "client impact: testimonial slider with uppercase label",
+          "insights: label + h2 + case cards",
+          "footer: light steel blue band, inline link list, underlined legal links"
+        ],
+        "grid": "container max 80rem; padding-global 2.5rem, inner padding 8rem (5rem tablet) for heading blocks",
+        "radius": "mostly 0 (square buttons); .125-.5rem on small elements",
+        "borders": "1px #cbddff hairlines (border-bottom on rows), some 1px #000 / #ccc",
+        "spacing": "hero 8rem top/bottom; sections ~6rem",
+        "cards": "tall (30rem) flat tiles with content anchored to the bottom; no shadow",
+        "nav": "white fixed bar, square yellow CTA",
+        "footer": "light-blue band, single-row link list",
+        "imagery": "lottie line graphics + flat squares"
+      },
+      "distinctive": [
+        "Weight-400 headlines with bold small caps-style eyebrows (inverted weight logic)",
+        "Hero type sized in vw via a 1vw wrapper",
+        "Square, uppercase, navy buttons: corporate rather than startup-pill",
+        "Content anchored to the bottom of tall tiles",
+        "Off-edge grey square as a geometric accent"
+      ],
+      "templateyBits": [
+        "Lottie illustrations",
+        "Repeated 'label + h2 + 3 columns' rhythm"
+      ]
+    }
+  ],
+  "categoryPatterns": {
+    "typography": [
+      "One sans family (sometimes + a mono) carries the whole site in 4 of 5 (Hardware: BDO Grotesk + DM Mono; RadiusAI: Geist; Mova: Geist + Geist Mono; Techio: IBM Plex Sans). Only Nexon adds a separate display face (Syne).",
+      "Zero serif and zero italic across all 5 templates; no italic-word emphasis anywhere.",
+      "Headline weight is medium or lighter in 4 of 5: Hardware wght 350, Techio 400, Mova 500, RadiusAI 600; only Nexon goes 800.",
+      "Hero headlines are modest in px: 40px (RadiusAI), 48px (Nexon), ~48px (Hardware), ~53px/3.7vw (Techio), 80px (Mova). Ratio to body 2.5x-4.4x, not 8-10x.",
+      "Mono or uppercase micro-labels mark sections in all 5 (DM Mono badges, Geist Mono eyebrow + square, Nexon outlined caps tags, Techio bold uppercase h5, RadiusAI bordered pill).",
+      "Negative tracking only on large Geist sizes (-0.02em to -0.08rem); small text gets positive tracking (RadiusAI +.03-.05em).",
+      "Headlines are full sentence case, 3-8 words, often ending in a full stop; when emphasis exists (Nexon) it is a colour change on a whole clause, never a font/style change."
+    ],
+    "color": [
+      "3 of 5 are dark (black #000, #050505, #071118); light ones use off-white/warm or navy-on-white rather than pure grey.",
+      "Hue count 1-2. Accent share is ~1-3% and lives on buttons, tiny markers, units or tag outlines.",
+      "Accents are often alpha tints (#7cdcfa14, #41b77926, #ffffff26) for borders/fills rather than solid blocks.",
+      "Text is rarely pure grey: dimmed via alpha (#f5f6f6b3, #ffffff80) or tinted (navy #1c2143, warm #777169).",
+      "Section backgrounds mostly stay the same; separation is done with 1px hairlines rather than alternating colour bands."
+    ],
+    "layout": [
+      "1px hairline borders as section dividers / frames in all 5.",
+      "Hero text anchored bottom-left in 3 of 5 (Hardware, RadiusAI, Techio) instead of vertically centered.",
+      "Label + heading stacks open every section; often a short eyebrow plus a sentence-length heading.",
+      "Stats treated as typography (bordered strip, unit in accent, image-filled circles) rather than icon cards.",
+      "Radius is small (0-4px) on the more distinctive templates (Hardware, Techio); big radii + glass on the more generic ones (Nexon, Mova)."
+    ],
+    "antiSlop": [
+      "Do not mix a serif italic word into a sans headline. If emphasis is needed, colour a whole clause or second sentence in the accent (Nexon), or don't emphasise at all.",
+      "Make hierarchy with a fixed modular scale (e.g. 15px x 1.26) and a single heading weight; let size alone separate levels.",
+      "Try light/regular headline weights (350-500) with small bold or mono uppercase labels: inverted weight hierarchy reads designed.",
+      "Keep hero headlines 40-60px for product/tech sites, and spend scale elsewhere (footer wordmark at 12vw, ghost numerals at 128px / 5% opacity).",
+      "Pair the sans with a mono for every label, tag, number and caption; give labels a tiny square marker (6-8px) instead of a pill with an icon.",
+      "Use one-word section titles ('Features', 'Customers') next to a row of concrete mono spec tags.",
+      "Write headlines as plain sentences with a full stop; two parallel short sentences ('X faster. Y further.') beat a 'Verb your noun with *adjective*' slogan.",
+      "Anchor hero copy to the bottom-left of a full-height media panel; avoid centered-hero + screenshot by default.",
+      "Separate sections with 1px hairlines and asymmetric padding (e.g. 48px top / 192px bottom) instead of alternating background colours.",
+      "Use accent at 1-3% of the page and as 8-16% alpha tints for borders; dim body text with alpha (70%) rather than a grey hex.",
+      "Size headings by grid column span (5/6/8 of 12) rather than by a max-width in ch."
+    ]
+  }
+}

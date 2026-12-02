@@ -1,0 +1,256 @@
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+import { BRIEF_QUESTIONS, INTERVIEW_RULES } from "./data/brief.js";
+import { DIRECTIONS, getDirection } from "./data/directions.js";
+import { briefShape, BriefSchema } from "./lib/brief.js";
+import { recommend } from "./lib/recommend.js";
+import { buildSpec, motionCatalog, motionRecipeDoc } from "./lib/spec.js";
+import { audit, formatAudit } from "./lib/audit.js";
+import { composeDNA, brandHexes, diverseDNAs, paletteSummary } from "./lib/compose.js";
+import { buildPalette, MOODS } from "./lib/color.js";
+import { detectNiche, getNiche, library } from "./lib/library.js";
+import { nichePlaybook, typographyReport, layoutReport, paletteReport } from "./lib/reports.js";
+
+export const VERSION = "0.2.0";
+
+const INSTRUCTIONS = `TasteKit helps you build UI that does not look AI-generated.
+Whenever the user asks you to design or build a UI (page, site, landing page, dashboard, component, app screen), follow this flow BEFORE writing UI code:
+1. start_design_brief → interview the user (don't invent answers).
+2. recommend_directions → show 2–3 directions, let the user pick.
+3. get_design_spec → build strictly from the spec. It composes a unique "design DNA" for this brand (fonts, colour, section patterns) from a researched library of 26 niches, 100+ free fonts and 130+ layout patterns.
+4. audit_ui → fix every error/warning, then show the result.
+Focused tools when you only need one layer: get_niche_playbook, get_typography, get_color_palette, get_layout_patterns.
+Skip the interview only if the user explicitly says so; then still use a direction and the audit.`;
+
+const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
+
+export function createServer(): McpServer {
+  const server = new McpServer({ name: "tastekit", version: VERSION }, { instructions: INSTRUCTIONS });
+
+  server.registerTool(
+    "start_design_brief",
+    {
+      title: "Start design brief",
+      description:
+        "ALWAYS call this first when the user asks for any UI, page, website, landing page, dashboard or component. Returns the design interview to run with the user before writing code, so the result has a real design direction instead of generic AI output.",
+      inputSchema: { request: z.string().optional().describe("The user's original request, verbatim") },
+    },
+    async ({ request }) => {
+      const qs = BRIEF_QUESTIONS.map(
+        (q, i) =>
+          `${i + 1}. [${q.id}]${q.required ? " (required)" : ""} ${q.question}\n   why: ${q.why}${q.options ? `\n   options: ${q.options.join(" | ")}` : ""}`,
+      ).join("\n");
+      return text(
+        `# Design interview\n${request ? `User request: "${request}"\n` : ""}\n${INTERVIEW_RULES}\n\n## Questions\n${qs}\n\nAsk naturally and briefly, in the user's language. Skip what their request already answers.`,
+      );
+    },
+  );
+
+  server.registerTool(
+    "recommend_directions",
+    {
+      title: "Recommend design directions",
+      description:
+        "After the interview: pass the user's answers, get the 2–3 best-fitting design directions (plus one contrasting wildcard). Show them to the user and let them choose before building.",
+      inputSchema: briefShape,
+    },
+    async (args) => {
+      const brief = BriefSchema.parse(args);
+      const { picks, wildcard } = recommend(brief);
+      const all = [...picks, wildcard];
+      const dnas = diverseDNAs(brief, all.map((r) => getDirection(r.id)!));
+      const fmt = (r: (typeof picks)[number], label: string) => {
+        const { direction: d, dna, variant } = dnas.find((x) => x.direction.id === r.id)!;
+        const fonts = dna.typography ? `${dna.typography.display.family} + ${dna.typography.body.family}` : `${d.fonts.display} + ${d.fonts.body}`;
+        const pal = d.defaultTheme === "dark" ? dna.color.dark : dna.color.light;
+        return `### ${label}: ${r.name} (\`${r.id}\`${variant ? `, variant ${variant}` : ""})\n${r.tagline}\n- Why: ${r.why.join("; ") || "general fit"}\n- Fonts (chosen for this brand): ${fonts}\n- Colour mood: ${dna.color.mood.name} — ${paletteSummary(pal)}\n- Hero: ${dna.layout.sections.find((s) => s.slot === "hero")?.pattern.name ?? "—"}\n- Motion: ${d.motion.personality}\n- Feels like: ${d.reference}`;
+      };
+      return text(
+        `# Recommended directions\n\n${picks.map((p, i) => fmt(p, i === 0 ? "Best match" : `Option ${i + 1}`)).join("\n\n")}\n\n${fmt(wildcard, "Wildcard")}\n\nPresent these to the user (name, one line, why) and ask which one to build. They can also mix (e.g. "option 1 but darker"). Then call get_design_spec with the brief + chosen directionId (and its variant, if one is shown, so the spec matches what the user saw). Full list: list_directions.`,
+      );
+    },
+  );
+
+  server.registerTool(
+    "list_directions",
+    {
+      title: "List design directions",
+      description: "List every available design direction with id, tagline and best use cases.",
+      inputSchema: {},
+    },
+    async () =>
+      text(
+        DIRECTIONS.map((d) => `- **${d.name}** (\`${d.id}\`, ${d.defaultTheme}) — ${d.tagline}\n  Best for: ${d.bestFor.join(", ")}`).join("\n"),
+      ),
+  );
+
+  server.registerTool(
+    "get_design_spec",
+    {
+      title: "Get design spec",
+      description:
+        "Returns the complete build spec for the chosen direction, tailored to the brief: fonts, CSS tokens (light/dark, brand colours applied), type scale, layout and page structure, component rules, copy-ready motion recipes, and anti-slop rules. Build strictly from it.",
+      inputSchema: {
+        directionId: z.string().describe("Direction id from recommend_directions or list_directions"),
+        variant: z.number().int().min(0).optional().describe("0 by default. Pass 1, 2, … to re-roll fonts/colour/layout for the same brand"),
+        ...briefShape,
+      },
+    },
+    async ({ directionId, variant, ...rest }) => {
+      const d = getDirection(directionId);
+      if (!d) return { ...text(`Unknown direction "${directionId}". Valid: ${DIRECTIONS.map((x) => x.id).join(", ")}`), isError: true };
+      const brief = BriefSchema.parse(rest);
+      return text(buildSpec(d, brief, composeDNA(brief, d, variant ?? 0)));
+    },
+  );
+
+
+  server.registerTool(
+    "get_niche_playbook",
+    {
+      title: "Get niche playbook",
+      description:
+        "Researched playbook for one niche (coffee shop, SaaS, fashion store, portfolio, clinic… 26 niches): what visitors expect, must-have sections, real reference sites with their actual fonts and colours, layout patterns, copy voice, components, clichés to avoid and what converts. Pass a niche id or just describe the product.",
+      inputSchema: {
+        niche: z.string().optional().describe("Niche id (see list) or free text like 'organic coffee shop'"),
+      },
+    },
+    async ({ niche }) => {
+      const lib = library();
+      if (!niche) return text(`# Niches\n${lib.niches.map((n) => `- \`${n.id}\` — ${n.name} (${n.references.length} reference sites)`).join("\n")}`);
+      const n = getNiche(niche) ?? detectNiche(niche);
+      if (!n) return { ...text(`No niche matched "${niche}". Valid ids: ${lib.niches.map((x) => x.id).join(", ")}`), isError: true };
+      return text(nichePlaybook(n));
+    },
+  );
+
+  server.registerTool(
+    "get_typography",
+    {
+      title: "Get typography",
+      description:
+        "Pick distinctive, free fonts for a brand from a verified library (Google Fonts, Fontshare, OFL), avoiding the AI-default fonts. Returns a primary pairing plus alternatives with load links, settings, headline treatments and rules. Same brand → same answer; use variant to re-roll.",
+      inputSchema: {
+        product: z.string().describe("What the brand/product is"),
+        vibe: z.string().describe("How it should feel"),
+        audience: z.string().optional(),
+        brand: z.string().optional().describe("Existing brand fonts/colours, if any"),
+        directionId: z.string().optional().describe("Direction id, if one was chosen — gives the same answer get_design_spec gives for that direction"),
+        variant: z.number().int().min(0).optional(),
+      },
+    },
+    async ({ product, vibe, audience, brand, directionId, variant }) => {
+      const brief = BriefSchema.parse({ product, vibe, audience, brand });
+      const dna = composeDNA(brief, directionId ? getDirection(directionId) : undefined, variant ?? 0);
+      if (!dna.typography) return { ...text("Typography library is empty."), isError: true };
+      return text(typographyReport(dna.typography, dna.niche));
+    },
+  );
+
+  server.registerTool(
+    "get_color_palette",
+    {
+      title: "Get colour palette",
+      description:
+        "Build a light + dark colour palette (CSS tokens, all text pairs WCAG-checked) from a brand colour or a mood. Neutrals are tinted to the accent so it doesn't look like a template. Call with no args to list the 22 colour moods.",
+      inputSchema: {
+        product: z.string().optional(),
+        vibe: z.string().optional(),
+        brand: z.string().optional().describe("Brand hex colours, e.g. '#1F6F4A #F2C14E'"),
+        mood: z.string().optional().describe("Mood id to force, e.g. 'espresso-crema'"),
+        directionId: z.string().optional().describe("Direction id, if one was chosen — gives the same answer get_design_spec gives for that direction"),
+        variant: z.number().int().min(0).optional(),
+      },
+    },
+    async ({ product, vibe, brand, mood, directionId, variant }) => {
+      if (!product && !vibe && !brand && !mood) return text(`# Colour moods\n${MOODS.map((m) => `- \`${m.id}\` — ${m.name} (${m.strategy}): ${m.personality.join(", ")}`).join("\n")}`);
+      const brief = BriefSchema.parse({ product: product ?? "", vibe: vibe ?? "", brand });
+      if (mood) {
+        const forced = MOODS.find((x) => x.id === mood);
+        if (!forced) return { ...text(`Unknown mood "${mood}". Valid: ${MOODS.map((x) => x.id).join(", ")}`), isError: true };
+        return text(paletteReport(buildPalette(forced, brandHexes(brief)), product ? detectNiche(product) : undefined));
+      }
+      const dna = composeDNA(brief, directionId ? getDirection(directionId) : undefined, variant ?? 0);
+      return text(paletteReport(dna.color, dna.niche, dna.colorSystem));
+    },
+  );
+
+  server.registerTool(
+    "get_layout_patterns",
+    {
+      title: "Get layout patterns",
+      description:
+        "Get distinctive section patterns (with ASCII wireframes) instead of the generic AI layout. Either compose a whole page for a product (one non-generic pattern per section), or list every pattern for one section type, e.g. 'hero', 'product-grid', 'pricing', 'work-index'.",
+      inputSchema: {
+        product: z.string().optional().describe("Compose a page for this product/niche"),
+        vibe: z.string().optional(),
+        section: z.string().optional().describe("List all patterns for this section type instead"),
+        directionId: z.string().optional().describe("Direction id, if one was chosen — gives the same answer get_design_spec gives for that direction"),
+        variant: z.number().int().min(0).optional(),
+      },
+    },
+    async ({ product, vibe, section, directionId, variant }) => {
+      const lay = library().layout;
+      if (section) {
+        const ps = Object.hasOwn(lay.sections, section) ? lay.sections[section] : undefined;
+        if (!ps) return { ...text(`Unknown section "${section}". Valid: ${Object.keys(lay.sections).join(", ")}`), isError: true };
+        return text(layoutReport({ sections: ps.map((p) => ({ slot: section, pattern: p })) }, undefined, true));
+      }
+      if (!product) return text(`Section types: ${Object.entries(lay.sections).map(([k, v]) => `${k} (${v.length})`).join(", ")}\nPass product to compose a page, or section to list patterns.`);
+      const brief = BriefSchema.parse({ product, vibe: vibe ?? "" });
+      const dna = composeDNA(brief, directionId ? getDirection(directionId) : undefined, variant ?? 0);
+      return text(layoutReport(dna.layout, dna.niche));
+    },
+  );
+
+  server.registerTool(
+    "get_motion_recipes",
+    {
+      title: "Get motion recipes",
+      description:
+        "Get copy-paste animation recipes (vanilla CSS/JS, reduced-motion safe). Call with no ids to list all, or with ids for the code.",
+      inputSchema: { ids: z.array(z.string()).optional().describe("Recipe ids, e.g. ['line-reveal-headline','marquee']") },
+    },
+    async ({ ids }) => {
+      if (!ids?.length) return text(motionCatalog());
+      return text(ids.map(motionRecipeDoc).join("\n\n"));
+    },
+  );
+
+  server.registerTool(
+    "audit_ui",
+    {
+      title: "Audit UI for AI slop",
+      description:
+        "Run on the UI code you just wrote (HTML/JSX/CSS/Vue/Svelte). Detects AI-slop patterns (purple gradients, generic fonts, template layouts, buzzword copy, emoji icons), missing reduced-motion and basic a11y issues. Fix everything it reports before showing the user.",
+      inputSchema: {
+        code: z.string().describe("The full UI code (concatenate files if several)"),
+        directionId: z.string().optional().describe("The direction used, to check tokens were applied"),
+        fonts: z.array(z.string()).optional().describe("The font families the spec chose, to check they were applied"),
+      },
+    },
+    async ({ code, directionId, fonts }) => text(formatAudit(audit(code, directionId, fonts))),
+  );
+
+  server.registerPrompt(
+    "design",
+    {
+      title: "Design a UI with TasteKit",
+      description: "Start a TasteKit design session: interview → direction → spec → build → audit.",
+      argsSchema: { request: z.string().describe("What you want to build") },
+    },
+    ({ request }) => ({
+      messages: [
+        {
+          role: "user",
+          content: {
+            type: "text",
+            text: `I want to build: ${request}\n\nUse TasteKit. Call start_design_brief first and interview me before writing any code. Then recommend directions, let me choose, build from get_design_spec, and run audit_ui before showing me the result.`,
+          },
+        },
+      ],
+    }),
+  );
+
+  return server;
+}

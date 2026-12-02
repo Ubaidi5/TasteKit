@@ -1,0 +1,20 @@
+import { z } from "zod";
+
+export const briefShape = {
+  product: z.string().describe("What it is and what the page is for"),
+  audience: z.string().optional().describe("Who will use it"),
+  goal: z.string().optional().describe("The one action or feeling the visitor should leave with"),
+  pageType: z.string().optional().describe("Landing page, portfolio, dashboard, etc."),
+  vibe: z.string().describe("Three words for how it should feel"),
+  references: z.string().optional().describe("Sites/brands they love or hate"),
+  theme: z.string().optional().describe("light | dark | both | you decide"),
+  motion: z.string().optional().describe("none | subtle | expressive | cinematic"),
+  brand: z.string().optional().describe("Existing brand colours (hex), logo, fonts"),
+  content: z.string().optional().describe("Real copy / assets the user provided"),
+  stack: z.string().optional().describe("Single HTML file, React + Tailwind, Next.js, ..."),
+};
+
+export const BriefSchema = z.object(briefShape);
+export type { Brief } from "./brief-utils.js";
+
+export { motionLevel, themeChoice, tokenize, type MotionLevel } from "./brief-utils.js";

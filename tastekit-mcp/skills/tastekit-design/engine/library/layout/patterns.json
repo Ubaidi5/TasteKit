@@ -1,0 +1,4565 @@
+{
+ "grids": [
+  {
+   "id": "grid-12col-offset-text",
+   "name": "12-col, text cols 3-10",
+   "description": "12 cols, 24px gutters, 6vw margins; copy in cols 3-8, images bleed to col 12 or col 1.",
+   "personality": [
+    "editorial",
+    "calm",
+    "luxurious",
+    "premium",
+    "spacious",
+    "timeless"
+   ]
+  },
+  {
+   "id": "grid-asymmetric-7-5",
+   "name": "7/5 asymmetry",
+   "description": "Two blocks always 7+5 cols, swapped each section; never 6/6.",
+   "personality": [
+    "editorial",
+    "modern",
+    "confident",
+    "premium"
+   ]
+  },
+  {
+   "id": "grid-visible-hairlines",
+   "name": "Visible hairline grid",
+   "description": "1px grid lines show cells; content snaps to cells; 8 or 12 cols.",
+   "personality": [
+    "technical",
+    "brutal",
+    "swiss",
+    "precise",
+    "graphic"
+   ]
+  },
+  {
+   "id": "grid-fluid-vw-units",
+   "name": "Fluid vw scale",
+   "description": "Margins and type in vw/clamp(); layout scales as poster to 1920.",
+   "personality": [
+    "bold",
+    "editorial",
+    "expressive",
+    "cinematic",
+    "loud"
+   ]
+  },
+  {
+   "id": "grid-bento-4col",
+   "name": "4-col bento",
+   "description": "4 cols x variable rows, tiles span; 12px gaps.",
+   "personality": [
+    "modern",
+    "playful",
+    "product",
+    "friendly",
+    "saas"
+   ]
+  },
+  {
+   "id": "grid-narrow-single-column",
+   "name": "Single 640px column",
+   "description": "Everything in one centred column; images break out to 960.",
+   "personality": [
+    "calm",
+    "editorial",
+    "minimal",
+    "literary",
+    "quiet"
+   ]
+  },
+  {
+   "id": "grid-sidebar-fixed",
+   "name": "Fixed sidebar + fluid",
+   "description": "200px sticky left rail; content fluid max 1200.",
+   "personality": [
+    "technical",
+    "documentation",
+    "precise",
+    "developer"
+   ]
+  },
+  {
+   "id": "grid-broken-overlap",
+   "name": "Broken grid overlaps",
+   "description": "Elements deliberately overlap neighbouring cols, 5-15% offsets.",
+   "personality": [
+    "playful",
+    "bold",
+    "creative",
+    "gen-z",
+    "rebellious",
+    "handmade"
+   ]
+  },
+  {
+   "id": "grid-modular-8col-dense",
+   "name": "Dense 8-col modular",
+   "description": "8 cols, 8px gutters, tightly packed text and tiles.",
+   "personality": [
+    "technical",
+    "brutal",
+    "dense",
+    "data",
+    "commerce"
+   ]
+  },
+  {
+   "id": "grid-full-bleed-stripes",
+   "name": "Full-bleed stripes",
+   "description": "Horizontal bands full width, each with own inner grid and colour.",
+   "personality": [
+    "bold",
+    "cinematic",
+    "dramatic",
+    "immersive",
+    "loud"
+   ]
+  },
+  {
+   "id": "grid-baseline-4px",
+   "name": "Baseline 4px rhythm",
+   "description": "All vertical spacing multiples of 8 on 4 baseline; strict type scale.",
+   "personality": [
+    "technical",
+    "calm",
+    "precise",
+    "clean",
+    "professional"
+   ]
+  },
+  {
+   "id": "grid-centered-container-1200",
+   "name": "Centered 1200 container (default)",
+   "description": "max-width 1200 centred, 3 equal columns. AI default.",
+   "personality": [
+    "generic"
+   ]
+  },
+  {
+   "id": "grid-single-column-plain-list",
+   "name": "Single column plain list",
+   "description": "One column at body width, sections are headings followed by bullet lists; no containers, no imagery. Seen on a personal site.",
+   "personality": [
+    "brutal",
+    "minimal",
+    "raw",
+    "developer",
+    "text-only"
+   ]
+  },
+  {
+   "id": "grid-staggered-uneven-columns",
+   "name": "Staggered uneven columns",
+   "description": "Three columns holding 5/3/4 items so bottoms never align; equal widths, 24px gaps.",
+   "personality": [
+    "editorial",
+    "luxurious",
+    "premium",
+    "artistic",
+    "fashion"
+   ]
+  }
+ ],
+ "sections": {
+  "nav": [
+   {
+    "id": "nav-centered-logo-split",
+    "name": "Centered logo, split links",
+    "wireframe": "[Shop Men Women]    LOGO    [Journal Bag(2)]",
+    "description": "Three-zone bar, 72px tall: logo centred (absolute 50%), links 13px uppercase tracking .08em split left and right; 1px hairline below. At 375px collapses to menu word left, logo centre, bag right - no hamburger icon, the word 'Menu'.",
+    "personality": [
+     "editorial",
+     "luxurious",
+     "warm"
+    ],
+    "bestFor": [
+     "fashion-ecommerce",
+     "beauty-skincare",
+     "jewelry",
+     "furniture-home",
+     "wedding",
+     "hotel-travel",
+     "restaurant",
+     "real-estate",
+     "law-consulting"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Two26 Studio"
+    ]
+   },
+   {
+    "id": "nav-minimal-wordmark-menu-word",
+    "name": "Wordmark + the word Menu",
+    "wireframe": "Wordmark                                   Menu +",
+    "description": "Only two elements: wordmark left, text button 'Menu' right. Click opens full-screen overlay with links at 8vw. Same on desktop and mobile; page content owns the screen.",
+    "personality": [
+     "editorial",
+     "minimal",
+     "brutal"
+    ],
+    "bestFor": [
+     "photographer-portfolio",
+     "designer-portfolio",
+     "architecture-studio",
+     "creative-agency",
+     "music-artist",
+     "wedding",
+     "fashion-ecommerce"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Artemii Lebedev"
+    ]
+   },
+   {
+    "id": "nav-floating-pill",
+    "name": "Floating pill nav",
+    "wireframe": "( Logo | Product Docs Pricing | Sign in )",
+    "description": "Capsule centred, fixed top:16px, max-width 640px, backdrop-blur, 1px border, radius 999px; shrinks on scroll. Mobile: pill spans width-32px with logo and a 40px menu dot.",
+    "personality": [
+     "playful",
+     "technical",
+     "modern"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "fintech",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "nav-index-numbered",
+    "name": "Numbered index nav",
+    "wireframe": "01 Work  02 Studio  03 Journal  04 Contact",
+    "description": "Links prefixed with tabular numerals and a slash or dot, mono 12px, sitting in a single baseline row across 12 columns (one item per 3 cols). Active item underlined. Mobile: two-column grid of items under the logo.",
+    "personality": [
+     "technical",
+     "editorial",
+     "brutal"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "architecture-studio",
+     "developer-tool",
+     "photographer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Prägen Hätlen",
+     "Walton Family Foundation opportunity report"
+    ]
+   },
+   {
+    "id": "nav-two-tier-utility",
+    "name": "Utility bar + main nav",
+    "wireframe": "[ Free shipping over $50 | Account | EN ]\nLOGO  Shop  About  Journal      Search  Cart",
+    "description": "Thin 32px announcement/utility strip above 72px main bar. Search is an inline input that expands. Mobile hides utility strip into drawer.",
+    "personality": [
+     "commerce",
+     "warm",
+     "practical"
+    ],
+    "bestFor": [
+     "fashion-ecommerce",
+     "furniture-home",
+     "kids-toys",
+     "beauty-skincare",
+     "jewelry",
+     "automotive",
+     "hotel-travel",
+     "health-clinic",
+     "real-estate"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Stripe",
+     "Linear"
+    ]
+   },
+   {
+    "id": "nav-mega-menu-panel",
+    "name": "Mega-menu with preview panel",
+    "wireframe": "Logo  Products v  Solutions v  Docs  Pricing   [Login]\n+-------------------------------------+\n| col links | col links |  featured   |\n+-------------------------------------+",
+    "description": "Hover/focus opens full-width panel: 2-3 link columns with 12px descriptions plus a featured card. Panel animates opacity/translateY 8px in 150ms. Mobile: accordion drawer.",
+    "personality": [
+     "technical",
+     "corporate"
+    ],
+    "bestFor": [
+     "saas",
+     "fintech",
+     "developer-tool",
+     "ai-product",
+     "edtech",
+     "automotive",
+     "health-clinic",
+     "law-consulting",
+     "real-estate",
+     "nonprofit",
+     "hotel-travel"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Stripe",
+     "Cursor",
+     "Polpharma Biologics"
+    ]
+   },
+   {
+    "id": "nav-fullscreen-overlay-preview",
+    "name": "Full-screen overlay with previews/contact",
+    "wireframe": "[Logo]                              [Menu]\n(click) overlay: big links | preview or contact panel",
+    "description": "Header holds logo and a Menu button; click opens a 100vw/100vh overlay. Links at 6-8vw in the left 6 cols; right 5 cols hold either an image preview that swaps on link hover (Delta Cafés) or a contact panel with emails (Two26). Close button top-right, focus trapped, Esc closes. 375px: links 11vw, preview dropped, contact panel stacked under links.",
+    "personality": [
+     "editorial",
+     "bold",
+     "warm"
+    ],
+    "bestFor": [
+     "coffee-cafe",
+     "creative-agency",
+     "designer-portfolio",
+     "hotel-travel",
+     "fashion-ecommerce",
+     "wedding",
+     "restaurant",
+     "photographer-portfolio",
+     "music-artist",
+     "architecture-studio",
+     "automotive"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Delta Cafés",
+     "Two26 Studio"
+    ]
+   },
+   {
+    "id": "nav-search-overlay-drawer",
+    "name": "Grouped menu drawer + search overlay",
+    "wireframe": "Logo  000%                 [Search] [Menu]\ndrawer: Pages / Explore / Socials",
+    "description": "Right drawer 420px with three labelled link groups (Pages, Explore, Socials); search icon opens a full-screen overlay with filter tabs (All, Work, News & press) and a live result count. A percentage loading counter sits in the header. 375px: drawer is full width, search input 16px to avoid iOS zoom.",
+    "personality": [
+     "technical",
+     "editorial"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "music-artist",
+     "event-conference",
+     "nonprofit",
+     "edtech",
+     "designer-portfolio",
+     "photographer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Preymaker"
+    ]
+   },
+   {
+    "id": "nav-icon-label-tabs",
+    "name": "Icon + label tab nav",
+    "wireframe": "[ico Home][ico About][ico Family][ico News][ico Contact]",
+    "description": "Five items, each a hand-drawn icon above a 12px label, centred in an 80px bar; active item animates. 375px: bar becomes 56px, labels only on the active item.",
+    "personality": [
+     "playful",
+     "warm"
+    ],
+    "bestFor": [
+     "kids-toys",
+     "coffee-cafe",
+     "restaurant"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Sweet Tape"
+    ]
+   },
+   {
+    "id": "nav-plain-text-link-row",
+    "name": "Unstyled link row",
+    "wireframe": "About me  Articles  Socials  Project1  Project2",
+    "description": "Browser-default styled links in a single wrapping row at body size; no logo, no bar, no hamburger. At 375px it wraps. Radical honesty / personal-site voice.",
+    "personality": [
+     "brutal",
+     "minimal",
+     "technical"
+    ],
+    "bestFor": [
+     "designer-portfolio",
+     "photographer-portfolio",
+     "developer-tool",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Damián Panes"
+    ]
+   },
+   {
+    "id": "nav-slideout-chapters",
+    "name": "Slide-out with numbered chapters",
+    "wireframe": "Logo [Enter] STORE EN/ES [MENU]\npanel: 01 Chapter  02 Chapter  03 Chapter",
+    "description": "Header holds logo, a CTA, language toggle and Menu; panel slides in from the right at 40vw with numbered chapter links at 5vw, then nav links and social icons. 375px: panel 100vw.",
+    "personality": [
+     "bold",
+     "editorial"
+    ],
+    "bestFor": [
+     "music-artist",
+     "event-conference",
+     "creative-agency",
+     "nonprofit",
+     "hotel-travel",
+     "automotive",
+     "fitness-gym"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Daddy Yankee site"
+    ]
+   },
+   {
+    "id": "nav-top-bar-cta",
+    "name": "Logo left, links middle, CTA right",
+    "wireframe": "LOGO   Product Pricing Docs Blog          [Sign in] [Start]",
+    "description": "Standard 64px bar, links centre, two buttons right; sticky with border on scroll. AI default.",
+    "personality": [
+     "generic",
+     "corporate"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "fintech",
+     "developer-tool",
+     "edtech"
+    ],
+    "generic": true,
+    "seenOn": [
+     "Muesli",
+     "Notion"
+    ]
+   }
+  ],
+  "hero": [
+   {
+    "id": "hero-oversized-type-bleed",
+    "name": "Oversized wordmark bleeds edges",
+    "wireframe": "+------------------------------------------+\n|                                          |\n| STUDIOnamE  (24vw, cropped by viewport)  |\n| small intro line        scroll v         |\n+------------------------------------------+",
+    "description": "Name or one word set at 20-28vw, line-height .8, spanning full width, letters allowed to clip at the edges. One 18px intro line and one link under it. No image above fold. 375px: stacks word in two lines at 30vw.",
+    "personality": [
+     "brutal",
+     "editorial",
+     "bold"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "photographer-portfolio",
+     "music-artist",
+     "architecture-studio",
+     "fashion-ecommerce",
+     "event-conference"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "hero-image-full-bleed-caption",
+    "name": "Full-bleed image, corner caption",
+    "wireframe": "[ full viewport photo, nav overlaid white ]\n\n\nHeadline 9vw bottom-left       Scroll ↓ / Location",
+    "description": "100svh photo with 20% black gradient; headline bottom-left at 8-9vw with 48px margin, tiny meta bottom-right. No buttons, scroll cue only.",
+    "personality": [
+     "cinematic",
+     "luxurious",
+     "editorial"
+    ],
+    "bestFor": [
+     "hotel-travel",
+     "restaurant",
+     "wedding",
+     "automotive",
+     "architecture-studio",
+     "fashion-ecommerce",
+     "real-estate",
+     "jewelry",
+     "photographer-portfolio",
+     "coffee-cafe",
+     "fitness-gym"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Prägen Hätlen"
+    ]
+   },
+   {
+    "id": "hero-product-as-hero",
+    "name": "Product as the hero",
+    "wireframe": "small label\n   [ giant product cutout 70vh ]\n  Name   price   Add to bag",
+    "description": "Single cutout product centred on flat colour, name and price in 14px mono at either side, CTA text-only. Background colour changes per product on scroll.",
+    "personality": [
+     "playful",
+     "bold",
+     "commerce"
+    ],
+    "bestFor": [
+     "fashion-ecommerce",
+     "beauty-skincare",
+     "kids-toys",
+     "furniture-home",
+     "jewelry",
+     "coffee-cafe",
+     "automotive"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Prägen Hätlen",
+     "Sweet Tape"
+    ]
+   },
+   {
+    "id": "hero-infinite-marquee-headline",
+    "name": "Marquee headline",
+    "wireframe": "<- HEADLINE HEADLINE HEADLINE HEADLINE ->\n     one-line intro        [ link ]",
+    "description": "Headline repeated in a CSS translateX(-50%) loop at 12vw, speed 30s, pause on hover and prefers-reduced-motion. Sub line sits centred below.",
+    "personality": [
+     "playful",
+     "brutal"
+    ],
+    "bestFor": [
+     "music-artist",
+     "event-conference",
+     "creative-agency",
+     "kids-toys",
+     "fitness-gym",
+     "fashion-ecommerce"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Two26 Studio"
+    ]
+   },
+   {
+    "id": "hero-index-list-first",
+    "name": "Index list as hero",
+    "wireframe": "Studio (small)        Selected work\n01 Project A ........ 2024\n02 Project B ........ 2023\n03 Project C ........ 2023",
+    "description": "No headline: first viewport is a hairline-ruled list of projects, hovering a row shows a floating image preview following cursor. Mobile: tap shows inline thumbnail.",
+    "personality": [
+     "editorial",
+     "technical",
+     "minimal"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "architecture-studio",
+     "photographer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Artemii Lebedev"
+    ]
+   },
+   {
+    "id": "hero-sentence-statement",
+    "name": "Single statement paragraph",
+    "wireframe": "We make ___ for people who ___ .\n(set at 5vw, indented 2 cols, with inline images)",
+    "description": "One long statement at 4-6vw, with small rounded inline images/pills between words and one underlined link. No button, no screenshot.",
+    "personality": [
+     "editorial",
+     "warm",
+     "modern"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "nonprofit",
+     "law-consulting",
+     "edtech",
+     "architecture-studio",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Santal"
+    ]
+   },
+   {
+    "id": "hero-numbered-manifesto",
+    "name": "Numbered statement list",
+    "wireframe": "Product is\n  1. first claim\n  2. second claim\n[Sign up]  [Download]",
+    "description": "Heading start 'X is' followed by an ordered list of 2 sentences set at 40px. Small body paragraph and two plain buttons. No imagery.",
+    "personality": [
+     "technical",
+     "editorial",
+     "calm"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "saas",
+     "developer-tool",
+     "edtech",
+     "ai-product",
+     "fintech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Are.na"
+    ]
+   },
+   {
+    "id": "hero-terminal-live-demo",
+    "name": "Live code/terminal hero",
+    "wireframe": "Headline left      | $ npx create ...\nsub + install cmd  | > output streaming",
+    "description": "Left 5 cols headline and copy-able install command (mono pill); right 7 cols a real, typing/streaming code window. Dark surface, 13px mono. Mobile: demo below, shorter.",
+    "personality": [
+     "technical",
+     "dark"
+    ],
+    "bestFor": [
+     "developer-tool",
+     "ai-product",
+     "saas"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "hero-interactive-canvas",
+    "name": "Interactive canvas / WebGL",
+    "wireframe": "[ full-bleed canvas reacts to cursor ]\n  tiny headline centred, 18px",
+    "description": "Fullscreen canvas (particles, fluid, 3D model) reacting to pointer; typography small and restrained so the object is the hero. Needs static poster fallback on mobile.",
+    "personality": [
+     "cinematic",
+     "playful",
+     "technical"
+    ],
+    "bestFor": [
+     "music-artist",
+     "ai-product",
+     "creative-agency",
+     "automotive",
+     "event-conference",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "hero-grid-of-images-collage",
+    "name": "Scattered image collage",
+    "wireframe": "[img]      [img]\n      HEADLINE\n [img]        [img]",
+    "description": "5-8 images of differing sizes placed absolutely around centred headline, slight rotations (-3 to 4deg), subtle parallax. Mobile: 3 images only.",
+    "personality": [
+     "playful",
+     "warm",
+     "editorial"
+    ],
+    "bestFor": [
+     "kids-toys",
+     "wedding",
+     "coffee-cafe",
+     "restaurant",
+     "photographer-portfolio",
+     "fashion-ecommerce",
+     "creative-agency",
+     "beauty-skincare",
+     "hotel-travel",
+     "furniture-home"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Emblematica"
+    ]
+   },
+   {
+    "id": "hero-vertical-text-portrait",
+    "name": "Vertical text + portrait",
+    "wireframe": "| NAME rotated 90° | tall portrait 4:5 | meta |",
+    "description": "Name set vertical via writing-mode, tall image centre, small meta right. Calm, gallery-like.",
+    "personality": [
+     "luxurious",
+     "editorial"
+    ],
+    "bestFor": [
+     "photographer-portfolio",
+     "fashion-ecommerce",
+     "wedding",
+     "jewelry",
+     "beauty-skincare",
+     "designer-portfolio",
+     "music-artist"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Daddy Yankee site"
+    ]
+   },
+   {
+    "id": "hero-dashboard-ui-peek",
+    "name": "Cropped UI peek",
+    "wireframe": "Headline left\n               +--- UI card cropped by right edge",
+    "description": "Headline at 56px left, product UI card rotated 0deg placed to overflow right/bottom with a 1px border and soft shadow; not a full screenshot - a single focused widget.",
+    "personality": [
+     "modern",
+     "technical"
+    ],
+    "bestFor": [
+     "saas",
+     "fintech",
+     "ai-product",
+     "developer-tool"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Soma",
+     "Muesli",
+     "Linear"
+    ]
+   },
+   {
+    "id": "hero-feature-slider-counter",
+    "name": "Feature slider with counter + thumbs",
+    "wireframe": "[ full-width feature image            1 / 10 ]\n[Buy] [Read]\n[thumb][thumb][thumb][thumb] short headlines",
+    "description": "Full-width slide (16:9, 70vh) with a '1 / 10' counter and two small buttons; below it a row of 4-5 thumbnails with category tag and one-line summary acts as navigation. Delta Cafés and Bulletproof use numbered panels (01-03) or '1/5' carousels. 375px: slide 4:5, thumbnails become a horizontal scroller.",
+    "personality": [
+     "editorial",
+     "warm"
+    ],
+    "bestFor": [
+     "coffee-cafe",
+     "restaurant",
+     "fashion-ecommerce",
+     "nonprofit",
+     "event-conference",
+     "creative-agency",
+     "hotel-travel",
+     "real-estate"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Kinfolk",
+     "Delta Cafés",
+     "Bulletproof"
+    ]
+   },
+   {
+    "id": "hero-stacked-words-over-tiles",
+    "name": "One word per line above image tiles",
+    "wireframe": "Create\nDesire\nthrough\nDisruption\n[tile][tile][tile][tile]",
+    "description": "Headline set one word per line at 9-11vw, left aligned, line-height .9; under it a row of 4-6 image tiles of work and a short tagline + 'about us' button. 375px: 14vw type, tiles in 2x2.",
+    "personality": [
+     "bold",
+     "editorial"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "music-artist",
+     "event-conference",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Bulletproof"
+    ]
+   },
+   {
+    "id": "hero-context-labels-over-mockup",
+    "name": "Left-aligned hero with context labels over mockup",
+    "wireframe": "Headline (2 lines, left)\nsubhead  [CTA]  note\n desk  bus  bed\n[ browser mockup ]",
+    "description": "Left-aligned 56px two-line headline, 20px subhead, one button and a 13px note about price/platform; a row of 3 context labels (where it is used) sits above a single focused UI mockup. No centred layout, no second button. 375px: type 36px, mockup full width.",
+    "personality": [
+     "modern",
+     "calm",
+     "technical"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "edtech",
+     "fintech",
+     "health-clinic"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Muesli"
+    ]
+   },
+   {
+    "id": "hero-short-headline-waitlist",
+    "name": "Three-word headline + waitlist",
+    "wireframe": "Know your mind (96px)\nsubhead   [Join waitlist]\nsmall data-attribution line",
+    "description": "Very short headline at 8-10vw, one-line subhead, a single waitlist button and a small attribution/footnote line; nav is just icon + two links. 375px: headline 15vw.",
+    "personality": [
+     "calm",
+     "modern"
+    ],
+    "bestFor": [
+     "health-clinic",
+     "ai-product",
+     "saas",
+     "fintech",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Soma"
+    ]
+   },
+   {
+    "id": "hero-announcement-headline-mockup",
+    "name": "Announcement bar + headline + issue mockup",
+    "wireframe": "[New] Loops launch ->\nHeadline (left)   |  UI mockup\nsubhead           |  w/ activity feed",
+    "description": "Slim announcement bar above nav; headline and subhead left, a concrete product object (one issue with its activity feed) right. 375px: mockup below at 100%.",
+    "personality": [
+     "technical",
+     "modern"
+    ],
+    "bestFor": [
+     "saas",
+     "developer-tool",
+     "ai-product",
+     "fintech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Linear"
+    ]
+   },
+   {
+    "id": "hero-logo-carousel-over-graphic",
+    "name": "Hero with logo carousel over generative graphic",
+    "wireframe": "Headline  [Get started] [Sign up with Google]\n[ rotating customer logos over graphic wave ]",
+    "description": "Headline left, two CTA buttons (one a social sign-in), customer logos rotating in a carousel over a generated colour graphic behind the right half. 375px: graphic becomes a 160px band.",
+    "personality": [
+     "corporate",
+     "bold"
+    ],
+    "bestFor": [
+     "fintech",
+     "saas",
+     "developer-tool",
+     "law-consulting"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Stripe"
+    ]
+   },
+   {
+    "id": "hero-prompt-and-video",
+    "name": "Prompt box + video hero",
+    "wireframe": "Headline\n[Get started]   (0:36 video)\nsample agent prompt",
+    "description": "Headline, one CTA and a timed video thumbnail beside a literal sample prompt shown as text; the product is shown by input rather than screenshot. 375px: video first, prompt below.",
+    "personality": [
+     "modern",
+     "technical"
+    ],
+    "bestFor": [
+     "ai-product",
+     "saas",
+     "developer-tool"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Framer"
+    ]
+   },
+   {
+    "id": "hero-ui-on-wallpaper",
+    "name": "Product UI over desktop wallpaper",
+    "wireframe": "Centred headline + 2 buttons\n[ wallpaper image with dock + windows ]",
+    "description": "Centred headline and two buttons, followed by a full-width image of a desktop wallpaper with app windows and a dock: context rather than screenshot. 375px: wallpaper cropped to 4:5.",
+    "personality": [
+     "playful",
+     "modern"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Notion"
+    ]
+   },
+   {
+    "id": "hero-rotating-photo-mission",
+    "name": "Rotating photo band + mission paragraph",
+    "wireframe": "[ photos cross-fade, full width, 60vh ]\nHeadline   mission paragraph (cols 7-12)",
+    "description": "Full-width photo band cross-fading every 5s; headline left at 7vw, mission paragraph right cols 7-12 at 20px; numbered chapter nav 01-04 above. 375px: stacked, paragraph 18px.",
+    "personality": [
+     "editorial",
+     "warm"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "edtech",
+     "health-clinic",
+     "hotel-travel",
+     "real-estate",
+     "fitness-gym"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Walton Family Foundation opportunity report"
+    ]
+   },
+   {
+    "id": "hero-single-heading-single-button",
+    "name": "One heading, one button",
+    "wireframe": "The perfect gift\n[ GIVE NOW ]",
+    "description": "Hero is a two-word heading plus a single high-contrast button; no image above fold; announcement line above with a fact. 375px: heading 12vw, button full width.",
+    "personality": [
+     "bold",
+     "practical"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "event-conference",
+     "fitness-gym",
+     "law-consulting",
+     "health-clinic"
+    ],
+    "generic": false,
+    "seenOn": [
+     "charity: water"
+    ]
+   },
+   {
+    "id": "hero-heading-over-featured-project",
+    "name": "Heading over featured-project image",
+    "wireframe": "Future-Facing Creators of ...   [Scroll Down]\n[ full-width image of one project ]",
+    "description": "Statement heading in the top 30vh, then one project image full width as hero, with a scroll cue; the image is the latest work, not stock. 375px: image 4:5.",
+    "personality": [
+     "editorial",
+     "bold"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "music-artist",
+     "event-conference",
+     "architecture-studio",
+     "designer-portfolio",
+     "photographer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Preymaker"
+    ]
+   },
+   {
+    "id": "hero-centered-headline-two-buttons",
+    "name": "Centered headline + 2 buttons + screenshot",
+    "wireframe": "Badge pill\n   Big centred headline\n   subtext paragraph\n [Primary] [Secondary]\n   [ screenshot ]",
+    "description": "The AI default: centred 56-72px headline, 20px grey subtext, two buttons, large UI screenshot below with gradient glow.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product"
+    ],
+    "generic": true,
+    "seenOn": [
+     "Notion",
+     "Cursor"
+    ]
+   }
+  ],
+  "proof": [
+   {
+    "id": "proof-stat-row-four",
+    "name": "Four-stat row",
+    "wireframe": "[2]  [12+]  [Global]  [8]\nlabels (13px)",
+    "description": "Four equal columns directly under hero, numerals 56-72px in display font, label 14px under each; separated by 1px dividers; some figures are words ('Global'). Row sits in container, 96px vertical padding. 375px: 2x2 grid.",
+    "personality": [
+     "corporate",
+     "technical"
+    ],
+    "bestFor": [
+     "fintech",
+     "health-clinic",
+     "saas",
+     "edtech",
+     "law-consulting",
+     "real-estate"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Polpharma Biologics",
+     "Stripe"
+    ]
+   },
+   {
+    "id": "proof-customer-story-links",
+    "name": "Customer story links, not logos",
+    "wireframe": "Trusted by teams shipping big sites\nMiro  Perplexity  Legora  Mixpanel\n(8 links)  [See sites]",
+    "description": "Eight company names as large text links (24px) in a 4x2 grid, each linking to a case study; ends with a gallery link. 375px: two columns.",
+    "personality": [
+     "modern",
+     "technical"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "fintech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Framer"
+    ]
+   },
+   {
+    "id": "proof-partner-count-logo-grid",
+    "name": "Count + partner logo grid",
+    "wireframe": "21 partners\n[logo][logo][logo][logo][logo]\n+ text list duplicate",
+    "description": "Large numeral (96px) with label, then a 6-col grid of monochrome logos 48px high; below it a plain text list of the same names for accessibility. 375px: 3 columns.",
+    "personality": [
+     "bold",
+     "editorial"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "event-conference",
+     "nonprofit",
+     "saas",
+     "fintech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Preymaker"
+    ]
+   },
+   {
+    "id": "proof-accreditation-badges",
+    "name": "Accreditation badges in footer zone",
+    "wireframe": "[Candid][Charity Navigator][BBB][Charity Watch]",
+    "description": "Four monochrome badges 64px high in one row above legal text, each linking to its rating page; only real ones. 375px: 2x2 wrap.",
+    "personality": [
+     "practical",
+     "calm"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "health-clinic",
+     "law-consulting",
+     "fintech",
+     "real-estate",
+     "automotive"
+    ],
+    "generic": false,
+    "seenOn": [
+     "charity: water"
+    ]
+   },
+   {
+    "id": "proof-customer-metric-list",
+    "name": "Customer + single metric list",
+    "wireframe": "Notion      cut costs 40%\nKlaviyo     ...\nOpenEvidence ...",
+    "description": "Each customer is a row: name left (cols 1-3), one concrete usage or cost metric right (cols 4-12) in 20px, hairline between rows; no logos. 375px: stacked name above metric.",
+    "personality": [
+     "technical",
+     "honest"
+    ],
+    "bestFor": [
+     "developer-tool",
+     "saas",
+     "ai-product",
+     "fintech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Vercel"
+    ]
+   },
+   {
+    "id": "proof-logo-strip",
+    "name": "Greyscale logo strip",
+    "wireframe": "Trusted by   [logo] [logo] [logo] [logo] [logo]",
+    "description": "Single row of 5-6 grey logos under hero with a 'Trusted by' label. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "fintech"
+    ],
+    "generic": true,
+    "seenOn": [
+     "Notion"
+    ]
+   },
+   {
+    "id": "proof-press-pull-quotes-logos",
+    "name": "Press pull-quotes with publication wordmarks",
+    "wireframe": "| \"A room you   | \"The most    | \"Quietly the |\n|  stay in.\"    |  honest...\"  |  best in town\"|\n| THE TIMES     | Vogue        | Monocle       |\n| ------------- | ------------ | ------------- |",
+    "description": "Three or four equal columns (12-col grid, 3 cols each at 1200px+, gutters 32px), each a single pull-quote of max 14 words in 24-28px serif or grotesk, followed by the publication wordmark as a greyscale SVG at 20-24px tall and a small mono date. A 1px hairline sits on top of each column; no card backgrounds, no stars. At 375px the columns become a horizontal scroll-snap row of 80%-width quotes or a stacked list with hairline dividers; wordmarks stay left-aligned under each quote.",
+    "personality": [
+     "editorial",
+     "luxurious",
+     "calm"
+    ],
+    "bestFor": [
+     "restaurant",
+     "hotel-travel",
+     "furniture-home",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "GiveDirectly"
+    ]
+   },
+   {
+    "id": "proof-awards-ledger-year-issuer",
+    "name": "Awards ledger (year, award, issuer, project)",
+    "wireframe": "| RECOGNITION                                              |\n| 2025  Michelin Guide, 1 Star ........ Michelin  [link]  |\n| 2024  Best Public Building .......... RIBA      [link]  |\n| 2024  50 Best Hotels, No. 12 ........ 50 Best   [link]  |\n| 2023  Design Award, Gold ............ D&AD              |",
+    "description": "A full-width typographic table: 4 columns at desktop (year 80px in mono, award title in 20-24px display, issuer in 14px muted, optional linked project or review at the far right). Rows are 56-64px tall with 1px bottom rules, no icons, no badges. Rows highlight with an ink-to-paper colour swap on hover. Show 5-8 rows with a 'See all recognition' link. At 375px collapse to two lines per row: year and award on line one, issuer and link on line two, rules retained.",
+    "personality": [
+     "editorial",
+     "technical",
+     "minimal",
+     "luxurious"
+    ],
+    "bestFor": [
+     "architecture-studio",
+     "restaurant",
+     "hotel-travel"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Dishoom"
+    ]
+   },
+   {
+    "id": "proof-tearsheet-cover-row",
+    "name": "Magazine cover tear-sheet row",
+    "wireframe": "| AS SEEN IN                                               |\n| [cover] [cover] [cover] [cover] [cover]                  |\n| Wallpaper* Kinfolk  AD    Cereal  Elle Deco              |\n| Issue 214  No. 9    Mar   Vol. 31 Oct                    |",
+    "description": "A single row of 4-5 portrait magazine covers or opening spreads at a 3:4 ratio (about 200px wide at desktop, 24px gaps), each slightly rotated 0-2deg or set flat with a thin drop shadow. Under each: publication in 14px caps, issue and month in mono 12px, and the whole item links to the feature. Eyebrow label left-aligned above. At 375px it becomes a horizontal scroll-snap strip showing 2.3 covers at once so the next cover peeks in.",
+    "personality": [
+     "editorial",
+     "warm",
+     "calm"
+    ],
+    "bestFor": [
+     "photographer-portfolio",
+     "architecture-studio",
+     "furniture-home",
+     "restaurant"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "proof-clients-publications-wordlist",
+    "name": "Clients and publications as an inline text list",
+    "wireframe": "| COMMISSIONED BY                                          |\n| The New Yorker / Kinfolk / Apple / Nike / Cereal /       |\n| Monocle / Vogue Italia / Patagonia / Hermes / Wired /    |\n| PUBLISHED IN  Aperture, Hotshoe, Foam, The Guardian      |",
+    "description": "No logos: client and publication names set as one running paragraph in 28-40px light sans (or serif italic), separated by slashes or middle dots, line-height 1.3, max-width 960px, left-aligned under a 12px caps label. Two groups (Clients, Published in) stacked with 48px between. Names are plain text, linked to the relevant series only where a story exists. At 375px type drops to 22px and wraps naturally; nothing is truncated.",
+    "personality": [
+     "minimal",
+     "editorial",
+     "calm"
+    ],
+    "bestFor": [
+     "photographer-portfolio",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "proof-guest-rating-breakdown",
+    "name": "Aggregate rating with category breakdown",
+    "wireframe": "| 9.4   Exceptional          | Location     ======== 9.7  |\n| 1,284 verified stays       | Cleanliness  ======== 9.5  |\n| Tripadvisor 4.5 | Google 4.8 | Service      ======= 9.3  |\n|                            | Value        ====== 8.9    |",
+    "description": "Two columns (5/7). Left: score at 72-96px display weight, a one-word verdict at 18px, review count and verification note at 14px, and a row of source scores (Tripadvisor, Google, Booking-style) as small text pairs. Right: four to six category rows, each a label, a 4px-high rule filled to the score, and the numeric score in mono. One latest review quote may sit below. At 375px stack: score block first, bars full-width beneath, source scores wrap to a second line.",
+    "personality": [
+     "practical",
+     "modern",
+     "warm"
+    ],
+    "bestFor": [
+     "hotel-travel",
+     "restaurant",
+     "furniture-home"
+    ],
+    "generic": false,
+    "seenOn": []
+   }
+  ],
+  "features": [
+   {
+    "id": "feat-numbered-fig-rows",
+    "name": "Numbered figure rows",
+    "wireframe": "Fig 0.1  Title   short text\n  --------------------------------\nFig 0.2  Title   short text",
+    "description": "Vertical hairline-ruled list: 12-col row with figure number cols 1-2, title cols 3-6, text cols 7-11. Numbers mono. Optional single sticky image on the right changes per hovered row.",
+    "personality": [
+     "technical",
+     "editorial"
+    ],
+    "bestFor": [
+     "saas",
+     "developer-tool",
+     "ai-product",
+     "fintech",
+     "architecture-studio",
+     "law-consulting"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Linear",
+     "Are.na",
+     "Muesli"
+    ]
+   },
+   {
+    "id": "feat-sticky-left-scroll-right",
+    "name": "Sticky left, scrolling right",
+    "wireframe": "| sticky title+nav | card 1 |\n|                  | card 2 |\n|                  | card 3 |",
+    "description": "Left col 4 sticky (top 96px) with heading and anchor list; right col 8 scrolls large feature panels, each 80vh. Mobile: linear stack.",
+    "personality": [
+     "technical",
+     "modern"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "edtech",
+     "fintech",
+     "automotive",
+     "architecture-studio",
+     "real-estate",
+     "hotel-travel"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "feat-bento-asymmetric",
+    "name": "Asymmetric bento",
+    "wireframe": "| big 2x2 | small |\n|         | small |\n| wide 2x1 | tall |",
+    "description": "CSS grid 4 cols, 160px rows, gap 12px; tiles span 2x2, 2x1, 1x2 with a different surface per tile and real content (not icons). 375px: single column, tiles keep 4:3.",
+    "personality": [
+     "modern",
+     "playful"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "fintech",
+     "fitness-gym",
+     "edtech",
+     "automotive",
+     "hotel-travel",
+     "kids-toys",
+     "event-conference",
+     "beauty-skincare",
+     "fashion-ecommerce",
+     "jewelry",
+     "furniture-home",
+     "creative-agency",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Stripe"
+    ]
+   },
+   {
+    "id": "feat-tabbed-demo",
+    "name": "Tabbed live demo",
+    "wireframe": "[Tab A][Tab B][Tab C]\n+---------- demo panel ----------+",
+    "description": "Tabs row left aligned; panel swaps real UI/video. Auto-advances 6s with progress underline. Mobile: tabs scroll horizontally.",
+    "personality": [
+     "technical"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "fintech",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Santal"
+    ]
+   },
+   {
+    "id": "feat-accordion-image-swap",
+    "name": "Accordion with image swap",
+    "wireframe": "> Feature A  | [image]\nv Feature B text | \n> Feature C",
+    "description": "Left accordion (one open) 5 cols, right image 7 cols crossfades. Tap opens inline image on mobile.",
+    "personality": [
+     "modern",
+     "calm"
+    ],
+    "bestFor": [
+     "saas",
+     "edtech",
+     "health-clinic",
+     "fintech",
+     "fitness-gym",
+     "real-estate",
+     "hotel-travel",
+     "beauty-skincare"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "feat-text-only-definition-list",
+    "name": "Definition list, no icons",
+    "wireframe": "Term ........ explanation\nTerm ........ explanation",
+    "description": "Two-col dl: term in display font cols 1-4, definition cols 5-11 at 18px, rows separated by hairlines. Zero imagery.",
+    "personality": [
+     "editorial",
+     "calm"
+    ],
+    "bestFor": [
+     "law-consulting",
+     "nonprofit",
+     "architecture-studio",
+     "edtech",
+     "health-clinic",
+     "real-estate"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Damián Panes"
+    ]
+   },
+   {
+    "id": "feat-embedded-ui-fragments",
+    "name": "Feature visuals as embedded UI fragments",
+    "wireframe": "Heading + paragraph  |  [ gauge / status tags / list ]\nalternating, 5 blocks",
+    "description": "Each feature gets a purpose-drawn fragment (gauge, split bar, status tag group, playback bar), not a screenshot; blocks alternate sides at 5/7 columns, 160px gaps. 375px: fragment under text, 100%.",
+    "personality": [
+     "modern",
+     "calm",
+     "technical"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "health-clinic",
+     "fintech",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Soma",
+     "Muesli"
+    ]
+   },
+   {
+    "id": "feat-full-width-short-heading-link",
+    "name": "Full-width blocks: short heading + link",
+    "wireframe": "Agents turn ideas into code\none sentence       Learn more ->\n[ wide demo ]",
+    "description": "Each block spans the full width: 40px heading, 1-2 sentences max 480px, an inline link; the demo fills 100% width below. Blocks 120px apart. 375px: same, demo 4:3.",
+    "personality": [
+     "technical",
+     "modern"
+    ],
+    "bestFor": [
+     "developer-tool",
+     "ai-product",
+     "saas"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Cursor",
+     "Framer"
+    ]
+   },
+   {
+    "id": "feat-named-pillars-stack",
+    "name": "Named pillars as stacked text blocks",
+    "wireframe": "01 Bold\ntext...\n02 Confident\n03 Quiet",
+    "description": "Three or four pillars, each a numbered one-word name at 64px with 2-3 lines of text beside it (cols 6-11); no icons, no cards, separated by whitespace only. 375px: name above text.",
+    "personality": [
+     "editorial",
+     "calm"
+    ],
+    "bestFor": [
+     "architecture-studio",
+     "law-consulting",
+     "creative-agency",
+     "nonprofit",
+     "designer-portfolio",
+     "real-estate",
+     "event-conference"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Santal",
+     "Sweet Tape"
+    ]
+   },
+   {
+    "id": "feat-three-integration-paths",
+    "name": "Three paths with CTA each",
+    "wireframe": "[No-code]  [Pre-integrated]  [Custom]\ntext        text            text\n[CTA]       [CTA]           [CTA]",
+    "description": "Three equal columns split by user type (not by feature), each with 1-line audience, 2 lines of text and its own CTA; stats line above ('API throughput'). 375px: stacked, CTAs full width.",
+    "personality": [
+     "corporate",
+     "technical"
+    ],
+    "bestFor": [
+     "fintech",
+     "developer-tool",
+     "saas",
+     "ai-product",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Stripe"
+    ]
+   },
+   {
+    "id": "feat-expandable-numbered-components",
+    "name": "Expandable numbered components + specs toggle",
+    "wireframe": "01 Case  [+]\n02 Dial   [+]\n...   [Specs]  [< >]",
+    "description": "Product anatomy as a 6-row list: numeral, component name, [+] toggling a 2-line description; a Specs toggle swaps to a table; prev/next carousel. Mono 13px for numerals. 375px: same, single column.",
+    "personality": [
+     "technical",
+     "luxurious"
+    ],
+    "bestFor": [
+     "jewelry",
+     "automotive",
+     "furniture-home",
+     "developer-tool",
+     "fashion-ecommerce"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Prägen Hätlen"
+    ]
+   },
+   {
+    "id": "feat-three-icon-cards",
+    "name": "3 icon cards",
+    "wireframe": "[icon]   [icon]   [icon]\nTitle    Title    Title\ntext     text     text",
+    "description": "Three equal cards, rounded-xl, centered icon in tinted circle, title and 2-line text. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product"
+    ],
+    "generic": true,
+    "seenOn": [
+     "Polpharma Biologics"
+    ]
+   },
+   {
+    "id": "feat-service-trio-tall-photo-columns",
+    "name": "Three tall photo columns with revealed inclusions",
+    "wireframe": "| [ tall photo ]  [ tall photo ]  [ tall photo ]           |\n| PLANNING        STYLING         DAY-OF                   |\n| Full planning   Florals, tables Coordination             |\n| (hover: lists inclusions, link: Learn more)              |",
+    "description": "Three full-height 3:5 photo columns across the container with 16px gaps. Each shows the service name in 28px serif over the image bottom with a one-line description. On hover the image darkens and an inclusions list (4-5 items) fades up with a 'Learn more' link. The focused column expands to 45% width while the others reduce to 27.5%. At 375px columns stack as 4:5 cards with inclusions always visible beneath.",
+    "personality": [
+     "luxurious",
+     "editorial",
+     "warm",
+     "calm"
+    ],
+    "bestFor": [
+     "wedding",
+     "hotel-travel"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "feat-service-menu-italic-leaders",
+    "name": "Service menu with italic descriptions",
+    "wireframe": "| Full planning .................... from 6,500            |\n|   Twelve months, one person, every detail.               |\n| Partial planning ................. from 3,200            |\n|   Venue, vendors and the final eight weeks.              |\n| Day-of coordination .............. from 1,400            |",
+    "description": "A restaurant-menu style list: service name in 28px serif, dotted leader, 'from' price in 18px mono, and below an italic 16px one-line description in muted colour. Rows separated by 24px with no rules, max-width 720px, centred. A small link 'Enquire about this' follows each description. At 375px leaders are dropped and price appears beneath the name.",
+    "personality": [
+     "luxurious",
+     "warm",
+     "calm",
+     "editorial"
+    ],
+    "bestFor": [
+     "wedding",
+     "restaurant"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "feat-planning-toolset-thumb-strip",
+    "name": "Planning toolset strip with UI thumbnails",
+    "wireframe": "| [site]    [registry]  [guest list] [invites]  [RSVP]     |\n| Website   Registry    Guest list   Invitations RSVP      |\n| one-line  one-line    one-line     one-line    one-line  |",
+    "description": "Five equal columns, each with a rounded UI-thumbnail (a cropped screenshot of the tool on a pastel background) at 160px tall, tool name 16px semibold, and one 14px line. All tiles link to a feature page; the active hover lifts 4px. A strip headline in serif sits above. At 375px a horizontal scroll-snap row of 70% width tiles.",
+    "personality": [
+     "modern",
+     "playful",
+     "practical",
+     "warm"
+    ],
+    "bestFor": [
+     "wedding"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Zola",
+     "Joy (withjoy)"
+    ]
+   }
+  ],
+  "story": [
+   {
+    "id": "story-heritage-block-thumb-row",
+    "name": "Heritage block with thumbnail row",
+    "wireframe": "Since 1961\n[ large sepia photo ]   paragraph\n[t][t][t][t][t][t]",
+    "description": "Large photo (cols 1-7, 4:3) with 'Since 19xx' heading and paragraph (cols 9-12); beneath, a row of six equal archival thumbnails 160px with 8px gaps. 375px: photo full width, thumbs in a horizontal scroller.",
+    "personality": [
+     "warm",
+     "editorial"
+    ],
+    "bestFor": [
+     "coffee-cafe",
+     "restaurant",
+     "furniture-home",
+     "jewelry",
+     "hotel-travel",
+     "automotive",
+     "fashion-ecommerce",
+     "kids-toys",
+     "fitness-gym",
+     "real-estate",
+     "beauty-skincare",
+     "health-clinic"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Delta Cafés"
+    ]
+   },
+   {
+    "id": "story-timeline-alternating-years",
+    "name": "Alternating timeline with year labels",
+    "wireframe": "1999 ---- [img cluster] text\n    text [img cluster] ---- 2004",
+    "description": "Centre axis; alternating left/right blocks each with a year label at 14vw, large caps heading (split across two lines), image cluster of 2-3 offset images and a callout. 375px: axis on the left, blocks stack.",
+    "personality": [
+     "bold",
+     "editorial"
+    ],
+    "bestFor": [
+     "music-artist",
+     "nonprofit",
+     "automotive",
+     "event-conference",
+     "hotel-travel",
+     "furniture-home",
+     "architecture-studio",
+     "fintech",
+     "real-estate",
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "creative-agency"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Daddy Yankee site"
+    ]
+   },
+   {
+    "id": "story-chaptered-report",
+    "name": "Chaptered report with parenthesised numbers",
+    "wireframe": "( 05 )  Challenges\nsubheaded findings x3\nphoto grid",
+    "description": "Each chapter starts with '( 05 )' in 14px mono, 7vw heading, three subheaded findings in 3 cols, followed by a photo grid; chapters repeat the same module so readers learn it. 375px: single column, findings stacked.",
+    "personality": [
+     "editorial",
+     "calm"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "edtech",
+     "health-clinic",
+     "law-consulting",
+     "architecture-studio",
+     "fintech",
+     "event-conference"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Walton Family Foundation opportunity report"
+    ]
+   },
+   {
+    "id": "story-subsection-numbering-longform",
+    "name": "Numbered subsections 02.01 / 02.02",
+    "wireframe": "02.01 Brand\n02.02 Founder\n02.03 Atelier\n[photo]  long text",
+    "description": "About split into decimal-numbered subsections, each with its own photo (4:5) beside a 640px text column; etymology of the name in a 2-entry definition block. 375px: photo above text.",
+    "personality": [
+     "luxurious",
+     "editorial"
+    ],
+    "bestFor": [
+     "jewelry",
+     "fashion-ecommerce",
+     "architecture-studio",
+     "wedding",
+     "beauty-skincare",
+     "photographer-portfolio",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Prägen Hätlen"
+    ]
+   },
+   {
+    "id": "story-stacked-quote-lines",
+    "name": "Quote broken into stacked short lines",
+    "wireframe": "\"Short line\nanother short line\nand another\"  - Name",
+    "description": "Founder quote broken into 5-7 short lines at 6vw, left aligned in cols 2-9, attribution 14px mono; no card, no avatar. 375px: 9vw, full width.",
+    "personality": [
+     "editorial",
+     "bold"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "creative-agency",
+     "wedding",
+     "beauty-skincare",
+     "designer-portfolio",
+     "music-artist",
+     "fashion-ecommerce",
+     "law-consulting",
+     "coffee-cafe",
+     "restaurant",
+     "kids-toys",
+     "fitness-gym",
+     "photographer-portfolio",
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Walton Family Foundation opportunity report"
+    ]
+   },
+   {
+    "id": "story-alt-image-text-rows",
+    "name": "Alternating image/text rows",
+    "wireframe": "[img] text\ntext [img]\n[img] text",
+    "description": "50/50 rows alternating image side, 120px apart, heading + paragraph + link. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "coffee-cafe",
+     "health-clinic"
+    ],
+    "generic": true,
+    "seenOn": [
+     "Linear",
+     "Muesli"
+    ]
+   }
+  ],
+  "product-grid": [
+   {
+    "id": "pg-2col-large-editorial",
+    "name": "Two-column large",
+    "wireframe": "[ big image ][ big image ]\nname      price",
+    "description": "Two columns on desktop and also at 375px (8px gaps); 4:5 images, text 13px below, no card chrome; hover swaps to alt photo.",
+    "personality": [
+     "luxurious",
+     "editorial"
+    ],
+    "bestFor": [
+     "fashion-ecommerce",
+     "jewelry",
+     "beauty-skincare",
+     "furniture-home"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "pg-masonry-mixed-ratio",
+    "name": "Masonry mixed ratio",
+    "wireframe": "[tall][sq][tall]\n[sq][tall][sq]",
+    "description": "CSS columns 3 (2 mobile) with natural image ratios, gap 16px, caption on hover.",
+    "personality": [
+     "playful",
+     "editorial"
+    ],
+    "bestFor": [
+     "fashion-ecommerce",
+     "furniture-home",
+     "photographer-portfolio",
+     "kids-toys",
+     "jewelry",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "pg-list-table-rows",
+    "name": "List / table rows",
+    "wireframe": "name | material | size | price | [+]",
+    "description": "Each product one 72px row with thumb 56px, specs and price in tabular mono; hovering reveals larger image.",
+    "personality": [
+     "technical",
+     "editorial"
+    ],
+    "bestFor": [
+     "furniture-home",
+     "automotive",
+     "jewelry",
+     "designer-portfolio",
+     "real-estate"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "pg-color-swatch-first",
+    "name": "Colour-block cards",
+    "wireframe": "[ flat colour + cutout ]",
+    "description": "Each tile bg is product colour, cutout image, name set big inside; 3 cols.",
+    "personality": [
+     "playful",
+     "bold"
+    ],
+    "bestFor": [
+     "kids-toys",
+     "beauty-skincare",
+     "fashion-ecommerce",
+     "coffee-cafe"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "pg-horizontal-shelf",
+    "name": "Shelves by category",
+    "wireframe": "Category title  ->\n[p][p][p][p][p]",
+    "description": "Per-category row scroll-snap with 20% peek of next card; section titles with counts.",
+    "personality": [
+     "warm",
+     "practical"
+    ],
+    "bestFor": [
+     "furniture-home",
+     "coffee-cafe",
+     "kids-toys",
+     "fashion-ecommerce",
+     "restaurant"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Delta Cafés",
+     "Kinfolk"
+    ]
+   },
+   {
+    "id": "pg-labelled-roll-row-with-tabs",
+    "name": "Single row of products with use-case tabs",
+    "wireframe": "ROLL IT!\n[roll][roll][roll][roll][roll][roll]\n[Labeling][Paint][Bundling]  [Explore]",
+    "description": "One row of 6 cutout products at 150px with names under; tab chips below switch the descriptive copy by use case; single Explore link. 375px: row becomes swipeable with prev/next arrows.",
+    "personality": [
+     "playful",
+     "bold"
+    ],
+    "bestFor": [
+     "kids-toys",
+     "furniture-home",
+     "fashion-ecommerce",
+     "beauty-skincare"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Sweet Tape"
+    ]
+   },
+   {
+    "id": "pg-uniform-price-tiles",
+    "name": "Uniform price tiles + subscription tiles",
+    "wireframe": "[cover $22][cover $22][cover $22][cover $22]\n[Premium $80/yr][Digital $40/yr]",
+    "description": "Row of 4 identical covers (3:4) with the same price, then two wide subscription tiles side by side (cols 1-6, 7-12). 375px: tiles 2-up, subscription stacked.",
+    "personality": [
+     "editorial",
+     "warm"
+    ],
+    "bestFor": [
+     "fashion-ecommerce",
+     "nonprofit",
+     "creative-agency",
+     "music-artist",
+     "coffee-cafe"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Kinfolk"
+    ]
+   },
+   {
+    "id": "pg-3col-cards-price-button",
+    "name": "3-4 col cards with button",
+    "wireframe": "[img] Name  $29 [Add to cart]",
+    "description": "Even grid cards with border, radius, rating stars, price, button. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "fashion-ecommerce",
+     "furniture-home",
+     "kids-toys"
+    ],
+    "generic": true,
+    "seenOn": []
+   },
+   {
+    "id": "pg-course-catalogue-facet-rail",
+    "name": "Course catalogue with facet rail",
+    "wireframe": "| Level     | [logo] Intro to Python      4.8* (12k)       |\n| [ ] Begin | Univ. of Michigan . Course . 4 wks . Free    |\n| [ ] Inter | [logo] Data Science Path    4.7* (8k)        |\n| Subject   | Certificate . 6 months . $39/mo              |\n| Duration  | 126 results     Sort: Popular v              |",
+    "description": "Left filter rail 260px (level, subject, duration, price, language) with checkboxes and counts; right results list or 3-col card grid with a view toggle. Each course card has partner logo 32px, title 18px semibold, partner name in muted 14px, metadata row (type, length, level) in mono 12px, rating with count, and price or 'Free'. Search field and results count at top, pagination or load-more at bottom. At 375px the rail becomes a 'Filters' button opening a bottom sheet, results become single-column cards.",
+    "personality": [
+     "practical",
+     "modern",
+     "corporate"
+    ],
+    "bestFor": [
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Coursera",
+     "edX"
+    ]
+   },
+   {
+    "id": "pg-subject-tabs-level-topic-lists",
+    "name": "Subject tabs with level-grouped topic lists",
+    "wireframe": "| [Math] [Science] [CS] [Data] [Logic]                     |\n| FOUNDATIONS         CORE              ADVANCED           |\n| Arithmetic          Algebra           Linear algebra     |\n| Geometry basics     Probability       Calculus II        |\n| Number sense        Statistics        Proof writing      |",
+    "description": "Large pill tabs (48px) across the top select a subject. The panel shows three columns by level (Foundations, Core, Advanced), each a list of topics in 18px semibold with a 14px muted one-line description and a small illustrated icon or progress ring. No card borders; the topic text is the link. Panel changes with a 200ms crossfade. A CTA 'Start learning' sits below. At 375px tabs scroll horizontally and the columns become an accordion with level as headings.",
+    "personality": [
+     "playful",
+     "modern",
+     "practical",
+     "warm"
+    ],
+    "bestFor": [
+     "edtech",
+     "kids-toys"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Brilliant"
+    ]
+   },
+   {
+    "id": "pg-release-sleeve-format-variants",
+    "name": "Release sleeves with format variants",
+    "wireframe": "| [sleeve]    [sleeve]    [sleeve]    [sleeve]             |\n| Album Title Album Title EP Title    Single               |\n| Vinyl . Col. Vinyl . CD  Vinyl . CD  Digital             |\n| $32         $38         $24          $2                  |",
+    "description": "4-column grid (2 at 768px) of 1:1 sleeve art with no radius and a 1px inner border, 24px gaps. Below: title 16px caps in the artist's display font, format chips in 11px mono (Vinyl, Colour vinyl, CD, Cassette, Digital), and the lowest price. Hover swaps to the back cover or the coloured vinyl photo. Sold-out and pre-order states appear as a corner label. A format filter row (All, Vinyl, CD, Merch) lets fans narrow quickly. At 375px two-up grid with chips wrapping.",
+    "personality": [
+     "bold",
+     "playful",
+     "technical",
+     "commerce"
+    ],
+    "bestFor": [
+     "music-artist"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Bonobo",
+     "Sub Pop Records"
+    ]
+   },
+   {
+    "id": "pg-discography-year-table",
+    "name": "Discography year table with art on hover",
+    "wireframe": "| 2024  Title One              LP    Label X   [Listen]    |\n| 2022  Title Two              EP    Label X   [Listen]    |\n| 2019  Title Three            LP    Label Y   [Listen]    |\n| 2017  Title Four             Single Label Y  [Listen]    |",
+    "description": "A full-width table: year in 14px mono (80px), title in 32px display, format in 14px caps, label in 14px muted, and a streaming link at the right. Rows 64px with 1px rules; hovering shows a 200px sleeve image near the cursor and inverts the row colour. Filters (Albums, EPs, Singles, Remixes) sit above as a chip row. At 375px the table becomes two-line rows: year and title, then format and label, with a 48px thumbnail at left.",
+    "personality": [
+     "technical",
+     "minimal",
+     "brutal",
+     "editorial"
+    ],
+    "bestFor": [
+     "music-artist",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Sub Pop Records"
+    ]
+   },
+   {
+    "id": "pg-listing-map-split-cards",
+    "name": "Listings with map and card list",
+    "wireframe": "| [Buy v][Beds v][Price v][More] |       [ MAP ]           |\n| [photo]  $1,250,000            |    (price pins)         |\n| 3 bd . 2 ba . 1,820 sq ft      |        o $1.2M          |\n| 14 Elm Road, London            |   o $890k    o $1.4M    |",
+    "description": "Split view: left 55% scrollable list of listing cards, right 45% sticky map with price pins that highlight the hovered card. Filter bar sticks above with dropdowns (price, beds, type) and a 'Save search' link. Each card has a 3:2 photo carousel, price in 22px semibold, beds/baths/area in mono 13px, address in 14px, and a heart save button. Result count and sort in the header. At 375px a List/Map toggle switches the views and filters move into a full-screen sheet.",
+    "personality": [
+     "practical",
+     "modern",
+     "commerce"
+    ],
+    "bestFor": [
+     "real-estate",
+     "hotel-travel"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Redfin",
+     "Rightmove"
+    ]
+   },
+   {
+    "id": "pg-listing-feature-slabs-serif",
+    "name": "Luxury listing slabs",
+    "wireframe": "| [   wide hero photo of the property, 16:9   ]            |\n| Marylebone, London W1               Price on application |\n| Georgian townhouse . 6 bedrooms . 5 bathrooms . 4,200 sqft\n| View property ->                                         |",
+    "description": "One listing per row, full-container-width photo at 16:9 with the property name in 36px serif and location in 12px caps beneath; price or 'Price on application' right-aligned in 20px. A single line of facts in 14px mono. 96px between listings, no card borders. A quiet filter row (location, type, price) sits sticky at the top. At 375px the photo becomes 4:3 and the price drops below the title.",
+    "personality": [
+     "luxurious",
+     "editorial",
+     "calm",
+     "warm"
+    ],
+    "bestFor": [
+     "real-estate",
+     "hotel-travel"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Sotheby's Realty UK",
+     "Christie's International Real Estate"
+    ]
+   }
+  ],
+  "product-detail": [
+   {
+    "id": "pd-sticky-info-scroll-images",
+    "name": "Sticky info, scrolling images",
+    "wireframe": "images stack | sticky info",
+    "description": "Left 7 cols tall stacked images; right 5 cols sticky with title, price, variant, add-to-bag, accordion details.",
+    "personality": [
+     "editorial",
+     "luxurious"
+    ],
+    "bestFor": [
+     "fashion-ecommerce",
+     "jewelry",
+     "furniture-home",
+     "beauty-skincare"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "pd-configurator-steps",
+    "name": "360 viewer configurator",
+    "wireframe": "[ draggable 360 product ]  Drag | Night mode | Engrave\n colour dots   [Place your interest]",
+    "description": "Product is a drag-to-rotate 360 viewer filling 60vw; controls (Drag hint, Night Mode, Engrave) as text toggles under it; colour variants as 24px dots; one CTA that opens a modal. 375px: viewer 100vw x 60vh, controls under it.",
+    "personality": [
+     "technical",
+     "practical"
+    ],
+    "bestFor": [
+     "automotive",
+     "furniture-home",
+     "jewelry",
+     "fashion-ecommerce"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Prägen Hätlen"
+    ]
+   },
+   {
+    "id": "pd-story-scroll-detail",
+    "name": "Story scroll detail",
+    "wireframe": "hero -> material close-up -> use",
+    "description": "Product page as narrative: 4 full-bleed beats, buy bar sticky bottom.",
+    "personality": [
+     "editorial"
+    ],
+    "bestFor": [
+     "jewelry",
+     "furniture-home",
+     "beauty-skincare",
+     "coffee-cafe",
+     "automotive"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "pd-expandable-component-list",
+    "name": "Anatomy list under the product",
+    "wireframe": "[ product ]\n01 Crown [+] 02 Case [+] ...",
+    "description": "Under the product image a 6-row list of numbered components, each [+] expands description; Specs toggle swaps to a table. 375px: identical, single column.",
+    "personality": [
+     "technical",
+     "luxurious"
+    ],
+    "bestFor": [
+     "jewelry",
+     "automotive",
+     "furniture-home"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Prägen Hätlen"
+    ]
+   },
+   {
+    "id": "pd-tabs-image-left-info-right",
+    "name": "Image left, info right, tabs",
+    "wireframe": "[ image ] | Title $ [Add]\n          tabs: Desc Reviews",
+    "description": "Standard 50/50 with tabs. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "fashion-ecommerce",
+     "furniture-home"
+    ],
+    "generic": true,
+    "seenOn": []
+   },
+   {
+    "id": "pd-kit-contents-age-stage",
+    "name": "Age-stage kit with contents checklist",
+    "wireframe": "| [kit photo gallery]    | The Looker Play Kit  (3-4 mo)   |\n|                        | [0-3][4-6*][7-9][10-12] mo       \n|                        | v Skill: sight . reach . grasp  |\n|                        | $80 / kit   [Add to cart]       |\n| WHAT IS IN THE BOX  [thumb] [thumb] [thumb] [thumb]      |",
+    "description": "Two columns (55/45). Left, a gallery of play-in-context photos with the kit flat-lay as the last frame. Right, sticky: product name 32px, age-band chips (selected state filled), a three-item developmental-skill checklist with check marks, price, and a pill 'Add to cart'. A full-width 'What is in the box' row below lists each item as a 120px thumb with name and one-line play idea; a pediatric-advisor quote follows. At 375px gallery goes on top as swipe, and the buy panel becomes a sticky bottom bar with price and button.",
+    "personality": [
+     "playful",
+     "warm",
+     "practical",
+     "commerce"
+    ],
+    "bestFor": [
+     "kids-toys"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Lovevery"
+    ]
+   },
+   {
+    "id": "pd-age-grade-safety-spec-ledger",
+    "name": "Age grade and safety spec ledger",
+    "wireframe": "| [big product photo]    | Beech Stacking Rainbow          |\n| [thumb][thumb][scale]  | Age 1+  [Colour: natural|multi] |\n|                        | $48  [Add to basket]            |\n|                        | ----------------------------    |\n|                        | Material: beech, water-based    |\n|                        | Standard: EN71 / ASTM F963      |",
+    "description": "Two columns. Left gallery of 5-6 images including one with a child's hand for scale. Right, a compact info stack: name 28px, age badge as a coloured circle with '1+', colour-swatch selector, price and add button, then a key-value ledger in 14px (material, finish, dimensions, weight, certifications, cleaning) with 1px rules. A small boxed warning panel uses the regulated wording for age grading and choking hazards. A 'Made by' maker note follows. At 375px the ledger collapses into an accordion titled 'Safety and materials'.",
+    "personality": [
+     "practical",
+     "warm",
+     "calm",
+     "playful"
+    ],
+    "bestFor": [
+     "kids-toys"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Grimm's"
+    ]
+   }
+  ],
+  "gallery": [
+   {
+    "id": "gal-staggered-uneven-columns-load-more",
+    "name": "Staggered masonry, uneven columns",
+    "wireframe": "[a][b][c]\n[d] [e]  [f]\n   [Load more]",
+    "description": "Three columns with 5/3/4 items so column bottoms do not align; widths equal, heights vary; 24px gaps; 'Load more' text button instead of infinite scroll. 375px: 2 columns.",
+    "personality": [
+     "editorial",
+     "minimal"
+    ],
+    "bestFor": [
+     "architecture-studio",
+     "photographer-portfolio",
+     "designer-portfolio",
+     "creative-agency",
+     "furniture-home",
+     "hotel-travel"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Santal",
+     "minimal.gallery"
+    ]
+   },
+   {
+    "id": "gal-photo-strip-row",
+    "name": "Single photo strip row",
+    "wireframe": "[ph][ph][ph][ph][ph][ph]",
+    "description": "One row of 4-6 same-height photos (3:4), 8px gaps, bleeding off the right edge; used as an editorial break, no captions. 375px: native horizontal scroll, 70vw each.",
+    "personality": [
+     "editorial",
+     "warm"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "coffee-cafe",
+     "hotel-travel",
+     "restaurant",
+     "wedding",
+     "furniture-home",
+     "kids-toys",
+     "fitness-gym",
+     "real-estate",
+     "event-conference",
+     "beauty-skincare",
+     "health-clinic",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Walton Family Foundation opportunity report",
+     "Delta Cafés"
+    ]
+   },
+   {
+    "id": "gal-circular-photo-grid",
+    "name": "Circular photo grid",
+    "wireframe": "( o )( o )( o )\n( o )( o )( o )",
+    "description": "Photos cropped to circles 160-220px in a staggered grid, used to represent people without faces cards. 375px: 3 across at 96px.",
+    "personality": [
+     "warm",
+     "playful"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "edtech",
+     "health-clinic",
+     "creative-agency",
+     "kids-toys",
+     "fitness-gym"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Walton Family Foundation opportunity report"
+    ]
+   },
+   {
+    "id": "gal-full-width-divider-image",
+    "name": "Full-width divider image",
+    "wireframe": "[ ============ photo, no text ============ ]",
+    "description": "A single 40vh image across 100vw with no text or caption, used as a pause between dense sections. 375px: 30vh.",
+    "personality": [
+     "cinematic",
+     "minimal"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "architecture-studio",
+     "photographer-portfolio",
+     "hotel-travel",
+     "restaurant",
+     "wedding",
+     "furniture-home",
+     "real-estate",
+     "automotive",
+     "jewelry",
+     "fashion-ecommerce",
+     "coffee-cafe",
+     "beauty-skincare",
+     "music-artist",
+     "event-conference"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Preymaker"
+    ]
+   },
+   {
+    "id": "gal-justified-rows",
+    "name": "Justified rows",
+    "wireframe": "[ wide ][ narrow ][ wide ]",
+    "description": "Rows of equal height (240px) with variable widths, 6px gaps; lightbox with keyboard arrows. 375px: one image per row.",
+    "personality": [
+     "editorial",
+     "minimal"
+    ],
+    "bestFor": [
+     "photographer-portfolio",
+     "architecture-studio",
+     "hotel-travel",
+     "wedding",
+     "real-estate",
+     "furniture-home",
+     "restaurant",
+     "automotive",
+     "event-conference",
+     "fashion-ecommerce"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "gal-single-image-scroll",
+    "name": "One image per screen",
+    "wireframe": "[ image fit 100svh ]\ncaption 12 / 40",
+    "description": "Vertical full-viewport slides, image contained with 48px margin, counter and caption fixed bottom. 375px: same.",
+    "personality": [
+     "luxurious",
+     "minimal"
+    ],
+    "bestFor": [
+     "photographer-portfolio",
+     "fashion-ecommerce",
+     "architecture-studio",
+     "jewelry",
+     "wedding",
+     "hotel-travel",
+     "furniture-home",
+     "automotive",
+     "music-artist",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "gal-lightbox-grid",
+    "name": "3-col grid + lightbox",
+    "wireframe": "[img][img][img]\n[img][img][img]",
+    "description": "Even 3-col grid 16px gaps, click opens modal. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "wedding",
+     "hotel-travel"
+    ],
+    "generic": true,
+    "seenOn": []
+   },
+   {
+    "id": "gal-office-city-tiles-local-time",
+    "name": "Office city tiles with local time",
+    "wireframe": "| [London photo]  [New York photo]  [Singapore photo]      |\n| LONDON          NEW YORK          SINGAPORE              |\n| 14:02 GMT       09:02 EST         22:02 SGT              |\n| 1 Silk Street   601 Lexington     1 Raffles Quay         |",
+    "description": "A 3-up row (4-up on wide) of 4:5 office photographs in the same grade: reception, window view or skyline from the building. Text beneath each: city in 14px caps with letter-spacing, live local time in mono, and address in 14px muted, linking to the office page. Images zoom 3% on hover. A line above states number of offices and countries. At 375px tiles are 2-up and later wrap to a swipe row with city names overlaid.",
+    "personality": [
+     "corporate",
+     "calm",
+     "technical",
+     "editorial"
+    ],
+    "bestFor": [
+     "law-consulting",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Linklaters"
+    ]
+   },
+   {
+    "id": "gal-monochrome-people-contact-sheet",
+    "name": "Monochrome people contact sheet",
+    "wireframe": "| [portrait][portrait][portrait][portrait][portrait][port.]|\n| [portrait][portrait][portrait][portrait][portrait][port.]|\n| name       name       name      name      name      name |\n| (same crop, same light, same greyscale)                  |",
+    "description": "A dense 6-column grid (3 at tablet, 2 at 375px) of identically cropped portraits at 4:5, converted to greyscale with colour appearing on hover. Name and role in 12px caps captions under each; no cards. Every photo is shot in the same light and background so the rows read as one body of people. Interspersed every 6th tile is a candid working moment (meeting, whiteboard) in full colour to break the rhythm. At 375px two columns and no hover, caption always visible.",
+    "personality": [
+     "editorial",
+     "calm",
+     "minimal",
+     "corporate"
+    ],
+    "bestFor": [
+     "law-consulting",
+     "health-clinic",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": []
+   }
+  ],
+  "work-index": [
+   {
+    "id": "work-hover-image-sequence-tiles",
+    "name": "Tiles with hover image sequence",
+    "wireframe": "[tile][tile][tile]\nName / category\n(there's a whole page for that)",
+    "description": "Six tiles in 3x2, 16:10, hover plays a 3-4 frame image sequence; name 20px and category 13px under; a wry aside and 'See all projects' link after. 375px: one column, sequence on tap.",
+    "personality": [
+     "playful",
+     "editorial"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "photographer-portfolio",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Two26 Studio"
+    ]
+   },
+   {
+    "id": "work-featured-carousel-plus-grid",
+    "name": "Featured carousel + list/grid toggle",
+    "wireframe": "Featured 1/5 [<][>]\n[List|Grid]\n[card][card][card][card]",
+    "description": "Top carousel with '1/5' counter, then list/grid toggle and a 4-col grid of ~14 cards each: image, client, title, tags; 'All work' link. 375px: 1 col, toggle remains.",
+    "personality": [
+     "bold",
+     "corporate"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "music-artist",
+     "event-conference",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Bulletproof"
+    ]
+   },
+   {
+    "id": "work-tagged-cards-search-count",
+    "name": "Tagged cards + filterable search with count",
+    "wireframe": "[card: client | campaign | VFX Color Design]\nsee more work (218)",
+    "description": "Cards 3-col with client name, campaign title and tag chips; link shows total count. Search overlay with filter tabs. Some cards are text-only with no image. 375px: 1 col.",
+    "personality": [
+     "technical",
+     "bold"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "music-artist",
+     "event-conference",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Preymaker"
+    ]
+   },
+   {
+    "id": "work-text-list-with-categories",
+    "name": "Plain text list mixing projects and industries",
+    "wireframe": "6 Ongoing Projects\nIndustrial\nHealth & medicine\nE-commerce",
+    "description": "Left-aligned stack of 24px names; industries and projects mixed in one list; interview card and dated article rows (DD.MM.YYYY | title | source | read) follow; no thumbnails. 375px: unchanged.",
+    "personality": [
+     "brutal",
+     "editorial"
+    ],
+    "bestFor": [
+     "designer-portfolio",
+     "creative-agency",
+     "photographer-portfolio",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Artemii Lebedev"
+    ]
+   },
+   {
+    "id": "work-card-grid-pagination",
+    "name": "Card grid with numbered pagination",
+    "wireframe": "[card][card][card]\n1 2 3 ... 134  Older",
+    "description": "3-col grid of 900x500 cards each with bold title, relative date and 'Visit' overlay; numbered pagination and filter index lists with counts. 375px: 1 col.",
+    "personality": [
+     "technical"
+    ],
+    "bestFor": [
+     "designer-portfolio",
+     "creative-agency",
+     "developer-tool"
+    ],
+    "generic": false,
+    "seenOn": [
+     "minimal.gallery"
+    ]
+   },
+   {
+    "id": "work-fullscreen-stack",
+    "name": "Full-screen project stack",
+    "wireframe": "project 1 (100svh, sticky)\nproject 2 overlaps",
+    "description": "Each project 100svh and position: sticky; title lower-left at 8vw, counter lower-right. 375px: 80svh.",
+    "personality": [
+     "bold",
+     "cinematic"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "music-artist",
+     "architecture-studio",
+     "designer-portfolio",
+     "automotive",
+     "photographer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "work-2col-cards",
+    "name": "2-col image cards",
+    "wireframe": "[img]  [img]\ntitle  title",
+    "description": "Even 2-col cards with title and tag, 24px gaps. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio"
+    ],
+    "generic": true,
+    "seenOn": []
+   },
+   {
+    "id": "work-couples-names-text-index",
+    "name": "Couples and venues as a text index",
+    "wireframe": "| Amelia & James      Villa Balbiano, Como      June 2024  |\n| Noor & Sam          Tuscany, Italy          Sept 2024    |\n| Priya & Tom         Cotswolds, UK           May 2023     |\n|  [ photo follows cursor over hovered row ]               |",
+    "description": "List of weddings as rows 88px tall: couple names in 36px serif, venue and place in 16px, month and year in mono. On hover a 4:5 photo from that day follows the cursor, rows fade to 40% except the active one. Click opens the full story. A season or region filter sits above as text links. At 375px rows become two lines with a 72px cover thumbnail at the right.",
+    "personality": [
+     "editorial",
+     "luxurious",
+     "minimal",
+     "warm"
+    ],
+    "bestFor": [
+     "wedding",
+     "photographer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Style Me Pretty",
+     "Junebug Weddings"
+    ]
+   },
+   {
+    "id": "work-real-wedding-story-cards-filters",
+    "name": "Real wedding story cards with venue and style filters",
+    "wireframe": "| [Season v][Venue type v][Style v][Location v]  38 stories|\n| [cover]        [cover]        [cover]                    |\n| Anna & Raf     Zoe & Mia      Kofi & Lena                |\n| Lake Garda     Barn, Devon    City hall, NYC             |\n| Garden . Boho  Rustic . Small Modern . Elopement         |",
+    "description": "A 3-col grid of cover photos at 4:5 with couple names 22px serif and location 14px, plus two style tags in mono. A sticky filter row above (season, venue type, style, location, guest count) with a count. Hover shows a 3-photo crossfade. Load more at bottom. Vendor credit line appears on card hover. At 375px 1 column with a Filters button opening a sheet.",
+    "personality": [
+     "editorial",
+     "warm",
+     "practical",
+     "luxurious"
+    ],
+    "bestFor": [
+     "wedding"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Here Comes The Guide",
+     "Style Me Pretty"
+    ]
+   }
+  ],
+  "case-study": [
+   {
+    "id": "cs-customer-cards-row",
+    "name": "Customer case cards row",
+    "wireframe": "[Hertz][URBN][Instacart][Le Monde]\nlogo + 1-line result + Read",
+    "description": "Four cards in 4 cols, each with colour field, logo, one-line quantified result and arrow link; follow the stat row. 375px: horizontal scroll with 80vw cards.",
+    "personality": [
+     "corporate",
+     "modern"
+    ],
+    "bestFor": [
+     "fintech",
+     "saas",
+     "developer-tool",
+     "ai-product",
+     "creative-agency"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Stripe"
+    ]
+   },
+   {
+    "id": "cs-repeating-program-module",
+    "name": "Repeating program module",
+    "wireframe": "Heading\n[stat][stat][stat]\nmission   3 priorities\n[photo grid]",
+    "description": "Same module repeats per programme: heading, three stat cards with images, one mission paragraph, three priority items, link, photo grid. Readers learn the pattern. 375px: stats stacked, photo grid 2-col.",
+    "personality": [
+     "editorial",
+     "calm"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "edtech",
+     "health-clinic"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Walton Family Foundation opportunity report"
+    ]
+   },
+   {
+    "id": "cs-pipeline-status-cards",
+    "name": "Pipeline cards with status",
+    "wireframe": "[Drug A | Ref: X | Phase III | Partners]\n(5 cards)",
+    "description": "Row-style cards: name, reference product, development status chip, partners; grouped under a heading, partner logos below. 375px: stacked cards.",
+    "personality": [
+     "corporate",
+     "technical"
+    ],
+    "bestFor": [
+     "health-clinic",
+     "law-consulting",
+     "fintech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Polpharma Biologics"
+    ]
+   },
+   {
+    "id": "cs-featured-external-card",
+    "name": "Featured external story card",
+    "wireframe": "[ photo ]  new  2025\nChasing the Feeling ->",
+    "description": "One wide card (photo 40%, text 60%) with 'new' tag, year, and title linking out to the publication. 375px: photo above.",
+    "personality": [
+     "editorial",
+     "minimal"
+    ],
+    "bestFor": [
+     "designer-portfolio",
+     "creative-agency",
+     "architecture-studio",
+     "photographer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Artemii Lebedev"
+    ]
+   },
+   {
+    "id": "cs-facts-sidebar",
+    "name": "Fact sidebar + long body",
+    "wireframe": "| Client / Role / Year | body narrative",
+    "description": "Sticky 3-col meta (labels 11px mono), 8-col body with full-bleed images between paragraphs. 375px: meta becomes a 2-col grid on top.",
+    "personality": [
+     "editorial",
+     "technical"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "architecture-studio",
+     "real-estate",
+     "photographer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "cs-hero-then-text-then-images",
+    "name": "Hero, text, image blocks",
+    "wireframe": "hero / intro / images",
+    "description": "Linear case study: full-width hero, centred 720px intro, image blocks alternating 1 and 2 up. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio"
+    ],
+    "generic": true,
+    "seenOn": []
+   }
+  ],
+  "testimonials": [
+   {
+    "id": "test-pull-line-headshot",
+    "name": "Bold pull-line + headshot",
+    "wireframe": "[face] Name, role\n**Short bold pull-line**\nfull quote text",
+    "description": "Five testimonials stacked in a 640px column: 56px round headshot, name/role 13px, bold one-sentence pull-line at 22px, then the full 3-4 sentence quote in regular. 375px: unchanged.",
+    "personality": [
+     "warm",
+     "editorial"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "wedding",
+     "beauty-skincare",
+     "health-clinic",
+     "fitness-gym",
+     "real-estate",
+     "photographer-portfolio",
+     "law-consulting",
+     "edtech",
+     "coffee-cafe",
+     "restaurant",
+     "fashion-ecommerce",
+     "furniture-home",
+     "jewelry",
+     "hotel-travel",
+     "kids-toys",
+     "event-conference",
+     "music-artist",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Two26 Studio"
+    ]
+   },
+   {
+    "id": "test-single-column-quote-stack",
+    "name": "Single column of quote cards",
+    "wireframe": "(avatar) quote text\n      Name, Title",
+    "description": "Quote cards stacked in a 720px column with 24px gaps; circular 40px avatar, quote 20px, name/title 14px; no carousel. 375px: full width.",
+    "personality": [
+     "modern",
+     "calm"
+    ],
+    "bestFor": [
+     "developer-tool",
+     "ai-product",
+     "saas",
+     "fintech",
+     "edtech",
+     "health-clinic",
+     "fitness-gym",
+     "law-consulting",
+     "nonprofit",
+     "kids-toys",
+     "automotive",
+     "event-conference"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Cursor"
+    ]
+   },
+   {
+    "id": "test-logo-quotes-with-claim",
+    "name": "Two logo quotes + scale claim",
+    "wireframe": "[logo] quote | [logo] quote\n50,000+ teams  Customer stories ->",
+    "description": "Two quotes in cols 1-6/7-12 with company logo in place of face, followed by a one-line scale claim and link. 375px: stacked.",
+    "personality": [
+     "technical",
+     "modern"
+    ],
+    "bestFor": [
+     "saas",
+     "developer-tool",
+     "fintech",
+     "ai-product",
+     "law-consulting",
+     "event-conference",
+     "creative-agency"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Linear"
+    ]
+   },
+   {
+    "id": "test-customer-mockups-as-proof",
+    "name": "Customer workspaces as proof",
+    "wireframe": "[mockup A][mockup B][mockup C]\nThe smartest teams already work this way",
+    "description": "No quotes: three customer-built workspace screenshots at 4:3 with the logo over each. 375px: swipeable.",
+    "personality": [
+     "modern",
+     "playful"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "creative-agency"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Notion"
+    ]
+   },
+   {
+    "id": "test-single-big-quote",
+    "name": "Single huge quote",
+    "wireframe": "\" quote at 5vw \"\n- Name, role",
+    "description": "One serif quote at 4-5vw in cols 2-11, auto-advance 8s, portrait 48px. 375px: 28px.",
+    "personality": [
+     "editorial",
+     "luxurious"
+    ],
+    "bestFor": [
+     "law-consulting",
+     "wedding",
+     "health-clinic",
+     "beauty-skincare",
+     "jewelry",
+     "hotel-travel",
+     "restaurant",
+     "real-estate",
+     "architecture-studio",
+     "coffee-cafe",
+     "fashion-ecommerce",
+     "furniture-home",
+     "nonprofit",
+     "automotive",
+     "music-artist",
+     "photographer-portfolio",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "test-3-cards-avatar",
+    "name": "3 cards with avatars",
+    "wireframe": "(avatar) quote  name",
+    "description": "Three equal cards, stars optional. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas"
+    ],
+    "generic": true,
+    "seenOn": []
+   }
+  ],
+  "pricing": [
+   {
+    "id": "price-two-subscription-tiles",
+    "name": "Two subscription tiles",
+    "wireframe": "[Premium $80/yr]  [Digital $40/yr  free trial]",
+    "description": "Two wide tiles side by side (cols 1-6, 7-12), price at 48px, one-line benefit, one button; no feature matrix. 375px: stacked.",
+    "personality": [
+     "editorial",
+     "warm"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "nonprofit",
+     "fashion-ecommerce",
+     "coffee-cafe",
+     "music-artist",
+     "beauty-skincare"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Kinfolk"
+    ]
+   },
+   {
+    "id": "price-donation-amounts",
+    "name": "Giving amounts with impact",
+    "wireframe": "$40  $240  $10,000\nwhat it provides\n100% of your donation",
+    "description": "Three amounts as huge numerals (12vw) each with 1-line impact; below a '100%' callout and a single button. 375px: amounts stacked.",
+    "personality": [
+     "bold",
+     "practical"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "event-conference",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "charity: water"
+    ]
+   },
+   {
+    "id": "price-nav-only",
+    "name": "No pricing section, link only",
+    "wireframe": "(pricing is a nav item and footer link)",
+    "description": "Page has no pricing block; Pricing lives in nav and footer, with closing CTA pointing to sales/signup. 375px: unchanged.",
+    "personality": [
+     "technical",
+     "minimal"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "fintech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Framer",
+     "Cursor",
+     "Notion"
+    ]
+   },
+   {
+    "id": "price-single-plan-statement",
+    "name": "Single price statement",
+    "wireframe": "$29/mo\neverything included  [list in 2 cols]",
+    "description": "One price at 96px, 6-8 included items in 2 columns, one button; no tiers. 375px: 1 col list.",
+    "personality": [
+     "calm",
+     "bold"
+    ],
+    "bestFor": [
+     "saas",
+     "edtech",
+     "fitness-gym",
+     "developer-tool",
+     "ai-product"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "price-comparison-matrix",
+    "name": "Full feature matrix",
+    "wireframe": "feature rows x plan columns",
+    "description": "Table with sticky header and plan CTA, grouped rows collapsible. 375px: plan selector tabs, one column visible.",
+    "personality": [
+     "technical"
+    ],
+    "bestFor": [
+     "saas",
+     "fintech",
+     "developer-tool",
+     "ai-product",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "price-3col-popular",
+    "name": "3 columns with Popular badge",
+    "wireframe": "Guest | Premium | Supporter\n[price] [CTA]  Compare all plans",
+    "description": "Three equal cards, middle highlighted, each name, tagline, price, button; 'Compare all plans' link. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas"
+    ],
+    "generic": true,
+    "seenOn": [
+     "Are.na"
+    ]
+   },
+   {
+    "id": "price-model-lines-from-table",
+    "name": "Model / collection lines with from-price",
+    "wireframe": "| Air Pure        from $69,900   516 mi   [Design]  [->]  |\n| Air Touring     from $77,900   406 mi   [Design]  [->]  |\n| Air Grand Tour  from $111,900  512 mi   [Design]  [->]  |\n| Gravity         from $94,900   450 mi   [Design]  [->]  |",
+    "description": "One row per model or collection, 72-96px tall, full-width with 1px rules. Columns: name in 24-32px display (4 cols), 'from' price in 20px with 'from' as 12px caps prefix (3 cols), one key spec such as range, lead time or seat count in mono (3 cols), and two compact actions: outlined 'Design yours' and an arrow link (2 cols). A small thumbnail appears on hover at the row's right, or inline at 56px on touch. Footnote line carries incentives, delivery fees and financing caveats at 12px. At 375px rows become stacked blocks: name and price on one line, spec below, buttons side by side.",
+    "personality": [
+     "technical",
+     "modern",
+     "luxurious",
+     "practical"
+    ],
+    "bestFor": [
+     "automotive",
+     "furniture-home"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Lucid Motors"
+    ]
+   },
+   {
+    "id": "price-configurator-running-total-bar",
+    "name": "Configurator sticky running-total bar",
+    "wireframe": "|  [ Paint ] [ Wheels ] [ Interior ] [ Range ]   <- steps  |\n|                                                          |\n|  (chosen car / sofa render, full width)                  |\n|----------------------------------------------------------|\n| Base 69,900 + Paint 1,200 + Wheels 2,000 = 73,100 [Order]|",
+    "description": "A 72px bar fixed to the viewport bottom through the configurator: left, a line-item sum in 14px mono showing base price plus each chosen option; centre, the live total in 28px display with a 'from' prefix that disappears once all steps are chosen; right, a filled primary button ('Order', 'Reserve', 'Continue'). Tapping the total opens a drawer listing every option with its delta. Monthly lease or financing estimate sits under the total at 12px. At 375px the bar shows only total plus button, with the breakdown in the drawer.",
+    "personality": [
+     "technical",
+     "modern",
+     "bold",
+     "luxurious"
+    ],
+    "bestFor": [
+     "automotive",
+     "furniture-home"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Lucid Motors"
+    ]
+   },
+   {
+    "id": "price-club-builder-frequency-size",
+    "name": "Coffee club builder (size, cadence, saving)",
+    "wireframe": "| 1 CHOOSE   [Hair Bender] [Holler Mtn] [Rotating roast]   |\n| 2 SIZE     ( 12 oz )  ( 2 lb )  ( 5 lb )                |\n| 3 EVERY    [1 wk] [2 wks*] [4 wks]       Save 10%        |\n| $16.20 / bag  (was $18.00)       [ Join the Club ]       |",
+    "description": "One bordered panel, max-width 960px, three numbered rows built from segmented controls: roast (chips), bag size (radio cards with per-bag price), cadence (segmented with the recommended one pre-selected and flagged). The summary row at the bottom shows the live per-bag price with the strike-through retail price, a green 'Save 10%' tag, and one filled 'Join the Club' button. Fine print below: skip, swap or cancel any time, free shipping threshold. At 375px segmented controls wrap to two lines and the summary and button become a sticky bottom bar.",
+    "personality": [
+     "practical",
+     "warm",
+     "commerce",
+     "modern"
+    ],
+    "bestFor": [
+     "coffee-cafe"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Stumptown Coffee Roasters",
+     "Counter Culture Coffee",
+     "Workshop Coffee (London)"
+    ]
+   },
+   {
+    "id": "price-ticket-tiers-sale-windows",
+    "name": "Ticket tiers by sale window",
+    "wireframe": "| EARLY BIRD  ~~$399~~   sold out                          |\n| STANDARD    $549   until 14 Mar   <- on sale  [Register] |\n| LATE        $699   from 15 Mar                           |\n| STUDENT     $149   ID required                           |",
+    "description": "A stacked list of ticket rows, each 80-100px: tier name in 24px display caps, price in 32px, a date window in mono 13px, and a short 'includes' line. The current tier has an accent fill and the only filled button; past tiers are struck through with 'sold out' and future ones are muted with their start date. A one-line countdown or seats-remaining note sits above the list. Group and team discount link sits below. At 375px rows stack: tier and price on one line, date and button below, button full-width on the active row only.",
+    "personality": [
+     "bold",
+     "practical",
+     "technical",
+     "modern"
+    ],
+    "bestFor": [
+     "event-conference"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Figma Config",
+     "CSS Day"
+    ]
+   },
+   {
+    "id": "price-pass-ladder-with-bundles",
+    "name": "Pass ladder with hotel and travel bundles",
+    "wireframe": "| GA          | VIP            | HOTEL + PASS               \n| 3 days      | 3 days + lounge| 3 nights + GA   [Best]     \n| $549        | $1,199         | from $1,090                \n| [Select]    | [Select]       | [Select]                   \n| Payment plan available: 4 x $137 . Sold out? Waitlist ->",
+    "description": "Three columns of equal height, each a stacked card with pass name 24px caps, a one-line inclusion statement, big price at 40px and a button. The bundle column carries a 'Best value' flag and lists nights and dates. A status line above ('Passes are sold out' with 'Join waitlist') replaces the buttons when stock runs out. Below the columns, a one-line payment-plan option with instalment amounts. At 375px columns become a vertical stack with the bundle first, each card collapsing its inclusions behind a 'What is included' toggle.",
+    "personality": [
+     "bold",
+     "playful",
+     "commerce",
+     "practical"
+    ],
+    "bestFor": [
+     "event-conference"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Coachella"
+    ]
+   },
+   {
+    "id": "price-fee-schedule-table",
+    "name": "Agency fee schedule with what is included",
+    "wireframe": "| SELLING FEES        Standard    Premium     Off-market   |\n| Commission          1.5% + VAT  1.25% + VAT  2.0% + VAT  |\n| Photography+plan    Included    Included     Included    |\n| Portal marketing    Included    Included     --          |\n| No sale, no fee     Yes         Yes          Yes         |",
+    "description": "A comparison table, max-width 1040px: first column feature labels at 16px, three service columns with headers at 18px semibold. The commission row is set larger (24px) with VAT or fees note at 12px; ticks are text ('Included', 'Yes') not icons. Zebra rows are not used, only 1px rules. A 'Book a free valuation' button repeats under the table, with a note on minimum term and tied-agreement length. At 375px the table becomes three accordion cards, one per service level, each listing rows as label-value pairs.",
+    "personality": [
+     "corporate",
+     "practical",
+     "calm",
+     "technical"
+    ],
+    "bestFor": [
+     "real-estate",
+     "law-consulting"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Knight Frank"
+    ]
+   },
+   {
+    "id": "price-valuation-range-estimate",
+    "name": "Instant valuation range band",
+    "wireframe": "| What is your home worth?                                 |\n| [ 14 Elm Road, London      ]  [ Get my estimate ]        |\n|                                                          |\n|  low 640k |=====[ 685k ]=====| high 730k  Confidence: High",
+    "description": "Address autocomplete input at 56px height plus a single button on a calm panel. After submit, the result shows a horizontal range band: low, mid and high figures in 32px display, the mid value as a marker on a 6px bar, a confidence label and three comparable sales as small rows (address, price, date). A 'Speak to a local agent' button follows, with the disclaimer that this is an estimate in 12px. At 375px input and button stack and the range figures sit in a three-column row under the bar.",
+    "personality": [
+     "practical",
+     "modern",
+     "corporate"
+    ],
+    "bestFor": [
+     "real-estate"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "price-wedding-collections-inclusions",
+    "name": "Collections with starting price and inclusions",
+    "wireframe": "| ESSENTIAL      | SIGNATURE         | ALL DAY             |\n| from 2,400     | from 3,900        | from 5,800          |\n| 6 hrs, 1 shoot | 9 hrs, 2 shooters | 12 hrs, 2 + film    |\n| gallery, prints| album, engagement | album, film, prints |\n| [Enquire]      | [Enquire]         | [Enquire]           |",
+    "description": "Three serif-led columns with generous 48px padding, no card borders but a hairline above each. Collection name in 12px letter-spaced caps, 'from' price in 36px serif italic, then coverage hours and team in one line, followed by 4-6 inclusions as a plain list. The middle column is marked 'Most chosen' by a small label, not a colour. Add-ons (engagement shoot, second venue) appear below as a two-column text list with prices. At 375px columns stack in the same order, each with its inclusions behind a toggle; the Enquire link stays visible.",
+    "personality": [
+     "luxurious",
+     "warm",
+     "editorial",
+     "calm"
+    ],
+    "bestFor": [
+     "wedding"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "price-investment-starting-at-note",
+    "name": "Investment-begins-at statement",
+    "wireframe": "|                                                          |\n|   Wedding collections begin at                           |\n|   GBP 3,200                                              |\n|   Full-day coverage, travel within the UK included.      |\n|   Request the full guide ->                              |",
+    "description": "A centred or left-aligned statement in a calm full-width band: 14px caps lead-in ('Investment begins at'), the figure in 56-72px serif, one sentence of what it covers in 18px, and a single text link requesting the full price guide via email capture. Nothing else competes; no table, no tiers. Width capped at 640px with 120px vertical padding. At 375px the figure drops to 44px and the band keeps 24px side padding.",
+    "personality": [
+     "luxurious",
+     "minimal",
+     "calm",
+     "editorial"
+    ],
+    "bestFor": [
+     "wedding",
+     "photographer-portfolio",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "TERAKAWA Photo Office"
+    ]
+   }
+  ],
+  "team": [
+   {
+    "id": "team-leader-cards-linkedin",
+    "name": "Leader cards with LinkedIn",
+    "wireframe": "[photo]  [photo]  [photo]  [photo]\nName  Role  in",
+    "description": "Four leaders in 4 cols, 1:1 portraits, name 18px, role 14px, LinkedIn link icon; no bios. 375px: 2x2.",
+    "personality": [
+     "corporate",
+     "calm"
+    ],
+    "bestFor": [
+     "health-clinic",
+     "law-consulting",
+     "fintech",
+     "edtech",
+     "saas",
+     "real-estate"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Polpharma Biologics",
+     "Santal"
+    ]
+   },
+   {
+    "id": "team-founders-group-photo-paragraph",
+    "name": "Founders photo + one paragraph",
+    "wireframe": "[ founders photo 16:9 ]\nparagraph (no names)  More about us ->",
+    "description": "One group photo full container width and one 640px paragraph describing experience; no individual cards. 375px: photo 4:3.",
+    "personality": [
+     "warm",
+     "playful"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "nonprofit",
+     "kids-toys",
+     "coffee-cafe",
+     "restaurant",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Emblematica"
+    ]
+   },
+   {
+    "id": "team-text-list-of-countries",
+    "name": "Countries as plain text list",
+    "wireframe": "Spain, Portugal, ...\nWorking Worldwide",
+    "description": "Twelve countries as one comma-separated line at 32px in place of a map; followed by the four-card team grid. 375px: wraps.",
+    "personality": [
+     "minimal",
+     "editorial"
+    ],
+    "bestFor": [
+     "architecture-studio",
+     "law-consulting",
+     "creative-agency"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Santal"
+    ]
+   },
+   {
+    "id": "team-roster-list",
+    "name": "Roster list",
+    "wireframe": "Name ..... Role ..... City",
+    "description": "Text-only 3-col table, names 28px, hover shows portrait 120px following cursor. 375px: name over role.",
+    "personality": [
+     "editorial",
+     "technical"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "architecture-studio",
+     "law-consulting",
+     "designer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "team-4col-circle-avatars",
+    "name": "Circle avatar cards",
+    "wireframe": "(avatar) Name Role social",
+    "description": "Four cards, circle 96px avatar, social icons. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas"
+    ],
+    "generic": true,
+    "seenOn": []
+   },
+   {
+    "id": "team-festival-lineup-by-billing",
+    "name": "Lineup set by billing size",
+    "wireframe": "| FRI          SAT           SUN                           |\n| HEADLINER A  HEADLINER C   HEADLINER E                   |\n| HEADLINER B  Headliner D   Headliner F                   |\n| artist artist artist . artist . artist . artist artist   |\n| small small . small . small . small . small . small      |",
+    "description": "A poster-style typographic lineup: three day columns (or one centred block), headliners in 48-72px condensed caps, second tier 28-36px, third tier 18-20px, all separated by middle dots and wrapping like a printed flyer. No photos. A tab or segmented control switches days; on hover each name underlines and links to the artist page or stage time. At 375px each day collapses into an accordion with names in a centred paragraph, headliners stacked.",
+    "personality": [
+     "bold",
+     "playful",
+     "brutal",
+     "editorial"
+    ],
+    "bestFor": [
+     "event-conference",
+     "music-artist"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Coachella",
+     "Lollapalooza",
+     "Primavera Sound",
+     "Rock Werchter"
+    ]
+   },
+   {
+    "id": "team-speaker-portrait-grid-talk",
+    "name": "Speaker portraits with talk titles",
+    "wireframe": "| [portrait]  [portrait]  [portrait]  [portrait]          |\n| Ada Smith   Lee Chen    Jo Park     Sam Ortiz           |\n| Figma       Vercel      Independent  Spotify            |\n| \"Design     \"Rendering  \"Type in    \"Systems at         |\n|  Systems\"    at edge\"    motion\"     scale\"             |",
+    "description": "A 4-column grid (3 at 1024px) of square or 4:5 portraits, uniform greyscale with colour on hover, 24px gaps. Under each: name in 18px semibold, company in 14px muted, and talk title in 14px italic or mono clamped to two lines. Optional track tag chip above the photo's bottom-left. Click opens a drawer with bio, abstract and session time. A filter row (All, Keynote, Design, Engineering) sits above. 'More speakers announced soon' occupies the last tile. At 375px the grid becomes 2 columns, with drawer opening full-screen.",
+    "personality": [
+     "modern",
+     "technical",
+     "editorial",
+     "practical"
+    ],
+    "bestFor": [
+     "event-conference",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Next.js Conf",
+     "CSS Day",
+     "beyond tellerrand"
+    ]
+   },
+   {
+    "id": "team-tutor-cards-rating-price",
+    "name": "Tutor cards with rating, language and price",
+    "wireframe": "| [photo] Maria G.  4.9*(312)   from $18 / lesson          |\n|         Spanish . Native . Speaks English, French        |\n|         \"I teach conversation through film.\"             |\n|         [Book trial]  [Message]                          |",
+    "description": "Horizontal list cards 180px tall: 140px square photo left, then name 20px semibold, rating with review count, price per lesson right-aligned in 20px. Second line: subject, native/certified tag and languages; third line: a two-line quote in 15px. Actions: filled 'Book trial lesson' and outlined 'Message'. A filter bar above (subject, price slider, availability) updates a count. At 375px cards stack with photo 64px circle top-left, price moves under the name, buttons full-width.",
+    "personality": [
+     "practical",
+     "modern",
+     "warm",
+     "commerce"
+    ],
+    "bestFor": [
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Preply"
+    ]
+   },
+   {
+    "id": "team-expert-credentials-institution-logos",
+    "name": "Expert credential block with institution marks",
+    "wireframe": "| Built by people who teach at                             |\n| [MIT] [Stanford] [Caltech]  [Duke]  [Oxford]             |\n|  [face] Dr. A. Rao   PhD Math, Stanford                  |\n|  [face] Prof. L. Ng  Cognitive Sci, MIT                  |\n|  [face] M. Duarte    Ex-teacher, 12 yrs                  |",
+    "description": "A heading with a row of five greyscale institution logos at 28px height, then a 3-column row of person lines: 56px circular face, name 16px semibold, credential and institution in 14px muted. No bios on the page, one 'Meet the team' link. Background is a lightly tinted band to separate it from product sections. At 375px logos wrap into two rows and the people list becomes one column of avatar plus text lines.",
+    "personality": [
+     "calm",
+     "practical",
+     "corporate",
+     "modern"
+    ],
+    "bestFor": [
+     "edtech",
+     "health-clinic"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Brilliant"
+    ]
+   },
+   {
+    "id": "team-instructor-strip-book-class",
+    "name": "Instructor portraits with format tag and book link",
+    "wireframe": "| COACHES                              [<]  [>]            |\n| [tall photo] [tall photo] [tall photo] [tall photo]      |\n| JADE         MARCUS       PRIYA        LEO               |\n| Run . Lift   Lift         Run          Strength          |\n| Book Jade ->  Book Marcus ->  ...                        |",
+    "description": "A horizontal scroller of tall 3:4 portraits (260px wide, 16px gaps) with first name in 28px condensed caps overlaid at the bottom, a format tag below (Run, Lift, HIIT) in 12px caps chips, and a 'Book [name]' link that opens the schedule filtered to that instructor. Arrow controls top-right; scroll-snap on touch. Photos are action shots, not studio headshots, with the same colour grade across the set. At 375px cards are 70% width and the peeking next card signals scroll.",
+    "personality": [
+     "bold",
+     "playful",
+     "modern",
+     "warm"
+    ],
+    "bestFor": [
+     "fitness-gym"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Barry's"
+    ]
+   },
+   {
+    "id": "team-coach-index-specialties-list",
+    "name": "Coach index with specialties and certifications",
+    "wireframe": "| 01  Dana Reyes     Strength . Mobility    NSCA-CSCS  ->  |\n| 02  Tom Aoki       Boxing . Conditioning  Ex-pro     ->  |\n| 03  Lena Fischer   Pre/postnatal          PN1, FMS   ->  |\n| [ hover: portrait follows cursor ]                       |",
+    "description": "A text index with 72px rows: number in mono, name in 28px condensed caps, specialties in 16px, certifications in a right-aligned mono column, arrow at the end. Hovering reveals a portrait that follows the cursor (240px wide); each row opens a profile with bio, class types and booking. Rows are divided by 1px rules and tighten on scroll. At 375px each row becomes a two-line block with a 48px thumbnail left and no hover state.",
+    "personality": [
+     "brutal",
+     "technical",
+     "bold",
+     "minimal"
+    ],
+    "bestFor": [
+     "fitness-gym",
+     "law-consulting"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "team-clinician-cards-credentials-availability",
+    "name": "Clinician cards with credentials and next slot",
+    "wireframe": "| [photo]  Dr. Sara Malik, MD        Internal Medicine     |\n|          12 yrs . English, Urdu, Arabic                  |\n|          Next available: Tue 10:30                       |\n|          [Book with Dr. Malik]                           |",
+    "description": "Two-column grid of cards (stacked at 768px), each with a 96px rounded-square photo, name and credential on one line (20px semibold), specialty in muted 14px, then experience years and languages in 14px with a divider dot. A green-dot availability line shows the next open slot, and a filled button books directly with that clinician. Board certification and registration number sit in 12px text at the card bottom. Filters above: specialty, language, in-person or virtual. At 375px cards are full-width, the photo shrinks to 72px.",
+    "personality": [
+     "calm",
+     "practical",
+     "warm",
+     "corporate"
+    ],
+    "bestFor": [
+     "health-clinic"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Tia",
+     "Parsley Health"
+    ]
+   },
+   {
+    "id": "team-care-team-by-role-tabs",
+    "name": "Care team grouped by role",
+    "wireframe": "| [Doctors] [Nurses] [Therapists] [Dietitians] [Admin]     |\n| ---------------------------------------------------------|\n| [photo] [photo] [photo]                                  |\n| Name   Credential  Name   Credential  Name  Credential   |\n| What I help with: one sentence per person                |",
+    "description": "Segmented tabs by role above a 3-column grid of 4:5 photos with name, credential and a one-line 'I help with...' in friendly first person. Role description (what this role does in your care) sits in a 16px intro paragraph under the active tab. An accreditation row (board names, registrations) appears below the grid in 12px. At 375px tabs become a horizontally scrollable chip row and the grid becomes 2 columns.",
+    "personality": [
+     "warm",
+     "calm",
+     "practical"
+    ],
+    "bestFor": [
+     "health-clinic",
+     "nonprofit"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "team-board-staff-directory-grouped",
+    "name": "Leadership, board and advisors directory",
+    "wireframe": "| LEADERSHIP                                               |\n| Name . Executive Director        Name . COO              |\n| BOARD OF DIRECTORS                                       |\n| Name, Chair (Affil.)  Name (Affil.)  Name (Affil.)       |\n| ADVISORS    Name . Name . Name . Name                    |",
+    "description": "Grouped roster under 12px caps group labels with 1px rules. Leadership gets 160px portraits in a 4-col grid; Board and Advisors are text-only, three columns, with name at 18px semibold and affiliation at 14px muted. Each group shows tenure years in mono. A link to annual reports, Form 990 or financials sits at the end to reinforce transparency. At 375px portraits go 2-up, text lists become a single column.",
+    "personality": [
+     "corporate",
+     "calm",
+     "practical"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "law-consulting",
+     "health-clinic"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Room to Read"
+    ]
+   },
+   {
+    "id": "team-field-staff-by-country-stories",
+    "name": "Local staff portraits tagged by country",
+    "wireframe": "| WHO DOES THE WORK        [Kenya] [India] [Malawi] [All]  |\n| [portrait]  Grace O. . Field officer . Kisumu, Kenya     |\n|             \"I know every household on my route.\"        |\n| [portrait]  Anil K.  . Program lead  . Bihar, India      |",
+    "description": "Alternating two-up story cards: 4:5 portrait in the field setting (not studio), name and role in 18px semibold, location with flag emoji or small flag icon, and a pull-quote in 22px serif. Filter chips by country re-order the list. Cards are separated by 64px of space, not borders. A closing line states the share of staff hired locally. At 375px each card stacks portrait above text.",
+    "personality": [
+     "warm",
+     "editorial",
+     "calm"
+    ],
+    "bestFor": [
+     "nonprofit"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "team-agent-cards-contact-actions",
+    "name": "Agent cards with area and direct contact",
+    "wireframe": "| [photo]       | [photo]       | [photo]                  |\n| Hana Weiss    | Omar Said     | Julia Reyes              |\n| Marylebone    | Chelsea       | Notting Hill             |\n| 84 sold . 4.9 | 61 sold . 4.8 | 102 sold . 5.0           |\n| [Call] [WhatsApp] [Email]",
+    "description": "Three or four portrait cards (4:5 photos, 24px gap). Below each photo: name 20px, neighbourhood or specialty in 14px caps, closed-sales count and rating in mono, and three small icon-and-label contact buttons (Call, WhatsApp, Email) that link directly. A filter above selects area, language or property type. Licence or registration number in 12px at the card bottom. At 375px cards are 2-up with buttons collapsing into a single 'Contact' menu.",
+    "personality": [
+     "corporate",
+     "warm",
+     "practical",
+     "commerce"
+    ],
+    "bestFor": [
+     "real-estate"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Corcoran"
+    ]
+   },
+   {
+    "id": "team-agent-directory-search-filters",
+    "name": "Searchable agent and office directory",
+    "wireframe": "| [ Search by name, area, language   ]  [ Office v ]       |\n| 42 agents                                                |\n| Name         Area         Languages      Office    Phone |\n| Hana Weiss   Marylebone   EN FR         W1         ... |\n| Omar Said    Chelsea      EN AR         SW3        ... |",
+    "description": "A directory table with a 56px search field and an office dropdown on top, count in 14px, then rows 64px tall with 40px round avatar, name 16px semibold, area, language codes, office, and a tap-to-call link. Sortable columns, 20 rows per page. Hover highlights the row and reveals a 'View profile' link. At 375px rows become cards with avatar, name, area on the first line and a call button full-width beneath.",
+    "personality": [
+     "corporate",
+     "practical",
+     "technical"
+    ],
+    "bestFor": [
+     "real-estate",
+     "law-consulting"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Corcoran",
+     "Linklaters"
+    ]
+   },
+   {
+    "id": "team-studio-duo-portrait-note",
+    "name": "Studio duo portrait with handwritten note",
+    "wireframe": "| [   large candid portrait of the two of you   ]          |\n|                                                          |\n| Hello, we are Mara & Jon.   (signature script)           |\n| We shoot 24 weddings a year, and we answer every email.  |\n| Roles: photography . film . second shooter . studio mgr  |",
+    "description": "A single wide candid portrait (16:9 at desktop, 4:5 at mobile) followed by a 2-col text block: the left holds a first-person greeting in 40px serif with an inline signature script, the right holds a 18px paragraph and a roles list in 14px caps. Smaller 120px headshots for the wider crew sit below with first names only. No titles, no LinkedIn links. At 375px everything stacks and the portrait crops to the couple's faces.",
+    "personality": [
+     "warm",
+     "editorial",
+     "luxurious",
+     "calm"
+    ],
+    "bestFor": [
+     "wedding",
+     "photographer-portfolio",
+     "restaurant"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "team-credits-roll-roster",
+    "name": "Credits-roll roster",
+    "wireframe": "| PHOTOGRAPHY ........ Mara Lindqvist                      |\n| FILM ............... Jon Ek                              |\n| FLORALS ............ Studio Bloom (guest)                |\n| PLANNING ........... Ana Costa                           |\n| STYLING ............ Pia Haas                            |",
+    "description": "A centred or left-aligned credits list in film-credit style: role in 12px letter-spaced caps, dotted leader, name in 20px serif italic. Rows spaced 20px apart, max-width 640px. Names link to a short bio drawer or the person's own site. A trailing row 'and our favourite vendors' links to a recommended-vendors page. At 375px dotted leaders shorten and role and name wrap onto two lines when needed.",
+    "personality": [
+     "editorial",
+     "luxurious",
+     "minimal",
+     "warm"
+    ],
+    "bestFor": [
+     "wedding",
+     "music-artist"
+    ],
+    "generic": false,
+    "seenOn": []
+   }
+  ],
+  "faq": [
+   {
+    "id": "faq-single-column-stack",
+    "name": "Single-column Q&A stack",
+    "wireframe": "Q (bold)\nanswer (2-3 lines)\nQ ...",
+    "description": "Left aligned 680px column, questions 20px bold, answers 16px always visible or accordion; 40px between. 375px: unchanged, 16px.",
+    "personality": [
+     "calm",
+     "modern"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "fintech",
+     "health-clinic",
+     "edtech",
+     "law-consulting",
+     "fitness-gym",
+     "nonprofit",
+     "real-estate",
+     "hotel-travel",
+     "fashion-ecommerce",
+     "kids-toys",
+     "furniture-home",
+     "beauty-skincare",
+     "jewelry",
+     "automotive",
+     "wedding",
+     "restaurant",
+     "photographer-portfolio",
+     "event-conference",
+     "coffee-cafe",
+     "designer-portfolio",
+     "creative-agency"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Muesli",
+     "Soma"
+    ]
+   },
+   {
+    "id": "faq-conversational-ten",
+    "name": "Ten conversational questions",
+    "wireframe": "10 Qs incl. one about the studio cats",
+    "description": "Ten accordion rows in a 720px column with human, witty answers and an off-topic question for personality. 375px: same.",
+    "personality": [
+     "playful",
+     "warm"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "kids-toys",
+     "coffee-cafe",
+     "beauty-skincare",
+     "fashion-ecommerce",
+     "restaurant",
+     "photographer-portfolio",
+     "wedding",
+     "fitness-gym"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Two26 Studio"
+    ]
+   },
+   {
+    "id": "faq-grouped-bracket-toggle",
+    "name": "Grouped accordions with [+]/[-]",
+    "wireframe": "Purchases\n[+] Q\n[+] Q\nDelivery ...",
+    "description": "Questions grouped under 4-5 small caps group headings; toggle is a text [+]/[-] at row end; groups 64px apart. 375px: same.",
+    "personality": [
+     "technical",
+     "luxurious"
+    ],
+    "bestFor": [
+     "jewelry",
+     "automotive",
+     "fashion-ecommerce",
+     "fintech",
+     "furniture-home",
+     "hotel-travel",
+     "real-estate",
+     "event-conference"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Prägen Hätlen"
+    ]
+   },
+   {
+    "id": "faq-sticky-title",
+    "name": "Sticky title + accordion",
+    "wireframe": "FAQ | > Q\n    | > Q",
+    "description": "Title col 4 sticky at top 96px, accordion cols 6-12. 375px: title above.",
+    "personality": [
+     "calm"
+    ],
+    "bestFor": [
+     "saas",
+     "health-clinic",
+     "edtech",
+     "fintech",
+     "law-consulting",
+     "event-conference",
+     "real-estate",
+     "nonprofit",
+     "fitness-gym",
+     "developer-tool",
+     "ai-product"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "faq-centered-accordion",
+    "name": "Centered accordion",
+    "wireframe": "Frequently asked questions\n> Q",
+    "description": "Centred 720px accordion with chevron icons. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas"
+    ],
+    "generic": true,
+    "seenOn": []
+   }
+  ],
+  "contact-booking": [
+   {
+    "id": "contact-labelled-emails-address",
+    "name": "Labelled emails + address",
+    "wireframe": "General  a@..\nPartnerships b@..\nCareers c@..\nAddress  [map link]",
+    "description": "Three labelled email links (label 12px caps, email 28px), a street address with 'open map' link, no form. 375px: stacked.",
+    "personality": [
+     "minimal",
+     "practical"
+    ],
+    "bestFor": [
+     "architecture-studio",
+     "law-consulting",
+     "creative-agency",
+     "designer-portfolio",
+     "photographer-portfolio",
+     "real-estate",
+     "nonprofit",
+     "music-artist",
+     "fashion-ecommerce",
+     "kids-toys",
+     "event-conference",
+     "jewelry",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Santal"
+    ]
+   },
+   {
+    "id": "contact-form-subject-consent",
+    "name": "Form with subject dropdown + consent",
+    "wireframe": "Subject [v]\nName Email\nMessage\n[x] consent  [Send]",
+    "description": "Single column 560px form; subject dropdown routes to the right inbox; GDPR consent checkbox and data-processing note; submit full width. 375px: inputs 16px.",
+    "personality": [
+     "corporate",
+     "practical"
+    ],
+    "bestFor": [
+     "health-clinic",
+     "law-consulting",
+     "fintech",
+     "nonprofit",
+     "edtech",
+     "real-estate",
+     "hotel-travel",
+     "automotive",
+     "fashion-ecommerce",
+     "kids-toys",
+     "event-conference",
+     "furniture-home",
+     "jewelry",
+     "saas",
+     "wedding",
+     "beauty-skincare",
+     "ai-product",
+     "developer-tool"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Polpharma Biologics"
+    ]
+   },
+   {
+    "id": "contact-copy-email-button",
+    "name": "Careers email with copy button",
+    "wireframe": "Careers\nshort paragraph  mail@..  [Copy email]",
+    "description": "Short paragraph and an email with a 'Copy email' button (toast on click), inside the footer area; no form. 375px: button full width.",
+    "personality": [
+     "minimal",
+     "technical"
+    ],
+    "bestFor": [
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "designer-portfolio",
+     "photographer-portfolio",
+     "creative-agency",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Soma"
+    ]
+   },
+   {
+    "id": "contact-overlay-panel-hours",
+    "name": "Contact in nav overlay with hours",
+    "wireframe": "Mon-Fri 10-17  [Let's Talk]",
+    "description": "Header shows business hours and a Let's Talk button; overlay has two emails. No separate contact page needed. 375px: hours hidden.",
+    "personality": [
+     "warm",
+     "practical"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "coffee-cafe",
+     "restaurant",
+     "real-estate",
+     "photographer-portfolio",
+     "architecture-studio",
+     "furniture-home",
+     "fitness-gym"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Two26 Studio"
+    ]
+   },
+   {
+    "id": "contact-tagline-instead",
+    "name": "Tagline as contact",
+    "wireframe": "let's meet in barcelona",
+    "description": "Contact is a repeated location tagline only; no form. Memorable but conversion-poor, use with email visible. 375px: same.",
+    "personality": [
+     "playful",
+     "brutal"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "music-artist",
+     "photographer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Emblematica"
+    ]
+   },
+   {
+    "id": "contact-calendar-slot-picker",
+    "name": "Calendar slot picker",
+    "wireframe": "[month grid] [times]",
+    "description": "Left 7-col month grid, right time slots list, summary step then confirm. 375px: steps stack with Back.",
+    "personality": [
+     "practical"
+    ],
+    "bestFor": [
+     "health-clinic",
+     "law-consulting",
+     "fitness-gym",
+     "hotel-travel",
+     "real-estate",
+     "beauty-skincare",
+     "wedding",
+     "photographer-portfolio",
+     "automotive",
+     "restaurant",
+     "coffee-cafe",
+     "furniture-home",
+     "jewelry",
+     "architecture-studio",
+     "fintech"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "contact-form-centered",
+    "name": "Centered contact form",
+    "wireframe": "Name/Email/Message/[Send]",
+    "description": "Centred 480px card. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas"
+    ],
+    "generic": true,
+    "seenOn": []
+   }
+  ],
+  "cta": [
+   {
+    "id": "cta-closing-with-teaser-cards",
+    "name": "Closing CTA + teaser cards",
+    "wireframe": "Ready to get started?  [Start now] [Contact sales]\n[Pricing card] [Integrations card]",
+    "description": "Headline and two buttons, then two small teaser cards with arrow linking to pricing and integrations. 375px: cards stacked.",
+    "personality": [
+     "corporate"
+    ],
+    "bestFor": [
+     "fintech",
+     "saas",
+     "developer-tool",
+     "ai-product",
+     "edtech",
+     "law-consulting"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Stripe"
+    ]
+   },
+   {
+    "id": "cta-prompt-chips",
+    "name": "Prompt chips as closing CTA",
+    "wireframe": "Your next idea starts here\n[ prompt input ]\n(chip)(chip)(chip)  Start without AI",
+    "description": "Input with 3-4 clickable example chips under it plus a text link alternative; replaces the standard buttons. 375px: chips wrap.",
+    "personality": [
+     "modern",
+     "playful"
+    ],
+    "bestFor": [
+     "ai-product",
+     "saas",
+     "developer-tool"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Framer"
+    ]
+   },
+   {
+    "id": "cta-self-aware-sign-off",
+    "name": "Self-aware sign-off",
+    "wireframe": "Okay, that's enough website.\n[Let's Talk]  email",
+    "description": "One witty line at 7vw, one button, one email link; hours may sit in header. 375px: 11vw.",
+    "personality": [
+     "playful",
+     "warm"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "music-artist",
+     "photographer-portfolio",
+     "kids-toys",
+     "coffee-cafe",
+     "beauty-skincare",
+     "wedding",
+     "restaurant",
+     "health-clinic",
+     "fitness-gym",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Two26 Studio"
+    ]
+   },
+   {
+    "id": "cta-repeated-single-button",
+    "name": "Same single button repeated",
+    "wireframe": "[GIVE NOW] after each section",
+    "description": "One high-contrast button repeated at 3-4 points in the page, same label every time, never a secondary. 375px: full width.",
+    "personality": [
+     "bold",
+     "practical"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "event-conference",
+     "fitness-gym",
+     "health-clinic",
+     "law-consulting",
+     "real-estate",
+     "automotive",
+     "hotel-travel",
+     "restaurant",
+     "edtech",
+     "fintech",
+     "fashion-ecommerce",
+     "jewelry",
+     "furniture-home",
+     "kids-toys"
+    ],
+    "generic": false,
+    "seenOn": [
+     "charity: water"
+    ]
+   },
+   {
+    "id": "cta-giant-link",
+    "name": "Giant link",
+    "wireframe": "LET'S TALK -> (15vw)",
+    "description": "Entire headline is the link, underline sweeps on hover. 375px: 18vw.",
+    "personality": [
+     "bold"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "music-artist",
+     "photographer-portfolio",
+     "architecture-studio",
+     "fashion-ecommerce",
+     "hotel-travel",
+     "wedding",
+     "real-estate",
+     "furniture-home",
+     "jewelry",
+     "beauty-skincare",
+     "coffee-cafe",
+     "event-conference",
+     "nonprofit",
+     "automotive"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "cta-centered-headline-buttons",
+    "name": "Centred closing headline + buttons",
+    "wireframe": "Join the new way of working.\n[Get free] [Request demo]",
+    "description": "Centred 48px headline over two buttons on tinted band; 120px padding. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas"
+    ],
+    "generic": true,
+    "seenOn": [
+     "Muesli",
+     "Notion",
+     "Linear"
+    ]
+   }
+  ],
+  "footer": [
+   {
+    "id": "footer-single-row-built-by",
+    "name": "Single row with built-by credit",
+    "wireframe": "© 2026   Changelog Docs Privacy Terms   Built by (avatar)",
+    "description": "One 14px row: copyright left, links centre, maker credit with avatar right; 64px tall. 375px: wraps to 3 lines.",
+    "personality": [
+     "minimal",
+     "calm"
+    ],
+    "bestFor": [
+     "saas",
+     "developer-tool",
+     "ai-product",
+     "photographer-portfolio",
+     "designer-portfolio",
+     "architecture-studio",
+     "music-artist",
+     "coffee-cafe",
+     "restaurant",
+     "wedding",
+     "fitness-gym",
+     "health-clinic",
+     "law-consulting",
+     "nonprofit",
+     "edtech"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Muesli"
+    ]
+   },
+   {
+    "id": "footer-live-clock-tagline",
+    "name": "Tagline + live clock + locations",
+    "wireframe": "make meaning, not noise\nBerlin 14:32  Tokyo 22:32\nPress ESC for effects",
+    "description": "Tagline at 4vw, two locations with live local clocks in mono, hidden keyboard easter egg hint, four social links. 375px: stacked.",
+    "personality": [
+     "playful",
+     "technical"
+    ],
+    "bestFor": [
+     "designer-portfolio",
+     "creative-agency",
+     "architecture-studio",
+     "photographer-portfolio",
+     "music-artist",
+     "developer-tool"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Artemii Lebedev"
+    ]
+   },
+   {
+    "id": "footer-office-strip",
+    "name": "Office location strip",
+    "wireframe": "New York | LA | Cape Town | ...  (eight)",
+    "description": "Offices as a scrolling or 4-col strip with phone and email for each; site links and newsletter below. 375px: accordion per office.",
+    "personality": [
+     "corporate",
+     "bold"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "music-artist",
+     "event-conference",
+     "law-consulting",
+     "real-estate",
+     "hotel-travel",
+     "fintech",
+     "architecture-studio",
+     "automotive"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Bulletproof"
+    ]
+   },
+   {
+    "id": "footer-next-page-link",
+    "name": "Next-page link footer",
+    "wireframe": "next page: Work ->  © 2026 email",
+    "description": "Footer is mainly a large next-page link that continues the flow, with copyright and email in one small line. 375px: link 12vw.",
+    "personality": [
+     "editorial",
+     "minimal"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "architecture-studio",
+     "photographer-portfolio",
+     "music-artist"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Preymaker"
+    ]
+   },
+   {
+    "id": "footer-newsletter-directory",
+    "name": "Newsletter + dense directory",
+    "wireframe": "[ email ][Subscribe]\nProducts | Solutions | Dev | Resources | Company | Support\nregion selector, legal",
+    "description": "Newsletter input first, six link columns, region selector, legal disclaimers, 14px. 375px: columns become accordions.",
+    "personality": [
+     "corporate",
+     "technical"
+    ],
+    "bestFor": [
+     "fintech",
+     "saas",
+     "edtech",
+     "nonprofit",
+     "fashion-ecommerce",
+     "furniture-home",
+     "hotel-travel",
+     "real-estate",
+     "health-clinic",
+     "automotive",
+     "beauty-skincare",
+     "kids-toys",
+     "jewelry",
+     "coffee-cafe",
+     "restaurant",
+     "wedding",
+     "fitness-gym",
+     "ai-product"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Stripe",
+     "Kinfolk"
+    ]
+   },
+   {
+    "id": "footer-giant-wordmark",
+    "name": "Giant wordmark footer",
+    "wireframe": "links small\nBRANDNAME (20vw)",
+    "description": "Wordmark spans width at bottom cropped by baseline; links in one row above. 375px: 22vw.",
+    "personality": [
+     "bold",
+     "editorial"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "fashion-ecommerce",
+     "music-artist",
+     "coffee-cafe",
+     "kids-toys",
+     "beauty-skincare",
+     "restaurant",
+     "fitness-gym",
+     "wedding",
+     "jewelry",
+     "event-conference",
+     "furniture-home"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "footer-4col-links",
+    "name": "4-column links footer",
+    "wireframe": "Product|Company|Resources|Legal",
+    "description": "Four columns of 6 links, logo and social left, legal row beneath. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas"
+    ],
+    "generic": true,
+    "seenOn": [
+     "Are.na",
+     "Notion"
+    ]
+   }
+  ],
+  "menu-list": [
+   {
+    "id": "menu-dotted-leader",
+    "name": "Dotted-leader menu",
+    "wireframe": "Flat white ......... 4.5\n  oat milk, double shot",
+    "description": "Name left, dotted leader (border-bottom: dotted, flex 1), price right tabular; description 14px italic muted. Two columns at 1024, one at 375px with category title sticky.",
+    "personality": [
+     "warm",
+     "editorial"
+    ],
+    "bestFor": [
+     "coffee-cafe",
+     "restaurant",
+     "hotel-travel"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "menu-sectioned-two-col",
+    "name": "Two-column sections with dietary letters",
+    "wireframe": "STARTERS            MAINS\nitem  V GF  9       item  14",
+    "description": "Sections with hairline small-caps titles in a 2-col 560px layout; dietary tags as 11px letters; 375px single column.",
+    "personality": [
+     "practical",
+     "warm"
+    ],
+    "bestFor": [
+     "restaurant",
+     "coffee-cafe",
+     "hotel-travel"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "menu-photo-rows",
+    "name": "Round-thumbnail rows",
+    "wireframe": "(o) Name   desc     $",
+    "description": "72px round thumbnail left, name 18px, description 14px, price right; tap expands notes. 375px: thumbnail 56px.",
+    "personality": [
+     "warm",
+     "playful"
+    ],
+    "bestFor": [
+     "coffee-cafe",
+     "restaurant",
+     "kids-toys"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "menu-sticky-category-chips",
+    "name": "Sticky category chip bar",
+    "wireframe": "[Breakfast][Lunch][Drinks]\nlist...",
+    "description": "Horizontal scroll-spy chips pinned under header (48px), each section anchors with 96px offset; 375px: chips scroll.",
+    "personality": [
+     "practical"
+    ],
+    "bestFor": [
+     "restaurant",
+     "coffee-cafe"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "menu-cards-grid",
+    "name": "Menu as card grid",
+    "wireframe": "[img] Name $\n[img] Name $",
+    "description": "3-col cards with photo, name, price, Add button. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "restaurant"
+    ],
+    "generic": true,
+    "seenOn": []
+   }
+  ],
+  "stats": [
+   {
+    "id": "stats-big-callouts-share",
+    "name": "Big callouts with share buttons",
+    "wireframe": "68%  of residents ... [Share]\n[ photo ]",
+    "description": "Three full-width callouts: numeral at 20vw, sentence 24px, Share button, photo beside; italic connective words ('in') inside the numeral line. 375px: numeral 28vw.",
+    "personality": [
+     "bold",
+     "editorial"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "edtech",
+     "health-clinic",
+     "event-conference",
+     "fitness-gym"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Walton Family Foundation opportunity report"
+    ]
+   },
+   {
+    "id": "stats-count-with-logos",
+    "name": "Count + proof logos",
+    "wireframe": "21\npartners  [logos]",
+    "description": "One numeral 120px with label and the logos it counts below. 375px: logos 3-up.",
+    "personality": [
+     "bold",
+     "editorial"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "event-conference",
+     "nonprofit",
+     "saas",
+     "fintech",
+     "developer-tool",
+     "ai-product",
+     "architecture-studio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Preymaker"
+    ]
+   },
+   {
+    "id": "stats-percentage-callout",
+    "name": "Percentage promise callout",
+    "wireframe": "100% of your donation\n[ photo w/ GPS caption ]",
+    "description": "A single assurance stat in 10vw with photo evidence and GPS-style caption; no grid. 375px: stacked.",
+    "personality": [
+     "practical",
+     "bold"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "health-clinic",
+     "edtech",
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "fintech",
+     "fitness-gym",
+     "law-consulting"
+    ],
+    "generic": false,
+    "seenOn": [
+     "charity: water"
+    ]
+   },
+   {
+    "id": "stats-ledger-table",
+    "name": "Ledger table",
+    "wireframe": "metric | 2023 | 2024 | delta",
+    "description": "Hairline table, tabular numerals, 14px, deltas coloured; 375px: transposes to cards.",
+    "personality": [
+     "technical"
+    ],
+    "bestFor": [
+     "fintech",
+     "nonprofit",
+     "saas",
+     "ai-product",
+     "developer-tool",
+     "real-estate",
+     "automotive"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "stats-sentence-embedded",
+    "name": "Numbers in a sentence",
+    "wireframe": "We've helped 2,300 families in 14 cities.",
+    "description": "Numerals highlighted inline in a 32px sentence; no cards. 375px: 24px.",
+    "personality": [
+     "editorial",
+     "warm"
+    ],
+    "bestFor": [
+     "nonprofit",
+     "health-clinic",
+     "edtech",
+     "real-estate",
+     "law-consulting",
+     "architecture-studio",
+     "creative-agency",
+     "fitness-gym",
+     "automotive",
+     "hotel-travel"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "stats-4-cards-counters",
+    "name": "Four-stat row with dividers",
+    "wireframe": "2 | 12+ | Global | 8",
+    "description": "Four equal columns of numeral + label (see proof), count-up animation. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas"
+    ],
+    "generic": true,
+    "seenOn": [
+     "Polpharma Biologics",
+     "Stripe"
+    ]
+   }
+  ],
+  "process": [
+   {
+    "id": "proc-numbered-stages-subpoints",
+    "name": "Numbered stages with sub-points",
+    "wireframe": "01 Development\n  - point - point\n02 Regulatory ...",
+    "description": "Four stages in 4 columns: numeral 56px, stage name 22px, 3-4 bullet sub-points 14px; thin connecting line. 375px: stacked rows.",
+    "personality": [
+     "corporate",
+     "technical"
+    ],
+    "bestFor": [
+     "health-clinic",
+     "law-consulting",
+     "fintech",
+     "edtech",
+     "real-estate",
+     "architecture-studio",
+     "automotive",
+     "creative-agency",
+     "jewelry",
+     "nonprofit",
+     "fitness-gym",
+     "event-conference"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Polpharma Biologics",
+     "Santal"
+    ]
+   },
+   {
+    "id": "proc-accordion-scope-list",
+    "name": "Accordion with scope list",
+    "wireframe": "> 01 Direction\n  description\n  Scope: - - -",
+    "description": "Six stacked accordion rows, numeral + name; open state shows description and a bulleted Scope list; one open at a time. 375px: same, 16px.",
+    "personality": [
+     "technical",
+     "calm"
+    ],
+    "bestFor": [
+     "architecture-studio",
+     "creative-agency",
+     "law-consulting",
+     "designer-portfolio",
+     "real-estate",
+     "health-clinic",
+     "fintech",
+     "photographer-portfolio"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Santal"
+    ]
+   },
+   {
+    "id": "proc-method-image-grid",
+    "name": "Method steps with image grid",
+    "wireframe": "First we make it make sense\n[vision][concepts][moodboards]",
+    "description": "Four steps with conversational names and a 3-image grid of artefacts per stage (4:3). 375px: single col.",
+    "personality": [
+     "playful",
+     "warm"
+    ],
+    "bestFor": [
+     "creative-agency",
+     "designer-portfolio",
+     "architecture-studio",
+     "photographer-portfolio",
+     "wedding",
+     "beauty-skincare",
+     "furniture-home",
+     "jewelry",
+     "coffee-cafe"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Emblematica"
+    ]
+   },
+   {
+    "id": "proc-journey-link-list",
+    "name": "Four-step journey list",
+    "wireframe": "Origins > Roast > Blend > Tasting\n[ read the cycle ]",
+    "description": "Four words in a row at 6vw, each linking to the detail page; one link out. 375px: 2x2.",
+    "personality": [
+     "warm",
+     "editorial"
+    ],
+    "bestFor": [
+     "coffee-cafe",
+     "restaurant",
+     "beauty-skincare",
+     "hotel-travel",
+     "wedding",
+     "furniture-home"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Delta Cafés"
+    ]
+   },
+   {
+    "id": "proc-numbered-three-steps",
+    "name": "Three numbered steps",
+    "wireframe": "1 Deploy  2 Run  3 Improve",
+    "description": "Three short numbered text steps in 3 cols with command-like labels, no icons; 375px stacked.",
+    "personality": [
+     "technical",
+     "minimal"
+    ],
+    "bestFor": [
+     "developer-tool",
+     "ai-product",
+     "saas",
+     "fintech",
+     "edtech",
+     "fitness-gym",
+     "event-conference",
+     "nonprofit",
+     "automotive",
+     "hotel-travel"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Vercel"
+    ]
+   },
+   {
+    "id": "proc-diagram-flow",
+    "name": "Real diagram",
+    "wireframe": "[A] -> [B] -> [C]",
+    "description": "Inline SVG diagram of the actual mechanism with labelled nodes at 14px; 375px: vertical flow.",
+    "personality": [
+     "technical"
+    ],
+    "bestFor": [
+     "developer-tool",
+     "ai-product",
+     "fintech",
+     "saas"
+    ],
+    "generic": false,
+    "seenOn": []
+   },
+   {
+    "id": "proc-3-step-icons",
+    "name": "3 steps with icons",
+    "wireframe": "1 Sign up 2 Customise 3 Launch",
+    "description": "Three columns with numbered circle icons. AI default.",
+    "personality": [
+     "generic"
+    ],
+    "bestFor": [
+     "saas"
+    ],
+    "generic": true,
+    "seenOn": []
+   }
+  ]
+ },
+ "pageRhythms": [
+  {
+   "id": "rhythm-alternating-dense-airy",
+   "name": "Dense / airy alternation",
+   "description": "Tight info-heavy sections alternate with one-sentence full-viewport breathers.",
+   "personality": [
+    "editorial",
+    "calm",
+    "luxurious",
+    "premium",
+    "modern"
+   ]
+  },
+  {
+   "id": "rhythm-colour-chapters",
+   "name": "Colour chapters",
+   "description": "Each section a different full-bleed background, 3 colours max.",
+   "personality": [
+    "playful",
+    "bold",
+    "gen-z",
+    "loud",
+    "creative",
+    "fun"
+   ]
+  },
+  {
+   "id": "rhythm-sticky-stack",
+   "name": "Sticky stack",
+   "description": "Sections stick and overlap like cards.",
+   "personality": [
+    "modern",
+    "cinematic",
+    "premium",
+    "product",
+    "dramatic"
+   ]
+  },
+  {
+   "id": "rhythm-single-long-scroll-story",
+   "name": "Single narrative scroll",
+   "description": "One continuous story with progress rail; sections are chapters.",
+   "personality": [
+    "cinematic",
+    "editorial",
+    "luxurious",
+    "premium",
+    "story",
+    "slow",
+    "immersive"
+   ]
+  },
+  {
+   "id": "rhythm-index-then-depth",
+   "name": "Index then depth",
+   "description": "Front is a dense index; click goes to spacious detail.",
+   "personality": [
+    "technical",
+    "editorial",
+    "precise",
+    "minimal",
+    "portfolio"
+   ]
+  },
+  {
+   "id": "rhythm-contrast-widths",
+   "name": "Width contrast",
+   "description": "Alternate 640 narrow text with full-bleed imagery.",
+   "personality": [
+    "editorial",
+    "calm",
+    "luxurious",
+    "premium",
+    "spacious",
+    "slow"
+   ]
+  },
+  {
+   "id": "rhythm-dark-light-switch",
+   "name": "Dark/light inversion",
+   "description": "Hero dark, content light, closer dark.",
+   "personality": [
+    "technical",
+    "luxurious",
+    "dramatic",
+    "premium",
+    "night",
+    "moody"
+   ]
+  },
+  {
+   "id": "rhythm-compact-utility",
+   "name": "Compact utility",
+   "description": "Everything within 2 viewports: info first, no filler.",
+   "personality": [
+    "practical",
+    "warm",
+    "local",
+    "fast",
+    "clinical",
+    "trustworthy"
+   ]
+  },
+  {
+   "id": "rhythm-horizontal-chapters",
+   "name": "Horizontal chapters",
+   "description": "Sections scroll sideways in a pinned container.",
+   "personality": [
+    "playful",
+    "cinematic",
+    "creative",
+    "expressive",
+    "immersive"
+   ]
+  },
+  {
+   "id": "rhythm-uniform-sections",
+   "name": "Uniform stacked sections (default)",
+   "description": "Same padding, centred headings, white/grey alternation. AI default.",
+   "personality": [
+    "generic"
+   ]
+  },
+  {
+   "id": "rhythm-numbered-chapters",
+   "name": "Numbered chapters",
+   "description": "Every section opens with a numbered marker (01, ( 05 ), [02.01]) and the nav lists the same chapters; each chapter repeats one module so readers learn it.",
+   "personality": [
+    "editorial",
+    "technical",
+    "precise",
+    "serious",
+    "professional"
+   ]
+  },
+  {
+   "id": "rhythm-text-index-then-stories",
+   "name": "Index then long-form",
+   "description": "Page opens with a compact list or ticker, then alternates short text rows (articles, dates) with a single large feature card.",
+   "personality": [
+    "editorial",
+    "brutal",
+    "minimal",
+    "rebellious",
+    "portfolio"
+   ]
+  }
+ ]
+}

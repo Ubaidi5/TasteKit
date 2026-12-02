@@ -1,0 +1,9139 @@
+[
+ {
+  "family": "Inter",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "neutral",
+   "technical",
+   "corporate",
+   "invisible"
+  ],
+  "roles": [
+   "body",
+   "label/ui",
+   "numerals"
+  ],
+  "bestFor": [
+   "saas",
+   "developer-tool",
+   "fintech"
+  ],
+  "overuse": "high",
+  "notes": "The default of every AI build and template. If you must use it, use Inter Display optical size via opsz at 40px+, enable 'ss01','cv11' and tabular nums for data; never as the sole personality of a brand.",
+  "verified": true
+ },
+ {
+  "family": "Roboto",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "neutral",
+   "android",
+   "utilitarian"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "saas"
+  ],
+  "overuse": "high",
+  "notes": "Reads as 'Android/Material default'. Only for Material-flavoured app UIs; avoid for marketing pages.",
+  "verified": true
+ },
+ {
+  "family": "Poppins",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "friendly",
+   "generic",
+   "round"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "edtech"
+  ],
+  "overuse": "high",
+  "notes": "Ubiquitous on templates and Canva. Its perfectly round o and single-storey a make everything look like a startup template. Replace with Gabarito, Outfit-alternatives or Fontshare Satoshi-alternatives like General Sans.",
+  "verified": true
+ },
+ {
+  "family": "Montserrat",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "urban",
+   "generic",
+   "bold"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fitness-gym"
+  ],
+  "overuse": "high",
+  "notes": "Over-wide, over-used in uppercase headings with wide tracking. If kept, use only at 600–800 lowercase; better replaced by Mona Sans or Panchang.",
+  "verified": true
+ },
+ {
+  "family": "Open Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,300..800;1,75..100,300..800&display=swap",
+  "category": "sans",
+  "classification": "humanist sans",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "neutral",
+   "friendly",
+   "dated"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "nonprofit"
+  ],
+  "overuse": "high",
+  "notes": "2012-era web default; invisible to the point of feeling unbranded. Use Source Sans 3, Public Sans or Atkinson Hyperlegible Next instead.",
+  "verified": true
+ },
+ {
+  "family": "Lato",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap",
+  "category": "sans",
+  "classification": "humanist sans",
+  "variable": false,
+  "weights": [
+   100,
+   300,
+   400,
+   700,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "warm",
+   "neutral",
+   "dated"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "health-clinic"
+  ],
+  "overuse": "high",
+  "notes": "Pleasant but signals 'WordPress theme'. Prefer Albert Sans or Commissioner.",
+  "verified": true
+ },
+ {
+  "family": "DM Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000
+  ],
+  "italics": true,
+  "personality": [
+   "friendly",
+   "clean",
+   "startup"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "saas"
+  ],
+  "overuse": "high",
+  "notes": "The #1 AI body-font choice alongside Inter. Fine as a workhorse but never the brand voice; pair with a characterful display or swap for Hanken Grotesk/Onest.",
+  "verified": true
+ },
+ {
+  "family": "Manrope",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": false,
+  "personality": [
+   "modern",
+   "clean",
+   "startup"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "saas",
+   "fintech"
+  ],
+  "overuse": "high",
+  "notes": "Heavily overused in AI output (esp. paired with Cormorant). Replace with Host Grotesk, Funnel Sans or General Sans.",
+  "verified": true
+ },
+ {
+  "family": "Space Grotesk",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "techy",
+   "quirky",
+   "crypto"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech",
+   "developer-tool"
+  ],
+  "overuse": "high",
+  "notes": "Became the 'web3 / AI startup' cliché. Its quirky a/G only read well 32px+. Use Space Mono's family logic elsewhere, or Schibsted Grotesk/Bricolage Grotesque.",
+  "verified": true
+ },
+ {
+  "family": "Plus Jakarta Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "modern",
+   "friendly",
+   "startup"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "saas"
+  ],
+  "overuse": "high",
+  "notes": "Template-default for 2023–25 SaaS. Swap for Albert Sans, Hanken Grotesk or Fontshare Switzer.",
+  "verified": true
+ },
+ {
+  "family": "Outfit",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "friendly",
+   "round",
+   "generic"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "saas",
+   "edtech"
+  ],
+  "overuse": "high",
+  "notes": "Very common in AI-generated landing pages. Prefer Gabarito or Fontshare General Sans.",
+  "verified": true
+ },
+ {
+  "family": "Raleway",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "elegant",
+   "thin",
+   "dated"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "health-clinic"
+  ],
+  "overuse": "high",
+  "notes": "Thin-weight Raleway in caps = 2015 template. Its old-style numerals surprise in prices. Avoid.",
+  "verified": true
+ },
+ {
+  "family": "Nunito",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap",
+  "category": "sans",
+  "classification": "rounded",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000
+  ],
+  "italics": true,
+  "personality": [
+   "soft",
+   "friendly",
+   "childish"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "edtech"
+  ],
+  "overuse": "high",
+  "notes": "Rounded default; looks like an app onboarding screen. For genuine warmth use Fredoka sparingly or Fontshare Pally.",
+  "verified": true
+ },
+ {
+  "family": "Playfair Display",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap",
+  "category": "serif",
+  "classification": "transitional/didone hybrid",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "elegant",
+   "generic",
+   "editorial"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "beauty-skincare"
+  ],
+  "overuse": "high",
+  "notes": "The AI 'luxury' default. Its high contrast collapses below 24px. Replace with Bodoni Moda, Gloock, Fontshare Zodiak or Bespoke Serif.",
+  "verified": true
+ },
+ {
+  "family": "Cormorant Garamond",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap",
+  "category": "serif",
+  "classification": "garalde display",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "delicate",
+   "luxurious",
+   "generic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "health-clinic",
+   "hotel-travel"
+  ],
+  "overuse": "high",
+  "notes": "The most overused 'elegant' AI pick (with Manrope/Montserrat). Very light colour; fails as body. Prefer EB Garamond, Ibarra Real Nova, Fontshare Gambetta or Erode.",
+  "verified": true
+ },
+ {
+  "family": "Lora",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap",
+  "category": "serif",
+  "classification": "contemporary serif",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "warm",
+   "bookish",
+   "generic"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media"
+  ],
+  "overuse": "high",
+  "notes": "Blog-template default. Use Newsreader, Literata or Source Serif 4 instead.",
+  "verified": true
+ },
+ {
+  "family": "Fraunces",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap",
+  "category": "serif",
+  "classification": "soft old-style (wonky)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "warm",
+   "quirky",
+   "retro"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant"
+  ],
+  "overuse": "high",
+  "notes": "Now the AI 'warm brand' default. If used, set SOFT 50–100, WONK 1, opsz 144 at display sizes and do not pair with DM Sans. Alternatives: Young Serif, Gloock, Fontshare Recia.",
+  "verified": true
+ },
+ {
+  "family": "Geist",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "clean",
+   "vercel"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "ai-product"
+  ],
+  "overuse": "high",
+  "notes": "Vercel's face; instantly reads as Next.js starter. Prefer Hanken Grotesk, Host Grotesk or Fontshare Switzer.",
+  "verified": true
+ },
+ {
+  "family": "Bebas Neue",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap",
+  "category": "display",
+  "classification": "condensed grotesk",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "loud",
+   "sporty",
+   "generic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fitness-gym",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "high",
+  "notes": "Caps-only template classic. Use League Gothic, Big Shoulders or Antonio for more range; never set body or long lines in it.",
+  "verified": true
+ },
+ {
+  "family": "Instrument Serif",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&display=swap",
+  "category": "serif",
+  "classification": "condensed transitional display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "refined",
+   "trendy"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "ai-product",
+   "designer-portfolio"
+  ],
+  "overuse": "high",
+  "notes": "Fast becoming the 2025 AI-landing-page italic. Only 400 + italic. Set 56px+, tracking -0.02em, mix the italic into one word of a grotesk headline sparingly. Alternatives: Gloock, Fontshare Gambarino, Hedvig Letters Serif.",
+  "verified": true
+ },
+ {
+  "family": "Pacifico",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Pacifico&display=swap",
+  "category": "script",
+  "classification": "brush script",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "retro",
+   "surf",
+   "cliche"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "high",
+  "notes": "Template cliché for cafés and ice cream. Use Fontshare Telma or Caveat with restraint.",
+  "verified": true
+ },
+ {
+  "family": "Lobster",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Lobster&display=swap",
+  "category": "script",
+  "classification": "connected script",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "retro",
+   "cliche",
+   "kitsch"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant"
+  ],
+  "overuse": "high",
+  "notes": "The canonical 'free font' cliché. Avoid.",
+  "verified": true
+ },
+ {
+  "family": "Dancing Script",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap",
+  "category": "script",
+  "classification": "casual script",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "feminine",
+   "generic",
+   "wedding"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "beauty-skincare"
+  ],
+  "overuse": "high",
+  "notes": "Generic wedding/beauty script. Prefer Mrs Saint Delafield or Pinyon Script with real restraint.",
+  "verified": true
+ },
+ {
+  "family": "Great Vibes",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap",
+  "category": "script",
+  "classification": "formal script",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "ornate",
+   "generic",
+   "wedding"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "jewelry"
+  ],
+  "overuse": "high",
+  "notes": "Wedding-invitation default. Prefer Italianno or Herr Von Muellerhoff as a single signature accent.",
+  "verified": true
+ },
+ {
+  "family": "Work Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "neutral",
+   "friendly",
+   "practical"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "nonprofit",
+   "saas"
+  ],
+  "overuse": "medium",
+  "notes": "Grotesque with wider display cuts at heavy weights. Good body at 16–18px; heavier weights get quirky — use 600+ for punchy display.",
+  "verified": true
+ },
+ {
+  "family": "Rubik",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap",
+  "category": "sans",
+  "classification": "rounded grotesque",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "friendly",
+   "soft",
+   "chunky"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "edtech"
+  ],
+  "overuse": "medium",
+  "notes": "Slightly rounded corners; feels app-like. Set display at 700+ tight -0.02em.",
+  "verified": true
+ },
+ {
+  "family": "Figtree",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "friendly",
+   "clean",
+   "approachable"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "saas",
+   "health-clinic"
+  ],
+  "overuse": "medium",
+  "notes": "Clean geometric with better small-size legibility than Poppins. Neutral; pair with a characterful display.",
+  "verified": true
+ },
+ {
+  "family": "Sora",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": false,
+  "personality": [
+   "techy",
+   "wide",
+   "crypto"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech"
+  ],
+  "overuse": "medium",
+  "notes": "Wide apertures; common in web3. Use for UI labels or numbers; avoid as sole face.",
+  "verified": true
+ },
+ {
+  "family": "Lexend",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "readable",
+   "friendly",
+   "educational"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "edtech",
+   "health-clinic"
+  ],
+  "overuse": "medium",
+  "notes": "Designed for reading proficiency; generous width. Good for accessibility-first products.",
+  "verified": true
+ },
+ {
+  "family": "Urbanist",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "modern",
+   "clean",
+   "generic"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "real-estate"
+  ],
+  "overuse": "medium",
+  "notes": "Low-contrast geometric; tends toward template look. Use heavy weights tight.",
+  "verified": true
+ },
+ {
+  "family": "Syne",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
+  "category": "display",
+  "classification": "experimental grotesque",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": false,
+  "personality": [
+   "artsy",
+   "eccentric",
+   "wide"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "medium",
+  "notes": "Weight changes width dramatically (800 is extra-wide). Use 700–800 only above 64px; pair with a sober sans. Getting popular on Awwwards clones.",
+  "verified": true
+ },
+ {
+  "family": "Unbounded",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap",
+  "category": "display",
+  "classification": "wide/extended geometric",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "bold",
+   "playful",
+   "futuristic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fintech",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "medium",
+  "notes": "Very wide; one short line at a time. 600–900, tracking -0.03em, never for paragraphs.",
+  "verified": true
+ },
+ {
+  "family": "Archivo",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap",
+  "category": "sans",
+  "classification": "grotesque (variable width)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "sturdy",
+   "newsy",
+   "versatile"
+  ],
+  "roles": [
+   "display",
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "developer-tool",
+   "fitness-gym"
+  ],
+  "overuse": "low",
+  "notes": "Has wdth 62–125: condensed at 62 for headlines, normal for body — one family, real range. Seen on bun.sh.",
+  "verified": true
+ },
+ {
+  "family": "Archivo Narrow",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&display=swap",
+  "category": "sans",
+  "classification": "condensed grotesk",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "newsy",
+   "sturdy",
+   "compact"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Good for dense headlines and caption labels in caps +0.04em.",
+  "verified": true
+ },
+ {
+  "family": "Archivo Black",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap",
+  "category": "display",
+  "classification": "heavy grotesque",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "loud",
+   "bold",
+   "poster"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fitness-gym",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Single weight; set big and tight (-0.04em) in caps or sentence case.",
+  "verified": true
+ },
+ {
+  "family": "Instrument Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk (variable width)",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "precise",
+   "modern",
+   "editorial"
+  ],
+  "roles": [
+   "body",
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "saas",
+   "designer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Has a wdth axis 75–100; condensed cuts for headlines. Sister of Instrument Serif; seen on instrument.com.",
+  "verified": true
+ },
+ {
+  "family": "Bricolage Grotesque",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap",
+  "category": "sans",
+  "classification": "grotesque (optical, variable width)",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": false,
+  "personality": [
+   "quirky",
+   "warm",
+   "expressive"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe",
+   "creative-agency",
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "opsz axis: display cut has ink-trap-like quirks at 96px — use 700–800 tight -0.03em; text cut is calm. Width axis 75–100.",
+  "verified": true
+ },
+ {
+  "family": "Hanken Grotesk",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "clean",
+   "neutral",
+   "crisp"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "saas",
+   "law-consulting",
+   "architecture-studio"
+  ],
+  "overuse": "low",
+  "notes": "A less-seen Inter replacement with tighter, more Swiss feel. 400 body, 500 UI.",
+  "verified": true
+ },
+ {
+  "family": "Schibsted Grotesk",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "newsy",
+   "confident",
+   "nordic"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "fintech"
+  ],
+  "overuse": "low",
+  "notes": "Built for a Nordic media group; sturdy at 600–900 headlines with -0.02em.",
+  "verified": true
+ },
+ {
+  "family": "Familjen Grotesk",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "quirky",
+   "nordic",
+   "friendly"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "furniture-home",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Distinctive 'j' and 'g'; best 500–700 headings 40px+.",
+  "verified": true
+ },
+ {
+  "family": "Onest",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "clean",
+   "civic",
+   "friendly"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech",
+   "health-clinic"
+  ],
+  "overuse": "low",
+  "notes": "Rounded-off terminals; very legible; good DM Sans substitute.",
+  "verified": true
+ },
+ {
+  "family": "Public Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "civic",
+   "trustworthy",
+   "neutral"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "nonprofit",
+   "health-clinic",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "From the US Web Design System. Strong neutral that does not read as 'startup'.",
+  "verified": true
+ },
+ {
+  "family": "Libre Franklin",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "american gothic",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "newsy",
+   "confident",
+   "classic"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "Franklin Gothic revival; heavy weights condensed-feeling in caps; great for news headlines 800 tight.",
+  "verified": true
+ },
+ {
+  "family": "Chivo",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "sturdy",
+   "newsy",
+   "confident"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "fitness-gym"
+  ],
+  "overuse": "low",
+  "notes": "900 weight makes fine bold headlines; body 300–400.",
+  "verified": true
+ },
+ {
+  "family": "IBM Plex Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wdth,wght@0,75..100,100..700;1,75..100,100..700&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk (engineered)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "corporate",
+   "precise"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "fintech",
+   "ai-product"
+  ],
+  "overuse": "medium",
+  "notes": "Distinctive squared curves. Seen on ibm.com, zed.dev, ramp.com. Use with Plex Mono/Serif as superfamily.",
+  "verified": true
+ },
+ {
+  "family": "IBM Plex Sans Condensed",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+  "category": "sans",
+  "classification": "condensed grotesk",
+  "variable": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "dense",
+   "data"
+  ],
+  "roles": [
+   "label/ui",
+   "numerals"
+  ],
+  "bestFor": [
+   "fintech",
+   "developer-tool"
+  ],
+  "overuse": "low",
+  "notes": "For dashboards and tables where width matters.",
+  "verified": true
+ },
+ {
+  "family": "IBM Plex Serif",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+  "category": "serif",
+  "classification": "slab-ish transitional",
+  "variable": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "editorial",
+   "rational"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "Seen on railway.com (headlines) and zed.dev. Good as 'serif for engineers'.",
+  "verified": true
+ },
+ {
+  "family": "IBM Plex Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+  "category": "mono",
+  "classification": "mono (engineered)",
+  "variable": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "precise",
+   "calm"
+  ],
+  "roles": [
+   "label/ui",
+   "numerals"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "fintech",
+   "ai-product"
+  ],
+  "overuse": "medium",
+  "notes": "Seen as accent on mercury.com, ramp.com, huggingface.co. 12–13px uppercase labels +0.06em.",
+  "verified": true
+ },
+ {
+  "family": "Red Hat Display",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap",
+  "category": "sans",
+  "classification": "geometric grotesque",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "confident",
+   "friendly",
+   "corporate"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "saas"
+  ],
+  "overuse": "low",
+  "notes": "Seen on redhat.com with Red Hat Text/Mono. Display cut for 24px+.",
+  "verified": true
+ },
+ {
+  "family": "Red Hat Text",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap",
+  "category": "sans",
+  "classification": "geometric grotesque",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "legible",
+   "friendly",
+   "corporate"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "saas"
+  ],
+  "overuse": "low",
+  "notes": "Text cut of the Red Hat superfamily; slightly wider spacing for small sizes.",
+  "verified": true
+ },
+ {
+  "family": "Red Hat Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Red+Hat+Mono:ital,wght@0,300..700;1,300..700&display=swap",
+  "category": "mono",
+  "classification": "mono",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "friendly"
+  ],
+  "roles": [
+   "label/ui"
+  ],
+  "bestFor": [
+   "developer-tool"
+  ],
+  "overuse": "low",
+  "notes": "Completes the Red Hat superfamily.",
+  "verified": true
+ },
+ {
+  "family": "Karla",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "quirky",
+   "friendly",
+   "indie"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "designer-portfolio",
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "Slightly eccentric grotesque; nice body 16–18px.",
+  "verified": true
+ },
+ {
+  "family": "Atkinson Hyperlegible Next",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap",
+  "category": "sans",
+  "classification": "grotesque (legibility)",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "accessible",
+   "honest",
+   "clear"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "health-clinic",
+   "nonprofit",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "Designed by Braille Institute for low vision; distinct letterforms. Ideal for health and public services.",
+  "verified": true
+ },
+ {
+  "family": "Mona Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap",
+  "category": "sans",
+  "classification": "grotesque (variable width)",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "confident",
+   "technical",
+   "versatile"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "saas",
+   "fitness-gym"
+  ],
+  "overuse": "low",
+  "notes": "GitHub's open face; wdth 75–125 — use 125 width at 800 for headlines, 100 for body. Huge range in one file.",
+  "verified": true
+ },
+ {
+  "family": "Hubot Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Hubot+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap",
+  "category": "sans",
+  "classification": "technical grotesque (variable width)",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "robotic",
+   "technical",
+   "geometric"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "ai-product"
+  ],
+  "overuse": "low",
+  "notes": "Mona's technical sibling with squarer forms; good for display and labels, not long body.",
+  "verified": true
+ },
+ {
+  "family": "Albert Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "geometric grotesque",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "nordic",
+   "clean",
+   "friendly"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "furniture-home",
+   "fashion-ecommerce"
+  ],
+  "overuse": "low",
+  "notes": "Scandinavian-flavoured geometric; seen on eatfishwife.com as body.",
+  "verified": true
+ },
+ {
+  "family": "Be Vietnam Pro",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk",
+  "variable": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "friendly",
+   "clean",
+   "modern"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "saas",
+   "edtech"
+  ],
+  "overuse": "medium",
+  "notes": "Fine workhorse; little character.",
+  "verified": true
+ },
+ {
+  "family": "Space Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap",
+  "category": "mono",
+  "classification": "geometric mono",
+  "variable": false,
+  "weights": [
+   400,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "retro-tech",
+   "quirky",
+   "editorial"
+  ],
+  "roles": [
+   "label/ui",
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "developer-tool",
+   "fintech"
+  ],
+  "overuse": "medium",
+  "notes": "Seen on mistral.ai. Use for labels or short display; not for long code.",
+  "verified": true
+ },
+ {
+  "family": "Epilogue",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "quirky",
+   "bold"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Heavy weights have character; 800 tight for posters.",
+  "verified": true
+ },
+ {
+  "family": "Funnel Display",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap",
+  "category": "display",
+  "classification": "grotesque display",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": false,
+  "personality": [
+   "quirky",
+   "friendly",
+   "modern"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "saas",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Display companion of Funnel Sans with odd ink cuts; 48px+.",
+  "verified": true
+ },
+ {
+  "family": "Funnel Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "friendly",
+   "modern",
+   "clean"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "saas"
+  ],
+  "overuse": "low",
+  "notes": "Text sibling of Funnel Display.",
+  "verified": true
+ },
+ {
+  "family": "Host Grotesk",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "clean",
+   "crisp",
+   "modern"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "saas",
+   "ai-product",
+   "fintech"
+  ],
+  "overuse": "low",
+  "notes": "Fresh Inter/Manrope alternative with tighter, more confident shapes.",
+  "verified": true
+ },
+ {
+  "family": "Golos Text",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "civic",
+   "clean",
+   "legible"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech",
+   "health-clinic"
+  ],
+  "overuse": "low",
+  "notes": "Designed for Russian public-service UI; very clear at 14–16px.",
+  "verified": true
+ },
+ {
+  "family": "Commissioner",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Commissioner:slnt,wght@-12..0,100..900&display=swap",
+  "category": "sans",
+  "classification": "humanist/grotesk (flair axes)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "warm",
+   "flexible",
+   "friendly"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "nonprofit",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "Has FLAR/VOLM axes for flared terminals at display sizes.",
+  "verified": true
+ },
+ {
+  "family": "Source Sans 3",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap",
+  "category": "sans",
+  "classification": "humanist sans",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "neutral",
+   "legible",
+   "calm"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "nonprofit",
+   "law-consulting"
+  ],
+  "overuse": "medium",
+  "notes": "Seen on huggingface.co (as Source Sans Pro). Solid body; use as quiet companion.",
+  "verified": true
+ },
+ {
+  "family": "Source Serif 4",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap",
+  "category": "serif",
+  "classification": "transitional",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "rational",
+   "calm"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "opsz 8–60: use Display opsz for headlines. Excellent long-form body at 18–20px/1.6.",
+  "verified": true
+ },
+ {
+  "family": "Fira Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap",
+  "category": "sans",
+  "classification": "humanist sans",
+  "variable": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "friendly",
+   "legible"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "nonprofit"
+  ],
+  "overuse": "medium",
+  "notes": "Mozilla's former face; slightly dated.",
+  "verified": true
+ },
+ {
+  "family": "Barlow",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap",
+  "category": "sans",
+  "classification": "grotesk (DIN-like)",
+  "variable": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "industrial",
+   "road-sign",
+   "sturdy"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fitness-gym",
+   "real-estate"
+  ],
+  "overuse": "low",
+  "notes": "Rounded-corner DIN feel. Use Barlow Condensed for headlines.",
+  "verified": true
+ },
+ {
+  "family": "Barlow Condensed",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap",
+  "category": "sans",
+  "classification": "condensed grotesk",
+  "variable": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "industrial",
+   "sporty",
+   "compact"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fitness-gym",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "600–800 caps for scoreboards, tickets, data headlines.",
+  "verified": true
+ },
+ {
+  "family": "Big Shoulders",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&display=swap",
+  "category": "display",
+  "classification": "condensed grotesk",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "industrial",
+   "civic",
+   "loud"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fitness-gym",
+   "music-artist",
+   "event-conference",
+   "restaurant"
+  ],
+  "overuse": "low",
+  "notes": "Chicago-inspired; opsz 10–72. Set 800–900 caps at huge sizes; a stronger Bebas alternative.",
+  "verified": true
+ },
+ {
+  "family": "Oswald",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap",
+  "category": "display",
+  "classification": "condensed grotesk",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "loud",
+   "generic",
+   "newsy"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fitness-gym"
+  ],
+  "overuse": "medium",
+  "notes": "Common template headline face; prefer League Gothic or Antonio.",
+  "verified": true
+ },
+ {
+  "family": "Anton",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Anton&display=swap",
+  "category": "display",
+  "classification": "condensed grotesk (heavy)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "loud",
+   "poster",
+   "impactful"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fitness-gym"
+  ],
+  "overuse": "medium",
+  "notes": "Impact-like; caps only, huge, tight leading 0.9.",
+  "verified": true
+ },
+ {
+  "family": "Antonio",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&display=swap",
+  "category": "display",
+  "classification": "condensed grotesk",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "tall",
+   "refined",
+   "poster"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "photographer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Thinner and more refined than Bebas; 100–700 range lets you do elegant thin condensed caps.",
+  "verified": true
+ },
+ {
+  "family": "League Gothic",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=League+Gothic&display=swap",
+  "category": "display",
+  "classification": "condensed grotesk",
+  "variable": true,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "vintage",
+   "poster",
+   "americana"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "League of Moveable Type classic (Alternate Gothic revival). Caps, 0.9 line-height, +0.01em.",
+  "verified": true
+ },
+ {
+  "family": "Sofia Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000
+  ],
+  "italics": true,
+  "personality": [
+   "versatile",
+   "modern",
+   "clean"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "saas",
+   "fintech"
+  ],
+  "overuse": "low",
+  "notes": "Part of a width family (Condensed, Extra Condensed, Semi Condensed) — build a single-family system.",
+  "verified": true
+ },
+ {
+  "family": "Sofia Sans Extra Condensed",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,1..1000;1,1..1000&display=swap",
+  "category": "display",
+  "classification": "extra-condensed grotesk",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000
+  ],
+  "italics": true,
+  "personality": [
+   "tall",
+   "dense",
+   "graphic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fitness-gym",
+   "editorial-media",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "For massive stacked headlines; pair with Sofia Sans body.",
+  "verified": true
+ },
+ {
+  "family": "Tomorrow",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Tomorrow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap",
+  "category": "sans",
+  "classification": "technical squarish",
+  "variable": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "futuristic",
+   "technical",
+   "gaming"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech",
+   "ai-product"
+  ],
+  "overuse": "low",
+  "notes": "Squared curves; HUD feel. Labels and numerals.",
+  "verified": true
+ },
+ {
+  "family": "Michroma",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Michroma&display=swap",
+  "category": "display",
+  "classification": "wide/extended",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "futuristic",
+   "automotive",
+   "technical"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech",
+   "fitness-gym"
+  ],
+  "overuse": "low",
+  "notes": "Eurostile-like extended; caps, small sizes with +0.1em, or big single words.",
+  "verified": true
+ },
+ {
+  "family": "Krona One",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Krona+One&display=swap",
+  "category": "display",
+  "classification": "wide/extended",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "bold",
+   "retro",
+   "wide"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Single weight extended; short words only.",
+  "verified": true
+ },
+ {
+  "family": "Dela Gothic One",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap",
+  "category": "display",
+  "classification": "heavy gothic",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "brutal",
+   "loud",
+   "poster"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Japanese-origin ultra-heavy; huge words with tight leading.",
+  "verified": true
+ },
+ {
+  "family": "Climate Crisis",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Climate+Crisis&display=swap",
+  "category": "display",
+  "classification": "variable concept display",
+  "variable": true,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "activist",
+   "dramatic",
+   "heavy"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "YEAR axis melts the letterforms (1979–2050) — perfect for climate/activism hero, animate on scroll.",
+  "verified": true
+ },
+ {
+  "family": "Rubik Mono One",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap",
+  "category": "display",
+  "classification": "heavy mono display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "playful",
+   "blocky",
+   "retro-game"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Caps only; for stickers, badges.",
+  "verified": true
+ },
+ {
+  "family": "Shrikhand",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Shrikhand&display=swap",
+  "category": "display",
+  "classification": "bold italic display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "retro",
+   "juicy",
+   "playful"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Gujarati-inspired fat italic; one or two words, 48px+.",
+  "verified": true
+ },
+ {
+  "family": "Gloock",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Gloock&display=swap",
+  "category": "serif",
+  "classification": "high-contrast display serif",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "dramatic",
+   "editorial",
+   "sharp"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "editorial-media",
+   "beauty-skincare"
+  ],
+  "overuse": "low",
+  "notes": "Single weight high-contrast; tight -0.02em, 48px+. Great Playfair replacement.",
+  "verified": true
+ },
+ {
+  "family": "Young Serif",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Young+Serif&display=swap",
+  "category": "serif",
+  "classification": "heavy old-style display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "warm",
+   "bookish",
+   "retro"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant"
+  ],
+  "overuse": "low",
+  "notes": "Heavy soft serif; sentence case at 40px+. A warmer, less-seen Fraunces alternative.",
+  "verified": true
+ },
+ {
+  "family": "DM Serif Display",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital,wght@0,400;1,400&display=swap",
+  "category": "serif",
+  "classification": "high-contrast transitional",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": true,
+  "personality": [
+   "elegant",
+   "classic",
+   "generic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "real-estate"
+  ],
+  "overuse": "medium",
+  "notes": "Decent but common in templates. Use DM Serif Text for sizes under 36px.",
+  "verified": true
+ },
+ {
+  "family": "Playfair",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wdth,wght@0,5..1200,87.5..112.5,300..900;1,5..1200,87.5..112.5,300..900&display=swap",
+  "category": "serif",
+  "classification": "transitional/didone (variable opsz, wdth)",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "elegant",
+   "flexible"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "fashion-ecommerce"
+  ],
+  "overuse": "low",
+  "notes": "The newer Playfair 2 with opsz 5–1200 and width axis — far more range than Playfair Display; use opsz for real optical sizing.",
+  "verified": true
+ },
+ {
+  "family": "EB Garamond",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap",
+  "category": "serif",
+  "classification": "garalde (old-style)",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "classic",
+   "literary",
+   "timeless"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "law-consulting",
+   "jewelry"
+  ],
+  "overuse": "medium",
+  "notes": "Seen on framer.com font stack. Superb body 18–21px/1.55 with old-style figures (onum). Small caps via c2sc/smcp.",
+  "verified": true
+ },
+ {
+  "family": "Libre Caslon Text",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap",
+  "category": "serif",
+  "classification": "old-style (Caslon)",
+  "variable": false,
+  "weights": [
+   400,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "classic",
+   "literary",
+   "american"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "Sturdy Caslon for long reading 18px+.",
+  "verified": true
+ },
+ {
+  "family": "Libre Caslon Display",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&display=swap",
+  "category": "serif",
+  "classification": "old-style display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "classic",
+   "refined",
+   "editorial"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "jewelry"
+  ],
+  "overuse": "low",
+  "notes": "Only 400; for 48px+ headlines.",
+  "verified": true
+ },
+ {
+  "family": "Newsreader",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap",
+  "category": "serif",
+  "classification": "transitional (news)",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "serious",
+   "readable"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "opsz 6–72; text and display in one file. A strong Lora replacement.",
+  "verified": true
+ },
+ {
+  "family": "Literata",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap",
+  "category": "serif",
+  "classification": "contemporary text serif",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "bookish",
+   "calm",
+   "readable"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "Google Play Books face; opsz 7–72. Long-form reading champion.",
+  "verified": true
+ },
+ {
+  "family": "Spectral",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap",
+  "category": "serif",
+  "classification": "transitional (screen)",
+  "variable": false,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "refined",
+   "literary",
+   "light"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "jewelry",
+   "hotel-travel",
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Seen on aman.com (alongside Lyon). Elegant at light weights; 300 body works on light backgrounds.",
+  "verified": true
+ },
+ {
+  "family": "Crimson Pro",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&display=swap",
+  "category": "serif",
+  "classification": "garalde",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "bookish",
+   "classic",
+   "literary"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "Book-like; 18–20px body.",
+  "verified": true
+ },
+ {
+  "family": "Cardo",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap",
+  "category": "serif",
+  "classification": "old-style (Bembo-like)",
+  "variable": false,
+  "weights": [
+   400,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "scholarly",
+   "classical",
+   "quiet"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "Only 400/700; for humanities and museum feel.",
+  "verified": true
+ },
+ {
+  "family": "Libre Baskerville",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap",
+  "category": "serif",
+  "classification": "transitional (Baskerville)",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "classic",
+   "trustworthy",
+   "bookish"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "law-consulting",
+   "editorial-media"
+  ],
+  "overuse": "medium",
+  "notes": "Large x-height optimised for screen body; heavy at display.",
+  "verified": true
+ },
+ {
+  "family": "Bodoni Moda",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap",
+  "category": "serif",
+  "classification": "didone",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "luxurious",
+   "fashion",
+   "dramatic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "jewelry",
+   "beauty-skincare"
+  ],
+  "overuse": "low",
+  "notes": "opsz 6–96 keeps hairlines intact; use opsz 96 above 64px, tracking -0.01em, italic for one word.",
+  "verified": true
+ },
+ {
+  "family": "Libre Bodoni",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&display=swap",
+  "category": "serif",
+  "classification": "didone (text)",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "classic",
+   "fashion",
+   "editorial"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Sturdier Bodoni for 18px+ text.",
+  "verified": true
+ },
+ {
+  "family": "Italiana",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Italiana&display=swap",
+  "category": "serif",
+  "classification": "thin didone display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "delicate",
+   "fashion",
+   "minimal"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "jewelry"
+  ],
+  "overuse": "low",
+  "notes": "Single hairline weight; caps with +0.08em, 32px+ only.",
+  "verified": true
+ },
+ {
+  "family": "Abril Fatface",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap",
+  "category": "serif",
+  "classification": "fat face didone",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "bold",
+   "editorial",
+   "poster"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "fashion-ecommerce"
+  ],
+  "overuse": "medium",
+  "notes": "Heavy didone; somewhat common; short headlines only.",
+  "verified": true
+ },
+ {
+  "family": "Rozha One",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Rozha+One&display=swap",
+  "category": "serif",
+  "classification": "fat face didone (Devanagari)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "dramatic",
+   "bold",
+   "editorial",
+   "script-support"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "fashion-ecommerce"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Devanagari + Latin. Huge headlines.",
+  "verified": true
+ },
+ {
+  "family": "Gilda Display",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap",
+  "category": "serif",
+  "classification": "display didone",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "refined",
+   "romantic",
+   "quiet"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "hotel-travel",
+   "beauty-skincare"
+  ],
+  "overuse": "low",
+  "notes": "Light-contrast single weight; 32px+.",
+  "verified": true
+ },
+ {
+  "family": "Marcellus",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Marcellus&display=swap",
+  "category": "serif",
+  "classification": "flared roman (trajan-like)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "classical",
+   "stately",
+   "spa"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "health-clinic",
+   "real-estate"
+  ],
+  "overuse": "medium",
+  "notes": "Caps with +0.06em; slightly cliché for spas.",
+  "verified": true
+ },
+ {
+  "family": "Cinzel",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap",
+  "category": "serif",
+  "classification": "roman inscriptional caps",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "classical",
+   "epic",
+   "cliche"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "hotel-travel"
+  ],
+  "overuse": "medium",
+  "notes": "All-caps Trajan; reads as 'movie poster / fantasy'. Use with care.",
+  "verified": true
+ },
+ {
+  "family": "Bitter",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "serif",
+  "classification": "slab",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "sturdy",
+   "friendly",
+   "readable"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "Screen slab; body 17px.",
+  "verified": true
+ },
+ {
+  "family": "Zilla Slab",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap",
+  "category": "serif",
+  "classification": "slab",
+  "variable": false,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "quirky",
+   "editorial",
+   "sturdy"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Mozilla's former slab; 700 headlines with personality.",
+  "verified": true
+ },
+ {
+  "family": "Roboto Slab",
+  "source": "google",
+  "license": "Apache-2.0",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap",
+  "category": "serif",
+  "classification": "slab",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "sturdy",
+   "generic"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media"
+  ],
+  "overuse": "medium",
+  "notes": "Common; Zilla Slab or Bitter feel more designed.",
+  "verified": true
+ },
+ {
+  "family": "Arvo",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap",
+  "category": "serif",
+  "classification": "geometric slab",
+  "variable": false,
+  "weights": [
+   400,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "retro",
+   "sturdy",
+   "friendly"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant"
+  ],
+  "overuse": "low",
+  "notes": "Geometric slab; good on packaging-like sections.",
+  "verified": true
+ },
+ {
+  "family": "Alfa Slab One",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap",
+  "category": "display",
+  "classification": "fat slab",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "loud",
+   "western",
+   "poster"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Single heavy slab; wood-type poster feel.",
+  "verified": true
+ },
+ {
+  "family": "Rokkitt",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Rokkitt:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "serif",
+  "classification": "geometric slab",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "retro",
+   "typewriter-ish",
+   "friendly"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant"
+  ],
+  "overuse": "low",
+  "notes": "Variable 100–900.",
+  "verified": true
+ },
+ {
+  "family": "Petrona",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "serif",
+  "classification": "contemporary text serif",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "warm",
+   "editorial",
+   "calm"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe",
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Seen on eatfishwife.com. Wide weight range incl. italics.",
+  "verified": true
+ },
+ {
+  "family": "Brygada 1918",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&display=swap",
+  "category": "serif",
+  "classification": "transitional revival",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "historic",
+   "literary",
+   "polish"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "Polish 1918 revival; distinctive italic.",
+  "verified": true
+ },
+ {
+  "family": "Besley",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..900;1,400..900&display=swap",
+  "category": "serif",
+  "classification": "clarendon",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "victorian",
+   "warm",
+   "bold"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Clarendon revival; 700–900 headlines feel like old shop signs.",
+  "verified": true
+ },
+ {
+  "family": "Castoro",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Castoro:ital,wght@0,400..700;1,400..700&display=swap",
+  "category": "serif",
+  "classification": "dutch old-style",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "literary",
+   "warm",
+   "classic"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Only 400 + italic; text use.",
+  "verified": true
+ },
+ {
+  "family": "Hedvig Letters Serif",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif&display=swap",
+  "category": "serif",
+  "classification": "contemporary serif",
+  "variable": true,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "quirky",
+   "editorial",
+   "nordic"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "editorial-media",
+   "designer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Single weight with opsz; distinct sharp details; nice for one-weight editorial systems with Hedvig Letters Sans.",
+  "verified": true
+ },
+ {
+  "family": "Hedvig Letters Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "quirky",
+   "editorial",
+   "nordic"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "designer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Single weight companion.",
+  "verified": true
+ },
+ {
+  "family": "Ibarra Real Nova",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,400..700;1,400..700&display=swap",
+  "category": "serif",
+  "classification": "transitional (Spanish)",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "classical",
+   "refined",
+   "literary"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "jewelry",
+   "hotel-travel",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "Ibarra 1780 revival; refined Cormorant alternative with real body-text colour.",
+  "verified": true
+ },
+ {
+  "family": "Gelasio",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&display=swap",
+  "category": "serif",
+  "classification": "transitional (Georgia-metric)",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "classic",
+   "readable",
+   "trustworthy"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "Georgia-compatible metrics.",
+  "verified": true
+ },
+ {
+  "family": "Alegreya",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&display=swap",
+  "category": "serif",
+  "classification": "calligraphic old-style",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "literary",
+   "dynamic",
+   "warm"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "edtech",
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Calligraphic rhythm; with Alegreya Sans/SC forms a superfamily.",
+  "verified": true
+ },
+ {
+  "family": "Alegreya Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&display=swap",
+  "category": "sans",
+  "classification": "humanist sans",
+  "variable": false,
+  "weights": [
+   100,
+   300,
+   400,
+   500,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "warm",
+   "literary",
+   "calligraphic"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "edtech",
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "Humanist companion to Alegreya.",
+  "verified": true
+ },
+ {
+  "family": "Vollkorn",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400..900;1,400..900&display=swap",
+  "category": "serif",
+  "classification": "old-style text",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "dark",
+   "bookish",
+   "sturdy"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "restaurant"
+  ],
+  "overuse": "low",
+  "notes": "Dark text colour; nice for menus.",
+  "verified": true
+ },
+ {
+  "family": "Old Standard TT",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap",
+  "category": "serif",
+  "classification": "modern (19th c.)",
+  "variable": false,
+  "weights": [
+   400,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "scholarly",
+   "victorian",
+   "academic"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "19th-c. scientific publishing look.",
+  "verified": true
+ },
+ {
+  "family": "IM Fell English",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=IM+Fell+English:ital,wght@0,400;1,400&display=swap",
+  "category": "serif",
+  "classification": "old-style (17th c.)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": true,
+  "personality": [
+   "antique",
+   "rough",
+   "historic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Rough letterpress texture; short headings only.",
+  "verified": true
+ },
+ {
+  "family": "Sorts Mill Goudy",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital,wght@0,400;1,400&display=swap",
+  "category": "serif",
+  "classification": "old-style (Goudy)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": true,
+  "personality": [
+   "antique",
+   "bookish",
+   "warm"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "League of Moveable Type Goudy revival.",
+  "verified": true
+ },
+ {
+  "family": "Merriweather",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wdth,wght@0,18..144,87..112,300..900;1,18..144,87..112,300..900&display=swap",
+  "category": "serif",
+  "classification": "text serif (screen)",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "sturdy",
+   "readable",
+   "generic"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "nonprofit"
+  ],
+  "overuse": "medium",
+  "notes": "Common blog default. Variable now with opsz/wdth.",
+  "verified": true
+ },
+ {
+  "family": "Tenor Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap",
+  "category": "sans",
+  "classification": "humanist (flared)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "elegant",
+   "quiet",
+   "fashion"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "fashion-ecommerce"
+  ],
+  "overuse": "low",
+  "notes": "Single weight; caps +0.12em for elegant labels.",
+  "verified": true
+ },
+ {
+  "family": "Major Mono Display",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap",
+  "category": "display",
+  "classification": "mono display (mixed case)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "experimental",
+   "techy",
+   "geometric"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "fintech"
+  ],
+  "overuse": "low",
+  "notes": "Lowercase forms as caps; one-line display.",
+  "verified": true
+ },
+ {
+  "family": "VT323",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=VT323&display=swap",
+  "category": "mono",
+  "classification": "pixel (terminal)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "retro",
+   "terminal",
+   "nostalgic"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Seen on raycast.com. Set at multiples of 16px; no anti-alias tricks.",
+  "verified": true
+ },
+ {
+  "family": "Silkscreen",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap",
+  "category": "display",
+  "classification": "pixel",
+  "variable": false,
+  "weights": [
+   400,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "retro",
+   "gaming",
+   "tiny"
+  ],
+  "roles": [
+   "label/ui",
+   "display"
+  ],
+  "bestFor": [
+   "fintech",
+   "developer-tool"
+  ],
+  "overuse": "low",
+  "notes": "Designed for small sizes (8px grid); use caps labels.",
+  "verified": true
+ },
+ {
+  "family": "Pixelify Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap",
+  "category": "display",
+  "classification": "pixel",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "playful",
+   "gaming",
+   "retro"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fintech"
+  ],
+  "overuse": "low",
+  "notes": "Variable pixel face.",
+  "verified": true
+ },
+ {
+  "family": "Press Start 2P",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap",
+  "category": "display",
+  "classification": "pixel (8-bit)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "gaming",
+   "cliche",
+   "retro"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "medium",
+  "notes": "Arcade cliché; tiny doses only.",
+  "verified": true
+ },
+ {
+  "family": "Jersey 10",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Jersey+10&display=swap",
+  "category": "display",
+  "classification": "pixel (condensed)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "retro",
+   "sporty",
+   "gaming"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fitness-gym"
+  ],
+  "overuse": "low",
+  "notes": "Condensed pixel; scoreboards.",
+  "verified": true
+ },
+ {
+  "family": "Doto",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap",
+  "category": "display",
+  "classification": "dot-matrix",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "techy",
+   "retro",
+   "device"
+  ],
+  "roles": [
+   "display",
+   "numerals"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "ai-product",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Dot-matrix with ROND axis; Nothing-phone style numerals. 32px+.",
+  "verified": true
+ },
+ {
+  "family": "Handjet",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Handjet:wght@100..900&display=swap",
+  "category": "display",
+  "classification": "modular/pixel (element axes)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "experimental",
+   "modular",
+   "playful",
+   "script-support"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Shape and grid axes; animate ELSH for kinetic headlines. script-support incl. Arabic.",
+  "verified": true
+ },
+ {
+  "family": "JetBrains Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap",
+  "category": "mono",
+  "classification": "mono (code)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "developer",
+   "clear"
+  ],
+  "roles": [
+   "label/ui",
+   "numerals"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "ai-product"
+  ],
+  "overuse": "medium",
+  "notes": "Seen on jetbrains.com, railway.com, raycast.com. Code blocks at 14px.",
+  "verified": true
+ },
+ {
+  "family": "DM Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap",
+  "category": "mono",
+  "classification": "geometric mono",
+  "variable": false,
+  "weights": [
+   300,
+   400,
+   500
+  ],
+  "italics": true,
+  "personality": [
+   "clean",
+   "friendly",
+   "technical"
+  ],
+  "roles": [
+   "label/ui"
+  ],
+  "bestFor": [
+   "saas",
+   "ai-product"
+  ],
+  "overuse": "medium",
+  "notes": "Seen on mistral.ai. Only 300/400/500.",
+  "verified": true
+ },
+ {
+  "family": "Fragment Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Fragment+Mono:ital,wght@0,400;1,400&display=swap",
+  "category": "mono",
+  "classification": "grotesk-mono (Helvetica-ish)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": true,
+  "personality": [
+   "neutral",
+   "swiss",
+   "editorial"
+  ],
+  "roles": [
+   "label/ui",
+   "numerals"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "editorial-media",
+   "architecture-studio"
+  ],
+  "overuse": "low",
+  "notes": "Seen on pitchfork.com. Mono with grotesk flavour; good small-caps-like labels 11–12px uppercase +0.06em.",
+  "verified": true
+ },
+ {
+  "family": "Martian Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap",
+  "category": "mono",
+  "classification": "wide mono",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": false,
+  "personality": [
+   "technical",
+   "wide",
+   "bold"
+  ],
+  "roles": [
+   "label/ui",
+   "display"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "fintech"
+  ],
+  "overuse": "low",
+  "notes": "Seen on bun.sh. wdth 75–112.5; great for tags and numbers.",
+  "verified": true
+ },
+ {
+  "family": "Azeret Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "mono",
+  "classification": "grotesk mono",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "clean",
+   "modern"
+  ],
+  "roles": [
+   "label/ui",
+   "numerals"
+  ],
+  "bestFor": [
+   "fintech",
+   "developer-tool"
+  ],
+  "overuse": "low",
+  "notes": "Seen in framer.com's font set. 100–900 range.",
+  "verified": true
+ },
+ {
+  "family": "Spline Sans Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap",
+  "category": "mono",
+  "classification": "grotesk mono",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "friendly",
+   "technical"
+  ],
+  "roles": [
+   "label/ui"
+  ],
+  "bestFor": [
+   "saas"
+  ],
+  "overuse": "low",
+  "notes": "Softer mono for labels.",
+  "verified": true
+ },
+ {
+  "family": "Victor Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,100..700;1,100..700&display=swap",
+  "category": "mono",
+  "classification": "narrow mono with cursive italic",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "developer",
+   "quirky",
+   "narrow"
+  ],
+  "roles": [
+   "label/ui"
+  ],
+  "bestFor": [
+   "developer-tool"
+  ],
+  "overuse": "low",
+  "notes": "Cursive italic for comments/notes.",
+  "verified": true
+ },
+ {
+  "family": "Courier Prime",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap",
+  "category": "mono",
+  "classification": "typewriter",
+  "variable": false,
+  "weights": [
+   400,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "screenplay",
+   "analog",
+   "honest"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "photographer-portfolio",
+   "editorial-media",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Seen on oatly.com. Screenplay feel; set 15–16px with 1.5 line height.",
+  "verified": true
+ },
+ {
+  "family": "Recursive",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Recursive:slnt,wght@-15..0,300..1000&display=swap",
+  "category": "mono",
+  "classification": "casual/linear mono-sans (axes)",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000
+  ],
+  "italics": false,
+  "personality": [
+   "playful",
+   "technical",
+   "flexible"
+  ],
+  "roles": [
+   "label/ui",
+   "body"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Seen on deno.com. MONO 0–1 and CASL 0–1 axes: one family from code to casual headings.",
+  "verified": true
+ },
+ {
+  "family": "Xanh Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Xanh+Mono:ital,wght@0,400;1,400&display=swap",
+  "category": "mono",
+  "classification": "serif mono",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": true,
+  "personality": [
+   "quirky",
+   "editorial",
+   "literary"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "designer-portfolio",
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Serif mono; lovely italic; for small editorial labels or one-line display.",
+  "verified": true
+ },
+ {
+  "family": "Sometype Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap",
+  "category": "mono",
+  "classification": "mono",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "neutral",
+   "typewriter",
+   "clean"
+  ],
+  "roles": [
+   "label/ui"
+  ],
+  "bestFor": [
+   "architecture-studio",
+   "designer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Plain, quiet mono for captions.",
+  "verified": true
+ },
+ {
+  "family": "Chivo Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Chivo+Mono:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "mono",
+  "classification": "grotesk mono",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "sturdy",
+   "technical",
+   "newsy"
+  ],
+  "roles": [
+   "label/ui",
+   "numerals"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "fintech"
+  ],
+  "overuse": "low",
+  "notes": "100–900 with italics; pairs with Chivo.",
+  "verified": true
+ },
+ {
+  "family": "Caveat",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap",
+  "category": "script",
+  "classification": "handwritten (marker)",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "casual",
+   "personal",
+   "friendly"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "edtech",
+   "restaurant"
+  ],
+  "overuse": "medium",
+  "notes": "Handwritten notes/annotations only (arrows, margin notes) at 20–28px; never body.",
+  "verified": true
+ },
+ {
+  "family": "Homemade Apple",
+  "source": "google",
+  "license": "Apache-2.0",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap",
+  "category": "script",
+  "classification": "handwritten (pen)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "personal",
+   "artisanal",
+   "intimate"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "photographer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Signature-like; one word.",
+  "verified": true
+ },
+ {
+  "family": "Reenie Beanie",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap",
+  "category": "script",
+  "classification": "handwritten (ballpoint)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "scrappy",
+   "personal",
+   "zine"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "designer-portfolio",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Scrawled annotations.",
+  "verified": true
+ },
+ {
+  "family": "Nothing You Could Do",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&display=swap",
+  "category": "script",
+  "classification": "handwritten",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "personal",
+   "loose",
+   "artisanal"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "photographer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Loose pen; for signatures.",
+  "verified": true
+ },
+ {
+  "family": "Mrs Saint Delafield",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap",
+  "category": "script",
+  "classification": "formal script (signature)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "elegant",
+   "romantic",
+   "luxe"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "jewelry",
+   "beauty-skincare",
+   "hotel-travel"
+  ],
+  "overuse": "low",
+  "notes": "Use as a single signature/flourish at 48px+, overlapping a serif headline.",
+  "verified": true
+ },
+ {
+  "family": "Pinyon Script",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap",
+  "category": "script",
+  "classification": "copperplate",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "formal",
+   "romantic",
+   "ornate"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "jewelry",
+   "hotel-travel"
+  ],
+  "overuse": "low",
+  "notes": "Copperplate; one-line only.",
+  "verified": true
+ },
+ {
+  "family": "Italianno",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Italianno&display=swap",
+  "category": "script",
+  "classification": "italic script",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "elegant",
+   "light",
+   "romantic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "restaurant"
+  ],
+  "overuse": "low",
+  "notes": "Small x-height; set large.",
+  "verified": true
+ },
+ {
+  "family": "Herr Von Muellerhoff",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&display=swap",
+  "category": "script",
+  "classification": "signature script",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "personal",
+   "luxe",
+   "signature"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "jewelry",
+   "photographer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Monogram/signature only.",
+  "verified": true
+ },
+ {
+  "family": "Kalam",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap",
+  "category": "script",
+  "classification": "handwritten (Devanagari)",
+  "variable": false,
+  "weights": [
+   300,
+   400,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "casual",
+   "friendly",
+   "indian",
+   "script-support"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "edtech",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Devanagari + Latin handwriting.",
+  "verified": true
+ },
+ {
+  "family": "Permanent Marker",
+  "source": "google",
+  "license": "Apache-2.0",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap",
+  "category": "script",
+  "classification": "marker",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "loud",
+   "diy",
+   "cliche"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "medium",
+  "notes": "Overused marker; tiny doses.",
+  "verified": true
+ },
+ {
+  "family": "Rock Salt",
+  "source": "google",
+  "license": "Apache-2.0",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap",
+  "category": "script",
+  "classification": "handwritten (rough)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "grungy",
+   "diy",
+   "rock"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Rough; flyers only.",
+  "verified": true
+ },
+ {
+  "family": "UnifrakturMaguntia",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap",
+  "category": "display",
+  "classification": "blackletter (fraktur)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "gothic",
+   "heavy",
+   "metal"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fashion-ecommerce"
+  ],
+  "overuse": "low",
+  "notes": "Blackletter; never caps; streetwear/metal masthead.",
+  "verified": true
+ },
+ {
+  "family": "Pirata One",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Pirata+One&display=swap",
+  "category": "display",
+  "classification": "blackletter (condensed)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "gothic",
+   "streetwear",
+   "pirate"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fashion-ecommerce"
+  ],
+  "overuse": "low",
+  "notes": "Simplified blackletter, legible enough for one-line headlines.",
+  "verified": true
+ },
+ {
+  "family": "Grenze Gotisch",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@100..900&display=swap",
+  "category": "display",
+  "classification": "blackletter (variable)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "gothic",
+   "editorial",
+   "dramatic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fashion-ecommerce",
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Variable 100–900 blackletter-hybrid; mix with grotesk caps.",
+  "verified": true
+ },
+ {
+  "family": "Jacquard 24",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Jacquard+24&display=swap",
+  "category": "display",
+  "classification": "pixel blackletter",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "gothic",
+   "retro",
+   "digital"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Jacquard-weaving pixel blackletter; striking for streetwear/music.",
+  "verified": true
+ },
+ {
+  "family": "Bagel Fat One",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap",
+  "category": "display",
+  "classification": "fat rounded display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "playful",
+   "juicy",
+   "cute"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Chunky; one or two words.",
+  "verified": true
+ },
+ {
+  "family": "Monoton",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Monoton&display=swap",
+  "category": "display",
+  "classification": "inline/multi-line deco",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "retro",
+   "neon",
+   "diner"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Neon-sign feel; very large only.",
+  "verified": true
+ },
+ {
+  "family": "Righteous",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Righteous&display=swap",
+  "category": "display",
+  "classification": "deco geometric",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "retro",
+   "generic",
+   "70s"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "medium",
+  "notes": "Template retro; prefer Shrikhand or Fontshare Kola.",
+  "verified": true
+ },
+ {
+  "family": "Ultra",
+  "source": "google",
+  "license": "Apache-2.0",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Ultra&display=swap",
+  "category": "display",
+  "classification": "fat slab/clarendon",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "loud",
+   "western",
+   "bold"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Fat Clarendon-ish; posters.",
+  "verified": true
+ },
+ {
+  "family": "Bungee",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Bungee&display=swap",
+  "category": "display",
+  "classification": "vertical/signage display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "urban",
+   "signage",
+   "playful"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Signage system (Shade, Inline, Outline variants). Caps; works vertically.",
+  "verified": true
+ },
+ {
+  "family": "Bungee Shade",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Bungee+Shade&display=swap",
+  "category": "display",
+  "classification": "shaded signage",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "retro",
+   "signage",
+   "loud"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Built-in shadow; huge sizes.",
+  "verified": true
+ },
+ {
+  "family": "Nabla",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Nabla&display=swap",
+  "category": "display",
+  "classification": "color isometric (COLRv1)",
+  "variable": true,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "playful",
+   "3d",
+   "retro-game"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fintech"
+  ],
+  "overuse": "low",
+  "notes": "Color font; check browser support; one word.",
+  "verified": true
+ },
+ {
+  "family": "Honk",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Honk&display=swap",
+  "category": "display",
+  "classification": "color 3d (COLRv1)",
+  "variable": true,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "playful",
+   "toy",
+   "loud"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Color font with MORF axis; gimmick only.",
+  "verified": true
+ },
+ {
+  "family": "Workbench",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Workbench&display=swap",
+  "category": "display",
+  "classification": "scanline pixel",
+  "variable": true,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "retro-tech",
+   "crt",
+   "techy"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "developer-tool"
+  ],
+  "overuse": "low",
+  "notes": "Seen on boilerroom.tv (as workbenchFont). CRT scanline look.",
+  "verified": true
+ },
+ {
+  "family": "Tilt Warp",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Tilt+Warp&display=swap",
+  "category": "display",
+  "classification": "3d-tilt display",
+  "variable": true,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "playful",
+   "bold",
+   "dimensional"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Rotation axes; animate on hover.",
+  "verified": true
+ },
+ {
+  "family": "Rethink Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "modern",
+   "friendly",
+   "crisp"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "saas",
+   "ai-product"
+  ],
+  "overuse": "low",
+  "notes": "Fresh grotesque; good DM Sans replacement.",
+  "verified": true
+ },
+ {
+  "family": "Fredoka",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,300..700&display=swap",
+  "category": "sans",
+  "classification": "rounded",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "cute",
+   "playful",
+   "kids"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "edtech",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "medium",
+  "notes": "Rounded; kids/edu only.",
+  "verified": true
+ },
+ {
+  "family": "Baloo 2",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap",
+  "category": "display",
+  "classification": "rounded (Devanagari)",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": false,
+  "personality": [
+   "friendly",
+   "chunky",
+   "indian",
+   "script-support"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "edtech",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Devanagari + Latin; friendly display.",
+  "verified": true
+ },
+ {
+  "family": "DynaPuff",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=DynaPuff:wdth,wght@75..100,400..700&display=swap",
+  "category": "display",
+  "classification": "bubbly rounded",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "cute",
+   "cartoon",
+   "playful"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "Cartoonish; use for kid-facing CTAs.",
+  "verified": true
+ },
+ {
+  "family": "Noto Nastaliq Urdu",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap",
+  "category": "serif",
+  "classification": "nastaliq (Urdu)",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "traditional",
+   "literary",
+   "urdu",
+   "script-support"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "edtech",
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Urdu Nastaliq. Needs line-height 2.0–2.4 (tall ascenders/descenders); body 18–20px; set dir=rtl and lang=ur.",
+  "verified": true
+ },
+ {
+  "family": "Gulzar",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Gulzar&display=swap",
+  "category": "serif",
+  "classification": "nastaliq display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "poetic",
+   "elegant",
+   "urdu",
+   "script-support"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "restaurant",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Urdu Nastaliq for headlines; single weight; line-height 2+.",
+  "verified": true
+ },
+ {
+  "family": "Vazirmatn",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap",
+  "category": "sans",
+  "classification": "arabic/persian sans",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "clean",
+   "modern",
+   "neutral",
+   "script-support"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech",
+   "saas",
+   "health-clinic"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Arabic/Persian/Urdu naskh-style sans; seen on wise.com. 100–900.",
+  "verified": true
+ },
+ {
+  "family": "Noto Kufi Arabic",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&display=swap",
+  "category": "sans",
+  "classification": "kufi",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "geometric",
+   "modern",
+   "structured",
+   "script-support"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "saas",
+   "fintech",
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "script-support: geometric Kufi with matching Latin.",
+  "verified": true
+ },
+ {
+  "family": "Noto Naskh Arabic",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap",
+  "category": "serif",
+  "classification": "naskh",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "traditional",
+   "readable",
+   "arabic",
+   "script-support"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "script-support: reading-quality Arabic naskh.",
+  "verified": true
+ },
+ {
+  "family": "Readex Pro",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&display=swap",
+  "category": "sans",
+  "classification": "arabic+latin geometric",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "modern",
+   "friendly",
+   "bilingual",
+   "script-support"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "saas",
+   "ai-product",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Arabic + Latin designed together (Lexend-based), HEXP axis.",
+  "verified": true
+ },
+ {
+  "family": "IBM Plex Sans Arabic",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap",
+  "category": "sans",
+  "classification": "arabic grotesk",
+  "variable": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "technical",
+   "corporate",
+   "bilingual",
+   "script-support"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech",
+   "developer-tool",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "script-support: pairs with the whole Plex superfamily.",
+  "verified": true
+ },
+ {
+  "family": "Amiri",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap",
+  "category": "serif",
+  "classification": "classical naskh",
+  "variable": false,
+  "weights": [
+   400,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "classical",
+   "literary",
+   "arabic",
+   "script-support"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "script-support: classical Bulaq-press naskh; Latin is a sturdy serif.",
+  "verified": true
+ },
+ {
+  "family": "Reem Kufi",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&display=swap",
+  "category": "sans",
+  "classification": "kufi display",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "geometric",
+   "architectural",
+   "arabic",
+   "script-support"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "architecture-studio",
+   "hotel-travel"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Fatimid-Kufi-inspired.",
+  "verified": true
+ },
+ {
+  "family": "Rakkas",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Rakkas&display=swap",
+  "category": "display",
+  "classification": "arabic display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "bold",
+   "poster",
+   "arabic",
+   "script-support"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "script-support: heavy Arabic display.",
+  "verified": true
+ },
+ {
+  "family": "Cairo",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Cairo:slnt,wght@-11..11,200..1000&display=swap",
+  "category": "sans",
+  "classification": "arabic kufi-ish sans",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000
+  ],
+  "italics": false,
+  "personality": [
+   "modern",
+   "generic",
+   "bilingual",
+   "script-support"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "saas"
+  ],
+  "overuse": "medium",
+  "notes": "script-support: very common default for Arabic sites.",
+  "verified": true
+ },
+ {
+  "family": "Tajawal",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap",
+  "category": "sans",
+  "classification": "arabic geometric sans",
+  "variable": false,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "clean",
+   "modern",
+   "bilingual",
+   "script-support"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "saas",
+   "fintech"
+  ],
+  "overuse": "medium",
+  "notes": "script-support: common Arabic UI face.",
+  "verified": true
+ },
+ {
+  "family": "Mukta",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Mukta:wght@200;300;400;500;600;700;800&display=swap",
+  "category": "sans",
+  "classification": "humanist sans (Devanagari)",
+  "variable": false,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": false,
+  "personality": [
+   "clean",
+   "friendly",
+   "indian",
+   "script-support"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "nonprofit",
+   "edtech",
+   "saas"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Devanagari + Latin; body workhorse.",
+  "verified": true
+ },
+ {
+  "family": "Tiro Devanagari Hindi",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital,wght@0,400;1,400&display=swap",
+  "category": "serif",
+  "classification": "devanagari serif",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": true,
+  "personality": [
+   "literary",
+   "traditional",
+   "indian",
+   "script-support"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Devanagari with harmonised Latin serif + italic.",
+  "verified": true
+ },
+ {
+  "family": "Anek Devanagari",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,100..800&display=swap",
+  "category": "sans",
+  "classification": "devanagari grotesk (variable width)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": false,
+  "personality": [
+   "modern",
+   "flexible",
+   "indian",
+   "script-support"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "saas",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "script-support: wdth 75–125 — condensed Devanagari headlines.",
+  "verified": true
+ },
+ {
+  "family": "Martel",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Martel:wght@200;300;400;600;700;800;900&display=swap",
+  "category": "serif",
+  "classification": "devanagari serif",
+  "variable": false,
+  "weights": [
+   200,
+   300,
+   400,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "sturdy",
+   "bookish",
+   "indian",
+   "script-support"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Devanagari text serif.",
+  "verified": true
+ },
+ {
+  "family": "Noto Serif Display",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,100..900;1,62.5..100,100..900&display=swap",
+  "category": "serif",
+  "classification": "high-contrast display serif",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "elegant",
+   "neutral"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "fashion-ecommerce"
+  ],
+  "overuse": "low",
+  "notes": "opsz/wdth axes; condensed high-contrast cuts at wdth 62.5.",
+  "verified": true
+ },
+ {
+  "family": "Prata",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Prata&display=swap",
+  "category": "serif",
+  "classification": "didone",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "elegant",
+   "fashion",
+   "classic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "jewelry"
+  ],
+  "overuse": "low",
+  "notes": "Single weight didone; 36px+.",
+  "verified": true
+ },
+ {
+  "family": "Forum",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Forum&display=swap",
+  "category": "serif",
+  "classification": "roman display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "classical",
+   "stately",
+   "quiet"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "hotel-travel",
+   "real-estate"
+  ],
+  "overuse": "low",
+  "notes": "Roman caps feel; +0.04em caps.",
+  "verified": true
+ },
+ {
+  "family": "Limelight",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Limelight&display=swap",
+  "category": "display",
+  "classification": "art deco",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "deco",
+   "glamour",
+   "cinema"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "hotel-travel",
+   "photographer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Deco; cocktail bars.",
+  "verified": true
+ },
+ {
+  "family": "Poiret One",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Poiret+One&display=swap",
+  "category": "display",
+  "classification": "deco geometric hairline",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "deco",
+   "delicate",
+   "gatsby"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "hotel-travel"
+  ],
+  "overuse": "medium",
+  "notes": "Hairline; only 40px+.",
+  "verified": true
+ },
+ {
+  "family": "Syncopate",
+  "source": "google",
+  "license": "Apache-2.0",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap",
+  "category": "display",
+  "classification": "wide caps",
+  "variable": false,
+  "weights": [
+   400,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "wide",
+   "minimal",
+   "architectural"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "architecture-studio",
+   "photographer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Caps-only wide; small labels with +0.15em.",
+  "verified": true
+ },
+ {
+  "family": "Chakra Petch",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap",
+  "category": "sans",
+  "classification": "squarish techno",
+  "variable": false,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "techy",
+   "gaming",
+   "thai"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech",
+   "ai-product"
+  ],
+  "overuse": "low",
+  "notes": "Squared techno; HUD labels.",
+  "verified": true
+ },
+ {
+  "family": "Hepta Slab",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@1..900&display=swap",
+  "category": "serif",
+  "classification": "slab (variable)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "editorial",
+   "sturdy",
+   "quirky"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "1–900 slab with unusual hairline extremes.",
+  "verified": true
+ },
+ {
+  "family": "Faustina",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,300..800;1,300..800&display=swap",
+  "category": "serif",
+  "classification": "text serif",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "readable",
+   "warm"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Designed for reading on screen.",
+  "verified": true
+ },
+ {
+  "family": "Manuale",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Manuale:ital,wght@0,300..800;1,300..800&display=swap",
+  "category": "serif",
+  "classification": "text serif",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "sturdy",
+   "classic"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "law-consulting",
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Book face with italics.",
+  "verified": true
+ },
+ {
+  "family": "Mulish",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap",
+  "category": "sans",
+  "classification": "minimalist sans",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000
+  ],
+  "italics": true,
+  "personality": [
+   "clean",
+   "soft",
+   "generic"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "saas"
+  ],
+  "overuse": "medium",
+  "notes": "Seen on brightland.co (as Muli). Quiet body sans.",
+  "verified": true
+ },
+ {
+  "family": "Encode Sans Expanded",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@100;200;300;400;500;600;700;800;900&display=swap",
+  "category": "sans",
+  "classification": "wide grotesque",
+  "variable": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "wide",
+   "sturdy",
+   "technical"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "architecture-studio",
+   "fitness-gym"
+  ],
+  "overuse": "low",
+  "notes": "Width family; Expanded for headlines.",
+  "verified": true
+ },
+ {
+  "family": "Six Caps",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Six+Caps&display=swap",
+  "category": "display",
+  "classification": "ultra-condensed",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "tall",
+   "dramatic",
+   "poster"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "photographer-portfolio",
+   "music-artist",
+   "event-conference",
+   "fashion-ecommerce"
+  ],
+  "overuse": "low",
+  "notes": "Ultra-condensed caps; fills tall columns; 120px+.",
+  "verified": true
+ },
+ {
+  "family": "Fjalla One",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap",
+  "category": "display",
+  "classification": "condensed grotesk",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "sturdy",
+   "newsy",
+   "compact"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "coffee-cafe"
+  ],
+  "overuse": "medium",
+  "notes": "Seen in stumptowncoffee.com's font set. Caps headings.",
+  "verified": true
+ },
+ {
+  "family": "Stint Ultra Expanded",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Stint+Ultra+Expanded&display=swap",
+  "category": "display",
+  "classification": "ultra-expanded slab",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "wide",
+   "quirky",
+   "retro"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Short single words; extremely wide.",
+  "verified": true
+ },
+ {
+  "family": "Kumbh Sans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "friendly",
+   "clean",
+   "modern"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "saas"
+  ],
+  "overuse": "medium",
+  "notes": "Fine but generic.",
+  "verified": true
+ },
+ {
+  "family": "Anybody",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&display=swap",
+  "category": "display",
+  "classification": "variable-width grotesk (50–150)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "flexible",
+   "kinetic",
+   "bold"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "music-artist",
+   "event-conference",
+   "fitness-gym"
+  ],
+  "overuse": "low",
+  "notes": "wdth 50–150 + italics: animate width on hover/scroll; condensed 50 for stacks, 150 for single words.",
+  "verified": true
+ },
+ {
+  "family": "Gabarito",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "friendly",
+   "bold",
+   "modern"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "saas",
+   "edtech",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Geometric with personality at 700–900; a Poppins replacement.",
+  "verified": true
+ },
+ {
+  "family": "Parkinsans",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Parkinsans:wght@300..800&display=swap",
+  "category": "sans",
+  "classification": "geometric grotesque",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": false,
+  "personality": [
+   "friendly",
+   "charitable",
+   "clear"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "nonprofit",
+   "health-clinic"
+  ],
+  "overuse": "low",
+  "notes": "Made for Parkinson's UK; quirky but clear.",
+  "verified": true
+ },
+ {
+  "family": "SUSE",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=SUSE:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "geometric grotesque",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "open-source",
+   "clean"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "developer-tool"
+  ],
+  "overuse": "low",
+  "notes": "Fresh, rarely seen tech sans.",
+  "verified": true
+ },
+ {
+  "family": "Afacad Flux",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Afacad+Flux:slnt,wght@-14..14,100..1000&display=swap",
+  "category": "sans",
+  "classification": "humanist geometric",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000
+  ],
+  "italics": false,
+  "personality": [
+   "friendly",
+   "calm",
+   "clean"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "health-clinic",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "Soft geometric body; slnt axis.",
+  "verified": true
+ },
+ {
+  "family": "Imbue",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,100..900&display=swap",
+  "category": "serif",
+  "classification": "condensed didone",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "fashion",
+   "tall",
+   "dramatic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "beauty-skincare",
+   "photographer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Condensed high-contrast; opsz 10–100. Stack 2–3 lines 96px+, leading 0.9.",
+  "verified": true
+ },
+ {
+  "family": "Bodoni Moda SC",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap",
+  "category": "serif",
+  "classification": "didone small caps",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "luxurious",
+   "formal"
+  ],
+  "roles": [
+   "label/ui"
+  ],
+  "bestFor": [
+   "jewelry",
+   "fashion-ecommerce"
+  ],
+  "overuse": "low",
+  "notes": "True small caps for labels/nav at +0.06em.",
+  "verified": true
+ },
+ {
+  "family": "Zen Old Mincho",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap",
+  "category": "serif",
+  "classification": "mincho (Japanese)",
+  "variable": false,
+  "weights": [
+   400,
+   500,
+   600,
+   700,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "quiet",
+   "refined",
+   "japanese"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "hotel-travel",
+   "restaurant",
+   "beauty-skincare",
+   "health-clinic"
+  ],
+  "overuse": "low",
+  "notes": "Latin is a quiet transitional; Japanese restaurants/ryokans.",
+  "verified": true
+ },
+ {
+  "family": "Kaisei Decol",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;500;700&display=swap",
+  "category": "serif",
+  "classification": "decorative mincho",
+  "variable": false,
+  "weights": [
+   400,
+   500,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "romantic",
+   "soft",
+   "japanese"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "beauty-skincare"
+  ],
+  "overuse": "low",
+  "notes": "Soft decorative Japanese serif.",
+  "verified": true
+ },
+ {
+  "family": "Radley",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Radley:ital,wght@0,400;1,400&display=swap",
+  "category": "serif",
+  "classification": "old-style",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": true,
+  "personality": [
+   "bookish",
+   "friendly",
+   "warm"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Only 400 + italic.",
+  "verified": true
+ },
+ {
+  "family": "General Sans",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "modern",
+   "clean",
+   "confident"
+  ],
+  "roles": [
+   "body",
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "saas",
+   "creative-agency",
+   "designer-portfolio"
+  ],
+  "overuse": "medium",
+  "notes": "Fontshare's go-to neo-grotesk; tight -0.02em at 48px+. Very common on Framer templates.",
+  "verified": true
+ },
+ {
+  "family": "Switzer",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=switzer@100,200,300,400,500,600,700,800,900&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "swiss",
+   "neutral",
+   "precise"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "saas",
+   "architecture-studio",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "Seen on every.to. Helvetica-ish workhorse with wide range 100–900 + italics.",
+  "verified": true
+ },
+ {
+  "family": "Satoshi",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap",
+  "category": "sans",
+  "classification": "geometric grotesque",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   700,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "modern",
+   "clean",
+   "startup"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "saas",
+   "ai-product"
+  ],
+  "overuse": "high",
+  "notes": "The Fontshare equivalent of Inter for AI builds/Framer templates. Swap for Switzer or Supreme.",
+  "verified": true
+ },
+ {
+  "family": "Clash Display",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap",
+  "category": "display",
+  "classification": "display grotesk",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "bold",
+   "trendy",
+   "sharp"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "fintech"
+  ],
+  "overuse": "high",
+  "notes": "Overused on Awwwards/Framer templates. 600 at 80px+ with -0.03em.",
+  "verified": true
+ },
+ {
+  "family": "Clash Grotesk",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=clash-grotesk@200,300,400,500,600,700&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "sharp",
+   "modern",
+   "editorial"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "saas"
+  ],
+  "overuse": "medium",
+  "notes": "Sharper sibling for text-ish sizes.",
+  "verified": true
+ },
+ {
+  "family": "Cabinet Grotesk",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@100,200,300,400,500,700,800,900&display=swap",
+  "category": "sans",
+  "classification": "grotesque (quirky)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   700,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "quirky",
+   "bold",
+   "friendly"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "medium",
+  "notes": "Distinctive heavy weights 800–900 for chunky headlines.",
+  "verified": true
+ },
+ {
+  "family": "Supreme",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=supreme@100,200,300,400,500,700,800&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "neutral",
+   "modern",
+   "confident"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "saas",
+   "fintech",
+   "fashion-ecommerce"
+  ],
+  "overuse": "low",
+  "notes": "Clean grotesk with italics; good Inter alternative.",
+  "verified": true
+ },
+ {
+  "family": "Author",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=author@200,300,400,500,600,700&display=swap",
+  "category": "sans",
+  "classification": "humanist grotesque",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "warm",
+   "literary"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "Calligraphic hints; nice body.",
+  "verified": true
+ },
+ {
+  "family": "Sentient",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=sentient@200,300,400,500,700&display=swap",
+  "category": "serif",
+  "classification": "transitional (contemporary)",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "calm",
+   "smart"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "ai-product",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "Seen on maven.com. Readable 18px body; italic is lovely.",
+  "verified": true
+ },
+ {
+  "family": "Zodiak",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=zodiak@100,300,400,700,800,900&display=swap",
+  "category": "serif",
+  "classification": "high-contrast transitional",
+  "variable": true,
+  "weights": [
+   100,
+   300,
+   400,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "dramatic",
+   "editorial",
+   "luxurious"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "beauty-skincare",
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "100–900; heavy weights have juicy ball terminals. Great Playfair replacement.",
+  "verified": true
+ },
+ {
+  "family": "Erode",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=erode@300,400,500,600,700&display=swap",
+  "category": "serif",
+  "classification": "contemporary serif",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "warm",
+   "editorial",
+   "crafted"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant",
+   "furniture-home"
+  ],
+  "overuse": "low",
+  "notes": "Slightly flared; good warm brand serif.",
+  "verified": true
+ },
+ {
+  "family": "Gambetta",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=gambetta@300,400,500,600,700&display=swap",
+  "category": "serif",
+  "classification": "transitional (sharp)",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "elegant",
+   "literary",
+   "crisp"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "hotel-travel",
+   "editorial-media",
+   "jewelry"
+  ],
+  "overuse": "low",
+  "notes": "Cormorant replacement with real weight range and italics.",
+  "verified": true
+ },
+ {
+  "family": "Boska",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=boska@200,300,400,500,700,900&display=swap",
+  "category": "serif",
+  "classification": "high-contrast display serif",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   700,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "sharp",
+   "dramatic",
+   "fashion"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "beauty-skincare",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Sharp wedge-like serifs; 200–900 + italics; 64px+.",
+  "verified": true
+ },
+ {
+  "family": "Bespoke Serif",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=bespoke-serif@300,400,500,700,800&display=swap",
+  "category": "serif",
+  "classification": "contemporary serif",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "elegant",
+   "versatile"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "real-estate",
+   "hotel-travel"
+  ],
+  "overuse": "low",
+  "notes": "Part of Bespoke superfamily (Sans/Serif/Slab/Stencil).",
+  "verified": true
+ },
+ {
+  "family": "Bespoke Sans",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=bespoke-sans@300,400,500,700,800&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "friendly",
+   "editorial"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media"
+  ],
+  "overuse": "low",
+  "notes": "Pairs with Bespoke Serif as one system.",
+  "verified": true
+ },
+ {
+  "family": "Bespoke Slab",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=bespoke-slab@300,400,500,700,800&display=swap",
+  "category": "serif",
+  "classification": "slab",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   700,
+   800
+  ],
+  "italics": true,
+  "personality": [
+   "sturdy",
+   "editorial"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Bespoke superfamily slab.",
+  "verified": true
+ },
+ {
+  "family": "Panchang",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=panchang@200,300,400,500,600,700,800&display=swap",
+  "category": "sans",
+  "classification": "wide/extended grotesque",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italics": false,
+  "personality": [
+   "wide",
+   "bold",
+   "industrial"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fitness-gym",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Extended; caps or lowercase 500–800; short lines.",
+  "verified": true
+ },
+ {
+  "family": "Chillax",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=chillax@200,300,400,500,600,700&display=swap",
+  "category": "sans",
+  "classification": "rounded geometric",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "laid-back",
+   "playful",
+   "soft"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe",
+   "beauty-skincare",
+   "health-clinic"
+  ],
+  "overuse": "low",
+  "notes": "Seen in framer.com's font set. Soft rounded; 500–600 headlines.",
+  "verified": true
+ },
+ {
+  "family": "Tanker",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap",
+  "category": "display",
+  "classification": "condensed heavy display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "brutal",
+   "loud",
+   "poster"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "fitness-gym",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Single weight; huge stacked caps, line-height 0.85.",
+  "verified": true
+ },
+ {
+  "family": "Melodrama",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=melodrama@300,400,500,600,700&display=swap",
+  "category": "display",
+  "classification": "condensed high-contrast serif-ish",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "dramatic",
+   "theatrical",
+   "fashion"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "photographer-portfolio",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Tall high-contrast; 80px+.",
+  "verified": true
+ },
+ {
+  "family": "Expose",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=expose@400,500,700,900&display=swap",
+  "category": "display",
+  "classification": "condensed grotesk",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   700,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "bold",
+   "editorial",
+   "graphic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "fashion-ecommerce"
+  ],
+  "overuse": "low",
+  "notes": "Condensed caps headlines.",
+  "verified": true
+ },
+ {
+  "family": "Array",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=array@400,600,700&display=swap",
+  "category": "display",
+  "classification": "geometric display (stencil-ish)",
+  "variable": false,
+  "weights": [
+   400,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "techy",
+   "modular",
+   "retro"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Modular display; short words.",
+  "verified": true
+ },
+ {
+  "family": "Stardom",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=stardom@400&display=swap",
+  "category": "display",
+  "classification": "display serif (deco)",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "glamorous",
+   "retro",
+   "cinema"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "photographer-portfolio",
+   "restaurant",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Single weight; marquee feel.",
+  "verified": true
+ },
+ {
+  "family": "Zina",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=zina@400&display=swap",
+  "category": "display",
+  "classification": "display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "quirky",
+   "artsy"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Single-weight curiosity.",
+  "verified": true
+ },
+ {
+  "family": "Telma",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=telma@300,400,500,700,900&display=swap",
+  "category": "script",
+  "classification": "casual brush script",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   700,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "friendly",
+   "handmade",
+   "playful"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant"
+  ],
+  "overuse": "low",
+  "notes": "Variable casual script; far fresher than Pacifico.",
+  "verified": true
+ },
+ {
+  "family": "Hoover",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=hoover@100,300,400,500,700&display=swap",
+  "category": "serif",
+  "classification": "slab",
+  "variable": true,
+  "weights": [
+   100,
+   300,
+   400,
+   500,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "sturdy",
+   "retro",
+   "friendly"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant"
+  ],
+  "overuse": "low",
+  "notes": "Variable slab.",
+  "verified": true
+ },
+ {
+  "family": "Bonny",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=bonny@100,300,400,500,700&display=swap",
+  "category": "serif",
+  "classification": "soft display serif",
+  "variable": true,
+  "weights": [
+   100,
+   300,
+   400,
+   500,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "warm",
+   "retro",
+   "friendly"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "restaurant",
+   "beauty-skincare"
+  ],
+  "overuse": "low",
+  "notes": "Soft 70s serif; a Cooper/Recoleta-ish free alternative.",
+  "verified": true
+ },
+ {
+  "family": "Neco",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=neco@400,500,700,900&display=swap",
+  "category": "serif",
+  "classification": "slab-ish contemporary",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   700,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "sturdy",
+   "friendly",
+   "bookish"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "edtech",
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "With italics.",
+  "verified": true
+ },
+ {
+  "family": "Recia",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=recia@300,400,500,600,700&display=swap",
+  "category": "serif",
+  "classification": "contemporary serif",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "warm",
+   "crafted",
+   "calm"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe",
+   "furniture-home",
+   "beauty-skincare",
+   "health-clinic"
+  ],
+  "overuse": "low",
+  "notes": "Fresh warm serif with italics; Fraunces alternative.",
+  "verified": true
+ },
+ {
+  "family": "Excon",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=excon@100,300,400,500,700,900&display=swap",
+  "category": "sans",
+  "classification": "geometric sans",
+  "variable": true,
+  "weights": [
+   100,
+   300,
+   400,
+   500,
+   700,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "techy",
+   "clean",
+   "sharp"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "fintech"
+  ],
+  "overuse": "low",
+  "notes": "Sharp geometric.",
+  "verified": true
+ },
+ {
+  "family": "Synonym",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=synonym@200,300,400,500,600,700&display=swap",
+  "category": "sans",
+  "classification": "grotesque",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "neutral",
+   "friendly"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "saas"
+  ],
+  "overuse": "low",
+  "notes": "Neutral body sans.",
+  "verified": true
+ },
+ {
+  "family": "Technor",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=technor@200,300,400,500,600,700,900&display=swap",
+  "category": "sans",
+  "classification": "squarish techno",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "futuristic",
+   "technical"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech",
+   "ai-product",
+   "fitness-gym"
+  ],
+  "overuse": "low",
+  "notes": "Squared; caps labels.",
+  "verified": true
+ },
+ {
+  "family": "Plein",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=plein@300,400,500,700,900&display=swap",
+  "category": "sans",
+  "classification": "geometric grotesque",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   700,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "bold",
+   "modern"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "saas",
+   "fitness-gym"
+  ],
+  "overuse": "low",
+  "notes": "Strong heavy weights.",
+  "verified": true
+ },
+ {
+  "family": "Pally",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=pally@400,500,700&display=swap",
+  "category": "sans",
+  "classification": "rounded",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "friendly",
+   "soft",
+   "playful"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "edtech",
+   "restaurant",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Rounded alternative to Nunito.",
+  "verified": true
+ },
+ {
+  "family": "Tabular",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=tabular@300,400,500,600,700&display=swap",
+  "category": "sans",
+  "classification": "grotesque (tabular)",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "data",
+   "precise"
+  ],
+  "roles": [
+   "numerals",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech",
+   "developer-tool"
+  ],
+  "overuse": "low",
+  "notes": "Monospaced-feel figures; prices and data.",
+  "verified": true
+ },
+ {
+  "family": "Kola",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=kola@400&display=swap",
+  "category": "display",
+  "classification": "retro display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "retro",
+   "70s",
+   "playful"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Single weight groovy retro display.",
+  "verified": true
+ },
+ {
+  "family": "Gambarino",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap",
+  "category": "serif",
+  "classification": "display serif",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "elegant",
+   "editorial",
+   "quiet"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "hotel-travel",
+   "designer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Single weight serif; Instrument Serif alternative.",
+  "verified": true
+ },
+ {
+  "family": "Rowan",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=rowan@300,400,500,600,700&display=swap",
+  "category": "serif",
+  "classification": "contemporary serif",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "calm"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "law-consulting"
+  ],
+  "overuse": "low",
+  "notes": "With italics.",
+  "verified": true
+ },
+ {
+  "family": "Ranade",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=ranade@100,300,400,500,700&display=swap",
+  "category": "sans",
+  "classification": "humanist sans",
+  "variable": true,
+  "weights": [
+   100,
+   300,
+   400,
+   500,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "warm",
+   "clean",
+   "indian"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "health-clinic"
+  ],
+  "overuse": "low",
+  "notes": "Calm humanist body.",
+  "verified": true
+ },
+ {
+  "family": "Amulya",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=amulya@300,400,500,700&display=swap",
+  "category": "sans",
+  "classification": "humanist sans",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "warm",
+   "soft"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "beauty-skincare",
+   "health-clinic"
+  ],
+  "overuse": "low",
+  "notes": "Soft humanist with italics.",
+  "verified": true
+ },
+ {
+  "family": "Nippo",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=nippo@200,300,400,500,700&display=swap",
+  "category": "sans",
+  "classification": "geometric display",
+  "variable": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "techy",
+   "japanese",
+   "clean"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "ai-product",
+   "fintech"
+  ],
+  "overuse": "low",
+  "notes": "Geometric display.",
+  "verified": true
+ },
+ {
+  "family": "Britney",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=britney@300,400,700,1000&display=swap",
+  "category": "display",
+  "classification": "bold display (y2k)",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   700,
+   1000
+  ],
+  "italics": false,
+  "personality": [
+   "y2k",
+   "playful",
+   "pop"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fashion-ecommerce",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Y2K pop; one word.",
+  "verified": true
+ },
+ {
+  "family": "Trench Slab",
+  "source": "fontshare",
+  "license": "ITF FFL",
+  "cssUrl": "https://api.fontshare.com/v2/css?f[]=trench-slab@300,400,500,600,700&display=swap",
+  "category": "serif",
+  "classification": "slab",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "industrial",
+   "sturdy"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "fitness-gym",
+   "coffee-cafe"
+  ],
+  "overuse": "low",
+  "notes": "Variable slab.",
+  "verified": true
+ },
+ {
+  "family": "Khand",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Khand:wght@300;400;500;600;700&display=swap",
+  "category": "sans",
+  "classification": "condensed grotesk (Devanagari)",
+  "variable": false,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "sturdy",
+   "compact",
+   "indian",
+   "script-support"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fitness-gym",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Devanagari + Latin condensed.",
+  "verified": true
+ },
+ {
+  "family": "Rajdhani",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap",
+  "category": "sans",
+  "classification": "squarish condensed (Devanagari)",
+  "variable": false,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "techy",
+   "compact",
+   "indian",
+   "script-support"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "fintech",
+   "fitness-gym"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Devanagari + Latin; squared forms.",
+  "verified": true
+ },
+ {
+  "family": "Hind",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&display=swap",
+  "category": "sans",
+  "classification": "humanist sans (Devanagari)",
+  "variable": false,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "neutral",
+   "clean",
+   "indian",
+   "script-support"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "nonprofit",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "script-support: Devanagari + Latin workhorse.",
+  "verified": true
+ },
+ {
+  "family": "Inter Tight",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "sans",
+  "classification": "neo-grotesk (tight)",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "dense",
+   "modern"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "saas"
+  ],
+  "overuse": "medium",
+  "notes": "Seen on railway.com. Pre-tightened Inter for headlines; still Inter-flavoured, so pair with a characterful serif.",
+  "verified": true
+ },
+ {
+  "family": "Geist Mono",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&display=swap",
+  "category": "mono",
+  "classification": "mono",
+  "variable": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italics": true,
+  "personality": [
+   "technical",
+   "clean",
+   "vercel"
+  ],
+  "roles": [
+   "label/ui",
+   "numerals"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "ai-product"
+  ],
+  "overuse": "medium",
+  "notes": "Seen on vercel.com, nothing.tech, every.to, raycast.com. Fine for code/labels but reads as Vercel-stack.",
+  "verified": true
+ },
+ {
+  "family": "PT Serif",
+  "source": "google",
+  "license": "OFL",
+  "cssUrl": "https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap",
+  "category": "serif",
+  "classification": "transitional (humanist)",
+  "variable": false,
+  "weights": [
+   400,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "editorial",
+   "sturdy",
+   "neutral"
+  ],
+  "roles": [
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "nonprofit"
+  ],
+  "overuse": "low",
+  "notes": "Seen on pitchfork.com as body serif. Solid 18px body with real italics.",
+  "verified": true
+ },
+ {
+  "family": "Basteleur",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://gitlab.com/velvetyne/basteleur",
+  "category": "serif",
+  "classification": "idiosyncratic display serif",
+  "variable": false,
+  "weights": [
+   300,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "strange",
+   "poetic",
+   "artsy",
+   "french"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "designer-portfolio",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Two styles: Moonlight (light, mapped to 300) and Bold (700). Odd, sharp details; 48px+ only. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Ouroboros",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://gitlab.com/velvetyne/ouroboros",
+  "category": "display",
+  "classification": "experimental display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "experimental",
+   "occult",
+   "artsy"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Single style; posters and one-word heroes. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Sligoil",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://gitlab.com/velvetyne/sligoil",
+  "category": "mono",
+  "classification": "technical micro mono",
+  "variable": true,
+  "weights": [
+   400,
+   500,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "technical",
+   "odd",
+   "editorial"
+  ],
+  "roles": [
+   "label/ui",
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "developer-tool",
+   "architecture-studio"
+  ],
+  "overuse": "low",
+  "notes": "Micro, MicroMedium, MicroBold + variable file. Quirky technical labels. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Happy Times at the IKOB",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://gitlab.com/velvetyne/happy-times-at-the-ikob",
+  "category": "serif",
+  "classification": "quirky transitional serif",
+  "variable": false,
+  "weights": [
+   400,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "quirky",
+   "literary",
+   "artsy"
+  ],
+  "roles": [
+   "display",
+   "body"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "designer-portfolio",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Times-like with eccentric details; Regular, Italic, Bold. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Ostrich Sans",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://github.com/theleagueof/ostrich-sans",
+  "category": "display",
+  "classification": "condensed grotesk (tall)",
+  "variable": false,
+  "weights": [
+   300,
+   500,
+   800,
+   900
+  ],
+  "italics": false,
+  "personality": [
+   "indie",
+   "tall",
+   "nostalgic"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "music-artist",
+   "event-conference",
+   "designer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Light, Medium, Heavy, Black plus Inline/Dashed/Rounded variants (separate families). Caps, +0.02em. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Chunk Five",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://github.com/theleagueof/chunk",
+  "category": "display",
+  "classification": "fat slab",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "loud",
+   "western",
+   "bold"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "restaurant",
+   "coffee-cafe",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Single ultra-bold slab (file weight 'Regular'); also a 'Print' roughened version. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Junction",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://github.com/theleagueof/junction",
+  "category": "sans",
+  "classification": "humanist sans",
+  "variable": false,
+  "weights": [
+   300,
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "friendly",
+   "indie",
+   "humanist"
+  ],
+  "roles": [
+   "body",
+   "label/ui"
+  ],
+  "bestFor": [
+   "coffee-cafe",
+   "nonprofit",
+   "designer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Light and Regular in repo; humanist body for indie brands. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Blackout",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://github.com/theleagueof/blackout",
+  "category": "display",
+  "classification": "ultra-heavy display",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "loud",
+   "heavy",
+   "poster"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "music-artist",
+   "event-conference",
+   "creative-agency"
+  ],
+  "overuse": "low",
+  "notes": "Three styles as separate fonts: Midnight (filled), 2 AM (reversed), Sunrise. Huge sizes only. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Necto Mono",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://www.collletttivo.it/typefaces/necto-mono",
+  "category": "mono",
+  "classification": "mono",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "technical",
+   "italian",
+   "clean"
+  ],
+  "roles": [
+   "label/ui"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "architecture-studio",
+   "designer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "One style. Captions and indexes 11–13px. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Ortica",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://www.collletttivo.it/typefaces/ortica",
+  "category": "serif",
+  "classification": "calligraphic serif",
+  "variable": false,
+  "weights": [
+   300,
+   700
+  ],
+  "italics": false,
+  "personality": [
+   "calligraphic",
+   "artsy",
+   "sharp"
+  ],
+  "roles": [
+   "display"
+  ],
+  "bestFor": [
+   "creative-agency",
+   "architecture-studio",
+   "designer-portfolio"
+  ],
+  "overuse": "low",
+  "notes": "Two families (Ortica Linear, Ortica Angular) in Light and Bold. Use 'Ortica Linear' as the CSS family for the smoother cut. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Departure Mono",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://github.com/rektdeckard/departure-mono",
+  "category": "mono",
+  "classification": "pixel mono",
+  "variable": false,
+  "weights": [
+   400
+  ],
+  "italics": false,
+  "personality": [
+   "retro-tech",
+   "pixel",
+   "precise"
+  ],
+  "roles": [
+   "display",
+   "label/ui"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "ai-product",
+   "music-artist",
+   "event-conference"
+  ],
+  "overuse": "low",
+  "notes": "Single weight; set at multiples of 11px for crisp pixels. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Commit Mono",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://github.com/eigilnikolajsen/commit-mono",
+  "category": "mono",
+  "classification": "neutral code mono",
+  "variable": false,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "neutral",
+   "developer",
+   "calm"
+  ],
+  "roles": [
+   "label/ui",
+   "numerals"
+  ],
+  "bestFor": [
+   "developer-tool",
+   "ai-product"
+  ],
+  "overuse": "low",
+  "notes": "Seen on resend.com. Download builder lets you pick weight 200–700 and alternates; italics included. Self-host with @font-face (woff2).",
+  "verified": true
+ },
+ {
+  "family": "Junicode",
+  "source": "other",
+  "license": "OFL",
+  "cssUrl": null,
+  "downloadUrl": "https://github.com/psb1558/Junicode-font/releases",
+  "category": "serif",
+  "classification": "old-style (medievalist)",
+  "variable": true,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italics": true,
+  "personality": [
+   "scholarly",
+   "medieval",
+   "literary"
+  ],
+  "roles": [
+   "body",
+   "display"
+  ],
+  "bestFor": [
+   "editorial-media",
+   "edtech"
+  ],
+  "overuse": "low",
+  "notes": "Junicode 2 variable (wght 300–700, wdth axis); huge OpenType feature set incl. small caps and medieval characters. Self-host with @font-face (woff2).",
+  "verified": true
+ }
+]

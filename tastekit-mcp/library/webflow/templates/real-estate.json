@@ -1,0 +1,1239 @@
+{
+ "category": "real-estate",
+ "sourcePage": "https://webflow.com/templates/category/real-estate-websites",
+ "templates": [
+  {
+   "name": "Lumark",
+   "templateUrl": "https://webflow.com/templates/html/lumark-website-template",
+   "previewUrl": "https://lumark-template.webflow.io",
+   "mood": "dark editorial architecture studio, monochrome",
+   "theme": "dark",
+   "typography": {
+    "families": [
+     {
+      "family": "Inter Tight",
+      "source": "custom",
+      "role": "display",
+      "weights": [
+       400,
+       500,
+       600
+      ]
+     },
+     {
+      "family": "Inter Tight",
+      "source": "custom",
+      "role": "body",
+      "weights": [
+       400,
+       600
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Inter Tight",
+      "size": "11.25rem (180px) -> 7rem @991 -> 4rem @479",
+      "weight": 600,
+      "lineHeight": "0.9",
+      "tracking": "-0.05em",
+      "case": "none (proper noun 'Lumark' + 'Studio®')",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Inter Tight",
+      "size": "8rem (128px)",
+      "weight": 600,
+      "lineHeight": "0.9",
+      "tracking": "-0.05em",
+      "case": "upper (typed caps, used as a stacked list of service names)",
+      "style": "normal"
+     },
+     "h3": {
+      "family": "Inter Tight",
+      "size": "5rem (80px)",
+      "weight": 400,
+      "lineHeight": "0.9",
+      "tracking": "-0.04em",
+      "case": "inherits uppercase from body",
+      "style": "normal"
+     },
+     "h4": {
+      "family": "Inter Tight",
+      "size": "4rem (64px)",
+      "weight": 400,
+      "lineHeight": "1",
+      "tracking": "-0.03em",
+      "case": "capitalize",
+      "style": "normal"
+     },
+     "h5": {
+      "family": "Inter Tight",
+      "size": "3rem (48px) used for a long about-paragraph",
+      "weight": 400,
+      "lineHeight": "1.1",
+      "tracking": "-0.03em",
+      "case": "upper (body)",
+      "style": "normal"
+     },
+     "h6": {
+      "family": "Inter Tight",
+      "size": "1.5rem (24px) - step numbers 001/002, names",
+      "weight": 400,
+      "lineHeight": "1.2",
+      "case": "upper"
+     },
+     "eyebrow": {
+      "family": "Inter Tight",
+      "size": "1rem (.text) e.g. 'What we shape', 'Est. Early 2018', '03 Steps'",
+      "weight": 400,
+      "lineHeight": "1.3",
+      "case": "upper (global)"
+     },
+     "body": {
+      "family": "Inter Tight",
+      "size": "1rem",
+      "weight": 400,
+      "lineHeight": "1.3",
+      "case": "UPPER - body has text-transform:uppercase globally",
+      "style": "normal"
+     },
+     "nav": {
+      "family": "Inter Tight",
+      "size": ".875rem (.text-small)",
+      "weight": 600,
+      "lineHeight": "1.3",
+      "case": "upper; menu items numbered 01-06"
+     },
+     "button": {
+      "family": "Inter Tight",
+      "size": "1rem",
+      "weight": 400,
+      "case": "upper",
+      "style": "text link with underline (text-underline-position:under) or 32px-radius pill with image background"
+     },
+     "caption": {
+      "family": "Inter Tight",
+      "size": ".75rem (.menu-text)",
+      "weight": 600,
+      "lineHeight": "1",
+      "case": "upper",
+      "style": "color #848484"
+     },
+     "bigNumber": {
+      "family": "Inter Tight",
+      "size": "5rem (h3) for '15+' / '95%'",
+      "weight": 400,
+      "lineHeight": "0.9",
+      "tracking": "-0.04em"
+     }
+    },
+    "scaleRatio": "11x (180px h1 / 16px body); 8x for section h2",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 2,
+      "lines": 2,
+      "case": "proper noun, title",
+      "emphasis": "line 2 ('Studio®') set in mid-gray #848484 instead of white - colour/value shift of a whole line, same font/weight",
+      "example": "Lumark / Studio®"
+     },
+     {
+      "where": "hero sub",
+      "words": 20,
+      "lines": 3,
+      "case": "upper",
+      "emphasis": "3 keywords in mid-gray span inside white uppercase paragraph, centered, max 43ch",
+      "example": "PRECISION, RESTRAINT ... MATERIAL"
+     },
+     {
+      "where": "section (services)",
+      "words": 1,
+      "lines": 4,
+      "case": "upper",
+      "emphasis": "none - 4 stacked h2s at 128px form a list, one word per line",
+      "example": "SPATIAL DESIGN / INTERIOR"
+     },
+     {
+      "where": "section",
+      "words": 4,
+      "lines": 1,
+      "case": "upper (inherited)",
+      "emphasis": "none, 80px regular weight",
+      "example": "In their own words"
+     },
+     {
+      "where": "contact",
+      "words": 2,
+      "lines": 2,
+      "case": "title",
+      "emphasis": "second word 'US' filled with a noise/grain texture via background-clip:text",
+      "example": "Contact / US"
+     }
+    ],
+    "hierarchyDevices": [
+     "massive size jumps: 180 / 128 / 80 / 64 / 48 / 24 / 16 - each step ~1.5x, display line-height 0.9",
+     "weight flips: h1/h2 600, h3-h5 400 - the bigger, the bolder; mid headings intentionally light",
+     "tracking tightens with size: -0.05em at 180/128px, -0.04em at 80px, -0.03em at 64/48px",
+     "value shift instead of style shift: second line or keywords in #848484 gray on a white-on-black page",
+     "everything uppercase (body included) so case is NOT a hierarchy device; size alone carries it",
+     "numbered metadata: 001/002/003 step labels, nav items 01-06, '03 Steps' counter as eyebrow",
+     "texture-clipped word (noise image via background-clip:text) for one contact word"
+    ],
+    "notes": "Single family for everything. Global uppercase body is the strongest typographic decision: it makes the whole page read like architectural drawings/labels. Long about text is set as h5 48px paragraph rather than body copy."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#151414",
+      "role": "bg (--brand-black)",
+      "share": "~85%"
+     },
+     {
+      "hex": "#fafafa",
+      "role": "text (--brand-white)",
+      "share": "~10%"
+     },
+     {
+      "hex": "#848484",
+      "role": "muted (--mid-gray), second hero line, keywords, menu labels",
+      "share": "~3%"
+     },
+     {
+      "hex": "#404040",
+      "role": "border (--dark-gray) on tag pills",
+      "share": "~1%"
+     },
+     {
+      "hex": "#262626",
+      "role": "surface (--charcoal)",
+      "share": "~1%"
+     },
+     {
+      "hex": "#c0c0c0",
+      "role": "border (--silver) form underline",
+      "share": "<1%"
+     }
+    ],
+    "hueCount": 0,
+    "accentUsage": "No chromatic accent at all. 'Accent' is achieved by gray value and by a texture image clipped into text / used as button background.",
+    "sectionBackgrounds": "all same near-black #151414; showreel section is full-bleed video with zero padding",
+    "imageryRole": "warm interior photography carries all the colour (stone, wood, low-glow lighting)",
+    "notes": "Near-black is warm (#151414 not #000), white is off-white #fafafa."
+   },
+   "layout": {
+    "sections": [
+     "nav: 3-part row - 'Based in London' small left, centered wordmark 'LUMARK®' 24px, 'Claim Your Space' right; full-screen menu with numbered links",
+     "hero: centered stacked 2-line name at 180px, centered uppercase description (43ch) below, then a project meta row: rotating project title left / 'Made in' + rotating year right, gallery image",
+     "about: small labels row (Based in London / About Lumark / Est. Early 2018) then 48px about-paragraph",
+     "partnership: two text columns, underlined 'Explore more' link",
+     "showreel: full-bleed video, h3 'The work showreel'",
+     "services: 4 stacked 128px uppercase words with outline tag pills (residential/proportion/cultural)",
+     "featured projects: 3 entries, each h4 title + tag pills + paragraph + image",
+     "testimonials: h3 + quotes (max 36ch at 24px) with names in h6 uppercase",
+     "process: '03 Steps' eyebrow, h3, three steps numbered 001-003",
+     "team: names + roles grid, h3 'The driven Team'",
+     "authority: two big numbers 15+ / 95% with labels",
+     "contact: 2-line 180px 'Contact / US' with textured word",
+     "footer: address in caps, office hours, email"
+    ],
+    "grid": "max-width 1440px, 60px side padding (20px mobile), flex/grid with 100px hero gaps",
+    "radius": "0 on most; 24px pills for tags; 32px for image button",
+    "borders": "1px #404040 outline on tag pills; form fields bottom-border only",
+    "spacing": "section padding 100px top/bottom; hero internal gaps 48-100px",
+    "cards": "none - projects are open image + text, no boxes",
+    "nav": "centered wordmark, small uppercase meta text either side, overlay menu with 01-06 numbering",
+    "footer": "uppercase address block, label/value pairs",
+    "imagery": "large warm-toned interior photos, a full-bleed showreel video, rotating hero gallery"
+   },
+   "distinctive": [
+    "global text-transform:uppercase on body - entire site reads as labels/annotations",
+    "hero is just the studio name at 180px across two lines, second line gray",
+    "services as a typographic list of 128px single words instead of cards with icons",
+    "numbering everywhere (01-06 menu, 001-003 steps, '03 Steps')",
+    "zero hue: monochrome UI, photography supplies warmth",
+    "grain texture clipped into a single word and used as button fill"
+   ],
+   "templateyBits": [
+    "'15+ projects / 95% satisfaction' stats block",
+    "testimonial carousel with founder names"
+   ]
+  },
+  {
+   "name": "Miller Property",
+   "templateUrl": "https://webflow.com/templates/html/miller-property-real-estate-website-template",
+   "previewUrl": "https://millerproperty.webflow.io",
+   "mood": "black-and-white luxury realtor, classic serif",
+   "theme": "mixed",
+   "typography": {
+    "families": [
+     {
+      "family": "Libre Caslon Display",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       400
+      ]
+     },
+     {
+      "family": "Roboto",
+      "source": "google",
+      "role": "body",
+      "weights": [
+       300,
+       400
+      ]
+     },
+     {
+      "family": "Lato",
+      "source": "google",
+      "role": "accent",
+      "weights": [
+       400
+      ]
+     },
+     {
+      "family": "Montserrat",
+      "source": "google",
+      "role": "accent",
+      "weights": [
+       300,
+       400
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Libre Caslon Display",
+      "size": "110px base; .hero-heading 100px -> 75px -> 60px -> 35px",
+      "weight": 400,
+      "lineHeight": "1.3",
+      "tracking": "normal",
+      "case": "upper (typed caps)",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Libre Caslon Display",
+      "size": "60px -> 50 -> 40 -> 30",
+      "weight": 400,
+      "lineHeight": "1.3 (.all-caps-heading 1.2, width 85%)",
+      "case": "upper for .all-caps-heading, title for others"
+     },
+     "h3": {
+      "family": "Libre Caslon Display",
+      "size": "40px/45px",
+      "weight": 400,
+      "lineHeight": "45px",
+      "case": "none - used for listing addresses"
+     },
+     "h4": {
+      "family": "Libre Caslon Display",
+      "size": "30px/35px; blog titles 25px",
+      "weight": 400,
+      "lineHeight": "1.3"
+     },
+     "h5": {
+      "family": "Libre Caslon Display",
+      "size": "25px/30px",
+      "weight": 400,
+      "case": "none (footer column titles)"
+     },
+     "eyebrow": {
+      "family": "Lato",
+      "size": "14px (.hero-small-text-white)",
+      "weight": 400,
+      "lineHeight": "1.3",
+      "case": "none"
+     },
+     "body": {
+      "family": "Roboto",
+      "size": "18px",
+      "weight": 300,
+      "lineHeight": "1.3"
+     },
+     "nav": {
+      "family": "Libre Caslon Display",
+      "size": "70px/75px full-screen menu",
+      "weight": 400,
+      "case": "upper",
+      "style": "black text with 1px white text-shadow on 4 sides (outline effect)"
+     },
+     "button": {
+      "family": "Roboto",
+      "size": "12px",
+      "weight": 400,
+      "lineHeight": "1.1",
+      "case": "upper",
+      "style": "black box, 1px #f5f5f5 border, 20px 40px padding, white wipe overlay on hover, radius 0"
+     },
+     "caption": {
+      "family": "Montserrat",
+      "size": "16px (.date)",
+      "weight": 300,
+      "lineHeight": "20px"
+     },
+     "bigNumber": {
+      "family": "Libre Caslon Display",
+      "size": "60px (h2 .price-listing, '$' and figure as separate h2s)",
+      "weight": 400
+     }
+    },
+    "scaleRatio": "6x (110px h1 / 18px body); button text is 12px so display:button ~9x",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 4,
+      "lines": 2,
+      "case": "upper",
+      "emphasis": "none - single high-contrast Didone-like display serif, regular weight",
+      "example": "DISCOVER YOUR DREAM HOME"
+     },
+     {
+      "where": "section",
+      "words": 13,
+      "lines": 3,
+      "case": "upper",
+      "emphasis": "none - a long uppercase serif sentence at 60px with colon",
+      "example": "Luxurious homes Await: ..."
+     },
+     {
+      "where": "section",
+      "words": 2,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "white on black band",
+      "example": "Exclusive Listings"
+     },
+     {
+      "where": "listing card",
+      "words": 1,
+      "lines": 1,
+      "case": "numeral",
+      "emphasis": "price set as display serif headline ($ + figure)",
+      "example": "$ 3,500,000"
+     }
+    ],
+    "hierarchyDevices": [
+     "one display serif at weight 400 everywhere - hierarchy only from size (110/60/40/30/25)",
+     "case: uppercase for hero + manifesto h2; title case for section titles; tiny uppercase sans for buttons",
+     "extreme size contrast between display serif (60-110px) and 12px uppercase button text",
+     "prices as headlines: the number is the biggest thing on a listing card, address is secondary h3",
+     "inversion: alternating black/white listing tiles flip text colour"
+    ],
+    "notes": "Display serif is never bolded or italicised. Sans families (Roboto/Lato/Montserrat) are confined to small text."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#ffffff",
+      "role": "bg",
+      "share": "~55%"
+     },
+     {
+      "hex": "#000000",
+      "role": "text + inverse bg (section.black, footer, buttons, alternating listing tiles)",
+      "share": "~35%"
+     },
+     {
+      "hex": "#141414",
+      "role": "body small text",
+      "share": "~3%"
+     },
+     {
+      "hex": "#f5f5f5",
+      "role": "button border / inverse text",
+      "share": "~2%"
+     },
+     {
+      "hex": "#999999",
+      "role": "muted",
+      "share": "~2%"
+     },
+     {
+      "hex": "#f2efe6",
+      "role": "surface (warm off-white)",
+      "share": "<2%"
+     }
+    ],
+    "hueCount": 0,
+    "accentUsage": "none - pure black/white, footer border rgba(255,255,255,.14)",
+    "sectionBackgrounds": "white hero, black listings band, listing tiles alternate black/white in a checkerboard, black footer",
+    "imageryRole": "photography is the only colour; overlays rgba(0,0,0,.45-.85)",
+    "notes": "Strict monochrome makes the serif feel like a fashion/print masthead."
+   },
+   "layout": {
+    "sections": [
+     "nav: minimal with hamburger; full-screen overlay menu of 70px uppercase serif words with outline shadow",
+     "hero: padding 100px 3% 0; huge uppercase serif headline + Lato paragraph + 'view properties' button over/next to hero image; 'Top Rated Realtor' small white caption",
+     "manifesto: 60px uppercase serif sentence at 85% width",
+     "black section 'Exclusive Listings': collection grid of 6, tiles alternate white and black backgrounds, price as h2 + address h3 + 'View'",
+     "about split: image + 'Miller Summer' text + 'contact me'",
+     "logo strip 'As seen in' (animated)",
+     "news: 3-col blog grid with date + serif title",
+     "footer: black, 4 columns (Contact/Address/Links/Social) with serif h5 titles"
+    ],
+    "grid": "container max-width 1280px; 3-col listing and blog grids",
+    "radius": "0 everywhere on UI (buttons square)",
+    "borders": "1px #f5f5f5 button borders; footer top 1px rgba(255,255,255,.14)",
+    "spacing": "section padding 100px (60px mobile)",
+    "cards": "no card chrome - listing tiles are flat colour blocks alternating black/white",
+    "nav": "hamburger to full-screen typographic menu",
+    "footer": "black, 4-col, serif column titles",
+    "imagery": "full-colour property photos, dark overlays on lightbox"
+   },
+   "distinctive": [
+    "checkerboard of black/white listing tiles instead of uniform cards",
+    "price as the headline of each listing, set in display serif",
+    "full-screen menu of giant uppercase serif words with outline text-shadow",
+    "square black buttons with 12px uppercase labels - tiny vs huge contrast"
+   ],
+   "templateyBits": [
+    "lorem ipsum paragraphs",
+    "'As seen in' logo strip",
+    "four Google families loaded for small roles"
+   ]
+  },
+  {
+   "name": "Homvix",
+   "templateUrl": "https://webflow.com/templates/html/homvix-website-template",
+   "previewUrl": "https://homvix.webflow.io/home/home-v1",
+   "designer": "Glimix Studio",
+   "mood": "loud lime-on-olive proptech, tight grotesk",
+   "theme": "mixed",
+   "typography": {
+    "families": [
+     {
+      "family": "Geist",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       400,
+       500,
+       600,
+       700
+      ]
+     },
+     {
+      "family": "Inter",
+      "source": "google",
+      "role": "body",
+      "weights": [
+       300,
+       400
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Geist",
+      "size": "60px -> 80px @1280 -> 100px @1440 -> 112px @1920; 50px @991; 36px @767",
+      "weight": 700,
+      "lineHeight": "1.1",
+      "tracking": "-4px base, -6px @1440 (~-0.06em)",
+      "case": "none (sentence case)",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Geist",
+      "size": ".header-large 30px -> 36 -> 38 -> 40 (long sentence headings)",
+      "weight": 500,
+      "lineHeight": "1.2",
+      "tracking": "-1px to -2px"
+     },
+     "h3": {
+      "family": "Geist",
+      "size": "35px -> 42 -> 48 (property names, counter digits)",
+      "weight": 400,
+      "lineHeight": "1.2",
+      "tracking": "-1.6px to -2.6px"
+     },
+     "h5": {
+      "family": "Geist",
+      "size": "24px -> 28 -> 32 (FAQ questions)",
+      "weight": 400,
+      "lineHeight": "1.1",
+      "tracking": "-1px to -1.6px"
+     },
+     "eyebrow": {
+      "family": "Geist",
+      "size": "20px -> 24px",
+      "weight": 400,
+      "lineHeight": "1.5",
+      "tracking": "-1px / -1.4px",
+      "case": "upper",
+      "style": "inside a 1px outline pill (radius 100px, padding 12px 24px)"
+     },
+     "body": {
+      "family": "Inter",
+      "size": "20px -> 22 -> 24",
+      "weight": 300,
+      "lineHeight": "1.4",
+      "style": "color #212121"
+     },
+     "nav": {
+      "family": "Inter",
+      "size": "17px -> 20px",
+      "weight": 400,
+      "lineHeight": "1.5"
+     },
+     "button": {
+      "family": "Geist",
+      "size": "20px -> 22px",
+      "weight": 400,
+      "lineHeight": "1.5",
+      "tracking": "-1px",
+      "case": "none",
+      "style": "lime #d2ff7e pill, 1px olive 30% border, radius 100px, 10px 20px"
+     },
+     "caption": {
+      "family": "Inter",
+      "size": "16-18px (.body-text-small)",
+      "weight": 300,
+      "lineHeight": "1.5"
+     },
+     "bigNumber": {
+      "family": "Geist",
+      "size": "35-48px h3 digits in vertical rolling-odometer columns",
+      "weight": 400
+     }
+    },
+    "scaleRatio": "5x (100px h1 / 20px body)",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 6,
+      "lines": 2,
+      "case": "sentence",
+      "emphasis": "none - bold 700 grotesk with very tight negative tracking",
+      "example": "Find your dream home..."
+     },
+     {
+      "where": "section",
+      "words": 25,
+      "lines": 4,
+      "case": "sentence",
+      "emphasis": "none - the 'heading' is a full statement paragraph at 30-40px/500",
+      "example": "At Homvix, we simplify..."
+     },
+     {
+      "where": "section",
+      "words": 8,
+      "lines": 2,
+      "case": "sentence",
+      "emphasis": "none",
+      "example": "Explore every detail..."
+     },
+     {
+      "where": "testimonial",
+      "words": 25,
+      "lines": 4,
+      "case": "sentence",
+      "emphasis": "quote set as h2 in white on olive band",
+      "example": "Homvix made house hunting..."
+     }
+    ],
+    "hierarchyDevices": [
+     "weight ladder by level: h1 700, h2 500, h3/h5 400 - weight drops as size drops",
+     "aggressive negative tracking in px that scales with breakpoints (-6px at 100px)",
+     "eyebrows are uppercase but enclosed in outline pills, not colored",
+     "statement-paragraph headings (25 words at 30-40px) instead of short punchy titles",
+     "rolling digit odometer counters instead of static stat numbers",
+     "body at 20-24px weight 300 - unusually large/light body narrows the gap to headings"
+    ],
+    "notes": "Oswald and Titillium Web are loaded but the heading font is Geist via --font--secondary-font; body Inter via --font--primary-font."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#ffffff",
+      "role": "bg",
+      "share": "~45%"
+     },
+     {
+      "hex": "#263017",
+      "role": "text + inverse bg (dark olive: testimonials, footer, search button)",
+      "share": "~30%"
+     },
+     {
+      "hex": "#d2ff7e",
+      "role": "accent (lime brand colour: buttons, search button text, highlights)",
+      "share": "~8%"
+     },
+     {
+      "hex": "#e4eeeb",
+      "role": "surface (pale-blue/sage, work/stats section)",
+      "share": "~10%"
+     },
+     {
+      "hex": "#212121",
+      "role": "body text",
+      "share": "~3%"
+     },
+     {
+      "hex": "#fafff1",
+      "role": "surface light",
+      "share": "~2%"
+     },
+     {
+      "hex": "#fefff5",
+      "role": "off-white",
+      "share": "<2%"
+     },
+     {
+      "hex": "#2630174d",
+      "role": "border (olive 30%)",
+      "share": "hairlines"
+     },
+     {
+      "hex": "#ffffff4d",
+      "role": "border on dark",
+      "share": "hairlines"
+     }
+    ],
+    "hueCount": 2,
+    "accentUsage": "lime #d2ff7e on every primary button and on dark-olive surfaces (search button = olive bg + lime text); text colour is olive not black",
+    "sectionBackgrounds": "white hero -> white about -> sage #e4eeeb stats -> white properties -> olive #263017 testimonials -> white locations/FAQ -> image CTA -> olive footer",
+    "imageryRole": "photos are neutral; brand colour comes from lime/olive UI",
+    "notes": "Accent and dark are the same hue family (yellow-green), so the palette reads as one tinted system rather than accent+neutral."
+   },
+   "layout": {
+    "sections": [
+     "nav: links + 'Contact us' lime pill",
+     "hero: left-aligned 2-line bold headline, paragraph, 'Get started' pill, then a full-width pill search bar (500px radius, 30-35px padding) with 3 selects (type/location/price) and a dark search button",
+     "about: outline-pill eyebrow + 25-word statement heading + button",
+     "stats on sage bg: rolling odometer numbers with uppercase labels",
+     "properties: 4 cards (image, name, address, beds/baths/sqft row)",
+     "testimonials on olive: quote as h2 in white",
+     "popular locations: city names uppercase over images",
+     "FAQ accordion with h5 questions",
+     "CTA: image band with white statement heading",
+     "footer: olive, multi-column links, white-80 text"
+    ],
+    "grid": "block container 728px @991; mostly flex rows; section gaps via vars 100/120/180px (155/180 @1440)",
+    "radius": "12px dominant (cards/images), 100px pills (buttons, tags), 500px search field",
+    "borders": "1px olive-30% outlines on pills, tags and search field",
+    "spacing": "--section-gap--small 100px, --medium 120px, --largest 180px (1440: 155/180)",
+    "cards": "12-16px radius image cards, no shadow, meta row in small 300-weight text",
+    "nav": "horizontal links, lime pill CTA right",
+    "footer": "dark olive, multi-column, copyright in 80% white",
+    "imagery": "property photos with rounded corners"
+   },
+   "distinctive": [
+    "lime + dark olive from one hue family, text is olive not black",
+    "statement-sentence h2s instead of short titles",
+    "odometer-style rolling digit counters",
+    "outline-pill eyebrows in uppercase with negative tracking",
+    "light 300-weight 20-24px body"
+   ],
+   "templateyBits": [
+    "hero pill search bar with three selects",
+    "'Find your dream home' hero copy",
+    "FAQ accordion + testimonial slider"
+   ]
+  },
+  {
+   "name": "Dwellis",
+   "templateUrl": "https://webflow.com/templates/html/dwellis-website-template",
+   "previewUrl": "https://dwellis-property-portfolios.webflow.io",
+   "mood": "warm sand property management, mono labels",
+   "theme": "light",
+   "typography": {
+    "families": [
+     {
+      "family": "Funnel Sans",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       400,
+       500,
+       600
+      ]
+     },
+     {
+      "family": "Funnel Sans",
+      "source": "google",
+      "role": "body",
+      "weights": [
+       400,
+       500
+      ]
+     },
+     {
+      "family": "Geist Mono",
+      "source": "google",
+      "role": "mono",
+      "weights": [
+       400
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Funnel Sans",
+      "size": "3.5rem (56px) -> 2.5rem @767",
+      "weight": 600,
+      "lineHeight": "1.1",
+      "tracking": "normal",
+      "case": "title",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Funnel Sans",
+      "size": "2.5rem (40px)",
+      "weight": 600,
+      "lineHeight": "1.15",
+      "case": "title"
+     },
+     "h3": {
+      "family": "Funnel Sans",
+      "size": "2rem (32px) - also used on the about h1 long sentence",
+      "weight": 600,
+      "lineHeight": "1.2"
+     },
+     "h5": {
+      "family": "Funnel Sans",
+      "size": "1.25rem (20px) - property names, prices",
+      "weight": 600,
+      "lineHeight": "1.3"
+     },
+     "eyebrow": {
+      "family": "Geist Mono",
+      "size": ".875rem (14px)",
+      "weight": 400,
+      "lineHeight": "1.4",
+      "case": "upper",
+      "style": "wrapped in square brackets '[ABOUT DWELLIS]', opacity .6"
+     },
+     "body": {
+      "family": "Funnel Sans",
+      "size": "1rem",
+      "weight": 400,
+      "lineHeight": "1.5",
+      "style": "font-feature-settings 'dlig'; muted copy via opacity .8/.6 not via separate grey hex"
+     },
+     "bodyLarge": {
+      "family": "Funnel Sans",
+      "size": "1.125rem",
+      "weight": 400
+     },
+     "nav": {
+      "family": "Funnel Sans",
+      "size": ".875rem",
+      "lineHeight": "1.4",
+      "style": "1.75rem 1rem padding, 76px bar with bottom hairline"
+     },
+     "button": {
+      "family": "Funnel Sans",
+      "size": ".875rem",
+      "weight": 500,
+      "style": "12px radius, .75rem 1.5rem; accent brown fill / sand secondary / white outline on photos"
+     },
+     "caption": {
+      "family": "Geist Mono",
+      "size": ".75rem (.blog_category)",
+      "weight": 400,
+      "lineHeight": "1.4",
+      "case": "upper"
+     },
+     "bigNumber": {
+      "family": "Funnel Sans",
+      "size": "5rem (80px) '300+' / '25'",
+      "weight": 600,
+      "lineHeight": "1.1"
+     }
+    },
+    "scaleRatio": "3.5x (56px h1 / 16px body); big numbers 5x",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 5,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "none - white 600 sans bottom-left over darkened photo",
+      "example": "Find Your Next..."
+     },
+     {
+      "where": "about",
+      "words": 22,
+      "lines": 3,
+      "case": "sentence",
+      "emphasis": "none; em-dash punctuation, 32px statement",
+      "example": "We're more than property managers -"
+     },
+     {
+      "where": "section",
+      "words": 4,
+      "lines": 1,
+      "case": "title",
+      "emphasis": "preceded by bracketed mono label",
+      "example": "Our Commitment to You"
+     },
+     {
+      "where": "marquee",
+      "words": 2,
+      "lines": 1,
+      "case": "upper",
+      "emphasis": "56px Geist Mono white, phrases separated by '*'",
+      "example": "MODERN LIVING * CURATED"
+     }
+    ],
+    "hierarchyDevices": [
+     "mono vs sans switch: every section opens with a bracketed uppercase Geist Mono label at 60% opacity, heading below in 600 sans",
+     "modest scale (56/40/32/20) - hierarchy comes from label system and big metrics (80px), not huge h1",
+     "opacity tiers (1 / .8 / .6) instead of extra grey colours",
+     "position: hero headline anchored bottom-left on 840px image with gradient overlay",
+     "mono used large once (56px marquee band) as a typographic texture"
+    ],
+    "notes": "Uses Client-First naming (heading-style-h3 on an h1 tag) - semantic level and visual size are decoupled."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#fdf6ee",
+      "role": "bg (--color-base--white, warm cream)",
+      "share": "~60%"
+     },
+     {
+      "hex": "#000000",
+      "role": "text",
+      "share": "~10%"
+     },
+     {
+      "hex": "#f0e6dc",
+      "role": "surface (--accent-secondary: properties, reviews, footer bands, secondary buttons)",
+      "share": "~20%"
+     },
+     {
+      "hex": "#f7f0e8",
+      "role": "card surface (--color-neutral--50 metric cards)",
+      "share": "~4%"
+     },
+     {
+      "hex": "#3e2407",
+      "role": "accent (dark brown primary buttons)",
+      "share": "~2%"
+     },
+     {
+      "hex": "#eddcca",
+      "role": "border (nav hairline, neutral-200)",
+      "share": "hairlines"
+     },
+     {
+      "hex": "#cda06f",
+      "role": "neutral-900 tan in scale",
+      "share": "<1%"
+     }
+    ],
+    "hueCount": 1,
+    "accentUsage": "dark chocolate #3e2407 only on primary buttons; everything else is a 10-step sand neutral scale (#f7f0e8 -> #cda06f)",
+    "sectionBackgrounds": "photo hero -> cream -> sand band (properties) -> cream -> photo marquee band -> cream metrics -> cream blog -> sand reviews -> photo CTA -> sand footer",
+    "imageryRole": "photos with rgba(0,0,0,.6) + gradient overlays carry hero and CTA; marquee band uses a pattern image under 50% black",
+    "notes": "Monochromatic warm palette - accent is just the darkest step of the same brown hue."
+   },
+   "layout": {
+    "sections": [
+     "nav: sticky 76px transparent bar with bottom hairline, links + mega dropdown",
+     "hero: min-height 52.5rem full-bleed photo, dark overlay, content bottom-left: mono bracket label, h1, 80% opacity line, outline white button; side form 'Talk to an Agent'",
+     "about: mono label + 32px long sentence + secondary button",
+     "featured properties on sand: image cards with name + mono location + right-aligned 'Starting Price' / '$1,850/mo'",
+     "property types: 4 items with muted descriptions",
+     "marquee band: 200px tall, pattern photo, 56px mono uppercase phrases with '*'",
+     "metrics: 80px numbers + 4 feature items on 24px-radius cream cards (min-height 20rem)",
+     "blog: 3 cards with mono category + date",
+     "reviews on sand",
+     "FAQ",
+     "CTA: 52.5rem photo section centered",
+     "footer: sand"
+    ],
+    "grid": "container 1428px; large 896px, x-large 1138px; padding-global 1.5rem",
+    "radius": "24px default (cards), 12px buttons",
+    "borders": "1px #eddcca nav hairline",
+    "spacing": "section padding 144px large / 96px medium / 48px small (6rem/4rem on tablet/mobile)",
+    "cards": "flat filled cards (#f7f0e8) 24px radius, 1.5rem padding, no shadow, content space-between",
+    "nav": "sticky, transparent, hairline bottom",
+    "footer": "sand #f0e6dc band",
+    "imagery": "darkened full-bleed photography with bottom gradient, image marquees"
+   },
+   "distinctive": [
+    "bracketed mono eyebrows '[FEATURED PROPERTIES]' as the section signature",
+    "one-hue sand scale with chocolate accent - no second hue",
+    "opacity tiers for muted text",
+    "giant 56px mono marquee band as texture between sections",
+    "semantic tag and visual size decoupled (h1 tag styled as h3)"
+   ],
+   "templateyBits": [
+    "'Find Your Next Great Space' hero copy",
+    "metrics + 4 feature icons grid",
+    "blog cards with 'Read More'"
+   ]
+  },
+  {
+   "name": "Astera",
+   "templateUrl": "https://webflow.com/templates/html/astera-real-estate-website-template",
+   "previewUrl": "https://astera-template.webflow.io",
+   "designer": "Asad Digital",
+   "mood": "calm warm-grey agency, serif/sans split",
+   "theme": "light",
+   "typography": {
+    "families": [
+     {
+      "family": "Lora",
+      "source": "google",
+      "role": "display",
+      "weights": [
+       400,
+       500
+      ]
+     },
+     {
+      "family": "Inter",
+      "source": "google",
+      "role": "body",
+      "weights": [
+       400,
+       500,
+       600
+      ]
+     }
+    ],
+    "roles": {
+     "h1": {
+      "family": "Lora",
+      "size": "56px -> 42px @991 -> 38px @767",
+      "weight": 400,
+      "lineHeight": "1",
+      "tracking": "normal",
+      "case": "sentence",
+      "style": "normal"
+     },
+     "h2": {
+      "family": "Inter",
+      "size": "44px -> 32px @991",
+      "weight": 400,
+      "lineHeight": "1.1",
+      "tracking": "-0.04em",
+      "case": "sentence"
+     },
+     "h3": {
+      "family": "Lora (.heading-medium-serif) or Inter",
+      "size": "24px",
+      "weight": 500,
+      "lineHeight": "1.2",
+      "tracking": "-0.01em"
+     },
+     "h4": {
+      "family": "Inter",
+      "size": "20px",
+      "weight": 500,
+      "lineHeight": "1.3",
+      "tracking": "-0.01em"
+     },
+     "eyebrow": {
+      "family": "Inter",
+      "size": "44px h2 used as a side label ('About us', 'Properties', 'More info') in a 1fr/2fr split grid",
+      "weight": 400,
+      "tracking": "-0.04em"
+     },
+     "body": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": 400,
+      "lineHeight": "1.4",
+      "style": "#312e41"
+     },
+     "bodyLarge": {
+      "family": "Inter",
+      "size": "20px",
+      "weight": 400
+     },
+     "nav": {
+      "family": "Inter",
+      "size": "14px",
+      "weight": 400,
+      "style": "rgba(49,46,65,.8)"
+     },
+     "button": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": 600,
+      "lineHeight": "1",
+      "style": "radius 2px, 14px 18px (16px 24px big), coral fill or white with inset 1px hairline shadow"
+     },
+     "caption": {
+      "family": "Inter",
+      "size": "12px",
+      "weight": 400
+     },
+     "bigNumber": {
+      "family": "Inter",
+      "size": "40px",
+      "weight": 400,
+      "lineHeight": "1",
+      "tracking": "-0.04em"
+     }
+    },
+    "scaleRatio": "3.5x (56px h1 / 16px body)",
+    "headlines": [
+     {
+      "where": "hero",
+      "words": 7,
+      "lines": 3,
+      "case": "sentence",
+      "emphasis": "none - whole line in regular-weight serif; sub-line is a separate short sans paragraph",
+      "example": "Experience the future of..."
+     },
+     {
+      "where": "section label",
+      "words": 2,
+      "lines": 1,
+      "case": "sentence",
+      "emphasis": "none - 44px sans h2 sits in the narrow left column as a label beside 20px body",
+      "example": "About us"
+     },
+     {
+      "where": "cta",
+      "words": 6,
+      "lines": 2,
+      "case": "sentence, question mark",
+      "emphasis": "white on coral panel",
+      "example": "Ready to find your..."
+     },
+     {
+      "where": "service list",
+      "words": 2,
+      "lines": 1,
+      "case": "sentence",
+      "emphasis": "serif 24px h3 titles vs sans body",
+      "example": "Buyer representation"
+     }
+    ],
+    "hierarchyDevices": [
+     "family switches by LEVEL, not by word: h1 and service h3s in Lora serif, h2 in Inter sans with -0.04em",
+     "both serif and sans held at regular 400 weight at display sizes - no bold headlines",
+     "position: section titles live in a 1fr column left of 2fr content (split-grid), acting as labels",
+     "coral hairlines (1px accent) frame the stats row top+bottom and divide FAQ",
+     "tight negative tracking only on sans (h2, stats), not on serif"
+    ],
+    "notes": "Short sizes overall (56/44/24/20). Quiet, editorial, relies on layout splits."
+   },
+   "color": {
+    "tokens": [
+     {
+      "hex": "#f5f4f2",
+      "role": "bg (--background-light, warm grey)",
+      "share": "~70%"
+     },
+     {
+      "hex": "#312e41",
+      "role": "text (--text-primary, aubergine-ink)",
+      "share": "~10%"
+     },
+     {
+      "hex": "#f77d57",
+      "role": "accent (coral: buttons, CTA panels, stats hairlines, FAQ line)",
+      "share": "~10% (two big CTA panels)"
+     },
+     {
+      "hex": "#ebeae6",
+      "role": "surface (--background-dark, footer)",
+      "share": "~6%"
+     },
+     {
+      "hex": "#ffa589",
+      "role": "accent light (--background-accent)",
+      "share": "<1%"
+     },
+     {
+      "hex": "#ffffff",
+      "role": "inverse text on coral, white buttons",
+      "share": "~2%"
+     },
+     {
+      "hex": "rgba(49,46,65,.8)",
+      "role": "muted text",
+      "share": "~3%"
+     }
+    ],
+    "hueCount": 2,
+    "accentUsage": "coral used both small (buttons, 1px rules) and big (half-width CTA panels 1fr/1fr with photo)",
+    "sectionBackgrounds": "all warm grey #f5f4f2; two split CTA bands half coral/half photo; footer #ebeae6",
+    "imageryRole": "photos fill half of hero (absolute right 50%) and half of CTA bands",
+    "notes": "Text is tinted aubergine #312e41 rather than black."
+   },
+   "layout": {
+    "sections": [
+     "nav: logo, 14px muted links, coral 'Purchase' button",
+     "hero: 100vh, left 50% text column (padding-right 80px): serif h1, short sans line, 2 buttons; right 50% absolute full-height photo",
+     "about: split-grid 1fr/2fr - 'About us' label left, 20px paragraph right",
+     "stats: 4-col row framed by 1px coral rules top+bottom, centered 40px numbers",
+     "services: title + 3 serif h3 items",
+     "testimonial slider with absolutely positioned heading",
+     "CTA band: 1fr photo / 1fr coral panel (64px padding)",
+     "properties: split-grid label + 2x2 property cards (4px radius covers, hover 60% black overlay 'View property')",
+     "second CTA: coral left / image right",
+     "more info: 2 serif links with arrow-links",
+     "FAQ with coral top line",
+     "plain CTA 180px padding centered",
+     "footer #ebeae6 with newsletter"
+    ],
+    "grid": "container max-width 1280px; split-grid 1fr 2fr 32px gap; stats 4-col 64px gap",
+    "radius": "2px buttons, 4px image covers",
+    "borders": "1px coral rules (stats top/bottom, FAQ line); inset 1px hairline shadows on buttons",
+    "spacing": "section 96px 32px (80/24, 64/16); plain CTA 180px",
+    "cards": "no card boxes - image with 4px radius + text underneath",
+    "nav": "simple horizontal",
+    "footer": "light warm grey with newsletter form",
+    "imagery": "large crisp property photos, 50/50 splits"
+   },
+   "distinctive": [
+    "serif for h1/h3 and sans for h2 - family alternates by level",
+    "section titles as left-column labels in a 1fr/2fr split",
+    "coral used as big half-width panels, not only buttons",
+    "accent hairlines framing the stats row",
+    "near-square 2px buttons"
+   ],
+   "templateyBits": [
+    "'Find your dream home' copy",
+    "standard 4-stat row (500+, 1000+, 95%, 20)",
+    "generic FAQ"
+   ]
+  }
+ ],
+ "categoryPatterns": {
+  "typography": [
+   "Display weights are LOW in 3 of 5: Miller serif 400, Astera serif/sans 400, Lumark h3-h5 400 - big type is regular, not bold",
+   "Hierarchy is made by size ladders (Lumark 180/128/80/64/48, Miller 110/60/40/30) and weight ladders (Homvix 700/500/400, Lumark 600/400), never by mixing styles inside one headline",
+   "Negative tracking scales with size: -0.05em at 128-180px (Lumark), ~-0.06em at 100px (Homvix), -0.04em on 44px sans (Astera); serif display is left at normal tracking",
+   "Uppercase appears as a system-level decision (Lumark whole body, Miller hero + manifesto, Dwellis mono labels, Homvix eyebrows) - not as a one-off",
+   "Prices and stats are typographic heroes: Miller prices as 60px serif h2, Dwellis 80px metrics, Lumark 80px '15+', Homvix odometer digits",
+   "Long statement headings (20-25 words) at 30-48px are common (Homvix h2, Dwellis about, Lumark h5 about, Miller 13-word caps h2)",
+   "None of the 5 uses an italic or serif-italic word inside a sans headline"
+  ],
+  "color": [
+   "Two of five have zero chromatic hue (Lumark, Miller): monochrome UI, photography supplies colour",
+   "When an accent exists it belongs to the same hue family as the dark tone (Homvix lime + olive, Dwellis chocolate + sand) or is used in large blocks (Astera coral half-panels)",
+   "Text is tinted, not #000, in 3 of 5 (Homvix olive #263017, Astera aubergine #312e41, Lumark #fafafa on #151414)",
+   "Backgrounds are warm off-whites (#fdf6ee, #f5f4f2) or warm near-black (#151414) rather than pure white/black",
+   "Muted text via opacity tiers (.8/.6) or one mid-gray, not a palette of greys"
+  ],
+  "layout": [
+   "Full-bleed photography hero (Dwellis 840px, Astera 100vh half, Miller) or pure-typography hero (Lumark)",
+   "Section labels set apart by position or face: Astera left 1fr column, Dwellis bracketed mono, Homvix outline pill, Lumark numbered small caps",
+   "Listings shown with minimal chrome: no shadows; 0-4px radius (Miller, Astera, Lumark) or flat filled 12-24px cards (Homvix, Dwellis)",
+   "At least one inverted or tinted band per page (Miller black listings, Homvix olive testimonials, Dwellis sand bands, Astera coral CTA)",
+   "Generous section padding 96-180px; max-widths 1280-1440px"
+  ],
+  "antiSlop": [
+   "Never italicise one word for emphasis. If emphasis is needed, shift the whole second line to a mid-gray (Lumark) or put a keyword in gray inside an uppercase paragraph",
+   "Pick ONE display face and keep it at one weight across all levels (Miller: Libre Caslon Display 400 only); get hierarchy from a size ladder with >=1.5x steps",
+   "If mixing serif and sans, switch by heading LEVEL (h1 serif, h2 sans) not inside a sentence (Astera)",
+   "Use a label system as the hierarchy signature: bracketed mono '[ABOUT]', numbered '001/002', or outline-pill caps - and apply it to every section",
+   "Make the number the headline on listing/stat cards: price or figure at display size, address/label small",
+   "Tie negative tracking to size: -0.05em at >=120px, -0.03/-0.04em at 40-80px, 0 for body and serif display",
+   "Let the hero be just a name or a 2-5 word phrase at 100-180px with line-height 0.9-1.1; put the explanation in a small uppercase or muted paragraph",
+   "Use statement paragraphs (20+ words at 32-48px) for about sections instead of a 4-word title + small body",
+   "Choose palette by hue family: dark tone and accent from the same hue (olive+lime, chocolate+sand) or no hue at all; tint the text colour",
+   "Replace icon-card services grids with a typographic list (stacked 128px words) or a split label/content grid"
+  ]
+ }
+}

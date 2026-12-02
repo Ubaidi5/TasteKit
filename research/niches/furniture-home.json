@@ -1,0 +1,473 @@
+{
+ "id": "furniture-home",
+ "name": "Furniture, home decor, lighting, ceramics",
+ "aliases": [
+  "furniture",
+  "home",
+  "decor",
+  "lighting",
+  "ceramics",
+  "interiors",
+  "homeware"
+ ],
+ "audienceExpectations": "High-consideration purchase: shoppers want true-to-scale room photography, dimensions, materials, fabric/colour swatches, delivery lead time, financing and returns. Specification depth wins.",
+ "references": [
+  {
+   "name": "Floyd",
+   "url": "https://www.floydhome.com",
+   "source": "live",
+   "fonts": {
+    "display": "'Regular' custom family (Floyd Gothic fallback)",
+    "body": "'Regular' / GT America",
+    "other": [
+     "GT America",
+     "GT America Mono",
+     "Floyd Gothic"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#231e1e",
+    "#ff5436",
+    "#d8d4c4",
+    "#f8f6ed",
+    "#7e7b71",
+    "#9e998f"
+   ],
+   "whatMakesItDistinct": "CSS variables: headline font 'Regular', subhead font 'Mono' (GT America Mono), body 'Regular'. Warm paper #f8f6ed, ink #231e1e, one orange-red #ff5436, putty #d8d4c4.",
+   "layoutNotes": "Mono for subheads/labels is the signature; palette is paper + ink + one orange."
+  },
+  {
+   "name": "Parachute",
+   "url": "https://parachutehome.com",
+   "source": "live",
+   "fonts": {
+    "display": "Canela",
+    "body": "Suisse Intl",
+    "other": [
+     "Canela Fallback"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#0d283c",
+    "#404335",
+    "#4b5663",
+    "#807d6f",
+    "#897467",
+    "#905a3a",
+    "#908d8d",
+    "#bababc"
+   ],
+   "whatMakesItDistinct": "Canela serif headings over Suisse Intl body; large shade tokens (navy, olive, slate, taupe, clay) mirror linen/bedding colours. Very many swatches per product (1000+ swatch references in markup).",
+   "layoutNotes": "Serif/grotesque split with colour-range swatch emphasis."
+  },
+  {
+   "name": "Schoolhouse",
+   "url": "https://www.schoolhouse.com",
+   "source": "live",
+   "fonts": {
+    "display": "Roboto",
+    "body": "Roboto",
+    "other": [
+     "Assistant"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#010101",
+    "#ffffff",
+    "#f5f5f5",
+    "#ebebeb"
+   ],
+   "whatMakesItDistinct": "Plain Roboto theme with near-black #010101 and grey steps; product imagery carries the brand.",
+   "layoutNotes": "Utility theme, content-led."
+  },
+  {
+   "name": "Maiden Home",
+   "url": "https://maidenhome.com",
+   "source": "live",
+   "fonts": {
+    "display": "Maison Neue",
+    "body": "Maison Neue",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#f5f5f1",
+    "#ffffff",
+    "#121212"
+   ],
+   "whatMakesItDistinct": "Maison Neue body with warm off-white #f5f5f1 gradient background.",
+   "layoutNotes": "Custom upholstery brand, single grotesque."
+  },
+  {
+   "name": "Sabai",
+   "url": "https://sabai.design",
+   "source": "live",
+   "fonts": {
+    "display": "PP Editorial New (serif)",
+    "body": "Topol / Min Sans / Maison Neue / Mabry Pro",
+    "other": [
+     "Ogg",
+     "Mabry Pro",
+     "Min Sans"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#faf8f5",
+    "#adbeeb",
+    "#7d7b31",
+    "#373737",
+    "#ffffff"
+   ],
+   "whatMakesItDistinct": "Cream #faf8f5 base, periwinkle #adbeeb button and olive #7d7b31 hover; collection titles at 70px desktop / 50px mobile; PP Editorial New for editorial serif moments, Ogg listed too.",
+   "layoutNotes": "Huge collection-title type, soft blue button."
+  },
+  {
+   "name": "Lulu and Georgia",
+   "url": "https://www.luluandgeorgia.com",
+   "source": "live",
+   "fonts": {
+    "display": "Söhne Leicht",
+    "body": "Söhne Buch",
+    "other": [],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Söhne in light (Leicht) and book (Buch) weights only.",
+   "layoutNotes": "Lightweight neutral grotesque."
+  },
+  {
+   "name": "HAY",
+   "url": "https://www.hay.com",
+   "source": "live",
+   "fonts": {
+    "display": "unverified",
+    "body": "Arial fallback seen",
+    "other": [],
+    "verified": false
+   },
+   "palette": [
+    "#ffffff"
+   ],
+   "whatMakesItDistinct": "Theme-color white; thin page (54KB HTML, JS-rendered).",
+   "layoutNotes": "Danish design - fonts not exposed in static HTML."
+  },
+  {
+   "name": "Burrow",
+   "url": "https://www.burrow.com",
+   "source": "live",
+   "fonts": {
+    "display": "unverified",
+    "body": "unverified",
+    "other": [],
+    "verified": false
+   },
+   "palette": [
+    "#49574a"
+   ],
+   "whatMakesItDistinct": "Hero background colour variable #49574a (muted green).",
+   "layoutNotes": "Modular sofa DTC, fonts in external CSS."
+  },
+  {
+   "name": "Royal Stranger (Awwwards)",
+   "url": "https://www.awwwards.com/inspiration/product-page-royal-stranger",
+   "source": "awwwards",
+   "fonts": {
+    "display": "unverified",
+    "body": "unverified",
+    "other": [],
+    "verified": false
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Awwwards inspiration entry tagged ecommerce/furniture/luxury product page; only title/tag seen, no design details fetched.",
+   "layoutNotes": "Not inspected."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "hero (room scene)",
+   "shop by room/category",
+   "product grid with swatches",
+   "PDP with dimensions, materials, lead time",
+   "delivery & returns",
+   "financing",
+   "reviews"
+  ],
+  "niceToHave": [
+   "swatch ordering",
+   "room planner/AR",
+   "design services",
+   "showrooms",
+   "trade program",
+   "care guide"
+  ],
+  "typicalOrder": [
+   "nav",
+   "hero room image",
+   "category tiles by room",
+   "best sellers",
+   "materials/craft story",
+   "press/reviews",
+   "showroom/services",
+   "footer"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "paper-ink-single-accent",
+   "name": "Paper + ink + one accent",
+   "description": "Warm paper #f8f6ed background, ink #231e1e text, one orange #ff5436 for CTAs; everything else neutral putty tones.",
+   "seenOn": [
+    "Floyd"
+   ]
+  },
+  {
+   "id": "mono-subheads",
+   "name": "Monospace subheads and spec labels",
+   "description": "Headline and body in a grotesque, subheads/spec labels (dimensions, materials, lead time) in a mono font - technical-catalog feel.",
+   "seenOn": [
+    "Floyd"
+   ]
+  },
+  {
+   "id": "colour-range-swatches",
+   "name": "Large swatch range on PDP and cards",
+   "description": "Fabric colour swatches (dozens) with named shades and order-a-swatch link; swatch chips shown on grid card.",
+   "seenOn": [
+    "Parachute"
+   ]
+  },
+  {
+   "id": "oversized-collection-titles",
+   "name": "Oversized collection titles",
+   "description": "Collection/category title type at 70px desktop, 36px tablet, 50px mobile.",
+   "seenOn": [
+    "Sabai"
+   ]
+  },
+  {
+   "id": "spec-depth-pdp",
+   "name": "Spec-led PDP",
+   "description": "Gallery (room + detail + dimensioned drawing), configuration selectors, price with financing beside it, then accordion for dimensions/materials/care/delivery (convention noted by furniture-PDP guides; not verified on a specific site).",
+   "seenOn": [
+    "Floyd",
+    "Parachute"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Regular (custom)",
+    "body": "Regular + GT America Mono",
+    "site": "Floyd"
+   },
+   {
+    "display": "Canela",
+    "body": "Suisse Intl",
+    "site": "Parachute"
+   },
+   {
+    "display": "Roboto",
+    "body": "Roboto",
+    "site": "Schoolhouse"
+   },
+   {
+    "display": "Maison Neue",
+    "body": "Maison Neue",
+    "site": "Maiden Home"
+   },
+   {
+    "display": "PP Editorial New",
+    "body": "Topol / Maison Neue",
+    "site": "Sabai"
+   },
+   {
+    "display": "Söhne Leicht",
+    "body": "Söhne Buch",
+    "site": "Lulu and Georgia"
+   }
+  ],
+  "trends": [
+   "Serif display (Canela, PP Editorial) over neutral grotesque",
+   "Mono for specs/labels",
+   "Light weights",
+   "Warm off-white backgrounds, not pure white"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Fraunces",
+    "body": "Hanken Grotesk",
+    "source": "google",
+    "why": "Canela-like warm serif with neutral sans",
+    "personality": [
+     "warm",
+     "crafted"
+    ]
+   },
+   {
+    "display": "Gambarino",
+    "body": "General Sans",
+    "source": "fontshare",
+    "why": "Free Fontshare editorial serif + clean sans",
+    "personality": [
+     "editorial",
+     "calm"
+    ]
+   },
+   {
+    "display": "Instrument Sans",
+    "body": "JetBrains Mono",
+    "source": "google",
+    "why": "Sans headline with mono spec labels, Floyd-style",
+    "personality": [
+     "modern",
+     "technical"
+    ]
+   },
+   {
+    "display": "Newsreader",
+    "body": "Schibsted Grotesk",
+    "source": "google",
+    "why": "Text serif headings and grotesque body for a considered feel",
+    "personality": [
+     "literary",
+     "quiet"
+    ]
+   },
+   {
+    "display": "Bricolage Grotesque",
+    "body": "Figtree",
+    "source": "google",
+    "why": "Playful modular-furniture DTC feel",
+    "personality": [
+     "friendly",
+     "DTC"
+    ]
+   }
+  ],
+  "avoid": [
+   "Cormorant Garamond + Manrope default",
+   "Pure white + pure black stark palettes",
+   "Tiny low-contrast dimension text"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Floyd",
+    "colors": [
+     "#231e1e",
+     "#ff5436",
+     "#d8d4c4",
+     "#f8f6ed",
+     "#7e7b71"
+    ],
+    "mood": "paper, ink, one orange"
+   },
+   {
+    "site": "Parachute",
+    "colors": [
+     "#0d283c",
+     "#404335",
+     "#4b5663",
+     "#807d6f",
+     "#897467",
+     "#905a3a"
+    ],
+    "mood": "textile earth tones"
+   },
+   {
+    "site": "Sabai",
+    "colors": [
+     "#faf8f5",
+     "#adbeeb",
+     "#7d7b31",
+     "#373737"
+    ],
+    "mood": "cream, periwinkle, olive"
+   }
+  ],
+  "principles": [
+   "Derive UI palette from material/fabric tones",
+   "Warm off-white base",
+   "One accent colour for CTAs"
+  ],
+  "avoid": [
+   "Greige everything with no accent",
+   "Stock-photo teal"
+  ]
+ },
+ "imagery": [
+  "Room scenes with natural light, true scale",
+  "Detail/texture close-ups of fabric, joinery",
+  "Dimensioned line drawings",
+  "Fabric swatch squares",
+  "Cut-out product on warm neutral"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "Gallery slide/zoom",
+   "Swatch crossfade on main image",
+   "Cart drawer",
+   "No scroll-jacking"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "Calm, craft-focused",
+   "Practical (lead times, dimensions)"
+  ],
+  "patterns": [
+   "Product name + configuration",
+   "Specs in plain facts",
+   "Delivery/returns written plainly"
+  ],
+  "avoid": [
+   "'Elevate your space'",
+   "Vague eco claims"
+  ]
+ },
+ "components": [
+  "Fabric/colour swatch picker with named shades",
+  "Order-a-swatch",
+  "Dimensions diagram",
+  "Financing display near price",
+  "Room filter (shop by room)",
+  "Delivery estimate by zip",
+  "Configurator for modular items",
+  "AR 'view in room'"
+ ],
+ "cliches": [
+  "Cormorant Garamond + Manrope/Inter pairing as the default 'premium' signal",
+  "Hero with centred serif headline over a blurred gradient and two buttons",
+  "Identical 4-column card grid with rounded-xl shadowed cards, no price/variant logic",
+  "Fake star ratings and invented testimonials",
+  "Beige + gold palette applied to every brand regardless of category",
+  "Parallax everything",
+  "Greige gradient hero with serif headline and no product"
+ ],
+ "conversion": [
+  "Swatches and dimension clarity",
+  "Financing next to price",
+  "Delivery lead time up-front",
+  "Showroom/trial/returns assurance",
+  "Reviews with photos"
+ ],
+ "sources": [
+  "https://www.floydhome.com",
+  "https://parachutehome.com",
+  "https://www.schoolhouse.com",
+  "https://maidenhome.com",
+  "https://sabai.design",
+  "https://www.luluandgeorgia.com",
+  "https://www.hay.com",
+  "https://www.burrow.com",
+  "https://www.awwwards.com/inspiration/product-page-royal-stranger",
+  "https://exhibea.com/blogs/shopify-plus-blog/furniture-website-design"
+ ]
+}

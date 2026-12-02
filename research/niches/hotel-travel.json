@@ -1,0 +1,65 @@
+{
+  "id": "hotel-travel",
+  "name": "Boutique hotel / resort / travel & tour operator",
+  "aliases": ["hotel", "boutique hotel", "resort", "travel", "tour operator", "glamping", "villa"],
+  "audienceExpectations": "Visitors browse emotionally (imagery, place) then switch fast to practical: rooms, rates, dates, location, cancellation. Luxury brands sell mood and withhold prices; boutique/adventure brands push 'check availability' and trip filters.",
+  "references": [
+    {"name": "Aman", "url": "https://www.aman.com", "source": "live", "fonts": {"display": "Lyon Display Web (serif), WhitneySSm as fallback stack", "body": "Whitney / Source Sans 3", "other": ["Spectral", "Janu Sans", "Source Code Pro", "Calligraph810"], "verified": true}, "palette": ["#313131", "#f3eee7", "#dad9d7", "#82847f", "#e6e2db"], "whatMakesItDistinct": "Warm stone/linen neutrals, quiet editorial serif, no loud colour; destinations as a mega-nav list by region.", "layoutNotes": "Full-bleed destination hero with name+country, featured destination, seasonal experiences, 'Peace in the City', 'Into the Mountains' thematic collections, villas, urban retreats."},
+    {"name": "Mr & Mrs Smith", "url": "https://www.mrandmrssmith.com", "source": "live", "fonts": {"display": "Signifier (serif)", "body": "Circular", "other": ["high-tide"], "verified": true}, "palette": ["#19242f", "#2b3540", "#740316", "#ff5a00", "#1a8755", "#f9f9f9"], "whatMakesItDistinct": "Curated-collection marketplace: deep navy ink, oxblood and orange accents, editorial serif for headings.", "layoutNotes": "Search-first hero, member benefits, weekend breaks, inspiration, popular searches, themed collections (dog-friendly, Italian getaways, last-minute). Nav: Hotels, Villas, Offers, Honeymoons, Inspiration."},
+    {"name": "AutoCamp", "url": "https://www.autocamp.com", "source": "live", "fonts": {"display": "ABC Arizona Mix (trial file in CSS)", "body": "MNKY Banana Grotesk", "other": ["Suisse Int'l Mono (most used for labels)"], "verified": true}, "palette": ["#2c261b", "#fffaea", "#f5e4c4", "#257038"], "whatMakesItDistinct": "Cream paper with forest green and sand; mono labels everywhere; hero line pairs 'boutique hotel' with 'nature escape'.", "layoutNotes": "Hero statement, inspired design, iconic destinations, wellness, offers, dining, meetings, weddings & events, press."},
+    {"name": "Soho House", "url": "https://www.sohohouse.com", "source": "live", "fonts": {"display": "Cardo (serif)", "body": "HK Grotesk", "other": [], "verified": true}, "palette": ["#432d38", "#fffaf5", "#d06b55", "#e2b6b5", "#819a9c"], "whatMakesItDistinct": "Aubergine + blush + terracotta palette - warm, sociable rather than grey luxury.", "layoutNotes": "Membership-led: houses, membership, apply."},
+    {"name": "Intrepid Travel", "url": "https://www.intrepidtravel.com", "source": "live", "fonts": {"display": "Montserrat", "body": "Montserrat", "other": [], "verified": true}, "palette": ["#f6f4f0", "#a71f50", "#0a6e50", "#222222", "#b4d6f4"], "whatMakesItDistinct": "Magenta + deep green on warm off-white; tour operator - heavy filtering and trip cards.", "layoutNotes": "Search/destination hero, trip cards with duration/price, reviews, categories."},
+    {"name": "Under Canvas", "url": "https://www.undercanvas.com", "source": "live", "fonts": {"display": "Montserrat (declared)", "body": "Montserrat", "other": [], "verified": true}, "palette": ["#b75333", "#3b7085", "#80280c", "#f0f0f0"], "whatMakesItDistinct": "Terracotta rust and dusty teal drawn from western landscapes.", "layoutNotes": "Locations grid, tents/lodging, book CTA (WordPress)."},
+    {"name": "The Hoxton", "url": "https://www.thehoxton.com", "source": "live", "fonts": {"display": "not extractable (webfont via JS)", "body": "not extractable", "other": [], "verified": false}, "palette": ["#3e3a37", "#fef2e3", "#303131"], "whatMakesItDistinct": "Warm cream + charcoal-brown palette.", "layoutNotes": "City list, rooms, eat & drink."},
+    {"name": "Ennismore", "url": "https://www.ennismore.com", "source": "live", "fonts": {"display": "not extractable", "body": "not extractable", "other": [], "verified": false}, "palette": ["#2d2d2d", "#f7f2ed", "#fdfbf7"], "whatMakesItDistinct": "Portfolio-brand site in cream and charcoal.", "layoutNotes": "Brand portfolio."},
+    {"name": "11 Mirrors (awwwards SOTD)", "url": "https://www.awwwards.com/sites/11-mirrors", "source": "awwwards", "fonts": {"display": "unverified", "body": "unverified", "other": [], "verified": false}, "palette": [], "whatMakesItDistinct": "Awwwards-listed boutique design hotel concept built around eleven reflections of one personality; narrative site.", "layoutNotes": "Not fetched."},
+    {"name": "Vinha Boutique Hotel (awwwards HM 2023)", "url": "https://www.awwwards.com/sites/vinha-boutique-hotel", "source": "awwwards", "fonts": {"display": "unverified", "body": "unverified", "other": [], "verified": false}, "palette": [], "whatMakesItDistinct": "Organises the offer into four 'journeys' (Comfort, Taste, Indulgence, Experience) for a Douro riverside hotel.", "layoutNotes": "Not fetched."}
+  ],
+  "sections": {
+    "mustHave": ["booking/availability bar", "rooms/suites with photos and size", "location & how to get there", "gallery", "contact/phone", "policies (check-in, cancellation)"],
+    "niceToHave": ["dining/bar", "spa/wellness", "experiences/seasonal", "weddings & events", "offers/packages", "journal/guide to area", "sustainability", "gift vouchers", "reviews/press"],
+    "typicalOrder": ["hero (full-bleed place photo/video + booking bar)", "intro statement", "rooms", "dining/wellness/experiences", "location/map", "offers", "press/reviews", "newsletter + footer"]
+  },
+  "layoutPatterns": [
+    {"id": "destination-mega-nav", "name": "Destination mega menu", "description": "Header opens a regionally grouped list of properties with name + location, for multi-property brands.", "seenOn": ["Aman"]},
+    {"id": "themed-collections", "name": "Curated collections rows", "description": "Horizontal rows titled by intent (dog-friendly, weekend breaks, last-minute) with property cards, instead of one filter list.", "seenOn": ["Mr & Mrs Smith"]},
+    {"id": "mono-label-system", "name": "Monospace labels + serif display", "description": "Small uppercase mono for captions, dates and tags; serif or grotesk for headlines; cream background.", "seenOn": ["AutoCamp"]},
+    {"id": "hero-booking-bar", "name": "Hero with docked booking bar", "description": "Full-bleed image with a horizontal date/guests/search bar anchored near the bottom or sticky in the header.", "seenOn": ["Mr & Mrs Smith", "Under Canvas", "Intrepid Travel"]},
+    {"id": "trip-card-filter", "name": "Trip cards with duration + price", "description": "Grid cards showing image, destination, days, group size, 'from' price and rating, with chip filters.", "seenOn": ["Intrepid Travel"]}
+  ],
+  "typography": {
+    "observed": [
+      {"display": "Lyon Display", "body": "Whitney", "site": "Aman"},
+      {"display": "Signifier", "body": "Circular", "site": "Mr & Mrs Smith"},
+      {"display": "ABC Arizona Mix", "body": "MNKY Banana Grotesk + Suisse Mono", "site": "AutoCamp"},
+      {"display": "Cardo", "body": "HK Grotesk", "site": "Soho House"},
+      {"display": "Montserrat", "body": "Montserrat", "site": "Intrepid Travel"}
+    ],
+    "trends": ["quiet, light-weight editorial serif for luxury (Lyon-style), sentence case", "serif display + neutral grotesk body is near-universal", "monospace micro-labels for dates/places", "Montserrat appears on mid-market operators (a generic signal)"],
+    "recommendedPairings": [
+      {"display": "Newsreader", "body": "Hanken Grotesk", "source": "google", "why": "Editorial serif akin to Signifier/Lyon with neutral sans.", "personality": ["luxury", "editorial", "calm"]},
+      {"display": "Erode", "body": "General Sans", "source": "fontshare", "why": "Soft contemporary serif + friendly grotesk for boutique/social-hotel warmth.", "personality": ["warm", "design-led"]},
+      {"display": "Fraunces", "body": "Instrument Sans", "source": "google", "why": "Warm variable serif with optical sizes for lodges and glamping.", "personality": ["outdoor", "crafted"]},
+      {"display": "Syne", "body": "DM Mono (labels)", "source": "google", "why": "Edgy design-hotel/awwwards mood with mono tags.", "personality": ["avant-garde", "urban"]}
+    ],
+    "avoid": ["Cormorant Garamond + Manrope/Montserrat luxury default", "all-caps wide-tracked thin serif headlines everywhere", "script logos in body", "Montserrat as sole identity"]
+  },
+  "color": {
+    "observedPalettes": [
+      {"site": "Aman", "colors": ["#313131", "#f3eee7", "#dad9d7", "#82847f"], "mood": "quiet luxury, stone/linen"},
+      {"site": "Mr & Mrs Smith", "colors": ["#19242f", "#740316", "#ff5a00", "#f9f9f9"], "mood": "editorial, curated"},
+      {"site": "AutoCamp", "colors": ["#2c261b", "#fffaea", "#f5e4c4", "#257038"], "mood": "outdoor, paper-warm"},
+      {"site": "Soho House", "colors": ["#432d38", "#fffaf5", "#d06b55", "#e2b6b5"], "mood": "sociable, warm"},
+      {"site": "Under Canvas", "colors": ["#b75333", "#3b7085", "#80280c"], "mood": "landscape-derived"}
+    ],
+    "principles": ["Pull palette from the location (desert rust, fjord teal, olive grove)", "Neutrals are warm: linen, stone, bone", "Let photography supply the colour; UI stays quiet", "Single accent for the book button"],
+    "avoid": ["navy + gold", "generic teal ocean gradient", "pure white with black thin serif"]
+  },
+  "imagery": ["Full-bleed natural-light photography of rooms and landscape at human scale", "Vary scale: wide landscape, then detail (linen, tile, breakfast)", "Seasonal shots", "Video loops of place (water, fire, light) rather than people posing", "Avoid stock couples on beds"],
+  "motion": {"typicalLevel": "subtle", "patterns": ["slow image crossfade or Ken Burns in hero", "mega-menu slide", "parallax gallery on design-award sites", "sticky booking bar"]},
+  "copyVoice": {"tones": ["calm, sensory", "insider/curated", "adventure-direct for operators"], "patterns": ["hero = place name + country, minimal tagline", "collections named by intent not adjectives", "room names with size and view in one line"], "avoid": ["'luxury escape'", "'unforgettable memories'", "'your home away from home'"]},
+  "components": ["date/guest booking bar", "room card with size, bed, view, from-price", "image gallery lightbox", "property/destination selector", "map with area guide", "offer/package card", "trip card (duration, group size)", "enquiry form for events/weddings", "reviews/press strip"],
+  "cliches": ["video hero with centered thin serif 'Experience luxury'", "dark overlay + gold button", "three-column 'Rooms / Dining / Spa' icon row", "carousel of testimonials with five stars", "'Book Now' only, no price signal"],
+  "conversion": ["Booking bar visible on every page", "Price anchor ('from') and cancellation terms near CTA", "Themed collections lower search friction", "Direct-booking perks/member benefits callout", "Phone/WhatsApp for high-end enquiries"],
+  "sources": ["https://www.aman.com", "https://www.mrandmrssmith.com", "https://www.autocamp.com", "https://www.sohohouse.com", "https://www.intrepidtravel.com", "https://www.undercanvas.com", "https://www.thehoxton.com", "https://www.ennismore.com", "https://www.awwwards.com/sites/11-mirrors", "https://www.awwwards.com/sites/vinha-boutique-hotel"]
+}

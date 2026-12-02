@@ -1,0 +1,474 @@
+// The "design DNA" composer. Given a brief (and optionally a direction),
+// it picks typography, colour, layout and motion from the library with
+// seeded variation, so every brand gets its own combination.
+
+import { type Direction, type Palette } from "../data/directions.js";
+import { type Brief, motionLevel, tokenize } from "./brief-utils.js";
+import { buildPalette, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch, type ColorMood, type PaletteResult } from "./color.js";
+import { pickColorSystem, pickSystems, type PickedSystems } from "./systems.js";
+import { pickMotion, type MotionDNA } from "./motion-pick.js";
+import { detectNiche, getFont, library, type ColorSystem, type Font, type Niche, type Pairing, type SectionPattern, type TypeTreatment } from "./library.js";
+import { pickManyWeighted, pickWeighted, rng, seedFrom } from "./seed.js";
+import { clashCount, expandVibe, fitCount, groupFit, textTraits, vibeGroups } from "./taste.js";
+
+export interface DesignDNA {
+  seed: number;
+  niche?: Niche;
+  words: string[];
+  typography: {
+    pairing: Pairing;
+    display: Font;
+    body: Font;
+    accent?: Font;
+    /** mono face for code/labels when the direction uses one (loaded with the others) */
+    mono?: Font;
+    cssLinks: string[];
+    treatments: TypeTreatment[];
+    /** headline/label/emphasis system measured from real templates */
+    system: PickedSystems | null;
+    scale: { id: string; ratio: number; use: string };
+    alternatives: Pairing[];
+    fromBrand: boolean;
+  } | null;
+  color: PaletteResult;
+  colorSystem: ColorSystem | null;
+  motion: MotionDNA | null;
+  layout: {
+    grid?: { id: string; name: string; description: string };
+    rhythm?: { id: string; name: string; description: string };
+    sections: Array<{ slot: string; pattern: SectionPattern; mustHave?: string[] }>;
+  };
+}
+
+const SECTION_ALIASES: Array<[RegExp, string]> = [
+  [/\bfooter\b/, "footer"],
+  [/\b(?:nav|navigation|header|menu bar|promo (?:bar|strip)|announcement bar)\b/, "nav"],
+  [/\b(?:hero|intro|above the fold|opening|identity line|search)\b/, "hero"],
+  [/\b(?:menu|coffee list|drinks list|price list|treatments|dietary|allergens?)\b/, "menu-list"],
+  [/\b(?:case stud(?:y|ies)|project detail)\b/, "case-study"],
+  [/\b(?:selected work|work|projects?|portfolio|series|index|tour dates|featured weddings)\b/, "work-index"],
+  [/\b(?:how it works|how (?:a|the) \w+ works|process|steps?|method|journey|schedule|agenda|timeline|itinerary|programme|program)\b/, "process"],
+  [/\b(?:logos?|press|proof|trust|awards?|as seen|clients?|client roster|roster|publications|accreditations?|sponsors?|partners|ratings|transparency)\b/, "proof"],
+  [/\b(?:testimonials?|reviews?|quotes?|outcomes)\b/, "testimonials"],
+  [/\b(?:contact|booking|book a|reserv\w*|enquir\w*|inquir\w*|appointments?|visit|locations?|hours|map|directions|venue|finder|locator|showroom|dealer|private hire|market grid|club (?:finder|counts))\b/, "contact-booking"],
+  [/\b(?:pricing|prices?|plans?|tiers?|membership|subscriptions?|club|tickets?|offers|donation|donate|financing)\b/, "pricing"],
+  [/\b(?:faqs?|questions?|objections?|shipping|returns)\b/, "faq"],
+  [/\b(?:product detail|pdp|size guide|fit info|cart drawer)\b/, "product-detail"],
+  [/\b(?:features?|benefits?|capabilit\w*|what we do|what it does|services?|disciplines|programs?|use cases?|integrations?|amenities|security|demo|try-it|why attend|real app ui|outcomes?|dining|experiences|ways to (?:help|get involved)|coverage)\b/, "features"],
+  [/\b(?:products?|shop|collections?|catalog(?:ue)?|best[- ]?sellers?|featured coffees|tiles|categor\w*|gifts?|order online|online order|bestsellers|rooms|listings|discography|latest release|releases|merch|store teaser)\b/, "product-grid"],
+  [/\b(?:galler\w*|lookbook|instagram|photos?|lightbox|viewer|highlights|editorial strip|video)\b/, "gallery"],
+  [/\b(?:team|people|founders?|staff|doctors?|chefs?|speakers?|line-?up|artists?|instructors?|faculty|agents)\b/, "team"],
+  [/\b(?:stats?|numbers|impact|metrics?|key[- ]specs?|spec strip)\b/, "stats"],
+  [/\b(?:story|about|mission|philosoph\w*|origin|values|statement|sustainab\w*|sourcing|approach|manifesto|journal|news|blog|writing|recognition|stories|insights?|thought leadership|area guides?)\b/, "story"],
+  [/\b(?:cta|sign ?up|newsletter|closing|join|email capture|waitlist|mailing list)\b/, "cta"],
+];
+
+export function sectionSlot(label: string): string | undefined {
+  const l = label.toLowerCase();
+  // Judge by the head of the label first ("project index (name, location…)" is a work index, not contact).
+  const head = l.split(/[(:—]| - /)[0];
+  return SECTION_ALIASES.find(([re]) => re.test(head))?.[1] ?? SECTION_ALIASES.find(([re]) => re.test(l))?.[1];
+}
+
+function overlap(a: string[] = [], b: string[] = []): number {
+  const B = b.map((x) => x.toLowerCase());
+  return a.reduce((s, x) => {
+    const xl = x.toLowerCase();
+    return s + (B.some((y) => y === xl || (xl.length > 4 && y.length > 4 && (y.startsWith(xl.slice(0, 5)) || xl.startsWith(y.slice(0, 5))))) ? 1 : 0);
+  }, 0);
+}
+
+/** Nearest available weights to what a role needs (don't ship 18 font files). */
+function neededWeights(f: Font, wanted: number[]): number[] {
+  if (!f.weights.length) return [];
+  const pick = (w: number) => f.weights.reduce((best, x) => (Math.abs(x - w) < Math.abs(best - w) ? x : best), f.weights[0]);
+  return [...new Set(wanted.map(pick))].sort((a, b) => a - b);
+}
+
+function fontCss(fonts: Font[], wantedByFamily: Record<string, number[]> = {}): string[] {
+  const links: string[] = [];
+  const google = fonts.filter((f) => f.source === "google");
+  if (google.length) {
+    const fam = google
+      .map((f) => {
+        const w = neededWeights(f, wantedByFamily[f.family] ?? [400, 500, 700]);
+        const name = f.family.replace(/ /g, "+");
+        if (f.italics) return `family=${name}:ital,wght@${[...w.map((x) => `0,${x}`), ...w.slice(0, 2).map((x) => `1,${x}`)].join(";")}`;
+        return w.length ? `family=${name}:wght@${w.join(";")}` : `family=${name}`;
+      })
+      .join("&");
+    links.push(`<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?${fam}&display=swap" rel="stylesheet">`);
+  }
+  for (const f of fonts.filter((x) => x.source !== "google")) {
+    if (f.cssUrl && f.source === "fontshare") {
+      const slug = f.cssUrl.match(/f\[\]=([a-z0-9-]+)/i)?.[1];
+      const w = neededWeights(f, wantedByFamily[f.family] ?? [400, 500, 700]);
+      const url = slug ? `https://api.fontshare.com/v2/css?f[]=${slug}@${w.join(",")}&display=swap` : f.cssUrl;
+      links.push(`<link href="${url}" rel="stylesheet"> <!-- ${f.family} (Fontshare) -->`);
+    } else if (f.cssUrl) links.push(`<link href="${f.cssUrl}" rel="stylesheet"> <!-- ${f.family} (${f.source}) -->`);
+    else if (f.downloadUrl) links.push(`<!-- ${f.family}: self-host from ${f.downloadUrl} with @font-face -->`);
+  }
+  return links;
+}
+
+/** Library fonts named in the brand text, in the order they appear ("X for headings, Y for body"). Whole-word matches only. */
+function brandFonts(brief: Brief): Font[] {
+  const t = `${brief.brand ?? ""}`;
+  if (!t.trim()) return [];
+  const hits = library()
+    .fonts.map((f) => {
+      const m = new RegExp(`(?<![\\w-])${f.family.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`, "i").exec(t);
+      return m ? { f, at: m.index } : null;
+    })
+    .filter((x): x is { f: Font; at: number } => !!x)
+    // a longer family containing a shorter one wins ("Inter Tight" over "Inter")
+    .filter((x, _, all) => !all.some((y) => y !== x && y.f.family.length > x.f.family.length && y.at <= x.at && y.at + y.f.family.length >= x.at + x.f.family.length));
+  return hits.sort((a, b) => a.at - b.at).map((x) => x.f);
+}
+
+export function pickTypography(brief: Brief, words: string[], niche: Niche | undefined, rand: () => number, direction?: Direction, exclude: Set<string> = new Set()) {
+  const lib = library();
+  if (!lib.pairings.length) return null;
+  const overusedNames = new Set(lib.typeRules.overused.map((o) => o.family.toLowerCase()));
+
+  // Personality fit: the brief's vibe (expanded to library vocabulary) matters most, then the direction,
+  // then the niche. Clashing personalities (earthy brand × "institutional" pairing) are penalised hard.
+  const vibeTags = expandVibe(brief.vibe);
+  const groups = vibeGroups(brief.vibe);
+  const dirTags = direction ? expandVibe(direction.keywords.join(" ")) : [];
+  const scored = lib.pairings
+    .map((p) => {
+      const d = getFont(p.display);
+      const b = getFont(p.body);
+      if (!d || !b) return { item: p, score: -Infinity };
+      const traits = [...new Set([...p.personality, ...d.personality, ...b.personality, ...textTraits(p.contrast), ...textTraits(d.notes)])];
+      let s = 0;
+      s += groupFit(groups, traits) * 4;
+      s += Math.min(fitCount(dirTags, traits), 3) * 1.2;
+      const clash = clashCount(vibeTags, traits);
+      s -= clash * 6;
+      s -= clashCount(dirTags, traits) * 2.5;
+      if (niche && p.bestFor.includes(niche.id)) s += 2;
+      if (niche?.typography.recommendedPairings.some((r) => r.display === p.display && r.body === p.body)) s += 1.5;
+      for (const f of [d, b]) {
+        if (f.overuse === "high" || overusedNames.has(f.family.toLowerCase())) s -= 9;
+        else if (f.overuse === "medium") s -= 1.5;
+        else s += 1;
+        if (niche && f.bestFor.includes(niche.id)) s += 0.5;
+        if (f.verified === false) s -= 20;
+      }
+      return { item: p, score: s, clash };
+    })
+    .filter((x) => x.score > -Infinity);
+
+  // Brand fonts override everything.
+  const bf = brandFonts(brief);
+  let pairing: Pairing | undefined;
+  let fromBrand = false;
+  if (bf.length >= 2) {
+    // Two brand fonts: honour both, in the order the user named them.
+    const exact = lib.pairings.find((p) => p.display === bf[0].family && p.body === bf[1].family);
+    pairing = exact ?? { id: "brand", display: bf[0].family, body: bf[1].family, personality: [...new Set([...bf[0].personality, ...bf[1].personality])], bestFor: [], contrast: "Your brand fonts.", setting: {} };
+    fromBrand = true;
+  } else if (bf.length === 1) {
+    // One brand font: keep it, find it the best partner.
+    const withIt = scored.filter((x) => x.item.display === bf[0].family || x.item.body === bf[0].family);
+    pairing = pickWeighted(withIt, rand, 3) ?? { id: "brand", display: bf[0].family, body: bf[0].family, personality: bf[0].personality, bestFor: [], contrast: "Your brand font, used for everything.", setting: {} };
+    fromBrand = true;
+  }
+  if (!pairing) {
+    // Variety only among pairings that genuinely fit: within 5 points of the best, skipping ones already shown (re-rolls).
+    const fresh = scored.filter((x) => !exclude.has(x.item.id));
+    const noClash = fresh.filter((x) => x.clash === 0);
+    const pool = noClash.length ? noClash : fresh;
+    const best = Math.max(...pool.map((x) => x.score));
+    const close = pool.filter((x) => x.score >= best - 6);
+    pairing = pickWeighted(close.length ? close : pool, rand, 8);
+  }
+  if (!pairing) return null;
+  const alternatives = pickManyWeighted(scored.filter((x) => x.item !== pairing), rand, 2, 8);
+
+  const display = getFont(pairing.display)!;
+  const body = getFont(pairing.body)!;
+  const accent = pairing.accent ? getFont(pairing.accent) : undefined;
+  // Directions that use a mono (dev tools, terminals): reuse a mono accent, else the direction's mono if it's in the library,
+  // else the best low-overuse mono for this brand.
+  let mono: Font | undefined;
+  if (direction?.fonts.mono) {
+    mono =
+      (accent?.category === "mono" ? accent : undefined) ??
+      getFont(direction.fonts.mono) ??
+      pickWeighted(lib.fonts.filter((f) => f.category === "mono").map((f) => ({ item: f, score: overlap(f.personality, words) * 2 + (f.overuse === "low" ? 2 : f.overuse === "high" ? -5 : 0) })), rand, 4);
+  }
+
+  // The direction's attitude beats the pairing's default weight (e.g. Quiet Luxury: "never bold").
+  const lightDirection = !!direction && /never bold|300\/400|light weight|\bthin\b/i.test(direction.fonts.rules.join(" "));
+  const heavyDirection = !!direction && /\b(?:800|900|black|extra ?bold|heavy)\b/i.test(direction.fonts.rules.join(" "));
+  const baseWeight = pairing.setting?.displayWeight ?? 400;
+  const wantedWeight = lightDirection ? Math.min(baseWeight, 400) : heavyDirection ? Math.max(baseWeight, 700) : baseWeight;
+  // Snap to a weight the font really has (no faux bold on single-weight display faces).
+  const snapped = display.weights.length ? display.weights.reduce((b, w) => (Math.abs(w - wantedWeight) < Math.abs(b - wantedWeight) ? w : b), display.weights[0]) : wantedWeight;
+  // The headline system (measured from real templates) sets the final weights, tracking and case.
+  const system = pickSystems({
+    vibe: brief.vibe,
+    directionWords: direction ? direction.keywords : [],
+    pairingPersonality: pairing.personality,
+    words,
+    display,
+    body,
+    hasMono: !!mono || accent?.category === "mono",
+    light: lightDirection,
+    heavy: heavyDirection,
+    big: !!direction && /enormous|edge-to-edge|\bhuge\b|giant|\d+vw/i.test(direction.fonts.rules.join(" ")),
+    rand,
+  });
+  const displayWeight = system?.h1Weight ?? snapped;
+  pairing = {
+    ...pairing,
+    setting: {
+      ...pairing.setting,
+      displayWeight,
+      ...(system ? { displayTracking: system.h1Tracking, displayCase: system.h1Case, bodyLineHeight: system.type.body.lineHeight, bodySize: system.type.body.size } : {}),
+    },
+  };
+
+  // Treatments and scale follow the brief's own vibe + direction, not niche-wide tone words.
+  const vibe = [...tokenize(brief.vibe ?? ""), ...(direction ? direction.keywords : [])];
+  const treatments = pickManyWeighted(
+    lib.typeRules.treatments.map((t) => ({ item: t, score: overlap(t.personality, vibe) * 3 + overlap(t.personality, pairing!.personality) * 1.5 + overlap(t.personality, words) * 0.5 })),
+    rand,
+    2,
+    6,
+  );
+
+  const energetic = overlap(vibe, ["bold", "loud", "playful", "expressive", "rebellious", "dramatic", "cinematic", "gen-z", "raw", "energetic"]) > 0;
+  const calm = overlap(vibe, ["calm", "minimal", "quiet", "clinical", "trustworthy", "technical", "precise", "earthy", "natural", "luxurious", "premium"]) > 0;
+  const scales = lib.typeRules.scales.length ? lib.typeRules.scales : [{ id: "perfect-fourth", ratio: 1.333, use: "default" }];
+  const wantRatio = energetic ? 1.5 : calm ? 1.25 : 1.333;
+  const scale = [...scales].sort((a, b) => Math.abs(a.ratio - wantRatio) - Math.abs(b.ratio - wantRatio))[0];
+
+  return {
+    pairing,
+    display,
+    body,
+    accent,
+    mono,
+    cssLinks: fontCss(
+      [display, body, ...(accent ? [accent] : []), ...(mono ? [mono] : [])].filter((f, i, a) => a.findIndex((x) => x.family === f.family) === i),
+      display.family === body.family
+        ? { [display.family]: [...new Set([system?.bodyWeight ?? 400, 400, 500, displayWeight, system?.h2Weight ?? 500])] }
+        : { [display.family]: [...new Set([displayWeight, system?.h2Weight ?? (displayWeight >= 600 ? 400 : 300)])], [body.family]: [...new Set([system?.bodyWeight ?? 400, 400, 500, 600])], ...(accent ? { [accent.family]: [400, 500] } : {}), ...(mono ? { [mono.family]: [400, 500] } : {}) },
+    ),
+    treatments,
+    system,
+    scale,
+    alternatives,
+    fromBrand,
+  };
+}
+
+export function pickMood(words: string[], niche: Niche | undefined, rand: () => number): ColorMood {
+  const nicheWords = niche ? [niche.id, ...niche.copyVoice.tones, ...niche.color.observedPalettes.map((p) => p.mood ?? "")] : [];
+  const observed = niche ? [...niche.color.observedPalettes.flatMap((p) => p.colors), ...niche.references.flatMap((r) => r.palette ?? [])] : [];
+  const scored = MOODS.map((m) => ({
+    item: m,
+    score:
+      moodScore(m, words) * 3 +
+      moodScore(m, tokenize(nicheWords.join(" "))) +
+      (niche && m.bestFor.includes(niche.id) ? 5 : 0) +
+      paletteAffinity(m, observed) * 2,
+  }));
+  return pickWeighted(scored, rand, 4) ?? MOODS[0];
+}
+
+/** Who the page is for: businesses/teams (B2B) or individual people (consumer). */
+export function audienceType(brief?: Brief): "b2b" | "consumer" | "unknown" {
+  const t = [brief?.audience, brief?.product, brief?.goal].filter(Boolean).join(" ").toLowerCase();
+  if (/\b(?:b2b|teams?|companies|company|enterprises?|businesses|startups?|developers?|engineers?|agencies|hr|finance teams?|ops|procurement|sales teams?|smbs?|founders)\b/.test(t)) return "b2b";
+  if (/\b(?:people|aged|\d{2}\s*[-–]\s*\d{2}|young|students?|women|men|parents|families|kids|couples|gen ?z|millennials|locals|customers|members|fans|shoppers|first[- ]time|beginners|individuals)\b/.test(t)) return "consumer";
+  return "unknown";
+}
+
+const B2B_PATTERN = /\b(?:teams?|enterprise|b2b|company logos?|logo quotes?|offices|sales|procurement|seats|organi[sz]ations|customer logos)\b/i;
+
+export function pickLayout(words: string[], niche: Niche | undefined, rand: () => number, slots?: string[], primary?: string[], brief?: Brief) {
+  const lib = library().layout;
+  const groups = vibeGroups(brief?.vibe);
+  const vibeTags = expandVibe(brief?.vibe);
+  const aud = audienceType(brief);
+  let order =
+    slots ??
+    (niche?.sections.typicalOrder?.length
+      ? [...new Set(["nav", ...niche.sections.typicalOrder.map(sectionSlot).filter((x): x is string => !!x), "footer"])]
+      : ["nav", "hero", "proof", "story", "features", "testimonials", "faq", "cta", "footer"]);
+  // Must-have sections the typical order left out go in before the closing CTA/footer.
+  if (!slots && niche) {
+    const must = niche.sections.mustHave.map(sectionSlot).filter((x): x is string => !!x && !order.includes(x));
+    if (must.length) {
+      const at = order.findIndex((x) => x === "cta" || x === "footer");
+      order = [...order.slice(0, at), ...new Set(must), ...order.slice(at)];
+    }
+  }
+
+  // Niche-specific patterns found by the niche researchers, slotted by name.
+  const nicheExtras: Record<string, SectionPattern[]> = {};
+  for (const np of niche?.layoutPatterns ?? []) {
+    const slot = sectionSlot(np.name);
+    if (!slot) continue;
+    (nicheExtras[slot] ??= []).push({
+      id: np.id || np.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      name: np.name,
+      description: np.description,
+      personality: [],
+      bestFor: [niche!.id],
+      seenOn: np.seenOn,
+    });
+  }
+
+  // Niche components ("instructor card", "class schedule grid"…) slotted, as a last-resort pattern source.
+  const componentFallback = (slot: string): SectionPattern | undefined => {
+    const c = niche?.components.find((x) => sectionSlot(x) === slot);
+    return c
+      ? { id: `niche-component-${slot}`, name: `${niche!.name.split(/[ /(]/)[0]} component: ${c}`, description: `No library pattern fits this section for ${niche!.name}. Build the niche's own component instead: ${c}. Keep it in the direction's visual language (type, rules, colour) rather than a generic card grid.`, personality: [], bestFor: [niche!.id] }
+      : undefined;
+  };
+
+  const sections = order
+    .map((slot) => {
+      const lib_ = (lib.sections[slot] ?? []).filter((p) => !p.generic);
+      const scoreOf = (p: SectionPattern) => {
+        const traits = [...p.personality, ...textTraits(p.description)];
+        let sc = overlap(p.personality, primary ?? words) * 2 + overlap(p.personality, words) * 0.5 + (p.seenOn?.length ? 0.5 : 0);
+        sc += groupFit(groups, traits) * 2;
+        sc -= clashCount(vibeTags, traits) * 5;
+        if (aud === "consumer" && (B2B_PATTERN.test(p.description + " " + (p.wireframe ?? "")) || p.personality.includes("corporate"))) sc -= 6;
+        return sc;
+      };
+      const fit = niche ? lib_.filter((p) => p.bestFor.includes(niche.id)) : lib_;
+      const extras = nicheExtras[slot] ?? [];
+      let options: Array<{ item: SectionPattern; score: number }>;
+      if (fit.length || extras.length) {
+        // Only patterns that suit this niche compete; unrelated patterns can't win by personality alone.
+        options = [...fit.map((p) => ({ item: p, score: 5 + scoreOf(p) })), ...extras.map((p) => ({ item: p, score: 6 + (p.seenOn?.length ? 1 : 0) + scoreOf(p) }))];
+        // Every niche option is a bad fit for THIS brief (clashing vibe, B2B pattern for consumers): widen to all patterns.
+        if (Math.max(...options.map((o) => o.score)) < 3) {
+          const seen = new Set(options.map((o) => o.item.id));
+          // Only general-purpose patterns (fit 3+ niches): a coffee-club builder must not leak into fintech.
+          options.push(...lib_.filter((p) => !seen.has(p.id) && p.bestFor.length >= 3).map((p) => ({ item: p, score: 2 + scoreOf(p) })));
+        }
+      } else {
+        const comp = componentFallback(slot);
+        if (comp) return { slot, pattern: comp };
+        // No niche signal at all: allow a personality match, but not a random pick.
+        options = lib_.map((p) => ({ item: p, score: scoreOf(p) })).filter((x) => x.score >= 2);
+      }
+      const pattern = pickWeighted(options, rand, 6, 2.5);
+      return pattern ? { slot, pattern } : undefined;
+    })
+    .filter((s): s is { slot: string; pattern: SectionPattern } => !!s);
+
+  const top = primary ?? words;
+  const gScore = (personality: string[]) => (personality.includes("generic") ? -99 : overlap(personality, top) * 3 + overlap(personality, words));
+  const grid = pickWeighted(lib.grids.map((g) => ({ item: g, score: gScore(g.personality) })), rand, 3, 1.5);
+  const rhythm = pickWeighted(lib.pageRhythms.map((r) => ({ item: r, score: gScore(r.personality) })), rand, 3, 1.5);
+  // Attach the niche's must-have items to the section they belong to (a store's nav must have search + bag).
+  const withMust = sections.map((x) => ({
+    ...x,
+    mustHave: (niche?.sections.mustHave ?? []).filter((m) => sectionSlot(m) === x.slot || (x.slot === "nav" && /announcement|promo bar|search|bag|cart icon/i.test(m))),
+  }));
+  return { grid, rhythm, sections: withMust };
+}
+
+export function briefWords(brief: Brief, direction?: Direction, niche?: Niche): string[] {
+  const dirLayout = direction ? tokenize([...direction.layout, direction.tagline].join(" ")).filter((w) => w.length > 4) : [];
+  return [
+    ...dirLayout,
+    ...tokenize(brief.vibe ?? ""),
+    ...tokenize(brief.audience ?? ""),
+    ...(niche ? niche.copyVoice.tones.flatMap((t) => tokenize(t)) : []),
+    ...(direction ? direction.keywords : []),
+  ];
+}
+
+export function brandHexes(brief: Brief): string[] {
+  return ((brief.brand ?? "").match(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z])/g) ?? []).map((h) =>
+    h.length === 4 ? ("#" + h.slice(1).split("").map((c) => c + c).join("")).toUpperCase() : h.toUpperCase(),
+  );
+}
+
+/** Stable brand identity for seeding: the brand name if one is given ("GoofyJin — a coffee shop…"), else the product text. */
+export function brandKey(brief: Brief): string {
+  const p = (brief.product ?? "").trim();
+  const m = p.match(/^([^—–:|,.]{2,40}?)\s*(?:—|–|:|\||,| - | is | ka | ki )/i);
+  return (m ? m[1] : p).toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+export function composeDNA(brief: Brief, direction?: Direction, variant = 0): DesignDNA {
+  const niche = detectNiche([brief.product, brief.audience, brief.pageType].filter(Boolean).join(" "));
+  const words = briefWords(brief, direction, niche);
+  const seed = seedFrom(brandKey(brief), brief.brand, direction?.id, variant);
+  const rand = rng(seed);
+  // A re-roll (variant N) never repeats the pairing of variants 0..N-1.
+  const shown = new Set<string>();
+  for (let v = 0; v < variant; v++) {
+    const prev = composeDNA(brief, direction, v).typography?.pairing.id;
+    if (prev) shown.add(prev);
+  }
+  const typography = pickTypography(brief, words, niche, rand, direction, shown);
+  const mood = pickMood(words, niche, rand);
+  const hexes = brandHexes(brief);
+  const colorSystem = pickColorSystem({ vibe: brief.vibe, directionWords: direction ? direction.keywords : [], words, nicheId: niche?.id, hasBrandColour: hexes.length > 0, rand });
+  const color = applyColorSystem(buildPalette(mood, hexes), colorSystem);
+  const primary = [...tokenize(brief.vibe ?? ""), ...(direction ? direction.keywords : [])];
+  const layout = pickLayout(words, niche, rand, undefined, primary, brief);
+  const motion = pickMotion({ vibe: brief.vibe, direction, nicheId: niche?.id, level: motionLevel(brief), rand, briefText: [brief.product, brief.audience, brief.goal].filter(Boolean).join(" ") });
+  return { seed, niche, words, typography, color, colorSystem, motion, layout };
+}
+
+/** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */
+function applyColorSystem(p: PaletteResult, cs: ColorSystem | null): PaletteResult {
+  if (!cs || cs.accentMode !== "ink") return p;
+  const inkify = (x: Palette): Palette => ({ ...x, accent: x.text, accentText: x.bg, accentInk: x.text, highlight: x.accent });
+  return {
+    ...p,
+    light: inkify(p.light),
+    dark: inkify(p.dark),
+    notes: [...p.notes, `Colour system "${cs.name}": no accent hue — ink and paper only. The mood's accent ${p.light.accent} moves to --highlight (focus rings, one tiny detail at most).`],
+  };
+}
+
+export function paletteSummary(p: Palette): string {
+  return `bg ${p.bg} · text ${p.text} · accent ${p.accent}${p.accentInk ? ` (as text: ${p.accentInk})` : ""} · highlight ${p.highlight}`;
+}
+
+export function accentHue(hex: string): number {
+  return Math.round(rgbToOklch(hexToRgb(hex)).h);
+}
+
+export { motionLevel };
+
+/**
+ * DNA for several directions at once, re-rolling later options so the user isn't
+ * shown the same fonts/colour twice. Returns the variant to pass to get_design_spec.
+ */
+export function diverseDNAs(brief: Brief, directions: Direction[]): Array<{ direction: Direction; dna: DesignDNA; variant: number }> {
+  const out: Array<{ direction: Direction; dna: DesignDNA; variant: number }> = [];
+  for (const d of directions) {
+    let best: { dna: DesignDNA; variant: number; clash: number } | undefined;
+    for (let v = 0; v < 8; v++) {
+      const dna = composeDNA(brief, d, v);
+      const clash = out.reduce(
+        (c, o) =>
+          c +
+          (o.dna.typography?.display.family === dna.typography?.display.family ? 2 : 0) +
+          (o.dna.typography?.body.family === dna.typography?.body.family ? 1 : 0) +
+          (o.dna.color.mood.id === dna.color.mood.id ? 2 : 0),
+        0,
+      );
+      if (!best || clash < best.clash) best = { dna, variant: v, clash };
+      if (clash === 0) break;
+    }
+    out.push({ direction: d, dna: best!.dna, variant: best!.variant });
+  }
+  return out;
+}

@@ -1,0 +1,466 @@
+{
+ "id": "kids-toys",
+ "name": "Kids, toys, baby products",
+ "aliases": [
+  "kids",
+  "toys",
+  "baby",
+  "children",
+  "nursery",
+  "kidswear"
+ ],
+ "audienceExpectations": "Buyers are parents/gifters: they filter by age/stage, safety/material, and gift occasion. They want reassurance (testing, materials), simple checkout and clear sizing for clothing.",
+ "references": [
+  {
+   "name": "Lovevery",
+   "url": "https://www.lovevery.com",
+   "source": "live",
+   "fonts": {
+    "display": "unverified",
+    "body": "unverified",
+    "other": [],
+    "verified": false
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Primary navigation is by age/developmental stage: five age tiles (0-12 months through 4-year-old) are the main entry point on the home page; product is subscription-like Play Kits with a Play Guide.",
+   "layoutNotes": "Order seen: nav (age, categories, Parenting, Gifting, CTA 'Explore the Play Kits'), promo hero, age tiles, features checklist, credibility block with a statistic and three trust points, email signup with optional due/birth date, footer incl. registry partners and recalls link."
+  },
+  {
+   "name": "Mushie",
+   "url": "https://www.mushie.com",
+   "source": "live",
+   "fonts": {
+    "display": "Scandia",
+    "body": "Inter",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#0f0f0f",
+    "#000000",
+    "#4f4f4f",
+    "#f2f2f2"
+   ],
+   "whatMakesItDistinct": "Uses Scandia display family with Inter (Google Fonts) body; dark theme-color #0f0f0f.",
+   "layoutNotes": "Dark UI tokens."
+  },
+  {
+   "name": "Maisonette",
+   "url": "https://www.maisonette.com",
+   "source": "live",
+   "fonts": {
+    "display": "Canela Web",
+    "body": "Inter / Neuzeit SLT Std Book",
+    "other": [
+     "Neuzeit SLT Std Book"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#fff3d7",
+    "#ffff72",
+    "#c9e1f4",
+    "#000000",
+    "#ffffff"
+   ],
+   "whatMakesItDistinct": "Mixes Canela serif, Neuzeit SLT, Inter; promo colours: butter #fff3d7, lemon #ffff72, powder blue #c9e1f4.",
+   "layoutNotes": "Curated multi-brand kids marketplace; pastel promo bars."
+  },
+  {
+   "name": "Bobo Choses",
+   "url": "https://bobochoses.com",
+   "source": "live",
+   "fonts": {
+    "display": "Helvetica Neue",
+    "body": "Helvetica Neue",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#f0f0f0",
+    "#d0d0d0",
+    "#7a7a7a",
+    "#3d3d3d"
+   ],
+   "whatMakesItDistinct": "Playful brand with a neutral Helvetica Neue UI shell and grey scale; personality comes from prints in photography.",
+   "layoutNotes": "Neutral UI frame, expressive product art."
+  },
+  {
+   "name": "Liewood",
+   "url": "https://www.liewood.com",
+   "source": "live",
+   "fonts": {
+    "display": "Facundo",
+    "body": "Cormorant / Inter",
+    "other": [
+     "Cormorant",
+     "Inter"
+    ],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Facundo for badges/labels; Cormorant and Inter also present.",
+   "layoutNotes": "Scandi kids/baby brand."
+  },
+  {
+   "name": "Grimm's",
+   "url": "https://www.grimms.eu",
+   "source": "live",
+   "fonts": {
+    "display": "Rubik",
+    "body": "Rubik",
+    "other": [],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Rubik (Google, rounded geometric) for everything.",
+   "layoutNotes": "Wooden toy brand with a single free family."
+  },
+  {
+   "name": "Ooly",
+   "url": "https://www.ooly.com",
+   "source": "live",
+   "fonts": {
+    "display": "Poppins",
+    "body": "Poppins",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#ec008c",
+    "#ed142e",
+    "#02583b",
+    "#9f007a",
+    "#ffffff",
+    "#222222"
+   ],
+   "whatMakesItDistinct": "Poppins throughout; saturated magenta #ec008c, red #ed142e, green #02583b controls.",
+   "layoutNotes": "Colourful stationery/toys."
+  },
+  {
+   "name": "Bonpoint",
+   "url": "https://www.bonpoint.com",
+   "source": "live",
+   "fonts": {
+    "display": "unverified",
+    "body": "unverified",
+    "other": [],
+    "verified": false
+   },
+   "palette": [
+    "#6c8971",
+    "#982822",
+    "#ffffff",
+    "#000000"
+   ],
+   "whatMakesItDistinct": "Sage #6c8971 and brick #982822 theme colours.",
+   "layoutNotes": "French premium childrenswear."
+  },
+  {
+   "name": "Hanna Andersson",
+   "url": "https://hannaandersson.com",
+   "source": "live",
+   "fonts": {
+    "display": "unverified (Roboto seen only on bot-challenge page)",
+    "body": "unverified",
+    "other": [],
+    "verified": false
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Only a bot-challenge page returned; not inspected.",
+   "layoutNotes": "Not inspected."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "shop by age/stage",
+   "gift guide",
+   "safety/materials info",
+   "size guide (clothing)",
+   "reviews",
+   "returns",
+   "email capture"
+  ],
+  "niceToHave": [
+   "registry integration",
+   "subscriptions",
+   "parenting content",
+   "bundles",
+   "gift wrapping"
+  ],
+  "typicalOrder": [
+   "announcement/promo",
+   "nav",
+   "hero",
+   "shop by age tiles",
+   "product benefits",
+   "trust/credibility",
+   "email signup",
+   "footer"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "age-stage-tiles",
+   "name": "Shop-by-age tile row",
+   "description": "Row of five large tiles (one photo per age band, 0-12 months, 1, 2, 3, 4 years) as primary entry point after hero; each links to age-specific collection.",
+   "seenOn": [
+    "Lovevery"
+   ]
+  },
+  {
+   "id": "benefit-checklist",
+   "name": "Check-mark benefit list",
+   "description": "Three short check-marked benefits (what you get, how often, guide) beside product image.",
+   "seenOn": [
+    "Lovevery"
+   ]
+  },
+  {
+   "id": "stat-plus-three-trust",
+   "name": "Statistic + three trust points",
+   "description": "One large statistic with three supporting trust claims and a single CTA; sources should be cited when real.",
+   "seenOn": [
+    "Lovevery"
+   ]
+  },
+  {
+   "id": "registry-partner-footer",
+   "name": "Registry partners and recall links in footer",
+   "description": "Footer lists registry partners plus product recalls and help links - safety transparency.",
+   "seenOn": [
+    "Lovevery"
+   ]
+  },
+  {
+   "id": "neutral-shell-expressive-art",
+   "name": "Neutral UI shell, expressive product art",
+   "description": "Helvetica-type UI and grey scale; colour comes from products/prints.",
+   "seenOn": [
+    "Bobo Choses"
+   ]
+  },
+  {
+   "id": "pastel-promo-bars",
+   "name": "Pastel promo bars",
+   "description": "Announcement bars in butter/lemon/powder blue on a white shell.",
+   "seenOn": [
+    "Maisonette"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Scandia",
+    "body": "Inter",
+    "site": "Mushie"
+   },
+   {
+    "display": "Canela Web",
+    "body": "Inter / Neuzeit SLT",
+    "site": "Maisonette"
+   },
+   {
+    "display": "Helvetica Neue",
+    "body": "Helvetica Neue",
+    "site": "Bobo Choses"
+   },
+   {
+    "display": "Facundo",
+    "body": "Cormorant / Inter",
+    "site": "Liewood"
+   },
+   {
+    "display": "Rubik",
+    "body": "Rubik",
+    "site": "Grimm's"
+   },
+   {
+    "display": "Poppins",
+    "body": "Poppins",
+    "site": "Ooly"
+   }
+  ],
+  "trends": [
+   "Rounded geometric free families (Rubik, Poppins) common on toy brands",
+   "Serif display for premium kidswear (Canela)",
+   "Neutral Helvetica shell with expressive art"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Fredoka",
+    "body": "Nunito",
+    "source": "google",
+    "why": "Rounded friendly, in same spirit as Rubik/Poppins toy brands",
+    "personality": [
+     "playful",
+     "friendly"
+    ]
+   },
+   {
+    "display": "Bricolage Grotesque",
+    "body": "Figtree",
+    "source": "google",
+    "why": "Quirky but readable for parents",
+    "personality": [
+     "modern",
+     "warm"
+    ]
+   },
+   {
+    "display": "Gambarino",
+    "body": "General Sans",
+    "source": "fontshare",
+    "why": "Serif display like Canela used by Maisonette, free",
+    "personality": [
+     "premium",
+     "editorial"
+    ]
+   },
+   {
+    "display": "Rubik",
+    "body": "Rubik",
+    "source": "google",
+    "why": "Used verbatim by Grimm's",
+    "personality": [
+     "sturdy",
+     "toy"
+    ]
+   },
+   {
+    "display": "Cabinet Grotesk",
+    "body": "Satoshi",
+    "source": "fontshare",
+    "why": "Expressive Scandi-style kids brand",
+    "personality": [
+     "scandi",
+     "stylish"
+    ]
+   }
+  ],
+  "avoid": [
+   "Comic Sans-style or bubble fonts everywhere",
+   "Primary red/yellow/blue rainbow",
+   "Thin text for parents scanning on mobile"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Maisonette",
+    "colors": [
+     "#fff3d7",
+     "#ffff72",
+     "#c9e1f4"
+    ],
+    "mood": "butter, lemon, powder blue"
+   },
+   {
+    "site": "Ooly",
+    "colors": [
+     "#ec008c",
+     "#ed142e",
+     "#02583b"
+    ],
+    "mood": "saturated toy colours"
+   },
+   {
+    "site": "Bonpoint",
+    "colors": [
+     "#6c8971",
+     "#982822"
+    ],
+    "mood": "sage and brick"
+   },
+   {
+    "site": "Bobo Choses",
+    "colors": [
+     "#f0f0f0",
+     "#d0d0d0",
+     "#7a7a7a"
+    ],
+    "mood": "neutral grey shell"
+   }
+  ],
+  "principles": [
+   "Pick one of: neutral shell + colourful products, or confident saturated palette",
+   "Muted sage/brick for premium kidswear",
+   "High contrast for parents scanning on mobile"
+  ],
+  "avoid": [
+   "Primary-colour rainbow clichés",
+   "Neon gradients",
+   "Stock cartoon blobs"
+  ]
+ },
+ "imagery": [
+  "One photograph per age band",
+  "Real children playing with product (diverse)",
+  "Flat-lay of toys on solid colour",
+  "Material macro (wood, cotton)",
+  "Lifestyle nursery scenes"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "Hero rotation",
+   "Hover swap",
+   "Cart drawer",
+   "Gentle playful micro-interactions on CTAs only"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "Warm, reassuring to parents",
+   "Confident, benefit-led",
+   "Playful for gifting"
+  ],
+  "patterns": [
+   "Short declarative headlines",
+   "'We did the research' reassurance structure",
+   "Age-stage framing"
+  ],
+  "avoid": [
+   "Unsourced scientific statistics",
+   "Fear-based parenting claims"
+  ]
+ },
+ "components": [
+  "Age/stage selector",
+  "Size guide by age/height",
+  "Safety/material badges",
+  "Gift finder by age and budget",
+  "Registry integration",
+  "Subscription/kit explainer",
+  "Recall/safety page link"
+ ],
+ "cliches": [
+  "Cormorant Garamond + Manrope/Inter pairing as the default 'premium' signal",
+  "Hero with centred serif headline over a blurred gradient and two buttons",
+  "Identical 4-column card grid with rounded-xl shadowed cards, no price/variant logic",
+  "Fake star ratings and invented testimonials",
+  "Beige + gold palette applied to every brand regardless of category",
+  "Rainbow-coloured gradients",
+  "Bubble fonts",
+  "Clip-art stars and clouds"
+ ],
+ "conversion": [
+  "Age/stage entry points",
+  "Safety and testing reassurance",
+  "Gift guides and registry",
+  "Bundles/kits",
+  "Clear sizing for clothes"
+ ],
+ "sources": [
+  "https://www.lovevery.com",
+  "https://www.mushie.com",
+  "https://www.maisonette.com",
+  "https://bobochoses.com",
+  "https://www.liewood.com",
+  "https://www.grimms.eu",
+  "https://www.ooly.com",
+  "https://www.bonpoint.com",
+  "https://hannaandersson.com"
+ ]
+}

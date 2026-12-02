@@ -1,0 +1,378 @@
+import { type Direction, type Palette } from "../data/directions.js";
+import { MOTION, REDUCED_MOTION_BASE, REVEAL_OBSERVER, type MotionRecipe } from "../data/motion.js";
+import { PAGE_STRUCTURES } from "../data/brief.js";
+import { type Brief, motionLevel, themeChoice, type MotionLevel } from "./brief-utils.js";
+import { type DesignDNA, paletteSummary } from "./compose.js";
+import { library, type MotionPattern } from "./library.js";
+import { systemCss } from "./systems.js";
+
+export const ANTI_SLOP_RULES = [
+  "No purple/indigo/violet-to-blue gradients. No gradient text unless the direction asks for it.",
+  "No AI-default fonts (Inter, Roboto, Arial, Poppins, Montserrat, Manrope, DM Sans, Space Grotesk, Playfair Display, Cormorant Garamond…). Use ONLY the fonts in this spec.",
+  "No grid of 3 (or 6) identical cards with an icon in a coloured circle + title + paragraph.",
+  "No emoji as icons or in headings.",
+  "No generic copy: 'Unlock', 'Unleash', 'Elevate', 'Seamless', 'Revolutionize', 'Supercharge', 'Empower', 'Next-level', 'Cutting-edge', 'In today's fast-paced world'. Write specific claims about THIS product.",
+  "No Lorem ipsum, 'John Doe', 'Acme Inc', or round fake numbers (10,000+ users). Use the user's real content, or realistic specific placeholders clearly marked [REPLACE].",
+  "Not everything centered. Use the direction's layout rules; left-aligned asymmetric layouts read as designed.",
+  "Not every element is a rounded-2xl card with shadow-lg. Vary containers: rules, bands, full-bleed, plain text.",
+  "One primary accent colour used with restraint. Colours come ONLY from the tokens below.",
+  "Every animation must have a prefers-reduced-motion fallback. Never `transition: all`.",
+  "Real hierarchy: one dominant element per section. Big type contrast between headline and body.",
+  "Never style ONE word differently inside a headline (an italic/serif word, a coloured word, a highlighted word). 0 of 30 professional templates do it; it is the #1 AI tell. Emphasis applies to a whole line, a whole clause, or an attached object (number, image, index).",
+  "No 4–6 word slogan headlines on every section. Follow the Type system's headline-copy rule (a name/label, or a full sentence with a full stop).",
+  "Accessible: 4.5:1 text contrast, visible focus states, alt text, semantic HTML landmarks.",
+];
+
+function hexes(s: string | undefined): string[] {
+  return (s ?? "").match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g) ?? [];
+}
+
+function luminance(hex: string): number {
+  let h = hex.replace("#", "");
+  if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(h.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function applyBrand(p: Palette, brand: string | undefined): Palette {
+  const [a, h] = hexes(brand);
+  if (!a) return p;
+  const cw = (luminance("#FFFFFF") + 0.05) / (luminance(a) + 0.05);
+  const cb = (luminance(a) + 0.05) / (luminance("#0A0A0A") + 0.05);
+  return { ...p, accent: a, accentText: cw >= cb ? "#FFFFFF" : "#0A0A0A", highlight: h ?? p.highlight };
+}
+
+function cssVars(p: Palette, indent = "  "): string {
+  return Object.entries(p)
+    .map(([k, v]) => `${indent}--${k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}: ${v};`)
+    .join("\n");
+}
+
+function typeScale(d: Direction, ratioOverride?: number, heroOverride?: string): string {
+  const base = d.scale.base;
+  const ratio = ratioOverride ?? d.scale.ratio;
+  const steps = ["sm", "base", "lg", "xl", "2xl", "3xl", "4xl"];
+  return steps
+    .map((s, i) => `  --text-${s}: ${((base * Math.pow(ratio, i - 1)) / 16).toFixed(3)}rem;`)
+    .concat([`  --text-hero: ${heroOverride ?? d.scale.heroClamp};`])
+    .join("\n");
+}
+
+function recipesFor(d: Direction, level: MotionLevel): MotionRecipe[] {
+  if (level === "none") return [];
+  const allowed: Record<MotionLevel, string[]> = {
+    none: [],
+    subtle: ["subtle"],
+    expressive: ["subtle", "expressive"],
+    cinematic: ["subtle", "expressive", "cinematic"],
+  };
+  return d.motion.recipes
+    .map((id) => MOTION.find((m) => m.id === id))
+    .filter((m): m is MotionRecipe => !!m && allowed[level].includes(m.level));
+}
+
+const COMMERCE_NICHES = new Set(["fashion-ecommerce", "beauty-skincare", "jewelry", "furniture-home", "kids-toys"]);
+
+function structureFor(brief: Brief, nicheId?: string) {
+  const page = (brief.pageType ?? "").toLowerCase();
+  const t = `${page} ${brief.product}`.toLowerCase();
+  const key =
+    Object.keys(PAGE_STRUCTURES).find((k) => page.includes(k)) ??
+    (/\b(?:dashboard|admin)\b/.test(t) ? "dashboard / app screen"
+      : /\bportfolio\b/.test(t) ? "portfolio"
+      : /\b(?:e-?commerce|online store|product page)\b/.test(page) || (nicheId && COMMERCE_NICHES.has(nicheId)) ? "e-commerce / product page"
+      : t.includes("blog") || t.includes("newsletter") ? "blog / content"
+      : t.includes("event") || t.includes("launch") ? "event / launch page"
+      : "landing page");
+  return { key, ...PAGE_STRUCTURES[key] };
+}
+
+const fallbackStack = (category: string) =>
+  category === "serif" ? "Georgia, serif" : category === "mono" ? "ui-monospace, monospace" : category === "script" ? "cursive" : "system-ui, sans-serif";
+
+export function buildSpec(d: Direction, brief: Brief, dna?: DesignDNA): string {
+  const level = motionLevel(brief);
+  const theme = themeChoice(brief, d.defaultTheme);
+  const light = dna ? dna.color.light : applyBrand(d.palette.light, brief.brand);
+  const dark = dna ? dna.color.dark : applyBrand(d.palette.dark, brief.brand);
+  const ty = dna?.typography ?? null;
+  const primary = theme === "dark" ? dark : light;
+  const recipes = recipesFor(d, level);
+  const structure = structureFor(brief, dna?.niche?.id);
+  const stack = (brief.stack ?? "").toLowerCase();
+  const tailwind = /tailwind|react|next|vue|nuxt|svelte/.test(stack);
+
+  const tokens = [
+    `:root {`,
+    ty ? `  --font-display: "${ty.display.family}", ${fallbackStack(ty.display.category)};` : `  --font-display: "${d.fonts.display}", serif;`,
+    ty ? `  --font-body: "${ty.body.family}", ${fallbackStack(ty.body.category)};` : `  --font-body: "${d.fonts.body}", sans-serif;`,
+    ty?.accent ? `  --font-accent: "${ty.accent.family}", ${fallbackStack(ty.accent.category)};` : "",
+    ty?.mono ? `  --font-mono: "${ty.mono.family}", ui-monospace, monospace;` : !ty && d.fonts.mono ? `  --font-mono: "${d.fonts.mono}", monospace;` : `  --font-mono: ui-monospace, monospace;`,
+    cssVars(primary),
+    `  --radius: ${d.shape.radius.match(/\d+px/)?.[0] ?? "0px"};`,
+    `  --ease: ${d.motion.easing.match(/cubic-bezier\([^)]+\)/)?.[0] ?? "cubic-bezier(0.16, 1, 0.3, 1)"};`,
+    typeScale(d, ty?.scale.ratio, ty?.system?.h1Size),
+    `}`,
+    theme === "both"
+      ? `[data-theme="dark"] {\n${cssVars(dark)}\n}\n@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {\n${cssVars(dark, "    ")}\n  } }`
+      : "",
+    `body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--text-base); -webkit-font-smoothing: antialiased; }`,
+    ty?.system ? systemCss(ty.system) : `h1, h2, h3 { font-family: var(--font-display); }`,
+    REDUCED_MOTION_BASE,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const tailwindBlock = tailwind
+    ? `
+### Tailwind mapping
+Keep the CSS variables above in your global CSS, then extend Tailwind so classes use the tokens (never raw Tailwind palette colours like \`bg-indigo-600\`):
+
+\`\`\`js
+// tailwind.config.js  (Tailwind v4: put the same names under @theme in CSS)
+theme: { extend: {
+  colors: { bg: 'var(--bg)', surface: 'var(--surface)', text: 'var(--text)', muted: 'var(--muted)', border: 'var(--border)', accent: 'var(--accent)', 'accent-text': 'var(--accent-text)', highlight: 'var(--highlight)' },
+  fontFamily: { display: 'var(--font-display)', body: 'var(--font-body)', mono: 'var(--font-mono)' },
+  borderRadius: { DEFAULT: 'var(--radius)' },
+  transitionTimingFunction: { brand: 'var(--ease)' },
+}}
+\`\`\`
+Use \`motion-reduce:\` variants (or the global reduced-motion block) on every animated element.`
+    : "";
+
+  let sharedObserverPrinted = false;
+  const recipeBlocks = recipes
+    .map((r) => {
+      let js = r.js;
+      if (js === REVEAL_OBSERVER) {
+        if (sharedObserverPrinted) js = "// uses the shared [data-reveal] observer printed above";
+        sharedObserverPrinted = true;
+      }
+      return [
+        `#### ${r.name} (\`${r.id}\`, ${r.level})`,
+        `Use for: ${r.use}`,
+        r.html ? "```html\n" + r.html + "\n```" : "",
+        "```css\n" + r.css + "\n```",
+        js ? "```js\n" + js + "\n```" : "",
+        r.notes ? `Note: ${r.notes}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+    })
+    .join("\n\n");
+
+  const list = (xs: string[]) => xs.map((x) => `- ${x}`).join("\n");
+
+  return `# Design spec — ${d.name}${dna?.niche ? ` × ${dna.niche.name}` : ""}
+> ${d.tagline}
+> Feeling to aim for: ${d.reference}
+${dna ? `> Design DNA #${dna.seed.toString(36)}: fonts, colour mood and section patterns were chosen for THIS brand (seeded by product + brand), so another ${dna.niche?.name.toLowerCase() ?? "brand"} gets a different combination. Pass \`variant: 1, 2…\` to re-roll.` : ""}
+${dna?.niche ? `\n## Niche: ${dna.niche.name}\n${dna.niche.audienceExpectations}\n- Must have: ${dna.niche.sections.mustHave.join(", ")}\n- Niche components: ${dna.niche.components.slice(0, 6).join("; ")}\n- What converts: ${dna.niche.conversion.slice(0, 4).join("; ")}\n` : ""}
+Build ONLY from this spec. When something isn't covered, decide in the spirit of the direction, not from habit.
+
+## Brief
+- **Product:** ${brief.product}
+- **Audience:** ${brief.audience ?? "—"}
+- **Goal:** ${brief.goal ?? "—"}
+- **Feel:** ${brief.vibe}
+- **Theme:** ${theme} · **Motion:** ${level} · **Stack:** ${brief.stack ?? "single HTML file"}
+${brief.references ? `- **References:** ${brief.references}` : ""}
+${brief.brand ? `- **Brand (overrides defaults):** ${brief.brand}` : ""}
+
+## Typography
+${typographyBlock(d, ty, tailwind)}
+
+## Tokens
+\`\`\`css
+${tokens}
+\`\`\`
+${tailwindBlock}
+${dna?.colorSystem ? `
+### Colour system — ${dna.colorSystem.name}
+Accent share of the page: **${dna.colorSystem.accentShare}** (measured on ${dna.colorSystem.from.slice(0, 4).join(", ")}).
+${list(dna.colorSystem.rules)}
+- Muted text = the text colour at 60–80% opacity (or --muted). Separate sections with 1px hairlines / close tones; at most ONE inverted band.` : ""}
+
+## Shape
+- Radius: ${d.shape.radius}
+- Borders: ${d.shape.border}
+- Shadows: ${d.shape.shadow}
+
+## Layout
+${list(d.layout)}
+
+${layoutBlock(structure, dna)}
+
+## Components
+${list(d.components)}
+
+## Motion — ${level}
+${level === "none" ? "No animation beyond 150ms colour/opacity hover transitions." : dna?.motion ? motionBlock(dna.motion, level, recipes) : `Personality: ${d.motion.personality}\nEasing: \`${d.motion.easing}\` · Durations: ${d.motion.durations}\n${recipeBlocks}`}
+
+## Imagery
+${list(d.imagery)}
+
+## Copy
+${list(d.copy)}
+${dna?.niche ? `\nVoice for ${dna.niche.name}: ${dna.niche.copyVoice.tones.join(", ")}.\n${list(dna.niche.copyVoice.patterns.slice(0, 4))}\nAvoid: ${dna.niche.copyVoice.avoid.slice(0, 5).join("; ")}` : ""}
+${brief.content ? `\nUse the user's real content:\n> ${brief.content.slice(0, 2000)}` : "\nNo content was provided: write specific, believable copy for THIS product and mark anything invented with [REPLACE]."}
+
+## Never do (this direction)
+${list(d.avoid)}
+
+${dna?.niche ? `## Never do (${dna.niche.name} clichés)\n${list(dna.niche.cliches.slice(0, 8))}\n` : ""}
+## Never do (anti-slop rules)
+${list(ANTI_SLOP_RULES)}
+
+## Before you show the result
+1. Run \`audit_ui\` with your code and \`directionId: "${d.id}"\`${ty ? `, \`fonts: ${JSON.stringify([...new Set([ty.display.family, ty.body.family, ...(ty.accent ? [ty.accent.family] : []), ...(ty.mono ? [ty.mono.family] : [])])])}\`` : ""}. Fix every error and warning.
+2. Check it at 375px and 1440px widths.
+3. Tell the user which direction you used and what you'd tweak next.
+`.replace(/\n{3,}/g, "\n\n");
+}
+
+function typographyBlock(d: Direction, ty: DesignDNA["typography"], tailwind: boolean): string {
+  const list = (xs: string[]) => xs.map((x) => `- ${x}`).join("\n");
+  if (!ty) {
+    return `- Display: **${d.fonts.display}** · Body: **${d.fonts.body}**${d.fonts.mono ? ` · Mono: **${d.fonts.mono}**` : ""}
+- Load: \`<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=${d.fonts.googleFamilies}&display=swap" rel="stylesheet">\`
+${list(d.fonts.rules)}`;
+  }
+  const st = ty.pairing.setting ?? {};
+  const fmt = (f: typeof ty.display, role: string) =>
+    `**${f.family}** (${role}; ${f.classification}, ${f.source}${f.license ? `, ${f.license}` : ""}) — ${f.notes ?? ""}`;
+  const principles = library().typeRules.principles.slice(0, 6);
+  return `${ty.fromBrand ? "Using your brand fonts.\n" : ""}- Display: ${fmt(ty.display, "headlines")}
+- Body: ${fmt(ty.body, "text & UI")}${ty.accent ? `\n- Accent: ${fmt(ty.accent, "labels / numerals")}` : ""}${ty.mono && ty.mono !== ty.accent ? `\n- Mono: ${fmt(ty.mono, "code / data / labels")}` : ""}
+- Why this pair: ${ty.pairing.contrast}
+- Setting: display weight ${st.displayWeight ?? 400}, tracking ${st.displayTracking ?? "-0.01em"}, case ${st.displayCase ?? "none"} · body ${st.bodySize ?? "17px"} / ${st.bodyLineHeight ?? 1.6}${st.labelStyle ? ` · labels: ${st.labelStyle}` : ""}
+- Type scale: ${ty.scale.id} (ratio ${ty.scale.ratio}) — ${ty.scale.use}
+- Load:
+${ty.cssLinks.map((l) => "  `" + l + "`").join("\n")}${tailwind ? "\n  (Next.js: prefer `next/font/google` / `next/font/local` with the same families)" : ""}
+
+${ty.system ? systemBlock(ty.system) : `Headline treatments to use (pick one as the page's signature, use it max 2–3 times):
+${ty.treatments.map((t) => `- **${t.name}** — ${t.description}`).join("\n")}
+`}
+Typography rules:
+${list(principles)}
+- Direction's type attitude (applied to THESE fonts): ${(d.fonts.rules[0] ?? "")
+    .replaceAll(d.fonts.display, "the display font")
+    .replaceAll(d.fonts.body, "the body font")
+    .replace(/\b[1-9]00\/[1-9]00\b/g, `${ty.pairing.setting?.displayWeight ?? 400}`)
+    // Drop clauses that name fonts this spec doesn't use (e.g. "or Instrument Serif for …").
+    .split(/,\s*or\s+|;\s*/)
+    .filter((clause) => !library().fonts.some((f) => f.family.length > 4 && clause.includes(f.family) && ![ty.display.family, ty.body.family, ty.accent?.family, ty.mono?.family].includes(f.family)))
+    .join(", or ")}
+
+If the user dislikes the fonts, offer these alternatives: ${ty.alternatives.map((a) => `${a.display} + ${a.body}`).join(" · ")} (or call get_design_spec with a new \`variant\`).`;
+}
+
+/** Every motion recipe: researched library patterns (incl. WebGL) + the directions' legacy recipes. */
+export function motionCatalog(): string {
+  const lib = library().motion.patterns;
+  const groups = [...new Set(lib.map((p) => p.group))];
+  return [
+    ...groups.map((g) => `### ${g}\n${lib.filter((p) => p.group === g).map((p) => `- \`${p.id}\` (${p.level}${p.library !== "none" ? `, ${p.library}` : ""}) — ${p.name}${p.avoidWhen ? `. Avoid: ${p.avoidWhen.slice(0, 90)}` : ""}`).join("\n")}`),
+    `### direction signatures\n${MOTION.filter((m) => !lib.some((p) => p.id === m.id)).map((m) => `- \`${m.id}\` (${m.level}) — ${m.name}: ${m.use}`).join("\n")}`,
+  ].join("\n\n");
+}
+
+export function motionRecipeDoc(id: string): string {
+  const p = library().motion.patterns.find((x) => x.id === id);
+  if (p) return patternBlock(p);
+  const r = MOTION.find((m) => m.id === id);
+  if (!r) return `## ${id}\nUnknown recipe.`;
+  return `## ${r.name} (\`${r.id}\`)\n${r.use}\n${r.html ? "\`\`\`html\n" + r.html + "\n\`\`\`\n" : ""}\`\`\`css\n${r.css}\n\`\`\`\n${r.js ? "\`\`\`js\n" + r.js + "\n\`\`\`\n" : ""}${r.notes ? `Note: ${r.notes}` : ""}`;
+}
+
+export function patternBlock(p: MotionPattern): string {
+  const params = Object.entries(p.params ?? {}).filter(([, v]) => v !== "" && v != null).map(([k, v]) => `${k} ${typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ");
+  return [
+    `#### ${p.name} (\`${p.id}\`, ${p.level}${p.library !== "none" ? `, ${p.library}` : ""})`,
+    params ? `Measured: ${params}` : "",
+    p.seenOn.length ? `Seen on: ${p.seenOn.slice(0, 2).join(" · ")}` : "",
+    p.html ? "```html\n" + p.html + "\n```" : "",
+    p.css ? "```css\n" + p.css + "\n```" : "",
+    p.js ? "```js\n" + p.js + "\n```" : "",
+    p.fallback ? `Fallback: ${p.fallback}` : "",
+    p.perf ? `Performance: ${p.perf}` : "",
+    p.reducedMotion ? `Reduced motion: ${p.reducedMotion}` : "",
+    p.avoidWhen ? `Don't use for: ${p.avoidWhen}` : "",
+  ].filter(Boolean).join("\n");
+}
+
+function motionBlock(m: NonNullable<DesignDNA["motion"]>, level: string, directionRecipes: MotionRecipe[] = []): string {
+  const M = library().motion;
+  const meas = M.measured as { durations?: { by_trigger?: Record<string, { median: number; p25: number; p75: number }> } };
+  const bt = meas.durations?.by_trigger ?? {};
+  const dur = (k: string) => (bt[k] ? `${bt[k].p25}–${bt[k].p75}ms (median ${bt[k].median})` : "");
+  return `### Motion system — ${m.system.name}
+${m.system.description}
+${m.system.seenOn.length ? `Seen on: ${m.system.seenOn.join(", ")}.` : ""}
+- **One easing for the whole page:** \`${m.easing}\`. Exits are faster than entrances (≈ ⅓ of the entrance time).
+- Measured on 631 professional interactions: hovers ${dur("hover") || "300–600ms"}, clicks ${dur("click") || "250–500ms"}. Text and images may take 0.8–1.2s; UI feedback never more than 300ms.
+- Reveal 1–3 moments per page, not every section. Above-the-fold content is visible on first paint (animate it on load only if it stays readable, never from opacity 0 waiting for scroll).
+- Hover: change something INSIDE a still frame (label roll, fill sweep, image zoom 1.03–1.1 inside overflow:hidden), not lift + shadow on the card.
+
+Use exactly these patterns (${m.patterns.length}):
+${m.patterns.map(patternBlock).join("\n\n")}
+${(() => {
+  // The direction's own signature (e.g. a terminal typewriter for dev tools), if it isn't a generic reveal.
+  // A WebGL signature already owns the hero; don't stack the direction's cinematic hero on top.
+  const sig = directionRecipes.find((r) => !(m.webgl && r.level === "cinematic") && !/fade-up|stagger|underline|smooth-scroll/.test(r.id) && !m.patterns.some((p) => p.id === r.id));
+  return sig ? `\n#### Direction signature: ${sig.name} (\`${sig.id}\`, ${sig.level})\n${sig.use}\n${sig.html ? "\`\`\`html\n" + sig.html + "\n\`\`\`\n" : ""}\`\`\`css\n${sig.css}\n\`\`\`${sig.js ? "\n\`\`\`js\n" + sig.js + "\n\`\`\`" : ""}` : "";
+})()}
+${m.webgl ? `\n### Optional WebGL signature (${level}) — use once, in the hero or one band\n${patternBlock(m.webgl)}${M.webglRules.length ? `\nWebGL rules:\n${M.webglRules.slice(0, 6).map((r) => `- ${r}`).join("\n")}` : ""}` : ""}
+
+Motion never-do (habits that read as AI-generated):
+${M.aiSlop.slice(0, 8).map((x) => `- ${x}`).join("\n")}`;
+}
+
+function systemBlock(p: NonNullable<NonNullable<DesignDNA["typography"]>["system"]>): string {
+  const t = p.type;
+  return `### Type system — ${t.name}
+Measured from real templates: ${t.from.join(", ")}. Its exact CSS is in the Tokens block below — use it as-is.
+- h1: ${p.h1Size}, weight ${p.h1Weight}, line-height ${t.h1.lineHeight}, tracking ${p.h1Tracking}${p.h1Case === "upper" ? ", UPPERCASE" : ""}
+- h2: ${p.h2Size}, weight ${p.h2Weight}, tracking ${p.h2Tracking}${p.h2Case === "upper" ? ", UPPERCASE" : ""} · body ${t.body.size} / ${t.body.lineHeight}, weight ${p.bodyWeight}
+- Scale: ${t.scale}
+- **Headline copy:** ${t.headlineCopy}
+${t.rules.map((r) => `- ${r}`).join("\n")}
+
+### Section labels — ${p.label.name}
+${p.label.css}. (Instead of letter-spaced tiny-caps eyebrows.)
+
+### Emphasis — ${p.emphasis.name}
+${p.emphasis.how}
+The ONLY emphasis device on this page. Never italicise, recolour or swap the font of a single word inside a headline.
+${library().typeRules.treatments.length ? `\nOptional extra signature (once at most): **${library().typeRules.treatments.find((x) => x.personality.some((q) => t.personality.includes(q)))?.name ?? library().typeRules.treatments[0].name}**.` : ""}`;
+}
+
+function layoutBlock(structure: { key: string; sections: string[]; antiTemplate: string }, dna?: DesignDNA): string {
+  if (!dna || !dna.layout.sections.length) {
+    return `## Page structure (${structure.key})
+${structure.sections.map((s, i) => `${i + 1}. ${s}`).join("\n")}
+
+**Anti-template:** ${structure.antiTemplate}`;
+  }
+  const L = dna.layout;
+  const secs = L.sections
+    .map(
+      (s, i) =>
+        `${i + 1}. **${s.slot} — ${s.pattern.name}** (\`${s.pattern.id}\`)\n   ${s.pattern.description}${s.mustHave?.length ? `\n   **Must include for this niche:** ${s.mustHave.join("; ")}` : ""}${s.pattern.wireframe ? `\n   \`\`\`\n${s.pattern.wireframe
+          .split("\n")
+          .map((l) => "   " + l)
+          .join("\n")}\n   \`\`\`` : ""}`,
+    )
+    .join("\n");
+  return `## Page composition (${structure.key}${dna.niche ? `, ${dna.niche.name}` : ""})
+${L.grid ? `- Grid: **${L.grid.name}** — ${L.grid.description}` : ""}
+${L.rhythm ? `- Rhythm: **${L.rhythm.name}** — ${L.rhythm.description}` : ""}
+
+${secs}
+
+Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3-column pricing). Leave out sections the brand has no real content for.
+**Anti-template:** ${structure.antiTemplate}`;
+}

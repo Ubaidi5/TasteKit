@@ -1,0 +1,700 @@
+{
+ "id": "edtech",
+ "name": "EdTech (online courses, schools, learning apps, bootcamps)",
+ "aliases": [
+  "education",
+  "e-learning",
+  "online courses",
+  "bootcamp",
+  "learning app",
+  "school",
+  "tutoring",
+  "course platform",
+  "language learning",
+  "lms",
+  "course",
+  "courses",
+  "academy",
+  "tutor",
+  "tuition",
+  "learning",
+  "university",
+  "edtech",
+  "online course",
+  "elearning",
+  "college",
+  "training",
+  "test prep"
+ ],
+ "audienceExpectations": "Learners want to see what they will learn, how long it takes, what it costs and whether it works; then start free. Parents/teachers/employers look for credentials, accreditation and safety. Bootcamp and adult-learning buyers want outcomes (jobs, salaries) and syllabus detail.",
+ "references": [
+  {
+   "name": "Brilliant",
+   "url": "https://brilliant.org",
+   "source": "live",
+   "fonts": {
+    "display": "CoFo Brilliant (custom, token --panda-fonts-brilliant)",
+    "body": "Soleil / 'Robert' (token --panda-fonts-robert)",
+    "other": [
+     "Source Code Pro",
+     "KaTeX_Main (math rendering)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#141414",
+    "#F2F2F2",
+    "#7491FF",
+    "#F7C325",
+    "#FF90E0",
+    "#DCDAD8",
+    "#FBFAF9"
+   ],
+   "whatMakesItDistinct": "Playful but adult: oat/near-white surfaces, black text and bold sticker-like accent colours (periwinkle, yellow, pink); chunky 3D buttons with drop-shadow (--button3d-shadow-color).",
+   "layoutNotes": "Hero with learner vs parent/teacher toggle and trust badges (COPPA, accreditation, app review count); stacked feature cards; subject tabs listing topics by level; social proof grouped by audience (students, parents, teachers, adult learners); school adoption stat; accreditation + expert-credential block with institution logos; single 'Get started' CTA with app badges; pricing only on separate page."
+  },
+  {
+   "name": "Babbel",
+   "url": "https://www.babbel.com",
+   "source": "live",
+   "fonts": {
+    "display": "Feature Text LC (serif)",
+    "body": "Graphik Babbel LCG",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#151515",
+    "#FFFFFF",
+    "#D7D4CF",
+    "#FE4D01",
+    "#E54501",
+    "#CB3E01"
+   ],
+   "whatMakesItDistinct": "Orange (#FE4D01) on warm greys with an editorial serif accent; language picker is the first interactive element.",
+   "layoutNotes": "Language-tile picker ('which language?') above the hero and again before the footer; hero with stat badge (millions of subscriptions) + 'Start learning'; three alternating feature rows each with a CTA; 'proven method' icon list with outcome stat (92% improved in 2 months); star-rated testimonial cards; pricing only via nav/FAQ; FAQ accordion."
+  },
+  {
+   "name": "Codecademy",
+   "url": "https://www.codecademy.com",
+   "source": "live",
+   "fonts": {
+    "display": "Suisse",
+    "body": "Apercu",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#FFF0E5",
+    "#1557FF",
+    "#FFD301",
+    "#F5F5F5",
+    "#212121",
+    "#1A1A1A",
+    "#66C4FF"
+   ],
+   "whatMakesItDistinct": "Beige-cream (#FFF0E5) + electric blue + yellow, with full colour ramps exposed as --color-*; informal but code-literate.",
+   "layoutNotes": "Course catalogue and career paths; code-editor mock-ups."
+  },
+  {
+   "name": "General Assembly",
+   "url": "https://generalassemb.ly",
+   "source": "live",
+   "fonts": {
+    "display": "Barlow Condensed / Barlow Semi Condensed",
+    "body": "Nunito Sans",
+    "other": [
+     "IBM Plex Serif"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#222222",
+    "#E41F26",
+    "#676F82",
+    "#EFEFEF",
+    "#E2E4EA",
+    "#AEB8CF"
+   ],
+   "whatMakesItDistinct": "Bootcamp brand using free Google fonts only: condensed Barlow headlines + Nunito Sans; black/white with red accent; amethyst/aqua extras in tokens.",
+   "layoutNotes": "Google Fonts link: Nunito Sans, Barlow Condensed, Barlow Semi Condensed; next/font fallbacks."
+  },
+  {
+   "name": "Coursera",
+   "url": "https://www.coursera.org",
+   "source": "live",
+   "fonts": {
+    "display": "Source Sans Pro",
+    "body": "Source Sans Pro",
+    "other": [
+     "Open Sans"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#0056D2",
+    "#F0F6FF",
+    "#FFF4E8",
+    "#6923DE",
+    "#3286FF",
+    "#FFFFFF"
+   ],
+   "whatMakesItDistinct": "Free-font marketplace UI with token set --cds-color-*, blue primary + warm peach/purple secondary panels.",
+   "layoutNotes": "Search-first catalogue with partner university logos."
+  },
+  {
+   "name": "Kahoot!",
+   "url": "https://www.kahoot.com",
+   "source": "live",
+   "fonts": {
+    "display": "Montserrat",
+    "body": "Montserrat",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#46178F",
+    "#0057FF",
+    "#E21B3C",
+    "#26890C",
+    "#0AA3A3",
+    "#25076B",
+    "#000051"
+   ],
+   "whatMakesItDistinct": "Primary game-show colours (purple, red, blue, green) matching answer buttons; brand is the product.",
+   "layoutNotes": "School vs work product split; app-store CTAs."
+  },
+  {
+   "name": "Teachable",
+   "url": "https://www.teachable.com",
+   "source": "live",
+   "fonts": {
+    "display": "Ivy Presto Headline",
+    "body": "Peridot PE Normal (variable)",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#E6FF32",
+    "#1C4774",
+    "#B6F2E8",
+    "#FAE6B6",
+    "#7F2A23",
+    "#F0F0F0"
+   ],
+   "whatMakesItDistinct": "Highlighter yellow-green (#E6FF32) with deep navy and pastel teal/butter; Ivy Presto serif headline.",
+   "layoutNotes": "Promo bar; header with Start for free; hero with limited-time offer + 4-step onboarding + stats; product cards; value pillars with screenshots; global reach flag row; creator stories + case-study carousel; pricing teaser with Enterprise card; integrations logo grid; usage stats + compliance badge; FAQ accordion; closing CTA."
+  },
+  {
+   "name": "Kajabi",
+   "url": "https://www.kajabi.com",
+   "source": "live",
+   "fonts": {
+    "display": "Instrument (serif)",
+    "body": "Haffer",
+    "other": [
+     "Geist Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#1F1F1E",
+    "#E0DEDC",
+    "#FDFDFC",
+    "#29924C",
+    "#D6A151",
+    "#3A6278"
+   ],
+   "whatMakesItDistinct": "Neutral warm greys with earthy accent ramp (green, amber, gold, blue-grey); Haffer grotesk + Instrument serif.",
+   "layoutNotes": "Webflow with named accent tokens."
+  },
+  {
+   "name": "Preply",
+   "url": "https://www.preply.com",
+   "source": "live",
+   "fonts": {
+    "display": "Platform / Figtree",
+    "body": "Noto Sans",
+    "other": [
+     "PreplyInter"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#121117",
+    "#6A697C",
+    "#DCDCE5",
+    "#FF7AAC",
+    "#A8A8B6"
+   ],
+   "whatMakesItDistinct": "Tutor marketplace with near-black ink and pink accent (#FF7AAC); Figtree via Google Fonts.",
+   "layoutNotes": "Search-by-language-and-price tutor cards with ratings."
+  },
+  {
+   "name": "edX",
+   "url": "https://www.edx.org",
+   "source": "live",
+   "fonts": {
+    "display": "Inter",
+    "body": "Inter",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#005BF2",
+    "#FEF9C3",
+    "#D74000",
+    "#E6E9EC",
+    "#C9F5E9",
+    "#EB7441"
+   ],
+   "whatMakesItDistinct": "Free-font Inter system with orange + mint tint scales and a yellow highlight panel.",
+   "layoutNotes": "Course/program catalogue with search."
+  },
+  {
+   "name": "Quizlet",
+   "url": "https://www.quizlet.com",
+   "source": "live",
+   "fonts": {
+    "display": "Hurme Geometric Sans No.2",
+    "body": "Hurme Geometric Sans No.2",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#4255FF",
+    "#303545"
+   ],
+   "whatMakesItDistinct": "Single-family geometric sans with a saturated cobalt (#4255FF) and slate (#303545).",
+   "layoutNotes": "Study-tool landing with product demos."
+  },
+  {
+   "name": "Code.org",
+   "url": "https://www.code.org",
+   "source": "live",
+   "fonts": {
+    "display": "Space Grotesk",
+    "body": "Geist",
+    "other": [
+     "Noto Sans TC"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#8C52BA",
+    "#1F1976",
+    "#000000",
+    "#F5F5F5",
+    "#E4E6E9",
+    "#FFA400"
+   ],
+   "whatMakesItDistinct": "Free Space Grotesk + Geist stack with violet/indigo and orange accent ramps.",
+   "layoutNotes": "Nonprofit-edtech hybrid: curriculum finder, Hour of Code."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "clear promise of what you will learn / outcome",
+   "free start or trial CTA",
+   "course/curriculum catalogue or language/subject picker",
+   "social proof (learner count, ratings, outcomes)",
+   "pricing or link to pricing",
+   "instructor / expert credentials",
+   "FAQ",
+   "trust: accreditation, privacy/child safety badges where relevant"
+  ],
+  "niceToHave": [
+   "interactive taste of lesson",
+   "audience toggle (learner / parent / teacher)",
+   "syllabus accordion",
+   "career outcomes data",
+   "partner/university logos",
+   "app download badges",
+   "integrations grid",
+   "creator/case stories"
+  ],
+  "typicalOrder": [
+   "promo bar",
+   "header with Start free",
+   "hero + subject/language picker",
+   "feature rows",
+   "catalogue tabs",
+   "social proof/outcomes",
+   "instructors/credentials",
+   "pricing teaser",
+   "FAQ",
+   "closing CTA",
+   "footer"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "picker-first-hero",
+   "name": "Subject / language picker above or inside hero",
+   "description": "A tile grid ('Which language do you want to learn?') sits at the top, repeated near the footer; selection leads straight into onboarding rather than a generic signup.",
+   "seenOn": [
+    "Babbel"
+   ]
+  },
+  {
+   "id": "audience-toggle-hero",
+   "name": "Audience toggle in hero",
+   "description": "Toggle between learner and parent/teacher swaps headline, image and trust badges (COPPA, accreditation) without leaving the page.",
+   "seenOn": [
+    "Brilliant"
+   ]
+  },
+  {
+   "id": "subject-tabs-catalogue",
+   "name": "Subject tabs with grouped topic lists",
+   "description": "Tabbed catalogue (math, coding...) listing topics grouped by level with an 'additional topics' count; keeps long catalogues scannable.",
+   "seenOn": [
+    "Brilliant"
+   ]
+  },
+  {
+   "id": "alternating-feature-rows-with-cta",
+   "name": "Alternating feature rows each with CTA",
+   "description": "Three image/text rows alternating left-right, each ending with the same 'Start learning' button.",
+   "seenOn": [
+    "Babbel",
+    "Teachable"
+   ]
+  },
+  {
+   "id": "creator-story-case-studies",
+   "name": "Creator/learner stories with named school/outcome",
+   "description": "Cards with name, school/brand and 'Explore' link plus a carousel of case studies with slide counter.",
+   "seenOn": [
+    "Teachable"
+   ]
+  },
+  {
+   "id": "outcome-stat-in-proof",
+   "name": "Outcome stat as proof",
+   "description": "A measured outcome ('92% improved proficiency in 2 months' style) next to a star-rated testimonial grid rather than only enrolment counts.",
+   "seenOn": [
+    "Babbel"
+   ]
+  },
+  {
+   "id": "chunky-3d-buttons",
+   "name": "Chunky game-like buttons",
+   "description": "Buttons with solid offset drop-shadow (3D press effect) using a darker shade of the fill; reinforces play/progress.",
+   "seenOn": [
+    "Brilliant",
+    "Kahoot!"
+   ]
+  },
+  {
+   "id": "pricing-off-homepage",
+   "name": "Pricing deferred",
+   "description": "Homepage omits prices, linking from nav and FAQ; hero CTA is 'start free'.",
+   "seenOn": [
+    "Babbel",
+    "Brilliant"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "CoFo Brilliant",
+    "body": "Soleil",
+    "site": "Brilliant"
+   },
+   {
+    "display": "Feature Text LC",
+    "body": "Graphik Babbel LCG",
+    "site": "Babbel"
+   },
+   {
+    "display": "Suisse",
+    "body": "Apercu",
+    "site": "Codecademy"
+   },
+   {
+    "display": "Barlow Condensed",
+    "body": "Nunito Sans",
+    "site": "General Assembly"
+   },
+   {
+    "display": "Source Sans Pro",
+    "body": "Source Sans Pro",
+    "site": "Coursera"
+   },
+   {
+    "display": "Montserrat",
+    "body": "Montserrat",
+    "site": "Kahoot!"
+   },
+   {
+    "display": "Ivy Presto Headline",
+    "body": "Peridot PE",
+    "site": "Teachable"
+   },
+   {
+    "display": "Instrument",
+    "body": "Haffer",
+    "site": "Kajabi"
+   },
+   {
+    "display": "Figtree / Platform",
+    "body": "Noto Sans",
+    "site": "Preply"
+   },
+   {
+    "display": "Inter",
+    "body": "Inter",
+    "site": "edX"
+   },
+   {
+    "display": "Hurme Geometric Sans No.2",
+    "body": "Hurme Geometric Sans No.2",
+    "site": "Quizlet"
+   },
+   {
+    "display": "Space Grotesk",
+    "body": "Geist",
+    "site": "Code.org"
+   }
+  ],
+  "trends": [
+   "Rounded or geometric sans for friendliness (CoFo, Nunito Sans, Figtree, Hurme)",
+   "Editorial serif accents on consumer learning brands (Feature Text, Ivy Presto, Instrument)",
+   "Large share of free fonts in market leaders (Source Sans, Inter, Montserrat, Barlow)",
+   "Mono or code font for technical credibility in coding education"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Bricolage Grotesque",
+    "body": "Nunito Sans",
+    "source": "google",
+    "why": "Characterful display with a friendly body like General Assembly's Nunito Sans; avoids the Inter default.",
+    "personality": [
+     "playful",
+     "modern",
+     "approachable"
+    ]
+   },
+   {
+    "display": "Instrument Serif",
+    "body": "Geist",
+    "source": "google",
+    "why": "Editorial serif accent (as Kajabi/Teachable) with Geist, used by Code.org; good for adult-learning brands.",
+    "personality": [
+     "editorial",
+     "smart"
+    ]
+   },
+   {
+    "display": "Gabarito",
+    "body": "Figtree",
+    "source": "google",
+    "why": "Rounded geometric display + Figtree body (as Preply) for youth and language apps.",
+    "personality": [
+     "friendly",
+     "energetic"
+    ]
+   },
+   {
+    "display": "Cabinet Grotesk",
+    "body": "Satoshi",
+    "source": "fontshare",
+    "why": "Distinct yet tidy grotesk pair for bootcamps and course creators.",
+    "personality": [
+     "confident",
+     "startup"
+    ]
+   },
+   {
+    "display": "Space Grotesk",
+    "body": "IBM Plex Mono (labels)",
+    "source": "google",
+    "why": "Technical bootcamp tone: Space Grotesk used by Code.org plus mono labels for syllabus metadata.",
+    "personality": [
+     "technical",
+     "dev-culture"
+    ]
+   }
+  ],
+  "avoid": [
+   "Comic Sans-style or bubbly fonts for adult learners",
+   "Inter + purple gradient 'AI tutor' template",
+   "Fredoka/Baloo for anything other than young children's products",
+   "Light weights on coloured buttons"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Brilliant",
+    "colors": [
+     "#141414",
+     "#F2F2F2",
+     "#7491FF",
+     "#F7C325",
+     "#FF90E0",
+     "#FBFAF9"
+    ],
+    "mood": "oat neutrals + sticker accents"
+   },
+   {
+    "site": "Babbel",
+    "colors": [
+     "#151515",
+     "#FFFFFF",
+     "#D7D4CF",
+     "#FE4D01"
+    ],
+    "mood": "warm grey + vivid orange"
+   },
+   {
+    "site": "Codecademy",
+    "colors": [
+     "#FFF0E5",
+     "#1557FF",
+     "#FFD301",
+     "#212121"
+    ],
+    "mood": "beige + electric blue + yellow"
+   },
+   {
+    "site": "Kahoot!",
+    "colors": [
+     "#46178F",
+     "#0057FF",
+     "#E21B3C",
+     "#26890C"
+    ],
+    "mood": "game-show primaries"
+   },
+   {
+    "site": "Teachable",
+    "colors": [
+     "#E6FF32",
+     "#1C4774",
+     "#B6F2E8",
+     "#FAE6B6"
+    ],
+    "mood": "highlighter + navy + pastels"
+   },
+   {
+    "site": "General Assembly",
+    "colors": [
+     "#222222",
+     "#E41F26",
+     "#969DFC",
+     "#97ECFF"
+    ],
+    "mood": "black/white with red, aqua accents"
+   },
+   {
+    "site": "Coursera",
+    "colors": [
+     "#0056D2",
+     "#F0F6FF",
+     "#FFF4E8",
+     "#6923DE"
+    ],
+    "mood": "trusted blue + warm panels"
+   }
+  ],
+  "principles": [
+   "Move off default blue/purple: warm neutral backgrounds (oat, beige, cream) with 2-3 bold accents",
+   "Use accent colour to encode learning state (progress, streak, completed) consistently",
+   "Colour-code subjects sparingly, within one saturation level",
+   "Primary CTA colour never reused for decoration",
+   "Dark text on warm background must still hit AA"
+  ],
+  "avoid": [
+   "Purple-to-blue gradients with sparkle icons for 'AI learning'",
+   "Rainbow subject tiles at full saturation",
+   "Pure white + #0056D2 clone of Coursera"
+  ]
+ },
+ "imagery": [
+  "Product UI and interactive lesson snippets as hero visual rather than stock classrooms",
+  "Real learners in context, diverse ages (adult learners as well as students)",
+  "Illustrated characters/mascots for consumer apps (Duolingo-style) with consistent style",
+  "Instructor or expert portraits with institution logos",
+  "Abstract geometric diagrams for STEM (Brilliant)",
+  "Screenshots in device frames with live progress states"
+ ],
+ "motion": {
+  "typicalLevel": "expressive",
+  "patterns": [
+   "micro-interactions on correct answers/streaks",
+   "3D press button animations",
+   "hero carousel with slide counter for case studies",
+   "tab switch with crossfade",
+   "count-up for learner/outcome stats",
+   "animated lesson demo in hero"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "encouraging",
+   "clear",
+   "outcome-focused",
+   "playful for consumer / professional for bootcamp"
+  ],
+  "patterns": [
+   "Verb-led CTA tied to learning ('Start learning', 'Get started')",
+   "Time-bounded outcome claims ('in 2 months') with a source",
+   "Time-per-day reassurance for busy learners",
+   "Audience-specific headlines (parents vs learners)"
+  ],
+  "avoid": [
+   "Unsubstantiated job-guarantee claims",
+   "'Unlock your potential' cliches",
+   "Jargon like 'upskill', 'reskill' in headlines",
+   "Fake countdown urgency (limited-time discounts overused)"
+  ]
+ },
+ "components": [
+  "subject/language tile picker",
+  "course card (title, level, duration, rating, price/free)",
+  "syllabus accordion with lesson count and hours",
+  "progress ring / streak counter",
+  "instructor card with credentials",
+  "learner vs parent toggle",
+  "placement quiz / goal-setting onboarding",
+  "pricing plan cards with free trial note",
+  "outcome stat row",
+  "testimonial cards with star rating",
+  "app-store badges + QR",
+  "certificate preview",
+  "tutor search card with rating and price"
+ ],
+ "cliches": [
+  "Smiling student with laptop stock photo over gradient",
+  "Blue-purple gradient + robot/sparkle icon for AI tutor",
+  "Three icon cards 'Learn anywhere, Expert teachers, Certificates'",
+  "Countdown banner 'Sale ends in 03:12:44'",
+  "Floating 3D books/pencils/graduation caps"
+ ],
+ "conversion": [
+  "Start-free or trial CTA repeated after each section",
+  "Immediate interactive step (pick a language/subject) before account creation",
+  "Outcome and social-proof stats near the CTA",
+  "Clear pricing path and guarantee in FAQ",
+  "Accreditation and safety badges for parent/school buyers",
+  "App store badges for mobile-first learners"
+ ],
+ "sources": [
+  "https://brilliant.org",
+  "https://www.babbel.com",
+  "https://www.codecademy.com",
+  "https://generalassemb.ly",
+  "https://www.coursera.org",
+  "https://www.kahoot.com",
+  "https://www.teachable.com",
+  "https://www.kajabi.com",
+  "https://www.preply.com",
+  "https://www.edx.org",
+  "https://www.quizlet.com",
+  "https://www.code.org",
+  "Duolingo, Skillshare, MasterClass, Udemy, DataCamp, FutureLearn, Springboard, Frontend Masters blocked or returned no CSS. Hexes are most-frequent values in fetched HTML/CSS."
+ ]
+}

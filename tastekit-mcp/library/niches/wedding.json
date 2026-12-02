@@ -1,0 +1,524 @@
+{
+ "id": "wedding",
+ "name": "Wedding (planners, venues, photographers, invitations, couple sites)",
+ "aliases": [
+  "wedding",
+  "wedding planner",
+  "wedding venue",
+  "wedding photographer",
+  "invitations",
+  "bridal",
+  "wedding website",
+  "nikah",
+  "mehndi",
+  "event planner",
+  "shaadi",
+  "baraat",
+  "walima",
+  "bride",
+  "marquee",
+  "banquet"
+ ],
+ "audienceExpectations": "Couples are emotional but task-driven: they want proof of taste (real weddings), a way to check date/availability/price range and a low-friction enquiry. Guests want logistics (when, where, RSVP, registry). Vendors-and-planner sites sell trust through portfolio and testimonials.",
+ "references": [
+  {
+   "name": "Zola",
+   "url": "https://www.zola.com",
+   "source": "live",
+   "fonts": {
+    "display": "New Spirit (serif, Typekit-style 'new-spirit')",
+    "body": "Circular",
+    "other": [
+     "Sakura Regular (script accent)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#0e0e0e",
+    "#ffffff",
+    "#f3f3f3",
+    "#005759",
+    "#b7b7b7"
+   ],
+   "whatMakesItDistinct": "Planning-tool platform with deep teal (#005759) accent, serif headlines that sit over product screenshots; a script font used sparingly.",
+   "layoutNotes": "Hero 'planning starts here', free website, guest list, venues & vendors, invites, registry, details feature strip. Nav is the toolset: websites, venues, vendors, registry, invites, guest list, budget, seating."
+  },
+  {
+   "name": "Joy (withjoy)",
+   "url": "https://withjoy.com",
+   "source": "live",
+   "fonts": {
+    "display": "Austin News Headline / Austin News Deck",
+    "body": "Inter UI",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#ffffff",
+    "#4951ef",
+    "#200041",
+    "#502080",
+    "#717172"
+   ],
+   "whatMakesItDistinct": "Newspaper-style Austin headline serif with indigo/violet product colours - modern editorial rather than romantic.",
+   "layoutNotes": "Hero for website+registry, feature list (website, registry, guest list, save the dates, invitations, RSVP, room blocks, app), testimonials, AI planning callout."
+  },
+  {
+   "name": "Paperless Post",
+   "url": "https://www.paperlesspost.com",
+   "source": "live",
+   "fonts": {
+    "display": "Plantin (serif, 86 rules)",
+    "body": "Basis Grotesque",
+    "other": [
+     "Area Inktrap",
+     "Basis Grotesque Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#005ac8",
+    "#bcd5f4",
+    "#59749e",
+    "#1b894f"
+   ],
+   "whatMakesItDistinct": "Stationery brand: classic Plantin serif + grotesk, with product (card designs) as the imagery; blue accent.",
+   "layoutNotes": "Card category browse, design thumbnails, customisation."
+  },
+  {
+   "name": "Style Me Pretty",
+   "url": "https://www.stylemepretty.com",
+   "source": "live",
+   "fonts": {
+    "display": "Didot (didot, with fallback)",
+    "body": "Brandon (brandon), Baskerville",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#fa9185",
+    "#b5a191",
+    "#8b7355",
+    "#f09184"
+   ],
+   "whatMakesItDistinct": "Magazine style: high-contrast Didot with coral-pink (#fa9185) and taupe.",
+   "layoutNotes": "Editorial grid of real weddings, vendor directory, swiper carousels."
+  },
+  {
+   "name": "Here Comes The Guide",
+   "url": "https://www.herecomestheguide.com",
+   "source": "live",
+   "fonts": {
+    "display": "AwesomeSerif (regular/italic)",
+    "body": "Karla",
+    "other": [
+     "Brittania"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#a74165",
+    "#0a090a",
+    "#006263",
+    "#e5cccd",
+    "#f8f6f5"
+   ],
+   "whatMakesItDistinct": "Raspberry (#a74165) plus deep teal on blush - unusual non-pastel directory.",
+   "layoutNotes": "Venue/vendor directory with search, planning articles."
+  },
+  {
+   "name": "Junebug Weddings",
+   "url": "https://www.junebugweddings.com",
+   "source": "live",
+   "fonts": {
+    "display": "Playfair Display (Google)",
+    "body": "Josefin Sans (Google)",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#c99a0c",
+    "#161616",
+    "#f9f8f7",
+    "#e8e4dc",
+    "#7a746b"
+   ],
+   "whatMakesItDistinct": "Black/stone with ochre-gold #c99a0c links; shows the classic Playfair+geometric-sans formula.",
+   "layoutNotes": "Editorial real-wedding galleries, photographer/planner directory."
+  },
+  {
+   "name": "Brides",
+   "url": "https://www.brides.com",
+   "source": "live",
+   "fonts": {
+    "display": "Canela Regular (loaded)",
+    "body": "Lato / Lora",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#014ecb",
+    "#000000",
+    "#ffffff",
+    "#c7c7c7",
+    "#595959"
+   ],
+   "whatMakesItDistinct": "Magazine with Canela serif headlines and a surprisingly strong cobalt link blue; very information-dense.",
+   "layoutNotes": "Article grids by planning stage."
+  },
+  {
+   "name": "Appy Couple",
+   "url": "https://www.appycouple.com",
+   "source": "live",
+   "fonts": {
+    "display": "Bauer Bodoni BT",
+    "body": "Open Sans / Source Sans Pro",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#5c90d2",
+    "#d26a5c",
+    "#46c37b",
+    "#f3b760",
+    "#70b9eb"
+   ],
+   "whatMakesItDistinct": "Bootstrap multi-colour feature palette - a counter-example of template look.",
+   "layoutNotes": "Product pitch of website+app."
+  },
+  {
+   "name": "Wedding Chicks",
+   "url": "https://www.weddingchicks.com",
+   "source": "live",
+   "fonts": {
+    "display": "Playfair Display",
+    "body": "Arial / Helvetica",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#1f2b44",
+    "#6f8799",
+    "#a6d3f5",
+    "#99c5e6",
+    "#a8d7dd"
+   ],
+   "whatMakesItDistinct": "Dusty blue and navy rather than blush; Elementor build.",
+   "layoutNotes": "Blog/real weddings."
+  },
+  {
+   "name": "Mountain Weddings (DesignRush case, Meraki Digital)",
+   "url": "https://www.designrush.com/best-designs/websites/mountain-weddings-website-design",
+   "source": "other-gallery",
+   "fonts": {
+    "display": "unverified",
+    "body": "unverified",
+    "other": [],
+    "verified": false
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Luxury planner site built around cinematic photography.",
+   "layoutNotes": "Not analysed in detail."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "portfolio / real weddings",
+   "services & packages or price range",
+   "enquiry/contact form with date field",
+   "about the person/team",
+   "testimonials"
+  ],
+  "niceToHave": [
+   "venue capacities/availability",
+   "FAQ",
+   "blog/journal",
+   "press/features",
+   "preferred vendors",
+   "pricing guide download",
+   "instagram feed"
+  ],
+  "typicalOrder": [
+   "hero image + couple/venue name + enquire CTA",
+   "short intro",
+   "featured weddings",
+   "services",
+   "testimonials",
+   "journal",
+   "contact/enquiry"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "real-wedding-grid",
+   "name": "Real weddings editorial grid",
+   "description": "Masonry or uniform grid of cover photos labelled with couple names + location; click opens a story-style gallery.",
+   "seenOn": [
+    "Style Me Pretty",
+    "Junebug Weddings",
+    "Here Comes The Guide"
+   ]
+  },
+  {
+   "id": "toolset-nav",
+   "name": "Planning-toolset nav",
+   "description": "For platforms, the nav is the checklist: website, venues, vendors, registry, invites, guest list, budget, seating.",
+   "seenOn": [
+    "Zola",
+    "Joy (withjoy)"
+   ]
+  },
+  {
+   "id": "serif-over-product",
+   "name": "Serif headline over UI screenshots",
+   "description": "Large serif H1 with phone/desktop mockups of the couple-website templates below it.",
+   "seenOn": [
+    "Zola",
+    "Joy (withjoy)"
+   ]
+  },
+  {
+   "id": "card-as-image",
+   "name": "Product-as-image (invitation thumbnails)",
+   "description": "Stationery site uses card designs themselves as the imagery in grids with category chips.",
+   "seenOn": [
+    "Paperless Post"
+   ]
+  },
+  {
+   "id": "enquiry-with-date",
+   "name": "Enquiry form with date + venue + budget band",
+   "description": "Short form (names, date, location, guest count, how you found us); planner/photographer sites often make this the final section.",
+   "seenOn": [
+    "common practice - not extracted from a fetched page"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "New Spirit",
+    "body": "Circular",
+    "site": "Zola"
+   },
+   {
+    "display": "Austin News Headline",
+    "body": "Inter UI",
+    "site": "Joy"
+   },
+   {
+    "display": "Plantin",
+    "body": "Basis Grotesque",
+    "site": "Paperless Post"
+   },
+   {
+    "display": "Didot",
+    "body": "Brandon",
+    "site": "Style Me Pretty"
+   },
+   {
+    "display": "AwesomeSerif",
+    "body": "Karla",
+    "site": "Here Comes The Guide"
+   },
+   {
+    "display": "Playfair Display",
+    "body": "Josefin Sans",
+    "site": "Junebug Weddings"
+   },
+   {
+    "display": "Canela",
+    "body": "Lato",
+    "site": "Brides"
+   }
+  ],
+  "trends": [
+   "serif display + neutral/geometric sans body is universal (7 of 7 observed)",
+   "high-contrast Didone (Didot/Playfair) is the bridal cliche; newer sites choose warmer text serifs (Plantin, New Spirit, Canela)",
+   "script fonts only as a single accent word or signature",
+   "big scale contrast with tiny uppercase tracked labels"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Newsreader",
+    "body": "Figtree",
+    "source": "google",
+    "why": "Text-serif warmth like Plantin/New Spirit, avoiding Playfair.",
+    "personality": [
+     "romantic",
+     "editorial"
+    ]
+   },
+   {
+    "display": "Gloock",
+    "body": "Hanken Grotesk",
+    "source": "google",
+    "why": "High-contrast but sturdier display serif similar to Canela/Didot mood.",
+    "personality": [
+     "fashion",
+     "elevated"
+    ]
+   },
+   {
+    "display": "Boska",
+    "body": "Satoshi",
+    "source": "fontshare",
+    "why": "Expressive serif with modern body for contemporary couples.",
+    "personality": [
+     "modern",
+     "chic"
+    ]
+   },
+   {
+    "display": "Instrument Serif",
+    "body": "Instrument Sans",
+    "source": "google",
+    "why": "Minimal, magazine-like, great for photographer portfolios.",
+    "personality": [
+     "minimal",
+     "photographic"
+    ]
+   }
+  ],
+  "avoid": [
+   "Playfair Display + Josefin Sans (seen on a major directory; overused)",
+   "Great Vibes / Dancing Script / Pacifico for headings",
+   "all-caps Cinzel",
+   "Cormorant Garamond + Manrope (AI default)"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Zola",
+    "colors": [
+     "#0e0e0e",
+     "#005759",
+     "#f3f3f3",
+     "#b7b7b7"
+    ],
+    "mood": "modern, product-led"
+   },
+   {
+    "site": "Here Comes The Guide",
+    "colors": [
+     "#a74165",
+     "#006263",
+     "#e5cccd",
+     "#f8f6f5"
+    ],
+    "mood": "berry and teal, distinctive"
+   },
+   {
+    "site": "Style Me Pretty",
+    "colors": [
+     "#fa9185",
+     "#b5a191",
+     "#8b7355"
+    ],
+    "mood": "classic blush-coral"
+   },
+   {
+    "site": "Junebug Weddings",
+    "colors": [
+     "#c99a0c",
+     "#161616",
+     "#e8e4dc"
+    ],
+    "mood": "black and champagne"
+   },
+   {
+    "site": "Wedding Chicks",
+    "colors": [
+     "#1f2b44",
+     "#6f8799",
+     "#a6d3f5"
+    ],
+    "mood": "dusty blue"
+   }
+  ],
+  "principles": [
+   "Keep UI neutral (ivory/stone/black) so wedding photography supplies the colour",
+   "One non-pastel accent (teal, berry, ochre) to avoid 'all blush'",
+   "Warm ivory (#f8f6f5/#e8e4dc) beats stark white",
+   "Let couple-chosen palettes theme only the couple website, not the vendor site"
+  ],
+  "avoid": [
+   "blush + gold + sage trifecta",
+   "glitter/foil textures",
+   "pastel gradients"
+  ]
+ },
+ "imagery": [
+  "Candid, film-like documentary frames over posed stock",
+  "Detail shots (stationery, florals, hands) between portraits",
+  "Couple names + location as captions",
+  "Vertical crops for gallery grids",
+  "Illustration/watercolour only for stationery brands"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "slow fade slideshow hero",
+   "scroll-reveal for gallery rows",
+   "hover caption on real-wedding card",
+   "awwwards-style wedding sites go expressive with horizontal scroll"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "warm, personal, first-person (planners/photographers)",
+   "helpful checklist tone (platforms)"
+  ],
+  "patterns": [
+   "lead with an outcome for the couple ('how it will feel'), not services",
+   "couple names as titles of case stories",
+   "CTA 'Check availability' or 'Say hello' over 'Contact us'"
+  ],
+  "avoid": [
+   "'your special day'",
+   "'dream wedding' x5",
+   "'every love story is unique'"
+  ]
+ },
+ "components": [
+  "real-wedding card (names, venue, date)",
+  "enquiry form with wedding date and guest count",
+  "RSVP form with meal selection",
+  "countdown",
+  "schedule/timeline",
+  "registry link strip",
+  "accommodation/travel info block",
+  "invitation card thumbnails with customise preview",
+  "venue capacity & pricing table",
+  "before/after testimonials with photos"
+ ],
+ "cliches": [
+  "script heading on blurred couple stock photo",
+  "gold ampersand and floral line-art corners",
+  "heart icons and 'Save the date' banner",
+  "carousel of unnamed testimonials",
+  "sage-green/blush swatches as decoration"
+ ],
+ "conversion": [
+  "Date-first enquiry: ask the wedding date up front",
+  "Visible price range or starting-at figure filters bad-fit leads",
+  "Real-wedding stories at similar venue/budget as proof",
+  "Free tool hook for platforms (free website, guest list)",
+  "Fast reply promise on form"
+ ],
+ "sources": [
+  "https://www.zola.com",
+  "https://withjoy.com",
+  "https://www.paperlesspost.com",
+  "https://www.stylemepretty.com",
+  "https://www.herecomestheguide.com",
+  "https://www.junebugweddings.com",
+  "https://www.brides.com",
+  "https://www.appycouple.com",
+  "https://www.weddingchicks.com",
+  "https://www.designrush.com/best-designs/websites/mountain-weddings-website-design",
+  "https://www.awwwards.com/inspiration/desktop-wedding-magazine"
+ ]
+}

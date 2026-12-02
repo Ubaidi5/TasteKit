@@ -1,0 +1,523 @@
+{
+ "id": "restaurant",
+ "name": "Restaurant / bar / bakery / food brand",
+ "aliases": [
+  "restaurant",
+  "bar",
+  "bakery",
+  "bistro",
+  "food brand",
+  "cpg food",
+  "fine dining",
+  "food truck",
+  "pizzeria",
+  "pizza",
+  "burger",
+  "catering",
+  "cloud kitchen",
+  "dessert",
+  "ice cream",
+  "eatery",
+  "diner",
+  "steakhouse",
+  "sushi",
+  "bbq",
+  "karahi",
+  "biryani",
+  "patisserie",
+  "food delivery",
+  "home chef",
+  "tiffin"
+ ],
+ "audienceExpectations": "Diners decide in seconds: where, when, what does it cost, can I book. Restaurant sites win on menu + reservation + atmosphere; food/CPG brands win on personality and a shop/store-locator. Fine dining sites are minimal and withhold information on purpose.",
+ "references": [
+  {
+   "name": "Dishoom",
+   "url": "https://www.dishoom.com",
+   "source": "live",
+   "fonts": {
+    "display": "Cheltenham (cheltenhamBT, serif)",
+    "body": "Gill Sans Nova",
+    "other": [
+     "Hepta Slab",
+     "Antique Olive",
+     "custom 'dishoomBattersea' face"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#353839",
+    "#f0ece0",
+    "#c4bfaf",
+    "#fae3af",
+    "#e1a894",
+    "#b93c34"
+   ],
+   "whatMakesItDistinct": "Heritage Bombay-café typography (Cheltenham serif + Gill Sans) with a custom face per location, warm cream paper, brick red accent; heavy story copy.",
+   "layoutNotes": "Hero quote -> locations nav (every venue named in header) -> 'Book a table' -> menus -> store -> recipes/stories -> awards."
+  },
+  {
+   "name": "sweetgreen",
+   "url": "https://www.sweetgreen.com",
+   "source": "live",
+   "fonts": {
+    "display": "Grenette (serif) and SweetSans",
+    "body": "SweetSansText",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#0e150e",
+    "#00473c",
+    "#f4f3e7",
+    "#d8e5d6",
+    "#2d6b52",
+    "#e6ff55"
+   ],
+   "whatMakesItDistinct": "Deep forest green + cream with one electric lime (#e6ff55) highlight; custom sans plus a literary serif for large words.",
+   "layoutNotes": "Menu items as the hero (bowl name rows), 'for work' B2B section, kitchen story, newsletter. Nav: Menu, Mission, Fundraising, Catering, Locations, Order."
+  },
+  {
+   "name": "Oatly",
+   "url": "https://oatly.com",
+   "source": "live",
+   "fonts": {
+    "display": "Girdo Black Pro / Girdo Rounded Pro (Impact fallback)",
+    "body": "Margo Pro Regular",
+    "other": [
+     "Bjorn Serif Pro",
+     "GT Alpina",
+     "Courier Prime"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#98c5d3",
+    "#f40000",
+    "#e43e39",
+    "#fdcf85",
+    "#f8c8d8",
+    "#24356a",
+    "#a67eb1"
+   ],
+   "whatMakesItDistinct": "Anti-polish: huge hand-lettered type, crude layout, bright flat colour blocks; voice is the design.",
+   "layoutNotes": "Minimal H1 ('the Original Oat Drink Company'), editorial report, product tiles in saturated blocks."
+  },
+  {
+   "name": "Chipotle",
+   "url": "https://www.chipotle.com",
+   "source": "live",
+   "fonts": {
+    "display": "Trade Gothic LT Bold / Extended",
+    "body": "Nunito",
+    "other": [
+     "Gotham"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#451400",
+    "#786259",
+    "#d4cbc7",
+    "#a76721",
+    "#d0021b",
+    "#ad2118"
+   ],
+   "whatMakesItDistinct": "Warm chocolate-brown (#451400) instead of black for text and surfaces - ordering UI feels food-coloured.",
+   "layoutNotes": "Order-app-led: start order CTA, offers, rewards."
+  },
+  {
+   "name": "The Fat Duck",
+   "url": "https://www.thefatduck.co.uk",
+   "source": "live",
+   "fonts": {
+    "display": "Cormorant Garamond (Google Fonts link)",
+    "body": "Cormorant Garamond",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#001142",
+    "#212529",
+    "#6c757d",
+    "#9b9b9b"
+   ],
+   "whatMakesItDistinct": "Fine-dining restraint with deep navy accent. NOTE: Cormorant is exactly the AI-default serif - useful as evidence of cliche, not a model.",
+   "layoutNotes": "Booking-first; little content; mood video/photography."
+  },
+  {
+   "name": "Tartine Bakery",
+   "url": "https://tartinebakery.com",
+   "source": "live",
+   "fonts": {
+    "display": "PitchSans",
+    "body": "PitchSans / Bootstrap system sans",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#212529",
+    "#f8f9fa"
+   ],
+   "whatMakesItDistinct": "Uses PitchSans (a typewriter-ish sans) for a bakery - restrained, workmanlike. Bootstrap default colours are present in CSS but mostly unused.",
+   "layoutNotes": "Locations, menu, order; very text-light."
+  },
+  {
+   "name": "L'artisan Bakery",
+   "url": "https://www.lartisanbakery.com",
+   "source": "live",
+   "fonts": {
+    "display": "Italiana (thin display serif, one use)",
+    "body": "Roboto",
+    "other": [
+     "Montserrat"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#eae3d6",
+    "#000000",
+    "#ffffff"
+   ],
+   "whatMakesItDistinct": "Small independent bakery on a site builder; shows the generic baseline (Roboto/Montserrat) most small restaurants ship.",
+   "layoutNotes": "Standard builder template."
+  },
+  {
+   "name": "McCain Foods",
+   "url": "https://www.mccain.com",
+   "source": "live",
+   "fonts": {
+    "display": "Red Hat Display (Google Fonts)",
+    "body": "Open Sans / Montserrat loaded",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#128993"
+   ],
+   "whatMakesItDistinct": "Corporate food site - useful as a counter-example of bland global CPG.",
+   "layoutNotes": "Corporate nav and news."
+  },
+  {
+   "name": "Noma",
+   "url": "https://noma.dk",
+   "source": "live",
+   "fonts": {
+    "display": "not extractable (inherit)",
+    "body": "inherit",
+    "other": [],
+    "verified": false
+   },
+   "palette": [
+    "#313131",
+    "#32373c"
+   ],
+   "whatMakesItDistinct": "WordPress, text-minimal fine-dining presence.",
+   "layoutNotes": "Not analysed."
+  },
+  {
+   "name": "Shake Shack",
+   "url": "https://www.shakeshack.com",
+   "source": "live",
+   "fonts": {
+    "display": "not extractable",
+    "body": "not extractable",
+    "other": [],
+    "verified": false
+   },
+   "palette": [
+    "#418613"
+   ],
+   "whatMakesItDistinct": "Order-first site; green brand accent #418613.",
+   "layoutNotes": "Not analysed."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "menu (HTML text, not PDF)",
+   "reservation/order CTA",
+   "address, hours, phone, map",
+   "dietary/allergen info"
+  ],
+  "niceToHave": [
+   "private dining/events",
+   "gift cards",
+   "story",
+   "press/awards",
+   "newsletter",
+   "shop/merch",
+   "recipes",
+   "multiple-location chooser"
+  ],
+  "typicalOrder": [
+   "hero (food or room + Book/Order CTA)",
+   "short brand story",
+   "menu highlights",
+   "locations/hours",
+   "events/private hire",
+   "press",
+   "newsletter + footer"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "location-in-header",
+   "name": "Locations as primary nav",
+   "description": "Multi-venue groups list each venue as direct header links (Dishoom lists every London venue) so the first click is 'which one'.",
+   "seenOn": [
+    "Dishoom"
+   ]
+  },
+  {
+   "id": "menu-as-hero",
+   "name": "Menu items as hero content",
+   "description": "Instead of a lifestyle photo, hero shows the actual dishes as large rows/cards with names and prices; CTA 'Order'.",
+   "seenOn": [
+    "sweetgreen",
+    "Chipotle"
+   ]
+  },
+  {
+   "id": "voice-first-blocks",
+   "name": "Flat colour blocks + big type",
+   "description": "Full-width saturated panels with oversized display type and minimal photography; the brand voice is the image.",
+   "seenOn": [
+    "Oatly"
+   ]
+  },
+  {
+   "id": "booking-first-minimal",
+   "name": "Booking-first minimal",
+   "description": "Almost no scroll: logo, mood image/video, Reserve link, a couple of text links.",
+   "seenOn": [
+    "The Fat Duck",
+    "Noma"
+   ]
+  },
+  {
+   "id": "palette-from-food",
+   "name": "Food-derived palette",
+   "description": "Text and surfaces tinted from ingredients (chocolate brown, forest green, cream) rather than black/white.",
+   "seenOn": [
+    "Chipotle",
+    "sweetgreen",
+    "Dishoom"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Cheltenham",
+    "body": "Gill Sans Nova",
+    "site": "Dishoom"
+   },
+   {
+    "display": "Grenette / SweetSans",
+    "body": "SweetSansText",
+    "site": "sweetgreen"
+   },
+   {
+    "display": "Girdo Black Pro",
+    "body": "Margo Pro",
+    "site": "Oatly"
+   },
+   {
+    "display": "Trade Gothic LT",
+    "body": "Nunito",
+    "site": "Chipotle"
+   },
+   {
+    "display": "Cormorant Garamond",
+    "body": "Cormorant Garamond",
+    "site": "The Fat Duck"
+   },
+   {
+    "display": "PitchSans",
+    "body": "PitchSans",
+    "site": "Tartine Bakery"
+   }
+  ],
+  "trends": [
+   "bespoke or licensed typefaces per brand are the norm among successful brands",
+   "heritage serif (Cheltenham-style) + humanist sans for story-led restaurants",
+   "heavy, quirky display for food brands with attitude",
+   "serif+sans pair where the serif is used for single big words"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Young Serif",
+    "body": "Figtree",
+    "source": "google",
+    "why": "Chunky old-style serif near Cheltenham warmth with a friendly humanist sans.",
+    "personality": [
+     "heritage",
+     "warm",
+     "convivial"
+    ]
+   },
+   {
+    "display": "Gambetta",
+    "body": "Switzer",
+    "source": "fontshare",
+    "why": "Characterful serif with neutral sans for upscale casual.",
+    "personality": [
+     "editorial",
+     "modern"
+    ]
+   },
+   {
+    "display": "Bricolage Grotesque",
+    "body": "DM Sans",
+    "source": "google",
+    "why": "Quirky expressive grotesk for brands with attitude (Oatly-like energy).",
+    "personality": [
+     "playful",
+     "bold"
+    ]
+   },
+   {
+    "display": "Instrument Serif",
+    "body": "Instrument Sans",
+    "source": "google",
+    "why": "Fine-dining restraint without Cormorant clichés.",
+    "personality": [
+     "refined",
+     "minimal"
+    ]
+   }
+  ],
+  "avoid": [
+   "Cormorant Garamond/Playfair Display for every restaurant (fine-dining cliche, and what The Fat Duck already uses)",
+   "script fonts for menu text",
+   "Roboto/Montserrat defaults on a hospitality brand"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Dishoom",
+    "colors": [
+     "#353839",
+     "#f0ece0",
+     "#fae3af",
+     "#e1a894",
+     "#b93c34"
+    ],
+    "mood": "vintage café, warm"
+   },
+   {
+    "site": "sweetgreen",
+    "colors": [
+     "#0e150e",
+     "#00473c",
+     "#f4f3e7",
+     "#d8e5d6",
+     "#e6ff55"
+    ],
+    "mood": "fresh, modern, one neon accent"
+   },
+   {
+    "site": "Oatly",
+    "colors": [
+     "#98c5d3",
+     "#f40000",
+     "#fdcf85",
+     "#f8c8d8",
+     "#24356a"
+    ],
+    "mood": "loud, irreverent"
+   },
+   {
+    "site": "Chipotle",
+    "colors": [
+     "#451400",
+     "#d4cbc7",
+     "#a76721",
+     "#d0021b"
+    ],
+    "mood": "earthy, appetite-driven"
+   }
+  ],
+  "principles": [
+   "Use warm cream (#f0ece0/#f4f3e7) not white as the canvas",
+   "Tint dark text with the brand hue (green-black #0e150e, chocolate #451400)",
+   "Reserve one saturated accent for CTAs",
+   "Appetite colours: reds, ochres, deep greens; avoid cold blue for food"
+  ],
+  "avoid": [
+   "black + gold luxury default",
+   "pastel gradient blobs",
+   "pure #000 on pure #fff"
+  ]
+ },
+ "imagery": [
+  "Real food photographed at table height in natural light with imperfect plating",
+  "Staff/hands/process over empty dining rooms",
+  "Per-location interior shots",
+  "Illustration or custom lettering for personality brands (Oatly)",
+  "Avoid stock flat-lays"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "image crossfades in hero",
+   "sticky Book/Order button",
+   "menu category scroll-spy",
+   "restrained hover on dish cards"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "storytelling/heritage (dishoom)",
+   "deadpan irreverent (oatly)",
+   "plain-spoken (sweetgreen)"
+  ],
+  "patterns": [
+   "lead with place/people origin story in first-person plural",
+   "dish names carry the copy; descriptions are one line",
+   "action CTAs: Book a table / Order"
+  ],
+  "avoid": [
+   "'Farm-to-table experience'",
+   "'culinary journey'",
+   "'where flavour meets passion'"
+  ]
+ },
+ "components": [
+  "menu with category tabs and dotted leaders/prices",
+  "dietary tag chips (V, VG, GF)",
+  "reservation widget (date/party/time) embedded in hero",
+  "location selector with hours",
+  "order/delivery toggle",
+  "gift card block",
+  "private-dining enquiry form",
+  "allergen modal"
+ ],
+ "cliches": [
+  "PDF menu link",
+  "stock image of a chef's hands over a rustic board",
+  "centered 'Welcome to' hero with Cormorant",
+  "three feature cards 'Fresh / Local / Seasonal'",
+  "dark overlay on hero image with white thin serif"
+ ],
+ "conversion": [
+  "Reservation or Order CTA persistent in header",
+  "Open-now/hours visible without scrolling",
+  "HTML menu indexed by Google",
+  "Location-first routing for groups",
+  "gift cards and private dining enquiry as secondary conversions"
+ ],
+ "sources": [
+  "https://www.dishoom.com",
+  "https://www.sweetgreen.com",
+  "https://oatly.com",
+  "https://www.chipotle.com",
+  "https://www.thefatduck.co.uk",
+  "https://tartinebakery.com",
+  "https://www.lartisanbakery.com",
+  "https://www.mccain.com",
+  "https://noma.dk",
+  "https://www.shakeshack.com"
+ ]
+}

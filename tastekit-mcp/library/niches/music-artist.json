@@ -1,0 +1,833 @@
+{
+ "id": "music-artist",
+ "name": "Musician / band / label / DJ",
+ "aliases": [
+  "musician",
+  "band",
+  "singer",
+  "dj",
+  "producer",
+  "record label",
+  "artist site",
+  "festival",
+  "music collective",
+  "rapper",
+  "music",
+  "podcast",
+  "artist",
+  "album",
+  "qawwali"
+ ],
+ "audienceExpectations": "Fans arrive to hear the new release, see tour dates and buy tickets or merch; sign-up for the mailing list is the owned-audience goal. Press and bookers look for bio, press kit and contact. The site must put the current release or tour at the top, work great on phones and sound/feel like the artist's current era.",
+ "references": [
+  {
+   "name": "Bonobo",
+   "url": "https://www.bonobomusic.com",
+   "source": "live",
+   "fonts": {
+    "display": "Neue Haas Unica",
+    "body": "Neue Haas Unica",
+    "other": [
+     "Inter (fallback)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#0a0a0a",
+    "#12100e",
+    "#050505",
+    "#313131",
+    "#e5e7eb"
+   ],
+   "whatMakesItDistinct": "Near-black album-era theme with a single neo-grotesque family; WordPress/WooCommerce-style site where the nav has a persistent 'Buy & Stream The Album' CTA.",
+   "layoutNotes": "Nav: Store, Merch, Tour, Music, Watch, About + CTA. Home: album title hero, Shop grid of vinyl/colour vinyl/CD variants."
+  },
+  {
+   "name": "Arctic Monkeys",
+   "url": "https://www.arcticmonkeys.com",
+   "source": "live",
+   "fonts": {
+    "display": "SuffolkPunch (custom)",
+    "body": "Helvetica Neue LT Std / Inter",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#ffffff",
+    "#333333",
+    "#222222",
+    "#919175",
+    "#ff0000"
+   ],
+   "whatMakesItDistinct": "Merch-store-as-homepage in black/white, custom handwritten-feel heading face (SuffolkPunch); Barba page transitions; sections: Newsletter, Live, Videos, Store.",
+   "layoutNotes": "Nav: Newsletter, Live, Videos, Store. Home: products first, Videos row, search."
+  },
+  {
+   "name": "Tame Impala",
+   "url": "https://www.tameimpala.com",
+   "source": "live",
+   "fonts": {
+    "display": "Helvetica Neue LT Pro (Black)",
+    "body": "Helvetica Neue LT Pro",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#ffffff",
+    "#f19d4f",
+    "#808080",
+    "#f2f2f2"
+   ],
+   "whatMakesItDistinct": "28 KB homepage: the band name is split on two lines ('Tame' / 'Impala') as the hero, tour name 'Deadbeat Tour' and a sign-up form; 4-link nav (Shop, Tour, Sign Up, Music); Barba transitions; single orange #f19d4f accent.",
+   "layoutNotes": "Hero wordmark -> tour block -> sign-up."
+  },
+  {
+   "name": "Big Thief",
+   "url": "https://www.bigthief.net",
+   "source": "live",
+   "fonts": {
+    "display": "Unbounded",
+    "body": "Space Grotesk",
+    "other": [
+     "suisse"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#272727",
+    "#3e3e3e",
+    "#fafafa",
+    "#f6f6f6",
+    "#f0523d",
+    "#0053a5"
+   ],
+   "whatMakesItDistinct": "Squarespace site using free Google display (Unbounded) + Space Grotesk; extensive nav that reflects a live-archive culture: Music, Tour Dates, Big Thief Live Archive, Videos, Songwriting Workshops, Contact, Store, Mailing List.",
+   "layoutNotes": "Utility-first navigation; mailing list as a nav item."
+  },
+  {
+   "name": "Kaytranada",
+   "url": "https://www.kaytranada.com",
+   "source": "live",
+   "fonts": {
+    "display": "Helvetica Neue 75 Roman (Bold)",
+    "body": "Helvetica Neue 55 Roman",
+    "other": [
+     "Cambria (serif accent)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#8d3229",
+    "#822c24",
+    "#e9e9e9",
+    "#969696",
+    "#04a4cc",
+    "#c1a459"
+   ],
+   "whatMakesItDistinct": "24 KB page dominated by a single oxblood #8d3229 (16 uses) as the era colour; headline uses album title, 'Thank you' message, then Tour Dates and Connect.",
+   "layoutNotes": "Nav: Shop, Tour Dates, Music, Connect. Album-title hero -> thank you -> tour dates -> connect."
+  },
+  {
+   "name": "Sampha",
+   "url": "https://www.sampha.com",
+   "source": "live",
+   "fonts": {
+    "display": "Squarespace theme font vars (heading-font)",
+    "body": "Squarespace body-font var",
+    "other": [],
+    "verified": false
+   },
+   "palette": [
+    "#272727",
+    "#3e3e3e",
+    "#f6f6f6",
+    "#f0523d",
+    "#e4e4e4"
+   ],
+   "whatMakesItDistinct": "Squarespace; nav: Music, Tour, Videos, Store, Sign Up, Socials; coral #f0523d accent. Exact font names not exposed in fetched CSS.",
+   "layoutNotes": "Utility nav; sign-up in menu."
+  },
+  {
+   "name": "Ninja Tune",
+   "url": "https://ninjatune.net",
+   "source": "live",
+   "fonts": {
+    "display": "Franklin Gothic (franklingothicbold/regular)",
+    "body": "Libre Franklin (Google)",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#ffffff",
+    "#f5f5f5"
+   ],
+   "whatMakesItDistinct": "Label site mixing music and merch (toggle Music / Merch), Franklin Gothic bold with Libre Franklin as the free web version; Flickity carousel and Three.js for playlist visuals.",
+   "layoutNotes": "Nav: Artists, Releases, Shop, Events, Login/Register, SALE banner. Playlist player overlay."
+  },
+  {
+   "name": "Sub Pop Records",
+   "url": "https://www.subpop.com",
+   "source": "live",
+   "fonts": {
+    "display": "adobe-caslon-pro",
+    "body": "arno-pro",
+    "other": [
+     "Georgia fallback"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#ffffff",
+    "#000000",
+    "#f15a29",
+    "#d43e0e",
+    "#cccccc",
+    "#888888",
+    "#f1f2f2"
+   ],
+   "whatMakesItDistinct": "Label homepage as a news feed: serif headlines (Caslon/Arno) with flame orange #f15a29. Headlines like 'artist: announcement' with dense news items; store link split UK/EU.",
+   "layoutNotes": "Nav: Artists, Releases, Tours, News, About, Store, UK/EU Store, Singles Club, Discography, search."
+  },
+  {
+   "name": "Resident Advisor (RA)",
+   "url": "https://ra.co",
+   "source": "live",
+   "fonts": {
+    "display": "Alternate Gothic Pro Cyrillic",
+    "body": "Helvetica",
+    "other": [
+     "Roboto Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#ff4848",
+    "#f2f2f2",
+    "#151515",
+    "#333333",
+    "#666666",
+    "#6b96c2"
+   ],
+   "whatMakesItDistinct": "Condensed Alternate Gothic headlines + Roboto Mono labels and one coral-red #ff4848; city/region-aware events; clear content types: Events, Festivals, Music, Podcast, Reviews, Mix of the day, Playlists.",
+   "layoutNotes": "Home: Latest News, Popular News, Features, events by city."
+  },
+  {
+   "name": "Boiler Room",
+   "url": "https://www.boilerroom.tv",
+   "source": "live",
+   "fonts": {
+    "display": "Druk (var --font-druk)",
+    "body": "Univers",
+    "other": [
+     "Archivo",
+     "Gasworks",
+     "FourThree",
+     "Workbench"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#e6ff13",
+    "#171717",
+    "#0a0a0a",
+    "#ffffff",
+    "#808080",
+    "#e5e5e5"
+   ],
+   "whatMakesItDistinct": "Acid yellow #e6ff13 on near-black, six typefaces; section tabs Events, Video, Audio, Shop, Editorial; huge placeholder-style type rows.",
+   "layoutNotes": "Home: Upcoming, Shop, Cities."
+  },
+  {
+   "name": "Daddy Yankee",
+   "url": "https://daddyyankee.com",
+   "source": "awwwards",
+   "fonts": {
+    "display": "ABC Diatype Compressed",
+    "body": "Inter Tight",
+    "other": [
+     "Ayer"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#fafafa",
+    "#c8c8c8",
+    "#ffdede"
+   ],
+   "whatMakesItDistinct": "Awwwards Site of the Day (1 Dec 2026) and Developer Award. Chaptered career story: nav lists '1. Foundations, 2. Globalization, 3. Crystallization'; headline words stacked ('THE / RISE', 'THE / NEXT / ERA'); EN/ES switch; Lenis scroll; Webflow.",
+   "layoutNotes": "Nav: Store, Stay Tuned, EN/ES, Menu with chapters, Listen, Store, About, Sign Up. Narrative scroll with year markers (2002)."
+  },
+  {
+   "name": "David Catá",
+   "url": "https://davidcata.com/en/musica/",
+   "source": "awwwards",
+   "fonts": {
+    "display": "Fraunces",
+    "body": "Karla",
+    "other": [
+     "Caveat (handwritten accents)"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#1b1511",
+    "#171512",
+    "#f2eee7",
+    "#ede7de",
+    "#9a5f1c",
+    "#1f3a78",
+    "#8e1f1a",
+    "#1db954"
+   ],
+   "whatMakesItDistinct": "Musician-artist site entirely in free Google fonts (Fraunces + Karla + Caveat); warm dark brown #1b1511 / cream #f2eee7 with brass #9a5f1c; Spotify green only for streaming link. Release page with 'Three ways to experience it', 'Two albums. One memory.', 'Take both home' bundle CTA.",
+   "layoutNotes": "Nav: In cinemas, Albums, Listen, Concerts, Film. Secondary: Explore, Work, Music, Film music, Shop, Commissions, Murals, Exhibitions, Workshops, Press, About, Notebook, Contact. Release sections: hero, listening options, album story, bundle, press, contact, newsletter. Three.js used."
+  },
+  {
+   "name": "BLR Music (Leon Bolier)",
+   "url": "https://www.blrmusic.com",
+   "source": "awwwards",
+   "fonts": {
+    "display": "Space Grotesk",
+    "body": "Space Mono",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#1a1a1a",
+    "#ee684c",
+    "#ffffff",
+    "#bababa",
+    "#f2f2f2"
+   ],
+   "whatMakesItDistinct": "DJ/producer site fully in free Google Fonts; dark #1a1a1a with coral #ee684c; uppercase manifesto H1; Barba transitions.",
+   "layoutNotes": "Nav: Home, Music, Tour, Bio, Contact. Sections: manifesto hero, Latest drops, Live on stage, BLR Lifestyle."
+  },
+  {
+   "name": "Paaspop",
+   "url": "https://www.paaspop.nl",
+   "source": "awwwards",
+   "fonts": {
+    "display": "Recoleta",
+    "body": "Onest",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#15052d",
+    "#240744",
+    "#100026",
+    "#ffb82e",
+    "#7e10ff",
+    "#380083"
+   ],
+   "whatMakesItDistinct": "Honorable Mention. Festival site (50 years) with midnight-purple #15052d + amber #ffb82e and day/night glow tokens; soft serif Recoleta display.",
+   "layoutNotes": "Webflow; countdown/date-first (26-28 March 2027)."
+  },
+  {
+   "name": "Mood Funk Records",
+   "url": "https://moodfunkrecords.ideology.digital",
+   "source": "awwwards",
+   "fonts": {
+    "display": "Space Grotesk",
+    "body": "Barlow (Google)",
+    "other": [
+     "GoodBrush",
+     "Orbitron",
+     "ATOMICMARKER",
+     "Segmenta Key"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#2c2c2c",
+    "#1d1d1d",
+    "#b3b2ae",
+    "#e9e9e6",
+    "#cecdca"
+   ],
+   "whatMakesItDistinct": "Label site on warm greys (--mf-bg #2c2c2c / --mf-ink #b3b2ae) with expressive display fonts (brush, techno) in an otherwise muted palette.",
+   "layoutNotes": "WordPress, 8 CSS files."
+  },
+  {
+   "name": "Billie Eilish (store)",
+   "url": "https://www.billieeilish.com",
+   "source": "live",
+   "fonts": {
+    "display": "helvetica-neue-lt-ext",
+    "body": "pp-neue-montreal",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#000000",
+    "#ffffff",
+    "#b60000",
+    "#dedddb",
+    "#005d29"
+   ],
+   "whatMakesItDistinct": "Fetched page is the artist's store (title 'Store - Billie Eilish | Store'): black bg, white text, blood-red #B60000 secondary token. Extended Helvetica with PP Neue Montreal.",
+   "layoutNotes": "Shop-first for superstar-level artists."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "latest release (stream/buy links)",
+   "tour dates / events with ticket links",
+   "mailing-list signup",
+   "merch/store link",
+   "about/bio",
+   "contact/booking"
+  ],
+  "niceToHave": [
+   "videos",
+   "press kit / press quotes",
+   "discography",
+   "live archive",
+   "photos",
+   "lyrics/notes",
+   "newsletter archive",
+   "fan club",
+   "language switch",
+   "cart/shop",
+   "podcast / mixes"
+  ],
+  "typicalOrder": [
+   "nav (Music, Tour, Store, Watch, About, Sign up)",
+   "hero for current era (title/art/video + primary CTA)",
+   "tour dates list",
+   "music/discography",
+   "video",
+   "store teaser",
+   "newsletter signup",
+   "footer socials"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "era-hero-with-cta",
+   "name": "Release-era hero with one primary CTA",
+   "description": "First viewport = album artwork or key visual + title in the artist's display face + one primary CTA ('Buy & Stream') pinned in the nav as well. Theme colours of the whole site follow the artwork (e.g. oxblood, orange).",
+   "seenOn": [
+    "Bonobo",
+    "Kaytranada",
+    "Tame Impala"
+   ]
+  },
+  {
+   "id": "stacked-wordmark-hero",
+   "name": "Stacked wordmark / title hero",
+   "description": "Artist or tour name split across lines (TAME / IMPALA; THE / RISE) in a single heavy face at 14-20vw, filling the first screen; supporting line with tour or release in small caps.",
+   "seenOn": [
+    "Tame Impala",
+    "Daddy Yankee"
+   ]
+  },
+  {
+   "id": "tour-date-table",
+   "name": "Tour dates as a ruled table",
+   "description": "Rows: date (mono/tabular) | city | venue | status/ticket button. Sorted ascending, sold-out and cancelled states shown as text not hidden. Past shows collapsed behind a toggle.",
+   "seenOn": [
+    "Kaytranada",
+    "Tame Impala",
+    "Big Thief",
+    "Sampha"
+   ]
+  },
+  {
+   "id": "chaptered-narrative-scroll",
+   "name": "Chaptered career/narrative scroll",
+   "description": "Menu lists numbered chapters (1. Foundations, 2. Globalization...) that jump to full-viewport story sections with year markers; for legacy artists or anniversary projects.",
+   "seenOn": [
+    "Daddy Yankee"
+   ]
+  },
+  {
+   "id": "release-landing-page",
+   "name": "Release landing page with ways-to-experience and bundle",
+   "description": "Per-release page: hero, 'ways to listen' (stream / vinyl / concert / film), album story, bundle CTA ('Take both home'), press quotes, newsletter.",
+   "seenOn": [
+    "David Catá"
+   ]
+  },
+  {
+   "id": "store-first-home",
+   "name": "Store-first home",
+   "description": "Home grid is products (tees, hoodies, vinyl variants), with Newsletter / Live / Videos in a short nav; for artists whose merch is the main revenue.",
+   "seenOn": [
+    "Arctic Monkeys",
+    "Billie Eilish (store)",
+    "Bonobo"
+   ]
+  },
+  {
+   "id": "label-news-feed",
+   "name": "Label home as a dense news feed",
+   "description": "Serif headline rows (artist: announcement) with date, tiny thumbnails, tour/release modules in sidebars; Artists A-Z and Releases in nav.",
+   "seenOn": [
+    "Sub Pop Records",
+    "Ninja Tune"
+   ]
+  },
+  {
+   "id": "events-by-city",
+   "name": "Location-aware events listing",
+   "description": "Events grouped by user city/region with date badges; editorial rows (News, Features, Reviews, Podcast) below.",
+   "seenOn": [
+    "Resident Advisor (RA)",
+    "Boiler Room"
+   ]
+  },
+  {
+   "id": "utility-nav-with-signup",
+   "name": "Utility nav including mailing list",
+   "description": "Nav items are verbs/destinations: Music, Tour Dates, Videos, Store, Mailing List; sign-up is a nav item, not buried.",
+   "seenOn": [
+    "Big Thief",
+    "Sampha",
+    "Tame Impala"
+   ]
+  },
+  {
+   "id": "page-transitions-3d-gimmicks",
+   "name": "Page transitions and 3D playlist visuals (optional)",
+   "description": "Barba.js page transitions and Three.js visuals tied to audio. Atmospheric but must never block the stream/ticket links.",
+   "seenOn": [
+    "Arctic Monkeys",
+    "Tame Impala",
+    "BLR Music",
+    "Ninja Tune"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Neue Haas Unica",
+    "body": "Neue Haas Unica",
+    "site": "Bonobo"
+   },
+   {
+    "display": "SuffolkPunch",
+    "body": "Helvetica Neue LT Std",
+    "site": "Arctic Monkeys"
+   },
+   {
+    "display": "Helvetica Neue LT Pro Black",
+    "body": "Helvetica Neue LT Pro",
+    "site": "Tame Impala"
+   },
+   {
+    "display": "Unbounded",
+    "body": "Space Grotesk",
+    "site": "Big Thief"
+   },
+   {
+    "display": "Helvetica Neue 75",
+    "body": "Helvetica Neue 55",
+    "site": "Kaytranada"
+   },
+   {
+    "display": "Franklin Gothic",
+    "body": "Libre Franklin",
+    "site": "Ninja Tune"
+   },
+   {
+    "display": "Adobe Caslon Pro",
+    "body": "Arno Pro",
+    "site": "Sub Pop"
+   },
+   {
+    "display": "Alternate Gothic",
+    "body": "Helvetica + Roboto Mono",
+    "site": "Resident Advisor"
+   },
+   {
+    "display": "Druk",
+    "body": "Univers",
+    "site": "Boiler Room"
+   },
+   {
+    "display": "ABC Diatype Compressed",
+    "body": "Inter Tight",
+    "site": "Daddy Yankee"
+   },
+   {
+    "display": "Fraunces",
+    "body": "Karla",
+    "site": "David Catá"
+   },
+   {
+    "display": "Space Grotesk",
+    "body": "Space Mono",
+    "site": "BLR Music"
+   },
+   {
+    "display": "Recoleta",
+    "body": "Onest",
+    "site": "Paaspop"
+   }
+  ],
+  "trends": [
+   "Helvetica Neue / Neue Haas family is the default for big-name artists - the artwork provides the personality",
+   "Ultra-condensed grotesques (Druk, Alternate Gothic, Diatype Compressed) for headlines and chapters",
+   "Mono for dates, tour tables and track metadata (Roboto Mono, Space Mono)",
+   "Era-specific custom/lettered headings (SuffolkPunch) as an identity signal, otherwise generic body",
+   "Indie and electronic artists on free fonts (Space Grotesk, Unbounded, Fraunces) look deliberate",
+   "Warm soft serifs (Recoleta, Fraunces) for folk/festival/singer-songwriter"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Anton",
+    "body": "Space Grotesk",
+    "source": "google",
+    "why": "Free equivalent of Druk/Alternate Gothic condensed headlines over a technical sans; fits electronic, hip-hop, festival.",
+    "personality": [
+     "loud",
+     "club",
+     "bold"
+    ]
+   },
+   {
+    "display": "Unbounded",
+    "body": "Space Grotesk",
+    "source": "google",
+    "why": "Verified on Big Thief; wide rounded display for experimental/indie acts.",
+    "personality": [
+     "indie",
+     "experimental",
+     "playful"
+    ]
+   },
+   {
+    "display": "Fraunces",
+    "body": "Karla",
+    "source": "google",
+    "why": "Verified on David Catá; warm serif for singer-songwriter, jazz, classical crossover.",
+    "personality": [
+     "warm",
+     "organic",
+     "intimate"
+    ]
+   },
+   {
+    "display": "Space Grotesk",
+    "body": "Space Mono",
+    "source": "google",
+    "why": "Verified on BLR Music; clean tech mono for DJs and producers with tabular tour data.",
+    "personality": [
+     "electronic",
+     "techno",
+     "modern"
+    ]
+   },
+   {
+    "display": "Inter Tight",
+    "body": "Inter Tight",
+    "source": "google",
+    "why": "Free stand-in for the single Helvetica Neue family approach (Bonobo, Kaytranada, Tame Impala).",
+    "personality": [
+     "minimal",
+     "art-led",
+     "timeless"
+    ]
+   },
+   {
+    "display": "Bebas Neue",
+    "body": "Libre Franklin",
+    "source": "google",
+    "why": "Libre Franklin verified on Ninja Tune; Bebas Neue supplies a condensed poster voice for labels.",
+    "personality": [
+     "label",
+     "punk",
+     "poster"
+    ]
+   },
+   {
+    "display": "Clash Display",
+    "body": "Satoshi",
+    "source": "fontshare",
+    "why": "Expressive display from Fontshare for pop/dance artist sites with era-specific colour.",
+    "personality": [
+     "pop",
+     "bold",
+     "modern"
+    ]
+   }
+  ],
+  "avoid": [
+   "Cormorant/Playfair elegant serif for a rock/electronic act",
+   "Neon synthwave script fonts (clichéd) and glitch-effect text as default",
+   "Reusing one generic 'dark mode + purple gradient' template for every artist"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Kaytranada",
+    "colors": [
+     "#8d3229",
+     "#e9e9e9",
+     "#969696"
+    ],
+    "mood": "single era colour, oxblood"
+   },
+   {
+    "site": "Tame Impala",
+    "colors": [
+     "#000000",
+     "#ffffff",
+     "#f19d4f"
+    ],
+    "mood": "black/white + orange"
+   },
+   {
+    "site": "Boiler Room",
+    "colors": [
+     "#e6ff13",
+     "#171717",
+     "#0a0a0a"
+    ],
+    "mood": "acid yellow on black"
+   },
+   {
+    "site": "RA",
+    "colors": [
+     "#ff4848",
+     "#151515",
+     "#f2f2f2"
+    ],
+    "mood": "coral on charcoal"
+   },
+   {
+    "site": "Sub Pop",
+    "colors": [
+     "#f15a29",
+     "#000000",
+     "#ffffff"
+    ],
+    "mood": "flame orange label"
+   },
+   {
+    "site": "David Catá",
+    "colors": [
+     "#1b1511",
+     "#f2eee7",
+     "#9a5f1c"
+    ],
+    "mood": "warm brown + cream + brass"
+   },
+   {
+    "site": "BLR Music",
+    "colors": [
+     "#1a1a1a",
+     "#ee684c"
+    ],
+    "mood": "dark with coral"
+   },
+   {
+    "site": "Paaspop",
+    "colors": [
+     "#15052d",
+     "#ffb82e",
+     "#7e10ff"
+    ],
+    "mood": "midnight purple + amber"
+   }
+  ],
+  "principles": [
+   "Derive the palette from the current release artwork - one dominant era colour + black/white",
+   "Dark base is common (near-black #0a0a0a-#1a1a1a) but warm browns (#1b1511) and warm greys (#2c2c2c) feel less generic",
+   "Keep accent for CTAs (buy, tickets, sign up) so it signals action",
+   "Streaming-brand colours only on their own buttons"
+  ],
+  "avoid": [
+   "Default neon purple/cyan synthwave",
+   "Pure #000 + gradient glows",
+   "Palette unrelated to the artwork"
+  ]
+ },
+ "imagery": [
+  "Album artwork as the key visual; full-bleed, never squished into a card",
+  "Live photography with grain; consistent treatment (B/W or duotone) across an era",
+  "Video loops of performances or visualisers with audio off by default",
+  "Merch product shots on flat grey/cream backgrounds",
+  "Poster-style tour graphics"
+ ],
+ "motion": {
+  "typicalLevel": "expressive",
+  "patterns": [
+   "Barba.js page transitions (Arctic Monkeys, Tame Impala, BLR Music)",
+   "Lenis smooth scroll with chapter reveals (Daddy Yankee)",
+   "Marquee/ticker of tour cities or release name",
+   "Audio-reactive or 3D visuals (Three.js on Ninja Tune, David Catá) - gimmick; keep playback on the page's persistent mini-player",
+   "Hover swap of artwork on discography grid",
+   "Sticky mini-player or 'Listen' CTA"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "direct",
+   "in-the-artist's-voice",
+   "terse",
+   "gratitude/personal for fan-facing"
+  ],
+  "patterns": [
+   "Release name + date + verb CTA ('Listen', 'Buy & Stream')",
+   "Short thank-you line after a release",
+   "Tour block: tour name + 'Tickets' rather than prose",
+   "Chapter titles for narrative sites (Foundations / Globalization / Crystallization)"
+  ],
+  "avoid": [
+   "Generic 'Welcome to the official website of'",
+   "Hype adjectives, press cliches ('genre-defying')",
+   "Cookie-cutter 'Join the community' CTAs"
+  ]
+ },
+ "components": [
+  "Tour-date table with ticket status states",
+  "Release card (artwork, title, formats, stream links)",
+  "Embedded Spotify/Bandcamp/Apple player",
+  "Persistent mini-player",
+  "Mailing-list form (email + country)",
+  "Merch grid with variants (vinyl colourways)",
+  "Press quotes strip",
+  "Video grid",
+  "Language switch (EN/ES)",
+  "Cart drawer"
+ ],
+ "cliches": [
+  "Dark hero + neon gradient + glowing waveform",
+  "Spotify-green buttons everywhere",
+  "Generic 'Upcoming shows' cards without ticket status",
+  "Stock 'concert crowd' imagery",
+  "Autoplaying music on load"
+ ],
+ "conversion": [
+  "One primary CTA per era: stream/buy link in hero and nav",
+  "Tour dates with direct ticket links and clear sold-out states",
+  "Mailing-list signup in nav and hero (owned audience)",
+  "Merch bundle with release (vinyl + CD) to lift AOV",
+  "Press/booking contact in footer for professionals"
+ ],
+ "sources": [
+  "https://www.bonobomusic.com",
+  "https://www.arcticmonkeys.com",
+  "https://www.tameimpala.com",
+  "https://www.bigthief.net",
+  "https://www.kaytranada.com",
+  "https://www.sampha.com",
+  "https://ninjatune.net",
+  "https://www.subpop.com",
+  "https://ra.co",
+  "https://www.boilerroom.tv",
+  "https://daddyyankee.com",
+  "https://davidcata.com/en/musica/",
+  "https://www.blrmusic.com",
+  "https://www.paaspop.nl",
+  "https://moodfunkrecords.ideology.digital",
+  "https://www.billieeilish.com",
+  "https://www.awwwards.com/websites/music/"
+ ]
+}

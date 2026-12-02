@@ -1,0 +1,544 @@
+{
+ "id": "ai-product",
+ "name": "AI products (apps, agents, model companies)",
+ "aliases": [
+  "ai",
+  "llm",
+  "chatbot",
+  "agent",
+  "ai startup",
+  "model lab",
+  "generative ai",
+  "copilot",
+  "machine learning",
+  "gpt",
+  "artificial intelligence",
+  "ai agent",
+  "agents",
+  "ai assistant",
+  "genai"
+ ],
+ "audienceExpectations": "Visitors want to know what the model/product can actually do, see it working, and try it immediately; researchers and enterprise buyers also look for model cards, safety/trust information, pricing and API docs. Credibility comes from concrete outputs, not adjectives.",
+ "references": [
+  {
+   "name": "Anthropic",
+   "url": "https://www.anthropic.com",
+   "source": "live",
+   "fonts": {
+    "display": "unverified (CSS variable --anthropic-sans / --anthropic-serif)",
+    "body": "unverified",
+    "other": [
+     "--anthropic-mono",
+     "JetBrains Mono / DM Mono fallback stack"
+    ],
+    "verified": false
+   },
+   "palette": [
+    "#faf9f5",
+    "#141413",
+    "#d97757",
+    "#e8e6dc",
+    "#f0eee6",
+    "#5e5d59",
+    "#2c84db"
+   ],
+   "whatMakesItDistinct": "Warm cream paper (#faf9f5) and near-black ink (#141413) with a terracotta accent (#d97757); a sans + serif system declared as three custom variables. Reads like an editorial publication rather than a tech landing page.",
+   "layoutNotes": "Homepage is short: nav with 'Try Claude' CTA > full-width feature hero with image > stacked announcement cards (date, headline, summary, model tiles, system-card link) > 4 thumbnail tiles 'learn more' > footer with mission statement. News-feed structure, not feature grid."
+  },
+  {
+   "name": "Cursor",
+   "url": "https://cursor.com",
+   "source": "live",
+   "fonts": {
+    "display": "CursorGothic (custom) / cursorDisplay",
+    "body": "CursorGothic",
+    "other": [
+     "EB Garamond",
+     "berkeleyMono",
+     "cursorMono",
+     "Lato"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#14120b",
+    "#26251e",
+    "#edecec",
+    "#f7f7f4",
+    "#3b82f6",
+    "#cf2d56",
+    "#1f8a65"
+   ],
+   "whatMakesItDistinct": "Warm brown-black (#14120b / #26251e) and off-white (#f7f7f4 / #edecec) instead of cold blue-black; a serif (EB Garamond) appears alongside a custom gothic and Berkeley Mono. Distinctly un-'AI-purple'.",
+   "layoutNotes": "Section order not recorded; font/colour tokens only."
+  },
+  {
+   "name": "Mistral AI",
+   "url": "https://mistral.ai",
+   "source": "live",
+   "fonts": {
+    "display": "ALTMistral (custom)",
+    "body": "Inter",
+    "other": [
+     "DM Mono",
+     "Space Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#ffaf01",
+    "#ff8204",
+    "#fa500f",
+    "#e61300",
+    "#c4001d",
+    "#e4e3de",
+    "#3aa475"
+   ],
+   "whatMakesItDistinct": "A sunset ramp of yellow > orange > red (#ffaf01 to #c4001d) as the brand colour, with a warm stone neutral (#e4e3de); a custom face for display, Inter for body. Colour is the identity; no blue/purple at all.",
+   "layoutNotes": "Section order not recorded."
+  },
+  {
+   "name": "OpenAI",
+   "url": "https://openai.com",
+   "source": "live",
+   "fonts": {
+    "display": "OpenAI Sans (custom, 'OpenAI Sans Mini Clients' face declared)",
+    "body": "OpenAI Sans",
+    "other": [
+     "SF Mono / ui-monospace fallback"
+    ],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Custom proprietary sans, mono as system stack; site is largely type and photography/art with little UI chrome. (Colour tokens not extracted.)",
+   "layoutNotes": "Not analysed beyond fonts."
+  },
+  {
+   "name": "Perplexity",
+   "url": "https://www.perplexity.ai",
+   "source": "live",
+   "fonts": {
+    "display": "FK Grotesk Neue",
+    "body": "FK Grotesk Neue",
+    "other": [
+     "KaTeX math fonts"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#fcfcf9",
+    "#45d9e8",
+    "#8b9296",
+    "#3a5257"
+   ],
+   "whatMakesItDistinct": "Cream off-white (#fcfcf9) with a teal accent (#45d9e8) and a Swiss-style grotesk; the product is a single input box so the page is nearly pure UI.",
+   "layoutNotes": "Single search/answer input as the primary interface."
+  },
+  {
+   "name": "ElevenLabs",
+   "url": "https://elevenlabs.io",
+   "source": "live",
+   "fonts": {
+    "display": "Inter (with serif display fallbacks declared: Hedvig Letters Serif, Goudy Mediaeval, Antoine Drop Caps)",
+    "body": "Inter",
+    "other": [
+     "Geist Mono",
+     "JetBrains Mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#fdfcfc",
+    "#f5f3f1",
+    "#0a59d2",
+    "#052f70",
+    "#2b7fff",
+    "#f41a2f",
+    "#ff4704"
+   ],
+   "whatMakesItDistinct": "Light, airy off-white page (#fdfcfc) with a deep cobalt (#0a59d2) rather than purple; declares several serif fallbacks, suggesting serif accents for emphasis.",
+   "layoutNotes": "Section order not recorded."
+  },
+  {
+   "name": "Runway",
+   "url": "https://runwayml.com",
+   "source": "live",
+   "fonts": {
+    "display": "ABC Normal",
+    "body": "ABC Normal",
+    "other": [
+     "Times Now"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#0c0c0c",
+    "#1a1a1a",
+    "#f7f7f7",
+    "#f5f7fa",
+    "#e7eaf0"
+   ],
+   "whatMakesItDistinct": "Pairs a Grotesk (ABC Normal) with a high-contrast display serif (Times Now): film/art-world typography for a video-generation tool; imagery is the generated video itself.",
+   "layoutNotes": "Section order not recorded."
+  },
+  {
+   "name": "Replicate",
+   "url": "https://replicate.com",
+   "source": "live",
+   "fonts": {
+    "display": "rb-freigeist-neue",
+    "body": "basier-square",
+    "other": [
+     "jetbrains-mono"
+    ],
+    "verified": true
+   },
+   "palette": [
+    "#111827",
+    "#6b7280",
+    "#2563eb",
+    "#ea2804",
+    "#e5e7eb"
+   ],
+   "whatMakesItDistinct": "Quirky licensed grotesk (Freigeist Neue) + geometric body face with red-orange (#ea2804) accent: developer-friendly but not default.",
+   "layoutNotes": "Model gallery and API snippets as core content."
+  },
+  {
+   "name": "Hugging Face",
+   "url": "https://huggingface.co",
+   "source": "live",
+   "fonts": {
+    "display": "unverified (Source Sans family likely, not seen)",
+    "body": "unverified",
+    "other": [
+     "Charter (article serif)",
+     "IBM Plex Mono"
+    ],
+    "verified": false
+   },
+   "palette": [
+    "#0b0f19",
+    "#101623",
+    "#141c2e",
+    "#30363d",
+    "#86898f"
+   ],
+   "whatMakesItDistinct": "Dense, community/catalogue-first layout: models and datasets as the content; yellow mascot as brand mark.",
+   "layoutNotes": "Not analysed."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "what it does shown with a real output/demo",
+   "try-it entry (input box, download, or API key)",
+   "model / capability list or product tiers",
+   "trust: safety, privacy, model cards or enterprise controls",
+   "pricing or plans link",
+   "docs/API link"
+  ],
+  "niceToHave": [
+   "news/announcements feed",
+   "benchmarks with named sources",
+   "customer case studies",
+   "changelog",
+   "research / papers link",
+   "status page"
+  ],
+  "typicalOrder": [
+   "nav with Try CTA",
+   "hero (headline + demo or feature image)",
+   "announcements / capabilities",
+   "use cases",
+   "trust/safety",
+   "pricing or plans",
+   "footer with mission/links"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "editorial-news-feed-home",
+   "name": "Home page as editorial feed",
+   "description": "After a single hero, stack dated announcement cards (date, headline, summary, link) and 3-4 thumbnail tiles; no feature grid. Text-forward, reads like a publication.",
+   "seenOn": [
+    "Anthropic"
+   ]
+  },
+  {
+   "id": "warm-paper-canvas",
+   "name": "Warm paper canvas",
+   "description": "Background cream or stone (#faf9f5, #fcfcf9, #f7f7f4, #e4e3de) with warm near-black text (#141413, #14120b) instead of white/blue-black; accent is a single earthy or non-purple hue (terracotta, teal, cobalt, orange).",
+   "seenOn": [
+    "Anthropic",
+    "Cursor",
+    "Perplexity",
+    "Mistral AI"
+   ]
+  },
+  {
+   "id": "input-is-the-page",
+   "name": "Input box as hero",
+   "description": "The primary product (prompt/search box) sits in the hero position with minimal surrounding chrome; no 'Get started' hero buttons needed.",
+   "seenOn": [
+    "Perplexity"
+   ]
+  },
+  {
+   "id": "serif-sans-mono-trio",
+   "name": "Serif + sans + mono type system",
+   "description": "Three declared families: serif for editorial headings or quotes, sans for UI/body, mono for labels, code, and model names.",
+   "seenOn": [
+    "Anthropic",
+    "Cursor",
+    "Runway"
+   ]
+  },
+  {
+   "id": "generated-output-as-imagery",
+   "name": "Generated output as hero imagery",
+   "description": "For generative media tools the site's imagery is the product's own output (video frames, audio waveforms) at full-bleed or in a masonry grid, with minimal UI chrome.",
+   "seenOn": [
+    "Runway",
+    "ElevenLabs"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "ALTMistral",
+    "body": "Inter",
+    "site": "Mistral AI"
+   },
+   {
+    "display": "CursorGothic + EB Garamond",
+    "body": "CursorGothic",
+    "site": "Cursor"
+   },
+   {
+    "display": "FK Grotesk Neue",
+    "body": "FK Grotesk Neue",
+    "site": "Perplexity"
+   },
+   {
+    "display": "ABC Normal + Times Now",
+    "body": "ABC Normal",
+    "site": "Runway"
+   },
+   {
+    "display": "rb-freigeist-neue",
+    "body": "basier-square",
+    "site": "Replicate"
+   },
+   {
+    "display": "OpenAI Sans",
+    "body": "OpenAI Sans",
+    "site": "OpenAI"
+   }
+  ],
+  "trends": [
+   "Almost every major AI lab commissions or licenses a custom face rather than using Inter alone.",
+   "Serif is back: serif headlines or accents signal 'thoughtful / human' against the cold-tech default.",
+   "Mono for model names, labels and code, usually Berkeley Mono, DM Mono, Geist Mono or JetBrains Mono.",
+   "Large, quiet headlines with generous whitespace rather than dense feature copy."
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Newsreader",
+    "body": "Inter Tight",
+    "source": "google",
+    "why": "Editorial serif headings on a warm paper background, in the Anthropic/Cursor direction.",
+    "personality": [
+     "thoughtful",
+     "editorial",
+     "human"
+    ]
+   },
+   {
+    "display": "Instrument Serif",
+    "body": "Geist",
+    "source": "google",
+    "why": "High-contrast display serif with a crisp neutral sans, similar contrast to Runway's grotesk+serif.",
+    "personality": [
+     "art-directed",
+     "modern"
+    ]
+   },
+   {
+    "display": "Fraunces",
+    "body": "Hanken Grotesk",
+    "source": "google",
+    "why": "Soft, warm serif with optical sizes; avoids cold-tech feel.",
+    "personality": [
+     "warm",
+     "approachable"
+    ]
+   },
+   {
+    "display": "Switzer",
+    "body": "Switzer",
+    "source": "fontshare",
+    "why": "Swiss-style grotesk comparable in feel to FK Grotesk Neue.",
+    "personality": [
+     "neutral",
+     "precise"
+    ]
+   },
+   {
+    "display": "Space Mono",
+    "body": "DM Sans",
+    "source": "google",
+    "why": "Mono-led labels over a clean sans for dev-facing model tools.",
+    "personality": [
+     "technical",
+     "playful"
+    ]
+   }
+  ],
+  "avoid": [
+   "Inter-only with purple gradient",
+   "Orbitron/futuristic display fonts",
+   "Space Grotesk as automatic AI choice",
+   "Gradient-filled headline text",
+   "Sparkle emoji/icons as brand mark"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Anthropic",
+    "colors": [
+     "#faf9f5",
+     "#141413",
+     "#d97757",
+     "#e8e6dc",
+     "#5e5d59"
+    ],
+    "mood": "warm paper, terracotta accent"
+   },
+   {
+    "site": "Cursor",
+    "colors": [
+     "#14120b",
+     "#26251e",
+     "#edecec",
+     "#f7f7f4",
+     "#cf2d56"
+    ],
+    "mood": "warm dark brown-black and cream"
+   },
+   {
+    "site": "Mistral AI",
+    "colors": [
+     "#ffaf01",
+     "#ff8204",
+     "#fa500f",
+     "#c4001d",
+     "#e4e3de"
+    ],
+    "mood": "sunset ramp on stone"
+   },
+   {
+    "site": "ElevenLabs",
+    "colors": [
+     "#fdfcfc",
+     "#f5f3f1",
+     "#0a59d2",
+     "#052f70"
+    ],
+    "mood": "airy light with cobalt"
+   },
+   {
+    "site": "Perplexity",
+    "colors": [
+     "#fcfcf9",
+     "#45d9e8",
+     "#3a5257"
+    ],
+    "mood": "cream and teal"
+   }
+  ],
+  "principles": [
+   "Pick a warm neutral background; it immediately separates you from blue-black defaults.",
+   "One non-purple accent hue (terracotta, orange ramp, teal, cobalt).",
+   "Keep accent for links, CTAs and a single brand element."
+  ],
+  "avoid": [
+   "Indigo/violet-to-pink gradients",
+   "Neon-on-black 'cyber' glow",
+   "Rainbow aurora backgrounds",
+   "Pure white + #6366f1 buttons"
+  ]
+ },
+ "imagery": [
+  "Real model outputs (generated images, video frames, audio) as the primary visuals",
+  "Editorial illustration or abstract hand-drawn shapes (Anthropic-style) rather than 3D orbs",
+  "Product screenshots with actual conversation/code content",
+  "Thumbnails for research/news tiles"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "Typing/streaming text demos",
+   "Looping muted video of generations",
+   "Soft fade-in on scroll",
+   "Avoid animated glowing orbs and particle fields"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "measured",
+   "plainspoken",
+   "research-minded"
+  ],
+  "patterns": [
+   "Announcement headlines name the model and the concrete capability",
+   "Sentence-case headings, no exclamation marks",
+   "Safety/trust statements are specific (what is measured) not slogans"
+  ],
+  "avoid": [
+   "'The future of X is here'",
+   "'Unleash the power of AI'",
+   "'Your AI-powered copilot'",
+   "Claims of 'human-level' without a benchmark name"
+  ]
+ },
+ "components": [
+  "prompt input box",
+  "model selector / model tiles",
+  "streaming chat transcript demo",
+  "code block with copy button",
+  "pricing tiers with usage limits",
+  "model card / system card links",
+  "benchmark table",
+  "API snippet tabs (curl / python / js)"
+ ],
+ "cliches": [
+  "Purple-blue gradient + glowing orb or neural-network mesh in the hero",
+  "Sparkle/star icons everywhere",
+  "Dark mode with neon glow cards and glassmorphism",
+  "Three feature cards 'Fast, Smart, Secure'",
+  "Fake chat UI with generic 'How can I help you today?'",
+  "Logo wall of unrelated companies as 'trusted by'",
+  "Space Grotesk / Inter headlines with gradient text",
+  "Floating 3D robot or brain illustrations",
+  "Bento grid with one tile per feature"
+ ],
+ "conversion": [
+  "Immediate try: input box or one 'Try X' button in the nav and hero",
+  "Show real outputs",
+  "Transparent usage-based pricing",
+  "Trust documentation (system cards, security page) reachable from the home page",
+  "API docs one click away"
+ ],
+ "sources": [
+  "https://www.anthropic.com",
+  "https://cursor.com",
+  "https://mistral.ai",
+  "https://openai.com",
+  "https://www.perplexity.ai",
+  "https://elevenlabs.io",
+  "https://runwayml.com",
+  "https://replicate.com",
+  "https://huggingface.co"
+ ]
+}

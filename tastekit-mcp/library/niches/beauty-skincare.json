@@ -1,0 +1,477 @@
+{
+ "id": "beauty-skincare",
+ "name": "Beauty, skincare, fragrance, haircare",
+ "aliases": [
+  "beauty",
+  "skincare",
+  "cosmetics",
+  "makeup",
+  "fragrance",
+  "perfume",
+  "haircare",
+  "wellness",
+  "salon",
+  "barber",
+  "barbershop",
+  "spa",
+  "nail",
+  "skin care",
+  "beauty brand",
+  "nail salon",
+  "hair salon",
+  "attar",
+  "grooming"
+ ],
+ "audienceExpectations": "Shoppers need help choosing: shade, skin type, ingredient, routine. They expect fast add-to-bag with shade/size variants, reviews, ingredient transparency and gifting/sets.",
+ "references": [
+  {
+   "name": "Glossier",
+   "url": "https://www.glossier.com",
+   "source": "live",
+   "fonts": {
+    "display": "Apercu",
+    "body": "Apercu",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#0600ff",
+    "#fbd1da",
+    "#ffffff",
+    "#000000"
+   ],
+   "whatMakesItDistinct": "Single paid family (Apercu, Gill Sans fallback). Promo badge colours are a strong electric blue #0600ff and a soft pink #fbd1da. Hero is a full-width campaign banner with bold all-caps overlay headline; cards show badges, descriptor, shade/size options, price and add-to-bag directly on grid.",
+   "layoutNotes": "Order seen: rotating announcement bar, nav, promo hero, 'Shop All' product grid, two tiles (sets, subscriptions), gift-guide callout, featured row, brand statement, footer. Card ends with add-to-bag or notify-me plus 'See details'."
+  },
+  {
+   "name": "Summer Fridays",
+   "url": "https://summerfridays.com",
+   "source": "live",
+   "fonts": {
+    "display": "Futura PT (Typekit)",
+    "body": "Futura PT",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#5c7899",
+    "#3e1f1e",
+    "#000418",
+    "#eeedec",
+    "#c70000"
+   ],
+   "whatMakesItDistinct": "Geometric Futura PT with a Pinyon Script (Google Fonts) loaded as accent; dusty blue accent and deep brown backgrounds; ink colour #000418 (blue-black).",
+   "layoutNotes": "Typekit Futura + script accent; muted blue/brown palette."
+  },
+  {
+   "name": "Merit",
+   "url": "https://meritbeauty.com",
+   "source": "live",
+   "fonts": {
+    "display": "Akzidenz-Grotesk (std, light, medium, bold) via Typekit",
+    "body": "Akzidenz-Grotesk",
+    "other": [
+     "banks"
+    ],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Swiss grotesque family used in four weights across the site plus a display face named 'banks' (custom/unknown foundry).",
+   "layoutNotes": "Minimalist grotesque; weights do the hierarchy."
+  },
+  {
+   "name": "Fenty Beauty",
+   "url": "https://www.fentybeauty.com",
+   "source": "live",
+   "fonts": {
+    "display": "Brown",
+    "body": "Brown",
+    "other": [],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Single paid geometric (Brown) as primary family via CSS var --font-family-primary.",
+   "layoutNotes": "Single-family type system; layout not inspected."
+  },
+  {
+   "name": "Kylie Cosmetics",
+   "url": "https://www.kyliecosmetics.com",
+   "source": "live",
+   "fonts": {
+    "display": "Tt-Chocolate (display)",
+    "body": "Univers LT Std Bold / Condensed",
+    "other": [
+     "UniversLTStd-Bold",
+     "UniversLTCondensed"
+    ],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Rounded display face TT Chocolates with Univers LT bold/condensed for UI.",
+   "layoutNotes": "Soft rounded display over utilitarian Univers."
+  },
+  {
+   "name": "Tatcha",
+   "url": "https://tatcha.com",
+   "source": "live",
+   "fonts": {
+    "display": "'New York' system serif stack (Iowan Old Style, Apple Garamond, Baskerville fallback)",
+    "body": "Helvetica / Arial",
+    "other": [],
+    "verified": true
+   },
+   "palette": [
+    "#141414",
+    "#333333",
+    "#8f8e8c"
+   ],
+   "whatMakesItDistinct": "Headings use a system-serif stack (New York / Iowan Old Style / Apple Garamond / Baskerville) - zero font-download editorial feel.",
+   "layoutNotes": "Serif headings over neutral Helvetica; near-black #141414 text."
+  },
+  {
+   "name": "Vitruvi",
+   "url": "https://www.vitruvi.com",
+   "source": "live",
+   "fonts": {
+    "display": "Albert Sans (Google Fonts, loaded)",
+    "body": "Founders Grotesk",
+    "other": [
+     "Albert Sans"
+    ],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Loads Albert Sans from Google Fonts but declares Founders Grotesk as the body family.",
+   "layoutNotes": "Fragrance/aroma brand with grotesque body."
+  },
+  {
+   "name": "Ritual",
+   "url": "https://www.ritual.com",
+   "source": "live",
+   "fonts": {
+    "display": "Dutch 801 Roman (serif)",
+    "body": "CircularXX",
+    "other": [],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Classic Dutch 801 serif headings paired with CircularXX body - wellness brand using old-style serif for trust.",
+   "layoutNotes": "Serif/geometric split."
+  },
+  {
+   "name": "Brightland",
+   "url": "https://brightland.co",
+   "source": "live",
+   "fonts": {
+    "display": "Fraunces (heading)",
+    "body": "Muli (body); Advercase accent",
+    "other": [
+     "Advercase"
+    ],
+    "verified": true
+   },
+   "palette": [],
+   "whatMakesItDistinct": "Heading var set to Fraunces (free soft-serif); body Muli; Advercase for graphic labels.",
+   "layoutNotes": "Playful soft serif for food/skincare-adjacent DTC."
+  }
+ ],
+ "sections": {
+  "mustHave": [
+   "hero",
+   "shop by category/concern",
+   "best sellers grid with shade/size selector",
+   "ingredients/benefits",
+   "reviews",
+   "routine or kit builder",
+   "shipping/returns",
+   "email capture"
+  ],
+  "niceToHave": [
+   "quiz",
+   "gift sets",
+   "subscriptions",
+   "shade finder",
+   "ingredient glossary",
+   "UGC",
+   "store locator",
+   "sustainability"
+  ],
+  "typicalOrder": [
+   "announcement bar",
+   "nav",
+   "campaign hero",
+   "shop-all grid",
+   "sets/subscriptions tiles",
+   "gift guide",
+   "brand statement",
+   "footer"
+  ]
+ },
+ "layoutPatterns": [
+  {
+   "id": "grid-with-inline-variants",
+   "name": "Grid cards with inline shade/size and add-to-bag",
+   "description": "Product card shows badge (best seller/discount/coming soon), name, one-line descriptor, shade or size chips and an Add to Bag button directly on the card; out-of-stock swaps to Notify me. 'See details' link under the button.",
+   "seenOn": [
+    "Glossier"
+   ]
+  },
+  {
+   "id": "all-caps-campaign-hero",
+   "name": "Full-width campaign banner with all-caps overlay",
+   "description": "Separate desktop/tablet/mobile image crops; bold all-caps headline overlaid, one offer line, one 'Shop now' button.",
+   "seenOn": [
+    "Glossier"
+   ]
+  },
+  {
+   "id": "sets-and-subscriptions-tiles",
+   "name": "Two-tile sets/subscriptions strip under the main grid",
+   "description": "After the primary grid, two large side-by-side tiles promote bundles and subscription; then gift-guide callout.",
+   "seenOn": [
+    "Glossier"
+   ]
+  },
+  {
+   "id": "system-serif-headings",
+   "name": "System/old-style serif headings over neutral sans",
+   "description": "Headings in an old-style or system serif, body in Helvetica-like sans; near-black text, no coloured gradients.",
+   "seenOn": [
+    "Tatcha",
+    "Ritual"
+   ]
+  },
+  {
+   "id": "one-grotesque-family",
+   "name": "Single grotesque in many weights",
+   "description": "Entire site in one Swiss/geometric grotesque (Akzidenz, Brown, Apercu); hierarchy by weight and case.",
+   "seenOn": [
+    "Merit",
+    "Fenty Beauty",
+    "Glossier"
+   ]
+  }
+ ],
+ "typography": {
+  "observed": [
+   {
+    "display": "Apercu",
+    "body": "Apercu",
+    "site": "Glossier"
+   },
+   {
+    "display": "Futura PT (+ Pinyon Script)",
+    "body": "Futura PT",
+    "site": "Summer Fridays"
+   },
+   {
+    "display": "Akzidenz-Grotesk",
+    "body": "Akzidenz-Grotesk",
+    "site": "Merit"
+   },
+   {
+    "display": "Brown",
+    "body": "Brown",
+    "site": "Fenty Beauty"
+   },
+   {
+    "display": "TT Chocolates",
+    "body": "Univers LT",
+    "site": "Kylie Cosmetics"
+   },
+   {
+    "display": "New York / Iowan Old Style stack",
+    "body": "Helvetica",
+    "site": "Tatcha"
+   },
+   {
+    "display": "Dutch 801",
+    "body": "CircularXX",
+    "site": "Ritual"
+   },
+   {
+    "display": "Fraunces",
+    "body": "Muli",
+    "site": "Brightland"
+   }
+  ],
+  "trends": [
+   "Single-family grotesque/geometric systems",
+   "Old-style serif headings for 'clinical-luxury'",
+   "Small script accent only for sign-offs (Summer Fridays)",
+   "Generous letterspacing on uppercase labels (inferred from brand sites; not measured)"
+  ],
+  "recommendedPairings": [
+   {
+    "display": "Fraunces",
+    "body": "Figtree",
+    "source": "google",
+    "why": "Fraunces is actually used by Brightland; soft serif + friendly sans suits skincare/food-adjacent",
+    "personality": [
+     "warm",
+     "playful"
+    ]
+   },
+   {
+    "display": "Gambetta",
+    "body": "Satoshi",
+    "source": "fontshare",
+    "why": "Old-style serif headings like Tatcha/Ritual with clean geometric body",
+    "personality": [
+     "clinical-luxury",
+     "calm"
+    ]
+   },
+   {
+    "display": "Switzer",
+    "body": "Switzer",
+    "source": "fontshare",
+    "why": "Free grotesque single-family approach like Merit/Glossier",
+    "personality": [
+     "minimal",
+     "modern"
+    ]
+   },
+   {
+    "display": "Albert Sans",
+    "body": "Albert Sans",
+    "source": "google",
+    "why": "Actually loaded by Vitruvi; single family with wide weight range",
+    "personality": [
+     "clean",
+     "fragrance"
+    ]
+   },
+   {
+    "display": "Bricolage Grotesque",
+    "body": "Inter Tight",
+    "source": "google",
+    "why": "Expressive display for youth-leaning makeup",
+    "personality": [
+     "bold",
+     "youthful"
+    ]
+   }
+  ],
+  "avoid": [
+   "Cormorant Garamond + Manrope as default 'luxury skincare'",
+   "Thin hairline weights at small sizes for ingredient lists",
+   "Script for body or product names"
+  ]
+ },
+ "color": {
+  "observedPalettes": [
+   {
+    "site": "Glossier",
+    "colors": [
+     "#0600ff",
+     "#fbd1da",
+     "#ffffff",
+     "#000000"
+    ],
+    "mood": "punchy blue against baby pink and plain white"
+   },
+   {
+    "site": "Summer Fridays",
+    "colors": [
+     "#5c7899",
+     "#3e1f1e",
+     "#000418",
+     "#eeedec"
+    ],
+    "mood": "dusty blue, cocoa and blue-black"
+   },
+   {
+    "site": "Tatcha",
+    "colors": [
+     "#141414",
+     "#333333",
+     "#8f8e8c"
+    ],
+    "mood": "neutral ink"
+   }
+  ],
+  "principles": [
+   "Product colour (shade swatches, packaging) is the star - UI neutral",
+   "One saturated accent for badges/promos (Glossier blue)",
+   "Warm off-whites or pink tints instead of pure white to suggest skin",
+   "Blue-black ink (#000418) rather than pure black"
+  ],
+  "avoid": [
+   "Rose-gold/sage/beige cliché palette by default",
+   "Neon gradients",
+   "Low-contrast grey text on pale pink"
+  ]
+ },
+ "imagery": [
+  "Product on solid or tinted surface with soft shadow, packshots in consistent crop",
+  "Texture swatches/smears as secondary images",
+  "Close-up skin or model shots, diverse tones",
+  "Separate desktop/tablet/mobile hero crops",
+  "Ingredient macro photography"
+ ],
+ "motion": {
+  "typicalLevel": "subtle",
+  "patterns": [
+   "Rotating announcement bar",
+   "Hero carousels",
+   "Card hover reveal of shade chips",
+   "Cart drawer"
+  ]
+ },
+ "copyVoice": {
+  "tones": [
+   "upbeat, conversational, second person (glossier)",
+   "clinical-calm (tatcha-style, inferred from serif system)"
+  ],
+  "patterns": [
+   "Short lines, repeated affirmations",
+   "One-line descriptor under product name (what it does)",
+   "Badges: Best Seller / Coming soon / % off"
+  ],
+  "avoid": [
+   "Unverifiable clinical claims",
+   "'Glow up' clichés",
+   "Emoji in product names"
+  ]
+ },
+ "components": [
+  "Shade/size chips on product card",
+  "Notify-me button for sold-out",
+  "Badges (best seller, new, coming soon)",
+  "Sets & subscription tiles",
+  "Ingredient accordion on PDP",
+  "Routine/kit builder",
+  "Rotating announcement bar",
+  "Cart drawer with gift-with-purchase progress"
+ ],
+ "cliches": [
+  "Cormorant Garamond + Manrope/Inter pairing as the default 'premium' signal",
+  "Hero with centred serif headline over a blurred gradient and two buttons",
+  "Identical 4-column card grid with rounded-xl shadowed cards, no price/variant logic",
+  "Fake star ratings and invented testimonials",
+  "Beige + gold palette applied to every brand regardless of category",
+  "Pastel blob backgrounds",
+  "Generic 'clean beauty' leaf icons",
+  "Shade swatches as plain circles without names"
+ ],
+ "conversion": [
+  "Add to bag on the card",
+  "Shade/size clarity",
+  "Sets/bundles and subscriptions",
+  "Reviews and badges",
+  "Gift guides in season"
+ ],
+ "sources": [
+  "https://www.glossier.com",
+  "https://summerfridays.com",
+  "https://meritbeauty.com",
+  "https://www.fentybeauty.com",
+  "https://www.kyliecosmetics.com",
+  "https://tatcha.com",
+  "https://www.vitruvi.com",
+  "https://www.ritual.com",
+  "https://brightland.co",
+  "https://shopmoment.com"
+ ]
+}
