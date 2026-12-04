@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring Six — Boxing &amp; Strength, Lahore</title>
+<meta name="description" content="Ring Six is a boxing and strength gym in Lahore. Your first class is free, gloves included.">
+<!-- TasteKit design DNA: Kinetic Studio × Fitness · Michroma + Sofia Sans + Chivo Mono · Ultramarine block -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma:wght@400&family=Sofia+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Chivo+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: "Michroma", system-ui, sans-serif;
+    --font-body: "Sofia Sans", system-ui, sans-serif;
+    --font-accent: "Chivo Mono", ui-monospace, monospace;
+    --bg: #08090C;
+    --surface: #111316;
+    --text: #E5E8ED;
+    --muted: #95989E;
+    --border: #1C1F24;
+    --accent: #80A0F9;
+    --accent-text: #08090C;
+    --highlight: #A86B3A;
+    --radius: 0px;
+    --ease: cubic-bezier(0.76, 0, 0.24, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --text-sm: 0.75rem;
+    --text-base: 1.0625rem;
+    --text-lg: 1.5rem;
+    --text-xl: 2.25rem;
+    --text-hero: clamp(3rem, 1rem + 11vw, 13rem);
+    --m: clamp(1.25rem, 4vw, 4.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--text-base)/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; line-height: 0.98; margin: 0; }
+  p { margin: 0; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--accent); color: var(--accent-text); padding: .6rem 1rem; }
+  .skip:focus { top: 1rem; }
+  .label { font: 500 0.75rem/1.3 var(--font-accent); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .wrap { padding-inline: var(--m); }
+
+  /* One button, same label everywhere (cta-repeated-single-button) */
+  .book {
+    display: inline-flex; align-items: center; justify-content: center; gap: .75rem;
+    min-height: 3.25rem; padding: 0 1.6rem; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--accent); color: var(--accent-text); text-decoration: none;
+    font: 500 0.8125rem/1 var(--font-accent); letter-spacing: 0.06em; text-transform: uppercase;
+    transition: transform .5s var(--ease-out), background-color .3s;
+  }
+  .book:hover { background: #A3BBFB; }
+  .book svg { width: 1rem; height: 1rem; }
+
+  /* ---------- Header + slide-out chapters (nav-slideout-chapters + hours) ---------- */
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 1.5rem; padding: 1rem var(--m); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .logo { font: 400 1rem/1 var(--font-display); letter-spacing: 0.08em; text-decoration: none; margin-right: auto; }
+  .logo span { color: var(--accent); }
+  .hours { font: 400 .75rem/1 var(--font-accent); color: var(--muted); letter-spacing: .04em; }
+  .site-header .book { min-height: 2.6rem; padding: 0 1.1rem; }
+  .menu-btn { background: none; border: 1px solid var(--border); color: var(--text); border-radius: 999px; min-height: 2.6rem; padding: 0 1.1rem; font: 500 .75rem/1 var(--font-accent); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  @media (max-width: 720px) { .hours, .site-header .book { display: none; } }
+
+  .panel { position: fixed; inset: 0 0 0 auto; width: min(40vw, 640px); z-index: 60; background: var(--surface); border-left: 1px solid var(--border); padding: 5.5rem var(--m) 2rem; display: flex; flex-direction: column; gap: 2rem; transform: translateX(100%); visibility: hidden; transition: transform .9s var(--ease), visibility 0s linear .9s; }
+  .panel.is-open { transform: none; visibility: visible; transition: transform .9s var(--ease), visibility 0s; }
+  .panel .close { position: absolute; top: 1rem; right: var(--m); }
+  .panel ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
+  .panel li { counter-increment: ch; border-top: 1px solid var(--border); }
+  .panel li a { display: flex; align-items: baseline; gap: 1rem; padding: 1rem 0; text-decoration: none; font: 400 clamp(1.25rem, 2.6vw, 2.4rem)/1.1 var(--font-display); text-transform: uppercase; }
+  .panel li a::before { content: counter(ch, decimal-leading-zero); font: 400 .75rem/1 var(--font-accent); color: var(--accent); }
+  .panel li a:hover, .panel li a:focus-visible { color: var(--accent); }
+  .panel .meta { margin-top: auto; display: grid; gap: .5rem; }
+  .scrim { position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .6s; }
+  .scrim.is-open { opacity: 1; pointer-events: auto; }
+  @media (max-width: 720px) { .panel { width: 100vw; } }
+
+  /* ---------- Hero: one heading, one button ---------- */
+  .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: 2.5rem; padding: 7rem var(--m) 3.5rem; }
+  .hero .fact { display: inline-flex; gap: .75rem; align-items: center; }
+  .hero .fact b { width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+  .hero h1 { font-size: var(--text-hero); letter-spacing: 0; line-height: 0.92; }
+  .hero h1 .line { display: block; overflow: hidden; }
+  .hero h1 .line > span { display: block; transform: translateY(105%); transition: transform 1s var(--ease-out); }
+  .hero h1.is-in .line > span { transform: none; }
+  .hero h1.is-in .line:nth-child(2) > span { transition-delay: .12s; }
+  .hero h1 .line:nth-child(2) { color: var(--accent); }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+  .hero-row p { max-width: 38ch; color: var(--muted); font-size: 1.125rem; }
+  @media (max-width: 720px) { .hero h1 { font-size: 12vw; } .hero .book { width: 100%; } }
+
+  /* ---------- Marquee ticker (signature treatment) ---------- */
+  .ticker { border-block: 1px solid var(--border); overflow: hidden; white-space: nowrap; padding-block: 1.1rem; }
+  .ticker__track { display: inline-flex; animation: marquee 40s linear infinite; }
+  .ticker:hover .ticker__track { animation-play-state: paused; }
+  .ticker span { font: 400 clamp(1.5rem, 4vw, 3.5rem)/1 var(--font-display); text-transform: uppercase; padding-right: 2rem; }
+  .ticker i { font-style: normal; color: var(--accent); padding-right: 2rem; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- Two program cards ---------- */
+  .programs { padding-block: clamp(5rem, 11vw, 10rem); }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .sec-head h2 { font-size: clamp(2rem, 1rem + 4.5vw, 5rem); }
+  .sec-head p { max-width: 36ch; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 2rem); }
+  .card { display: grid; grid-template-rows: auto 1fr; background: var(--surface); }
+  .card figure { margin: 0; aspect-ratio: 4/3; overflow: hidden; }
+  .card figure img { transition: transform 1.2s var(--ease-out); }
+  .card:hover figure img { transform: scale(1.04); }
+  .card .body { padding: clamp(1.25rem, 2.4vw, 2.25rem); display: grid; gap: 1rem; align-content: start; }
+  .card h3 { font-size: clamp(1.75rem, 1rem + 2.4vw, 3rem); }
+  .card .tip { border-left: 2px solid var(--accent); padding-left: 1rem; color: var(--muted); font-size: .95rem; }
+  .card .tip strong { color: var(--text); font-weight: 600; }
+  @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
+
+  /* ---------- Coaches: instructor list with cursor-follow portrait ---------- */
+  .coaches { padding-bottom: clamp(5rem, 11vw, 10rem); }
+  .coach-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .coach { display: grid; grid-template-columns: 5rem 1fr auto; gap: 1.5rem; align-items: center; padding: 1.4rem 0; border-bottom: 1px solid var(--border); transition: padding .5s var(--ease-out), color .3s; }
+  .coach:hover { padding-left: 1rem; color: var(--accent); }
+  .coach .ph { width: 5rem; height: 5rem; border-radius: 50%; overflow: hidden; }
+  .coach h3 { font-size: clamp(1.25rem, .8rem + 2vw, 2.4rem); }
+  .coach p { color: var(--muted); font-size: .95rem; }
+  .cursor-img { position: fixed; top: 0; left: 0; width: 280px; aspect-ratio: 4/5; pointer-events: none; opacity: 0; z-index: 40; transform: translate(-50%, -50%) scale(.85); transition: opacity .3s, transform .45s var(--ease-out); }
+  .cursor-img.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  @media (hover: hover) and (min-width: 821px) { .coach .ph { visibility: hidden; } }
+  @media (max-width: 600px) { .coach { grid-template-columns: 4rem 1fr; } .coach .ph { width: 4rem; height: 4rem; } .coach .label { grid-column: 2; } }
+
+  /* ---------- Gym floor: asymmetric bento ---------- */
+  .floor { padding-block: clamp(5rem, 11vw, 10rem); background: var(--surface); }
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 180px; gap: 12px; }
+  .tile { position: relative; overflow: hidden; background: var(--bg); padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .tile.big { grid-column: span 2; grid-row: span 2; padding: 0; }
+  .tile.wide { grid-column: span 2; }
+  .tile.tall { grid-row: span 2; padding: 0; }
+  .tile.img .cap { position: absolute; left: 1.2rem; bottom: 1.2rem; right: 1.2rem; z-index: 1; }
+  .tile.img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,9,12,.85), rgba(8,9,12,0) 55%); }
+  .tile .n { font: 400 clamp(2rem, 1rem + 2.5vw, 3.25rem)/1 var(--font-display); color: var(--accent); }
+  .tile h3 { font-size: 1rem; letter-spacing: .06em; }
+  .tile p { color: var(--muted); font-size: .95rem; }
+  @media (max-width: 820px) { .bento { grid-template-columns: 1fr; grid-auto-rows: auto; } .tile, .tile.big, .tile.wide, .tile.tall { grid-column: auto; grid-row: auto; min-height: 0; } .tile.big, .tile.tall { aspect-ratio: 4/3; } }
+
+  /* ---------- Members: single column of quotes ---------- */
+  .members { padding-block: clamp(5rem, 11vw, 10rem); }
+  .quotes { max-width: 720px; display: grid; gap: 24px; }
+  .quote { background: var(--surface); padding: 1.75rem; display: grid; grid-template-columns: 40px 1fr; gap: 1rem 1rem; }
+  .quote .av { width: 40px; height: 40px; border-radius: 50%; background: var(--border); display: grid; place-items: center; font: 400 .8rem/1 var(--font-display); color: var(--accent); }
+  .quote blockquote { margin: 0; font-size: 1.25rem; line-height: 1.45; }
+  .quote .who { grid-column: 2; font: 400 .8rem/1.3 var(--font-accent); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+  /* ---------- Pricing: single price statement on the accent chapter ---------- */
+  .price { background: var(--accent); color: var(--accent-text); padding-block: clamp(5rem, 11vw, 10rem); }
+  .price .label { color: var(--accent-text); opacity: .8; }
+  .price .amount { font: 400 clamp(3rem, 1rem + 8vw, 8rem)/1 var(--font-display); margin: 1rem 0 .5rem; }
+  .price .amount small { font-size: .3em; letter-spacing: .04em; }
+  .price ul { list-style: none; margin: 2.5rem 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; max-width: 52rem; }
+  .price li { border-top: 1px solid rgba(8,9,12,.25); padding: .9rem 0; font-weight: 500; }
+  .price .book { background: var(--accent-text); color: var(--accent); }
+  .price .book:hover { background: #1C1F24; }
+  .price .fine { margin-top: 1.25rem; font: 400 .8rem/1.4 var(--font-accent); }
+  @media (max-width: 720px) { .price ul { grid-template-columns: 1fr; } .price .book { width: 100%; } }
+
+  /* ---------- FAQ: single column stack ---------- */
+  .faq { padding-block: clamp(5rem, 11vw, 10rem); }
+  .faq dl { max-width: 680px; margin: 0; display: grid; gap: 2.5rem; }
+  .faq dt { font: 600 1.25rem/1.3 var(--font-body); margin-bottom: .5rem; }
+  .faq dd { margin: 0; color: var(--muted); }
+
+  /* ---------- Sign-off + giant wordmark footer ---------- */
+  .signoff { padding: clamp(5rem, 11vw, 9rem) var(--m); border-top: 1px solid var(--border); display: grid; gap: 2rem; }
+  .signoff h2 { font-size: clamp(2.25rem, 1rem + 6vw, 7rem); max-width: 14ch; }
+  .signoff .row { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: center; }
+  .signoff a.mail { font: 400 .875rem/1 var(--font-accent); text-underline-offset: .3em; }
+  footer.site { padding: 2rem var(--m) 0; overflow: hidden; }
+  footer.site nav { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+  footer.site nav a { font: 400 .75rem/1 var(--font-accent); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-decoration: none; }
+  footer.site nav a:hover { color: var(--text); }
+  .wordmark { font: 400 20vw/0.8 var(--font-display); text-transform: uppercase; letter-spacing: -0.02em; margin: 2rem 0 -3.5vw; white-space: nowrap; color: var(--surface); }
+  @media (max-width: 600px) { .wordmark { font-size: 22vw; } }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+    .ticker__track { animation: none; }
+    .reveal, .hero h1 .line > span { opacity: 1; transform: none; }
+    .cursor-img { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <!-- [REPLACE] logo placeholder -->
+  <a class="logo" href="#top" aria-label="Ring Six home">RING<span>/</span>6</a>
+  <span class="hours">[REPLACE: Mon–Sat 6am–11pm]</span>
+  <a class="book magnetic" href="#book">Book free class</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Menu</button>
+</header>
+
+<div class="scrim" aria-hidden="true"></div>
+<nav class="panel" id="panel" aria-label="Site chapters">
+  <button class="menu-btn close" type="button">Close</button>
+  <ol>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#coaches">Coaches</a></li>
+    <li><a href="#floor">The gym</a></li>
+    <li><a href="#price">Price</a></li>
+    <li><a href="#faq">First timers</a></li>
+  </ol>
+  <div class="meta">
+    <span class="label">Hours</span>
+    <span>[REPLACE: Mon–Sat 6am–11pm · Sun 9am–2pm]</span>
+    <span class="label" style="margin-top:.75rem">Find us</span>
+    <span>[REPLACE: Plot 6, MM Alam Road, Gulberg III, Lahore]</span>
+    <a class="label" href="#">[REPLACE: WhatsApp +92 3xx xxxxxxx]</a>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <span class="label fact"><b aria-hidden="true"></b>First class free · gloves &amp; wraps on us</span>
+    <h1 id="hero-title" data-hero>
+      <span class="line"><span>Show up.</span></span>
+      <span class="line"><span>Hit back.</span></span>
+    </h1>
+    <div class="hero-row">
+      <p>Boxing and strength classes in Gulberg for people who've never thrown a punch, and people who have. Go at your pace. We'll push you just past it.</p>
+      <a class="book magnetic" href="#book">Book free class
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Signature: marquee of class names -->
+  <div class="ticker" aria-label="Classes: Fundamentals, Pad Work, Ring Six Strength, Sparring Lab, Women's 7am, Conditioning">
+    <div class="ticker__track">
+      <span>Fundamentals</span><i>●</i><span>Pad work</span><i>●</i><span>Six Strength</span><i>●</i><span>Sparring lab</span><i>●</i><span>Women's 7am</span><i>●</i><span>Conditioning</span><i>●</i>
+      <span aria-hidden="true">Fundamentals</span><i aria-hidden="true">●</i><span aria-hidden="true">Pad work</span><i aria-hidden="true">●</i><span aria-hidden="true">Six Strength</span><i aria-hidden="true">●</i><span aria-hidden="true">Sparring lab</span><i aria-hidden="true">●</i><span aria-hidden="true">Women's 7am</span><i aria-hidden="true">●</i><span aria-hidden="true">Conditioning</span><i aria-hidden="true">●</i>
+    </div>
+  </div>
+
+  <!-- Two program cards -->
+  <section class="programs wrap" id="classes" aria-labelledby="classes-title">
+    <div class="sec-head">
+      <h2 id="classes-title" class="reveal">Two ways in</h2>
+      <p class="reveal">Every class is 55 minutes, capped at 14 people, and starts with a coach showing you exactly what to do.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <figure><img src="https://images.unsplash.com/photo-1517438322307-e67111335449?w=1200&q=75&auto=format&fit=crop" alt="Two boxers doing pad work, one wearing gloves, the other holding focus mitts" loading="lazy"></figure>
+        <div class="body">
+          <span class="label">01 · Box</span>
+          <h3>Box</h3>
+          <p>Stance, jab, cross, footwork, then rounds on the bag and pads. No sparring until you ask for it.</p>
+          <p class="tip"><strong>First-timer tip:</strong> eat light two hours before. Your shoulders will feel it tomorrow, not your stomach today.</p>
+        </div>
+      </article>
+      <article class="card reveal">
+        <figure><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200&q=75&auto=format&fit=crop" alt="Close-up of a lifter gripping a loaded barbell before a deadlift" loading="lazy"></figure>
+        <div class="body">
+          <span class="label">02 · Lift</span>
+          <h3>Six Strength</h3>
+          <p>Barbell basics in small groups: squat, deadlift, press. A coach sets your weight, not your ego.</p>
+          <p class="tip"><strong>First-timer tip:</strong> flat shoes beat running shoes for lifting. Socks are fine too.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Coaches -->
+  <section class="coaches wrap" id="coaches" aria-labelledby="coaches-title">
+    <div class="sec-head">
+      <h2 id="coaches-title" class="reveal">Your coaches</h2>
+      <!-- [REPLACE] coach names, photos and backgrounds are placeholders -->
+      <p class="reveal">Small classes mean your coach knows your name by week two.</p>
+    </div>
+    <ul class="coach-list">
+      <li class="coach reveal" data-img="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=75&auto=format&fit=crop">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=200&q=70&auto=format&fit=crop" alt="Coach guiding a member through push-ups" loading="lazy"></div>
+        <div><h3>Hira</h3><p>Head of strength. Will fix your deadlift in one session.</p></div>
+        <span class="label">Strength · 6am</span>
+      </li>
+      <li class="coach reveal" data-img="https://images.unsplash.com/photo-1517438322307-e67111335449?w=600&q=75&auto=format&fit=crop">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1517438322307-e67111335449?w=200&q=70&auto=format&fit=crop" alt="Boxing coach holding pads" loading="lazy"></div>
+        <div><h3>Danish</h3><p>Ex-national amateur boxer. Runs Pad Work and Sparring Lab.</p></div>
+        <span class="label">Boxing · Evenings</span>
+      </li>
+      <li class="coach reveal" data-img="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=75&auto=format&fit=crop">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=200&q=70&auto=format&fit=crop" alt="Athlete doing battle-rope conditioning" loading="lazy"></div>
+        <div><h3>Mahnoor</h3><p>Conditioning and the women-only 7am class.</p></div>
+        <span class="label">Conditioning · 7am</span>
+      </li>
+    </ul>
+  </section>
+  <img class="cursor-img" alt="" aria-hidden="true">
+
+  <!-- The gym: asymmetric bento -->
+  <section class="floor" id="floor" aria-labelledby="floor-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="floor-title" class="reveal">The floor</h2>
+        <!-- [REPLACE] confirm facilities and numbers -->
+        <p class="reveal">What's inside, before you walk in.</p>
+      </div>
+      <div class="bento">
+        <div class="tile big img reveal"><img src="https://images.unsplash.com/photo-1583473848882-f9a5bc7fd2ee?w=1200&q=75&auto=format&fit=crop" alt="A boxing glove resting on the gym floor beside the ring" loading="lazy"><div class="cap"><h3>A full-size ring</h3><p>Open for sparring rounds on Saturdays.</p></div></div>
+        <div class="tile reveal"><span class="n">14</span><div><h3>Bags</h3><p>One for everyone in class.</p></div></div>
+        <div class="tile reveal"><span class="n">55</span><div><h3>Minutes</h3><p>Every class, start to stretch.</p></div></div>
+        <div class="tile wide reveal"><span class="label">Women-only</span><div><h3>7am, Mon/Wed/Fri</h3><p>Women coaches, curtains drawn, same intensity.</p></div></div>
+        <div class="tile tall img reveal"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&q=75&auto=format&fit=crop" alt="A member doing pull-ups on a squat rack" loading="lazy"><div class="cap"><h3>4 racks</h3><p>Squat, press, pull.</p></div></div>
+        <div class="tile reveal"><span class="label">Showers</span><div><h3>Lockers + showers</h3><p>Come straight from work.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Members -->
+  <section class="members wrap" aria-labelledby="members-title">
+    <div class="sec-head"><h2 id="members-title" class="reveal">Members say</h2></div>
+    <!-- [REPLACE] real member quotes, with permission -->
+    <div class="quotes">
+      <figure class="quote reveal"><span class="av" aria-hidden="true">A</span><blockquote>I'd never boxed. By week three I was the one asking for one more round.</blockquote><figcaption class="who">[REPLACE: Ayesha, member since March]</figcaption></figure>
+      <figure class="quote reveal"><span class="av" aria-hidden="true">U</span><blockquote>The coaches actually watch your form. My back stopped hurting after a month of deadlifts done right.</blockquote><figcaption class="who">[REPLACE: Usman, Six Strength]</figcaption></figure>
+      <figure class="quote reveal"><span class="av" aria-hidden="true">S</span><blockquote>The 7am women's class is the best part of my week, and I'm not a morning person.</blockquote><figcaption class="who">[REPLACE: Sana, Women's 7am]</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Price: single statement on the accent chapter -->
+  <section class="price" id="price" aria-labelledby="price-title">
+    <div class="wrap">
+      <span class="label" id="price-title">One membership. Everything in.</span>
+      <!-- [REPLACE] real monthly price -->
+      <p class="amount">Rs 12,000 <small>/ month</small></p>
+      <ul>
+        <li>Unlimited classes, boxing + strength</li>
+        <li>Open gym 6am–11pm</li>
+        <li>Gloves and wraps to borrow</li>
+        <li>Women-only 7am sessions</li>
+        <li>Monthly form check with a coach</li>
+        <li>Lockers and showers</li>
+      </ul>
+      <a class="book" id="book" href="#">Book free class
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <!-- [REPLACE] link #book to your booking form / WhatsApp -->
+      <p class="fine">No contract. Cancel any month. Your first class costs nothing.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+    <div class="sec-head"><h2 id="faq-title" class="reveal">First time?</h2></div>
+    <dl>
+      <div class="reveal"><dt>I've never boxed. Is that a problem?</dt><dd>Most of our members hadn't either. Fundamentals is built for day one: you'll learn your stance before you hit anything.</dd></div>
+      <div class="reveal"><dt>What do I wear?</dt><dd>Gym clothes and trainers, plus a water bottle. We lend gloves and wraps for your first month.</dd></div>
+      <div class="reveal"><dt>I have an old injury.</dt><dd>Tell your coach before class. They'll swap movements around it. If you're unsure, check with your doctor first.</dd></div>
+      <div class="reveal"><dt>Do I have to spar?</dt><dd>Never. Sparring Lab is opt-in, and only after a coach says you're ready.</dd></div>
+    </dl>
+  </section>
+
+  <!-- Sign-off -->
+  <section class="signoff" aria-labelledby="signoff-title">
+    <h2 id="signoff-title" class="reveal">Okay, that's enough scrolling.</h2>
+    <div class="row reveal">
+      <a class="book magnetic" href="#book">Book free class</a>
+      <a class="mail" href="#">[REPLACE: hello@ringsix.pk]</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <nav aria-label="Footer">
+    <a href="#classes">Classes</a><a href="#coaches">Coaches</a><a href="#price">Price</a><a href="#faq">FAQ</a><a href="#">[REPLACE: Instagram]</a>
+  </nav>
+  <p class="wordmark" aria-hidden="true">Ring six</p>
+</footer>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Slide-out chapters
+  var panel = document.getElementById('panel'), scrim = document.querySelector('.scrim');
+  var openBtn = document.querySelector('.site-header .menu-btn'), closeBtn = panel.querySelector('.close');
+  function setPanel(open) {
+    panel.classList.toggle('is-open', open); scrim.classList.toggle('is-open', open);
+    openBtn.setAttribute('aria-expanded', String(open)); (open ? closeBtn : openBtn).focus();
+  }
+  openBtn.addEventListener('click', function () { setPanel(true); });
+  closeBtn.addEventListener('click', function () { setPanel(false); });
+  scrim.addEventListener('click', function () { setPanel(false); });
+  panel.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setPanel(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) setPanel(false); });
+
+  // Reveals
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
+    document.querySelector('[data-hero]').classList.add('is-in');
+  });
+
+  if (reduce) return;
+
+  // Magnetic buttons (pointer devices only)
+  if (matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.magnetic').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * .25 + 'px,' + (e.clientY - r.top - r.height / 2) * .35 + 'px)'; });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+
+    // Coach portrait follows the cursor
+    var img = document.querySelector('.cursor-img');
+    addEventListener('pointermove', function (e) { img.style.left = e.clientX + 'px'; img.style.top = e.clientY + 'px'; });
+    document.querySelectorAll('.coach').forEach(function (c) {
+      c.addEventListener('mouseenter', function () { img.src = c.dataset.img; img.classList.add('on'); });
+      c.addEventListener('mouseleave', function () { img.classList.remove('on'); });
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+{
+  "id": "neubrutalism",
+  "name": "Neubrutalism (neo-brutalism)",
+  "aliases": ["neobrutalism", "neo brutalism", "neo-brutalist", "brutalist UI", "bold flat", "hard shadow UI", "gumroad style"],
+  "summary": "Flat, high-contrast blocks with thick black (or ink-coloured) outlines, hard offset shadows with zero blur, bold saturated fills and loud, quirky type. It borrows brutalist rawness and 90s graphic/Windows-98 nostalgia but stays orderly and readable. Colour is used as big flat fields, not gradients.",
+  "era": "Rose 2021-2022 (Gumroad redesign, Figma brand refresh); NN/g 'Neobrutalism: Definition and Best Practices' (Hayat Sheikh, 11 Apr 2025). Status: still trending for indie/creator/dev tools in 2024-26, with ready-made kits (neobrutalism.dev for shadcn); risk of becoming its own cliché.",
+  "promptKeywords": ["neubrutalism", "neobrutalism", "neo brutalist", "brutalist", "bold", "loud", "punchy", "thick borders", "hard shadows", "gumroad", "raw", "quirky", "y2k", "retro web", "playful bold"],
+  "fitsNiches": ["creative-agency", "designer-portfolio", "music-artist", "event-conference", "developer-tool", "edtech", "saas", "ai-product", "nonprofit", "kids-toys", "coffee-cafe"],
+  "avoidNiches": ["law-consulting", "health-clinic", "jewelry", "wedding", "hotel-travel", "real-estate", "beauty-skincare", "architecture-studio"],
+  "fitsVibes": ["bold", "loud", "playful", "quirky", "confident", "brutal", "energetic", "indie", "retro", "fun", "poster"],
+  "intensity": {
+    "accent": "Buttons, tags and 1-2 feature cards get 2px ink borders + 4px hard shadows in a saturated primary/secondary fill on an otherwise clean page; or a single loud brutal 'sticker' section (e.g. pricing).",
+    "full": "Off-white/cream page, every card/button/input/nav with 2-3px ink outline and 4-8px hard offset shadow, large flat colour blocks per section alternating primary-300 / secondary-300, oversized display type, hover moves elements into their shadow."
+  },
+  "references": [
+    {
+      "name": "Gumroad",
+      "url": "https://gumroad.com/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "light body #f4f4f0 (cream), filled surfaces white (--filled 255 255 255); dark body #242423, filled black, text rgb(221,221,221). Brand: --pink #ff90e8, --purple #90a8ed, --green #23a094, --orange #ffc900, --red #dc341e, --yellow #f1f333",
+        "border": "--border: solid .0625rem rgb(var(--parent-color)/var(--border-alpha)); border-alpha 1 in light (solid black), .35 in dark",
+        "boxShadow": "--box-shadow-1: .25rem .25rem 0rem var(--color); --box-shadow-2: .5rem .5rem 0rem var(--color); utilities shadow-[4px_4px_0_#000]",
+        "radius": "--border-radius-1 .25rem; -2 .5rem; -3 10rem (pill); many elements radius 0",
+        "other": "Dark mode softens ink borders to 35% instead of keeping pure white outlines."
+      },
+      "notes": "Reference implementation (named by NN/g). Cream ground (not white), 1px solid black borders, 4px/8px hard shadows in currentColor, one hot-pink signature colour plus a set of flat accents. Dark mode: near-black #242423, light-grey text 221, outlines at 35% alpha."
+    },
+    {
+      "name": "neobrutalism.dev (shadcn neobrutalism components)",
+      "url": "https://www.neobrutalism.dev/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "--background #dcebfe (pale blue); --secondary-background white; --main #5294ff; --foreground black; chart colours #5294ff, #ff4d50, #facc00, #05e17a, #7a83ff",
+        "border": "--border oklch(0% 0 0) (black); strokeWidth 4 on SVG shapes",
+        "boxShadow": "--shadow: 4px 4px 0px 0px var(--border) (box-shadow-x/y 4px); reverse -4px -4px",
+        "radius": "--border-radius: 5px",
+        "other": "--heading-font-weight 700; --base-font-weight 500; DM Sans"
+      },
+      "notes": "Token set for a component kit: tinted page (primary-100-ish), one saturated main colour, black ink for border and shadow, 5px radius, 4px offset."
+    },
+    {
+      "name": "NN/g — Neobrutalism: Definition and Best Practices (Hayat Sheikh, 11 Apr 2025)",
+      "url": "https://www.nngroup.com/articles/neobrutalism/",
+      "source": "article",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "bold primary colours, high-contrast pairings",
+        "border": "thick borders, solid lines",
+        "boxShadow": "solid single-colour offset shadows (e.g. offset black) instead of soft layered ones",
+        "radius": "angular forms",
+        "other": "Whitespace example: 24-32px margins around dense shapes"
+      },
+      "notes": "Best practices: limit palette to 2-3 bold colours; check contrast (yellow+cyan pairs can fail); bold headline font with a clean neutral body font (e.g. Roboto, Inter); keep interactive signifiers. Examples named: Gumroad, Figma brand refresh, Tony's Chocolonely ecommerce (Tinloof), 99percentoffsale.com, byooooob.com, cyanbanister.com, dodonut.com, sui.io/overflow."
+    },
+    {
+      "name": "Poolsuite FM",
+      "url": "https://poolsuite.net/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "",
+        "border": "",
+        "boxShadow": "legacy windows: 5px 5px 0px #0003; CD: 2px 2px 0px 0px #0003; media buttons: 0px 1px 0px 0px #000, 0px 1px 0px 0px #fff inset",
+        "radius": "",
+        "other": "Retro Mac OS window chrome"
+      },
+      "notes": "The retro-OS branch of neubrutalism: hard zero-blur shadows but at 20% black, pixel-era window chrome. Shows a softer alternative to pure black shadows."
+    },
+    {
+      "name": "Figma brand refresh / Config sites",
+      "url": "https://www.figma.com/",
+      "source": "live",
+      "verified": false,
+      "observedCss": { "backdropFilter": "", "background": "", "border": "", "boxShadow": "", "radius": "", "other": "" },
+      "notes": "Named by NN/g as a bold-contrast neobrutalist-leaning brand. Not fetched."
+    },
+    {
+      "name": "Tony's Chocolonely ecommerce (by Tinloof)",
+      "url": "https://tonyschocolonely.com/",
+      "source": "live",
+      "verified": false,
+      "observedCss": { "backdropFilter": "", "background": "", "border": "", "boxShadow": "", "radius": "", "other": "" },
+      "notes": "Named by NN/g for bold, quirky typography. Not fetched."
+    }
+  ],
+  "recipe": {
+    "tokens": {
+      "--nb-page": "var(--neutral-50)",
+      "--nb-ink": "var(--neutral-950)",
+      "--nb-border": "2px solid var(--nb-ink)",
+      "--nb-shadow": "4px 4px 0 0 var(--nb-ink)",
+      "--nb-shadow-lg": "8px 8px 0 0 var(--nb-ink)",
+      "--nb-radius": "6px",
+      "--nb-fill-1": "var(--primary-300)",
+      "--nb-fill-2": "var(--secondary-300)"
+    },
+    "css": ":root {\n  --nb-page: color-mix(in oklch, var(--neutral-50) 85%, var(--secondary-100));\n  --nb-surface: white;\n  --nb-ink: var(--neutral-950);\n  --nb-text: var(--neutral-950);\n  --nb-fill-1: var(--primary-300);\n  --nb-fill-2: var(--secondary-300);\n  --nb-cta: var(--primary-400);\n  --nb-radius: 6px;\n  --nb-border: 2px solid var(--nb-ink);\n  --nb-shadow: 4px 4px 0 0 var(--nb-ink);\n  --nb-shadow-lg: 8px 8px 0 0 var(--nb-ink);\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    /* Gumroad pattern: near-black page, outlines softened to ~35% */\n    --nb-page: var(--neutral-950);\n    --nb-surface: var(--neutral-900);\n    --nb-ink: color-mix(in oklch, var(--neutral-50) 35%, transparent);\n    --nb-text: var(--neutral-100);\n    --nb-fill-1: var(--primary-400);\n    --nb-fill-2: var(--secondary-400);\n    --nb-cta: var(--primary-400);\n    --nb-shadow: 4px 4px 0 0 var(--neutral-50);\n    --nb-shadow-lg: 8px 8px 0 0 var(--neutral-50);\n  }\n}\nbody { background: var(--nb-page); color: var(--nb-text); }\n.nb-card { background: var(--nb-surface); border: var(--nb-border); border-radius: var(--nb-radius); box-shadow: var(--nb-shadow-lg); padding: 28px; }\n.nb-card--fill { background: var(--nb-fill-1); color: var(--neutral-950); }\n.nb-card--alt { background: var(--nb-fill-2); color: var(--neutral-950); }\n.nb-btn {\n  background: var(--nb-cta); color: var(--neutral-950);\n  border: var(--nb-border); border-radius: var(--nb-radius);\n  box-shadow: var(--nb-shadow);\n  padding: 12px 22px; font-weight: 700;\n  transition: transform 90ms ease, box-shadow 90ms ease;\n}\n.nb-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--nb-ink); }\n.nb-btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 0 var(--nb-ink); }\n.nb-input { background: var(--nb-surface); border: var(--nb-border); border-radius: var(--nb-radius); padding: 12px 14px; }\n.nb-input:focus { outline: none; box-shadow: var(--nb-shadow); }\n.nb-tag { display: inline-block; background: var(--nb-fill-2); color: var(--neutral-950); border: var(--nb-border); border-radius: 999px; padding: 2px 10px; font-weight: 600; }\n.nb-section--loud { background: var(--nb-fill-1); border-block: var(--nb-border); }\n:focus-visible { outline: 3px solid var(--nb-ink); outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .nb-btn { transition: none; } }",
+    "rules": [
+      "Border width is consistent site-wide: 2px (UI) or 3px (hero blocks); one ink colour (neutral-950, never mid-grey).",
+      "Shadows are hard: x = y offset (4px small, 8px large), blur 0, same ink colour as borders.",
+      "Hover lifts toward the light (translate -2px, shadow grows); active pushes into the shadow (translate 4px, shadow 0).",
+      "Fills are flat 300-400 steps of primary/secondary — saturated but light enough for black text.",
+      "Page ground is cream/tinted off-white (Gumroad #f4f4f0, neobrutalism.dev #dcebfe), not pure white.",
+      "Limit to 2-3 bold colours plus ink (NN/g).",
+      "Radius small or zero (0-8px); pills only for tags.",
+      "Text on coloured fills is ink (neutral-950), not white.",
+      "Keep generous whitespace (24-32px+) so the heavy outlines don't crowd (NN/g)."
+    ]
+  },
+  "color": {
+    "light": "Page: warm/tinted off-white (neutral-50 mixed with a touch of secondary-100). Ink neutral-950 for all borders, shadows and text. Cards white with ink border; feature blocks primary-300 and secondary-300 with ink text; CTA primary-400 with ink text and ink shadow; tags secondary-300. Optional loud section band in primary-300 full-bleed.",
+    "dark": "Page neutral-950, surfaces neutral-900, text neutral-100. Borders become a softened light ink (neutral-50 at ~35%, as Gumroad does), shadows solid neutral-50 or the fill colour's 200 step; colour fills move up to the 400 step and keep neutral-950 text.",
+    "principles": [
+      "Saturation lives in big flat fields (cards, section bands, buttons) — no gradients, no tints within an element.",
+      "Contrast comes from the ink, not from dark fills: light saturated fill + black text + black outline.",
+      "2 brand hues + ink + off-white is the sweet spot; a third accent (yellow/green) for tags only.",
+      "Avoid adjacent saturated fills that vibrate (e.g. yellow next to cyan) — separate them with ink borders or white."
+    ],
+    "hueCount": "2-3 bold hues + black ink + off-white. Tolerates more hues than most styles because the black outlines keep them in order, but NN/g recommends 2-3.",
+    "avoid": [
+      "Pure black page with neon outlines everywhere (harsh, low readability).",
+      "White text on 300-level fills.",
+      "Soft blurred shadows (breaks the style).",
+      "Gradients and glass inside brutal cards."
+    ]
+  },
+  "typography": [
+    "Bold, characterful display: Space Grotesk, Archivo / Archivo Black, Bricolage Grotesque, Syne, Clash Display (Fontshare), Cabinet Grotesk (Fontshare), Darker Grotesque; mono accents (Space Mono, JetBrains Mono) for retro-web flavour.",
+    "Body stays clean and neutral (NN/g: e.g. Inter/Roboto-class) at 16-18px.",
+    "Huge headings (clamp 48-120px), tight leading, occasionally rotated stickers/labels.",
+    "Gumroad-like: heavy grotesk headings, medium-weight body; neobrutalism.dev uses DM Sans 500 body / 700 headings."
+  ],
+  "components": [
+    "GET it: buttons, cards, tags/badges, inputs, nav bar (outlined), pricing tables, FAQ accordions, marquees/tickers, sticker labels, modals.",
+    "Works great: tables with ink grid lines.",
+    "MUST NOT: soft glass overlays, blurred backgrounds, thin hairline dividers mixed with thick ones."
+  ],
+  "motion": [
+    "Snappy, mechanical: 60-120ms translate on hover/press into the hard shadow.",
+    "Marquee tickers, sticker wobble (rotate ±2°) on hover.",
+    "No slow fades or parallax; respect reduced motion."
+  ],
+  "accessibility": [
+    "Usually excellent contrast because of black ink and light fills — keep it that way (no white text on light fills).",
+    "Vibrant pairings like yellow/cyan can fail; check text on every fill.",
+    "Focus: thick ink outline + offset; don't rely on the hover shadow.",
+    "Avoid overwhelming density — NN/g warns about confusing interfaces and unclear interactions."
+  ],
+  "performance": [
+    "Very cheap: solid borders and zero-blur shadows; animate transform, not box-shadow, on large lists."
+  ],
+  "browserSupport": "Universal.",
+  "combinesWith": ["flat-design", "bento-grid"],
+  "clashesWith": ["glassmorphism", "liquid-glass", "neumorphism", "aurora-ui", "skeuomorphism", "minimalism", "material-design"],
+  "sloppyVersion": [
+    "Black border + 4px shadow + random pastel on every element with Inter body and no type personality.",
+    "Five different saturated fills on one screen with white text.",
+    "Brutal outlines but soft rounded-2xl corners and soft shadows mixed in.",
+    "Yellow background, cyan cards, magenta buttons all at full saturation (vibrating colours)."
+  ],
+  "sources": [
+    "https://gumroad.com/",
+    "https://www.neobrutalism.dev/",
+    "https://www.nngroup.com/articles/neobrutalism/",
+    "https://poolsuite.net/",
+    "https://www.figma.com/",
+    "https://tonyschocolonely.com/"
+  ]
+}

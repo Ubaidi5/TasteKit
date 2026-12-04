@@ -1,5 +1,6 @@
 // Markdown renderers for the focused tools. Kept separate from the
 // composer so the skills generator can reuse the same wording.
+import { colorCss, shadeGuide, STEPS } from "./color.js";
 import { contrast } from "./color.js";
 import { library } from "./library.js";
 import { systemCss } from "./systems.js";
@@ -103,11 +104,6 @@ ${list(rules.principles.slice(0, 10))}
 ${rules.overused.slice(0, 14).map((o) => `- ${o.family} → try ${o.useInstead.slice(0, 3).join(", ")}`).join("\n")}
 `;
 }
-function tokens(p, sel) {
-    return `${sel} {\n${Object.entries(p)
-        .map(([k, v]) => `  --${k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}: ${v};`)
-        .join("\n")}\n}`;
-}
 export function paletteReport(r, niche, cs) {
     const checks = (p) => [
         `text/bg ${contrast(p.text, p.bg).toFixed(1)}:1`,
@@ -117,9 +113,15 @@ export function paletteReport(r, niche, cs) {
     return `# Colour: ${r.mood.name} (\`${r.mood.id}\`, ${r.mood.strategy})
 Personality: ${r.mood.personality.join(", ")}
 ${r.notes.length ? "\n" + list(r.notes) + "\n" : ""}
+## Shades
+| step | ${STEPS.join(" | ")} |
+|---|${STEPS.map(() => "---").join("|")}|
+${["primary", "secondary", "neutral"].map((n) => `| ${n} | ${STEPS.map((st) => (r.scales[n].anchor === st ? `**${r.scales[n].steps[st]}**` : r.scales[n].steps[st])).join(" | ")} |`).join("\n")}
+
+${shadeGuide(r)}
+
 \`\`\`css
-${tokens(r.light, ":root")}
-${tokens(r.dark, '[data-theme="dark"]')}
+${colorCss(r, "both")}
 \`\`\`
 Contrast — light: ${checks(r.light)}
 Contrast — dark: ${checks(r.dark)}

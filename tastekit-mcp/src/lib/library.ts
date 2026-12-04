@@ -154,6 +154,23 @@ export interface MotionLibrary {
   tools: { libraries: Array<Record<string, unknown>>; native: Array<Record<string, unknown>>; decisions: Array<{ need: string; use: string; notThis: string; why: string }>; findings: string[] };
 }
 
+export interface VisualStyle {
+  id: string; name: string; summary: string; era: string;
+  keywords: string[]; triggers: string[];
+  fitsNiches: string[]; avoidNiches: string[]; fitsVibes: string[];
+  defaultIntensity: "accent" | "full";
+  intensity: { accent: string; full: string };
+  recipe: { tokens: Record<string, string>; css: string; rules: string[] };
+  color: { light: string; dark: string; principles: string[]; hueCount: string; avoid: string[] };
+  typography: string[]; components: string[]; motion: string[]; accessibility: string[]; performance: string[]; browserSupport: string;
+  combinesWith: string[]; clashesWith: string[]; sloppyVersion: string[];
+  references: Array<{ name: string; url: string; verified: boolean; notes: string }>;
+}
+
+export interface CopyTell { id: string; name: string; description: string; detection: string; fix: string; verdict: string; realShare: number; aiShare: number; examples: string[] }
+export interface CopyPattern { id: string; description: string; niches: string[]; seenOn: string[]; template: string; avoids: string }
+export interface CopyLibrary { composite: { tells: string[]; threshold: number }; measured: Record<string, any>; tells: CopyTell[]; patterns: CopyPattern[] }
+
 let cache:
   | {
       fonts: Font[];
@@ -163,6 +180,8 @@ let cache:
       niches: Niche[];
       systems: WebflowSystems;
       motion: MotionLibrary;
+      styles: VisualStyle[];
+      copy: CopyLibrary;
     }
   | undefined;
 
@@ -182,6 +201,8 @@ export function library() {
     layout: readJson<LayoutLibrary>("layout/patterns.json", { grids: [], sections: {}, pageRhythms: [] }),
     niches,
     motion: undefined as unknown as MotionLibrary,
+    styles: readJson<VisualStyle[]>("styles/styles.json", []),
+    copy: readJson<CopyLibrary>("copy/copy.json", { composite: { tells: [], threshold: 3 }, measured: {}, tells: [], patterns: [] }),
     systems: readJson<WebflowSystems>("webflow/systems.json", { about: "", findings: [], typeSystems: [], labelSystems: [], emphasisDevices: [], colorSystems: [], bannedTreatments: [], antiSlop: [] }),
   };
   const ms = readJson<Partial<MotionLibrary> & { systems?: MotionSystem[] }>("motion/systems.json", {});

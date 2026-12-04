@@ -1,0 +1,234 @@
+{
+  "verifiedOn": "2026-12-04",
+  "sources": [
+    {
+      "id": "unsplash",
+      "host": "images.unsplash.com",
+      "license": "Unsplash License: free for commercial and non-commercial use, no permission needed; can't sell unmodified photos or build a competing image service. Attribution not required but appreciated (photographer + Unsplash).",
+      "avoid": "plus.unsplash.com/premium_photo-… are Unsplash+ images. They load (HTTP 200 verified) but need a paid Unsplash+ licence. Never use them.",
+      "hotlinking": "Allowed and, for API users, required (Unsplash API docs: use the returned URLs directly so views are counted). Served by imgix with access-control-allow-origin: * and cache-control max-age=31536000. A foreign Referer still returns 200.",
+      "urlFormat": "https://images.unsplash.com/photo-<timestamp>-<hex>?w=<px>&q=<1-100>&auto=format&fit=crop[&h=<px>][&crop=entropy|faces|edges][&ar=W:H][&dpr=2][&fm=jpg|webp|avif]",
+      "officialParams": [
+        "w",
+        "h",
+        "crop",
+        "fit",
+        "q",
+        "fm",
+        "dpr",
+        "auto=format"
+      ],
+      "unofficialButWorking": [
+        "ar=16:9 (needs fit=crop + w; verified 1200x675)",
+        "sat=-100 (grayscale; verified 200)"
+      ],
+      "verifiedExamples": [
+        {
+          "url": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1600&q=80&auto=format&fit=crop",
+          "status": 200,
+          "contentType": "image/jpeg",
+          "bytes": 467906
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&h=800&fit=crop&crop=entropy&q=75&fm=jpg",
+          "status": 200,
+          "contentType": "image/jpeg",
+          "dimensions": "1200x800"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&ar=16:9&fit=crop&auto=format",
+          "status": 200,
+          "contentType": "image/jpeg",
+          "dimensions": "1200x675"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&ar=4:5&fit=crop&fm=jpg",
+          "status": 200,
+          "dimensions": "600x750"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1542372147193-a7aca54189cd",
+          "status": "id found via WebFetch of photo page; Unsplash License confirmed on page"
+        }
+      ],
+      "findingWithoutKey": {
+        "searchPage": "https://unsplash.com/s/photos/<query-with-dashes> (e.g. /s/photos/coffee-shop)",
+        "webFetch": "WORKS: returns /photos/<slug>-<shortId> links (8 returned for coffee-shop). It does NOT reliably return the images.unsplash.com/photo-… id.",
+        "step2": "WebFetch https://unsplash.com/photos/<slug>-<shortId> and ask for the images.unsplash.com URL + licence line. Verified: returned https://images.unsplash.com/photo-1542372147193-a7aca54189cd and 'Free to use under the Unsplash License'. The og:image also holds it; strip all query params (they add a watermark: mark=…) and add your own.",
+        "curl": "Plain curl (non-browser User-Agent) got the full search HTML (15 photo-ids in markup). A Chrome User-Agent got an Anubis proof-of-work bot challenge (HTTP 401 'Checking your browser'). So bots that pretend to be browsers are blocked; honest clients are served.",
+        "dead": [
+          "source.unsplash.com/<w>x<h>/?<query> → 503 (retired service; do not use)",
+          "unsplash.com/photos/<id>/download → 403 for scripted clients"
+        ]
+      },
+      "failureModes": [
+        "Wrong/removed id → 404 with text/html body (29 bytes): broken image icon",
+        "Anubis challenge if the fetcher sends a browser User-Agent",
+        "Search results mix in Unsplash+ (9 premium ids on one results page) — filter out plus.unsplash.com",
+        "ar is not officially supported and could be removed: prefer w+h+fit=crop",
+        "Rate limits apply only to the API (not used here); the image CDN has no key"
+      ]
+    },
+    {
+      "id": "pexels",
+      "host": "images.pexels.com",
+      "license": "Pexels License: free to use and modify, including commercially; not allowed: selling unaltered copies, implying endorsement by people/brands shown, using as a trademark, redistributing on other stock sites, showing identifiable people in an offensive way. Attribution not required, appreciated.",
+      "hotlinking": "Works: Cloudflare CDN, access-control-allow-origin: *, cache max-age 1 year, foreign Referer → 200. No explicit encouragement outside the API terms (API terms ask for a visible Pexels/photographer credit).",
+      "urlFormat": "https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=<px>[&h=<px>&fit=crop][&dpr=2]",
+      "verifiedExamples": [
+        {
+          "url": "https://images.pexels.com/photos/28298535/pexels-photo-28298535.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+          "status": 200,
+          "contentType": "image/jpeg",
+          "dimensions": "1200x675"
+        },
+        {
+          "url": "https://images.pexels.com/photos/28298535/pexels-photo-28298535.jpeg?cs=tinysrgb&w=600&h=750&fit=crop",
+          "status": 200,
+          "dimensions": "600x750"
+        },
+        {
+          "url": "https://images.pexels.com/photos/39784928/pexels-photo-39784928.jpeg?auto=compress&cs=tinysrgb&w=1260",
+          "status": 200
+        },
+        {
+          "note": "dpr=2 doubles pixels: w=800&dpr=2 returned 1600 px wide"
+        }
+      ],
+      "findingWithoutKey": {
+        "searchPage": "https://www.pexels.com/search/<query>/",
+        "webFetch": "WORKS: returned /photo/<slug>-<id>/ links (6 for 'coffee shop'). The trailing number is the id.",
+        "curl": "BLOCKED: Cloudflare 'Just a moment…' 403 for both curl and browser User-Agents.",
+        "step2": "Build the URL from the id with the generic file name pexels-photo-<id>.jpeg (worked for 3 of 4 ids tried). If it 404s, WebFetch the photo page and copy the images.pexels.com URL it lists (verified: returned the main image + download URL and photographer)."
+      },
+      "failureModes": [
+        "File name must match: arbitrary file name → 404; generic name failed for one older id (1251175) → 404",
+        "Search page blocked for curl (Cloudflare)",
+        "Removed photos → 404 text/plain"
+      ]
+    },
+    {
+      "id": "wikimedia-commons",
+      "host": "thumb.wikimedia.org (thumbnails, current) / upload.wikimedia.org (originals and legacy thumbs)",
+      "license": "Per file: public domain, CC0, CC BY, CC BY-SA, etc. CC BY/BY-SA REQUIRE attribution (author, licence, link) next to or near the image; BY-SA also requires share-alike for adaptations. Only CC0/PD are attribution-free. Check the file page every time.",
+      "hotlinking": "Technically works (access-control-allow-origin: *, foreign Referer → 200). Wikimedia asks heavy users to send a descriptive User-Agent and not to hammer it; fine for low-traffic sites, but it's a museum/encyclopedia, not a stock library — use for documentary subjects (places, artworks, historical photos, botanicals).",
+      "urlFormat": "Easiest: https://en.wikipedia.org/wiki/Special:FilePath/<File_name.jpg>?width=<px> (redirects to the nearest standard thumbnail). Direct: https://thumb.wikimedia.org/wikipedia/commons/thumb/<a>/<ab>/<File>/<W>px-<File> where <a>/<ab> are the first 1 and 2 hex chars of md5(File_name).",
+      "verifiedExamples": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/A_small_cup_of_coffee.JPG/1280px-A_small_cup_of_coffee.JPG",
+          "status": 200,
+          "contentType": "image/jpeg",
+          "bytes": 187238
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Special:FilePath/A_small_cup_of_coffee.JPG?width=800",
+          "status": "200 after redirect to the 960px standard thumbnail"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/A_small_cup_of_coffee.JPG/1000px-A_small_cup_of_coffee.JPG",
+          "status": 400,
+          "note": "non-standard width rejected"
+        }
+      ],
+      "standardWidthsSeen": [
+        250,
+        330,
+        500,
+        960,
+        1280,
+        1920
+      ],
+      "findingWithoutKey": {
+        "searchPage": "https://commons.wikimedia.org/w/index.php?search=<q>&title=Special:MediaSearch&type=image",
+        "status": "NOT VERIFIED: commons.wikimedia.org did not resolve (DNS) from this research machine for curl or WebFetch. en.wikipedia.org article pages did work and list thumb.wikimedia.org URLs for every image in the article — a practical route for documentary subjects.",
+        "alternative": "Use Openverse with source=wikimedia (see below), which returns Commons files with licence + creator."
+      },
+      "failureModes": [
+        "Non-standard thumbnail widths → HTTP 400",
+        "Special:FilePath with width larger than the original redirects to the original on upload.wikimedia.org (which timed out from this network)",
+        "CC BY-SA files without attribution = licence breach",
+        "File renamed/deleted → 404"
+      ]
+    },
+    {
+      "id": "openverse",
+      "host": "api.openverse.org (search) → images hosted at the original source (live.staticflickr.com, upload.wikimedia.org, museum CDNs)",
+      "license": "Aggregates CC-licensed and public-domain media; every result carries license, license_version, creator and foreign_landing_url. Filter with license=cc0,pdm for attribution-free, or license_type=commercial (still may require attribution: by, by-sa).",
+      "apiKey": "NOT required. Anonymous requests verified (HTTP 200). Response headers: x-ratelimit-limit-anon_burst 100/min, anon_sustained 1000/day.",
+      "urlFormat": "https://api.openverse.org/v1/images/?q=<query>&license=cc0,pdm&aspect_ratio=wide|tall|square&size=large&page_size=20 → use results[i].url (original) ",
+      "verifiedExamples": [
+        {
+          "url": "https://api.openverse.org/v1/images/?q=espresso&license_type=commercial&page_size=5",
+          "status": 200,
+          "resultCount": 240
+        },
+        {
+          "url": "https://api.openverse.org/v1/images/?q=ceramic%20vase&license=cc0,pdm&page_size=5&aspect_ratio=wide",
+          "status": 200,
+          "first": "flickr pdm https://live.staticflickr.com/4459/37495113722_00ecacb28a_b.jpg 1024x844"
+        },
+        {
+          "url": "https://live.staticflickr.com/8159/7176371949_62756c5c79_b.jpg",
+          "status": 200,
+          "note": "Flickr static hot-link with foreign Referer OK"
+        }
+      ],
+      "findingWithoutKey": {
+        "webFetch": "Returns JSON directly; no HTML scraping needed."
+      },
+      "failureModes": [
+        "Quality is uneven (many amateur Flickr shots, 1024px max for Flickr _b size)",
+        "Most results need attribution (by, by-sa, by-nd); by-nd forbids crops/edits — skip it",
+        "Original host may remove files",
+        "Anonymous quota 1000/day"
+      ]
+    },
+    {
+      "id": "picsum",
+      "host": "picsum.photos",
+      "license": "Placeholder service built on Unsplash photos.",
+      "hotlinking": "Designed for it.",
+      "urlFormat": "https://picsum.photos/seed/<word>/<w>/<h> (stable), /id/<n>/<w>/<h>, ?grayscale, ?blur=1-10",
+      "verifiedExamples": [
+        {
+          "url": "https://picsum.photos/seed/tastekit-cafe/1200/800",
+          "status": "200 after redirect to fastly.picsum.photos/id/967/…"
+        },
+        {
+          "url": "https://picsum.photos/id/1060/1200/800?grayscale",
+          "status": 200
+        }
+      ],
+      "verdict": "Only for wireframes. Images are random and unrelated to the subject — exactly the 'generic stock' look to avoid. Prefer a brand motif placeholder (motifs.json) over picsum."
+    },
+    {
+      "id": "pixabay",
+      "verdict": "Not usable keyless: search page returned 403 to curl; Pixabay's API terms forbid permanent hot-linking of returned URLs. Skip."
+    },
+    {
+      "id": "burst-shopify",
+      "verdict": "Search page redirected (301) and returned no CDN image URLs in HTML. Not verified; skip."
+    }
+  ],
+  "recommendedProcedure": {
+    "summary": "Search with WebFetch, hot-link from the CDN, verify every URL, fall back to brand motifs — never to a random stock photo.",
+    "steps": [
+      "1. Decide the image budget first (budgets.json): which 3–8 slots get photos, their aspect ratio and treatment. Write a precise brief per slot: subject, setting, light, colour, crop (e.g. 'overhead, single ceramic cup on raw linen, warm morning light, lots of negative space, 4:5').",
+      "2. Unsplash: WebFetch https://unsplash.com/s/photos/<2–3 specific words> → pick a /photos/<slug>-<id> whose slug matches the brief → WebFetch that photo page asking for the images.unsplash.com URL, photographer and licence. Reject anything from plus.unsplash.com or labelled Unsplash+.",
+      "3. Build the URL: https://images.unsplash.com/photo-…?w=<2x display width, max 2400>&h=<…>&fit=crop&crop=entropy&q=70&auto=format. Use w+h (official) rather than ar.",
+      "4. Fallback A, Pexels: WebFetch https://www.pexels.com/search/<query>/ → id from /photo/<slug>-<id>/ → https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=<px>&h=<px>&fit=crop. If 404, WebFetch the photo page for the exact URL.",
+      "5. Fallback B, documentary subjects (a real place, artwork, plant, historical scene): Openverse API with license=cc0,pdm (no key), or the Wikipedia article's thumb.wikimedia.org image via Special:FilePath?width=960|1280|1920. Add attribution when the licence is not CC0/PD.",
+      "6. Verify every URL before shipping (HEAD/GET → 200 and content-type image/*). If the AI cannot fetch, at least WebFetch the photo page to confirm the photo exists.",
+      "7. Fallback C, no good match: do NOT drop in a loosely related photo. Use the brand's graphic placeholder (motifs.json: tinted frame + motif + caption like 'Photo: roastery floor, 4:5') so the user can swap in their own picture later.",
+      "8. Markup: width/height attributes (or aspect-ratio) to prevent layout shift, object-fit: cover, meaningful alt, loading='lazy' below the fold, and an HTML comment or data-attribute with the source page URL + photographer so the user can credit or replace it.",
+      "9. One treatment site-wide (e.g. all full colour, or all warm-graded via the same CSS filter), and keep subjects consistent (same light, same palette) — a mismatched set is the strongest stock-photo tell."
+    ],
+    "doNot": [
+      "source.unsplash.com (dead, 503)",
+      "plus.unsplash.com premium images",
+      "Pixabay URLs from its API (expire/forbidden to hot-link)",
+      "Any photo without verifying the licence line",
+      "Random placeholders (picsum) in a finished page"
+    ]
+  }
+}

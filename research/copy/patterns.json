@@ -1,0 +1,850 @@
+{
+ "description": "Copy patterns real sites use that TasteKit can teach. Evidence quotes are <=12 words and come from the fetched page source (2026-12-04).",
+ "patterns": [
+  {
+   "id": "hero-category-plus-audience",
+   "description": "Hero states what the product is in plain category words plus who it is for. No metaphor, often no verb, no full stop.",
+   "niches": [
+    "saas",
+    "developer-tool",
+    "fintech",
+    "edtech",
+    "ai-product"
+   ],
+   "seenOn": [
+    {
+     "site": "Resend",
+     "url": "https://resend.com/",
+     "evidence": "Email for developers",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Linear",
+     "url": "https://linear.app/",
+     "evidence": "The product development system for teams and agents",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Wise",
+     "url": "https://wise.com/gb/",
+     "evidence": "The current account for home and abroad",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Brilliant",
+     "url": "https://brilliant.org/",
+     "evidence": "Your personal tutor for math and coding",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{The/Your} {category noun people search for} for {specific audience or situation}",
+   "avoids": "metaphor heroes and fragment stacks ('Save the change. Keep the plan.')"
+  },
+  {
+   "id": "hero-tiny-concrete-goal",
+   "description": "Hero names a small, concrete first outcome with numbers instead of an abstract promise.",
+   "niches": [
+    "saas",
+    "fintech",
+    "fitness-gym"
+   ],
+   "seenOn": [
+    {
+     "site": "Gumroad",
+     "url": "https://gumroad.com/",
+     "evidence": "Go from 0 to $1",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Monzo",
+     "url": "https://monzo.com/",
+     "evidence": "Apply for an account in 10 minutes",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Barry's",
+     "url": "https://www.barrys.com/",
+     "evidence": "Try the best workout in the world",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{Verb} {first concrete result} {in/for/with number+unit}"
+  },
+  {
+   "id": "section-head-plain-label",
+   "description": "Utility and feature sections use the label a visitor scans for - the feature's real name or a plain noun - without a full stop.",
+   "niches": [
+    "developer-tool",
+    "coffee-cafe",
+    "restaurant",
+    "fashion-ecommerce",
+    "furniture-home"
+   ],
+   "seenOn": [
+    {
+     "site": "Resend",
+     "url": "https://resend.com/",
+     "evidence": "Test mode",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Counter Culture Coffee",
+     "url": "https://counterculturecoffee.com/",
+     "evidence": "Brew Guides",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Monmouth Coffee",
+     "url": "https://www.monmouthcoffee.co.uk/",
+     "evidence": "Our Shops",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Linear",
+     "url": "https://linear.app/",
+     "evidence": "Planning and monitoring",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Parachute",
+     "url": "https://www.parachutehome.com/",
+     "evidence": "Back In Stock",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{Feature or section name as the customer says it}",
+   "avoids": "insider asides as heads ('Before you pack', 'Two ways in')"
+  },
+  {
+   "id": "section-head-full-sentence",
+   "description": "Brand/argument sections use a complete sentence of 6-11 words that makes one checkable claim. 39% of real heads are full sentences; real section-head median is 4 words vs 2 in the AI sample.",
+   "niches": [
+    "saas",
+    "fintech",
+    "health-clinic",
+    "nonprofit",
+    "edtech",
+    "furniture-home"
+   ],
+   "seenOn": [
+    {
+     "site": "Parsley Health",
+     "url": "https://www.parsleyhealth.com/",
+     "evidence": "We get to the root of complex and chronic conditions",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Basecamp",
+     "url": "https://basecamp.com/",
+     "evidence": "Remember when companies cared about service?",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "GiveDirectly",
+     "url": "https://www.givedirectly.org/",
+     "evidence": "Send money directly to people who need it most.",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Burrow",
+     "url": "https://burrow.com/",
+     "evidence": "We Fixed What Furniture Gets Wrong",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{We/Product} {verb} {specific object} {qualifier}."
+  },
+  {
+   "id": "stat-headline-with-unit-and-time",
+   "description": "A number used as a headline always carries its unit and a time frame or scope.",
+   "niches": [
+    "developer-tool",
+    "fintech",
+    "nonprofit",
+    "fashion-ecommerce",
+    "health-clinic"
+   ],
+   "seenOn": [
+    {
+     "site": "Stripe",
+     "url": "https://stripe.com/",
+     "evidence": "Businesses on Stripe generated $1.9T in 2025.",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "PostHog",
+     "url": "https://posthog.com/",
+     "evidence": "We read 149 trillion rows",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Mercury",
+     "url": "https://mercury.com/",
+     "evidence": "$1B in annualized revenue and 4+ years profitable",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "GiveDirectly",
+     "url": "https://www.givedirectly.org/",
+     "evidence": "2,322,233 people reached worldwide",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Kotn",
+     "url": "https://kotn.com/",
+     "evidence": "25 schools built. 5,127 farms supported.",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Parsley Health",
+     "url": "https://www.parsleyhealth.com/",
+     "evidence": "89% of Parsley members improve or eliminate symptoms",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{exact number}{unit} {past-tense verb} {time frame or scope}"
+  },
+  {
+   "id": "benefit-verb-object-number",
+   "description": "Feature heads as verb + object + one number with its unit.",
+   "niches": [
+    "fintech",
+    "saas"
+   ],
+   "seenOn": [
+    {
+     "site": "Mercury",
+     "url": "https://mercury.com/",
+     "evidence": "Earn 1.5% cashback on credit spend",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Mercury",
+     "url": "https://mercury.com/",
+     "evidence": "Apply online in 10 minutes",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Monzo",
+     "url": "https://monzo.com/",
+     "evidence": "Apply for an account in 10 minutes",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Wise",
+     "url": "https://wise.com/gb/",
+     "evidence": "Open an account in minutes",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{Verb} {object} {in/at/up to} {number}{unit}"
+  },
+  {
+   "id": "cta-names-object-and-amount",
+   "description": "Primary CTA names the thing and, where possible, the amount, frequency or first step.",
+   "niches": [
+    "nonprofit",
+    "restaurant",
+    "fitness-gym",
+    "beauty-skincare",
+    "coffee-cafe",
+    "fintech"
+   ],
+   "seenOn": [
+    {
+     "site": "GiveDirectly",
+     "url": "https://www.givedirectly.org/",
+     "evidence": "Give $60 monthly",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Brightland",
+     "url": "https://brightland.co/",
+     "evidence": "Add to Cart — $120",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Barry's",
+     "url": "https://www.barrys.com/",
+     "evidence": "Book your first class",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Dishoom",
+     "url": "https://www.dishoom.com/",
+     "evidence": "Book a table",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Stumptown Coffee",
+     "url": "https://www.stumptowncoffee.com/",
+     "evidence": "Get Evergreen",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Monzo",
+     "url": "https://monzo.com/",
+     "evidence": "Open a free Monzo account",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{Verb} {the specific thing} {— price | frequency | 'first'}"
+  },
+  {
+   "id": "cta-self-identify",
+   "description": "Instead of one generic CTA, the visitor picks who they are or their unit (age, role, location) - the copy segments the audience without 'Whether you're A or B'.",
+   "niches": [
+    "edtech",
+    "kids-toys",
+    "hotel-travel",
+    "fintech"
+   ],
+   "seenOn": [
+    {
+     "site": "Brilliant",
+     "url": "https://brilliant.org/",
+     "evidence": "I'm a learner / I'm a parent or teacher",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Lovevery",
+     "url": "https://lovevery.com/",
+     "evidence": "0-12 Months / 1-Year-Old / 2-Year-Old",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "AutoCamp",
+     "url": "https://autocamp.com/",
+     "evidence": "Joshua Tree, CA / Yosemite, CA / Zion, UT",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Wise",
+     "url": "https://wise.com/gb/",
+     "evidence": "For relocators / For travellers / For kids",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "I'm a {role} | {age band} | {location, state} | For {audience}"
+  },
+  {
+   "id": "nav-in-customer-units",
+   "description": "Navigation labels use the customer's own units (ages, materials, cities, product names) rather than abstract sections.",
+   "niches": [
+    "kids-toys",
+    "furniture-home",
+    "hotel-travel",
+    "restaurant"
+   ],
+   "seenOn": [
+    {
+     "site": "GRIMM'S",
+     "url": "https://www.grimms.eu/en/",
+     "evidence": "Babies (0-1) / Toddlers (1-3)",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Parachute",
+     "url": "https://www.parachutehome.com/",
+     "evidence": "Percale / Linen / Brushed Cotton",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "AutoCamp",
+     "url": "https://autocamp.com/",
+     "evidence": "Asheville, NC / Cape Cod, MA",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "sweetgreen",
+     "url": "https://www.sweetgreen.com/",
+     "evidence": "Warm Bowls and Plates / Salads / Sides",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{unit 1} | {unit 2} | {unit 3}  (age bands, materials, towns, menu sections)"
+  },
+  {
+   "id": "tasting-notes-not-adjectives",
+   "description": "Product descriptions as 3-4 flavour/material/ingredient nouns, often separated by commas or pipes, with origin named.",
+   "niches": [
+    "coffee-cafe",
+    "restaurant",
+    "beauty-skincare",
+    "fashion-ecommerce"
+   ],
+   "seenOn": [
+    {
+     "site": "Workshop Coffee",
+     "url": "https://www.workshopcoffee.com/",
+     "evidence": "Lime curd, blackcurrant, cane sugar",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Onyx Coffee Lab",
+     "url": "https://onyxcoffeelab.com/",
+     "evidence": "Orange Blossom | Pomelo | Osmanthus | Vanilla",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Stumptown Coffee",
+     "url": "https://www.stumptowncoffee.com/",
+     "evidence": "Baking Spice, Chocolate, Orange, Brown Sugar",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "sweetgreen",
+     "url": "https://www.sweetgreen.com/",
+     "evidence": "Kale, romaine, roasted chicken, bread crumbs, parm crisps",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{Origin/farm} — {note}, {note}, {note}"
+  },
+  {
+   "id": "named-testimonial-with-context",
+   "description": "Testimonials carry a full name plus role and company, or the reviewer's own context (age, skin type, job), and often a number.",
+   "niches": [
+    "saas",
+    "developer-tool",
+    "beauty-skincare",
+    "fintech"
+   ],
+   "seenOn": [
+    {
+     "site": "Supabase",
+     "url": "https://supabase.com/",
+     "evidence": "Bryan Byrne, Product Manager, Lovable",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Plausible",
+     "url": "https://plausible.io/",
+     "evidence": "DHH Co-founder and CTO at 37signals",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Gumroad",
+     "url": "https://gumroad.com/",
+     "evidence": "named creators quoting $10k+ per month",
+     "evidenceType": "description (observed, paraphrased)"
+    },
+    {
+     "site": "Tatcha",
+     "url": "https://www.tatcha.com/",
+     "evidence": "reviewer states age 55 and very dry skin",
+     "evidenceType": "description (observed, paraphrased)"
+    }
+   ],
+   "template": "\"{specific before/after with a number}\" — {Full Name}, {role}, {company or city}"
+  },
+  {
+   "id": "founder-letter-voice",
+   "description": "Somewhere on the page the company speaks as people: founding year, team size, a thank-you or P.S., a signed letter.",
+   "niches": [
+    "saas",
+    "fashion-ecommerce",
+    "nonprofit"
+   ],
+   "seenOn": [
+    {
+     "site": "Basecamp",
+     "url": "https://basecamp.com/",
+     "evidence": "20 years ago we were in the same boat.",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Plausible",
+     "url": "https://plausible.io/",
+     "evidence": "team of 11, running since 2018",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Patagonia",
+     "url": "https://www.patagonia.com/home/",
+     "evidence": "Read Yvon's Letter",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Kotn",
+     "url": "https://kotn.com/",
+     "evidence": "in 2017, we built our first school",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{Year}: {what we did}. Today, {count}. — {first name}, {role}"
+  },
+  {
+   "id": "exact-place-and-hours",
+   "description": "Physical businesses write addresses, neighbourhoods, opening hours and lead times in full sentences or lists.",
+   "niches": [
+    "coffee-cafe",
+    "restaurant",
+    "hotel-travel"
+   ],
+   "seenOn": [
+    {
+     "site": "Monmouth Coffee",
+     "url": "https://www.monmouthcoffee.co.uk/",
+     "evidence": "Monday to Saturday 8am to 7pm Closed Sunday",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Tartine Bakery",
+     "url": "https://tartinebakery.com/",
+     "evidence": "special order cakes require a seven day lead time",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Workshop Coffee",
+     "url": "https://www.workshopcoffee.com/",
+     "evidence": "now open on Eccleston Street, Belgravia",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "AutoCamp",
+     "url": "https://autocamp.com/",
+     "evidence": "nearby places named per site: Virgin River, Woods Hole",
+     "evidenceType": "description (observed, paraphrased)"
+    }
+   ],
+   "template": "{Street}, {neighbourhood}. {Days} {open}–{close}. {one practical rule: card only / walk-in / 7-day notice}"
+  },
+  {
+   "id": "price-and-terms-on-homepage",
+   "description": "The price and its terms appear on the homepage as plain text, not hidden behind 'See pricing'.",
+   "niches": [
+    "health-clinic",
+    "saas",
+    "fintech",
+    "furniture-home"
+   ],
+   "seenOn": [
+    {
+     "site": "Parsley Health",
+     "url": "https://www.parsleyhealth.com/",
+     "evidence": "$150/month or $1,500/year (in-network)",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Mailchimp",
+     "url": "https://mailchimp.com/",
+     "evidence": "Send up to 6,000 emails each month.",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Monzo",
+     "url": "https://monzo.com/",
+     "evidence": "up to 3.80% AER interest (variable), paid monthly",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Floyd",
+     "url": "https://www.floydhome.com/",
+     "evidence": "Queen Bed w/ Headboard For Under $1,200",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{price}/{period} ({condition}) · {what's included in one line}"
+  },
+  {
+   "id": "measured-comparison-named-rival",
+   "description": "Comparisons give a measured multiple or percent against a named alternative.",
+   "niches": [
+    "saas",
+    "ai-product",
+    "fintech"
+   ],
+   "seenOn": [
+    {
+     "site": "Plausible",
+     "url": "https://plausible.io/",
+     "evidence": "Our script is 54 times smaller than Google Analytics.",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Anthropic",
+     "url": "https://www.anthropic.com/",
+     "evidence": "costs 40% less to run than Opus 5",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Wise",
+     "url": "https://wise.com/gb/",
+     "evidence": "Over 70% arrive in under 20 seconds.",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{number}x {smaller/faster/cheaper} than {named alternative}, {measured how}"
+  },
+  {
+   "id": "one-joke-then-facts",
+   "description": "Wit appears once, as a single line, and is immediately followed by plain operational facts. The AI sample instead puts a quip in nearly every block.",
+   "niches": [
+    "coffee-cafe",
+    "restaurant",
+    "jewelry",
+    "saas"
+   ],
+   "seenOn": [
+    {
+     "site": "Stumptown Coffee",
+     "url": "https://www.stumptowncoffee.com/",
+     "evidence": "No secret handshakes required.",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "sweetgreen",
+     "url": "https://www.sweetgreen.com/",
+     "evidence": "SERVED WARMMM",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Mejuri",
+     "url": "https://www.mejuri.com/",
+     "evidence": "Not a bug. Black Friday is over.",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Ghost",
+     "url": "https://ghost.org/",
+     "evidence": "No more suffering through clumsy toolbars or drag & oops.",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{one-line joke}. {Fact with a number}. {Fact with a place or time}."
+  },
+  {
+   "id": "question-head-as-offer",
+   "description": "Question headlines are used only when the next element answers them with an action (demo, quiz, calculator).",
+   "niches": [
+    "saas",
+    "coffee-cafe"
+   ],
+   "seenOn": [
+    {
+     "site": "Basecamp",
+     "url": "https://basecamp.com/",
+     "evidence": "How about a quick demonstration?",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Counter Culture Coffee",
+     "url": "https://counterculturecoffee.com/",
+     "evidence": "Can't Decide?  (followed by 'Take the quiz')",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Basecamp",
+     "url": "https://basecamp.com/",
+     "evidence": "Want to see a live demo and ask some questions first?",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{Question the visitor would ask}? → [{button that answers it}]"
+  },
+  {
+   "id": "keep-native-names",
+   "description": "Dish, farm, place and company names stay in their original language or exact form instead of being translated into generic descriptions.",
+   "niches": [
+    "restaurant",
+    "coffee-cafe",
+    "kids-toys"
+   ],
+   "seenOn": [
+    {
+     "site": "Dishoom",
+     "url": "https://www.dishoom.com/",
+     "evidence": "Bun (& Brun) Maska",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Onyx Coffee Lab",
+     "url": "https://onyxcoffeelab.com/",
+     "evidence": "Guatemala El Injerto Gesha",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Monmouth Coffee",
+     "url": "https://www.monmouthcoffee.co.uk/",
+     "evidence": "Finca Don Carlos / Café de Nariño – Lot 1",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "GRIMM'S",
+     "url": "https://www.grimms.eu/en/",
+     "evidence": "GRIMM'S Spiel und Holz Design",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{Native name} — {2-3 word plain gloss}"
+  },
+  {
+   "id": "product-name-as-headline",
+   "description": "Section heads are the actual product or release name, sometimes with a version, instead of a benefit slogan.",
+   "niches": [
+    "ai-product",
+    "fintech",
+    "furniture-home",
+    "coffee-cafe"
+   ],
+   "seenOn": [
+    {
+     "site": "Anthropic",
+     "url": "https://www.anthropic.com/",
+     "evidence": "Introducing Claude Opus 5.5",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Monzo",
+     "url": "https://monzo.com/",
+     "evidence": "It all starts with a Hot Coral card",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Floyd",
+     "url": "https://www.floydhome.com/",
+     "evidence": "NEW: THE FLOYD BED - UPHOLSTERED",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Stumptown Coffee",
+     "url": "https://www.stumptowncoffee.com/",
+     "evidence": "NANO CHALLA",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{Product name} {version/variant}"
+  },
+  {
+   "id": "audience-subheads-for-x",
+   "description": "When a product serves several groups, sub-heads are literal 'For X' labels.",
+   "niches": [
+    "fintech",
+    "developer-tool"
+   ],
+   "seenOn": [
+    {
+     "site": "Wise",
+     "url": "https://wise.com/gb/",
+     "evidence": "For relocators",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Wise",
+     "url": "https://wise.com/gb/",
+     "evidence": "For frequent senders",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Stripe",
+     "url": "https://stripe.com/",
+     "evidence": "Stripe for startups",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Mercury",
+     "url": "https://mercury.com/",
+     "evidence": "Mercury for personal",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "For {audience noun}  |  {Brand} for {audience}"
+  },
+  {
+   "id": "since-year-history",
+   "description": "Credibility from a dated history line, not adjectives.",
+   "niches": [
+    "furniture-home",
+    "hotel-travel",
+    "fashion-ecommerce",
+    "restaurant"
+   ],
+   "seenOn": [
+    {
+     "site": "Floyd",
+     "url": "https://www.floydhome.com/",
+     "evidence": "Since 2013, Floyd has made modular furniture",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Intrepid Travel",
+     "url": "https://www.intrepidtravel.com/en",
+     "evidence": "Creating positive change since 1989",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Kotn",
+     "url": "https://kotn.com/",
+     "evidence": "Since 2016, our work with farming families in Egypt",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Dishoom",
+     "url": "https://www.dishoom.com/",
+     "evidence": "B. Merwan on Bombay's Grant Road dating from 1914",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "Since {year}, {we} {verb} {specific object}."
+  },
+  {
+   "id": "caption-as-story",
+   "description": "Image captions carry an exact place, year or person, turning photos into evidence.",
+   "niches": [
+    "restaurant",
+    "nonprofit",
+    "fashion-ecommerce"
+   ],
+   "seenOn": [
+    {
+     "site": "Dishoom",
+     "url": "https://www.dishoom.com/",
+     "evidence": "ABOVE: Brewing morning Chai, Bombay",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "GiveDirectly",
+     "url": "https://www.givedirectly.org/",
+     "evidence": "Monica and her newborn baby in Malawi",
+     "evidenceType": "quote (verified in page source)"
+    },
+    {
+     "site": "Kotn",
+     "url": "https://kotn.com/",
+     "evidence": "Its 37 students became the first in their village",
+     "evidenceType": "quote (verified in page source)"
+    }
+   ],
+   "template": "{ABOVE/LEFT}: {who/what}, {place}, {year}"
+  },
+  {
+   "id": "let-sentences-run-long",
+   "description": "Real body copy keeps about one sentence in nine at 20+ words (median 11% of sentences) and mixes in 1-6 word lines; the AI sample has about half as many long sentences (6.5%).",
+   "niches": [
+    "all"
+   ],
+   "seenOn": [
+    {
+     "site": "Basecamp",
+     "url": "https://basecamp.com/",
+     "evidence": "history paragraph with a run of nouns",
+     "evidenceType": "description (observed, paraphrased)"
+    },
+    {
+     "site": "Monmouth Coffee",
+     "url": "https://www.monmouthcoffee.co.uk/",
+     "evidence": "sourcing paragraph naming farms and travel",
+     "evidenceType": "description (observed, paraphrased)"
+    },
+    {
+     "site": "AutoCamp",
+     "url": "https://autocamp.com/",
+     "evidence": "location blurbs naming nearby places",
+     "evidenceType": "description (observed, paraphrased)"
+    }
+   ],
+   "template": "One explanatory sentence of 20-30 words per section that lists the real parts (who, where, how many), then a short follow-up."
+  }
+ ]
+}

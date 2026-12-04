@@ -1,0 +1,252 @@
+{
+  "id": "skeuomorphism",
+  "name": "Skeuomorphism (tactile / neo-skeuomorphic)",
+  "aliases": [
+    "skeuomorphic",
+    "realistic UI",
+    "tactile UI",
+    "neo-skeuomorphism",
+    "hardware UI",
+    "physical UI",
+    "retro tactile",
+    "glossy buttons"
+  ],
+  "summary": "Interface elements imitate physical objects and materials: buttons with real thickness and a lit top edge, knobs, switches, paper, leather, metal, glass screens. The 2024-26 revival ('tactile' or neo-skeuomorphism) is restrained: modern layouts with a few objects rendered with believable light (gradients + inset highlights + cast shadows from a single light source). Colour comes from the materials themselves, with gradients that simulate light.",
+  "era": "Dominant in Apple iOS 1-6 / early web 2.0 (2007-2013), replaced by flat design (iOS 7, 2013). Revival since ~2022 as 'tactile'/'neo-skeuo' on brand and product sites (Playdate, Poolsuite, Family wallet, Teenage Engineering-like hardware pages), and Josh Comeau-style 3D buttons. Status: rising as an accent; dated if done as full 2010 textures (linen, stitched leather).",
+  "promptKeywords": [
+    "skeuomorphic",
+    "skeuomorphism",
+    "realistic",
+    "tactile",
+    "physical",
+    "hardware",
+    "knobs",
+    "retro gadget",
+    "glossy",
+    "3d buttons",
+    "pressable",
+    "ios 6",
+    "vintage UI",
+    "analog",
+    "dashboard dials"
+  ],
+  "fitsNiches": [
+    "music-artist",
+    "developer-tool",
+    "kids-toys",
+    "coffee-cafe",
+    "automotive",
+    "fintech",
+    "creative-agency",
+    "designer-portfolio",
+    "event-conference"
+  ],
+  "avoidNiches": [
+    "law-consulting",
+    "health-clinic",
+    "nonprofit",
+    "real-estate",
+    "architecture-studio"
+  ],
+  "fitsVibes": [
+    "tactile",
+    "playful",
+    "nostalgic",
+    "retro",
+    "crafted",
+    "quirky",
+    "warm",
+    "handmade",
+    "fun"
+  ],
+  "intensity": {
+    "accent": "One pressable 3D CTA button (Josh Comeau style) or one product 'object' (a device, a card, a toggle panel) with realistic lighting on an otherwise modern flat page.",
+    "full": "A whole interface treated as an object: device frame, physical controls (switches, knobs, segmented buttons), material surfaces with subtle gradient lighting, consistent top-left light source, tactile press animations. Typography and layout remain modern and legible."
+  },
+  "references": [
+    {
+      "name": "Playdate (Panic) — order button",
+      "url": "https://play.date/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "linear-gradient(#9400ff, #5c00ff) (lit top → darker bottom); :active linear-gradient(#4a00d1, #7800ff) (inverted = pressed)",
+        "border": "none",
+        "boxShadow": "rest: inset 0 0.05em 0.05em rgba(255,255,255,0.6) /* top highlight */, inset 0 -0.05em 0.08em rgba(0,0,0,.5) /* bottom inner shadow */ …; active: inset 0 0.05em 0.15em rgba(0,0,0,.5) /* top shadow */, inset 0 -0.03em 0.03em rgba(255,255,255,0.6) /* bottom highlight */, 0 .05em .2em rgba(0,0,0,.2) /* cast */",
+        "radius": "3em (pill)",
+        "other": "text-shadow 0 .02em .04em rgba(0,0,0,.4); padding shifts .1em→.15em top on press; quote cards white with 0 .1em .3em rgba(0,0,0,.15)"
+      },
+      "notes": "Textbook modern skeuo button: em-based (scales with font), gradient reversed on press, highlight moves from top to bottom. Brand purple used as the material colour."
+    },
+    {
+      "name": "Josh W. Comeau — Building a Magical 3D Button",
+      "url": "https://www.joshwcomeau.com/animation/3d-button/",
+      "source": "article",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "front hsl(345deg 100% 47%); edge linear-gradient(to left, hsl(340deg 100% 16%) 0%, hsl(340deg 100% 32%) 8% … 92%, hsl(340deg 100% 16%) 100%); shadow hsl(0deg 0% 0% / 0.25)",
+        "border": "none",
+        "boxShadow": "implemented as stacked layers (shadow, edge, front) instead of box-shadow",
+        "radius": "12px",
+        "other": "front translateY(-4px) rest / -6px hover / -2px active; shadow translateY(2px/4px/1px); transitions 600ms cubic-bezier(0.3,0.7,0.4,1), hover 250ms cubic-bezier(0.3,0.7,0.4,1.5), active 34ms; hover filter brightness(110%)"
+      },
+      "notes": "Edge colour = same hue, much darker (lightness 16-32%) — a pure tonal recipe that maps to the 800/950 steps of the button's own scale."
+    },
+    {
+      "name": "Josh W. Comeau — Designing Beautiful Shadows in CSS",
+      "url": "https://www.joshwcomeau.com/css/designing-shadows/",
+      "source": "article",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "",
+        "border": "",
+        "boxShadow": "layered: 0 1px 1px hsl(0deg 0% 0% / 0.075), 0 2px 2px …, 0 4px 4px …, 0 8px 8px …, 0 16px 16px hsl(0deg 0% 0% / 0.075); single: 4.0px 8.0px 8.0px hsl(0deg 0% 0% / 0.38)",
+        "radius": "",
+        "other": "Colour-matched shadows e.g. hsl(220deg 60% 50% / 0.333)"
+      },
+      "notes": "Principles: one light source for every element (above, slightly left); keep offset ratio constant; higher elevation = larger offset & blur, lower opacity; tint shadows with the background hue instead of black."
+    },
+    {
+      "name": "Poolsuite FM",
+      "url": "https://poolsuite.net/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "",
+        "border": "",
+        "boxShadow": "media buttons 0px 1px 0px 0px #000, 0px 1px 0px 0px #fff inset; windows 5px 5px 0px #0003; component 0px 50px 80px -50px #0000004d",
+        "radius": "",
+        "other": "Retro Mac OS window chrome as the UI metaphor"
+      },
+      "notes": "Nostalgic skeuo of software (old OS chrome) rather than physical materials: 1px white inset highlight + 1px black under-edge."
+    },
+    {
+      "name": "Family (wallet) site",
+      "url": "https://family.co/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "skeleton shimmer linear-gradient(90deg,#f3f5f7 50%,#ededed,#f3f5f7); surfaces #fff on #f4f4f4",
+        "border": "",
+        "boxShadow": "0 0 0 1px rgba(0,0,0,0.04)",
+        "radius": "0.6rem, 8px, 40px",
+        "other": "Tactile feel is carried mostly by rendered 3D/realistic product imagery and motion rather than CSS textures"
+      },
+      "notes": "Modern neo-skeuo: very clean CSS (hairline 4% rings) with the realism pushed into imagery — the safe way to do it today."
+    },
+    {
+      "name": "Teenage Engineering",
+      "url": "https://teenage.engineering/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "#fff, #E5E5E5, #f5f5f5, #272727",
+        "border": "",
+        "boxShadow": "",
+        "radius": "0 most common",
+        "other": ""
+      },
+      "notes": "Opposite strategy: flat/minimal site where photography of physical hardware supplies all the tactility. Useful contrast for when NOT to skeuo the UI itself."
+    }
+  ],
+  "recipe": {
+    "tokens": {
+      "--light-angle": "top-left",
+      "--material": "var(--primary-500)",
+      "--material-top": "var(--primary-400)",
+      "--material-bottom": "var(--primary-700)",
+      "--edge": "var(--primary-900)",
+      "--highlight": "color-mix(in oklch, white 55%, transparent)",
+      "--cast": "0 2px 2px color-mix(in oklch, var(--neutral-950) 12%, transparent), 0 6px 10px color-mix(in oklch, var(--neutral-950) 12%, transparent)"
+    },
+    "css": ":root {\n  --page: var(--neutral-100);\n  --panel-top: var(--neutral-50);\n  --panel-bottom: var(--neutral-200);\n  --text: var(--neutral-900);\n  --highlight: color-mix(in oklch, white 60%, transparent);\n  --under: color-mix(in oklch, var(--neutral-950) 35%, transparent);\n  --cast: 0 1px 1px color-mix(in oklch, var(--neutral-950) 10%, transparent), 0 4px 6px color-mix(in oklch, var(--neutral-950) 10%, transparent), 0 12px 24px color-mix(in oklch, var(--neutral-950) 10%, transparent);\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --page: var(--neutral-950);\n    --panel-top: var(--neutral-800);\n    --panel-bottom: var(--neutral-900);\n    --text: var(--neutral-50);\n    --highlight: color-mix(in oklch, white 18%, transparent);\n    --under: color-mix(in oklch, black 60%, transparent);\n    --cast: 0 1px 1px color-mix(in oklch, black 40%, transparent), 0 8px 20px color-mix(in oklch, black 45%, transparent);\n  }\n}\nbody { background: var(--page); color: var(--text); }\n/* a physical panel / device face */\n.skeuo-panel {\n  background: linear-gradient(to bottom, var(--panel-top), var(--panel-bottom));\n  border-radius: 20px;\n  box-shadow: inset 0 1px 0 var(--highlight), inset 0 -1px 0 color-mix(in oklch, var(--neutral-950) 8%, transparent), var(--cast);\n  padding: 28px;\n}\n/* pressable 3D button (Comeau layering) */\n.press { position: relative; border: 0; padding: 0; background: transparent; cursor: pointer; outline-offset: 4px; }\n.press .edge { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(to left, var(--primary-950) 0%, var(--primary-800) 8%, var(--primary-800) 92%, var(--primary-950) 100%); }\n.press .front {\n  position: relative; display: block; padding: 12px 32px; border-radius: 12px;\n  background: linear-gradient(to bottom, var(--primary-400), var(--primary-600));\n  color: white; font-weight: 700;\n  box-shadow: inset 0 1px 0 color-mix(in oklch, white 45%, transparent);\n  text-shadow: 0 1px 1px color-mix(in oklch, var(--primary-950) 50%, transparent);\n  transform: translateY(-4px);\n  transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);\n}\n.press:hover .front { transform: translateY(-6px); transition-duration: 250ms; transition-timing-function: cubic-bezier(0.3, 0.7, 0.4, 1.5); }\n.press:active .front { transform: translateY(-1px); transition-duration: 34ms; background: linear-gradient(to bottom, var(--primary-600), var(--primary-500)); }\n.press::before { content: \"\"; position: absolute; inset: 0; border-radius: 12px; background: color-mix(in oklch, var(--neutral-950) 25%, transparent); transform: translateY(2px); filter: blur(4px); }\n.press:focus-visible { outline: 2px solid var(--primary-700); }\n/* toggle switch with a lit knob */\n.switch { width: 52px; height: 30px; border-radius: 999px; background: linear-gradient(to bottom, var(--neutral-300), var(--neutral-200)); box-shadow: inset 0 2px 4px var(--under); position: relative; }\n.switch[aria-checked=\"true\"] { background: linear-gradient(to bottom, var(--secondary-600), var(--secondary-500)); }\n.switch::after { content: \"\"; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(to bottom, white, var(--neutral-200)); box-shadow: 0 1px 2px var(--under), inset 0 -1px 0 color-mix(in oklch, var(--neutral-950) 10%, transparent); transition: transform 180ms cubic-bezier(0.3, 0.7, 0.4, 1.3); }\n.switch[aria-checked=\"true\"]::after { transform: translateX(22px); }\n@media (prefers-reduced-motion: reduce) { .press .front, .switch::after { transition: none; } }",
+    "rules": [
+      "One light source for everything (top, slightly left): highlights on top edges (inset 0 1px white 45-60%), dark edges at the bottom, cast shadows downward.",
+      "Materials are gradients of ONE colour scale: lighter step on top (400), darker step at the bottom (600-700), edge/side in 800-950 (Comeau: lightness 47% front, 16-32% edge).",
+      "Pressed = gradient reversed or darkened + highlight moves to the bottom + element moves down (Playdate pattern).",
+      "Size shadows/highlights in em so they scale with the control (Playdate uses .05em).",
+      "Layered cast shadows (3-5 layers, low alpha, doubling offsets) rather than one big blurry shadow; tint shadows toward the background hue.",
+      "Keep layout, spacing and type modern; skeuo applies to objects, not to the page grid.",
+      "No noisy textures (linen, leather, wood grain) unless the brand truly is about that material — and then as subtle photography, not CSS noise.",
+      "Push realism into imagery/3D renders when possible; keep CSS skeuo for a few controls."
+    ]
+  },
+  "color": {
+    "light": "Page neutral-100; physical panels gradient neutral-50 → neutral-200 with white inset top highlight and layered neutral-950 10% casts. Primary button: gradient primary-400 → primary-600, side edge primary-800/950, white label with a primary-950 text-shadow. Toggles 'on' in secondary-500/600. Text neutral-900.",
+    "dark": "Page neutral-950; panels neutral-800 → neutral-900 with white 18% top highlight and black 40-45% casts; button gradient primary-400 → primary-600 stays (materials keep their colour in the dark) with primary-950 edge; text neutral-50.",
+    "principles": [
+      "Colour = material: each object has one hue whose scale steps simulate lighting (top light, bottom shade, edge).",
+      "Saturation lives in the objects you're meant to touch (buttons, toggles, LEDs); surrounding surfaces are desaturated neutrals like real plastic/metal.",
+      "Small 'LED' accents (secondary-400 glow) for status — very effective and on-theme.",
+      "Never use pure black shadows on coloured objects — use the object's 900/950 step for edges."
+    ],
+    "hueCount": "1-2 material hues (primary for actions, secondary for status/toggles) + neutral 'plastic/metal'.",
+    "avoid": [
+      "Rainbow glossy 'web 2.0' buttons in many colours.",
+      "Grey gradients with black drop shadows (dirty, dated).",
+      "Inconsistent light direction between elements.",
+      "Linen/denim/leather background textures."
+    ]
+  },
+  "typography": [
+    "Modern, crisp UI sans for labels (Inter, Geist, IBM Plex Sans) — real devices use utilitarian type.",
+    "Mono or condensed technical faces for readouts/labels (IBM Plex Mono, JetBrains Mono, Space Mono, Barlow Condensed).",
+    "Retro-tactile brands: rounded geometric (Nunito, Varela Round) or a pixel/bitmap accent font used sparingly.",
+    "Subtle embossed text-shadow only on button labels, never on body copy."
+  ],
+  "components": [
+    "GET it: primary CTA button, toggles/switches, sliders/knobs, segmented controls, device/app mockups, music players, calculators/configurators, physical-looking cards (tickets, credit cards).",
+    "MAY: nav as a hardware strip, one hero 'object'.",
+    "MUST NOT: body text containers, long forms (keep fields flat with clear borders), tables, every card."
+  ],
+  "motion": [
+    "Physical presses: fast down (30-60ms), springy release (250-600ms with slight overshoot) — Comeau timings.",
+    "Knob rotation, switch knob slide with overshoot, LED pulse.",
+    "Sound and haptics fit the style (optional, user-initiated).",
+    "Reduced motion: instant state changes."
+  ],
+  "accessibility": [
+    "Skeuo gives strong affordances (buttons look pressable) — an accessibility plus versus flat/neumorphic UI.",
+    "Ensure label contrast on gradient buttons at the LIGHTEST point of the gradient.",
+    "States must also be shown by text/icon/colour change, not only by depth.",
+    "Visible focus ring outside the 3D object (outline-offset 4px)."
+  ],
+  "performance": [
+    "Gradients and box-shadows are cheap; avoid blur filters on many elements and large texture images.",
+    "Animate transform only; Comeau's layered approach avoids animating box-shadow."
+  ],
+  "browserSupport": "Universal.",
+  "combinesWith": [
+    "minimalism",
+    "neumorphism"
+  ],
+  "clashesWith": [
+    "glassmorphism",
+    "liquid-glass",
+    "aurora-ui",
+    "neubrutalism",
+    "material-design",
+    "flat-design"
+  ],
+  "sloppyVersion": [
+    "2011-style glossy gel buttons with a white 50% top half and heavy black drop shadow.",
+    "Linen/leather/wood textures everywhere, stitched borders.",
+    "Every card raised with inconsistent shadows from different light directions.",
+    "Realistic objects mixed with flat outline icons and a glass nav."
+  ],
+  "sources": [
+    "https://play.date/",
+    "https://www.joshwcomeau.com/animation/3d-button/",
+    "https://www.joshwcomeau.com/css/designing-shadows/",
+    "https://poolsuite.net/",
+    "https://family.co/",
+    "https://teenage.engineering/",
+    "https://www.nngroup.com/articles/flat-design/"
+  ]
+}

@@ -3,12 +3,19 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { audit } from "../dist/lib/audit.js";
-import { buildPalette, contrast, MOODS } from "../dist/lib/color.js";
+import { buildPalette, colorCss, contrast, hexToRgb, MOODS, rgbToOklch, STEPS } from "../dist/lib/color.js";
 import { brandHexes, composeDNA, sectionSlot } from "../dist/lib/compose.js";
 import { detectNiche, library } from "../dist/lib/library.js";
 import { motionLevel, themeChoice } from "../dist/lib/brief-utils.js";
 import { recommend } from "../dist/lib/recommend.js";
 import { buildSpec } from "../dist/lib/spec.js";
+import { pickMoments } from "../dist/lib/motion-pick.js";
+import { detectCopyTells } from "../dist/lib/copy.js";
+import { readFileSync } from "node:fs";
+import { BUDGETS } from "../dist/lib/imagery.js";
+import { MOTIFS } from "../dist/data/motifs.js";
+import { TREATMENTS } from "../dist/data/imagery.js";
+import { styleRequest, suggestStyles, getStyle, themeCss } from "../dist/lib/styles.js";
 import { getDirection } from "../dist/data/directions.js";
 import { clashCount, expandVibe, textTraits } from "../dist/lib/taste.js";
 
@@ -353,6 +360,171 @@ t("colour system 'no hue' turns the accent into ink; brand colours never get it"
   assert.ok(found, "no ink system found for a minimal architecture brand in 12 variants");
   for (let v = 0; v < 6; v++)
     assert.notEqual(composeDNA({ product: "cafe", brand: "#C2410C", vibe: "minimal, editorial" }, undefined, v).colorSystem?.accentMode, "ink");
+});
+
+
+t("shades: monotonic scales, brand hex on its anchor step, roles resolve to scale steps", () => {
+  const L = (h) => rgbToOklch(hexToRgb(h)).l;
+  for (const m of MOODS)
+    for (const b of [[], ["#22C55E"], ["#1E3A8A", "#F97316"], ["#FFFFFF"], ["#000000"], ["#F4D35E"]]) {
+      const p = buildPalette(m, b);
+      for (const n of ["primary", "secondary", "neutral"]) {
+        const sc = p.scales[n];
+        for (let i = 1; i < STEPS.length; i++)
+          assert.ok(L(sc.steps[STEPS[i]]) <= L(sc.steps[STEPS[i - 1]]) + 0.005, `${m.id} ${b} ${n} ${STEPS[i]} not darker than ${STEPS[i - 1]}`);
+      }
+      if (b[0]) assert.equal(p.scales.primary.steps[p.scales.primary.anchor], b[0].toUpperCase());
+      if (b[1]) assert.equal(p.scales.secondary.steps[p.scales.secondary.anchor], b[1].toUpperCase());
+      for (const mode of ["light", "dark"])
+        for (const [k, v] of Object.entries(p.roles[mode])) assert.ok(/^(primary|secondary|neutral)-\d+$|^#[0-9A-F]{6}$/.test(v), `${k}=${v}`);
+    }
+});
+t("shades: colour CSS has one source var per scale, live derivation and dark re-pointing", () => {
+  const p = buildPalette(MOODS[0], ["#C2410C"]);
+  const css = colorCss(p, "both");
+  assert.match(css, /--primary: #C2410C;/);
+  assert.match(css, /--neutral-tint: var\(--primary\);/, "brand-tinted greys follow --primary");
+  assert.match(css, /@supports \(color: oklch\(from red l c h\)\)/);
+  assert.match(css, new RegExp(`--primary-${p.scales.primary.anchor}: var\\(--primary\\);`));
+  assert.match(css, /\[data-theme="dark"\] \{\n  --bg: var\(--neutral-950\);/);
+  assert.ok(!/--bg: #/.test(css), "semantic tokens never hard-code hex");
+});
+
+t("styles: applied only when asked, never from generic vibe words or real-world words", () => {
+  const req = (b) => styleRequest({ product: "x", vibe: "", ...b });
+  assert.equal(req({ style: "glassmorphism" }).picked.style.id, "glassmorphism");
+  assert.equal(req({ style: "glassmorphism" }).picked.intensity, "accent", "glass defaults to accent");
+  assert.equal(req({ style: "glass everywhere" }).picked.intensity, "full");
+  assert.equal(req({ style: "neo-brutalist" }).picked.style.id, "neubrutalism");
+  assert.equal(req({ style: "Bento grid" }).picked.style.id, "bento-grid");
+  assert.equal(req({ style: "none" }).none, true);
+  assert.equal(req({ style: "you decide" }).picked, undefined);
+  assert.equal(req({ vibe: "clean, bold, minimal, glossy, modern" }).picked, undefined, "vibe words never trigger");
+  assert.equal(req({ product: "Japanese bento box restaurant in Karachi" }).picked, undefined);
+  assert.equal(req({ product: "brutalist architecture studio" }).picked, undefined);
+  assert.equal(req({ product: "Aurora — frosted cupcakes bakery" }).picked, undefined);
+  assert.equal(req({ product: "AI notes app", vibe: "futuristic", references: "love Apple liquid glass" }).picked.style.id, "liquid-glass");
+  assert.equal(req({ product: "AI notes app", references: "hate glassmorphism, love Linear" }).picked, undefined, "negated");
+  assert.ok(getStyle("soft ui").id === "neumorphism" && getStyle("clay").id === "claymorphism");
+});
+t("styles: recipe dark blocks follow the page theme", () => {
+  const css = ".a{color:red}\n@media (prefers-color-scheme: dark) {\n  .a { color: blue; }\n  @supports (x:y) { .b{c:d} }\n}\n.c{e:f}";
+  assert.equal(themeCss(css, "light"), ".a{color:red}\n\n.c{e:f}");
+  assert.match(themeCss(css, "dark"), /\.a \{ color: blue; \}[\s\S]*\.b\{c:d\}[\s\S]*\.c\{e:f\}/);
+  assert.ok(!/prefers-color-scheme/.test(themeCss(css, "dark")));
+  assert.equal(themeCss(css, "both"), css);
+  for (const s of ["glassmorphism", "flat-design", "neumorphism"]) {
+    const c = themeCss(getStyle(s).recipe.css, "light");
+    assert.equal((c.match(/\{/g) ?? []).length, (c.match(/\}/g) ?? []).length, `${s} braces balanced`);
+  }
+});
+t("styles: suggestions put None first for quiet brands and skip avoided niches", () => {
+  const quiet = suggestStyles({ product: "coffee shop", vibe: "calm, minimal, warm" }, "coffee-cafe");
+  assert.ok(quiet.noneFirst);
+  assert.ok(!quiet.options.some((o) => getStyle(o.style.id).avoidNiches.includes("coffee-cafe")));
+  const loud = suggestStyles({ product: "AI agent platform", vibe: "futuristic, techy, immersive" }, "ai-product");
+  assert.ok(!loud.noneFirst && loud.options.length >= 1, JSON.stringify(loud.options.map((o) => o.style.id)));
+});
+t("styles: spec gets a Visual style section only when asked, with the hue-gap warning for glass", () => {
+  const d = getDirection("dev-noir");
+  const plain = { product: "Kiln — GPU deploy CLI", vibe: "technical, precise" };
+  assert.ok(!/## Visual style/.test(buildSpec(d, plain, composeDNA(plain, d))));
+  const asked = { ...plain, style: "glassmorphism", brand: "#2563EB #F97316" };
+  const spec = buildSpec(d, asked, composeDNA(asked, d));
+  assert.match(spec, /## Visual style — Glassmorphism/);
+  assert.match(spec, /apart in hue/, "blue + orange gap warning");
+});
+
+t("moments: optional, level-budgeted, bound to a real section, asked ones always win", () => {
+  const moments = (b, v = 0) => (composeDNA(b, undefined, v).motion?.moments ?? []);
+  for (let v = 0; v < 4; v++) assert.equal(moments({ product: "GoofyJin — specialty coffee shop", vibe: "calm, minimal, warm", motion: "subtle" }, v).length, 0, "calm subtle brand gets none");
+  assert.equal(moments({ product: "cafe", vibe: "warm", motion: "none" }).length, 0);
+  for (let v = 0; v < 4; v++) {
+    const m = moments({ product: "Daal Roti — desi restaurant with a big menu", vibe: "warm, bold, playful", motion: "expressive" }, v);
+    assert.ok(m.length <= 1, "expressive budget is 1");
+    const c = moments({ product: "Safar — guided trips to Hunza", vibe: "adventurous, calm, cinematic", motion: "cinematic" }, v);
+    assert.ok(c.length <= 2 && new Set(c.map((x) => x.slot)).size === c.length, "cinematic: ≤2 on different sections");
+  }
+  const dna = composeDNA({ product: "Daal Roti — desi restaurant", vibe: "warm", motion: "expressive", content: "" }, undefined, 0);
+  for (const x of dna.motion.moments) assert.ok(dna.layout.sections.some((s) => s.slot === x.slot), "moment bound to a section on the page");
+  const asked = moments({ product: "my travel blog", vibe: "calm", motion: "subtle", references: "featured images full-screen that change as I scroll" });
+  assert.equal(asked[0]?.moment.id, "pinned-image-sequence");
+  assert.ok(asked[0].asked);
+  const rail = moments({ product: "Biryani house restaurant", vibe: "warm", motion: "subtle, but the menu should scroll horizontally" });
+  assert.equal(rail[0]?.moment.id, "horizontal-rail");
+  const pinned = composeDNA({ product: "Safar — guided trips to Hunza", vibe: "adventurous, cinematic", motion: "cinematic", references: "horizontal scroll" }).motion;
+  if (pinned.moments.some((x) => x.moment.pins)) assert.ok(!pinned.patterns.some((p) => ["pinned-steps", "horizontal-scroll-section", "sticky-cards-stack"].includes(p.id)), "one pinning mechanism");
+  assert.equal(pickMoments({ level: "cinematic", vibe: "cinematic", briefText: "", sections: [{ slot: "hero", pattern: {} }], rand: () => 0.5, heroTaken: true }).length, 0, "WebGL owns the hero");
+});
+t("moments: spec names the section and prints the recipe", () => {
+  const d = getDirection("warm-organic");
+  const b = { product: "Daal Roti — desi restaurant with a big menu", vibe: "warm, bold, playful", motion: "expressive — menu should scroll horizontally" };
+  const spec = buildSpec(d, b, composeDNA(b, d));
+  assert.match(spec, /### Signature moments \(1\)/);
+  assert.match(spec, /Horizontal rail \(`horizontal-rail`\) → the \*\*menu-list\*\* section/);
+  assert.match(spec, /class="rail-track"/);
+});
+
+t("imagery: budgeted, image-free sections, niche-safe treatments, portfolio shows only the work", () => {
+  const im = (b, v = 0) => composeDNA(b, undefined, v).imagery;
+  const briefs = [
+    { product: "GoofyJin — specialty coffee shop in Lahore", vibe: "calm, minimal, warm" },
+    { product: "Safar — guided trips to Hunza", vibe: "adventurous, cinematic", motion: "cinematic" },
+    { product: "Ledgerly — accounting SaaS", vibe: "confident, modern, precise" },
+    { product: "Khaka — architecture studio", vibe: "minimal, architectural" },
+    { product: "Toto — wooden toys shop", vibe: "playful, warm" },
+    { product: "Daal Roti — desi restaurant", vibe: "warm, bold", motion: "expressive" },
+  ];
+  const tiles = new Set(["product-grid", "work-index"]);
+  for (const b of briefs)
+    for (let v = 0; v < 3; v++) {
+      const x = im(b, v);
+      const editorial = x.shots.filter((s) => !tiles.has(s.slot) && !(x.budget.max <= 3 && s.slot === "gallery")).reduce((n, s) => n + s.count, 0);
+      const moments = composeDNA(b, undefined, v).motion?.moments ?? [];
+      assert.ok(editorial <= x.budget.max + (moments.some((m) => m.moment.id === "pinned-image-sequence") ? 5 : 0), `${b.product} over budget: ${editorial} > ${x.budget.max}`);
+      assert.ok(x.noImage.length >= 1, `${b.product}: some sections must stay photo-free`);
+      assert.ok(!x.treatment.never.includes(composeDNA(b, undefined, v).niche?.id), `${b.product}: ${x.treatment.id} is wrong for this niche`);
+      assert.notEqual(x.motifs.primary.id, x.motifs.accent?.id);
+    }
+  for (let v = 0; v < 8; v++) {
+    const d = composeDNA({ product: "Ring Six — boxing gym", vibe: "bold, energetic, raw" }, undefined, v);
+    if (d.colorSystem?.accentMode === "ink") assert.notEqual(d.imagery.treatment.id, "duotone", "no-hue system keeps photo colour");
+  }
+  for (let v = 0; v < 4; v++) {
+    const r = im({ product: "Daal Roti — desi restaurant", vibe: "warm" }, v);
+    assert.ok(!["mono-to-colour", "duotone"].includes(r.treatment.id), "food is never grayscale or duotone");
+  }
+  const khaka = im({ product: "Khaka — architecture studio", vibe: "minimal, architectural" });
+  assert.ok(khaka.shots.every((s) => ["hero", "work-index", "gallery"].includes(s.slot)), "portfolio: no decorative photos " + khaka.shots.map((s) => s.slot));
+  assert.ok(Object.values(BUDGETS).every((b) => b.min <= b.max));
+  for (const m of MOTIFS) assert.ok(!/#[0-9a-f]{6}\b/i.test(m.css.replace(/%23[0-9a-f]{3,6}/gi, "")) && (m.id === "grain-overlay" || /var\(--/.test(m.css + m.placeholderFill)), `${m.id} uses shade vars, no raw hex`);
+  for (const t of TREATMENTS) assert.ok(!/#[0-9a-f]{6}\b/i.test(t.css), `${t.id} no raw hex`);
+});
+
+t("copy: composite tells separate the generated example pages from plain real-style copy", () => {
+  const page = (n) => readFileSync(new URL(`../../${n}/index.html`, import.meta.url), "utf8");
+  assert.ok(detectCopyTells(page("bachat")).score >= 3, "bachat reads as AI");
+  assert.ok(detectCopyTells(page("ringsix")).score >= 3, "ringsix reads as AI");
+  assert.ok(detectCopyTells(page("khaka")).score < 3);
+  const real = `<h1>Email for developers</h1><h2>Dishoom serves Bombay comfort food in eight cafés across the UK.</h2><h2>Menu</h2><h2>Visit us</h2>
+    <p>Since 2013 we have roasted coffee in small batches on a 15-kilo Probat in Lahore, and we ship on Tuesdays.</p><p>Open 8am to 11pm.</p><a>Book a table for tonight</a>`;
+  assert.equal(detectCopyTells(real).score, 0, JSON.stringify(detectCopyTells(real).findings));
+  const ids = (h) => detectCopyTells(h).findings.map((f) => f.id);
+  assert.ok(ids("<h2>Name it. Watch it fill.</h2>").includes("fragment-stack-headline"));
+  assert.ok(ids("<h2>Serious beans, goofy people.</h2>").includes("mirrored-pair-headline"));
+  assert.ok(ids("<h2>Before you order</h2>").includes("before-you-heading"));
+  assert.ok(ids("<p>A coach sets your weight, not your ego.</p>").includes("not-x-antithesis"));
+  assert.ok(!ids("<h2>Questions about delivery</h2>").length);
+});
+t("copy: spec carries the copy plan with patterns for the niche", () => {
+  const d = getDirection("warm-organic");
+  const b = { product: "Daal Roti — desi restaurant in Karachi", vibe: "warm, playful" };
+  const spec = buildSpec(d, b, composeDNA(b, d));
+  assert.match(spec, /## Copy\nMeasured on 43 real homepages/);
+  assert.match(spec, /### Patterns to use/);
+  assert.match(spec, /One joke per page/);
+  const quiet = buildSpec(d, { ...b, vibe: "calm, minimal" }, composeDNA({ ...b, vibe: "calm, minimal" }, d));
+  assert.match(quiet, /No jokes or cute asides/);
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);

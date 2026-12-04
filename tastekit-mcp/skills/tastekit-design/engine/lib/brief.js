@@ -11,6 +11,7 @@ export const briefShape = {
     brand: z.string().optional().describe("Existing brand colours (hex), logo, fonts"),
     content: z.string().optional().describe("Real copy / assets the user provided"),
     stack: z.string().optional().describe("Single HTML file, React + Tailwind, Next.js, ..."),
+    style: z.string().optional().describe("Optional visual style the user asked for (glassmorphism, liquid glass, aurora, bento grid, neubrutalism, claymorphism, neumorphism, skeuomorphism, flat, material, minimal) or 'none' / 'you decide'"),
 };
 export const BriefSchema = z.object(briefShape);
 export { motionLevel, themeChoice, tokenize } from "./brief-utils.js";

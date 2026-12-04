@@ -4,7 +4,8 @@
 
 import { type Direction } from "../data/directions.js";
 import { tokenize, type MotionLevel } from "./brief-utils.js";
-import { library, type MotionPattern, type MotionSystem } from "./library.js";
+import { library, type MotionPattern, type MotionSystem, type SectionPattern } from "./library.js";
+import { MOMENTS, type Moment } from "../data/moments.js";
 import { pickWeighted } from "./seed.js";
 import { expandVibe, groupFit, vibeGroups } from "./taste.js";
 
@@ -19,6 +20,61 @@ export interface MotionDNA {
   easing: string;
   patterns: MotionPattern[];
   webgl?: MotionPattern;
+  /** signature scroll moments, each bound to one section of this page */
+  moments: Array<{ moment: Moment; slot: string; pattern?: SectionPattern; asked: boolean }>;
+}
+
+/** GSAP patterns that pin a section; dropped when a signature moment already pins one. */
+const PINNING = new Set(["pinned-steps", "horizontal-scroll-section", "sticky-cards-stack"]);
+
+/**
+ * Pick 0–2 signature moments. Optional by design: subtle/none briefs get none unless they ask
+ * for one by name; expressive gets at most 1, cinematic at most 2. Each needs a free section slot.
+ */
+export function pickMoments(opts: {
+  level: MotionLevel;
+  vibe: string | undefined;
+  nicheId?: string;
+  briefText: string;
+  sections: Array<{ slot: string; pattern: SectionPattern }>;
+  rand: () => number;
+  /** the hero is already owned (e.g. by a WebGL signature) */
+  heroTaken?: boolean;
+}): MotionDNA["moments"] {
+  if (opts.level === "none") return [];
+  const lvl = RANK[opts.level];
+  const vibe = new Set(expandVibe(opts.vibe).map((t) => t.toLowerCase()));
+  const taken = new Set<string>(opts.heroTaken ? ["hero"] : []);
+  const slotFor = (m: Moment) => m.slots.find((s) => !taken.has(s) && opts.sections.some((x) => x.slot === s));
+  const scored = MOMENTS.map((m) => {
+    const asked = m.asks.test(opts.briefText);
+    const score =
+      (asked ? 10 : 0) +
+      (opts.nicheId && m.bestFor.includes(opts.nicheId) ? 3 : 0) +
+      2 * m.personality.filter((p) => vibe.has(p)).length;
+    return { m, asked, score };
+  }).filter((x) => x.asked || (RANK[x.m.minLevel] <= lvl && x.score >= 4));
+  const max = lvl >= 3 ? 2 : lvl === 2 ? 1 : 0;
+  const out: MotionDNA["moments"] = [];
+  // Asked-for moments first (always, up to 2), then seeded picks up to the level's budget.
+  for (const x of scored.filter((y) => y.asked)) {
+    if (out.length >= 2) break;
+    // Asked for but no matching section on this page: add one for it.
+    const slot = slotFor(x.m) ?? (x.m.slots[0] === "hero" ? undefined : `${x.m.slots[0]} (new section — add it)`);
+    if (!slot) continue;
+    taken.add(slot);
+    out.push({ moment: x.m, slot, pattern: opts.sections.find((s) => s.slot === slot)?.pattern, asked: true });
+  }
+  let pool = scored.filter((y) => !y.asked);
+  while (out.length < max && pool.length) {
+    const pick = pickWeighted(pool.filter((y) => slotFor(y.m)).map((y) => ({ item: y, score: y.score })), opts.rand, 3, 2);
+    if (!pick) break;
+    const slot = slotFor(pick.m)!;
+    taken.add(slot);
+    out.push({ moment: pick.m, slot, pattern: opts.sections.find((s) => s.slot === slot)?.pattern, asked: false });
+    pool = pool.filter((y) => y !== pick);
+  }
+  return out;
 }
 
 export function getPattern(id: string): MotionPattern | undefined {
@@ -38,6 +94,10 @@ export function pickMotion(opts: {
   rand: () => number;
   /** product + audience + goal, to honour recipes' "avoid when" scope notes */
   briefText?: string;
+  /** the page's sections, so signature moments can be bound to one */
+  sections?: Array<{ slot: string; pattern: SectionPattern }>;
+  /** full brief text (incl. vibe, references, motion answer) to catch explicit asks */
+  askText?: string;
 }): MotionDNA | null {
   const M = library().motion;
   if (opts.level === "none" || !M.systems.length) return null;
@@ -87,7 +147,7 @@ export function pickMotion(opts: {
   // Every page gets one considered hover behaviour; expressive+ pages one reveal for text or images.
   if (!has("micro")) add(M.patterns.filter((p) => p.group === "micro" && /hover|button|link/i.test(`${p.trigger} ${p.id}`)));
   if (lvl >= 2 && !has("text") && !has("image")) add(M.patterns.filter((p) => p.group === "text" || p.group === "image"));
-  const patterns = chosen.slice(0, lvl === 1 ? 4 : 5);
+  let patterns = chosen.slice(0, lvl === 1 ? 4 : 5);
 
   // WebGL only where the brief wants spectacle and a recipe really fits the brand.
   let webgl: MotionPattern | undefined;
@@ -101,5 +161,8 @@ export function pickMotion(opts: {
   }
 
   const easing = system.description.match(/cubic-bezier\([^)]+\)/)?.[0] ?? opts.direction?.motion.easing.match(/cubic-bezier\([^)]+\)/)?.[0] ?? "cubic-bezier(.25,1,.5,1)";
-  return { system, easing, patterns, webgl };
+  const moments = pickMoments({ level: opts.level, vibe: opts.vibe, nicheId: opts.nicheId, briefText: opts.askText ?? opts.briefText ?? "", sections: opts.sections ?? [], rand: opts.rand, heroTaken: !!webgl });
+  // One pinning mechanism per page: a moment that pins replaces the GSAP pinned patterns.
+  if (moments.some((x) => x.moment.pins)) patterns = patterns.filter((p) => !PINNING.has(p.id));
+  return { system, easing, patterns, webgl, moments };
 }

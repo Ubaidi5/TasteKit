@@ -63,6 +63,13 @@ export const BRIEF_QUESTIONS: BriefQuestion[] = [
     required: true,
   },
   {
+    id: "style",
+    question: "Any visual style you want? (glassmorphism, liquid glass, aurora gradients, bento grid, neubrutalism, claymorphism, neumorphism, skeuomorphism, flat, Material) — or none / you decide",
+    why: "Styles are optional flavours. Most brands need none; a named style changes surfaces, shadows and how colour is used.",
+    options: ["None — keep it clean", "You decide (suggest one if it fits)", "Glass / Liquid Glass", "Bento grid", "Neubrutalism", "Clay / soft 3D", "Other (name it)"],
+    required: false,
+  },
+  {
     id: "brand",
     question: "Do you already have brand colours, a logo or fonts? (paste hex codes / font names, or say none)",
     why: "Existing brand assets override the direction's defaults.",
@@ -86,7 +93,7 @@ export const BRIEF_QUESTIONS: BriefQuestion[] = [
 export const INTERVIEW_RULES = `
 HOW TO RUN THE INTERVIEW
 1. Do NOT write any UI code yet.
-2. Ask the questions in 2 short rounds (round 1: product, audience, goal, pageType, vibe; round 2: references, theme, motion, brand, content, stack). Skip any question the user already answered in their request.
+2. Ask the questions in 2 short rounds (round 1: product, audience, goal, pageType, vibe; round 2: references, theme, motion, style, brand, content, stack). Skip any question the user already answered in their request.
 3. If your client has a structured question UI (multiple choice), use it for questions that have options.
 4. Never invent answers. If the user says "you decide", choose deliberately and say what you chose.
 5. When you have the answers, call \`recommend_directions\` with them, show the user the 2–3 options it returns (name + one-line tagline + why), and let them pick.

@@ -5,6 +5,11 @@ import { type Brief, motionLevel, themeChoice, type MotionLevel } from "./brief-
 import { type DesignDNA, paletteSummary } from "./compose.js";
 import { library, type MotionPattern } from "./library.js";
 import { systemCss } from "./systems.js";
+import { colorCss, shadeGuide, STEPS } from "./color.js";
+import { styleBlock } from "./styles.js";
+import { imageryBlock } from "./imagery.js";
+import { copyBlock } from "./copy.js";
+import { MOMENTS, type Moment } from "../data/moments.js";
 
 export const ANTI_SLOP_RULES = [
   "No purple/indigo/violet-to-blue gradients. No gradient text unless the direction asks for it.",
@@ -15,7 +20,7 @@ export const ANTI_SLOP_RULES = [
   "No Lorem ipsum, 'John Doe', 'Acme Inc', or round fake numbers (10,000+ users). Use the user's real content, or realistic specific placeholders clearly marked [REPLACE].",
   "Not everything centered. Use the direction's layout rules; left-aligned asymmetric layouts read as designed.",
   "Not every element is a rounded-2xl card with shadow-lg. Vary containers: rules, bands, full-bleed, plain text.",
-  "One primary accent colour used with restraint. Colours come ONLY from the tokens below.",
+  "One primary accent colour used with restraint. Colours come ONLY from the tokens and the primary / secondary / neutral shades below.",
   "Every animation must have a prefers-reduced-motion fallback. Never `transition: all`.",
   "Real hierarchy: one dominant element per section. Big type contrast between headline and body.",
   "Never style ONE word differently inside a headline (an italic/serif word, a coloured word, a highlighted word). 0 of 30 professional templates do it; it is the #1 AI tell. Emphasis applies to a whole line, a whole clause, or an attached object (number, image, index).",
@@ -106,17 +111,18 @@ export function buildSpec(d: Direction, brief: Brief, dna?: DesignDNA): string {
   const tailwind = /tailwind|react|next|vue|nuxt|svelte/.test(stack);
 
   const tokens = [
+    dna ? colorCss(dna.color, theme) : "",
     `:root {`,
     ty ? `  --font-display: "${ty.display.family}", ${fallbackStack(ty.display.category)};` : `  --font-display: "${d.fonts.display}", serif;`,
     ty ? `  --font-body: "${ty.body.family}", ${fallbackStack(ty.body.category)};` : `  --font-body: "${d.fonts.body}", sans-serif;`,
     ty?.accent ? `  --font-accent: "${ty.accent.family}", ${fallbackStack(ty.accent.category)};` : "",
     ty?.mono ? `  --font-mono: "${ty.mono.family}", ui-monospace, monospace;` : !ty && d.fonts.mono ? `  --font-mono: "${d.fonts.mono}", monospace;` : `  --font-mono: ui-monospace, monospace;`,
-    cssVars(primary),
+    dna ? "" : cssVars(primary),
     `  --radius: ${d.shape.radius.match(/\d+px/)?.[0] ?? "0px"};`,
     `  --ease: ${d.motion.easing.match(/cubic-bezier\([^)]+\)/)?.[0] ?? "cubic-bezier(0.16, 1, 0.3, 1)"};`,
     typeScale(d, ty?.scale.ratio, ty?.system?.h1Size),
     `}`,
-    theme === "both"
+    theme === "both" && !dna
       ? `[data-theme="dark"] {\n${cssVars(dark)}\n}\n@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {\n${cssVars(dark, "    ")}\n  } }`
       : "",
     `body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--text-base); -webkit-font-smoothing: antialiased; }`,
@@ -134,7 +140,7 @@ Keep the CSS variables above in your global CSS, then extend Tailwind so classes
 \`\`\`js
 // tailwind.config.js  (Tailwind v4: put the same names under @theme in CSS)
 theme: { extend: {
-  colors: { bg: 'var(--bg)', surface: 'var(--surface)', text: 'var(--text)', muted: 'var(--muted)', border: 'var(--border)', accent: 'var(--accent)', 'accent-text': 'var(--accent-text)', highlight: 'var(--highlight)' },
+  colors: { bg: 'var(--bg)', surface: 'var(--surface)', text: 'var(--text)', muted: 'var(--muted)', border: 'var(--border)', accent: 'var(--accent)', 'accent-text': 'var(--accent-text)', highlight: 'var(--highlight)',${dna ? `\n    ${["primary", "secondary", "neutral"].map((n) => `${n}: { ${STEPS.map((st) => `${st}: 'var(--${n}-${st})'`).join(", ")} }`).join(",\n    ")}` : ""} },
   fontFamily: { display: 'var(--font-display)', body: 'var(--font-body)', mono: 'var(--font-mono)' },
   borderRadius: { DEFAULT: 'var(--radius)' },
   transitionTimingFunction: { brand: 'var(--ease)' },
@@ -190,6 +196,7 @@ ${typographyBlock(d, ty, tailwind)}
 ${tokens}
 \`\`\`
 ${tailwindBlock}
+${dna ? `\n### Shades\n${shadeGuide(dna.color)}${tailwind ? "\n- Tailwind: `text-primary-500`, `bg-primary-100`, `border-neutral-200`, `bg-secondary-500/20` (opacity modifiers work on the shade variables in Tailwind v4)." : ""}\n${dna.color.notes.length ? list(dna.color.notes) : ""}` : ""}
 ${dna?.colorSystem ? `
 ### Colour system — ${dna.colorSystem.name}
 Accent share of the page: **${dna.colorSystem.accentShare}** (measured on ${dna.colorSystem.from.slice(0, 4).join(", ")}).
@@ -201,6 +208,7 @@ ${list(dna.colorSystem.rules)}
 - Borders: ${d.shape.border}
 - Shadows: ${d.shape.shadow}
 
+${dna?.style ? styleBlock(dna.style, dna.color, theme) + "\n" : ""}
 ## Layout
 ${list(d.layout)}
 
@@ -212,13 +220,9 @@ ${list(d.components)}
 ## Motion — ${level}
 ${level === "none" ? "No animation beyond 150ms colour/opacity hover transitions." : dna?.motion ? motionBlock(dna.motion, level, recipes) : `Personality: ${d.motion.personality}\nEasing: \`${d.motion.easing}\` · Durations: ${d.motion.durations}\n${recipeBlocks}`}
 
-## Imagery
-${list(d.imagery)}
+${dna ? imageryBlock(dna.imagery) + `\n\nDirection notes on imagery:\n${list(d.imagery)}` : `## Imagery\n${list(d.imagery)}`}
 
-## Copy
-${list(d.copy)}
-${dna?.niche ? `\nVoice for ${dna.niche.name}: ${dna.niche.copyVoice.tones.join(", ")}.\n${list(dna.niche.copyVoice.patterns.slice(0, 4))}\nAvoid: ${dna.niche.copyVoice.avoid.slice(0, 5).join("; ")}` : ""}
-${brief.content ? `\nUse the user's real content:\n> ${brief.content.slice(0, 2000)}` : "\nNo content was provided: write specific, believable copy for THIS product and mark anything invented with [REPLACE]."}
+${dna ? copyBlock(dna.copy, { niche: dna.niche, headlineRule: ty?.system?.type.headlineCopy, content: brief.content }) + `\n\nDirection notes on copy:\n${list(d.copy)}` : `## Copy\n${list(d.copy)}\n${brief.content ? `\nUse the user's real content:\n> ${brief.content.slice(0, 2000)}` : "\nNo content was provided: write specific, believable copy for THIS product and mark anything invented with [REPLACE]."}`}
 
 ## Never do (this direction)
 ${list(d.avoid)}
@@ -276,11 +280,30 @@ export function motionCatalog(): string {
   const groups = [...new Set(lib.map((p) => p.group))];
   return [
     ...groups.map((g) => `### ${g}\n${lib.filter((p) => p.group === g).map((p) => `- \`${p.id}\` (${p.level}${p.library !== "none" ? `, ${p.library}` : ""}) — ${p.name}${p.avoidWhen ? `. Avoid: ${p.avoidWhen.slice(0, 90)}` : ""}`).join("\n")}`),
+    `### signature moments (dependency-free; bind each to ONE section)\n${MOMENTS.map((m) => `- \`${m.id}\` (${m.minLevel}+) — ${m.name}: ${m.what.split(". ")[0]}. Sections: ${m.slots.join(", ")}`).join("\n")}`,
     `### direction signatures\n${MOTION.filter((m) => !lib.some((p) => p.id === m.id)).map((m) => `- \`${m.id}\` (${m.level}) — ${m.name}: ${m.use}`).join("\n")}`,
   ].join("\n\n");
 }
 
+/** A signature moment recipe, optionally bound to a section of this page. */
+export function momentBlock(m: Moment, where?: { slot: string; patternName?: string; asked?: boolean }): string {
+  return [
+    `#### ${m.name} (\`${m.id}\`)${where ? ` → the **${where.slot}** section${where.patternName ? ` (built with the *${where.patternName}* pattern)` : ""}` : ""}`,
+    where?.asked ? "The user asked for this." : "",
+    m.what,
+    "```html\n" + m.html + "\n```",
+    "```css\n" + m.css + "\n```",
+    "```js\n" + m.js + "\n```",
+    `Knobs:\n${m.knobs.map((k) => `- ${k}`).join("\n")}`,
+    `Mobile: ${m.mobile}`,
+    `Reduced motion: ${m.reducedMotion}`,
+    `Don't use for: ${m.avoidWhen}`,
+  ].filter(Boolean).join("\n");
+}
+
 export function motionRecipeDoc(id: string): string {
+  const mo = MOMENTS.find((x) => x.id === id);
+  if (mo) return momentBlock(mo);
   const p = library().motion.patterns.find((x) => x.id === id);
   if (p) return patternBlock(p);
   const r = MOTION.find((m) => m.id === id);
@@ -317,7 +340,12 @@ ${m.system.seenOn.length ? `Seen on: ${m.system.seenOn.join(", ")}.` : ""}
 - Reveal 1–3 moments per page, not every section. Above-the-fold content is visible on first paint (animate it on load only if it stays readable, never from opacity 0 waiting for scroll).
 - Hover: change something INSIDE a still frame (label roll, fill sweep, image zoom 1.03–1.1 inside overflow:hidden), not lift + shadow on the card.
 
-Use exactly these patterns (${m.patterns.length}):
+${m.moments.length ? `### Signature moments (${m.moments.length}) — build these, they are what visitors remember
+Each one owns exactly the section named. Everything else on the page stays calm around it.
+
+${m.moments.map((x) => momentBlock(x.moment, { slot: x.slot, patternName: x.pattern?.name, asked: x.asked })).join("\n\n")}
+
+` : ""}Use exactly these patterns (${m.patterns.length}):
 ${m.patterns.map(patternBlock).join("\n\n")}
 ${(() => {
   // The direction's own signature (e.g. a terminal typewriter for dev tools), if it isn't a generic reveal.
@@ -325,7 +353,7 @@ ${(() => {
   const sig = directionRecipes.find((r) => !(m.webgl && r.level === "cinematic") && !/fade-up|stagger|underline|smooth-scroll/.test(r.id) && !m.patterns.some((p) => p.id === r.id));
   return sig ? `\n#### Direction signature: ${sig.name} (\`${sig.id}\`, ${sig.level})\n${sig.use}\n${sig.html ? "\`\`\`html\n" + sig.html + "\n\`\`\`\n" : ""}\`\`\`css\n${sig.css}\n\`\`\`${sig.js ? "\n\`\`\`js\n" + sig.js + "\n\`\`\`" : ""}` : "";
 })()}
-${m.webgl ? `\n### Optional WebGL signature (${level}) — use once, in the hero or one band\n${patternBlock(m.webgl)}${M.webglRules.length ? `\nWebGL rules:\n${M.webglRules.slice(0, 6).map((r) => `- ${r}`).join("\n")}` : ""}` : ""}
+${m.webgl ? `\n### ${level === "cinematic" ? "WebGL signature — build it in the hero (or one full-bleed band)" : "Optional WebGL signature — use once, in the hero or one band"}\n${patternBlock(m.webgl)}${M.webglRules.length ? `\nWebGL rules:\n${M.webglRules.slice(0, 6).map((r) => `- ${r}`).join("\n")}` : ""}` : ""}
 
 Motion never-do (habits that read as AI-generated):
 ${M.aiSlop.slice(0, 8).map((x) => `- ${x}`).join("\n")}`;

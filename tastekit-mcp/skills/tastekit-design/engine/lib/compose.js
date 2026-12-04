@@ -2,9 +2,12 @@
 // it picks typography, colour, layout and motion from the library with
 // seeded variation, so every brand gets its own combination.
 import { motionLevel, tokenize } from "./brief-utils.js";
-import { buildPalette, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch } from "./color.js";
+import { buildPalette, resolveRoles, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch } from "./color.js";
 import { pickColorSystem, pickSystems } from "./systems.js";
 import { pickMotion } from "./motion-pick.js";
+import { styleRequest } from "./styles.js";
+import { pickImagery } from "./imagery.js";
+import { pickCopy } from "./copy.js";
 import { detectNiche, getFont, library } from "./library.js";
 import { pickManyWeighted, pickWeighted, rng, seedFrom } from "./seed.js";
 import { clashCount, expandVibe, fitCount, groupFit, textTraits, vibeGroups } from "./taste.js";
@@ -376,19 +379,29 @@ export function composeDNA(brief, direction, variant = 0) {
     const color = applyColorSystem(buildPalette(mood, hexes), colorSystem);
     const primary = [...tokenize(brief.vibe ?? ""), ...(direction ? direction.keywords : [])];
     const layout = pickLayout(words, niche, rand, undefined, primary, brief);
-    const motion = pickMotion({ vibe: brief.vibe, direction, nicheId: niche?.id, level: motionLevel(brief), rand, briefText: [brief.product, brief.audience, brief.goal].filter(Boolean).join(" ") });
-    return { seed, niche, words, typography, color, colorSystem, motion, layout };
+    const motion = pickMotion({
+        vibe: brief.vibe, direction, nicheId: niche?.id, level: motionLevel(brief), rand,
+        briefText: [brief.product, brief.audience, brief.goal].filter(Boolean).join(" "),
+        askText: [brief.product, brief.goal, brief.vibe, brief.references, brief.motion, brief.pageType, brief.style].filter(Boolean).join(" . "),
+        sections: layout.sections,
+    });
+    const style = styleRequest(brief).picked ?? null;
+    const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
+    const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
+    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, layout };
 }
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */
 function applyColorSystem(p, cs) {
     if (!cs || cs.accentMode !== "ink")
         return p;
     const inkify = (x) => ({ ...x, accent: x.text, accentText: x.bg, accentInk: x.text, highlight: x.accent });
+    const roles = { light: inkify(p.roles.light), dark: inkify(p.roles.dark) };
     return {
         ...p,
-        light: inkify(p.light),
-        dark: inkify(p.dark),
-        notes: [...p.notes, `Colour system "${cs.name}": no accent hue — ink and paper only. The mood's accent ${p.light.accent} moves to --highlight (focus rings, one tiny detail at most).`],
+        roles,
+        light: resolveRoles(p.scales, roles.light),
+        dark: resolveRoles(p.scales, roles.dark),
+        notes: [...p.notes, `Colour system "${cs.name}": no accent hue — ink and paper only. --primary (${p.scales.primary.source}) moves to --highlight (focus rings, one tiny detail at most).`],
     };
 }
 export function paletteSummary(p) {

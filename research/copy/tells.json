@@ -1,0 +1,1502 @@
+{
+ "description": "Structural tells of AI copy, each tested against 43 real homepages + 1 real-but-generic control + TasteKit's 6 generated pages.",
+ "caveat": "AI sample is only 6 pages, so a page share of 1/6 = 0.17. Treat 'separation' as directional. falsePositiveRateOnRealPages = share of real pages on which the detector fires.",
+ "aggregateComparison": {
+  "real": {
+   "pages": 43,
+   "headlines": 238,
+   "heroWordsMean": 5.5,
+   "heroWordsMedian": 5,
+   "sectionHeadlineWordsMean": 4.7,
+   "sectionHeadlineWordsMedian": 4,
+   "headlinesShare_le3Words": 0.4,
+   "headlineForms": {
+    "label": 0.37,
+    "fragment": 0.03,
+    "fragment-stack": 0.03,
+    "phrase": 0.18,
+    "sentence": 0.39
+   },
+   "headlinesEndingFullStop": 0.13,
+   "headlinesQuestion": 0.02,
+   "headlinesWithNumber": 0.13,
+   "headlinesWithProperNoun": 0.24,
+   "headlinesNamingBrand": 0.12,
+   "perPageHeadlineWordStdevMedian": 1.74,
+   "bodyPagesWith10PlusSentences": 36,
+   "bodySentenceWordsMedianOfPages": 10.6,
+   "bodySentenceLengthCVMedian": 0.58,
+   "bodyShareSentences_ge20WordsMedian": 0.11,
+   "bodyShareSentences_le6WordsMedian": 0.355,
+   "bodySpecificShareMedian": 0.38,
+   "bodyYouShareMedian": 0.26,
+   "bodyWeShareMedian": 0.14,
+   "exclamationsPer100SentencesMean": 2.5,
+   "emDashPer100VisibleWordsMedian": 0.09,
+   "ctaLabels": 132,
+   "ctaAvgWords": 2.72,
+   "ctaGenericShare": 0.16
+  },
+  "ai": {
+   "pages": 6,
+   "headlines": 44,
+   "heroWordsMean": 5,
+   "heroWordsMedian": 4.0,
+   "sectionHeadlineWordsMean": 2.9,
+   "sectionHeadlineWordsMedian": 2.0,
+   "headlinesShare_le3Words": 0.61,
+   "headlineForms": {
+    "label": 0.59,
+    "fragment": 0.02,
+    "fragment-stack": 0.11,
+    "phrase": 0.05,
+    "sentence": 0.23
+   },
+   "headlinesEndingFullStop": 0.2,
+   "headlinesQuestion": 0.07,
+   "headlinesWithNumber": 0.09,
+   "headlinesWithProperNoun": 0.16,
+   "headlinesNamingBrand": 0.0,
+   "perPageHeadlineWordStdevMedian": 1.3,
+   "bodyPagesWith10PlusSentences": 4,
+   "bodySentenceWordsMedianOfPages": 9.6,
+   "bodySentenceLengthCVMedian": 0.61,
+   "bodyShareSentences_ge20WordsMedian": 0.065,
+   "bodyShareSentences_le6WordsMedian": 0.4,
+   "bodySpecificShareMedian": 0.43,
+   "bodyYouShareMedian": 0.28,
+   "bodyWeShareMedian": 0.17,
+   "exclamationsPer100SentencesMean": 0.0,
+   "emDashPer100VisibleWordsMedian": 0.26,
+   "ctaLabels": 12,
+   "ctaAvgWords": 3.67,
+   "ctaGenericShare": 0.0
+  }
+ },
+ "compositeLinter": {
+  "description": "Composite linter: count how many DISTINCT tells from this list fire on a page. Threshold >=3 flags 4/6 AI pages and 1/43 real pages (Parachute, whose seasonal heads are short slogans).",
+  "tellsUsed": [
+   "for-people-who",
+   "before-you-heading",
+   "short-fragment-with-full-stop",
+   "mirrored-pair-headline",
+   "not-x-antithesis",
+   "fragment-stack-headline",
+   "two-word-comma-headline",
+   "cute-self-aware-closer",
+   "future-self-aphorism",
+   "your-x-your-y-your-z",
+   "rhetorical-question-headline"
+  ],
+  "threshold": 3,
+  "results": {
+   "real": {
+    "scores": {
+     "parachute": 3,
+     "wise": 2,
+     "kotn": 2,
+     "strava": 2,
+     "basecamp": 1,
+     "linear": 1,
+     "plausible": 1,
+     "gumroad": 1,
+     "vercel": 1,
+     "supabase": 1,
+     "resend": 1,
+     "monzo": 1,
+     "counterculture": 1,
+     "stumptown": 1,
+     "patagonia": 1,
+     "burrow": 1,
+     "givedirectly": 1,
+     "autocamp": 1,
+     "intrepid": 1,
+     "brilliant": 1,
+     "mailchimp": 0,
+     "ghost": 0,
+     "stripe": 0,
+     "posthog": 0,
+     "mercury": 0,
+     "workshop": 0,
+     "monmouth": 0,
+     "onyx": 0,
+     "dishoom": 0,
+     "tartine": 0,
+     "sweetgreen": 0,
+     "tatcha": 0,
+     "brightland": 0,
+     "floyd": 0,
+     "schoolhouse": 0,
+     "lovevery": 0,
+     "grimms": 0,
+     "charitywater": 0,
+     "anthropic": 0,
+     "parsley": 0,
+     "barrys": 0,
+     "mejuri": 0,
+     "withjoy": 0
+    },
+    "pagesScore_ge2": 4,
+    "pagesScore_ge3": 1,
+    "pages": 43
+   },
+   "control": {
+    "scores": {
+     "beyondtellerrand": 0
+    },
+    "pagesScore_ge2": 0,
+    "pagesScore_ge3": 0,
+    "pages": 1
+   },
+   "ai": {
+    "scores": {
+     "bachat": 8,
+     "ringsix": 8,
+     "goofyjin": 5,
+     "safar": 3,
+     "kaarvan": 1,
+     "khaka": 0
+    },
+    "pagesScore_ge2": 4,
+    "pagesScore_ge3": 4,
+    "pages": 6
+   }
+  }
+ },
+ "tells": [
+  {
+   "id": "for-people-who",
+   "name": "'For people who...' audience framing",
+   "description": "Defines the audience with 'people who' ('for people who take their cup seriously', 'People who finally kept going'). Fired on 4/6 AI pages vs 3/43 real.",
+   "scope": "headlines + body sentences",
+   "detection": "\\b(for )?people who\\b",
+   "real": {
+    "pagesHit": 3,
+    "pages": 43,
+    "pageShare": 0.07,
+    "instances": 3,
+    "itemsChecked": 1465,
+    "ratePer100Items": 0.2,
+    "examples": [
+     "The Stumptown Coffee Club is our coffee subscription built for people who…",
+     "Send money directly to people who need it most.",
+     "Explore with people who want to experience a place and share in…"
+    ]
+   },
+   "ai": {
+    "pagesHit": 4,
+    "pages": 6,
+    "pageShare": 0.67,
+    "instances": 4,
+    "itemsChecked": 130,
+    "ratePer100Items": 3.08,
+    "examples": [
+     "People who finally kept going",
+     "Organic, small-batch coffee for people who take their cup seriously and nothing…",
+     "Boxing and strength classes in Gulberg for people who've never thrown a…",
+     "05From people who went"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 26,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.07,
+   "separation": 0.6,
+   "fix": "Name the audience directly and concretely: 'Students in Gulberg', 'First-time lifters', 'Couples planning a 2027 wedding'; or let the nav/CTA segment them ('I'm a learner').",
+   "verdict": "strong"
+  },
+  {
+   "id": "before-you-heading",
+   "name": "Insider-phrase section heads",
+   "description": "Section heads written as a friendly aside instead of a label ('Before you pack', 'Before you order', 'Two ways in', 'Pick your pace', 'First time?'). Fired on 3/6 AI pages and 0/43 real pages.",
+   "scope": "headlines",
+   "detection": "^(before you|first time|new here|still deciding|two ways in|pick your)\\b",
+   "real": {
+    "pagesHit": 0,
+    "pages": 43,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 238,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "ai": {
+    "pagesHit": 3,
+    "pages": 6,
+    "pageShare": 0.5,
+    "instances": 6,
+    "itemsChecked": 44,
+    "ratePer100Items": 13.64,
+    "examples": [
+     "Before you order",
+     "Two ways in",
+     "First time?",
+     "Pick your pace"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 6,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.0,
+   "separation": 0.5,
+   "fix": "Use the label the visitor is scanning for: 'What to bring', 'Shipping & returns', 'Classes', 'Trips by difficulty'. Real equivalents: 'What to Expect in Your First Workout' (Barry's) - literal, and longer.",
+   "verdict": "strong"
+  },
+  {
+   "id": "short-fragment-with-full-stop",
+   "name": "Short fragment with full stop",
+   "description": "A headline of <=4 words with no verb phrase that still ends in a full stop ('Money that grows clean.', 'Inspired Design.'). The period makes a label sound like a slogan.",
+   "scope": "headlines",
+   "detection": "^\\S+(?:\\s\\S+){0,3}\\.$",
+   "real": {
+    "pagesHit": 3,
+    "pages": 43,
+    "pageShare": 0.07,
+    "instances": 6,
+    "itemsChecked": 238,
+    "ratePer100Items": 2.52,
+    "examples": [
+     "A more considered palette.",
+     "Our most-loved fabrications.",
+     "Inspired Design.",
+     "Iconic Destinations."
+    ]
+   },
+   "ai": {
+    "pagesHit": 3,
+    "pages": 6,
+    "pageShare": 0.5,
+    "instances": 3,
+    "itemsChecked": 44,
+    "ratePer100Items": 6.82,
+    "examples": [
+     "Money that grows clean.",
+     "Serious beans, goofy people.",
+     "Okay, that's enough scrolling."
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 6,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.07,
+   "separation": 0.43,
+   "fix": "Drop the full stop on labels ('Savings', 'Our shops'), or extend to a sentence that says something checkable ('Earn 1.5% cashback on credit spend').",
+   "verdict": "strong"
+  },
+  {
+   "id": "mirrored-pair-headline",
+   "name": "Mirrored pair / antithesis headline",
+   "description": "Headline split by a comma or full stop into two halves with identical word counts ('Serious beans, goofy people.', 'Save the change. Keep the plan.'). This symmetry is a strong AI signature.",
+   "scope": "headlines",
+   "detection": "split on [.,;] into exactly 2 parts with equal word counts (1-4 words each)",
+   "real": {
+    "pagesHit": 5,
+    "pages": 43,
+    "pageShare": 0.12,
+    "instances": 6,
+    "itemsChecked": 238,
+    "ratePer100Items": 2.52,
+    "examples": [
+     "Built by you, or your agents",
+     "One smart app, 60 million downloads",
+     "Your money, not ours",
+     "25 schools built. 5,127 farms supported."
+    ]
+   },
+   "ai": {
+    "pagesHit": 3,
+    "pages": 6,
+    "pageShare": 0.5,
+    "instances": 5,
+    "itemsChecked": 44,
+    "ratePer100Items": 11.36,
+    "examples": [
+     "Save the change. Keep the plan.",
+     "Spend Rs 480. Save Rs 20.",
+     "Questions, answered",
+     "Serious beans, goofy people."
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 6,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.12,
+   "separation": 0.38,
+   "fix": "Break the symmetry: say the thing once. Real pairs that survive anchor each half in a fact ('Build in a weekend / Scale to millions', '25 schools built. 5,127 farms supported.').",
+   "verdict": "useful"
+  },
+  {
+   "id": "not-x-antithesis",
+   "name": "', not X' antithesis",
+   "description": "Sentence built on a contrast with 'not' ('days old, not months', 'A coach sets your weight, not your ego.'). Real brands use it once as a slogan (Monzo's hero); the AI uses it as a default sentence ending.",
+   "scope": "headlines + body sentences",
+   "detection": ",\\s+not\\s+\\w+  |  \\bnot (just|only|merely) .+?(,|—|but)",
+   "real": {
+    "pagesHit": 5,
+    "pages": 43,
+    "pageShare": 0.12,
+    "instances": 8,
+    "itemsChecked": 1465,
+    "ratePer100Items": 0.55,
+    "examples": [
+     "Reach humans, not spam folders",
+     "Spend your money on life, not your life on money",
+     "Your money, not ours",
+     "Enter new markets in minutes, not months."
+    ]
+   },
+   "ai": {
+    "pagesHit": 3,
+    "pages": 6,
+    "pageShare": 0.5,
+    "instances": 4,
+    "itemsChecked": 130,
+    "ratePer100Items": 3.08,
+    "examples": [
+     "Your savings sit in a Shariah-compliant account with our partner bank and…",
+     "Small batches, so the bag you drink from is days old, not…",
+     "Your shoulders will feel it tomorrow, not your stomach today.",
+     "A coach sets your weight, not your ego."
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 26,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.12,
+   "separation": 0.38,
+   "fix": "Allow one per page. Replace the rest with the positive fact alone ('Roasted on Tuesday, delivered Thursday').",
+   "verdict": "useful"
+  },
+  {
+   "id": "fragment-stack-headline",
+   "name": "Stacked fragment headline",
+   "description": "Two or more full-stopped fragments of <=4 words each in one headline ('Name it. Watch it fill.', 'Show up. Hit back.'). One per site can be a real brand line; AI repeats it across sections.",
+   "scope": "headlines",
+   "detection": "^(?:[^.!?]{1,30}[.!?]\\s+){1,}[^.!?]{1,30}[.!?]$ AND every segment <=4 words",
+   "real": {
+    "pagesHit": 6,
+    "pages": 43,
+    "pageShare": 0.14,
+    "instances": 7,
+    "itemsChecked": 238,
+    "ratePer100Items": 2.94,
+    "examples": [
+     "Built for the future. Available today.",
+     "Don't take risks. That's scary!",
+     "Place small bets. That's exciting!",
+     "Build in a weekend / Scale to millions"
+    ]
+   },
+   "ai": {
+    "pagesHit": 3,
+    "pages": 6,
+    "pageShare": 0.5,
+    "instances": 5,
+    "itemsChecked": 44,
+    "ratePer100Items": 11.36,
+    "examples": [
+     "Save the change. Keep the plan.",
+     "Spend Rs 480. Save Rs 20.",
+     "Name it. Watch it fill.",
+     "Show up. Hit back."
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 6,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.14,
+   "separation": 0.36,
+   "fix": "Write one complete sentence or a plain label. If a two-beat line is earned, use it once (the hero or the sign-off) and make one half carry a fact (Kotn: a school count and a farm count).",
+   "verdict": "useful"
+  },
+  {
+   "id": "mostly-short-headlines",
+   "name": "Mostly 1-3 word headlines",
+   "description": "Page-level: >=60% of heads are <=3 words. AI 4/6 vs real 14/43 (mostly shops).",
+   "scope": "page",
+   "detection": "page: >=60% of headlines are <=3 words",
+   "real": {
+    "pagesHit": 14,
+    "pages": 43,
+    "pageShare": 0.33,
+    "pagesHitIds": [
+     "ghost",
+     "resend",
+     "counterculture",
+     "workshop",
+     "monmouth",
+     "onyx",
+     "stumptown",
+     "tartine",
+     "sweetgreen",
+     "patagonia",
+     "floyd",
+     "schoolhouse",
+     "autocamp",
+     "strava"
+    ]
+   },
+   "ai": {
+    "pagesHit": 4,
+    "pages": 6,
+    "pageShare": 0.67,
+    "pagesHitIds": [
+     "goofyjin",
+     "kaarvan",
+     "khaka",
+     "ringsix"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "pagesHitIds": []
+   },
+   "falsePositiveRateOnRealPages": 0.33,
+   "separation": 0.34,
+   "fix": "For service, fintech and SaaS pages, make at least half the section heads complete statements (real median: 4 words, 39% full sentences).",
+   "verdict": "useful"
+  },
+  {
+   "id": "numbered-eyebrows",
+   "name": "Numbered eyebrow labels",
+   "description": "'01 · Round-ups' style numbered kickers above sections. AI 2/6 vs real 2/43 (Floyd's 3-step bed system, Barry's run/lift).",
+   "scope": "page",
+   "detection": "raw page text: >=2 matches of \\b0[1-9]\\s?[·—–./-]\\s?[A-Za-z] (e.g. '01 · Round-ups')",
+   "real": {
+    "pagesHit": 2,
+    "pages": 43,
+    "pageShare": 0.05,
+    "pagesHitIds": [
+     "floyd",
+     "barrys"
+    ]
+   },
+   "ai": {
+    "pagesHit": 2,
+    "pages": 6,
+    "pageShare": 0.33,
+    "pagesHitIds": [
+     "bachat",
+     "ringsix"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "pagesHitIds": []
+   },
+   "falsePositiveRateOnRealPages": 0.05,
+   "separation": 0.28,
+   "fix": "Number only real sequences (steps a buyer follows). Never number unordered features.",
+   "verdict": "useful"
+  },
+  {
+   "id": "em-dash-heavy",
+   "name": "Em-dash density",
+   "description": "Page-level: em dashes per 100 words of all visible text >= 0.25. Measured medians: AI 0.26 vs real 0.09 (about 3x). In body paragraphs alone the AI uses few; the dashes sit in titles, labels and price lines ('Bachat — Save a little').",
+   "scope": "page",
+   "detection": "page: em dashes per 100 words of visible page text >= 0.25",
+   "real": {
+    "pagesHit": 10,
+    "pages": 43,
+    "pageShare": 0.23,
+    "pagesHitIds": [
+     "stripe",
+     "mercury",
+     "workshop",
+     "dishoom",
+     "patagonia",
+     "brightland",
+     "floyd",
+     "burrow",
+     "barrys",
+     "mejuri"
+    ]
+   },
+   "ai": {
+    "pagesHit": 3,
+    "pages": 6,
+    "pageShare": 0.5,
+    "pagesHitIds": [
+     "goofyjin",
+     "kaarvan",
+     "safar"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "pagesHitIds": []
+   },
+   "falsePositiveRateOnRealPages": 0.23,
+   "separation": 0.27,
+   "fix": "Prefer full stops and commas; keep dashes for ranges and asides at most once a paragraph.",
+   "verdict": "useful"
+  },
+  {
+   "id": "rhetorical-question-headline",
+   "name": "Rhetorical question headline",
+   "description": "Section headline ending in '?' that the section does not literally answer ('What could you have by next year?', 'First time?'). Real sites use questions only as offers ('How about a quick demonstration?' followed by a demo button).",
+   "scope": "headlines",
+   "detection": "\\?$ on a section headline",
+   "real": {
+    "pagesHit": 3,
+    "pages": 43,
+    "pageShare": 0.07,
+    "instances": 5,
+    "itemsChecked": 238,
+    "ratePer100Items": 2.1,
+    "examples": [
+     "How about a quick demonstration?",
+     "Remember when companies cared about service?",
+     "Want to see a live demo and ask some questions first?",
+     "Why use Plausible Analytics?"
+    ]
+   },
+   "ai": {
+    "pagesHit": 2,
+    "pages": 6,
+    "pageShare": 0.33,
+    "instances": 3,
+    "itemsChecked": 44,
+    "ratePer100Items": 6.82,
+    "examples": [
+     "What could you have by next year?",
+     "Is my money safe?",
+     "First time?"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 6,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.07,
+   "separation": 0.26,
+   "fix": "Use a question only when the next element is the answer or an offer (quiz, demo, calculator). Otherwise state the answer as the head.",
+   "verdict": "useful"
+  },
+  {
+   "id": "headline-rhythm-uniform",
+   "name": "Every section headline the same short beat",
+   "description": "Page-level: >=5 heads, mean <=4.5 words, stdev <=1.3. Real e-commerce pages also trigger it (their heads are product labels), so it separates only for brand/service pages.",
+   "scope": "page",
+   "detection": "page: >=5 headlines, mean words <=4.5 and stdev <=1.3 (every head the same short beat)",
+   "real": {
+    "pagesHit": 13,
+    "pages": 43,
+    "pageShare": 0.3,
+    "pagesHitIds": [
+     "ghost",
+     "resend",
+     "counterculture",
+     "workshop",
+     "monmouth",
+     "onyx",
+     "tartine",
+     "kotn",
+     "tatcha",
+     "brightland",
+     "parachute",
+     "schoolhouse",
+     "mejuri"
+    ]
+   },
+   "ai": {
+    "pagesHit": 3,
+    "pages": 6,
+    "pageShare": 0.5,
+    "pagesHitIds": [
+     "goofyjin",
+     "khaka",
+     "ringsix"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "pagesHitIds": []
+   },
+   "falsePositiveRateOnRealPages": 0.3,
+   "separation": 0.2,
+   "fix": "Vary head length deliberately: one long sentence-case head (8-12 words) per page, labels for utility sections, one short line at most.",
+   "verdict": "useful"
+  },
+  {
+   "id": "two-word-comma-headline",
+   "name": "'Questions, answered' comma headline",
+   "description": "Two words joined by a comma ('Questions, answered', 'Payments, simplified'). Not seen once in 238 real headlines.",
+   "scope": "headlines",
+   "detection": "^\\w+,\\s\\w+\\.?$  (e.g. 'Questions, answered')",
+   "real": {
+    "pagesHit": 0,
+    "pages": 43,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 238,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "ai": {
+    "pagesHit": 1,
+    "pages": 6,
+    "pageShare": 0.17,
+    "instances": 1,
+    "itemsChecked": 44,
+    "ratePer100Items": 2.27,
+    "examples": [
+     "Questions, answered"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 6,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.0,
+   "separation": 0.17,
+   "fix": "Use the plain noun the visitor scans for: 'FAQ', 'Questions', or a real question as the head ('Is my money safe?' is fine only if the section answers it with facts).",
+   "verdict": "useful"
+  },
+  {
+   "id": "cute-self-aware-closer",
+   "name": "Cute self-aware closer",
+   "description": "Final headline that winks at the reader about the page itself ('Okay, that's enough scrolling.'). Zero real hits.",
+   "scope": "headlines + body sentences",
+   "detection": "\\b(enough scrolling|still here\\?|made it (this far|to the bottom)|you scrolled|bottom of the page)\\b",
+   "real": {
+    "pagesHit": 0,
+    "pages": 43,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 1465,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "ai": {
+    "pagesHit": 1,
+    "pages": 6,
+    "pageShare": 0.17,
+    "instances": 1,
+    "itemsChecked": 130,
+    "ratePer100Items": 0.77,
+    "examples": [
+     "Okay, that's enough scrolling."
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 26,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.0,
+   "separation": 0.17,
+   "fix": "End with the actual offer and its terms ('Your first class is free. Book it for Monday 7am.').",
+   "verdict": "useful"
+  },
+  {
+   "id": "your-x-your-y-your-z",
+   "name": "'Your X, your Y, or your Z' comic triad",
+   "description": "Three possessive items with a joke in the third ('your laptop, your best friend, or your worst opinions').",
+   "scope": "body sentences",
+   "detection": "your X, your Y,? (and|or) your Z",
+   "real": {
+    "pagesHit": 0,
+    "pages": 43,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 1227,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "ai": {
+    "pagesHit": 1,
+    "pages": 6,
+    "pageShare": 0.17,
+    "instances": 1,
+    "itemsChecked": 86,
+    "ratePer100Items": 1.16,
+    "examples": [
+     "Bring your laptop, your best friend, or your worst opinions."
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 20,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.0,
+   "separation": 0.17,
+   "fix": "One joke per page, written as a single specific detail rather than the third beat of a list.",
+   "verdict": "useful"
+  },
+  {
+   "id": "future-self-aphorism",
+   "name": "Aphoristic 'future self' line",
+   "description": "Fortune-cookie closers ('You won't miss it. Your future self will notice.'). Zero real hits.",
+   "scope": "body sentences",
+   "detection": "your future self | thank (you|us) later | you won't miss it",
+   "real": {
+    "pagesHit": 0,
+    "pages": 43,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 1227,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "ai": {
+    "pagesHit": 1,
+    "pages": 6,
+    "pageShare": 0.17,
+    "instances": 2,
+    "itemsChecked": 86,
+    "ratePer100Items": 2.33,
+    "examples": [
+     "You won't miss it.",
+     "Your future self will notice."
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 20,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.0,
+   "separation": 0.17,
+   "fix": "Replace with the arithmetic: 'Rs 20 a day is Rs 7,300 by next December.'",
+   "verdict": "useful"
+  },
+  {
+   "id": "fragment-stack-repeats",
+   "name": "Repeated fragment stacks",
+   "description": "Page-level: >=2 stacked-fragment heads (Bachat has 3). Real 1/43 (Gumroad, a deliberate dialogue joke).",
+   "scope": "page",
+   "detection": "page: >=2 fragment-stack headlines",
+   "real": {
+    "pagesHit": 1,
+    "pages": 43,
+    "pageShare": 0.02,
+    "pagesHitIds": [
+     "gumroad"
+    ]
+   },
+   "ai": {
+    "pagesHit": 1,
+    "pages": 6,
+    "pageShare": 0.17,
+    "pagesHitIds": [
+     "bachat"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "pagesHitIds": []
+   },
+   "falsePositiveRateOnRealPages": 0.02,
+   "separation": 0.15,
+   "fix": "Maximum one per page.",
+   "verdict": "useful"
+  },
+  {
+   "id": "noun-that-verbs-tagline",
+   "name": "'Noun that verbs' tagline",
+   "description": "Short tagline of the form 'X that Y' ('Money that grows clean.', 'Gifts That Last'). Real hits are usually longer and literal ('The account that moves with you').",
+   "scope": "headlines",
+   "detection": "^\\w+(\\s\\w+)?\\s+that\\s+\\w+ (<=6 words)",
+   "real": {
+    "pagesHit": 3,
+    "pages": 43,
+    "pageShare": 0.07,
+    "instances": 3,
+    "itemsChecked": 238,
+    "ratePer100Items": 1.26,
+    "examples": [
+     "Host platforms that serve every customer",
+     "The account that moves with you",
+     "Gifts That Last"
+    ]
+   },
+   "ai": {
+    "pagesHit": 1,
+    "pages": 6,
+    "pageShare": 0.17,
+    "instances": 1,
+    "itemsChecked": 44,
+    "ratePer100Items": 2.27,
+    "examples": [
+     "Money that grows clean."
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 6,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.07,
+   "separation": 0.1,
+   "fix": "Make the relative clause measurable ('Savings that earn 8% profit, paid monthly') or drop it for the plain noun.",
+   "verdict": "weak"
+  },
+  {
+   "id": "no-x-no-y",
+   "name": "'No X, no Y' negation list",
+   "description": "Reassurance by listing absences ('No account fee, no minimum balance, no lock-in.'). Appears on both sides at similar rates (real 3/43, AI 1/6).",
+   "scope": "body sentences",
+   "detection": "\\bno \\w+( \\w+)?,\\s+no\\b",
+   "real": {
+    "pagesHit": 3,
+    "pages": 43,
+    "pageShare": 0.07,
+    "instances": 3,
+    "itemsChecked": 1227,
+    "ratePer100Items": 0.24,
+    "examples": [
+     "No slides, no sales pitch.",
+     "No outside investors, no acquisition targets.",
+     "No waiting, no guessing, and no more napkin maths."
+    ]
+   },
+   "ai": {
+    "pagesHit": 1,
+    "pages": 6,
+    "pageShare": 0.17,
+    "instances": 1,
+    "itemsChecked": 86,
+    "ratePer100Items": 1.16,
+    "examples": [
+     "No account fee, no minimum balance, no lock-in."
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 20,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.07,
+   "separation": 0.1,
+   "fix": "Fine when each item is a real policy. Pair with one positive term ('Withdraw any time; it reaches your bank in one working day').",
+   "verdict": "weak"
+  },
+  {
+   "id": "built-for-opener",
+   "name": "'Built for / Made for / Designed for' opener",
+   "description": "Headline beginning with a past participle + for/to/with ('Built for Lahore light', 'Built to last'). Common in real SaaS too, so low signal on its own.",
+   "scope": "headlines",
+   "detection": "^(built|made|designed|crafted|engineered)\\s+(for|to|with|by)\\b",
+   "real": {
+    "pagesHit": 4,
+    "pages": 43,
+    "pageShare": 0.09,
+    "instances": 4,
+    "itemsChecked": 238,
+    "ratePer100Items": 1.68,
+    "examples": [
+     "Built for the future. Available today.",
+     "Built to last",
+     "Built by you, or your agents",
+     "Made with love in Germany & Europe"
+    ]
+   },
+   "ai": {
+    "pagesHit": 1,
+    "pages": 6,
+    "pageShare": 0.17,
+    "instances": 1,
+    "itemsChecked": 44,
+    "ratePer100Items": 2.27,
+    "examples": [
+     "Built for Lahore light"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 6,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.09,
+   "separation": 0.08,
+   "fix": "Name the audience or the condition with a fact: 'Houses that stay cool through June' beats 'Built for Lahore light'.",
+   "verdict": "weak"
+  },
+  {
+   "id": "second-person-overload",
+   "name": "Second-person overload",
+   "description": "Page-level: >=50% of body sentences contain you/your. Real 4/43, AI 1/6 (Bachat 57%). Weak.",
+   "scope": "page",
+   "detection": "page: >=50% of body sentences contain you/your",
+   "real": {
+    "pagesHit": 4,
+    "pages": 43,
+    "pageShare": 0.09,
+    "pagesHitIds": [
+     "resend",
+     "monzo",
+     "strava",
+     "withjoy"
+    ]
+   },
+   "ai": {
+    "pagesHit": 1,
+    "pages": 6,
+    "pageShare": 0.17,
+    "pagesHitIds": [
+     "bachat"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "pagesHitIds": []
+   },
+   "falsePositiveRateOnRealPages": 0.09,
+   "separation": 0.08,
+   "fix": "Mix in we-sentences that report what the company does, and third-person facts about the product.",
+   "verdict": "weak"
+  },
+  {
+   "id": "sentence-length-uniform",
+   "name": "Uniform sentence length",
+   "description": "Page-level: body CV < 0.45 with >=10 sentences. Did NOT separate: AI CV median 0.61 vs real 0.59; our pages already vary length.",
+   "scope": "page",
+   "detection": "page: body CV (stdev/mean words per sentence) < 0.45 with >=10 sentences",
+   "real": {
+    "pagesHit": 5,
+    "pages": 43,
+    "pageShare": 0.12,
+    "pagesHitIds": [
+     "linear",
+     "resend",
+     "counterculture",
+     "workshop",
+     "withjoy"
+    ]
+   },
+   "ai": {
+    "pagesHit": 1,
+    "pages": 6,
+    "pageShare": 0.17,
+    "pagesHitIds": [
+     "khaka"
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "pagesHitIds": []
+   },
+   "falsePositiveRateOnRealPages": 0.12,
+   "separation": 0.05,
+   "fix": "Do not lint; instead lint the absence of long sentences (AI: 6.5% of sentences >=20 words vs real 11%).",
+   "verdict": "weak"
+  },
+  {
+   "id": "colon-title-headline",
+   "name": "Colon title",
+   "description": "'Topic: twist' headline ('Payments: reimagined', 'Feature highlight: Beacon.'). Rare in both sets.",
+   "scope": "headlines",
+   "detection": "^[A-Z][\\w\\s&'-]{1,30}:\\s+\\w+(\\s\\w+){0,2}\\.?$",
+   "real": {
+    "pagesHit": 1,
+    "pages": 43,
+    "pageShare": 0.02,
+    "instances": 1,
+    "itemsChecked": 238,
+    "ratePer100Items": 0.42,
+    "examples": [
+     "Feature highlight: Beacon."
+    ]
+   },
+   "ai": {
+    "pagesHit": 0,
+    "pages": 6,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 44,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 6,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.02,
+   "separation": -0.02,
+   "fix": "Write the feature name alone, or a sentence about what it does.",
+   "verdict": "weak"
+  },
+  {
+   "id": "vague-social-proof",
+   "name": "Vague 'trusted by' proof",
+   "description": "'Trusted by fast-growing companies worldwide' without names or a number. Rare in both sets (real 2/43).",
+   "scope": "headlines + body sentences",
+   "detection": "\\b(trusted|loved|used|chosen) by (thousands|millions|teams|people|businesses|customers|companies|leading)\\b",
+   "real": {
+    "pagesHit": 2,
+    "pages": 43,
+    "pageShare": 0.05,
+    "instances": 2,
+    "itemsChecked": 1465,
+    "ratePer100Items": 0.14,
+    "examples": [
+     "From small sites to hundreds of millions of monthly visitors, Plausible is…",
+     "Trusted by fast-growing companies worldwide"
+    ]
+   },
+   "ai": {
+    "pagesHit": 0,
+    "pages": 6,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 130,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 26,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.05,
+   "separation": -0.05,
+   "fix": "Count + named customers + metric ('Zapier serves over 100 million monthly website visits on Vercel').",
+   "verdict": "weak"
+  },
+  {
+   "id": "meet-introducing-opener",
+   "name": "'Meet X' / 'Introducing' / 'Welcome to'",
+   "description": "Headline starting with Meet / Say hello to / Introducing / Welcome to. Real sites use it for genuinely new named things (a model version, a named tutor); never fired on the AI pages.",
+   "scope": "headlines",
+   "detection": "^(meet|say hello to|introducing|welcome to)\\b",
+   "real": {
+    "pagesHit": 3,
+    "pages": 43,
+    "pageShare": 0.07,
+    "instances": 4,
+    "itemsChecked": 238,
+    "ratePer100Items": 1.68,
+    "examples": [
+     "Welcome to Tartine",
+     "Meet Koji, your personal tutor",
+     "Introducing Claude Opus 5.5",
+     "Introducing Claude Sonnet 5.5"
+    ]
+   },
+   "ai": {
+    "pagesHit": 0,
+    "pages": 6,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 44,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 6,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.07,
+   "separation": -0.07,
+   "fix": "Fine for a launch with a version number or a named character; otherwise lead with what the thing does.",
+   "verdict": "weak"
+  },
+  {
+   "id": "whether-youre",
+   "name": "'Whether you're A or B'",
+   "description": "Audience-spanning opener. Fired only on real pages (Monzo, Onyx, AutoCamp, Gumroad), never on the AI sample: our current bans already suppress it.",
+   "scope": "headlines + body sentences",
+   "detection": "\\bwhether (you|you're|you are|it's)\\b",
+   "real": {
+    "pagesHit": 4,
+    "pages": 43,
+    "pageShare": 0.09,
+    "instances": 6,
+    "itemsChecked": 1465,
+    "ratePer100Items": 0.41,
+    "examples": [
+     "Whether you need more balance, flexibility, or just a different gig, we…",
+     "Whether you're new to credit or a seasoned pro, there's something to…",
+     "Whether you're team Framily, team Krampus, or making room for both, we're…",
+     "Whether you've been with us from the start or you're just discovering…"
+    ]
+   },
+   "ai": {
+    "pagesHit": 0,
+    "pages": 6,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 130,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 26,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.09,
+   "separation": -0.09,
+   "fix": "Keep banning it in generated copy; split audiences with literal sub-heads instead ('For relocators', 'For travellers').",
+   "verdict": "weak"
+  },
+  {
+   "id": "adjective-stack",
+   "name": "Adjective stack",
+   "description": "Three morphologically-adjectival words in a comma list ('interactive, personalized learning...'). Real 6/43, AI 0/6.",
+   "scope": "headlines + body sentences",
+   "detection": "three -ful/-less/-ive/-ous/-al/-ic/-ble/-ed/-ing adjectives in a comma list",
+   "real": {
+    "pagesHit": 6,
+    "pages": 43,
+    "pageShare": 0.14,
+    "instances": 6,
+    "itemsChecked": 1465,
+    "ratePer100Items": 0.41,
+    "examples": [
+     "Unfortunately, most project management systems are bloated, complicated, and confusing.",
+     "Automatically turn conversations and customer feedback into actionable issues that are instantly…",
+     "We're a completely independent, self-funded, bootstrapped and profitable team of 11, running…",
+     "We're devoted to preserving, refining and enhancing our raw beans into truly…"
+    ]
+   },
+   "ai": {
+    "pagesHit": 0,
+    "pages": 6,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 130,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 26,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.14,
+   "separation": -0.14,
+   "fix": "Swap adjectives for nouns and numbers: the material, the count, the place.",
+   "verdict": "inverse (more common on real sites - do not lint)"
+  },
+  {
+   "id": "triad-list",
+   "name": "Short triad",
+   "description": "Three-item list in a short sentence ('X, Y, and Z'). Common in real copy (14/43 pages); only one AI hit. Not a separating tell by itself.",
+   "scope": "headlines + body sentences",
+   "detection": "^[^,]{1,25}, [^,]{1,25},? (and|or|&) [^,]{1,25}\\.?$ on a sentence <=12 words",
+   "real": {
+    "pagesHit": 14,
+    "pages": 43,
+    "pageShare": 0.33,
+    "instances": 17,
+    "itemsChecked": 1465,
+    "ratePer100Items": 1.16,
+    "examples": [
+     "Build, review, and ship",
+     "Ghost is open source, independent, and funded 100% by its users.",
+     "No waiting, no guessing, and no more napkin maths.",
+     "Repeat payments, rate guarantees and more."
+    ]
+   },
+   "ai": {
+    "pagesHit": 1,
+    "pages": 6,
+    "pageShare": 0.17,
+    "instances": 1,
+    "itemsChecked": 130,
+    "ratePer100Items": 0.77,
+    "examples": [
+     "Bring your laptop, your best friend, or your worst opinions."
+    ]
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 26,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.33,
+   "separation": -0.16,
+   "fix": "Do not lint the pattern; lint the content: triads of abstractions ('fast, simple, secure') are bad, triads of named things ('Private showers, plush towels, and Dyson hair dryers') are good.",
+   "verdict": "inverse (more common on real sites - do not lint)"
+  },
+  {
+   "id": "vague-cta-majority",
+   "name": "Generic CTA labels",
+   "description": "Page-level: >=50% CTAs are 'Get started / Learn more / Shop now / Explore'. Real 7/43, AI 0/6 - our CTAs are already specific, so this is not an AI tell for TasteKit output.",
+   "scope": "page",
+   "detection": "page: >=50% of CTA labels are generic (Get started, Learn more, Shop now, Explore...)",
+   "real": {
+    "pagesHit": 7,
+    "pages": 43,
+    "pageShare": 0.16,
+    "pagesHitIds": [
+     "resend",
+     "posthog",
+     "kotn",
+     "floyd",
+     "schoolhouse",
+     "grimms",
+     "mejuri"
+    ]
+   },
+   "ai": {
+    "pagesHit": 0,
+    "pages": 6,
+    "pageShare": 0.0,
+    "pagesHitIds": []
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "pagesHitIds": []
+   },
+   "falsePositiveRateOnRealPages": 0.16,
+   "separation": -0.16,
+   "fix": "Keep the current rule: CTA = verb + object + qualifier ('Hold for 48 hours', 'Give $60 monthly').",
+   "verdict": "inverse (more common on real sites - do not lint)"
+  },
+  {
+   "id": "from-x-to-y",
+   "name": "'From X to Y' range",
+   "description": "Range construction ('From drafting PRDs to pushing PRs'). Very common on real sites (14/43 pages) and absent from the AI sample, so it is NOT a useful tell any more.",
+   "scope": "headlines + body sentences",
+   "detection": "(^|[,;:—–-]\\s*)from \\w+( \\w+){0,3} to \\w+",
+   "real": {
+    "pagesHit": 10,
+    "pages": 43,
+    "pageShare": 0.23,
+    "instances": 12,
+    "itemsChecked": 1465,
+    "ratePer100Items": 0.82,
+    "examples": [
+     "From drafting PRDs to pushing PRs.",
+     "From ambitious startups to major enterprises.",
+     "From small sites to hundreds of millions of monthly visitors, Plausible is…",
+     "Ship apps that scale from zero to millions instantly"
+    ]
+   },
+   "ai": {
+    "pagesHit": 0,
+    "pages": 6,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 130,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "control": {
+    "pagesHit": 0,
+    "pages": 1,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 26,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "falsePositiveRateOnRealPages": 0.23,
+   "separation": -0.23,
+   "fix": "Do not lint it. If used, both ends must be concrete (grade 5 to college; independent cafés to five-star hotels).",
+   "verdict": "inverse (more common on real sites - do not lint)"
+  },
+  {
+   "id": "exclamation",
+   "name": "Exclamation marks",
+   "description": "Any '!' in heads or body. Real pages use them (15/43, mostly reviews and promos); the AI sample has none.",
+   "scope": "headlines + body sentences",
+   "detection": "!",
+   "real": {
+    "pagesHit": 15,
+    "pages": 43,
+    "pageShare": 0.35,
+    "instances": 32,
+    "itemsChecked": 1465,
+    "ratePer100Items": 2.18,
+    "examples": [
+     "We still do!",
+     "Don't take risks. That's scary!",
+     "Place small bets. That's exciting!",
+     "...start selling a side project!"
+    ]
+   },
+   "ai": {
+    "pagesHit": 0,
+    "pages": 6,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 130,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "control": {
+    "pagesHit": 1,
+    "pages": 1,
+    "pageShare": 1.0,
+    "instances": 4,
+    "itemsChecked": 26,
+    "ratePer100Items": 15.38,
+    "examples": [
+     "There's only one thing that captures the vibe at beyond tellerrand better…",
+     "We hope you can join at the next event!",
+     "Lettering is everywhere!",
+     "Thank you!"
+    ]
+   },
+   "falsePositiveRateOnRealPages": 0.35,
+   "separation": -0.35,
+   "fix": "Not a tell for our output. Allow in quoted reviews; avoid in brand voice.",
+   "verdict": "inverse (more common on real sites - do not lint)"
+  },
+  {
+   "id": "hype-adjective",
+   "name": "Hype adjective",
+   "description": "Buzzword adjectives/verbs (seamless, unlock, elevate, timeless, curated, crafted...). Already banned by TasteKit: 0 AI hits, but 19/43 real pages use at least one - it is not a structural tell and would flag good sites.",
+   "scope": "headlines + body sentences",
+   "detection": "seamless|effortless|elevate|unlock|empower|transformative|unparalleled|cutting-edge|revolutionary|world-class|robust|reimagined|curated|bespoke|timeless|crafted",
+   "real": {
+    "pagesHit": 19,
+    "pages": 43,
+    "pageShare": 0.44,
+    "instances": 27,
+    "itemsChecked": 1465,
+    "ratePer100Items": 1.84,
+    "examples": [
+     "Linear is shaped by the practices and principles of world-class product teams.",
+     "Seamlessly connect your Gumroad account to thousands of apps in your current…",
+     "Get insights into how other brands have unified their online and in-store…",
+     "Lovable has unlocked that ability for the other 99%."
+    ]
+   },
+   "ai": {
+    "pagesHit": 0,
+    "pages": 6,
+    "pageShare": 0.0,
+    "instances": 0,
+    "itemsChecked": 130,
+    "ratePer100Items": 0.0,
+    "examples": []
+   },
+   "control": {
+    "pagesHit": 1,
+    "pages": 1,
+    "pageShare": 1.0,
+    "instances": 4,
+    "itemsChecked": 26,
+    "ratePer100Items": 15.38,
+    "examples": [
+     "Embark on a transformative journey at our upcoming events all over Europe,…",
+     "Dive into cutting-edge trends, participate in hands-on workshops, and connect with industry…",
+     "Elevate your skills and be part of the dynamic future unfolding in…",
+     "Renowned industry leaders and visionaries have graced our stage, sharing unparalleled insights,…"
+    ]
+   },
+   "falsePositiveRateOnRealPages": 0.44,
+   "separation": -0.44,
+   "fix": "Keep the ban for generation, but do not use it as an AI detector; it mostly measures marketing fatigue, not machine authorship.",
+   "verdict": "inverse (more common on real sites - do not lint)"
+  }
+ ]
+}

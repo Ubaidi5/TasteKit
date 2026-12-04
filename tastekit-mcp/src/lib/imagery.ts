@@ -1,0 +1,302 @@
+// Imagery as a seeded DNA layer: how many images the page gets (a budget, not "an image in every card"),
+// which sections carry them and which deliberately don't, what each photo should show (with a search query
+// the building AI can use to hot-link a free photo), ONE treatment and ONE frame for the whole set,
+// and the brand's graphic language for placeholders and identity.
+
+import { FRAMES, IMAGE_BASE, TREATMENTS, type Frame, type Treatment } from "../data/imagery.js";
+import { type Motif, MOTIFS, motifCss } from "../data/motifs.js";
+import { library, type ColorSystem, type Niche, type SectionPattern } from "./library.js";
+import { pickWeighted } from "./seed.js";
+import { expandVibe } from "./taste.js";
+import type { MotionDNA } from "./motion-pick.js";
+
+export interface Shot {
+  slot: string;
+  count: number;
+  subject: string;
+  query: string;
+  aspect: string;
+}
+
+export interface ImageryDNA {
+  budget: { min: number; max: number; why: string };
+  shots: Shot[];
+  /** sections that deliberately carry no photo */
+  noImage: string[];
+  treatment: Treatment;
+  frame: Frame;
+  motifs: { primary: Motif; accent?: Motif };
+}
+
+/**
+ * Editorial images per homepage, measured on 46 real homepages (research/imagery/budgets.json).
+ * Product / project index tiles are counted separately: they are the content, not decoration.
+ */
+export const BUDGETS: Record<string, { min: number; max: number; niches: string[]; note: string }> = {
+  shop: { min: 6, max: 12, niches: ["coffee-cafe", "fashion-ecommerce", "beauty-skincare", "furniture-home", "kids-toys", "jewelry", "automotive"], note: "shops: hero, 3–6 category tiles, one product grid, one story image" },
+  software: { min: 1, max: 6, niches: ["saas", "developer-tool", "ai-product", "fintech", "law-consulting"], note: "software: mostly product UI, at most 3 real photos (usually one customer story)" },
+  hospitality: { min: 8, max: 15, niches: ["hotel-travel", "restaurant", "real-estate", "event-conference"], note: "hotels and restaurants: hero photo/video, places, 2–3 experiences" },
+  portfolio: { min: 0, max: 3, niches: ["architecture-studio", "creative-agency", "photographer-portfolio", "music-artist", "designer-portfolio"], note: "portfolios: the work itself is the imagery (index tiles); no decorative or stock photos" },
+  care: { min: 4, max: 12, niches: ["health-clinic", "fitness-gym", "nonprofit", "wedding", "edtech"], note: "care: real, named people; outcomes, steps and the CTA stay image-free" },
+};
+/** Index tiles: one image per real item (product, project). Not counted in the editorial budget. */
+const TILE_SLOTS = new Set(["product-grid", "work-index"]);
+
+const QUIET = ["minimal", "calm", "quiet", "editorial", "serious", "precise", "swiss", "monochrome"];
+
+export function budgetFor(nicheId: string | undefined, vibe: string[]): ImageryDNA["budget"] {
+  const group = Object.entries(BUDGETS).find(([, g]) => nicheId && g.niches.includes(nicheId));
+  const b = group ? { ...group[1] } : { min: 3, max: 8, note: "" };
+  const quiet = vibe.some((v) => QUIET.includes(v));
+  if (quiet) b.max = Math.max(b.min, Math.round(b.max * 0.75));
+  return { min: b.min, max: b.max, why: `Measured on real homepages — ${group ? group[1].note : "3–8 editorial images"}${quiet ? "; trimmed because the brand reads quiet" : ""}. Strong pages leave 30–50% of sections with no photo` };
+}
+
+const HERO_NONE = /\b(?:no image|type[- ]only|oversized[- ]type|terminal|dashboard|ui card|product ui|mockup|canvas|marquee|manifesto|statement|waitlist|heading plus a single)\b/i;
+const HERO_MANY = /\b(?:collage|grid of images|5-8 images|slider|carousel|rotating)\b/i;
+
+function heroCount(p?: SectionPattern): number {
+  const t = `${p?.id ?? ""} ${p?.description ?? ""}`;
+  if (HERO_MANY.test(t)) return /collage|5-8/.test(t) ? 5 : 3;
+  if (HERO_NONE.test(t) && !/\b(?:photo|image|portrait|cutout|video)\b/.test(t.replace(/no image/gi, ""))) return 0;
+  return /\b(?:photo|image|portrait|cutout|cut-out|video|product)\b/i.test(t) ? 1 : 0;
+}
+
+/** Default photo count per slot, before the budget cap. */
+function slotCount(slot: string, p: SectionPattern | undefined, nicheId?: string): number {
+  const t = `${p?.description ?? ""}`;
+  const mentions = /\b(?:photo|image|portrait|picture|video)s?\b/i.test(t);
+  if (/\bno (?:images?|photos?)\b/i.test(t)) return 0;
+  switch (slot) {
+    case "hero": return heroCount(p);
+    case "gallery": return 6;
+    case "work-index": return mentions ? 5 : 0;
+    case "product-grid": return 6;
+    case "product-detail": return 3;
+    case "case-study": return 2;
+    case "story": return 1;
+    case "menu-list": return mentions ? 3 : 0;
+    case "team": return mentions ? 3 : 0;
+    case "features": return mentions ? 2 : 0;
+    case "process": return mentions ? 1 : 0;
+    case "contact-booking": return ["restaurant", "coffee-cafe", "hotel-travel", "real-estate", "wedding", "fitness-gym", "health-clinic"].includes(nicheId ?? "") ? 1 : 0;
+    default: return 0;
+  }
+}
+
+/** Which slots lose images first when the page is over budget. */
+const PRIORITY = ["hero", "product-grid", "gallery", "work-index", "product-detail", "case-study", "story", "menu-list", "features", "team", "process", "contact-booking"];
+
+const ASPECT: Record<string, string> = {
+  hero: "16:9 on desktop, 4:5 crop on phones",
+  gallery: "mix 3:2 and 4:5 (never all square)",
+  "work-index": "16:10 or 4:3, one consistent ratio",
+  "product-grid": "4:5, product centred, same background on every item",
+  "product-detail": "4:5 main + 1:1 details",
+  "case-study": "3:2 wide + one 4:5 detail",
+  story: "3:2",
+  "menu-list": "1:1 close-ups, top-down or 45°",
+  team: "4:5 portraits, same light and background",
+  features: "4:3 real product or place moments, not stock concepts",
+  process: "4:3",
+  "contact-booking": "3:2 of the actual place or entrance",
+};
+
+const SLOT_WORDS: Record<string, RegExp> = {
+  hero: /hero|full[- ]bleed|wide|landscape|atmos|interior|exterior|lifestyle|editorial|campaign/i,
+  "product-grid": /product|packshot|cut-?out|bag|bottle|item|flat ?lay|object/i,
+  "product-detail": /product|detail|close|macro|texture/i,
+  gallery: /gallery|interior|lifestyle|editorial|documentary|scenes?|place/i,
+  "work-index": /project|work|case|portfolio|editorial/i,
+  "case-study": /project|process|detail|documentary/i,
+  story: /people|hands|maker|founder|documentary|process|origin|farm|studio/i,
+  "menu-list": /dish|food|plate|drink|coffee|cup|menu|close/i,
+  team: /portrait|people|team|staff|founder|face/i,
+  features: /in use|hands|real|product|people/i,
+  process: /process|hands|making|steps?/i,
+  "contact-booking": /exterior|street|entrance|place|room|space|interior/i,
+};
+
+const STOP = new Set(["the", "a", "an", "of", "on", "in", "with", "and", "or", "rather", "than", "not", "no", "for", "to", "at", "as", "e.g", "eg", "like", "real", "shots", "shot", "photography", "photos", "photo", "images", "image", "style", "drives", "colour", "color", "flat", "stock"]);
+const queryOf = (s: string, extra: string) =>
+  [...new Set(`${extra} ${s}`.replace(/\([^)]*\)/g, " ").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)))].slice(0, 5).join(" ");
+
+function subjectFor(slot: string, niche: Niche | undefined): string {
+  const pool = niche?.imagery ?? [];
+  const re = SLOT_WORDS[slot];
+  return (re && pool.find((x) => re.test(x))) ?? pool[0] ?? "the real product, place or people of this brand";
+}
+
+export function planShots(opts: {
+  sections: Array<{ slot: string; pattern: SectionPattern }>;
+  niche?: Niche;
+  budget: ImageryDNA["budget"];
+  moments?: MotionDNA["moments"];
+}): { shots: Shot[]; noImage: string[] } {
+  const nicheWord = opts.niche?.name.split(/[\/(]/)[0].trim().toLowerCase() ?? "";
+  const shots: Shot[] = [];
+  const noImage: string[] = [];
+  const portfolio = BUDGETS.portfolio.niches.includes(opts.niche?.id ?? "");
+  const isTile = (slot: string) => TILE_SLOTS.has(slot) || (portfolio && slot === "gallery");
+  for (const { slot, pattern } of opts.sections) {
+    if (["nav", "footer"].includes(slot)) continue;
+    const moment = opts.moments?.find((m) => m.slot === slot)?.moment.id;
+    let count = slotCount(slot, pattern, opts.niche?.id);
+    if (moment === "pinned-image-sequence") count = 5;
+    else if (moment === "horizontal-rail" && count) count = Math.max(count, 6);
+    else if (moment === "zoom-through-hero") count = 1;
+    if (portfolio && !isTile(slot) && slot !== "hero" && !moment) count = 0; // no decorative photos on portfolios
+    if (!count) { noImage.push(slot); continue; }
+    const subject = subjectFor(slot, opts.niche);
+    shots.push({ slot, count, subject, query: queryOf(subject, nicheWord), aspect: moment === "pinned-image-sequence" ? "3:2, shown full-screen (pick photos with a clear subject away from the bottom-left caption area)" : ASPECT[slot] ?? "3:2" });
+  }
+  // Over budget: trim the lowest-priority sections first (down to 0, then they join noImage).
+  const rank = (s: string) => { const i = PRIORITY.indexOf(s); return i < 0 ? PRIORITY.length : i; };
+  const editorial = shots.filter((s) => !isTile(s.slot));
+  let total = editorial.reduce((n, s) => n + s.count, 0);
+  for (const s of [...editorial].sort((a, b) => rank(b.slot) - rank(a.slot))) {
+    if (total <= opts.budget.max) break;
+    const fixed = opts.moments?.some((m) => m.slot === s.slot);
+    const floor = fixed || ["hero", "gallery"].includes(s.slot) ? Math.min(s.count, s.slot === "hero" ? 1 : 3) : 0;
+    const cut = Math.min(s.count - floor, total - opts.budget.max);
+    s.count -= cut;
+    total -= cut;
+  }
+  // Leave at least 30% of sections without a photo (measured: strong pages leave 30–50%).
+  const content = opts.sections.filter((s) => !["nav", "footer"].includes(s.slot)).length;
+  const withImg = () => shots.filter((x) => x.count).length;
+  for (const s of [...shots].sort((a, b) => rank(b.slot) - rank(a.slot))) {
+    if (withImg() <= Math.floor(content * 0.7)) break;
+    if (s.slot === "hero" || isTile(s.slot) || opts.moments?.some((m) => m.slot === s.slot)) continue;
+    s.count = 0;
+  }
+  for (const s of shots.filter((x) => !x.count)) noImage.push(s.slot);
+  return { shots: shots.filter((s) => s.count).map((s) => (isTile(s.slot) ? { ...s, subject: `${s.subject} (one per real item: these are index tiles, not decoration)` } : s)), noImage };
+}
+
+const fitScore = (personality: string[], vibe: Set<string>) => personality.filter((p) => vibe.has(p)).length;
+
+export function pickImagery(opts: {
+  niche?: Niche;
+  vibe: string | undefined;
+  words: string[];
+  sections: Array<{ slot: string; pattern: SectionPattern }>;
+  moments?: MotionDNA["moments"];
+  colorSystem?: ColorSystem | null;
+  radius?: string;
+  styleId?: string;
+  rand: () => number;
+}): ImageryDNA {
+  const vibe = new Set([...expandVibe(opts.vibe), ...opts.words].map((w) => w.toLowerCase()));
+  const budget = budgetFor(opts.niche?.id, [...vibe]);
+  const { shots, noImage } = planShots({ sections: opts.sections, niche: opts.niche, budget, moments: opts.moments });
+  const nicheId = opts.niche?.id ?? "";
+
+  const treatment = pickWeighted(
+    // "No hue" colour systems let photos carry the colour, so never strip it with a duotone.
+    TREATMENTS.filter((t) => !t.never.includes(nicheId) && !(opts.colorSystem?.accentMode === "ink" && t.id === "duotone")).map((t) => ({
+      item: t,
+      score:
+        2 * fitScore(t.personality, vibe) +
+        (t.id === "full-colour" ? 1.5 : 0) + // the honest default
+        (opts.colorSystem?.accentMode === "ink" && ["mono-to-colour", "full-colour"].includes(t.id) ? 2 : 0) +
+        (opts.moments?.some((m) => m.moment.id === "pinned-image-sequence" || m.moment.id === "zoom-through-hero") && t.id === "dark-scrim" ? 2 : 0) +
+        (shots.some((s) => s.slot === "product-grid") && t.id === "tinted-wells" ? 1.5 : 0),
+    })),
+    opts.rand,
+    3,
+    2,
+  )!;
+
+  const sharp = /^0|none/.test(opts.radius ?? "") || ["neubrutalism", "flat-design"].includes(opts.styleId ?? "");
+  const frame = pickWeighted(
+    FRAMES.map((f) => ({
+      item: f,
+      score: 2 * fitScore(f.personality, vibe) + (sharp ? (f.id === "hard" ? 3 : f.id === "soft" ? 0 : -2) : f.id === "soft" ? 1 : 0) + (opts.styleId === "claymorphism" && f.id === "pill" ? 2 : 0),
+    })),
+    opts.rand,
+    3,
+    2,
+  )!;
+
+  const motifPool = MOTIFS.filter((m) => !m.clashNiches.includes(nicheId) && !(opts.styleId && m.clashStyles.includes(opts.styleId)));
+  const mScore = (m: Motif) => 2 * fitScore(m.personality, vibe) + (m.niches.includes(nicheId) ? 3 : 0);
+  const primary = pickWeighted(motifPool.map((m) => ({ item: m, score: mScore(m) })), opts.rand, 4, 2) ?? MOTIFS[0];
+  const accentPool = motifPool.filter((m) => m.id !== primary.id && m.role !== primary.role && mScore(m) >= 4);
+  const accent = vibe.has("minimal") || vibe.has("quiet") ? undefined : pickWeighted(accentPool.map((m) => ({ item: m, score: mScore(m) })), opts.rand, 3, 2);
+
+  return { budget, shots, noImage, treatment, frame, motifs: { primary, accent } };
+}
+
+const list = (xs: string[]) => xs.map((x) => `- ${x}`).join("\n");
+
+export const SOURCING = [
+  "Hot-link free photos by URL (verified Dec 2026; no API key). Never download them into the project unless the user asks. Don't use the same photo twice.",
+  "**Unsplash first:** fetch `https://unsplash.com/s/photos/<2–3 specific words>`, pick a `/photos/<slug>-<id>` whose slug matches the shot, fetch that page for its `images.unsplash.com/photo-…` URL and photographer. Skip anything on `plus.unsplash.com` or marked Unsplash+ (paid licence). URL: `https://images.unsplash.com/photo-…?w=<2× display width, max 2400>&h=<px>&fit=crop&crop=entropy&q=70&auto=format`. (`source.unsplash.com` is dead.)",
+  "**Pexels fallback:** fetch `https://www.pexels.com/search/<query>/`, take the id from `/photo/<slug>-<id>/`, then `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=<px>&h=<px>&fit=crop` (if it 404s, take the exact URL from the photo page).",
+  "**Real places, artworks, plants, history:** Openverse (`https://api.openverse.org/v1/images/?q=<query>&license=cc0,pdm`, no key) or a Wikipedia image via `Special:FilePath/<File>?width=960|1280|1920` (only those widths). Credit CC BY / BY-SA files next to the image.",
+  "Check each URL returns an image before shipping. No picsum, no placeholder services, no AI renders.",
+  "Size every URL for its slot: hero 1920–2400w, half-width 1200w, cards 800w, thumbnails 480w. Add `loading=\"lazy\"` below the fold and `width`/`height` attributes so nothing jumps.",
+  "Every content image gets a descriptive `alt` (what's in the photo, not \"image\") and `data-replace=\"<section>: <what the real photo should show>\"` so the user can find and swap it later. Credit the photographer if the source asks for it (in the footer or an HTML comment).",
+  "If you can't reach the web, or a photo fails to load, don't use grey boxes, picsum or emoji: render the graphic-language placeholder frame below at the same aspect ratio, with the same data-replace label.",
+  "Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.",
+];
+
+export function imageryBlock(im: ImageryDNA, sourcesNote = ""): string {
+  const total = im.shots.reduce((n, s) => n + s.count, 0);
+  return `## Imagery — ${total} images (budget ${im.budget.min}–${im.budget.max})
+${im.budget.why}. More is not better: an image in every card is the AI-template look.
+
+| Section | Images | What the photo shows | Search query | Aspect |
+|---|---|---|---|---|
+${im.shots.map((s) => `| ${s.slot} | ${s.count} | ${s.subject.replace(/\|/g, "/")} | \`${s.query}\` | ${s.aspect} |`).join("\n")}
+${im.noImage.length ? `\nNo photos in: ${im.noImage.join(", ")}. Carry those with type, colour and the graphic language below.` : ""}
+
+### Treatment — ${im.treatment.name} · Frame — ${im.frame.name}
+${im.treatment.what} ${im.frame.what}
+Wrap every content image as \`<figure class="ph t-… f-…" data-replace="…"><img …></figure>\`:
+\`\`\`css
+${IMAGE_BASE}
+${im.treatment.css}
+${im.frame.css}
+\`\`\`
+
+### Sourcing (no API keys)
+${list(SOURCING)}
+${sourcesNote}
+
+${motifBlock(im.motifs)}`;
+}
+
+export function motifBlock(m: ImageryDNA["motifs"]): string {
+  const one = (x: Motif, role: string) => `### ${role}: ${x.name} (\`${x.id}\`)
+${x.what}
+- Where: ${x.where}
+- How much: ${x.howMuch}
+- Don't: ${x.slop}
+\`\`\`css
+${motifCss(x)}
+\`\`\`${x.html ? `\n\`\`\`html\n${x.html}\n\`\`\`` : ""}`;
+  return `## Graphic language
+The brand's own marks, so the page has identity before (and between) the photos. Use the primary motif in its places; the accent at most twice.
+
+${one(m.primary, "Primary motif")}
+${m.accent ? `\n${one(m.accent, "Accent motif")}` : ""}
+
+### Placeholder frame (no photo yet, or a photo failed)
+\`\`\`css
+/* Higher specificity than the treatment rules, so a placeholder never inherits a photo filter. */
+.ph.ph.ph:not(:has(img, video)), .ph.ph.ph.is-empty { display: grid; place-items: end start; padding: 12px; min-height: 120px;
+  background: var(--primary-100); color: var(--primary-800); font: 500 .75rem/1.3 var(--font-mono, ui-monospace, monospace); }
+.ph.ph.ph:not(:has(img, video))::before, .ph.ph.ph.is-empty::before { content: ""; position: absolute; inset: 0; mix-blend-mode: normal; opacity: 1; ${m.primary.placeholderFill} }
+.ph.ph.ph:not(:has(img, video))::after, .ph.ph.ph.is-empty::after { content: attr(data-replace); position: relative; inset: auto; background: none; mix-blend-mode: normal; opacity: 1; z-index: 1; }
+\`\`\`
+\`\`\`js
+// A photo that fails to load turns into the branded placeholder (keeps its data-replace label).
+document.querySelectorAll('.ph > img').forEach((img) => img.addEventListener('error', () => { img.parentElement.classList.add('is-empty'); img.remove(); }, { once: true }));
+\`\`\``;
+}
+
+export function imageryLibrary() {
+  return { treatments: TREATMENTS, frames: FRAMES, motifs: MOTIFS, budgets: BUDGETS, lib: library };
+}

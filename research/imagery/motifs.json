@@ -1,0 +1,1167 @@
+{
+  "evidenceKey": {
+    "verified true": "seen in the page's HTML/CSS source (quoted) or in a browser screenshot this session",
+    "partial": "indirect evidence",
+    "false": "pattern included for completeness; not verified on a live site this session"
+  },
+  "colourVariables": "TasteKit shade variables: --primary-50…950, --secondary-50…950, --neutral-50…950. Motifs should use at most 2 of these families.",
+  "rules": [
+    "Pick ONE background motif (grain, dot grid, hatch, guides, contours) and at most TWO accent motifs (ticker, stamp, labels, frame shape) per brand.",
+    "Motifs repeat with purpose: the same frame shape for every photo, the same label style for every figure.",
+    "Motifs are low contrast (5–12% alpha) when they sit behind content, full contrast only when they ARE the content (ticker, awning, sprite).",
+    "Always respect prefers-reduced-motion for moving motifs (ticker, rotating stamp)."
+  ],
+  "motifs": [
+    {
+      "id": "grain-overlay",
+      "name": "Film grain / noise overlay",
+      "description": "A fine monochrome noise texture over the whole page or over hero media, barely visible (it should read as 'material', not 'effect').",
+      "build": "Fixed full-viewport ::after with background-image of a 64–128px tile noise (PNG/WebP or inline SVG <feTurbulence type='fractalNoise' baseFrequency='0.8–1' numOctaves='2' stitchTiles='stitch'> + <feColorMatrix type='saturate' values='0'>), pointer-events:none, mix-blend-mode:multiply (light themes) or overlay/soft-light (dark), opacity .04–.12 for a page wash; up to .4 only on dark heroes.",
+      "fitsNiches": [
+        "developer-tool",
+        "ai-product",
+        "coffee-cafe",
+        "music-artist",
+        "fitness-gym",
+        "creative-agency",
+        "restaurant"
+      ],
+      "fitsVibes": [
+        "editorial",
+        "analog",
+        "dark tech",
+        "warm craft"
+      ],
+      "clashesWith": [
+        "health-clinic (reads dirty)",
+        "kids-toys",
+        "fintech dashboards with dense data"
+      ],
+      "seenOn": [
+        {
+          "site": "Vercel",
+          "url": "https://vercel.com/",
+          "verified": true,
+          "evidence": "inline style: background-image fallback-dark-noise.webp, background-size 70px, mix-blend-mode multiply, opacity .42"
+        },
+        {
+          "site": "PostHog",
+          "url": "https://posthog.com/",
+          "verified": true,
+          "evidence": "inline SVG data URI with feTurbulence fractalNoise + saturate 0"
+        },
+        {
+          "site": "Barry's",
+          "url": "https://www.barrys.com/",
+          "verified": true,
+          "evidence": "grain baked into the photos themselves (file names …_grainC1-p-2000.webp)"
+        }
+      ],
+      "colour": "Noise is neutral; tint comes from the surface underneath (--neutral-50 or --primary-950). Never coloured noise.",
+      "placement": [
+        "page background",
+        "hero media",
+        "dark sections"
+      ],
+      "howMuchIsTooMuch": "One grain layer per page. If you can see it at arm's length on a phone it is too strong (> .12 on light backgrounds).",
+      "slopVersion": "Heavy animated 'VHS' grain with chromatic aberration on a SaaS page; grain on top of text making it fuzzy."
+    },
+    {
+      "id": "hatch-stripes",
+      "name": "Diagonal hatch fill",
+      "description": "Thin 1px diagonal lines on a 6–10px pitch filling gutters, empty states or 'reserved' areas — like an architectural drawing's hatched section.",
+      "build": "background-image: repeating-linear-gradient(315deg, var(--hatch) 0 1px, transparent 0 50%); background-size: 10px 10px; --hatch at 5–10% alpha. Use in the side gutters between max-width content and viewport edge, behind code blocks, or inside image placeholders.",
+      "fitsNiches": [
+        "developer-tool",
+        "saas",
+        "architecture-studio",
+        "ai-product",
+        "edtech"
+      ],
+      "fitsVibes": [
+        "technical",
+        "blueprint",
+        "precise"
+      ],
+      "clashesWith": [
+        "wedding",
+        "beauty-skincare",
+        "jewelry"
+      ],
+      "seenOn": [
+        {
+          "site": "Tailwind CSS",
+          "url": "https://tailwindcss.com/",
+          "verified": true,
+          "evidence": "bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] in border-x gutters"
+        },
+        {
+          "site": "PostHog",
+          "url": "https://posthog.com/",
+          "verified": true,
+          "evidence": "repeating-linear-gradient(135deg, rgb(text-primary/.05) 0 1px, transparent 1px 6px)"
+        }
+      ],
+      "colour": "--neutral-950 at 5% on light, --neutral-50 at 10% on dark. A --primary-500 hatch only for one 'highlighted' area.",
+      "placement": [
+        "gutters",
+        "image placeholder",
+        "empty state",
+        "behind code/terminal"
+      ],
+      "howMuchIsTooMuch": "Gutters + one placeholder type. Not as a full-section background behind text.",
+      "slopVersion": "Thick coloured candy stripes as a section background."
+    },
+    {
+      "id": "dot-grid",
+      "name": "Dot grid / graph paper",
+      "description": "A field of 1px dots (or 1px graph lines) on a 10–24px pitch that turns the page into a sheet of engineering or graph paper.",
+      "build": "Dots: background-image: radial-gradient(var(--dot) 1px, transparent 0); background-size: 16px 16px. Graph: two linear-gradients (90deg and 0deg) of 1px lines at the same pitch. --dot ≈ --neutral-950 at 5–8%.",
+      "fitsNiches": [
+        "developer-tool",
+        "saas",
+        "edtech",
+        "creative-agency",
+        "restaurant (playful)",
+        "coffee-cafe (playful)"
+      ],
+      "fitsVibes": [
+        "technical",
+        "playful-editorial",
+        "notebook"
+      ],
+      "clashesWith": [
+        "luxury (jewelry, hotel-travel high end)",
+        "law-consulting"
+      ],
+      "seenOn": [
+        {
+          "site": "Tailwind CSS",
+          "url": "https://tailwindcss.com/",
+          "verified": true,
+          "evidence": "bg-[radial-gradient(var(--pattern-fg)_1px,transparent_0)] bg-size-[10px_10px] at gray-950/5"
+        },
+        {
+          "site": "Oatly",
+          "url": "https://www.oatly.com/",
+          "verified": true,
+          "evidence": "screenshot: whole page sits on light graph-paper grid; a dotted patch fills an empty grid cell"
+        }
+      ],
+      "colour": "Neutral only (--neutral-300 on --neutral-50). Oatly-style: grid on cream --neutral-50 with black outlined cards.",
+      "placement": [
+        "page background",
+        "empty grid cells",
+        "hero backdrop"
+      ],
+      "howMuchIsTooMuch": "One background pattern per page; fade it out (mask-image radial) behind long text.",
+      "slopVersion": "Glowing dotted background with a radial purple gradient blob in the centre (the default AI SaaS hero)."
+    },
+    {
+      "id": "visible-guides",
+      "name": "Visible layout guides",
+      "description": "The layout grid is drawn: 1px vertical hairlines at the container edges running the full page height and 1px horizontal rules between sections, often with small labels.",
+      "build": "Wrapper with border-inline: 1px solid var(--rule); each section border-top: 1px solid var(--rule); optional 7px '+' marks where lines cross (see registration-marks). --rule = --neutral-200 (light) / --neutral-800 (dark).",
+      "fitsNiches": [
+        "developer-tool",
+        "saas",
+        "architecture-studio",
+        "creative-agency",
+        "designer-portfolio"
+      ],
+      "fitsVibes": [
+        "technical",
+        "swiss",
+        "precise"
+      ],
+      "clashesWith": [
+        "kids-toys",
+        "wedding",
+        "beauty-skincare"
+      ],
+      "seenOn": [
+        {
+          "site": "Tailwind CSS",
+          "url": "https://tailwindcss.com/",
+          "verified": true,
+          "evidence": "screenshot: full-width hairlines above/below hero lines and vertical hairlines at container edges; tiny mono class-name labels above the headline"
+        }
+      ],
+      "colour": "Hairlines in --neutral-200/800 only; never brand colour.",
+      "placement": [
+        "whole-page frame",
+        "section dividers"
+      ],
+      "howMuchIsTooMuch": "One system of lines; don't mix with boxed cards with shadows.",
+      "slopVersion": "Random glowing 'beam' lines animating along grid lines on every section."
+    },
+    {
+      "id": "figure-labels",
+      "name": "Figure labels and index numbers",
+      "description": "Small monospace labels that number things like a technical document or catalogue: 'Fig 0.1', '01 — Choose', 'No. 4', '(03)'.",
+      "build": "font: 11–13px mono or tabular sans, letter-spacing .02–.08em, uppercase optional, colour --neutral-500 or opacity .4–.6; place top-left of a figure/section, aligned to the grid. Numbers zero-padded.",
+      "fitsNiches": [
+        "saas",
+        "developer-tool",
+        "architecture-studio",
+        "furniture-home",
+        "creative-agency",
+        "photographer-portfolio",
+        "edtech"
+      ],
+      "fitsVibes": [
+        "editorial",
+        "technical",
+        "catalogue"
+      ],
+      "clashesWith": [
+        "kids-toys (use playful numbers instead)"
+      ],
+      "seenOn": [
+        {
+          "site": "Linear",
+          "url": "https://linear.app/",
+          "verified": true,
+          "evidence": "<span class='…mono …figure' style='opacity:0.4'>Fig 0.1</span> above each SVG illustration"
+        },
+        {
+          "site": "Floyd",
+          "url": "https://www.floydhome.com/",
+          "verified": true,
+          "evidence": "how-it-works section headings '01 - CHOOSE' etc."
+        },
+        {
+          "site": "Tailwind CSS",
+          "url": "https://tailwindcss.com/",
+          "verified": true,
+          "evidence": "screenshot: mono utility-class labels as figure captions"
+        }
+      ],
+      "colour": "--neutral-500 text; optionally the number in --primary-600.",
+      "placement": [
+        "label",
+        "section header",
+        "image caption"
+      ],
+      "howMuchIsTooMuch": "Number one series per page (steps OR sections, not both).",
+      "slopVersion": "'01 02 03' giant outlined numerals on every feature card."
+    },
+    {
+      "id": "ticker-tape",
+      "name": "Ticker / marquee band",
+      "description": "A full-width band of large repeating words scrolling slowly sideways, used as a section divider or announcement.",
+      "build": "Overflow hidden band, 48–120px tall; inline-flex track duplicated twice; @keyframes translateX(-50%) linear infinite 20–40s; text 3–5vw display font; separator glyph (✦, •, brand mark). Respect prefers-reduced-motion (stop).",
+      "fitsNiches": [
+        "coffee-cafe",
+        "restaurant",
+        "fashion-ecommerce",
+        "event-conference",
+        "music-artist",
+        "creative-agency",
+        "fitness-gym"
+      ],
+      "fitsVibes": [
+        "loud",
+        "playful",
+        "streetwear",
+        "festival"
+      ],
+      "clashesWith": [
+        "law-consulting",
+        "health-clinic",
+        "fintech (serious)"
+      ],
+      "seenOn": [
+        {
+          "site": "Tandem Coffee",
+          "url": "https://www.tandemcoffee.com/",
+          "verified": true,
+          "evidence": "<marquee-text scrolling-speed='11'> band repeating 'SPREAD JOY' between product sections"
+        },
+        {
+          "site": "Cobe",
+          "url": "https://www.cobe.dk/",
+          "verified": true,
+          "evidence": "animate-marquee keyframes, text 5vw"
+        },
+        {
+          "site": "Counter Culture Coffee",
+          "url": "https://counterculturecoffee.com/",
+          "verified": true,
+          "evidence": "marquee classes in markup"
+        }
+      ],
+      "colour": "Band background --primary-500 with --primary-50 text, or reverse; one band in --secondary for contrast at most.",
+      "placement": [
+        "section divider",
+        "top announcement"
+      ],
+      "howMuchIsTooMuch": "One per page (two max on long commerce pages). Never stacked.",
+      "slopVersion": "Logo marquee + text marquee + testimonial marquee on the same page; marquee of generic words ('INNOVATION • QUALITY • TRUST')."
+    },
+    {
+      "id": "awning-scallop",
+      "name": "Scalloped awning / edge",
+      "description": "A shopfront awning drawn across the top of the hero: alternating coloured stripes ending in a scalloped (semi-circle) edge.",
+      "build": "SVG or CSS: repeating-linear-gradient(90deg, var(--primary-500) 0 40px, var(--secondary-200) 40px 80px) for stripes, plus a mask of repeated circles radial-gradient(circle at 20px 0, #000 20px, transparent 21px) / 40px 100% on the bottom edge.",
+      "fitsNiches": [
+        "coffee-cafe",
+        "restaurant",
+        "kids-toys",
+        "fashion-ecommerce (retro)"
+      ],
+      "fitsVibes": [
+        "retro",
+        "warm",
+        "neighbourhood shop"
+      ],
+      "clashesWith": [
+        "saas",
+        "law-consulting",
+        "architecture-studio"
+      ],
+      "seenOn": [
+        {
+          "site": "Stumptown Coffee",
+          "url": "https://www.stumptowncoffee.com/",
+          "verified": true,
+          "evidence": "screenshot: red/pink scalloped awning across the top of the hero; file Awning_1.png"
+        }
+      ],
+      "colour": "Stripes in --primary-600 and --secondary-200 (or --neutral-50).",
+      "placement": [
+        "hero top edge",
+        "seasonal banner"
+      ],
+      "howMuchIsTooMuch": "Once per page.",
+      "slopVersion": "Generic striped awning clip-art plus bunting plus chalkboard texture all together."
+    },
+    {
+      "id": "outlined-cards",
+      "name": "Outlined cards with tag pills",
+      "description": "Content sits in flat cards with a 1.5–2px solid dark outline (no shadow, no radius or small radius) and a small coloured tag pill for the category.",
+      "build": "border: 2px solid var(--neutral-950); border-radius: 0–6px; background --neutral-50; tag: 11px uppercase, padding 2px 6px, background --secondary-200. Optional hard offset shadow 4px 4px 0 var(--neutral-950) for a neo-brutal take.",
+      "fitsNiches": [
+        "restaurant",
+        "coffee-cafe",
+        "creative-agency",
+        "edtech",
+        "kids-toys",
+        "nonprofit"
+      ],
+      "fitsVibes": [
+        "playful-editorial",
+        "neo-brutal",
+        "zine"
+      ],
+      "clashesWith": [
+        "jewelry",
+        "hotel-travel (luxury)",
+        "beauty-skincare (luxury)"
+      ],
+      "seenOn": [
+        {
+          "site": "Oatly",
+          "url": "https://www.oatly.com/",
+          "verified": true,
+          "evidence": "screenshot: news grid of black-outlined cards with coloured pill labels 'NEWS', 'TASTEBUDS' on a graph-paper page; the whole viewport is framed by an outline"
+        },
+        {
+          "site": "Gumroad",
+          "url": "https://gumroad.com/",
+          "verified": true,
+          "evidence": "border-black utility classes; screenshot: black-outlined pink shapes"
+        }
+      ],
+      "colour": "Outline --neutral-950; tags rotate through --secondary-200 / --primary-200.",
+      "placement": [
+        "cards",
+        "image frames",
+        "nav frame"
+      ],
+      "howMuchIsTooMuch": "Use the outline system everywhere or nowhere.",
+      "slopVersion": "Neo-brutal offset shadows + rainbow pastel cards + emoji on every card."
+    },
+    {
+      "id": "outlined-3d-objects",
+      "name": "Outlined brand objects",
+      "description": "A few large flat-shaded objects (coins, tokens, product shapes) drawn with a thick black outline and one brand colour, floating at angles around the hero.",
+      "build": "Inline SVG: fill --primary-300, stroke --neutral-950 2–3px, a darker side face for thickness; position absolute, rotate(-20…25deg), 2–4 objects, partially cropped by the viewport.",
+      "fitsNiches": [
+        "saas",
+        "fintech (consumer)",
+        "edtech",
+        "kids-toys"
+      ],
+      "fitsVibes": [
+        "playful",
+        "bold"
+      ],
+      "clashesWith": [
+        "luxury",
+        "health-clinic"
+      ],
+      "seenOn": [
+        {
+          "site": "Gumroad",
+          "url": "https://gumroad.com/",
+          "verified": true,
+          "evidence": "screenshot: pink coins with black outline and 'G' mark floating around the hero headline"
+        }
+      ],
+      "colour": "One brand colour fill (--primary-300/400) + --neutral-950 outline.",
+      "placement": [
+        "hero backdrop"
+      ],
+      "howMuchIsTooMuch": "Hero only, 2–4 objects.",
+      "slopVersion": "Glossy 3D clay emoji objects with gradients and drop shadows."
+    },
+    {
+      "id": "pixel-sprite",
+      "name": "Pixel art / dithered sprite",
+      "description": "A small pixel-art character or icon set (or 1-bit dithered image) used as a mascot or section marker.",
+      "build": "Draw at native 16–64px and scale with image-rendering: pixelated; or build from a CSS grid of squares; dithering via an ordered (Bayer) pattern SVG. Swap sprite for dark mode with CSS variables.",
+      "fitsNiches": [
+        "ai-product",
+        "developer-tool",
+        "music-artist",
+        "edtech",
+        "creative-agency"
+      ],
+      "fitsVibes": [
+        "retro-computing",
+        "playful tech"
+      ],
+      "clashesWith": [
+        "jewelry",
+        "wedding",
+        "health-clinic",
+        "hotel-travel"
+      ],
+      "seenOn": [
+        {
+          "site": "Mistral AI",
+          "url": "https://mistral.ai/",
+          "verified": true,
+          "evidence": "--cat-light:url('/images/cat/cat-sitting-black.gif'); --cat-dark:url('/images/cat/cat-sitting-white.gif') on an aspect 256/224 element in the hero"
+        }
+      ],
+      "colour": "Sprite in --primary-500 + --neutral-950; at most 4 colours.",
+      "placement": [
+        "hero accent",
+        "loading state",
+        "404",
+        "section marker"
+      ],
+      "howMuchIsTooMuch": "One mascot/sprite family; small on the page.",
+      "slopVersion": "Random 8-bit fonts for body copy, pixel borders everywhere."
+    },
+    {
+      "id": "overlapping-rounded-panels",
+      "name": "Stacked rounded panels",
+      "description": "Sections are big rounded panels (24–40px radius) that slide up over the previous section, so the page reads like a stack of cards.",
+      "build": "section { border-radius: var(--radius-lg) var(--radius-lg) 0 0; margin-top: calc(-1 * var(--radius-lg)); position: relative; } alternate backgrounds --primary-50 / --neutral-50 / --primary-900.",
+      "fitsNiches": [
+        "health-clinic",
+        "fintech",
+        "saas",
+        "edtech",
+        "beauty-skincare"
+      ],
+      "fitsVibes": [
+        "soft",
+        "friendly",
+        "calm"
+      ],
+      "clashesWith": [
+        "architecture-studio",
+        "law-consulting",
+        "music-artist"
+      ],
+      "seenOn": [
+        {
+          "site": "Hinge Health",
+          "url": "https://www.hingehealth.com/",
+          "verified": true,
+          "evidence": "rounded-t-large -mt-[var(--radius-large)] rounded-b-large on sections"
+        }
+      ],
+      "colour": "Alternate tints of --primary (50/100) and one dark --primary-900 panel.",
+      "placement": [
+        "section containers"
+      ],
+      "howMuchIsTooMuch": "Max 4–5 panel colour changes per page.",
+      "slopVersion": "Every element rounded at 24px including buttons, images and badges, all with soft shadows."
+    },
+    {
+      "id": "archival-photo",
+      "name": "Archival / hand-coloured photography",
+      "description": "Identity comes from old photographs (public-domain or the brand's own archive), sometimes hand-tinted, instead of new lifestyle shoots.",
+      "build": "Source from Openverse license=pdm or Wikimedia; apply one treatment (sepia/hand-tint look via CSS filter: sepia(.3) saturate(.8)) and caption with year/place.",
+      "fitsNiches": [
+        "fashion-ecommerce",
+        "restaurant",
+        "coffee-cafe",
+        "hotel-travel",
+        "nonprofit",
+        "furniture-home"
+      ],
+      "fitsVibes": [
+        "heritage",
+        "americana",
+        "nostalgic"
+      ],
+      "clashesWith": [
+        "saas",
+        "developer-tool",
+        "ai-product"
+      ],
+      "seenOn": [
+        {
+          "site": "Bode",
+          "url": "https://bode.com/",
+          "verified": true,
+          "evidence": "hero and category tiles with alt 'Historic hand-colored photo of a cowboy…', 'Historic photo of women wearing rodeo attire'"
+        }
+      ],
+      "colour": "Photos keep their own tones; UI around them in --neutral warm shades.",
+      "placement": [
+        "hero",
+        "category tiles"
+      ],
+      "howMuchIsTooMuch": "Use for 1–3 hero/feature images, not for product shots.",
+      "slopVersion": "Sepia filter on modern stock photos."
+    },
+    {
+      "id": "type-only-hero",
+      "name": "Framed type-only hero",
+      "description": "The opening screen has no photo: a single sentence or quote set large, sometimes inside a thin frame or on a flat brand colour.",
+      "build": "Flat --primary-500 (or --neutral-950) full-bleed block; headline 5–8vw; optional 1px inner frame inset 16–24px; image content starts below the fold.",
+      "fitsNiches": [
+        "restaurant",
+        "coffee-cafe",
+        "ai-product",
+        "developer-tool",
+        "law-consulting",
+        "creative-agency"
+      ],
+      "fitsVibes": [
+        "confident",
+        "editorial"
+      ],
+      "clashesWith": [
+        "real-estate",
+        "hotel-travel (photos sell)"
+      ],
+      "seenOn": [
+        {
+          "site": "Dishoom",
+          "url": "https://www.dishoom.com/",
+          "verified": true,
+          "evidence": "screenshot: quote in a framed black box on a dark page, small Hindi line above"
+        },
+        {
+          "site": "Counter Culture Coffee",
+          "url": "https://counterculturecoffee.com/",
+          "verified": true,
+          "evidence": "screenshot: headline on flat purple, no image"
+        },
+        {
+          "site": "Anthropic",
+          "url": "https://www.anthropic.com/",
+          "verified": true,
+          "evidence": "first block contains no images"
+        }
+      ],
+      "colour": "Background --primary-500/600 or --neutral-950; text --primary-50.",
+      "placement": [
+        "hero"
+      ],
+      "howMuchIsTooMuch": "n/a",
+      "slopVersion": "A centred headline on a purple-to-blue gradient with floating blurred blobs."
+    },
+    {
+      "id": "halftone",
+      "name": "Halftone dot screen",
+      "description": "Photos or shapes rendered as dots of varying size, like newsprint.",
+      "build": "SVG pattern or CSS: mask-image: radial-gradient(circle, #000 35%, transparent 36%) / 6px 6px over a gradient; or pre-process images. Use mix-blend-mode multiply on --primary-200 ground.",
+      "fitsNiches": [
+        "music-artist",
+        "event-conference",
+        "fashion-ecommerce (streetwear)",
+        "creative-agency",
+        "restaurant"
+      ],
+      "fitsVibes": [
+        "zine",
+        "print",
+        "pop"
+      ],
+      "clashesWith": [
+        "health-clinic",
+        "law-consulting",
+        "jewelry"
+      ],
+      "seenOn": [
+        {
+          "site": "Oatly",
+          "url": "https://www.oatly.com/",
+          "verified": true,
+          "evidence": "screenshot: dotted halftone patch filling an empty grid cell"
+        },
+        {
+          "site": "Figma",
+          "url": "https://www.figma.com/",
+          "verified": "partial",
+          "evidence": "homepage promotes a 'halftone shader' feature — shows the effect is current, not a brand motif"
+        }
+      ],
+      "colour": "Single ink: --primary-700 or --neutral-950 dots on --primary-100.",
+      "placement": [
+        "image treatment",
+        "placeholder",
+        "section accent"
+      ],
+      "howMuchIsTooMuch": "One halftone area per screen.",
+      "slopVersion": "Halftone applied to every photo plus comic-book speech bubbles."
+    },
+    {
+      "id": "polaroid-prints",
+      "name": "Prints / polaroids scattered",
+      "description": "Small photos treated as physical prints: white border, slight rotation, overlapping on a surface.",
+      "build": "img { padding: 6px 6px 18px; background: #fff; transform: rotate(var(--r)); box-shadow: 0 1px 2px rgb(0 0 0 / .15); } with --r between -4deg and 4deg; 3–5 prints max.",
+      "fitsNiches": [
+        "wedding",
+        "coffee-cafe",
+        "restaurant",
+        "nonprofit",
+        "kids-toys",
+        "photographer-portfolio"
+      ],
+      "fitsVibes": [
+        "personal",
+        "scrapbook",
+        "warm"
+      ],
+      "clashesWith": [
+        "saas",
+        "fintech",
+        "law-consulting"
+      ],
+      "seenOn": [
+        {
+          "site": "Oatly",
+          "url": "https://www.oatly.com/",
+          "verified": true,
+          "evidence": "hero image: matcha latte next to five small Polaroid prints (alt text) — the prints are in the photo itself"
+        }
+      ],
+      "colour": "White frame; ground --neutral-100 or kraft --secondary-100.",
+      "placement": [
+        "about/story",
+        "gallery teaser"
+      ],
+      "howMuchIsTooMuch": "One cluster per page.",
+      "slopVersion": "Every image tilted with tape on all corners."
+    },
+    {
+      "id": "sticky-notes-paper",
+      "name": "Notes, tape and paper scraps",
+      "description": "Handwritten sticky notes, torn paper and tape pieces used as labels or annotations.",
+      "build": "Paper: background --secondary-100, clip-path polygon with 6–10 slightly irregular points for a torn edge; tape: 60×18px rgba(255,255,255,.6) rectangle rotated ±8deg; handwriting font only for 1–5 words.",
+      "fitsNiches": [
+        "kids-toys",
+        "edtech",
+        "restaurant",
+        "nonprofit",
+        "coffee-cafe"
+      ],
+      "fitsVibes": [
+        "scrapbook",
+        "handmade"
+      ],
+      "clashesWith": [
+        "luxury",
+        "saas",
+        "fintech"
+      ],
+      "seenOn": [
+        {
+          "site": "Oatly",
+          "url": "https://www.oatly.com/",
+          "verified": true,
+          "evidence": "content image alt: 'Pink sticky note with handwritten text…' (in CMS JSON)"
+        }
+      ],
+      "colour": "Notes in --secondary-200 / --primary-100.",
+      "placement": [
+        "annotation",
+        "label"
+      ],
+      "howMuchIsTooMuch": "≤ 3 per page.",
+      "slopVersion": "Handwriting font for whole paragraphs."
+    },
+    {
+      "id": "registration-marks",
+      "name": "Crosshair / registration marks",
+      "description": "Small '+' marks or corner ticks at grid intersections or around images, borrowed from print crop marks.",
+      "build": "7–9px plus drawn with two 1px linear-gradients, positioned absolute at corners of sections/cards (translate -50% -50%); colour --neutral-400.",
+      "fitsNiches": [
+        "developer-tool",
+        "saas",
+        "architecture-studio",
+        "creative-agency",
+        "designer-portfolio"
+      ],
+      "fitsVibes": [
+        "technical",
+        "print",
+        "swiss"
+      ],
+      "clashesWith": [
+        "kids-toys",
+        "wedding",
+        "beauty-skincare"
+      ],
+      "seenOn": [
+        {
+          "site": "(not verified this session)",
+          "url": "",
+          "verified": false,
+          "evidence": "common on dev-tool sites with visible grids; pair with visible-guides"
+        }
+      ],
+      "colour": "--neutral-400 (light) / --neutral-600 (dark).",
+      "placement": [
+        "grid intersections",
+        "image corners"
+      ],
+      "howMuchIsTooMuch": "Only where lines meet; never as scattered decoration.",
+      "slopVersion": "Crosshairs floating randomly with no grid."
+    },
+    {
+      "id": "dotted-leaders",
+      "name": "Dotted leaders",
+      "description": "A dotted line connecting a label to a value — menu item … price, spec … value.",
+      "build": "display:flex; label; span.leader { flex:1; border-bottom: 1px dotted var(--neutral-400); margin: 0 .5em .3em; } value with font-variant-numeric: tabular-nums.",
+      "fitsNiches": [
+        "restaurant",
+        "coffee-cafe",
+        "hotel-travel",
+        "law-consulting",
+        "furniture-home (spec sheets)"
+      ],
+      "fitsVibes": [
+        "classic",
+        "editorial",
+        "menu"
+      ],
+      "clashesWith": [
+        "saas hero",
+        "music-artist"
+      ],
+      "seenOn": [
+        {
+          "site": "(niche playbooks)",
+          "url": "",
+          "verified": false,
+          "evidence": "listed in coffee-cafe/restaurant niche components; not re-verified on a homepage this session"
+        }
+      ],
+      "colour": "--neutral-400 dots; price in --neutral-900.",
+      "placement": [
+        "menus",
+        "spec tables",
+        "pricing"
+      ],
+      "howMuchIsTooMuch": "Only in lists of label/value pairs.",
+      "slopVersion": "Dotted leaders in navigation or feature lists."
+    },
+    {
+      "id": "tabular-rules",
+      "name": "Tabular rules",
+      "description": "Content laid out as a table/index: full-width 1px rules between rows, columns for title, year, type, location; no cards.",
+      "build": "grid-template-columns e.g. 2fr 1fr 1fr 80px; row border-top 1px solid --neutral-200; hover row background --neutral-100 or image preview following cursor.",
+      "fitsNiches": [
+        "architecture-studio",
+        "creative-agency",
+        "photographer-portfolio",
+        "law-consulting",
+        "music-artist",
+        "event-conference"
+      ],
+      "fitsVibes": [
+        "editorial",
+        "swiss",
+        "archive"
+      ],
+      "clashesWith": [
+        "kids-toys",
+        "beauty-skincare"
+      ],
+      "seenOn": [
+        {
+          "site": "Cobe",
+          "url": "https://www.cobe.dk/",
+          "verified": true,
+          "evidence": "project list rows: 'Museum Wegner, Tønder, Denmark, 2024–ongoing. …' (text-only rows)"
+        },
+        {
+          "site": "BIG",
+          "url": "https://big.dk/",
+          "verified": true,
+          "evidence": "project index of ~260 entries, each one image + title"
+        }
+      ],
+      "colour": "--neutral-200 rules; text --neutral-900; meta --neutral-500.",
+      "placement": [
+        "project index",
+        "schedule",
+        "team list"
+      ],
+      "howMuchIsTooMuch": "n/a — it's a layout; keep images out of rows (show on hover).",
+      "slopVersion": "Bordered table with zebra stripes and icons per row."
+    },
+    {
+      "id": "stamp-seal",
+      "name": "Circular stamp / seal",
+      "description": "A round badge with text around the edge (seal, certification, 'est. 2013'), static or rotating slowly.",
+      "build": "SVG <textPath> on a circle path r≈44 in a 100×100 viewBox, font 9–11px uppercase letter-spacing .2em, centre glyph; optional animation rotate 360deg 20–30s linear (disable on reduced motion).",
+      "fitsNiches": [
+        "coffee-cafe",
+        "restaurant",
+        "fashion-ecommerce",
+        "kids-toys",
+        "creative-agency"
+      ],
+      "fitsVibes": [
+        "craft",
+        "heritage",
+        "playful"
+      ],
+      "clashesWith": [
+        "fintech",
+        "health-clinic",
+        "law-consulting"
+      ],
+      "seenOn": [
+        {
+          "site": "Awwwards / Framer marketplace",
+          "url": "https://www.framer.com/marketplace/components/rotating-text-badge/",
+          "verified": false,
+          "evidence": "search: sold as a drop-in Framer component (multiple variants) and Awwwards 'element' inspiration — i.e. widely templated"
+        },
+        {
+          "site": "Counter Culture Coffee",
+          "url": "https://counterculturecoffee.com/",
+          "verified": true,
+          "evidence": "screenshot: logo 'C' inside a dotted circular ring (static seal-like mark)"
+        }
+      ],
+      "colour": "Single colour: --primary-700 on --primary-100, or outline only.",
+      "placement": [
+        "near hero CTA",
+        "product image corner",
+        "footer"
+      ],
+      "howMuchIsTooMuch": "One per page, ideally static. A rotating badge is now a template cliché (Framer drop-in) — only use if it carries real info (year, certification).",
+      "slopVersion": "A spinning 'SCROLL DOWN • SCROLL DOWN' ring in the hero corner."
+    },
+    {
+      "id": "hand-drawn-marks",
+      "name": "Hand-drawn underline / circle / arrow",
+      "description": "A loose marker stroke under or around one or two words, or a hand-drawn arrow pointing at a CTA.",
+      "build": "Inline SVG path with stroke-linecap round, stroke-width 2–4 (scaled with vector-effect non-scaling-stroke), absolutely positioned under a <span>; draw-on with stroke-dasharray animation once.",
+      "fitsNiches": [
+        "kids-toys",
+        "edtech",
+        "nonprofit",
+        "restaurant",
+        "coffee-cafe",
+        "wedding"
+      ],
+      "fitsVibes": [
+        "handmade",
+        "friendly"
+      ],
+      "clashesWith": [
+        "luxury",
+        "law-consulting",
+        "architecture-studio"
+      ],
+      "seenOn": [
+        {
+          "site": "(not verified this session)",
+          "url": "",
+          "verified": false,
+          "evidence": "Oatly's handwriting is in its imagery; no inline SVG scribbles found in fetched HTML"
+        }
+      ],
+      "colour": "Stroke --primary-500 or --secondary-500.",
+      "placement": [
+        "headline emphasis",
+        "CTA pointer"
+      ],
+      "howMuchIsTooMuch": "One mark per screen, max 3 per page.",
+      "slopVersion": "Squiggle under every heading word."
+    },
+    {
+      "id": "cutout-frames",
+      "name": "Shaped photo frames (arch, circle, pill)",
+      "description": "Photos cropped into a consistent shape — arch (rounded top), circle, pill, or a custom brand shape — so even swapped user photos look on-brand.",
+      "build": "Arch: border-radius: 999px 999px 0 0 (or 50% 50% 0 0 / 30% 30% 0 0); pill: border-radius 999px; circle: aspect-ratio 1 + 50%; custom: clip-path: url(#brand-shape) or mask-image of an SVG.",
+      "fitsNiches": [
+        "wedding",
+        "beauty-skincare",
+        "health-clinic",
+        "hotel-travel",
+        "kids-toys",
+        "furniture-home"
+      ],
+      "fitsVibes": [
+        "soft",
+        "organic",
+        "boutique"
+      ],
+      "clashesWith": [
+        "developer-tool",
+        "architecture-studio"
+      ],
+      "seenOn": [
+        {
+          "site": "(not verified this session)",
+          "url": "",
+          "verified": false,
+          "evidence": "no arch/clip-path frames found in the 45 fetched homepages; common on Webflow/Framer templates (see research/webflow)"
+        }
+      ],
+      "colour": "Frame backdrop --primary-100; optional offset outline in --primary-300.",
+      "placement": [
+        "image frame",
+        "placeholder"
+      ],
+      "howMuchIsTooMuch": "One shape family per site; 3–6 framed images max.",
+      "slopVersion": "Every image a different blob shape."
+    },
+    {
+      "id": "organic-blobs",
+      "name": "Organic blobs / colour fields",
+      "description": "Large soft irregular shapes in brand tints behind product or portrait images.",
+      "build": "Inline SVG path (generated once, 6–8 control points) filled --primary-100/200; position behind subject; no blur.",
+      "fitsNiches": [
+        "beauty-skincare",
+        "kids-toys",
+        "health-clinic",
+        "edtech",
+        "nonprofit"
+      ],
+      "fitsVibes": [
+        "soft",
+        "friendly"
+      ],
+      "clashesWith": [
+        "architecture-studio",
+        "law-consulting",
+        "developer-tool"
+      ],
+      "seenOn": [
+        {
+          "site": "(not verified this session)",
+          "url": "",
+          "verified": false,
+          "evidence": ""
+        }
+      ],
+      "colour": "--primary-100 / --secondary-100 flat fills.",
+      "placement": [
+        "behind product cutouts",
+        "hero"
+      ],
+      "howMuchIsTooMuch": "≤ 2 per screen.",
+      "slopVersion": "Blurred gradient blobs (filter: blur(80px)) in purple/blue — the #1 AI-landing-page tell."
+    },
+    {
+      "id": "wavy-divider",
+      "name": "Wavy / scalloped section edge",
+      "description": "Section boundaries drawn as a wave, scallop or zig-zag instead of a straight line.",
+      "build": "SVG at section edge (height 24–60px, preserveAspectRatio none) or mask-image with repeating radial-gradient circles for scallops; fill = next section colour.",
+      "fitsNiches": [
+        "kids-toys",
+        "restaurant",
+        "coffee-cafe",
+        "wedding",
+        "nonprofit"
+      ],
+      "fitsVibes": [
+        "playful",
+        "retro"
+      ],
+      "clashesWith": [
+        "saas",
+        "developer-tool",
+        "law-consulting",
+        "architecture-studio"
+      ],
+      "seenOn": [
+        {
+          "site": "Stumptown Coffee",
+          "url": "https://www.stumptowncoffee.com/",
+          "verified": true,
+          "evidence": "scalloped awning edge (see awning-scallop)"
+        }
+      ],
+      "colour": "Edge fills use the adjacent section's --primary-50/100 or --secondary-100.",
+      "placement": [
+        "section divider"
+      ],
+      "howMuchIsTooMuch": "One edge style; ≤ 3 waved edges per page.",
+      "slopVersion": "Smooth sine waves between every section (2018 template look)."
+    },
+    {
+      "id": "topographic-lines",
+      "name": "Topographic contour lines",
+      "description": "Concentric irregular contour lines like a map, as a quiet background texture.",
+      "build": "Pre-generated SVG (marching squares on noise) with 1px strokes, no fill; colour --primary-200 at 30–50% on --primary-50, or --neutral-700 on --neutral-900.",
+      "fitsNiches": [
+        "hotel-travel",
+        "fitness-gym (outdoor/run)",
+        "automotive",
+        "nonprofit (environment)",
+        "coffee-cafe (origin stories)"
+      ],
+      "fitsVibes": [
+        "outdoor",
+        "exploratory"
+      ],
+      "clashesWith": [
+        "jewelry",
+        "beauty-skincare",
+        "law-consulting"
+      ],
+      "seenOn": [
+        {
+          "site": "(not verified this session)",
+          "url": "",
+          "verified": false,
+          "evidence": "no contour patterns found in fetched HTML"
+        }
+      ],
+      "colour": "One tint of --primary.",
+      "placement": [
+        "hero backdrop",
+        "map/origin sections"
+      ],
+      "howMuchIsTooMuch": "One section.",
+      "slopVersion": "Contours behind dense text; neon contours."
+    },
+    {
+      "id": "duotone",
+      "name": "Duotone photo treatment",
+      "description": "Photos mapped to two brand colours (shadows = dark brand shade, highlights = light brand shade) so mismatched stock reads as one set.",
+      "build": "SVG filter: feColorMatrix type='saturate' values='0' → feComponentTransfer with tableValues mapping to --primary-900 and --primary-200; or CSS: grayscale(1) image with mix-blend-mode: multiply over a --primary-300 block plus a screen layer.",
+      "fitsNiches": [
+        "music-artist",
+        "event-conference",
+        "nonprofit",
+        "creative-agency",
+        "edtech"
+      ],
+      "fitsVibes": [
+        "bold",
+        "campaign",
+        "poster"
+      ],
+      "clashesWith": [
+        "restaurant (food must look real)",
+        "beauty-skincare",
+        "real-estate"
+      ],
+      "seenOn": [
+        {
+          "site": "(not verified this session)",
+          "url": "",
+          "verified": false,
+          "evidence": "no duotone filters found in the 45 fetched homepages"
+        }
+      ],
+      "colour": "--primary-900 shadows, --primary-200 or --secondary-300 highlights.",
+      "placement": [
+        "hero photo",
+        "speaker/artist portraits",
+        "placeholder for not-yet-supplied photos"
+      ],
+      "howMuchIsTooMuch": "All or none: if one portrait is duotone, every portrait is.",
+      "slopVersion": "Rainbow gradient-map duotones, different colours per image."
+    },
+    {
+      "id": "grayscale-to-colour",
+      "name": "Grayscale until hover",
+      "description": "Images/logos rendered grayscale and turning colour on hover, giving a calm monochrome page.",
+      "build": "filter: grayscale(1); transition: filter .3s; :hover { filter: grayscale(0) }.",
+      "fitsNiches": [
+        "ai-product",
+        "architecture-studio",
+        "creative-agency",
+        "law-consulting"
+      ],
+      "fitsVibes": [
+        "calm",
+        "monochrome"
+      ],
+      "clashesWith": [
+        "restaurant",
+        "kids-toys",
+        "fashion-ecommerce"
+      ],
+      "seenOn": [
+        {
+          "site": "Mistral AI",
+          "url": "https://mistral.ai/",
+          "verified": true,
+          "evidence": "grayscale-100 hover:grayscale-0 on aspect-square logo/customer cells"
+        },
+        {
+          "site": "Cobe",
+          "url": "https://www.cobe.dk/",
+          "verified": true,
+          "evidence": "CMS media objects carry a per-image 'grayscale' flag"
+        }
+      ],
+      "colour": "Neutral page; colour arrives only from the photos.",
+      "placement": [
+        "logo walls",
+        "project tiles",
+        "team photos"
+      ],
+      "howMuchIsTooMuch": "Logos/tiles only, never products.",
+      "slopVersion": "Grayscale stock photos as a cover for low quality."
+    },
+    {
+      "id": "brand-colour-placeholder",
+      "name": "Motif placeholder for missing photos",
+      "description": "When the real photo isn't there yet, the slot shows a tinted block with the brand motif and a caption describing the intended photo — never a random stock image.",
+      "build": "<figure> with aspect-ratio of the final photo, background --primary-100, one motif (hatch, dot grid, halftone, brand shape) at low contrast, centred mono caption in --primary-700: 'Photo — roastery floor, morning light, 4:5'.",
+      "fitsNiches": [
+        "all"
+      ],
+      "fitsVibes": [
+        "all"
+      ],
+      "clashesWith": [],
+      "seenOn": [
+        {
+          "site": "TasteKit recommendation",
+          "url": "",
+          "verified": false,
+          "evidence": "derived from findings: strong sites (Floyd, Linear, Supabase, Counter Culture) leave many sections imageless; the placeholder keeps layout + identity until the user swaps photos"
+        }
+      ],
+      "colour": "--primary-100 ground, motif in --primary-300, caption --primary-700.",
+      "placement": [
+        "any image slot"
+      ],
+      "howMuchIsTooMuch": "Fine for any number of slots in a draft; the caption tells the user what to shoot.",
+      "slopVersion": "Grey box with a mountain icon, or picsum random photos."
+    }
+  ]
+}

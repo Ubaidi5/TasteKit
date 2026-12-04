@@ -1,0 +1,1517 @@
+{
+  "method": "Homepage HTML fetched once per site (curl, Dec 2026). A Python parser walked <main> (or <body>), dropped nav/header/footer/menus/drawers/modals/noscript, and counted <img>, <video>, inline CSS background-image and data-bg attributes, deduplicated by file name (srcset/responsive variants and Next.js /_next/image?url= collapsed). Excluded: SVG files, files/alt/class matching logo|icon|avatar|badge|payment|press, images with width or height < 90. 'editorialImages' = photos/renders chosen to set mood or tell a story; 'productOrIndexTiles' = images inside product grids, project indexes or location lists. Sections = top-level blocks of <main> or <section> elements. Hero types from the first block plus 8 browser screenshots. Counts are ±2; client-rendered sites are marked verified:'partial'.",
+  "sites": [
+    {
+      "niche": "coffee-cafe",
+      "url": "https://counterculturecoffee.com/",
+      "verified": true,
+      "contentImages": 52,
+      "editorialImages": 13,
+      "productOrIndexTiles": 39,
+      "videos": 0,
+      "sections": 11,
+      "imagesPerSection": 4.7,
+      "heroType": "type-only (seasonal headline on flat brand purple; screenshot-verified)",
+      "aspectRatios": [
+        "0.74",
+        "1.78",
+        "2.07"
+      ],
+      "treatments": [
+        "full colour",
+        "product cutouts on flat colour"
+      ],
+      "sectionsWithImages": [
+        "coffee product carousel",
+        "brew guides",
+        "subscription",
+        "quiz"
+      ],
+      "sectionsWithoutImages": [
+        "gift subscription",
+        "favourites text band",
+        "stats band (100+ varieties / 31 years)",
+        "closing brand statement"
+      ],
+      "notes": "Hero carries NO photo; imagery starts at the coffee carousel. Press logos and value-prop icons excluded."
+    },
+    {
+      "niche": "coffee-cafe",
+      "url": "https://www.stumptowncoffee.com/",
+      "verified": true,
+      "contentImages": 26,
+      "editorialImages": 6,
+      "productOrIndexTiles": 20,
+      "videos": 0,
+      "sections": 7,
+      "imagesPerSection": 3.7,
+      "heroType": "photo + illustration (striped scalloped awning graphic across the top of the hero; screenshot-verified)",
+      "aspectRatios": [
+        "0.78",
+        "1.0"
+      ],
+      "treatments": [
+        "full colour",
+        "illustrated awning PNG overlapping photo"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "club",
+        "feature story",
+        "featured products"
+      ],
+      "sectionsWithoutImages": [
+        "second hero copy band"
+      ],
+      "notes": "Brand graphic (awning, file Awning_1.png) gives identity before any photo loads."
+    },
+    {
+      "niche": "coffee-cafe",
+      "url": "https://workshopcoffee.com/",
+      "verified": true,
+      "contentImages": 22,
+      "editorialImages": 16,
+      "productOrIndexTiles": 6,
+      "videos": 0,
+      "sections": 9,
+      "imagesPerSection": 2.4,
+      "heroType": "photo",
+      "aspectRatios": [
+        "0.67",
+        "0.7",
+        "0.83",
+        "1.0",
+        "1.25",
+        "1.5",
+        "2.14"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "new roasts (bag cutouts)",
+        "subscription",
+        "cafe & academy",
+        "ethos (3)",
+        "journal (3)",
+        "wholesale"
+      ],
+      "sectionsWithoutImages": [],
+      "notes": "Every section has 1–3 images; balanced by generous whitespace and one image per idea."
+    },
+    {
+      "niche": "coffee-cafe",
+      "url": "https://www.tandemcoffee.com/",
+      "verified": true,
+      "contentImages": 11,
+      "editorialImages": 6,
+      "productOrIndexTiles": 5,
+      "videos": 0,
+      "sections": 7,
+      "imagesPerSection": 1.6,
+      "heroType": "photo + product (split: square photo left, copy right on pale blue; screenshot-verified)",
+      "aspectRatios": [
+        "1.0",
+        "1.61"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "coffees (5 bag shots)",
+        "merch (2 lifestyle)",
+        "locations (2)"
+      ],
+      "sectionsWithoutImages": [
+        "ticker 'SPREAD JOY' marquee",
+        "subscribers",
+        "mailing list"
+      ],
+      "notes": "3 of 7 sections are deliberately image-free (ticker, subscription, newsletter)."
+    },
+    {
+      "niche": "coffee-cafe",
+      "url": "https://onyxcoffeelab.com/",
+      "verified": true,
+      "contentImages": 28,
+      "editorialImages": 28,
+      "productOrIndexTiles": 0,
+      "videos": 1,
+      "sections": 19,
+      "imagesPerSection": 1.5,
+      "heroType": "video",
+      "aspectRatios": [],
+      "treatments": [
+        "full colour",
+        "image behind headline (alt text 'Picture behind ...')"
+      ],
+      "sectionsWithImages": [
+        "almost every band: one full-bleed picture behind a headline"
+      ],
+      "sectionsWithoutImages": [
+        "few"
+      ],
+      "notes": "Image-heavy but disciplined: one big picture per band, no grids of small photos."
+    },
+    {
+      "niche": "restaurant",
+      "url": "https://www.dishoom.com/",
+      "verified": true,
+      "contentImages": 19,
+      "editorialImages": 19,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 9,
+      "imagesPerSection": 2.1,
+      "heroType": "type-only (quote in a framed black box on dark ground; screenshot-verified)",
+      "aspectRatios": [
+        "0.67",
+        "0.74",
+        "0.75",
+        "1.33",
+        "1.46",
+        "2.42"
+      ],
+      "treatments": [
+        "full colour",
+        "object-position tuned per image"
+      ],
+      "sectionsWithImages": [
+        "christmas",
+        "eat your way",
+        "festive fare",
+        "buns",
+        "recipes (7)",
+        "awards"
+      ],
+      "sectionsWithoutImages": [
+        "chai band",
+        "store teaser"
+      ],
+      "notes": "Opening is words, not food photos. Recipe block is the only multi-image grid."
+    },
+    {
+      "niche": "restaurant",
+      "url": "https://tartinebakery.com/",
+      "verified": true,
+      "contentImages": 8,
+      "editorialImages": 8,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": null,
+      "imagesPerSection": null,
+      "heroType": "photo",
+      "aspectRatios": [
+        "1.5"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "single long page: 2 bakery process photos + book covers"
+      ],
+      "sectionsWithoutImages": [],
+      "notes": "WordPress page without <section> markup; section count not reliable."
+    },
+    {
+      "niche": "fashion-ecommerce",
+      "url": "https://taylorstitch.com/",
+      "verified": true,
+      "contentImages": 71,
+      "editorialImages": 31,
+      "productOrIndexTiles": 40,
+      "videos": 1,
+      "sections": 8,
+      "imagesPerSection": 8.9,
+      "heroType": "video + photo",
+      "aspectRatios": [
+        "0.73",
+        "0.77",
+        "0.8",
+        "0.82",
+        "1.01",
+        "1.33",
+        "1.63"
+      ],
+      "treatments": [
+        "full colour",
+        "flatlay + on-model pair per product (hover swap)"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "categories (6)",
+        "mission",
+        "new arrivals (20 products x2)",
+        "staples",
+        "shirting",
+        "journal (12)",
+        "reviews with photos"
+      ],
+      "sectionsWithoutImages": [],
+      "notes": "Product grid images come in pairs (flatlay, then model on hover) so 20 products = 40 images."
+    },
+    {
+      "niche": "fashion-ecommerce",
+      "url": "https://kotn.com/",
+      "verified": true,
+      "contentImages": 47,
+      "editorialImages": 15,
+      "productOrIndexTiles": 32,
+      "videos": 1,
+      "sections": 8,
+      "imagesPerSection": 5.9,
+      "heroType": "photo (two-up womens/mens split)",
+      "aspectRatios": [
+        "0.5",
+        "0.67",
+        "1.0",
+        "1.33",
+        "1.78"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero split",
+        "womenswear",
+        "new arrivals",
+        "gift guide",
+        "impact (1)",
+        "about",
+        "instagram (4)"
+      ],
+      "sectionsWithoutImages": [],
+      "notes": "Impact section uses one image + big numbers instead of a photo grid."
+    },
+    {
+      "niche": "fashion-ecommerce",
+      "url": "https://bode.com/",
+      "verified": true,
+      "contentImages": 20,
+      "editorialImages": 5,
+      "productOrIndexTiles": 15,
+      "videos": 0,
+      "sections": 5,
+      "imagesPerSection": 4.0,
+      "heroType": "photo (historic hand-coloured archival photograph)",
+      "aspectRatios": [],
+      "treatments": [
+        "full colour",
+        "archival / hand-coloured photography"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "stockings",
+        "category tiles (historic photos)",
+        "men's and women's new arrivals"
+      ],
+      "sectionsWithoutImages": [],
+      "notes": "Identity from archival photos (alt: 'Historic hand-colored photo of...') instead of model shoots."
+    },
+    {
+      "niche": "beauty-skincare",
+      "url": "https://tatcha.com/",
+      "verified": true,
+      "contentImages": 68,
+      "editorialImages": 16,
+      "productOrIndexTiles": 52,
+      "videos": 0,
+      "sections": 7,
+      "imagesPerSection": 9.7,
+      "heroType": "photo",
+      "aspectRatios": [
+        "1.0",
+        "1.33",
+        "2.0",
+        "2.4"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "bestsellers (tabs)",
+        "gift guide",
+        "skin type (4)",
+        "review + product",
+        "gift set",
+        "founder story"
+      ],
+      "sectionsWithoutImages": [],
+      "notes": "Bestseller tabs ship 52 product images in HTML but only ~4 are visible at a time."
+    },
+    {
+      "niche": "beauty-skincare",
+      "url": "https://www.vitruvi.com/",
+      "verified": "partial",
+      "contentImages": 7,
+      "editorialImages": 7,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 11,
+      "imagesPerSection": 0.6,
+      "heroType": "photo",
+      "aspectRatios": [
+        "1.0",
+        "1.78"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "one banner image per promo"
+      ],
+      "sectionsWithoutImages": [
+        "best-sellers (client-rendered)",
+        "featured scents (client-rendered)",
+        "reviews",
+        "shipping band"
+      ],
+      "notes": "Product carousels render client-side, so tiles are not counted."
+    },
+    {
+      "niche": "beauty-skincare",
+      "url": "https://summerfridays.com/",
+      "verified": true,
+      "contentImages": 81,
+      "editorialImages": 10,
+      "productOrIndexTiles": 71,
+      "videos": 1,
+      "sections": 8,
+      "imagesPerSection": 10.1,
+      "heroType": "photo",
+      "aspectRatios": [
+        "0.56",
+        "0.7",
+        "0.77",
+        "0.8",
+        "1.0"
+      ],
+      "treatments": [
+        "full colour",
+        "product cutouts on tinted flat colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "favourites",
+        "lip stain",
+        "skincare (3)",
+        "lip balm",
+        "moisturisers",
+        "brand (2)",
+        "instagram (4)"
+      ],
+      "sectionsWithoutImages": [],
+      "notes": "Shade-swatch carousels inflate the count (one image per shade)."
+    },
+    {
+      "niche": "furniture-home",
+      "url": "https://www.floydhome.com/",
+      "verified": true,
+      "contentImages": 17,
+      "editorialImages": 11,
+      "productOrIndexTiles": 6,
+      "videos": 1,
+      "sections": 15,
+      "imagesPerSection": 1.1,
+      "heroType": "product cutout (bed PNG on flat colour)",
+      "aspectRatios": [
+        "0.73",
+        "0.83",
+        "0.89",
+        "1.5",
+        "1.67",
+        "1.78"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "3-step '01 - CHOOSE' how-it-works (3)",
+        "new upholstered",
+        "bed lineup (3)",
+        "video",
+        "lounge lineup (3)",
+        "customer story (2)",
+        "community",
+        "trade"
+      ],
+      "sectionsWithoutImages": [
+        "brand intro",
+        "modular statement",
+        "'choose your starting point'",
+        "collection intro",
+        "'Stories for home' heading band"
+      ],
+      "notes": "7 of 15 blocks are text-only bridges between image sections: best example of rhythm."
+    },
+    {
+      "niche": "furniture-home",
+      "url": "https://www.schoolhouse.com/",
+      "verified": true,
+      "contentImages": 21,
+      "editorialImages": 8,
+      "productOrIndexTiles": 13,
+      "videos": 0,
+      "sections": 6,
+      "imagesPerSection": 3.5,
+      "heroType": "photo (16:9 lifestyle)",
+      "aspectRatios": [
+        "0.88",
+        "1.0",
+        "1.78"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "feature product",
+        "favourites",
+        "category (4)",
+        "trade (2)"
+      ],
+      "sectionsWithoutImages": [
+        "seasonal text band"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "saas",
+      "url": "https://linear.app/",
+      "verified": true,
+      "contentImages": 3,
+      "editorialImages": 3,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 13,
+      "imagesPerSection": 0.2,
+      "heroType": "UI (product rendered in HTML/SVG, not a screenshot)",
+      "aspectRatios": [
+        "1.25",
+        "1.78"
+      ],
+      "treatments": [
+        "dark UI",
+        "mono 'Fig 0.1' labels at 40% opacity"
+      ],
+      "sectionsWithImages": [
+        "launch",
+        "planning",
+        "build/review"
+      ],
+      "sectionsWithoutImages": [
+        "logo wall",
+        "feature intro",
+        "intake",
+        "AI",
+        "changelog",
+        "testimonial",
+        "CTA"
+      ],
+      "notes": "Only 3 raster images. Illustrations are inline SVG diagrams numbered like figures."
+    },
+    {
+      "niche": "saas",
+      "url": "https://plausible.io/",
+      "verified": true,
+      "contentImages": 1,
+      "editorialImages": 1,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 7,
+      "imagesPerSection": 0.1,
+      "heroType": "UI (dashboard screenshot)",
+      "aspectRatios": [],
+      "treatments": [
+        "UI screenshot"
+      ],
+      "sectionsWithImages": [
+        "dashboard"
+      ],
+      "sectionsWithoutImages": [
+        "why",
+        "comparison",
+        "pricing",
+        "CTA"
+      ],
+      "notes": "6 testimonial avatars excluded. One product image carries the page."
+    },
+    {
+      "niche": "saas",
+      "url": "https://cal.com/",
+      "verified": true,
+      "contentImages": 11,
+      "editorialImages": 11,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 14,
+      "imagesPerSection": 0.8,
+      "heroType": "UI",
+      "aspectRatios": [],
+      "treatments": [
+        "UI mock-ups",
+        "rounded containers"
+      ],
+      "sectionsWithImages": [
+        "hero UI",
+        "booking UI",
+        "agents",
+        "customer story (2 real photos)"
+      ],
+      "sectionsWithoutImages": [
+        "stats",
+        "app store",
+        "logo wall",
+        "reviews",
+        "events",
+        "ARR story",
+        "FAQ",
+        "CTA"
+      ],
+      "notes": "Real photography appears in exactly one section (customer story)."
+    },
+    {
+      "niche": "developer-tool",
+      "url": "https://vercel.com/",
+      "verified": true,
+      "contentImages": 15,
+      "editorialImages": 15,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 4,
+      "imagesPerSection": 3.8,
+      "heroType": "UI / abstract render",
+      "aspectRatios": [
+        "1.25",
+        "1.5",
+        "1.78",
+        "1.9"
+      ],
+      "treatments": [
+        "noise texture overlay (70px tile, mix-blend multiply, opacity .42)"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "customer/product grid (12)"
+      ],
+      "sectionsWithoutImages": [
+        "recently shipped",
+        "built by you"
+      ],
+      "notes": "Grain overlay verified in inline style."
+    },
+    {
+      "niche": "developer-tool",
+      "url": "https://supabase.com/",
+      "verified": true,
+      "contentImages": 1,
+      "editorialImages": 1,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 9,
+      "imagesPerSection": 0.1,
+      "heroType": "UI",
+      "aspectRatios": [],
+      "treatments": [
+        "UI screenshot (light/dark pair)"
+      ],
+      "sectionsWithImages": [
+        "database feature"
+      ],
+      "sectionsWithoutImages": [
+        "logos",
+        "dashboard",
+        "frameworks",
+        "templates",
+        "customers",
+        "community",
+        "open source",
+        "CTA"
+      ],
+      "notes": "Effectively one product image on the whole homepage."
+    },
+    {
+      "niche": "developer-tool",
+      "url": "https://bun.sh/",
+      "verified": true,
+      "contentImages": 4,
+      "editorialImages": 4,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 8,
+      "imagesPerSection": 0.5,
+      "heroType": "type-only + code/benchmark UI",
+      "aspectRatios": [],
+      "treatments": [
+        "video poster frames"
+      ],
+      "sectionsWithImages": [
+        "customer videos (4 posters)"
+      ],
+      "sectionsWithoutImages": [
+        "hero",
+        "tools",
+        "APIs",
+        "stdlib",
+        "toolkit",
+        "security",
+        "CTA"
+      ],
+      "notes": "All images live in one testimonial-video section."
+    },
+    {
+      "niche": "ai-product",
+      "url": "https://www.anthropic.com/",
+      "verified": true,
+      "contentImages": 7,
+      "editorialImages": 7,
+      "productOrIndexTiles": 0,
+      "videos": 1,
+      "sections": 4,
+      "imagesPerSection": 1.8,
+      "heroType": "type-only",
+      "aspectRatios": [
+        "0.8"
+      ],
+      "treatments": [
+        "full colour",
+        "illustrated/abstract cards"
+      ],
+      "sectionsWithImages": [
+        "model launch",
+        "institute"
+      ],
+      "sectionsWithoutImages": [
+        "hero",
+        "announcements"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "ai-product",
+      "url": "https://mistral.ai/",
+      "verified": true,
+      "contentImages": 12,
+      "editorialImages": 12,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 8,
+      "imagesPerSection": 1.5,
+      "heroType": "type-only + pixel-art GIF (sitting cat sprite, light/dark variants)",
+      "aspectRatios": [
+        "1.0",
+        "1.66",
+        "1.7",
+        "2.52",
+        "3.57"
+      ],
+      "treatments": [
+        "pixel art",
+        "logos grayscale until hover"
+      ],
+      "sectionsWithImages": [
+        "hero sprite",
+        "models (4)",
+        "industries (5)"
+      ],
+      "sectionsWithoutImages": [
+        "mission",
+        "control copy",
+        "sovereign AI",
+        "research"
+      ],
+      "notes": "Pixel sprite = brand motif, not photography."
+    },
+    {
+      "niche": "fintech",
+      "url": "https://mercury.com/",
+      "verified": true,
+      "contentImages": 15,
+      "editorialImages": 15,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 12,
+      "imagesPerSection": 1.2,
+      "heroType": "unverified (hero media client-rendered)",
+      "aspectRatios": [],
+      "treatments": [
+        "abstract illustrations",
+        "founder portraits in 2:1, 9:16, 4:5 crops"
+      ],
+      "sectionsWithImages": [
+        "testimonials (portraits)",
+        "feature pairs (2 illustrations each)"
+      ],
+      "sectionsWithoutImages": [
+        "hero",
+        "social proof",
+        "quote",
+        "closing",
+        "press",
+        "CTA"
+      ],
+      "notes": "Same portrait delivered in several aspect ratios for different breakpoints."
+    },
+    {
+      "niche": "fintech",
+      "url": "https://wise.com/",
+      "verified": true,
+      "contentImages": 8,
+      "editorialImages": 8,
+      "productOrIndexTiles": 0,
+      "videos": 1,
+      "sections": 9,
+      "imagesPerSection": 0.9,
+      "heroType": "illustration (3D globe render)",
+      "aspectRatios": [
+        "1.0"
+      ],
+      "treatments": [
+        "3D renders"
+      ],
+      "sectionsWithImages": [
+        "hero globe",
+        "safety",
+        "money",
+        "app"
+      ],
+      "sectionsWithoutImages": [
+        "fee comparison",
+        "stats",
+        "banks",
+        "reviews",
+        "coverage"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "fintech",
+      "url": "https://ramp.com/",
+      "verified": true,
+      "contentImages": 22,
+      "editorialImages": 22,
+      "productOrIndexTiles": 0,
+      "videos": 1,
+      "sections": 9,
+      "imagesPerSection": 2.4,
+      "heroType": "video (product UI)",
+      "aspectRatios": [
+        "0.8",
+        "1.09",
+        "1.25"
+      ],
+      "treatments": [
+        "UI",
+        "customer imagery"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "customers (11)",
+        "platform",
+        "stack",
+        "agents",
+        "access"
+      ],
+      "sectionsWithoutImages": [
+        "'systems that never spoke'",
+        "receipts"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "hotel-travel",
+      "url": "https://www.autocamp.com/",
+      "verified": true,
+      "contentImages": 19,
+      "editorialImages": 19,
+      "productOrIndexTiles": 0,
+      "videos": 1,
+      "sections": 10,
+      "imagesPerSection": 1.9,
+      "heroType": "video",
+      "aspectRatios": [
+        "0.67",
+        "1.33",
+        "1.42",
+        "1.5",
+        "1.63",
+        "1.78"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "location carousels (7 + 5)",
+        "wellness (3)",
+        "offsites (2)",
+        "press"
+      ],
+      "sectionsWithoutImages": [
+        "booking bar",
+        "intro",
+        "design",
+        "reviews"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "hotel-travel",
+      "url": "https://www.thehoxton.com/",
+      "verified": true,
+      "contentImages": 32,
+      "editorialImages": 13,
+      "productOrIndexTiles": 19,
+      "videos": 1,
+      "sections": 7,
+      "imagesPerSection": 4.6,
+      "heroType": "video",
+      "aspectRatios": [
+        "0.67",
+        "0.75",
+        "1.0",
+        "1.25",
+        "1.4"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "trending (5)",
+        "all locations (19)",
+        "anniversary",
+        "best rate (5)",
+        "newsletter"
+      ],
+      "sectionsWithoutImages": [
+        "room finder"
+      ],
+      "notes": "Location grid = one image per hotel, i.e. an index."
+    },
+    {
+      "niche": "hotel-travel",
+      "url": "https://www.undercanvas.com/",
+      "verified": true,
+      "contentImages": 35,
+      "editorialImages": 8,
+      "productOrIndexTiles": 27,
+      "videos": 1,
+      "sections": 9,
+      "imagesPerSection": 3.9,
+      "heroType": "video",
+      "aspectRatios": [
+        "1.0",
+        "1.14",
+        "1.33",
+        "1.4",
+        "1.5"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "gift",
+        "locations (15)",
+        "outdoors (3)",
+        "press",
+        "group",
+        "collection",
+        "itineraries (12)"
+      ],
+      "sectionsWithoutImages": [
+        "view all locations link band"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "architecture-studio",
+      "url": "https://big.dk/",
+      "verified": true,
+      "contentImages": 257,
+      "editorialImages": 0,
+      "productOrIndexTiles": 257,
+      "videos": 0,
+      "sections": null,
+      "imagesPerSection": null,
+      "heroType": "index grid (loading screen then project tiles)",
+      "aspectRatios": [],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "project index: 1 image per project"
+      ],
+      "sectionsWithoutImages": [],
+      "notes": "The homepage IS a project index: ~260 tiles, each one photo + title, zero decoration."
+    },
+    {
+      "niche": "architecture-studio",
+      "url": "https://www.cobe.dk/",
+      "verified": "partial",
+      "contentImages": 4,
+      "editorialImages": 4,
+      "productOrIndexTiles": 0,
+      "videos": 2,
+      "sections": 16,
+      "imagesPerSection": 0.2,
+      "heroType": "video",
+      "aspectRatios": [],
+      "treatments": [
+        "grayscale flag per media item in CMS data"
+      ],
+      "sectionsWithImages": [
+        "hero"
+      ],
+      "sectionsWithoutImages": [
+        "project list (images client-rendered)"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "creative-agency",
+      "url": "https://locomotive.ca/",
+      "verified": true,
+      "contentImages": 10,
+      "editorialImages": 0,
+      "productOrIndexTiles": 10,
+      "videos": 1,
+      "sections": 2,
+      "imagesPerSection": 5.0,
+      "heroType": "video reel",
+      "aspectRatios": [
+        "0.88",
+        "1.59",
+        "1.7"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "featured work (6)",
+        "articles (4)"
+      ],
+      "sectionsWithoutImages": [],
+      "notes": "Work tiles only; no stock or team photos."
+    },
+    {
+      "niche": "creative-agency",
+      "url": "https://www.pentagram.com/",
+      "verified": "partial",
+      "contentImages": 20,
+      "editorialImages": 0,
+      "productOrIndexTiles": 20,
+      "videos": 1,
+      "sections": 20,
+      "imagesPerSection": 1.0,
+      "heroType": "video (project)",
+      "aspectRatios": [],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "project stories"
+      ],
+      "sectionsWithoutImages": [
+        "quotes / manifesto lines between projects (9 of 20 blocks)"
+      ],
+      "notes": "Text-only blocks interleave with project blocks; lazy images may be under-counted."
+    },
+    {
+      "niche": "nonprofit",
+      "url": "https://www.givedirectly.org/",
+      "verified": true,
+      "contentImages": 20,
+      "editorialImages": 20,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 8,
+      "imagesPerSection": 2.5,
+      "heroType": "photo (portrait of a named recipient)",
+      "aspectRatios": [
+        "1.31",
+        "1.37",
+        "1.5",
+        "1.7",
+        "1.97"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "'giving cash is' (4 named portraits)",
+        "reviews",
+        "recipients (5 named)",
+        "field highlights (8)"
+      ],
+      "sectionsWithoutImages": [
+        "impact counter",
+        "newsletter",
+        "closing CTA"
+      ],
+      "notes": "Every person photo is captioned with name + place."
+    },
+    {
+      "niche": "kids-toys",
+      "url": "https://www.liewood.com/",
+      "verified": true,
+      "contentImages": 18,
+      "editorialImages": 6,
+      "productOrIndexTiles": 12,
+      "videos": 0,
+      "sections": 4,
+      "imagesPerSection": 4.5,
+      "heroType": "photo",
+      "aspectRatios": [
+        "0.74",
+        "1.0",
+        "2.0",
+        "2.18"
+      ],
+      "treatments": [
+        "full colour",
+        "product cutouts"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "gift categories (4)",
+        "bestsellers",
+        "seasonal"
+      ],
+      "sectionsWithoutImages": [],
+      "notes": ""
+    },
+    {
+      "niche": "kids-toys",
+      "url": "https://www.grimms.eu/",
+      "verified": true,
+      "contentImages": 130,
+      "editorialImages": 30,
+      "productOrIndexTiles": 100,
+      "videos": 1,
+      "sections": 12,
+      "imagesPerSection": 10.8,
+      "heroType": "photo (3:2 header)",
+      "aspectRatios": [
+        "1.0",
+        "1.1",
+        "1.48",
+        "1.5",
+        "1.78"
+      ],
+      "treatments": [
+        "full colour",
+        "rounded corners (border-radius used 166x)"
+      ],
+      "sectionsWithImages": [
+        "categories (78!)",
+        "favourites (14)",
+        "festivals (24)",
+        "tips (3)"
+      ],
+      "sectionsWithoutImages": [
+        "intro",
+        "value statement"
+      ],
+      "notes": "Counter-example: category wall of 78 images reads as a catalogue, not a brand page."
+    },
+    {
+      "niche": "health-clinic",
+      "url": "https://parsleyhealth.com/",
+      "verified": true,
+      "contentImages": 16,
+      "editorialImages": 16,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 9,
+      "imagesPerSection": 1.8,
+      "heroType": "photo",
+      "aspectRatios": [
+        "1.0"
+      ],
+      "treatments": [
+        "full colour",
+        "rounded"
+      ],
+      "sectionsWithImages": [
+        "hero (2)",
+        "trust (5)",
+        "why",
+        "insurance",
+        "experts (2)",
+        "outcomes (5)"
+      ],
+      "sectionsWithoutImages": [
+        "two ways to start",
+        "stars",
+        "CTA"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "health-clinic",
+      "url": "https://www.hingehealth.com/",
+      "verified": true,
+      "contentImages": 20,
+      "editorialImages": 20,
+      "productOrIndexTiles": 0,
+      "videos": 1,
+      "sections": 7,
+      "imagesPerSection": 2.9,
+      "heroType": "unverified (hero media client-rendered)",
+      "aspectRatios": [
+        "0.79",
+        "1.0",
+        "1.04"
+      ],
+      "treatments": [
+        "rounded-large section cards that overlap the previous section (-mt radius)"
+      ],
+      "sectionsWithImages": [
+        "pain areas (5)",
+        "care team (12 incl. UI)",
+        "member stories (3)"
+      ],
+      "sectionsWithoutImages": [
+        "hero",
+        "clinical proof",
+        "CTA"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "music-artist",
+      "url": "https://www.bigthief.net/",
+      "verified": true,
+      "contentImages": 1,
+      "editorialImages": 1,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 2,
+      "imagesPerSection": 0.5,
+      "heroType": "photo (single full-bleed band portrait)",
+      "aspectRatios": [
+        "0.66"
+      ],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero"
+      ],
+      "sectionsWithoutImages": [
+        "links"
+      ],
+      "notes": "One photograph is the entire site."
+    },
+    {
+      "niche": "music-artist",
+      "url": "https://ninjatune.net/",
+      "verified": true,
+      "contentImages": 20,
+      "editorialImages": 0,
+      "productOrIndexTiles": 20,
+      "videos": 0,
+      "sections": 5,
+      "imagesPerSection": 4.0,
+      "heroType": "release grid",
+      "aspectRatios": [],
+      "treatments": [
+        "full colour",
+        "square cover art"
+      ],
+      "sectionsWithImages": [
+        "releases (20 covers)"
+      ],
+      "sectionsWithoutImages": [
+        "playlist",
+        "links"
+      ],
+      "notes": "Covers are the content; UI is type-only."
+    },
+    {
+      "niche": "wedding",
+      "url": "https://withjoy.com/",
+      "verified": true,
+      "contentImages": 1,
+      "editorialImages": 1,
+      "productOrIndexTiles": 0,
+      "videos": 1,
+      "sections": 11,
+      "imagesPerSection": 0.1,
+      "heroType": "photo + animated (Lottie) collage",
+      "aspectRatios": [],
+      "treatments": [
+        "Lottie/UI animation"
+      ],
+      "sectionsWithImages": [
+        "hero"
+      ],
+      "sectionsWithoutImages": [
+        "9 feature sections use UI/animation instead of photos"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "fitness-gym",
+      "url": "https://www.solidcore.co/",
+      "verified": true,
+      "contentImages": 4,
+      "editorialImages": 4,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 7,
+      "imagesPerSection": 0.6,
+      "heroType": "photo (group in class)",
+      "aspectRatios": [],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "difference",
+        "challenge",
+        "app"
+      ],
+      "sectionsWithoutImages": [
+        "50-minute explainer",
+        "muscle calendar",
+        "CTA"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "fitness-gym",
+      "url": "https://www.barrys.com/",
+      "verified": true,
+      "contentImages": 16,
+      "editorialImages": 16,
+      "productOrIndexTiles": 0,
+      "videos": 1,
+      "sections": 8,
+      "imagesPerSection": 2.0,
+      "heroType": "video",
+      "aspectRatios": [],
+      "treatments": [
+        "film grain baked into photos (file names contain 'grain')",
+        "dark/red brand grade"
+      ],
+      "sectionsWithImages": [
+        "hero (5)",
+        "intro (2)",
+        "run x lift (2)",
+        "instructors",
+        "amenities (3)",
+        "community (3)"
+      ],
+      "sectionsWithoutImages": [
+        "community copy",
+        "CTA"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "jewelry",
+      "url": "https://www.mejuri.com/",
+      "verified": true,
+      "contentImages": 14,
+      "editorialImages": 14,
+      "productOrIndexTiles": 0,
+      "videos": 1,
+      "sections": 7,
+      "imagesPerSection": 2.0,
+      "heroType": "video + photo",
+      "aspectRatios": [],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "gold (5)",
+        "gift edits (2+2)",
+        "stores (3)"
+      ],
+      "sectionsWithoutImages": [
+        "countdown bar",
+        "brand statement"
+      ],
+      "notes": ""
+    },
+    {
+      "niche": "photographer-portfolio",
+      "url": "https://www.alecsoth.com/",
+      "verified": true,
+      "contentImages": 30,
+      "editorialImages": 30,
+      "productOrIndexTiles": 0,
+      "videos": 0,
+      "sections": 44,
+      "imagesPerSection": 0.7,
+      "heroType": "index (news list, one image per entry)",
+      "aspectRatios": [],
+      "treatments": [
+        "full colour"
+      ],
+      "sectionsWithImages": [
+        "each news item"
+      ],
+      "sectionsWithoutImages": [
+        "support note",
+        "text-only items"
+      ],
+      "notes": "Image:section ratio ≈ 1; no decoration at all."
+    },
+    {
+      "niche": "real-estate",
+      "url": "https://www.compass.com/",
+      "verified": true,
+      "contentImages": 14,
+      "editorialImages": 8,
+      "productOrIndexTiles": 6,
+      "videos": 0,
+      "sections": 7,
+      "imagesPerSection": 2.0,
+      "heroType": "photo",
+      "aspectRatios": [],
+      "treatments": [
+        "full colour",
+        "before/after pair"
+      ],
+      "sectionsWithImages": [
+        "hero",
+        "listings (2)",
+        "concierge before/after (3)",
+        "neighbourhoods (6)"
+      ],
+      "sectionsWithoutImages": [
+        "pre-approval",
+        "popular cities"
+      ],
+      "notes": ""
+    }
+  ],
+  "groupSummaries": {
+    "commerce-dtc (coffee-cafe, fashion-ecommerce, beauty-skincare, furniture-home, kids-toys, jewelry)": {
+      "editorialImages": "5–16 (median ≈ 10)",
+      "productTiles": "0–70 (grids/carousels; usually only 4–8 visible at once)",
+      "imagesPerSectionEditorial": "≈1–2",
+      "imageSections": [
+        "hero",
+        "category tiles (3–6)",
+        "one product grid/carousel",
+        "one brand/founder story image",
+        "journal or instagram strip (optional, 3–4)"
+      ],
+      "noImageSections": [
+        "value-prop/USP strip",
+        "stats band",
+        "reviews/testimonials",
+        "ticker/marquee",
+        "subscription pitch",
+        "newsletter",
+        "shipping/guarantee bar"
+      ],
+      "sitesSampled": 14
+    },
+    "software (saas, developer-tool, ai-product, fintech)": {
+      "editorialImages": "1–15, and 0–6 of them are photographs (usually customer portraits or one customer story)",
+      "imagesPerSectionEditorial": "0.1–1.5",
+      "imageSections": [
+        "hero UI or product render",
+        "1–3 feature sections with UI",
+        "customer story"
+      ],
+      "noImageSections": [
+        "logo wall",
+        "feature lists",
+        "stats",
+        "pricing",
+        "FAQ",
+        "changelog",
+        "final CTA"
+      ],
+      "sitesSampled": 12
+    },
+    "hospitality (hotel-travel, restaurant)": {
+      "editorialImages": "8–20 plus location/recipe index tiles (5–27)",
+      "videos": "hero video in 3/3 hotel sites",
+      "imageSections": [
+        "hero video/photo",
+        "locations grid",
+        "experiences (2–3)",
+        "press/group"
+      ],
+      "noImageSections": [
+        "booking bar",
+        "intro statement",
+        "reviews",
+        "newsletter"
+      ],
+      "sitesSampled": 5
+    },
+    "portfolio-index (architecture-studio, creative-agency, photographer-portfolio, music-artist)": {
+      "editorialImages": "two modes: (a) a single photo (Big Thief: 1), or (b) an index where every tile is exactly one image (10–260)",
+      "imageSections": [
+        "project/work tiles",
+        "hero reel"
+      ],
+      "noImageSections": [
+        "manifesto/quote lines between projects",
+        "contact"
+      ],
+      "rule": "zero decorative imagery: images are the work itself; no stock, no team photos on the homepage",
+      "sitesSampled": 8
+    },
+    "care (health-clinic, fitness-gym, nonprofit, wedding)": {
+      "editorialImages": "1–20; people photos dominate (members, clinicians, recipients)",
+      "imageSections": [
+        "hero",
+        "people/stories",
+        "programme or class explainer"
+      ],
+      "noImageSections": [
+        "clinical proof / outcomes numbers",
+        "steps/how it works",
+        "impact counter",
+        "CTA"
+      ],
+      "sitesSampled": 7
+    },
+    "real-estate": {
+      "editorialImages": "8 + 6 neighbourhood tiles",
+      "sitesSampled": 1,
+      "note": "listing photos are the content; marketing sections stay text-only"
+    }
+  },
+  "tooManyImagesSigns": [
+    "Every section has a photo: real sites leave 25–50% of homepage sections image-free (Floyd 7/15, Linear 10/13, Supabase 8/9, Tandem 3/7).",
+    "An image in every card of a 3- or 4-up feature grid: SaaS sites use icons, UI fragments or nothing; DTC sites use product cutouts, not mood photos.",
+    "A stock-photo wall: a 3x3 or larger grid of unrelated lifestyle photos. On real sites, large grids are always an index of real items (products, projects, locations, releases), each with a caption or price.",
+    "Hero photo + section photo + card photos + testimonial avatars + CTA background photo all on one page: real pages pick 1–2 image-heavy moments and let the rest breathe.",
+    "Photos used as section backgrounds behind body text with a 40–60% black overlay, repeated down the page.",
+    "Images that illustrate words literally (handshake for 'partnership', lightbulb for 'ideas', laptop-on-desk for 'software').",
+    "Mixed aspect ratios with no system: real sites stick to 2–3 ratios (e.g. 4:5 for products, 3:2 or 16:9 for editorial, 1:1 for tiles).",
+    "Same person or scene in several sections (a sign the AI reused the first search result).",
+    "Testimonials with stock headshots: real SaaS sites show logos or named, real customers; fake faces read as slop instantly.",
+    "Mixed treatments: one image in duotone, one grayscale, one with a gradient overlay. Real brands use one treatment site-wide."
+  ],
+  "budgetRules": {
+    "hero": "Exactly one hero medium: one photo, one video, one product cutout, one UI render, or type-only. Type-only heroes are common on strong brands (Counter Culture, Dishoom, Anthropic, Bun).",
+    "imagelessShare": "Target 30–50% of sections with no raster image (use type, numbers, motifs, UI).",
+    "editorialBudgetByGroup": {
+      "commerce-dtc": "6–12 editorial + product tiles as needed",
+      "software": "1–6 (prefer UI/diagrams; real photos ≤ 3)",
+      "hospitality": "8–15 + location tiles",
+      "portfolio": "the work itself; no decorative images",
+      "care": "4–12, mostly real people with names"
+    },
+    "aspectRatioSystem": "Pick 2–3 ratios per site: products 4:5 or 1:1; editorial 3:2 / 16:9; portraits 4:5. Observed width/height attributes cluster at 0.67–0.8 (portrait), 1.0, 1.33–1.5 and 1.78.",
+    "grids": "Grids of >6 images only when each tile is a real item with a caption (product+price, project+year, location+name)."
+  }
+}

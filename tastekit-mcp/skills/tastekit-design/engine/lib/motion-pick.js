@@ -3,6 +3,7 @@
 // in the same direction no longer get the same 4 animations.
 import { tokenize } from "./brief-utils.js";
 import { library } from "./library.js";
+import { MOMENTS } from "../data/moments.js";
 import { pickWeighted } from "./seed.js";
 import { expandVibe, groupFit, vibeGroups } from "./taste.js";
 const overlap = (a = [], b = []) => {
@@ -10,6 +11,51 @@ const overlap = (a = [], b = []) => {
     return a.filter((x) => s.has(x.toLowerCase())).length;
 };
 const RANK = { subtle: 1, expressive: 2, cinematic: 3 };
+/** GSAP patterns that pin a section; dropped when a signature moment already pins one. */
+const PINNING = new Set(["pinned-steps", "horizontal-scroll-section", "sticky-cards-stack"]);
+/**
+ * Pick 0–2 signature moments. Optional by design: subtle/none briefs get none unless they ask
+ * for one by name; expressive gets at most 1, cinematic at most 2. Each needs a free section slot.
+ */
+export function pickMoments(opts) {
+    if (opts.level === "none")
+        return [];
+    const lvl = RANK[opts.level];
+    const vibe = new Set(expandVibe(opts.vibe).map((t) => t.toLowerCase()));
+    const taken = new Set(opts.heroTaken ? ["hero"] : []);
+    const slotFor = (m) => m.slots.find((s) => !taken.has(s) && opts.sections.some((x) => x.slot === s));
+    const scored = MOMENTS.map((m) => {
+        const asked = m.asks.test(opts.briefText);
+        const score = (asked ? 10 : 0) +
+            (opts.nicheId && m.bestFor.includes(opts.nicheId) ? 3 : 0) +
+            2 * m.personality.filter((p) => vibe.has(p)).length;
+        return { m, asked, score };
+    }).filter((x) => x.asked || (RANK[x.m.minLevel] <= lvl && x.score >= 4));
+    const max = lvl >= 3 ? 2 : lvl === 2 ? 1 : 0;
+    const out = [];
+    // Asked-for moments first (always, up to 2), then seeded picks up to the level's budget.
+    for (const x of scored.filter((y) => y.asked)) {
+        if (out.length >= 2)
+            break;
+        // Asked for but no matching section on this page: add one for it.
+        const slot = slotFor(x.m) ?? (x.m.slots[0] === "hero" ? undefined : `${x.m.slots[0]} (new section — add it)`);
+        if (!slot)
+            continue;
+        taken.add(slot);
+        out.push({ moment: x.m, slot, pattern: opts.sections.find((s) => s.slot === slot)?.pattern, asked: true });
+    }
+    let pool = scored.filter((y) => !y.asked);
+    while (out.length < max && pool.length) {
+        const pick = pickWeighted(pool.filter((y) => slotFor(y.m)).map((y) => ({ item: y, score: y.score })), opts.rand, 3, 2);
+        if (!pick)
+            break;
+        const slot = slotFor(pick.m);
+        taken.add(slot);
+        out.push({ moment: pick.m, slot, pattern: opts.sections.find((s) => s.slot === slot)?.pattern, asked: false });
+        pool = pool.filter((y) => y !== pick);
+    }
+    return out;
+}
 export function getPattern(id) {
     return library().motion.patterns.find((p) => p.id === id);
 }
@@ -60,7 +106,7 @@ export function pickMotion(opts) {
         add(M.patterns.filter((p) => p.group === "micro" && /hover|button|link/i.test(`${p.trigger} ${p.id}`)));
     if (lvl >= 2 && !has("text") && !has("image"))
         add(M.patterns.filter((p) => p.group === "text" || p.group === "image"));
-    const patterns = chosen.slice(0, lvl === 1 ? 4 : 5);
+    let patterns = chosen.slice(0, lvl === 1 ? 4 : 5);
     // WebGL only where the brief wants spectacle and a recipe really fits the brand.
     let webgl;
     const wantsSpectacle = lvl === 3 || (lvl === 2 && groups.some((g) => g.some((t) => ["cinematic", "futuristic", "immersive", "techy", "dramatic", "experimental"].includes(t))));
@@ -72,5 +118,9 @@ export function pickMotion(opts) {
         webgl = pickWeighted(pool, opts.rand, 3, 2);
     }
     const easing = system.description.match(/cubic-bezier\([^)]+\)/)?.[0] ?? opts.direction?.motion.easing.match(/cubic-bezier\([^)]+\)/)?.[0] ?? "cubic-bezier(.25,1,.5,1)";
-    return { system, easing, patterns, webgl };
+    const moments = pickMoments({ level: opts.level, vibe: opts.vibe, nicheId: opts.nicheId, briefText: opts.askText ?? opts.briefText ?? "", sections: opts.sections ?? [], rand: opts.rand, heroTaken: !!webgl });
+    // One pinning mechanism per page: a moment that pins replaces the GSAP pinned patterns.
+    if (moments.some((x) => x.moment.pins))
+        patterns = patterns.filter((p) => !PINNING.has(p.id));
+    return { system, easing, patterns, webgl, moments };
 }

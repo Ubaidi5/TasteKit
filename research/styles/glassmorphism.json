@@ -1,0 +1,290 @@
+{
+  "id": "glassmorphism",
+  "name": "Glassmorphism (frosted glass)",
+  "aliases": [
+    "glass",
+    "frosted glass",
+    "glass UI",
+    "acrylic",
+    "translucent UI",
+    "blur panels"
+  ],
+  "summary": "Translucent panels that blur and slightly saturate whatever sits behind them (backdrop-filter), separated from the page by a hairline light border and a soft shadow. The effect only reads when there is something colourful or detailed behind the glass, so the background is half of the style. Shipped products use it on transient or floating layers (nav bars, menus, command palettes, toasts), not on every card.",
+  "era": "Rooted in Windows Vista Aero (2007), iOS 7 blur (2013) and Microsoft Fluent Acrylic (2017); named 'glassmorphism' by Michał Malewicz/HYPE4 in late 2020 and peaked on Dribbble 2021. Status: stable as an accent on real sites (Apple nav, Raycast, Arc, Linear); dated as a whole-page Dribbble look; renewed interest in 2025 because of Apple Liquid Glass.",
+  "promptKeywords": [
+    "glass",
+    "glassmorphism",
+    "frosted",
+    "frosted glass",
+    "translucent",
+    "see-through",
+    "blurred panel",
+    "acrylic",
+    "vision pro",
+    "visionos",
+    "macOS style",
+    "glossy panels"
+  ],
+  "fitsNiches": [
+    "ai-product",
+    "developer-tool",
+    "saas",
+    "fintech",
+    "music-artist",
+    "event-conference",
+    "hotel-travel",
+    "automotive",
+    "creative-agency"
+  ],
+  "avoidNiches": [
+    "law-consulting",
+    "health-clinic",
+    "nonprofit",
+    "restaurant",
+    "coffee-cafe",
+    "kids-toys",
+    "wedding"
+  ],
+  "fitsVibes": [
+    "futuristic",
+    "techy",
+    "modern",
+    "immersive",
+    "cinematic",
+    "premium",
+    "calm",
+    "clean"
+  ],
+  "intensity": {
+    "accent": "Glass only on the sticky header (and its dropdown) and/or one floating element in the hero (a product 'window', command bar or stat chip) placed over a photo, video or brand-colour blob. Everything else stays solid neutral surfaces. This is how Apple, Arc and Linear ship it.",
+    "full": "A dark or saturated page with 2-3 large blurred colour fields (primary-500, secondary-400) fixed behind the content; all cards, nav, modals and tooltips are glass panels of the same recipe (one blur value, one fill alpha, one border). Body copy sits on the most opaque tier. Keep a solid fallback colour for every panel."
+  },
+  "references": [
+    {
+      "name": "Apple.com global navigation",
+      "url": "https://www.apple.com/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "saturate(180%) blur(20px) on #globalnav when scrolled (.globalnav-scrim); flyout curtain uses blur(20px)",
+        "background": "light: rgba(250,250,252,.8); dark header: rgba(22,22,23,.8) / rgba(29,29,31,.8); curtain rgba(232,232,237,.4); non-blur fallback uses rgba(250,250,252,.92) and rgba(22,22,23,.88)",
+        "border": "none",
+        "boxShadow": "none",
+        "radius": "0 (full-width bar)",
+        "other": "Nav height 44px; transitions of backdrop-filter at 320ms cubic-bezier(0.4,0,0.6,1). Blur is turned off (backdrop-filter:none) while flyouts animate."
+      },
+      "notes": "The canonical restrained glass: very high fill alpha (80%) plus saturate(180%) so colour behind the bar shows as a tint, not as readable detail. When blur is unavailable the fill goes up to 88-92% instead of staying at 80%."
+    },
+    {
+      "name": "Raycast",
+      "url": "https://raycast.com/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "nav blur(5px); app-window blur(20px); message blur(24px); window blur(25px); search box blur(10px)",
+        "background": "nav: linear-gradient(137deg,#111214bf 4.87%,#0c0d0fe6 75.88%) (dark glass at 75-90% alpha); window: #ffffff05 over dark; panel: radial-gradient(85.77% 49.97% at 51% 5.12%,#5056eb1c 0%,#dee2ff14 45.83%,#f1f2ff05 100%),#00000070",
+        "border": "1px solid #ffffff0f (white 6%); 1px solid #ffffff14 (8%); .5px solid #8e8c9033",
+        "boxShadow": "inset 0 1px 1px #ffffff26 (top highlight, white 15%); inset 0 .5px #ffffff4d; 0 0 40px 20px #ffffff08; layered drop 0 2.8px 2.2px … 0 100px 80px #0000001f",
+        "radius": "10px windows, 16px panels, var(--rounding-lg) nav",
+        "other": "Uses color(display-p3 …) fallbacks for the focus bar: linear-gradient(color(display-p3 0 0 0/.35)),color(display-p3 1 1 1/.1)"
+      },
+      "notes": "Best dark-mode glass reference: glass is mostly dark (black 60-90%) with a faint indigo (#5056eb at ~11%) radial glow in the top-centre, a 1px white 6-8% border and a 1px inset top highlight."
+    },
+    {
+      "name": "Arc (The Browser Company) site",
+      "url": "https://arc.net/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "blur(20px) saturate(1.6) on pill nav; blur(20px) on window and knob panel",
+        "background": "hsla(0,0%,96%,.82) pill nav; hsla(0,0%,96%,.84) window; var(--scrim-tint,none),hsla(0,0%,96%,.45) panel",
+        "border": "none — edges drawn with box-shadow 0 0 0 .5px rgba(0,0,0,.06)",
+        "boxShadow": "0 20px 70px rgba(0,0,0,.4), inset 0 1.5px 0 hsla(0,0%,100%,.5); inset 0 0 0 .5px hsla(0,0%,100%,.55), 0 0 0 .5px rgba(0,0,0,.1), 0 6px 36px rgba(0,0,0,.28)",
+        "radius": "999px pill nav; 16px panels",
+        "other": "Double hairline: an inner white .5px ring plus an outer black .5px ring — reads crisp on both light and dark content."
+      },
+      "notes": "Light glass done right: near-white fill at 45-84% (never 10-20%), saturate 1.6, and a two-tone half-pixel edge instead of a 1px white border."
+    },
+    {
+      "name": "Linear",
+      "url": "https://linear.app/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "blur(4px) secondary button; blur(8px) glass/border button variants on hover",
+        "background": "var(--color-bg-translucent); glass button hover #ffffff29 (white 16%)",
+        "border": "2px solid var(--color-border-translucent) on border variant",
+        "boxShadow": "inset 0 0 0 1px #ffffff08, inset 0 1px #ffffff0a, 0 0 0 1px #0009, 0 4px 4px #0000001a",
+        "radius": "component-level",
+        "other": "Glass variant is transparent at rest; blur + white 16% only appear on hover; active scales to .97"
+      },
+      "notes": "Glass as an interaction state on small controls rather than a surface — a subtle, modern way to use the style."
+    },
+    {
+      "name": "Microsoft Fluent — Acrylic material",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic",
+      "source": "official-docs",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "Recipe layers: background → blur → exclusion blend → colour/tint overlay → noise",
+        "background": "tint colour + tint opacity (customisable)",
+        "border": "n/a",
+        "boxShadow": "n/a",
+        "radius": "n/a",
+        "other": "Falls back to a solid colour when Transparency effects are off, in Battery Saver, on low-end hardware and in High Contrast mode."
+      },
+      "notes": "Rules worth copying: use on transient surfaces (menus, flyouts, popups); do not put acrylic on large background surfaces; do not place multiple acrylic panes edge to edge (visible seam); do not place accent-coloured text or hyperlinks on acrylic."
+    },
+    {
+      "name": "NN/g — Glassmorphism: Definition and Best Practices (Megan Brown, 2024)",
+      "url": "https://www.nngroup.com/articles/glassmorphism/",
+      "source": "article",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "Demonstrates 25px blur (edges still distinguishable at 30% opacity) vs 100px (background blends together)",
+        "background": "Demonstrates 90% / 60% / 30% fills",
+        "border": "Low-opacity stroke suggests glass thickness",
+        "boxShadow": "",
+        "radius": "",
+        "other": ""
+      },
+      "notes": "More blur for busy backgrounds (photo/video); simple backgrounds where you control what's behind; let users reduce transparency; use sparingly."
+    },
+    {
+      "name": "HYPE4 claymorphism tutorial (glass variant snippet)",
+      "url": "https://hype4.academy/articles/coding/how-to-create-claymorphism-using-css",
+      "source": "article",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "blur(15px)",
+        "background": "rgba(255,255,255,0.4)",
+        "border": "",
+        "boxShadow": "",
+        "radius": "30px",
+        "other": "From the author group that named glassmorphism"
+      },
+      "notes": "White 40% + 15px blur is the 'design-tool' default; on real sites the light-mode fill is usually higher (Apple 80%, Arc 82-84%)."
+    },
+    {
+      "name": "Framer.com",
+      "url": "https://www.framer.com/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "blur(5px)",
+        "background": "#000 / #09f (blue) solid fills with blur behind",
+        "border": "1px solid #ffffff1a (white 10%)",
+        "boxShadow": "0 10px 20px #0000000d",
+        "radius": "10px, 21px",
+        "other": ""
+      },
+      "notes": "Small blur (5px) on near-opaque chips — glass used as a soft edge, not a see-through panel."
+    }
+  ],
+  "recipe": {
+    "tokens": {
+      "--glass-blur": "20px",
+      "--glass-saturate": "160%",
+      "--glass-fill": "color-mix(in oklch, var(--neutral-50) 72%, transparent)",
+      "--glass-fill-strong": "color-mix(in oklch, var(--neutral-50) 86%, transparent)",
+      "--glass-fill-fallback": "var(--neutral-50)",
+      "--glass-edge-inner": "color-mix(in oklch, white 55%, transparent)",
+      "--glass-edge-outer": "color-mix(in oklch, var(--neutral-950) 8%, transparent)",
+      "--glass-shadow": "0 8px 32px color-mix(in oklch, var(--primary-950) 14%, transparent)",
+      "--glass-text": "var(--neutral-900)",
+      "--glass-backdrop": "radial-gradient(40% 50% at 20% 30%, var(--primary-400), transparent 70%), radial-gradient(35% 45% at 80% 60%, var(--secondary-300), transparent 70%), var(--neutral-100)"
+    },
+    "css": ":root {\n  --glass-blur: 20px;\n  --glass-saturate: 160%;\n  --glass-fill: color-mix(in oklch, var(--neutral-50) 72%, transparent);\n  --glass-fill-strong: color-mix(in oklch, var(--neutral-50) 86%, transparent);\n  --glass-fill-fallback: var(--neutral-50);\n  --glass-edge-inner: color-mix(in oklch, white 55%, transparent);\n  --glass-edge-outer: color-mix(in oklch, var(--neutral-950) 8%, transparent);\n  --glass-shadow: 0 8px 32px color-mix(in oklch, var(--primary-950) 14%, transparent);\n  --glass-text: var(--neutral-900);\n  --glass-muted: var(--neutral-600);\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --glass-fill: color-mix(in oklch, var(--neutral-950) 62%, transparent);\n    --glass-fill-strong: color-mix(in oklch, var(--neutral-950) 80%, transparent);\n    --glass-fill-fallback: var(--neutral-900);\n    --glass-edge-inner: color-mix(in oklch, white 14%, transparent);\n    --glass-edge-outer: color-mix(in oklch, black 60%, transparent);\n    --glass-shadow: 0 16px 48px color-mix(in oklch, black 45%, transparent);\n    --glass-text: var(--neutral-50);\n    --glass-muted: var(--neutral-300);\n  }\n}\n/* the backdrop is half the style: give the glass something to blur */\n.glass-stage {\n  background:\n    radial-gradient(40% 50% at 20% 30%, var(--primary-400), transparent 70%),\n    radial-gradient(35% 45% at 80% 65%, var(--secondary-300), transparent 70%),\n    var(--neutral-100);\n}\n@media (prefers-color-scheme: dark) {\n  .glass-stage {\n    background:\n      radial-gradient(40% 50% at 20% 30%, color-mix(in oklch, var(--primary-600) 70%, transparent), transparent 70%),\n      radial-gradient(35% 45% at 80% 65%, color-mix(in oklch, var(--secondary-500) 55%, transparent), transparent 70%),\n      var(--neutral-950);\n  }\n}\n.glass {\n  background: var(--glass-fill-fallback);\n  color: var(--glass-text);\n  border-radius: 16px;\n  box-shadow: inset 0 0 0 0.5px var(--glass-edge-inner), 0 0 0 0.5px var(--glass-edge-outer), inset 0 1px 0 var(--glass-edge-inner), var(--glass-shadow);\n}\n@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {\n  .glass {\n    background: var(--glass-fill);\n    -webkit-backdrop-filter: saturate(var(--glass-saturate)) blur(var(--glass-blur));\n    backdrop-filter: saturate(var(--glass-saturate)) blur(var(--glass-blur));\n  }\n  .glass--text { background: var(--glass-fill-strong); }\n}\n@media (prefers-reduced-transparency: reduce) {\n  .glass { background: var(--glass-fill-fallback); -webkit-backdrop-filter: none; backdrop-filter: none; }\n}\n.glass-nav { position: sticky; top: 0; z-index: 50; border-radius: 0; }\n.glass-card { padding: 24px; }\n.glass-card p { color: var(--glass-muted); }\n/* CTA stays SOLID brand colour — never glass-on-glass for the primary action */\n.btn-primary {\n  background: var(--primary-600);\n  color: var(--neutral-50);\n  border-radius: 999px;\n  padding: 12px 22px;\n  box-shadow: inset 0 1px 0 color-mix(in oklch, white 25%, transparent);\n}\n.btn-primary:hover { background: var(--primary-700); }\n@media (prefers-color-scheme: dark) { .btn-primary { background: var(--primary-400); color: var(--neutral-950); } .btn-primary:hover { background: var(--primary-300); } }\n/* secondary button = apply both classes: class=\"glass btn-glass\" */\n.btn-glass { padding: 12px 22px; border-radius: 999px; }\n:focus-visible { outline: 2px solid var(--primary-500); outline-offset: 3px; }",
+    "rules": [
+      "Pick ONE blur value for the whole site (16-24px for panels; 4-10px only for small chips). Real sites: Apple 20px, Arc 20px, Raycast 20-25px windows.",
+      "Always pair blur with saturate(140-180%) so the colour behind shows as a tint instead of going grey (Apple uses saturate(180%), Arc 1.6).",
+      "Light-mode fill must be high: neutral-50 at 70-85% for panels carrying text. The 10-25% white 'Dribbble glass' is unreadable on real content.",
+      "Dark-mode fill: neutral-950 (or near-black) at 60-80%, edge = white 6-14% hairline, inset top highlight white 15-25%.",
+      "Draw the edge with half-pixel rings (inset white + outer dark) or a 1px white 6-30% border — never a solid grey border.",
+      "Give every glass surface an opaque fallback (@supports not backdrop-filter, prefers-reduced-transparency) — Apple raises its fill to 88-92% when blur is off.",
+      "Never stack glass on glass on glass; max two layers (e.g. nav over hero with one floating card).",
+      "Glass panels need something to blur: a photo, video, or 2-3 blurred primary/secondary colour fields. Glass on a flat white page is invisible.",
+      "Primary CTA stays solid primary-600 (light) / primary-400 (dark) — never translucent.",
+      "Do not put brand-coloured or link text directly on glass (Microsoft Acrylic rule); keep glass text neutral-900 / neutral-50."
+    ]
+  },
+  "color": {
+    "light": "Page bg neutral-100 with 2-3 blurred colour fields: primary-400 (largest, top-left), secondary-300 (opposite corner), optional primary-200. Glass panel = neutral-50 at 72-86% with saturate(160%) blur(20px), inner edge white/55% at 0.5px + outer neutral-950/8%, shadow primary-950/14%. Text neutral-900, muted neutral-600. CTA solid primary-600, text neutral-50. Focus ring primary-500.",
+    "dark": "Page bg neutral-950 with colour fields primary-600 at ~70% and secondary-500 at ~55%, blurred (or a photo). Glass = neutral-950 at 60-80%, optional radial tint of primary-500 at 8-12% at the top of the panel (Raycast pattern), border white/6-14%, inset top highlight white/15%. Text neutral-50, muted neutral-300. CTA solid primary-400 with neutral-950 text.",
+    "principles": [
+      "Saturation lives BEHIND the glass (backdrop blobs/photos), not in the glass. The panel itself is neutral; it borrows colour through blur + saturate.",
+      "The glass fill is a neutral tone, not brand colour: brand-tinted glass (primary-500 at 20%) muddies text contrast and looks like a Dribbble shot.",
+      "Allowed tint: a very faint primary glow (8-12% alpha) inside the panel or on its top edge.",
+      "Contrast must be checked against the WORST spot of the backdrop (the brightest blob under light text, the darkest under dark text).",
+      "Light glass works over mid-to-light backgrounds; dark glass over photos/video and dark aurora backdrops."
+    ],
+    "hueCount": "2 brand hues in the backdrop (primary + secondary) plus neutral glass; tolerates 3 if the third is a small blob. The glass layer itself is achromatic.",
+    "avoid": [
+      "White 10-20% glass with white text over a pastel gradient (fails contrast).",
+      "Rainbow/mesh backdrops with 4+ saturated hues — the blur turns them into mud.",
+      "Brand-coloured text or links on glass.",
+      "Glass on a plain white or plain grey page (no visible effect, just greyed cards)."
+    ]
+  },
+  "typography": [
+    "Clean grotesks or geometric sans with solid weights (500-600 for UI labels) — thin weights dissolve over blur.",
+    "Avoid hairline serifs and light (300) weights on glass; body text minimum 15-16px on the stronger fill tier.",
+    "Tabular numerals look good in glass stat chips (dashboards, fintech).",
+    "Free options: Inter Tight, Geist, Manrope, Figtree, General Sans (Fontshare), Satoshi (Fontshare)."
+  ],
+  "components": [
+    "GET the effect: sticky header/nav bar, dropdown/mega-menu, command palette, modal/sheet over content, toasts, floating 'app window' mock in hero, media player controls over video, small stat chips over photos.",
+    "MAY get it: pricing card highlighted over a blob backdrop (one card only), cookie/consent banner.",
+    "MUST NOT: long-form text blocks, forms with many inputs, data tables, footers, every card in a grid, primary CTA buttons, inputs (use solid fields inside a glass panel)."
+  ],
+  "motion": [
+    "Content scrolling under a sticky glass nav is the main 'motion' — let it happen; don't add more.",
+    "Panels fade + scale from 0.98 with 200-320ms ease-out; Apple animates backdrop-filter over 320ms cubic-bezier(0.4,0,0.6,1).",
+    "Slow drift (20-40s) of backdrop colour fields is acceptable; disable with prefers-reduced-motion.",
+    "Avoid animating blur radius continuously (expensive); toggle it on/off instead."
+  ],
+  "accessibility": [
+    "Check text contrast against the brightest and darkest points of the backdrop; use the stronger fill tier (≥80% light / ≥75% dark) for any paragraph text.",
+    "Honour prefers-reduced-transparency (supported in Chromium-based browsers) and give an opaque fallback; Windows and Apple both switch materials to solid colours when transparency is off.",
+    "Hairline glass edges don't count as boundaries for non-text contrast; interactive glass controls need a 3:1 boundary or an icon/label with sufficient contrast.",
+    "Focus ring must be solid (primary-500, 2px, offset 3px) — never a translucent ring.",
+    "Avoid moving video behind body text."
+  ],
+  "performance": [
+    "backdrop-filter re-samples and blurs everything behind the element on every frame it changes; large full-viewport blurred panels and many simultaneous glass cards cause scroll jank on low-end and mobile GPUs.",
+    "Keep glass elements few and small-to-medium; avoid backdrop-filter on elements inside long scrolling lists.",
+    "Microsoft notes acrylic is GPU-intensive and disables it in Battery Saver — design the solid fallback as a first-class state.",
+    "Pre-blur the backdrop blobs with filter:blur on a static layer (or use a blurred image) instead of relying on the glass to blur sharp shapes."
+  ],
+  "browserSupport": "backdrop-filter is supported in all current evergreen browsers (Chrome/Edge 76+, Safari 9+ with -webkit- prefix still recommended for older Safari, Firefox 103+). prefers-reduced-transparency is Chromium-only at the time of writing — use it as an enhancement.",
+  "combinesWith": [
+    "aurora-ui",
+    "bento-grid",
+    "minimalism",
+    "liquid-glass"
+  ],
+  "clashesWith": [
+    "neubrutalism",
+    "flat-design",
+    "neumorphism",
+    "skeuomorphism"
+  ],
+  "sloppyVersion": [
+    "Purple-to-pink gradient background with two perfect circles and a white 20% card with 1px white/30% border and white text on top.",
+    "Every card, button and input is glass, including the footer.",
+    "Glass over a plain white page (looks like dirty grey cards).",
+    "backdrop-filter: blur(10px) with no saturate and no fallback.",
+    "Brand-coloured glass (primary at 25%) with brand-coloured text on it.",
+    "Big 'glow' drop shadows in neon colours under every panel."
+  ],
+  "sources": [
+    "https://www.apple.com/",
+    "https://raycast.com/",
+    "https://arc.net/",
+    "https://linear.app/",
+    "https://www.framer.com/",
+    "https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic",
+    "https://www.nngroup.com/articles/glassmorphism/",
+    "https://hype4.academy/articles/coding/how-to-create-claymorphism-using-css"
+  ]
+}

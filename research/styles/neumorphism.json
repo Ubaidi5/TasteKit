@@ -1,0 +1,159 @@
+{
+  "id": "neumorphism",
+  "name": "Neumorphism (soft UI)",
+  "aliases": ["neomorphism", "soft UI", "soft ui", "new skeuomorphism", "extruded UI", "embossed UI"],
+  "summary": "Elements appear extruded from, or pressed into, a single-colour background: the element has the SAME colour as the page and is defined only by a pair of shadows (a dark one on the side away from the light, a light one on the side toward it). The look is soft, tactile and monochrome, but it has weak contrast and weak affordances by construction, so it only works as an accent on a few large controls.",
+  "era": "Emerged on Dribbble late 2019 (Alexander Plyuto's 'Skeuomorph Mobile Banking' shots), named in a UX Collective article (Dec 2019) co-written by Michał Malewicz, who later criticised it; generator neumorphism.io by Adam Giebl; peaked 2020. Status: dated as a full UI; occasionally used for single tactile controls (toggles, dials, audio/hardware product pages).",
+  "promptKeywords": ["neumorphism", "neumorphic", "neomorphism", "soft ui", "soft UI", "embossed", "extruded", "pressed buttons", "soft shadows same colour"],
+  "fitsNiches": ["music-artist", "developer-tool", "health-clinic"],
+  "avoidNiches": ["law-consulting", "nonprofit", "fashion-ecommerce", "restaurant", "real-estate", "edtech", "kids-toys", "fintech"],
+  "fitsVibes": ["soft", "calm", "tactile", "quiet", "futuristic", "minimal"],
+  "intensity": {
+    "accent": "One tactile control cluster — e.g. a large toggle, a volume dial, a timer/player widget or a 'device' mock — rendered neumorphically inside a section whose background equals neutral-200. The rest of the site is flat/minimal with normal contrast.",
+    "full": "Not recommended for production. If requested: whole page neutral-200, all cards raised (outer dual shadow), inputs and pressed states inset, primary actions still in solid primary-600 with real contrast, every control with a text label and a visible focus ring."
+  },
+  "references": [
+    {
+      "name": "Neumorphism UI (Themesberg Bootstrap kit) — SCSS source",
+      "url": "https://github.com/themesberg/neumorphism-ui-bootstrap",
+      "source": "github",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "$body-bg: $soft = #e6e7ee (also $primary #e6e7ee); text $gray-900 #44476A; $dark #31344b; secondary accent #2D4CC8",
+        "border": "$border-width .0625rem; $border-color #fafbfe (light border on the light side)",
+        "boxShadow": "$box-shadow-soft: 6px 6px 12px #b8b9be, -6px -6px 12px #ffffff; $box-shadow-light: 3px 3px 6px #b8b9be, -3px -3px 6px #ffffff; $shadow-inset: inset 2px 2px 5px #b8b9be, inset -3px -3px 7px #FFFFFF",
+        "radius": "$border-radius .55rem; xl .95rem; pill 2rem",
+        "other": "Font: 'Nunito Sans'; headings weight normal"
+      },
+      "notes": "The most complete real implementation: bg #e6e7ee, dark shadow #b8b9be (≈ bg darkened ~20%), light shadow pure white; 6/12 offset/blur ratio. The live demo (demo.themesberg.com/neumorphism-ui) rate-limited us (429), so values come from the repo."
+    },
+    {
+      "name": "CSS-Tricks — Neumorphism and CSS (Adrian Bece, 20 Mar 2020)",
+      "url": "https://css-tricks.com/neumorphism-and-css/",
+      "source": "article",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "linear-gradient(var(--bg-angle), var(--bg-start), var(--bg-end)) — convex when lighter end matches light shadow, concave when it matches the dark shadow",
+        "border": "",
+        "boxShadow": "box-shadow: 20px 20px 50px #00d2c6, -30px -30px 60px #00ffff; generic: var(--h1) var(--v1) var(--blur1) var(--color-dark), var(--h2) var(--v2) var(--blur2) var(--color-light); pressed: inset",
+        "radius": "",
+        "other": "Light source rule: top-left light → dark shadow positive offsets, light shadow negative offsets."
+      },
+      "notes": "Lists accessibility problems: low contrast, colour-blind/low-vision users can't perceive elements, weak hierarchy, unclear interactivity, hard to show hover/focus/error/disabled; near-white or near-black backgrounds kill the effect. Cites Malewicz: it works only 'when it can be removed without any loss for the product'."
+    },
+    {
+      "name": "neumorphism.io generator (Adam Giebl)",
+      "url": "https://neumorphism.io/",
+      "source": "tool",
+      "verified": false,
+      "observedCss": { "backdropFilter": "", "background": "", "border": "", "boxShadow": "", "radius": "", "other": "Generator: choose colour, size, radius, distance, intensity, blur; flat / concave / convex / pressed shapes" },
+      "notes": "Cited by CSS-Tricks as the standard generator; JS app, not fetched."
+    },
+    {
+      "name": "Alexander Plyuto — Skeuomorph Mobile Banking (Dribbble)",
+      "url": "https://dribbble.com/shots/8297803",
+      "source": "dribbble",
+      "verified": false,
+      "observedCss": { "backdropFilter": "", "background": "", "border": "", "boxShadow": "", "radius": "", "other": "" },
+      "notes": "Dribbble-only concept that started the trend (via CSS-Tricks). Pure concept: low-contrast controls that would not survive a real accessibility review."
+    },
+    {
+      "name": "LogRocket — Implementing claymorphism with CSS (contrast note on neumorphism-derived styles)",
+      "url": "https://blog.logrocket.com/implementing-claymorphism-css",
+      "source": "article",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "hsl(120deg 35% 82%) page / hsl(120deg 20% 95%) card",
+        "border": "",
+        "boxShadow": "34px 34px 68px hsl(120deg 10% 50%) (outer) — shows hue-matched shadow colours rather than grey",
+        "radius": "50px",
+        "other": ""
+      },
+      "notes": "Useful for the hue-matched shadow principle that also fixes neumorphism's grey-mud look."
+    }
+  ],
+  "recipe": {
+    "tokens": {
+      "--neu-bg": "var(--neutral-200)",
+      "--neu-dark": "color-mix(in oklch, var(--neutral-500) 70%, var(--neutral-200))",
+      "--neu-light": "var(--neutral-50)",
+      "--neu-distance": "6px",
+      "--neu-blur": "12px",
+      "--neu-radius": "16px",
+      "--neu-text": "var(--neutral-800)"
+    },
+    "css": ":root {\n  --neu-bg: var(--neutral-200);\n  --neu-dark: color-mix(in oklch, var(--neutral-500) 70%, var(--neutral-200));\n  --neu-light: var(--neutral-50);\n  --neu-d: 6px;\n  --neu-b: 12px;\n  --neu-radius: 16px;\n  --neu-text: var(--neutral-800);\n  --neu-raised: var(--neu-d) var(--neu-d) var(--neu-b) var(--neu-dark), calc(var(--neu-d) * -1) calc(var(--neu-d) * -1) var(--neu-b) var(--neu-light);\n  --neu-pressed: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --neu-bg: var(--neutral-800);\n    --neu-dark: color-mix(in oklch, var(--neutral-950) 85%, transparent);\n    --neu-light: color-mix(in oklch, var(--neutral-600) 60%, var(--neutral-800));\n    --neu-text: var(--neutral-100);\n  }\n}\n.neu-zone { background: var(--neu-bg); color: var(--neu-text); padding: 48px; }\n.neu-card { background: var(--neu-bg); border-radius: var(--neu-radius); box-shadow: var(--neu-raised); padding: 28px; }\n.neu-btn { background: var(--neu-bg); color: var(--neu-text); border-radius: 999px; padding: 12px 22px; font-weight: 600; box-shadow: var(--neu-raised); transition: box-shadow 160ms ease; }\n.neu-btn:active, .neu-btn[aria-pressed=\"true\"] { box-shadow: var(--neu-pressed); color: var(--primary-700); }\n.neu-input { background: var(--neu-bg); border-radius: 12px; box-shadow: var(--neu-pressed); border: 1px solid color-mix(in oklch, var(--neutral-500) 45%, transparent); padding: 12px 14px; }\n/* The primary action breaks the monochrome on purpose */\n.neu-btn--primary { background: var(--primary-600); color: var(--neutral-50); box-shadow: var(--neu-d) var(--neu-d) var(--neu-b) var(--neu-dark), calc(var(--neu-d) * -1) calc(var(--neu-d) * -1) var(--neu-b) var(--neu-light); }\n@media (prefers-color-scheme: dark) { .neu-btn--primary { background: var(--primary-400); color: var(--neutral-950); } .neu-btn:active { color: var(--primary-300); } }\n.neu-btn:focus-visible, .neu-input:focus-visible { outline: 2px solid var(--primary-600); outline-offset: 4px; }\n@media (prefers-contrast: more) { .neu-card, .neu-btn, .neu-input { box-shadow: none; border: 1.5px solid var(--neutral-700); } }",
+    "rules": [
+      "Element colour = background colour. Neumorphism only exists on a mid-light ground (neutral-200/300); on neutral-50 the light shadow disappears, on neutral-950 the dark one disappears.",
+      "Exactly two shadows for raised (dark bottom-right, light top-left) with equal offset and a blur ≈ 2× offset (Themesberg: 6px/12px). Inset pair for pressed/inputs.",
+      "Dark shadow ≈ background darkened 15-25% (Themesberg: #e6e7ee → #b8b9be); light shadow = near white.",
+      "One light source for the whole page (top-left).",
+      "Pressed/active/selected = switch to the inset pair AND change label colour to primary — never rely on the shadow switch alone.",
+      "Inputs get an inset shadow PLUS a visible 1px border (≥3:1) for accessibility.",
+      "Primary CTA is a solid primary-600 pill — a colour break is required for hierarchy.",
+      "Restrict to a zone: one section or one widget, never navigation + forms + content all at once."
+    ]
+  },
+  "color": {
+    "light": "Zone background neutral-200 (cool or warm grey derived from primary hue). Raised elements neutral-200 with shadows neutral-400/500-ish (bg darkened ~20%) and neutral-50. Text neutral-800/900 (not grey-on-grey). Active state label primary-700; primary CTA solid primary-600 with neutral-50 text. Optional subtle tint: zone background primary-100 with shadows primary-300 / white.",
+    "dark": "Zone neutral-800, dark shadow neutral-950 at ~85%, light shadow a slightly lighter neutral (≈neutral-700); text neutral-100; CTA primary-400 with neutral-950 text. Dark neumorphism has even less contrast — use larger offsets (8-10px).",
+    "principles": [
+      "Monochrome by definition: the whole effect is tonal steps of ONE colour.",
+      "Saturation appears only in the active/selected indicator and the primary button.",
+      "Shadow colours should be hue-matched (darker/lighter version of the background), never pure black/grey alpha.",
+      "A coloured neumorphic zone (primary-100 ground) is possible but keep chroma low; saturated grounds make the light shadow look dirty."
+    ],
+    "hueCount": "1 (monochrome base) + 1 accent for active/CTA.",
+    "avoid": [
+      "Grey text on grey background (the classic failure).",
+      "Pure white page backgrounds (no light-shadow contrast).",
+      "Multiple accent colours.",
+      "Saturated backgrounds with white light shadows."
+    ]
+  },
+  "typography": [
+    "Rounded or humanist sans at medium/semibold weights: Nunito Sans (used by Themesberg), Manrope, Plus Jakarta Sans, Figtree.",
+    "Bump weight one step up from normal — soft shadows make thin text look fainter.",
+    "Avoid thin display weights and condensed type."
+  ],
+  "components": [
+    "GET it: toggles, sliders, dials/knobs, media controls, a single 'device' widget, segmented controls, icon buttons in a control panel.",
+    "MAY: one feature card cluster in a dedicated section.",
+    "MUST NOT: navigation bars, long forms, data tables, text-heavy cards, the whole page."
+  ],
+  "motion": [
+    "Press: shadow pair cross-fades from raised to inset (120-180ms) with a 1px translate.",
+    "Knobs/dials rotate; values tick.",
+    "No large movement — the style is about touch, not travel."
+  ],
+  "accessibility": [
+    "WCAG 1.4.11 non-text contrast (3:1) is usually failed by shadow-only edges — add a border, label or icon with real contrast.",
+    "State must not be conveyed by shadow direction alone (add colour/text/icon change).",
+    "Provide a prefers-contrast: more override that replaces shadows with solid outlines.",
+    "Focus ring must be a solid outline, not another shadow."
+  ],
+  "performance": [
+    "Two box-shadows per element are cheap; avoid animating box-shadow on many elements simultaneously (repaints) — animate opacity of a pseudo-element holding the pressed shadow instead."
+  ],
+  "browserSupport": "Universal (box-shadow, inset). color-mix() in evergreen browsers.",
+  "combinesWith": ["minimalism", "skeuomorphism"],
+  "clashesWith": ["neubrutalism", "glassmorphism", "aurora-ui", "flat-design", "material-design", "liquid-glass"],
+  "sloppyVersion": [
+    "Entire site in #e0e5ec with grey text, every card/button/input/nav raised, no colour anywhere — unreadable and unclickable.",
+    "Black-alpha shadows (rgba(0,0,0,.2)) instead of hue-matched ones — looks dirty.",
+    "Neumorphic cards on a pure white background (only one shadow visible).",
+    "Pressed state indicated only by shadow flip."
+  ],
+  "sources": [
+    "https://github.com/themesberg/neumorphism-ui-bootstrap",
+    "https://raw.githubusercontent.com/themesberg/neumorphism-ui-bootstrap/master/src/scss/neumorphism/_variables.scss",
+    "https://demo.themesberg.com/neumorphism-ui/",
+    "https://css-tricks.com/neumorphism-and-css/",
+    "https://neumorphism.io/",
+    "https://dribbble.com/shots/8297803",
+    "https://blog.logrocket.com/implementing-claymorphism-css"
+  ]
+}

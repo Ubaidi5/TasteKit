@@ -4,9 +4,12 @@
 
 import { type Direction, type Palette } from "../data/directions.js";
 import { type Brief, motionLevel, tokenize } from "./brief-utils.js";
-import { buildPalette, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch, type ColorMood, type PaletteResult } from "./color.js";
+import { buildPalette, resolveRoles, type RoleMap, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch, type ColorMood, type PaletteResult } from "./color.js";
 import { pickColorSystem, pickSystems, type PickedSystems } from "./systems.js";
 import { pickMotion, type MotionDNA } from "./motion-pick.js";
+import { styleRequest, type PickedStyle } from "./styles.js";
+import { pickImagery, type ImageryDNA } from "./imagery.js";
+import { pickCopy, type CopyDNA } from "./copy.js";
 import { detectNiche, getFont, library, type ColorSystem, type Font, type Niche, type Pairing, type SectionPattern, type TypeTreatment } from "./library.js";
 import { pickManyWeighted, pickWeighted, rng, seedFrom } from "./seed.js";
 import { clashCount, expandVibe, fitCount, groupFit, textTraits, vibeGroups } from "./taste.js";
@@ -33,6 +36,12 @@ export interface DesignDNA {
   color: PaletteResult;
   colorSystem: ColorSystem | null;
   motion: MotionDNA | null;
+  /** optional visual style (glass, bento…) — only when the user asked for one */
+  style: PickedStyle | null;
+  /** image budget, shot list, treatment, frame and graphic-language motifs */
+  imagery: ImageryDNA;
+  /** voice, shape rules, real-site patterns and the structural tells to avoid */
+  copy: CopyDNA;
   layout: {
     grid?: { id: string; name: string; description: string };
     rhythm?: { id: string; name: string; description: string };
@@ -421,19 +430,29 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const color = applyColorSystem(buildPalette(mood, hexes), colorSystem);
   const primary = [...tokenize(brief.vibe ?? ""), ...(direction ? direction.keywords : [])];
   const layout = pickLayout(words, niche, rand, undefined, primary, brief);
-  const motion = pickMotion({ vibe: brief.vibe, direction, nicheId: niche?.id, level: motionLevel(brief), rand, briefText: [brief.product, brief.audience, brief.goal].filter(Boolean).join(" ") });
-  return { seed, niche, words, typography, color, colorSystem, motion, layout };
+  const motion = pickMotion({
+    vibe: brief.vibe, direction, nicheId: niche?.id, level: motionLevel(brief), rand,
+    briefText: [brief.product, brief.audience, brief.goal].filter(Boolean).join(" "),
+    askText: [brief.product, brief.goal, brief.vibe, brief.references, brief.motion, brief.pageType, brief.style].filter(Boolean).join(" . "),
+    sections: layout.sections,
+  });
+  const style = styleRequest(brief).picked ?? null;
+  const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
+  const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
+  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, layout };
 }
 
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */
 function applyColorSystem(p: PaletteResult, cs: ColorSystem | null): PaletteResult {
   if (!cs || cs.accentMode !== "ink") return p;
-  const inkify = (x: Palette): Palette => ({ ...x, accent: x.text, accentText: x.bg, accentInk: x.text, highlight: x.accent });
+  const inkify = (x: RoleMap): RoleMap => ({ ...x, accent: x.text, accentText: x.bg, accentInk: x.text, highlight: x.accent });
+  const roles = { light: inkify(p.roles.light), dark: inkify(p.roles.dark) };
   return {
     ...p,
-    light: inkify(p.light),
-    dark: inkify(p.dark),
-    notes: [...p.notes, `Colour system "${cs.name}": no accent hue — ink and paper only. The mood's accent ${p.light.accent} moves to --highlight (focus rings, one tiny detail at most).`],
+    roles,
+    light: resolveRoles(p.scales, roles.light),
+    dark: resolveRoles(p.scales, roles.dark),
+    notes: [...p.notes, `Colour system "${cs.name}": no accent hue — ink and paper only. --primary (${p.scales.primary.source}) moves to --highlight (focus rings, one tiny detail at most).`],
   };
 }
 

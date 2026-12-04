@@ -33,7 +33,7 @@ const GOOD = `<html><head><link href="https://fonts.googleapis.com/css2?family=G
 
 async function exercise(client, label) {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["audit_ui", "get_color_palette", "get_design_spec", "get_layout_patterns", "get_motion_recipes", "get_niche_playbook", "get_typography", "list_directions", "recommend_directions", "start_design_brief"]);
+  assert.deepEqual(tools, ["audit_ui", "get_color_palette", "get_copy_guide", "get_design_spec", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_niche_playbook", "get_typography", "get_visual_style", "list_directions", "recommend_directions", "start_design_brief"]);
   const prompts = (await client.listPrompts()).prompts.map((p) => p.name);
   assert.ok(prompts.includes("design"));
 
@@ -50,7 +50,10 @@ async function exercise(client, label) {
   assert.match(recs, /Best match: Dev Noir/, "dev tool brief should pick Dev Noir first");
 
   const spec = await call("get_design_spec", { directionId: "dev-noir", ...brief });
-  assert.match(spec, /--accent: #22C55E/i, "brand colour must override accent");
+  assert.match(spec, /--primary: #22C55E/i, "brand colour becomes --primary");
+  assert.match(spec, /--accent: var\(--primary-\d+\)/, "accent points at a primary shade");
+  assert.match(spec, /--primary-950: oklch\(from var\(--primary\)/, "shades derive from --primary");
+  assert.match(spec, /primary: \{ 50: 'var\(--primary-50\)'/, "tailwind exposes primary shades");
   assert.match(spec, /Design DNA #/);
   assert.match(spec, /× Developer tool|× Developer/i, "dev tool brief should detect the developer-tool niche");
   assert.match(spec, /Page composition/);
@@ -74,30 +77,57 @@ async function exercise(client, label) {
   const ty = await call("get_typography", { product: "Organic coffee shop", vibe: "warm, playful, premium" });
   assert.match(ty, /fonts\.googleapis\.com|fontshare/);
   const pal = await call("get_color_palette", { product: "fintech app", vibe: "trustworthy", brand: "#0B5FFF" });
-  assert.match(pal, /--accent: #0B5FFF/);
+  assert.match(pal, /--primary: #0B5FFF/);
+  assert.match(pal, /\*\*#0B5FFF\*\*/, "brand hex sits on its anchor step");
   const lay = await call("get_layout_patterns", { section: "hero" });
   assert.match(lay, /GENERIC/);
   assert.match(spec, /typewriter-terminal/);
   assert.equal((spec.match(/const io = new IntersectionObserver/g) ?? []).length <= 1, true, "shared observer printed once");
 
+  const cg = await call("get_copy_guide", { product: "Daal Roti — desi restaurant in Karachi", vibe: "warm, bold" });
+  assert.match(cg, /### Structural tells/);
+  assert.match(cg, /median 4 words/);
+  const shaped = await call("audit_ui", { code: "<main><h1>Bachat</h1><h2>Save the change. Keep the plan.</h2><h2>Money that grows clean.</h2><h2>Questions, answered</h2><p>Built for people who want to save.</p></main>" });
+  assert.match(shaped, /\[WARNING\] copy-shape/);
+  const im = await call("get_imagery", { product: "Safar — guided trips to Hunza and Skardu", vibe: "adventurous, calm, cinematic", motion: "cinematic" });
+  assert.match(im, /## Imagery — \d+ images \(budget \d+–\d+\)/);
+  assert.match(im, /images\.unsplash\.com/);
+  assert.match(im, /data-replace/);
+  assert.match(im, /## Graphic language/);
+  assert.match(spec, /## Imagery — /, "spec includes the imagery plan");
+  const styleList = await call("get_visual_style");
+  assert.match(styleList, /glassmorphism/);
+  const glass = await call("get_visual_style", { id: "frosted glass" });
+  assert.match(glass, /backdrop-filter/);
+  assert.match(glass, /var\(--neutral-50\)/, "style recipe uses shade variables");
+  const styled = await call("get_design_spec", { directionId: "dev-noir", ...brief, style: "bento grid, everywhere" });
+  assert.match(styled, /## Visual style — Bento/);
+  assert.ok(!/## Visual style/.test(spec), "no style section unless asked");
+  const recs2 = await call("recommend_directions", { product: "architecture studio in Lahore", vibe: "calm, minimal, editorial" });
+  assert.match(recs2, /Optional visual style\n- \*\*None\*\*/, "quiet brand gets None first");
+
+  const moment = await call("get_motion_recipes", { ids: ["pinned-image-sequence"] });
+  assert.match(moment, /--scrolls-per-image/);
+  const catalog = await call("get_motion_recipes");
+  assert.match(catalog, /signature moments/);
   const recipes = await call("get_motion_recipes", { ids: ["marquee"] });
   assert.match(recipes, /@keyframes marquee/);
 
   const bad = await call("audit_ui", { code: SLOP });
-  const badScore = Number(bad.match(/audit: (\d+)/)[1]);
+  const badErrors = Number(bad.match(/lint: (\d+) error/)[1]);
   for (const rule of ["purple-gradient", "generic-font", "slop-copy", "lorem", "emoji-heading", "three-card-grid", "no-reduced-motion", "transition-all", "img-alt"])
     assert.ok(bad.includes(rule), `slop audit should flag ${rule}`);
 
   const overused = await call("audit_ui", { code: `<link href="https://fonts.googleapis.com/css2?family=Manrope&display=swap"><style>body{font-family:"Manrope"}</style>` });
   assert.ok(overused.includes("overused-font"), "audit flags AI-default fonts");
   const good = await call("audit_ui", { code: GOOD, directionId: "dev-noir", fonts: ["Geist"] });
-  const goodScore = Number(good.match(/audit: (\d+)/)[1]);
-  assert.ok(goodScore >= 90, `good page should score >=90, got ${goodScore}\n${good}`);
+  assert.ok(!/\[(ERROR|WARNING)\]/.test(good), `good page should have no errors/warnings\n${good}`);
+  assert.ok(!/\/100/.test(good + bad), "lint reports no score");
 
   const badDir = await client.callTool({ name: "get_design_spec", arguments: { directionId: "nope", product: "x", vibe: "y" } });
   assert.ok(badDir.isError);
 
-  console.log(`✔ ${label}: 10 tools, prompt, recommend, spec, recipes, audit (slop ${badScore}/100 vs clean ${goodScore}/100)`);
+  console.log(`✔ ${label}: 13 tools, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
   return spec;
 }
 

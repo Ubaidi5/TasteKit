@@ -12,6 +12,8 @@ export interface Brief {
   brand?: string;
   content?: string;
   stack?: string;
+  /** optional visual style: glassmorphism, bento grid, neubrutalism… or none */
+  style?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";

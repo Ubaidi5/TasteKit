@@ -388,7 +388,65 @@ if (existsSync(join(RES, "layout/patterns.json"))) {
   out("layout/patterns.json", { grids: simple(L.grids), sections, pageRhythms: simple(L.pageRhythms) });
 }
 
-console.log(`library: ${niches.length} niches, ${fontCount} fonts, ${pairCount} pairings, ${patCount} layout patterns, ${sysCount} webflow systems, ${motionCount} motion patterns`);
+// ---------- visual styles (phase 3 research) ----------
+let styleCount = 0;
+{
+  const sDir = join(RES, "styles");
+  if (existsSync(sDir)) {
+    // Words that name a style outright. Generic vibe words (clean, bold, minimal, glossy…) never trigger one.
+    const EXPLICIT = /morph|bento|brutal|aurora|mesh gradient|frosted|glass ui|liquid glass|skeuo|material (?:design|3|you)|\bmd3\b|\bm3 expressive|flat (?:design|ui|2\.0)|soft ui|clay ui|apple liquid|ios 26|minimalis(?:m|t) (?:style|design|ui)/i;
+    // Real-world words too: "bento box" restaurants, "frosted" cakes, "Aurora" brands, brutalist architecture.
+    const AMBIGUOUS = new Set(["bento", "bento box", "bento boxes", "frosted", "aurora", "brutalist"]);
+    const DEFAULT_ACCENT = new Set(["glassmorphism", "liquid-glass", "neumorphism", "claymorphism", "skeuomorphism"]);
+    const styles = [];
+    for (const f of readdirSync(sDir).filter((x) => x.endsWith(".json")).sort()) {
+      const x = read(join(sDir, f));
+      const missing = ["id", "name", "summary", "promptKeywords", "recipe", "intensity", "color"].filter((k) => !x[k]);
+      if (missing.length || !str(x.recipe?.css)) { warn(`style ${f}: missing ${missing.join(", ") || "recipe.css"} — skipped`); continue; }
+      const words = [...new Set([str(x.id).replace(/-/g, " "), str(x.name).toLowerCase(), ...lc(x.promptKeywords), ...lc(x.aliases)])];
+      styles.push({
+        id: str(x.id), name: str(x.name), summary: str(x.summary), era: str(x.era),
+        keywords: words, triggers: words.filter((w) => EXPLICIT.test(w) && !w.includes("(") && !AMBIGUOUS.has(w)),
+        fitsNiches: normNiches(x.fitsNiches, `style ${x.id}`), avoidNiches: normNiches(x.avoidNiches, `style ${x.id}`), fitsVibes: lc(x.fitsVibes),
+        defaultIntensity: DEFAULT_ACCENT.has(str(x.id)) ? "accent" : "full",
+        intensity: { accent: str(x.intensity.accent), full: str(x.intensity.full) },
+        recipe: { tokens: x.recipe.tokens ?? {}, css: str(x.recipe.css), rules: arr(x.recipe.rules).map(str) },
+        color: { light: str(x.color.light), dark: str(x.color.dark), principles: arr(x.color.principles).map(str), hueCount: str(x.color.hueCount), avoid: arr(x.color.avoid).map(str) },
+        typography: arr(x.typography).map(str), components: arr(x.components).map(str), motion: arr(x.motion).map(str),
+        accessibility: arr(x.accessibility).map(str), performance: arr(x.performance).map(str), browserSupport: str(x.browserSupport),
+        combinesWith: lc(x.combinesWith), clashesWith: lc(x.clashesWith), sloppyVersion: arr(x.sloppyVersion).map(str),
+        references: arr(x.references).filter((r) => r?.name).map((r) => ({ name: str(r.name), url: str(r.url), verified: !!r.verified, notes: str(r.notes) })),
+      });
+      if (!styles.at(-1).triggers.length && x.id !== "minimalism") warn(`style ${x.id}: no explicit trigger words`);
+    }
+    const ids = new Set(styles.map((s) => s.id));
+    for (const s of styles) for (const k of ["combinesWith", "clashesWith"]) s[k] = s[k].filter((id) => ids.has(id) || (warn(`style ${s.id}: unknown ${k} ${id}`), false));
+    out("styles/styles.json", styles);
+    styleCount = styles.length;
+  }
+}
+
+// ---------- copy (phase 3 research) ----------
+let copyCount = 0;
+{
+  const cDir = join(RES, "copy");
+  if (existsSync(join(cDir, "tells.json")) && existsSync(join(cDir, "patterns.json"))) {
+    const T = read(join(cDir, "tells.json"));
+    const P = read(join(cDir, "patterns.json"));
+    const tells = arr(T.tells).filter((t) => t?.id && t?.fix).map((t) => ({
+      id: str(t.id), name: str(t.name), description: str(t.description), detection: str(t.detection), fix: str(t.fix), verdict: str(t.verdict),
+      realShare: Number(t.real?.pageShare ?? 0), aiShare: Number(t.ai?.pageShare ?? 0),
+      examples: arr(t.ai?.examples).map(str).slice(0, 3),
+    }));
+    const patterns = arr(P.patterns ?? P).filter((x) => x?.id && x?.template).map((x) => ({
+      id: str(x.id), description: str(x.description), niches: normNiches(x.niches?.map((n) => (n === "all" ? "general" : n)), `copy pattern ${x.id}`), seenOn: arr(x.seenOn).map((s) => (typeof s === "string" ? s : str(s.site ?? s.name))).filter(Boolean), template: str(x.template), avoids: str(x.avoids),
+    }));
+    out("copy/copy.json", { composite: { tells: arr(T.compositeLinter?.tellsUsed).map(str), threshold: Number(T.compositeLinter?.threshold ?? 3) }, measured: T.aggregateComparison ?? {}, tells, patterns });
+    copyCount = tells.length + patterns.length;
+  }
+}
+
+console.log(`library: ${niches.length} niches, ${fontCount} fonts, ${pairCount} pairings, ${patCount} layout patterns, ${sysCount} webflow systems, ${motionCount} motion patterns, ${styleCount} visual styles, ${copyCount} copy tells+patterns`);
 if (report.length) console.log(`\n${report.length} notes:\n- ${report.join("\n- ")}`);
 // Structural failures (no niches / no fonts) fail the import.
 if (!niches.length || !fontCount) {

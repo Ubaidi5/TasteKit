@@ -1,5 +1,6 @@
 import { getDirection } from "../data/directions.js";
 import { library } from "./library.js";
+import { copyStats, detectCopyTells } from "./copy.js";
 
 export interface Issue {
   rule: string;
@@ -130,8 +131,8 @@ export function audit(rawCode: string, directionId?: string, fonts?: string[]) {
   }
 
   const d = directionId ? getDirection(directionId) : undefined;
-  if (d && !/var\(\s*--(?:accent|bg|text)\b|\b(?:bg|text)-accent\b/.test(code))
-    add({ rule: "tokens-not-used", severity: "warning", message: "Design tokens (--accent, --bg, --text) aren't referenced; colours are probably hard-coded.", fix: "Paste the spec's :root tokens and use them everywhere." });
+  if (d && !/var\(\s*--(?:accent|bg|text|primary|secondary|neutral)\b|\b(?:bg|text|border)-(?:accent|primary|secondary|neutral)\b/.test(code))
+    add({ rule: "tokens-not-used", severity: "warning", message: "Design tokens (--accent, --bg, --text, --primary-*) aren't referenced; colours are probably hard-coded.", fix: "Paste the spec's :root tokens and use them everywhere." });
 
   if (/<h1/.test(code) && !/letter-spacing|tracking-|clamp\(/.test(code))
     add({ rule: "flat-type", severity: "info", message: "Headlines have no tracking or fluid size — type looks default.", fix: "Set display tracking and a clamp() hero size from the spec's type setting." });
@@ -144,6 +145,16 @@ export function audit(rawCode: string, directionId?: string, fonts?: string[]) {
 
   if (/lorem ipsum|dolor sit amet/i.test(code))
     add({ rule: "lorem", severity: "error", message: "Lorem ipsum placeholder text.", fix: "Write real copy for this product, mark invented bits [REPLACE]." });
+
+  // Copy SHAPE (measured: 43 real homepages vs generated pages). Distinct tells are counted; >=3 reads as AI.
+  const tells = detectCopyTells(code);
+  if (tells.score >= tells.threshold)
+    add({ rule: "copy-shape", severity: "warning", message: `${tells.score} structural AI-copy tells (3+ appear on 2% of real homepages): ${tells.findings.map((f) => `${f.name} ("${f.evidence}")`).join("; ")}.`, fix: tells.findings.map((f) => f.fix).filter(Boolean).slice(0, 3).join(" ") || "Rewrite heads as plain labels or full sentences; drop stacked fragments and mirrored pairs." });
+  else if (tells.score)
+    add({ rule: "copy-shape", severity: "info", message: `Copy tells: ${tells.findings.map((f) => `${f.name} ("${f.evidence}")`).join("; ")}. One or two also occur on real sites; three or more reads as AI.`, fix: tells.findings[0].fix });
+  const cs = copyStats(code);
+  if (cs.heads >= 5 && cs.medianWords <= 2 && cs.sentenceShare === 0)
+    add({ rule: "short-heads", severity: "info", message: `Section heads are all short labels (median ${cs.medianWords} words, no full sentences). Real homepages: median 4 words, ~39% full sentences.`, fix: "Keep labels for utility sections (Menu, FAQ, Visit); write argument sections (what, why, proof) as full sentences that name the brand or a number." });
   const fakeNames = text.match(/\b(?:John Doe|Jane Doe|Jane Smith|John Smith|Acme(?: Inc| Corp)?|Company Name|Your Company)\b/g);
   if (fakeNames)
     add({ rule: "fake-names", severity: "warning", message: `Placeholder names: ${[...new Set(fakeNames)].join(", ")}.`, fix: "Use realistic, specific names or the user's real testimonials." });
@@ -259,16 +270,18 @@ export function audit(rawCode: string, directionId?: string, fonts?: string[]) {
   if (/<html|<body/i.test(code) && !/<main\b/.test(code))
     add({ rule: "no-main", severity: "info", message: "No <main> landmark.", fix: "Wrap the page content in <main>." });
 
-  const weights = { error: 15, warning: 7, info: 3 } as const;
-  const score = Math.max(0, 100 - issues.reduce((s, i) => s + weights[i.severity], 0));
-  return { score, issues };
+  return { issues };
 }
 
+const LINT_NOTE =
+  "This is a lint for known AI-slop patterns, not a quality score: a clean result does NOT mean the page looks designed. Still look at it yourself at 375px and 1440px.";
+
 export function formatAudit(r: ReturnType<typeof audit>): string {
-  if (!r.issues.length) return `# Anti-slop audit: ${r.score}/100\nNo issues found. Still do a visual check at mobile and desktop widths.`;
+  if (!r.issues.length) return `# Anti-slop lint: no known patterns found\n${LINT_NOTE}`;
   const order = { error: 0, warning: 1, info: 2 };
-  const lines = r.issues
+  const n = (sev: string) => r.issues.filter((i) => i.severity === sev).length;
+  const lines = [...r.issues]
     .sort((a, b) => order[a.severity] - order[b.severity])
     .map((i) => `- **[${i.severity.toUpperCase()}] ${i.rule}** — ${i.message}${i.evidence ? ` (\`${i.evidence}\`)` : ""}\n  Fix: ${i.fix}`);
-  return `# Anti-slop audit: ${r.score}/100\n${r.score >= 85 ? "Good. Fix the remaining items." : "Fix the errors and warnings below, then run audit_ui again."}\n\n${lines.join("\n")}`;
+  return `# Anti-slop lint: ${n("error")} error(s), ${n("warning")} warning(s), ${n("info")} note(s)\nFix the errors and warnings, then lint again. ${LINT_NOTE}\n\n${lines.join("\n")}`;
 }

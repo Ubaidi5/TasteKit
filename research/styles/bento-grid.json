@@ -1,0 +1,174 @@
+{
+  "id": "bento-grid",
+  "name": "Bento grid",
+  "aliases": ["bento", "bento box layout", "bento boxes", "tile grid", "feature tiles", "apple keynote grid", "modular cards"],
+  "summary": "A layout-plus-surface style: content is packed into a tight grid of rounded tiles of different spans (1×1, 2×1, 2×2) with equal gutters, each tile carrying one idea — a number, a screenshot, a short claim. It is more a composition system than a material, so it can be skinned flat, glassy, dark or brutal. Colour usage is tile-level: neutral tiles with one or two 'hero' tiles in brand colour or imagery.",
+  "era": "Popularised by Apple keynote/product-page feature summaries (~2022-23) and Japanese bento metaphors; widely copied in SaaS marketing 2023-25 (Linear, Vercel, Stripe, Raycast). Status: very trending but saturated — increasingly a cliché when used for generic 6-feature grids.",
+  "promptKeywords": ["bento", "bento grid", "bento box", "tile grid", "feature grid", "apple-style features", "modular cards", "dashboard-like landing", "mosaic layout"],
+  "fitsNiches": ["saas", "ai-product", "developer-tool", "fintech", "designer-portfolio", "edtech", "event-conference", "automotive", "creative-agency"],
+  "avoidNiches": ["law-consulting", "wedding", "restaurant", "nonprofit"],
+  "fitsVibes": ["modern", "clean", "techy", "precise", "confident", "playful", "premium"],
+  "intensity": {
+    "accent": "One bento section (5-7 tiles) for features or stats, in an otherwise editorial page.",
+    "full": "The whole page is composed of bento clusters (hero tile, features, testimonials, pricing teaser, footer CTA tile) on a single 12-column grid with one gutter value and one tile radius."
+  },
+  "references": [
+    {
+      "name": "Apple iPhone 17 Pro page",
+      "url": "https://www.apple.com/iphone-17-pro/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "--sk-tile-background: var(--card-bg-color, rgb(245,245,247)); tile colours observed include light tints rgb(255,242,244), rgb(245,255,246), rgb(255,254,242), rgb(255,249,244) paired with dark tints rgb(51,0,0), rgb(0,43,3), rgb(43,32,0), rgb(41,13,0); neutrals rgb(232,232,237), rgb(210,210,215), rgb(29,29,31), rgb(22,22,23); vivid tiles rgb(0,113,227), rgb(255,48,55), rgb(3,161,14), rgb(255,224,69)",
+        "border": "none",
+        "boxShadow": "none",
+        "radius": "--sk-tile-border-radius: 28px",
+        "other": "12-column grid (--sk-cssgrid-columns:12); gaps observed 16-34px (e.g. 20px, 24px, 28px); card background transitions 0.344s ease; subgrid used for banner cards"
+      },
+      "notes": "Bento colour logic: most tiles are neutral #f5f5f7 on white; accent tiles use a very light tint of a hue (≈50 step) with text in a very dark shade of the SAME hue (≈950 step), and a few tiles are fully saturated with white text. No borders, no shadows."
+    },
+    {
+      "name": "Stripe.com homepage bento cards",
+      "url": "https://stripe.com/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "--hds-color-surface-bg-subdued (neutral-25 light); card inner #fff; blurred gradient orbs radial-gradient(… var(--bento-left-blob) …) and a lemon→magenta ellipse with filter: blur(50px)",
+        "border": "1px solid var(--hds-color-util-border-quiet); card border layer var(--hds-color-core-neutral-50) #e5edf5",
+        "boxShadow": "inset 0 0 0 1px var(--hds-color-surface-border-quiet)",
+        "radius": "--hds-space-core-radius-md: 6px (sm 4px, lg 16px)",
+        "other": "Classes literally named .modular-solutions-bento-card, .transaction-fraud-prevention-bento-graphic; card ease cubic-bezier(0.165,0.84,0.44,1) 800ms; brand gradient stops #533afd → #fb76fa → #ff6118"
+      },
+      "notes": "Bento doesn't require huge radii: Stripe uses 6px tiles with 1px cool-grey borders, and puts colour only inside each tile's illustration (blurred brand orbs)."
+    },
+    {
+      "name": "Vercel homepage",
+      "url": "https://vercel.com/home",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "background-100 white / hsl(0,0%,4%) dark; gray-100 hsl(0,0%,95%) / hsl(0,0%,10%)",
+        "border": "gray-alpha-400 #00000014 light / #ffffff24 dark",
+        "boxShadow": "",
+        "radius": "range of 6-26px; tiles commonly 12-16px",
+        "other": "Grid-line bento: tiles share 1px borders, forming a continuous ruled grid"
+      },
+      "notes": "Monochrome bento: tiles separated by alpha hairlines rather than gaps; colour only in product visuals."
+    },
+    {
+      "name": "Raycast",
+      "url": "https://raycast.com/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "blur(5-25px) on window/card mocks",
+        "background": "dark cards linear-gradient(137deg,#111214bf 4.87%,#0c0d0fe6 75.88%)",
+        "border": "1px solid #ffffff0f",
+        "boxShadow": "inset 0 1px 1px #ffffff26",
+        "radius": "10-16px",
+        "other": ""
+      },
+      "notes": "Dark bento skin: near-black tiles with white 6% borders and a 15% top inner highlight; colour from product screenshots and a faint indigo glow."
+    },
+    {
+      "name": "Linear features",
+      "url": "https://linear.app/",
+      "source": "live",
+      "verified": false,
+      "observedCss": { "backdropFilter": "", "background": "", "border": "", "boxShadow": "", "radius": "", "other": "Tokens fetched but bento tile values not isolated" },
+      "notes": "Dark, low-chroma feature tiles with product UI fragments; widely cited bento example."
+    },
+    {
+      "name": "bentogrids.com",
+      "url": "https://bentogrids.com/",
+      "source": "gallery",
+      "verified": false,
+      "observedCss": { "backdropFilter": "", "background": "", "border": "", "boxShadow": "", "radius": "", "other": "JS-rendered, no content returned" },
+      "notes": "Curated bento gallery (Dribbble + live mix) for inspiration."
+    }
+  ],
+  "recipe": {
+    "tokens": {
+      "--bento-gap": "clamp(12px, 1.6vw, 24px)",
+      "--bento-radius": "24px",
+      "--bento-tile": "var(--neutral-100)",
+      "--bento-tile-text": "var(--neutral-900)",
+      "--bento-hero-tile": "var(--primary-600)",
+      "--bento-tint-tile": "var(--secondary-50)",
+      "--bento-tint-text": "var(--secondary-950)"
+    },
+    "css": ":root {\n  --bento-gap: clamp(12px, 1.6vw, 24px);\n  --bento-radius: 24px;\n  --bento-page: var(--neutral-50);\n  --bento-tile: var(--neutral-100);\n  --bento-text: var(--neutral-900);\n  --bento-muted: var(--neutral-600);\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --bento-page: var(--neutral-950);\n    --bento-tile: var(--neutral-900);\n    --bento-text: var(--neutral-50);\n    --bento-muted: var(--neutral-400);\n  }\n}\n.bento {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr));\n  grid-auto-rows: minmax(180px, auto);\n  grid-auto-flow: dense;\n  gap: var(--bento-gap);\n}\n.tile { background: var(--bento-tile); color: var(--bento-text); border-radius: var(--bento-radius); padding: clamp(20px, 2.4vw, 32px); overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: space-between; }\n.tile p { color: var(--bento-muted); }\n.tile--wide { grid-column: span 4; }\n.tile--half { grid-column: span 3; }\n.tile--third { grid-column: span 2; }\n.tile--tall { grid-row: span 2; }\n/* Apple pattern: tinted tile = 50 step bg + 950 step text of the same hue */\n.tile--tint { background: var(--secondary-50); color: var(--secondary-950); }\n.tile--tint p { color: var(--secondary-800); }\n/* one hero tile per cluster in full brand colour */\n.tile--brand { background: var(--primary-600); color: var(--neutral-50); }\n.tile--brand p { color: color-mix(in oklch, var(--neutral-50) 80%, transparent); }\n.tile--image { padding: 0; }\n.tile--image img { width: 100%; height: 100%; object-fit: cover; }\n.tile .stat { font-size: clamp(40px, 5vw, 72px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }\n@media (prefers-color-scheme: dark) {\n  .tile--tint { background: var(--secondary-950); color: var(--secondary-100); }\n  .tile--tint p { color: var(--secondary-300); }\n  .tile--brand { background: var(--primary-500); color: var(--neutral-950); }\n  .tile--brand p { color: color-mix(in oklch, var(--neutral-950) 75%, transparent); }\n}\n.tile a.btn { align-self: flex-start; background: var(--bento-text); color: var(--bento-page); border-radius: 999px; padding: 10px 18px; font-weight: 600; }\n@media (max-width: 720px) { .bento { grid-template-columns: 1fr; } .tile--wide, .tile--half, .tile--third { grid-column: auto; } .tile--tall { grid-row: auto; } }\n:focus-visible { outline: 2px solid var(--primary-500); outline-offset: 3px; }",
+    "rules": [
+      "One gutter value and one radius for every tile (Apple: 28px radius; Stripe: 6px; pick per brand, then never vary).",
+      "Tile sizes come from a fixed grid (6 or 12 columns); use 3-4 different spans max per cluster and include at least one large 'anchor' tile.",
+      "Each tile carries ONE idea: a stat, a screenshot crop, a short claim, a logo wall — not a paragraph.",
+      "Colour by tile role: ~70% neutral tiles, 1 brand hero tile, 1-2 tinted tiles (50-step bg + 950-step text of one hue), image tiles.",
+      "Tiles are separated by gap OR by shared hairlines (Vercel), not both; no drop shadows needed.",
+      "Inner padding ≥ gutter; content anchored to tile corners (title top-left, visual bottom/right bleeding off the edge).",
+      "Collapse to a single column on mobile in reading order; never keep a 2-column bento with tiny tiles on phones.",
+      "Avoid the generic 6 equal-ish tiles with icon + title + 2 lines each — vary scale and content type."
+    ]
+  },
+  "color": {
+    "light": "Page neutral-50 (or white), default tiles neutral-100, text neutral-900, muted neutral-600. One brand tile primary-600 with neutral-50 text. Tinted tiles: secondary-50 bg + secondary-950 text (and/or primary-50 + primary-950). Optional vivid tile: secondary-500 with white/neutral-950 text depending on contrast. Image tiles provide the rest of the colour.",
+    "dark": "Page neutral-950, tiles neutral-900 (optionally with white 6-8% border and white 10-15% inset top highlight à la Raycast), text neutral-50, muted neutral-400. Brand tile primary-500 with neutral-950 text; tinted tiles secondary-950 bg + secondary-100 text.",
+    "principles": [
+      "Bento is neutral-first: saturation is rationed per tile, usually one fully saturated tile per cluster.",
+      "Apple's tint pairing (very light tint background + very dark same-hue text) is the cleanest way to add colour without breaking calm — maps directly to 50/950 steps.",
+      "Use primary and secondary on different tiles, not mixed inside one tile.",
+      "Gradients, if any, live inside illustration areas of a tile (Stripe orbs), not as the tile background."
+    ],
+    "hueCount": "2 brand hues across tiles + neutrals; tolerates a third only as a single tinted tile or within imagery.",
+    "avoid": [
+      "Every tile a different saturated colour (looks like a toy box).",
+      "Gradient-border glow tiles everywhere.",
+      "Tinted tiles with mid-grey text (use the same hue's 950/800 steps)."
+    ]
+  },
+  "typography": [
+    "Strong display sans for stats and tile titles (Geist, Inter Tight, Satoshi, General Sans, Instrument Sans) at very large sizes for numbers.",
+    "Short tile titles (2-6 words), small muted supporting line.",
+    "Tabular numerals for stat tiles."
+  ],
+  "components": [
+    "GET it: feature summaries, stats/metrics, product capability overviews, portfolio project mosaics, 'about' facts, integrations walls.",
+    "MAY: testimonials as quote tiles; pricing teaser tile.",
+    "MUST NOT: long-form content, forms, step-by-step flows, navigation."
+  ],
+  "motion": [
+    "Staggered reveal of tiles (40-60ms stagger, 300-500ms fade+translateY 12px).",
+    "Hover: tile visual shifts/zooms slightly (scale 1.02 on inner image), not the whole tile jumping.",
+    "Looping micro-demos (muted video/Lottie) inside 1-2 tiles max.",
+    "Reduced motion: no stagger, no loops."
+  ],
+  "accessibility": [
+    "Grid order must equal DOM/reading order (grid-auto-flow: dense can reorder visually — check).",
+    "Whole-tile links: one link per tile with a clear accessible name; avoid nested interactive elements.",
+    "Text on image tiles needs a scrim or solid area.",
+    "Check contrast on tinted and vivid tiles separately."
+  ],
+  "performance": [
+    "Many tiles with videos are heavy — lazy-load media, use posters, pause offscreen.",
+    "Bento itself is just CSS Grid; cheap."
+  ],
+  "browserSupport": "CSS Grid universal; subgrid supported in all evergreen browsers since 2023 (Apple uses it).",
+  "combinesWith": ["minimalism", "glassmorphism", "aurora-ui", "neubrutalism", "flat-design", "material-design", "liquid-glass", "claymorphism"],
+  "clashesWith": ["skeuomorphism", "neumorphism"],
+  "sloppyVersion": [
+    "Six near-equal dark tiles, each with a gradient-glow border, a lucide icon in a rounded square, a title and two lines of grey text.",
+    "Random spans with no grid logic and uneven gutters.",
+    "Every tile a different neon gradient.",
+    "Bento kept as 2-3 columns on mobile with unreadable tiny tiles."
+  ],
+  "sources": [
+    "https://www.apple.com/iphone-17-pro/",
+    "https://stripe.com/",
+    "https://vercel.com/home",
+    "https://raycast.com/",
+    "https://linear.app/",
+    "https://bentogrids.com/"
+  ]
+}

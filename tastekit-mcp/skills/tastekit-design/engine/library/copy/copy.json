@@ -1,0 +1,886 @@
+{
+ "composite": {
+  "tells": [
+   "for-people-who",
+   "before-you-heading",
+   "short-fragment-with-full-stop",
+   "mirrored-pair-headline",
+   "not-x-antithesis",
+   "fragment-stack-headline",
+   "two-word-comma-headline",
+   "cute-self-aware-closer",
+   "future-self-aphorism",
+   "your-x-your-y-your-z",
+   "rhetorical-question-headline"
+  ],
+  "threshold": 3
+ },
+ "measured": {
+  "real": {
+   "pages": 43,
+   "headlines": 238,
+   "heroWordsMean": 5.5,
+   "heroWordsMedian": 5,
+   "sectionHeadlineWordsMean": 4.7,
+   "sectionHeadlineWordsMedian": 4,
+   "headlinesShare_le3Words": 0.4,
+   "headlineForms": {
+    "label": 0.37,
+    "fragment": 0.03,
+    "fragment-stack": 0.03,
+    "phrase": 0.18,
+    "sentence": 0.39
+   },
+   "headlinesEndingFullStop": 0.13,
+   "headlinesQuestion": 0.02,
+   "headlinesWithNumber": 0.13,
+   "headlinesWithProperNoun": 0.24,
+   "headlinesNamingBrand": 0.12,
+   "perPageHeadlineWordStdevMedian": 1.74,
+   "bodyPagesWith10PlusSentences": 36,
+   "bodySentenceWordsMedianOfPages": 10.6,
+   "bodySentenceLengthCVMedian": 0.58,
+   "bodyShareSentences_ge20WordsMedian": 0.11,
+   "bodyShareSentences_le6WordsMedian": 0.355,
+   "bodySpecificShareMedian": 0.38,
+   "bodyYouShareMedian": 0.26,
+   "bodyWeShareMedian": 0.14,
+   "exclamationsPer100SentencesMean": 2.5,
+   "emDashPer100VisibleWordsMedian": 0.09,
+   "ctaLabels": 132,
+   "ctaAvgWords": 2.72,
+   "ctaGenericShare": 0.16
+  },
+  "ai": {
+   "pages": 6,
+   "headlines": 44,
+   "heroWordsMean": 5,
+   "heroWordsMedian": 4,
+   "sectionHeadlineWordsMean": 2.9,
+   "sectionHeadlineWordsMedian": 2,
+   "headlinesShare_le3Words": 0.61,
+   "headlineForms": {
+    "label": 0.59,
+    "fragment": 0.02,
+    "fragment-stack": 0.11,
+    "phrase": 0.05,
+    "sentence": 0.23
+   },
+   "headlinesEndingFullStop": 0.2,
+   "headlinesQuestion": 0.07,
+   "headlinesWithNumber": 0.09,
+   "headlinesWithProperNoun": 0.16,
+   "headlinesNamingBrand": 0,
+   "perPageHeadlineWordStdevMedian": 1.3,
+   "bodyPagesWith10PlusSentences": 4,
+   "bodySentenceWordsMedianOfPages": 9.6,
+   "bodySentenceLengthCVMedian": 0.61,
+   "bodyShareSentences_ge20WordsMedian": 0.065,
+   "bodyShareSentences_le6WordsMedian": 0.4,
+   "bodySpecificShareMedian": 0.43,
+   "bodyYouShareMedian": 0.28,
+   "bodyWeShareMedian": 0.17,
+   "exclamationsPer100SentencesMean": 0,
+   "emDashPer100VisibleWordsMedian": 0.26,
+   "ctaLabels": 12,
+   "ctaAvgWords": 3.67,
+   "ctaGenericShare": 0
+  }
+ },
+ "tells": [
+  {
+   "id": "for-people-who",
+   "name": "'For people who...' audience framing",
+   "description": "Defines the audience with 'people who' ('for people who take their cup seriously', 'People who finally kept going'). Fired on 4/6 AI pages vs 3/43 real.",
+   "detection": "\\b(for )?people who\\b",
+   "fix": "Name the audience directly and concretely: 'Students in Gulberg', 'First-time lifters', 'Couples planning a 2027 wedding'; or let the nav/CTA segment them ('I'm a learner').",
+   "verdict": "strong",
+   "realShare": 0.07,
+   "aiShare": 0.67,
+   "examples": [
+    "People who finally kept going",
+    "Organic, small-batch coffee for people who take their cup seriously and nothing…",
+    "Boxing and strength classes in Gulberg for people who've never thrown a…"
+   ]
+  },
+  {
+   "id": "before-you-heading",
+   "name": "Insider-phrase section heads",
+   "description": "Section heads written as a friendly aside instead of a label ('Before you pack', 'Before you order', 'Two ways in', 'Pick your pace', 'First time?'). Fired on 3/6 AI pages and 0/43 real pages.",
+   "detection": "^(before you|first time|new here|still deciding|two ways in|pick your)\\b",
+   "fix": "Use the label the visitor is scanning for: 'What to bring', 'Shipping & returns', 'Classes', 'Trips by difficulty'. Real equivalents: 'What to Expect in Your First Workout' (Barry's) - literal, and longer.",
+   "verdict": "strong",
+   "realShare": 0,
+   "aiShare": 0.5,
+   "examples": [
+    "Before you order",
+    "Two ways in",
+    "First time?"
+   ]
+  },
+  {
+   "id": "short-fragment-with-full-stop",
+   "name": "Short fragment with full stop",
+   "description": "A headline of <=4 words with no verb phrase that still ends in a full stop ('Money that grows clean.', 'Inspired Design.'). The period makes a label sound like a slogan.",
+   "detection": "^\\S+(?:\\s\\S+){0,3}\\.$",
+   "fix": "Drop the full stop on labels ('Savings', 'Our shops'), or extend to a sentence that says something checkable ('Earn 1.5% cashback on credit spend').",
+   "verdict": "strong",
+   "realShare": 0.07,
+   "aiShare": 0.5,
+   "examples": [
+    "Money that grows clean.",
+    "Serious beans, goofy people.",
+    "Okay, that's enough scrolling."
+   ]
+  },
+  {
+   "id": "mirrored-pair-headline",
+   "name": "Mirrored pair / antithesis headline",
+   "description": "Headline split by a comma or full stop into two halves with identical word counts ('Serious beans, goofy people.', 'Save the change. Keep the plan.'). This symmetry is a strong AI signature.",
+   "detection": "split on [.,;] into exactly 2 parts with equal word counts (1-4 words each)",
+   "fix": "Break the symmetry: say the thing once. Real pairs that survive anchor each half in a fact ('Build in a weekend / Scale to millions', '25 schools built. 5,127 farms supported.').",
+   "verdict": "useful",
+   "realShare": 0.12,
+   "aiShare": 0.5,
+   "examples": [
+    "Save the change. Keep the plan.",
+    "Spend Rs 480. Save Rs 20.",
+    "Questions, answered"
+   ]
+  },
+  {
+   "id": "not-x-antithesis",
+   "name": "', not X' antithesis",
+   "description": "Sentence built on a contrast with 'not' ('days old, not months', 'A coach sets your weight, not your ego.'). Real brands use it once as a slogan (Monzo's hero); the AI uses it as a default sentence ending.",
+   "detection": ",\\s+not\\s+\\w+  |  \\bnot (just|only|merely) .+?(,|—|but)",
+   "fix": "Allow one per page. Replace the rest with the positive fact alone ('Roasted on Tuesday, delivered Thursday').",
+   "verdict": "useful",
+   "realShare": 0.12,
+   "aiShare": 0.5,
+   "examples": [
+    "Your savings sit in a Shariah-compliant account with our partner bank and…",
+    "Small batches, so the bag you drink from is days old, not…",
+    "Your shoulders will feel it tomorrow, not your stomach today."
+   ]
+  },
+  {
+   "id": "fragment-stack-headline",
+   "name": "Stacked fragment headline",
+   "description": "Two or more full-stopped fragments of <=4 words each in one headline ('Name it. Watch it fill.', 'Show up. Hit back.'). One per site can be a real brand line; AI repeats it across sections.",
+   "detection": "^(?:[^.!?]{1,30}[.!?]\\s+){1,}[^.!?]{1,30}[.!?]$ AND every segment <=4 words",
+   "fix": "Write one complete sentence or a plain label. If a two-beat line is earned, use it once (the hero or the sign-off) and make one half carry a fact (Kotn: a school count and a farm count).",
+   "verdict": "useful",
+   "realShare": 0.14,
+   "aiShare": 0.5,
+   "examples": [
+    "Save the change. Keep the plan.",
+    "Spend Rs 480. Save Rs 20.",
+    "Name it. Watch it fill."
+   ]
+  },
+  {
+   "id": "mostly-short-headlines",
+   "name": "Mostly 1-3 word headlines",
+   "description": "Page-level: >=60% of heads are <=3 words. AI 4/6 vs real 14/43 (mostly shops).",
+   "detection": "page: >=60% of headlines are <=3 words",
+   "fix": "For service, fintech and SaaS pages, make at least half the section heads complete statements (real median: 4 words, 39% full sentences).",
+   "verdict": "useful",
+   "realShare": 0.33,
+   "aiShare": 0.67,
+   "examples": []
+  },
+  {
+   "id": "numbered-eyebrows",
+   "name": "Numbered eyebrow labels",
+   "description": "'01 · Round-ups' style numbered kickers above sections. AI 2/6 vs real 2/43 (Floyd's 3-step bed system, Barry's run/lift).",
+   "detection": "raw page text: >=2 matches of \\b0[1-9]\\s?[·—–./-]\\s?[A-Za-z] (e.g. '01 · Round-ups')",
+   "fix": "Number only real sequences (steps a buyer follows). Never number unordered features.",
+   "verdict": "useful",
+   "realShare": 0.05,
+   "aiShare": 0.33,
+   "examples": []
+  },
+  {
+   "id": "em-dash-heavy",
+   "name": "Em-dash density",
+   "description": "Page-level: em dashes per 100 words of all visible text >= 0.25. Measured medians: AI 0.26 vs real 0.09 (about 3x). In body paragraphs alone the AI uses few; the dashes sit in titles, labels and price lines ('Bachat — Save a little').",
+   "detection": "page: em dashes per 100 words of visible page text >= 0.25",
+   "fix": "Prefer full stops and commas; keep dashes for ranges and asides at most once a paragraph.",
+   "verdict": "useful",
+   "realShare": 0.23,
+   "aiShare": 0.5,
+   "examples": []
+  },
+  {
+   "id": "rhetorical-question-headline",
+   "name": "Rhetorical question headline",
+   "description": "Section headline ending in '?' that the section does not literally answer ('What could you have by next year?', 'First time?'). Real sites use questions only as offers ('How about a quick demonstration?' followed by a demo button).",
+   "detection": "\\?$ on a section headline",
+   "fix": "Use a question only when the next element is the answer or an offer (quiz, demo, calculator). Otherwise state the answer as the head.",
+   "verdict": "useful",
+   "realShare": 0.07,
+   "aiShare": 0.33,
+   "examples": [
+    "What could you have by next year?",
+    "Is my money safe?",
+    "First time?"
+   ]
+  },
+  {
+   "id": "headline-rhythm-uniform",
+   "name": "Every section headline the same short beat",
+   "description": "Page-level: >=5 heads, mean <=4.5 words, stdev <=1.3. Real e-commerce pages also trigger it (their heads are product labels), so it separates only for brand/service pages.",
+   "detection": "page: >=5 headlines, mean words <=4.5 and stdev <=1.3 (every head the same short beat)",
+   "fix": "Vary head length deliberately: one long sentence-case head (8-12 words) per page, labels for utility sections, one short line at most.",
+   "verdict": "useful",
+   "realShare": 0.3,
+   "aiShare": 0.5,
+   "examples": []
+  },
+  {
+   "id": "two-word-comma-headline",
+   "name": "'Questions, answered' comma headline",
+   "description": "Two words joined by a comma ('Questions, answered', 'Payments, simplified'). Not seen once in 238 real headlines.",
+   "detection": "^\\w+,\\s\\w+\\.?$  (e.g. 'Questions, answered')",
+   "fix": "Use the plain noun the visitor scans for: 'FAQ', 'Questions', or a real question as the head ('Is my money safe?' is fine only if the section answers it with facts).",
+   "verdict": "useful",
+   "realShare": 0,
+   "aiShare": 0.17,
+   "examples": [
+    "Questions, answered"
+   ]
+  },
+  {
+   "id": "cute-self-aware-closer",
+   "name": "Cute self-aware closer",
+   "description": "Final headline that winks at the reader about the page itself ('Okay, that's enough scrolling.'). Zero real hits.",
+   "detection": "\\b(enough scrolling|still here\\?|made it (this far|to the bottom)|you scrolled|bottom of the page)\\b",
+   "fix": "End with the actual offer and its terms ('Your first class is free. Book it for Monday 7am.').",
+   "verdict": "useful",
+   "realShare": 0,
+   "aiShare": 0.17,
+   "examples": [
+    "Okay, that's enough scrolling."
+   ]
+  },
+  {
+   "id": "your-x-your-y-your-z",
+   "name": "'Your X, your Y, or your Z' comic triad",
+   "description": "Three possessive items with a joke in the third ('your laptop, your best friend, or your worst opinions').",
+   "detection": "your X, your Y,? (and|or) your Z",
+   "fix": "One joke per page, written as a single specific detail rather than the third beat of a list.",
+   "verdict": "useful",
+   "realShare": 0,
+   "aiShare": 0.17,
+   "examples": [
+    "Bring your laptop, your best friend, or your worst opinions."
+   ]
+  },
+  {
+   "id": "future-self-aphorism",
+   "name": "Aphoristic 'future self' line",
+   "description": "Fortune-cookie closers ('You won't miss it. Your future self will notice.'). Zero real hits.",
+   "detection": "your future self | thank (you|us) later | you won't miss it",
+   "fix": "Replace with the arithmetic: 'Rs 20 a day is Rs 7,300 by next December.'",
+   "verdict": "useful",
+   "realShare": 0,
+   "aiShare": 0.17,
+   "examples": [
+    "You won't miss it.",
+    "Your future self will notice."
+   ]
+  },
+  {
+   "id": "fragment-stack-repeats",
+   "name": "Repeated fragment stacks",
+   "description": "Page-level: >=2 stacked-fragment heads (Bachat has 3). Real 1/43 (Gumroad, a deliberate dialogue joke).",
+   "detection": "page: >=2 fragment-stack headlines",
+   "fix": "Maximum one per page.",
+   "verdict": "useful",
+   "realShare": 0.02,
+   "aiShare": 0.17,
+   "examples": []
+  },
+  {
+   "id": "noun-that-verbs-tagline",
+   "name": "'Noun that verbs' tagline",
+   "description": "Short tagline of the form 'X that Y' ('Money that grows clean.', 'Gifts That Last'). Real hits are usually longer and literal ('The account that moves with you').",
+   "detection": "^\\w+(\\s\\w+)?\\s+that\\s+\\w+ (<=6 words)",
+   "fix": "Make the relative clause measurable ('Savings that earn 8% profit, paid monthly') or drop it for the plain noun.",
+   "verdict": "weak",
+   "realShare": 0.07,
+   "aiShare": 0.17,
+   "examples": [
+    "Money that grows clean."
+   ]
+  },
+  {
+   "id": "no-x-no-y",
+   "name": "'No X, no Y' negation list",
+   "description": "Reassurance by listing absences ('No account fee, no minimum balance, no lock-in.'). Appears on both sides at similar rates (real 3/43, AI 1/6).",
+   "detection": "\\bno \\w+( \\w+)?,\\s+no\\b",
+   "fix": "Fine when each item is a real policy. Pair with one positive term ('Withdraw any time; it reaches your bank in one working day').",
+   "verdict": "weak",
+   "realShare": 0.07,
+   "aiShare": 0.17,
+   "examples": [
+    "No account fee, no minimum balance, no lock-in."
+   ]
+  },
+  {
+   "id": "built-for-opener",
+   "name": "'Built for / Made for / Designed for' opener",
+   "description": "Headline beginning with a past participle + for/to/with ('Built for Lahore light', 'Built to last'). Common in real SaaS too, so low signal on its own.",
+   "detection": "^(built|made|designed|crafted|engineered)\\s+(for|to|with|by)\\b",
+   "fix": "Name the audience or the condition with a fact: 'Houses that stay cool through June' beats 'Built for Lahore light'.",
+   "verdict": "weak",
+   "realShare": 0.09,
+   "aiShare": 0.17,
+   "examples": [
+    "Built for Lahore light"
+   ]
+  },
+  {
+   "id": "second-person-overload",
+   "name": "Second-person overload",
+   "description": "Page-level: >=50% of body sentences contain you/your. Real 4/43, AI 1/6 (Bachat 57%). Weak.",
+   "detection": "page: >=50% of body sentences contain you/your",
+   "fix": "Mix in we-sentences that report what the company does, and third-person facts about the product.",
+   "verdict": "weak",
+   "realShare": 0.09,
+   "aiShare": 0.17,
+   "examples": []
+  },
+  {
+   "id": "sentence-length-uniform",
+   "name": "Uniform sentence length",
+   "description": "Page-level: body CV < 0.45 with >=10 sentences. Did NOT separate: AI CV median 0.61 vs real 0.59; our pages already vary length.",
+   "detection": "page: body CV (stdev/mean words per sentence) < 0.45 with >=10 sentences",
+   "fix": "Do not lint; instead lint the absence of long sentences (AI: 6.5% of sentences >=20 words vs real 11%).",
+   "verdict": "weak",
+   "realShare": 0.12,
+   "aiShare": 0.17,
+   "examples": []
+  },
+  {
+   "id": "colon-title-headline",
+   "name": "Colon title",
+   "description": "'Topic: twist' headline ('Payments: reimagined', 'Feature highlight: Beacon.'). Rare in both sets.",
+   "detection": "^[A-Z][\\w\\s&'-]{1,30}:\\s+\\w+(\\s\\w+){0,2}\\.?$",
+   "fix": "Write the feature name alone, or a sentence about what it does.",
+   "verdict": "weak",
+   "realShare": 0.02,
+   "aiShare": 0,
+   "examples": []
+  },
+  {
+   "id": "vague-social-proof",
+   "name": "Vague 'trusted by' proof",
+   "description": "'Trusted by fast-growing companies worldwide' without names or a number. Rare in both sets (real 2/43).",
+   "detection": "\\b(trusted|loved|used|chosen) by (thousands|millions|teams|people|businesses|customers|companies|leading)\\b",
+   "fix": "Count + named customers + metric ('Zapier serves over 100 million monthly website visits on Vercel').",
+   "verdict": "weak",
+   "realShare": 0.05,
+   "aiShare": 0,
+   "examples": []
+  },
+  {
+   "id": "meet-introducing-opener",
+   "name": "'Meet X' / 'Introducing' / 'Welcome to'",
+   "description": "Headline starting with Meet / Say hello to / Introducing / Welcome to. Real sites use it for genuinely new named things (a model version, a named tutor); never fired on the AI pages.",
+   "detection": "^(meet|say hello to|introducing|welcome to)\\b",
+   "fix": "Fine for a launch with a version number or a named character; otherwise lead with what the thing does.",
+   "verdict": "weak",
+   "realShare": 0.07,
+   "aiShare": 0,
+   "examples": []
+  },
+  {
+   "id": "whether-youre",
+   "name": "'Whether you're A or B'",
+   "description": "Audience-spanning opener. Fired only on real pages (Monzo, Onyx, AutoCamp, Gumroad), never on the AI sample: our current bans already suppress it.",
+   "detection": "\\bwhether (you|you're|you are|it's)\\b",
+   "fix": "Keep banning it in generated copy; split audiences with literal sub-heads instead ('For relocators', 'For travellers').",
+   "verdict": "weak",
+   "realShare": 0.09,
+   "aiShare": 0,
+   "examples": []
+  },
+  {
+   "id": "adjective-stack",
+   "name": "Adjective stack",
+   "description": "Three morphologically-adjectival words in a comma list ('interactive, personalized learning...'). Real 6/43, AI 0/6.",
+   "detection": "three -ful/-less/-ive/-ous/-al/-ic/-ble/-ed/-ing adjectives in a comma list",
+   "fix": "Swap adjectives for nouns and numbers: the material, the count, the place.",
+   "verdict": "inverse (more common on real sites - do not lint)",
+   "realShare": 0.14,
+   "aiShare": 0,
+   "examples": []
+  },
+  {
+   "id": "triad-list",
+   "name": "Short triad",
+   "description": "Three-item list in a short sentence ('X, Y, and Z'). Common in real copy (14/43 pages); only one AI hit. Not a separating tell by itself.",
+   "detection": "^[^,]{1,25}, [^,]{1,25},? (and|or|&) [^,]{1,25}\\.?$ on a sentence <=12 words",
+   "fix": "Do not lint the pattern; lint the content: triads of abstractions ('fast, simple, secure') are bad, triads of named things ('Private showers, plush towels, and Dyson hair dryers') are good.",
+   "verdict": "inverse (more common on real sites - do not lint)",
+   "realShare": 0.33,
+   "aiShare": 0.17,
+   "examples": [
+    "Bring your laptop, your best friend, or your worst opinions."
+   ]
+  },
+  {
+   "id": "vague-cta-majority",
+   "name": "Generic CTA labels",
+   "description": "Page-level: >=50% CTAs are 'Get started / Learn more / Shop now / Explore'. Real 7/43, AI 0/6 - our CTAs are already specific, so this is not an AI tell for TasteKit output.",
+   "detection": "page: >=50% of CTA labels are generic (Get started, Learn more, Shop now, Explore...)",
+   "fix": "Keep the current rule: CTA = verb + object + qualifier ('Hold for 48 hours', 'Give $60 monthly').",
+   "verdict": "inverse (more common on real sites - do not lint)",
+   "realShare": 0.16,
+   "aiShare": 0,
+   "examples": []
+  },
+  {
+   "id": "from-x-to-y",
+   "name": "'From X to Y' range",
+   "description": "Range construction ('From drafting PRDs to pushing PRs'). Very common on real sites (14/43 pages) and absent from the AI sample, so it is NOT a useful tell any more.",
+   "detection": "(^|[,;:—–-]\\s*)from \\w+( \\w+){0,3} to \\w+",
+   "fix": "Do not lint it. If used, both ends must be concrete (grade 5 to college; independent cafés to five-star hotels).",
+   "verdict": "inverse (more common on real sites - do not lint)",
+   "realShare": 0.23,
+   "aiShare": 0,
+   "examples": []
+  },
+  {
+   "id": "exclamation",
+   "name": "Exclamation marks",
+   "description": "Any '!' in heads or body. Real pages use them (15/43, mostly reviews and promos); the AI sample has none.",
+   "detection": "!",
+   "fix": "Not a tell for our output. Allow in quoted reviews; avoid in brand voice.",
+   "verdict": "inverse (more common on real sites - do not lint)",
+   "realShare": 0.35,
+   "aiShare": 0,
+   "examples": []
+  },
+  {
+   "id": "hype-adjective",
+   "name": "Hype adjective",
+   "description": "Buzzword adjectives/verbs (seamless, unlock, elevate, timeless, curated, crafted...). Already banned by TasteKit: 0 AI hits, but 19/43 real pages use at least one - it is not a structural tell and would flag good sites.",
+   "detection": "seamless|effortless|elevate|unlock|empower|transformative|unparalleled|cutting-edge|revolutionary|world-class|robust|reimagined|curated|bespoke|timeless|crafted",
+   "fix": "Keep the ban for generation, but do not use it as an AI detector; it mostly measures marketing fatigue, not machine authorship.",
+   "verdict": "inverse (more common on real sites - do not lint)",
+   "realShare": 0.44,
+   "aiShare": 0,
+   "examples": []
+  }
+ ],
+ "patterns": [
+  {
+   "id": "hero-category-plus-audience",
+   "description": "Hero states what the product is in plain category words plus who it is for. No metaphor, often no verb, no full stop.",
+   "niches": [
+    "saas",
+    "developer-tool",
+    "fintech",
+    "edtech",
+    "ai-product"
+   ],
+   "seenOn": [
+    "Resend",
+    "Linear",
+    "Wise",
+    "Brilliant"
+   ],
+   "template": "{The/Your} {category noun people search for} for {specific audience or situation}",
+   "avoids": "metaphor heroes and fragment stacks ('Save the change. Keep the plan.')"
+  },
+  {
+   "id": "hero-tiny-concrete-goal",
+   "description": "Hero names a small, concrete first outcome with numbers instead of an abstract promise.",
+   "niches": [
+    "saas",
+    "fintech",
+    "fitness-gym"
+   ],
+   "seenOn": [
+    "Gumroad",
+    "Monzo",
+    "Barry's"
+   ],
+   "template": "{Verb} {first concrete result} {in/for/with number+unit}",
+   "avoids": ""
+  },
+  {
+   "id": "section-head-plain-label",
+   "description": "Utility and feature sections use the label a visitor scans for - the feature's real name or a plain noun - without a full stop.",
+   "niches": [
+    "developer-tool",
+    "coffee-cafe",
+    "restaurant",
+    "fashion-ecommerce",
+    "furniture-home"
+   ],
+   "seenOn": [
+    "Resend",
+    "Counter Culture Coffee",
+    "Monmouth Coffee",
+    "Linear",
+    "Parachute"
+   ],
+   "template": "{Feature or section name as the customer says it}",
+   "avoids": "insider asides as heads ('Before you pack', 'Two ways in')"
+  },
+  {
+   "id": "section-head-full-sentence",
+   "description": "Brand/argument sections use a complete sentence of 6-11 words that makes one checkable claim. 39% of real heads are full sentences; real section-head median is 4 words vs 2 in the AI sample.",
+   "niches": [
+    "saas",
+    "fintech",
+    "health-clinic",
+    "nonprofit",
+    "edtech",
+    "furniture-home"
+   ],
+   "seenOn": [
+    "Parsley Health",
+    "Basecamp",
+    "GiveDirectly",
+    "Burrow"
+   ],
+   "template": "{We/Product} {verb} {specific object} {qualifier}.",
+   "avoids": ""
+  },
+  {
+   "id": "stat-headline-with-unit-and-time",
+   "description": "A number used as a headline always carries its unit and a time frame or scope.",
+   "niches": [
+    "developer-tool",
+    "fintech",
+    "nonprofit",
+    "fashion-ecommerce",
+    "health-clinic"
+   ],
+   "seenOn": [
+    "Stripe",
+    "PostHog",
+    "Mercury",
+    "GiveDirectly",
+    "Kotn",
+    "Parsley Health"
+   ],
+   "template": "{exact number}{unit} {past-tense verb} {time frame or scope}",
+   "avoids": ""
+  },
+  {
+   "id": "benefit-verb-object-number",
+   "description": "Feature heads as verb + object + one number with its unit.",
+   "niches": [
+    "fintech",
+    "saas"
+   ],
+   "seenOn": [
+    "Mercury",
+    "Mercury",
+    "Monzo",
+    "Wise"
+   ],
+   "template": "{Verb} {object} {in/at/up to} {number}{unit}",
+   "avoids": ""
+  },
+  {
+   "id": "cta-names-object-and-amount",
+   "description": "Primary CTA names the thing and, where possible, the amount, frequency or first step.",
+   "niches": [
+    "nonprofit",
+    "restaurant",
+    "fitness-gym",
+    "beauty-skincare",
+    "coffee-cafe",
+    "fintech"
+   ],
+   "seenOn": [
+    "GiveDirectly",
+    "Brightland",
+    "Barry's",
+    "Dishoom",
+    "Stumptown Coffee",
+    "Monzo"
+   ],
+   "template": "{Verb} {the specific thing} {— price | frequency | 'first'}",
+   "avoids": ""
+  },
+  {
+   "id": "cta-self-identify",
+   "description": "Instead of one generic CTA, the visitor picks who they are or their unit (age, role, location) - the copy segments the audience without 'Whether you're A or B'.",
+   "niches": [
+    "edtech",
+    "kids-toys",
+    "hotel-travel",
+    "fintech"
+   ],
+   "seenOn": [
+    "Brilliant",
+    "Lovevery",
+    "AutoCamp",
+    "Wise"
+   ],
+   "template": "I'm a {role} | {age band} | {location, state} | For {audience}",
+   "avoids": ""
+  },
+  {
+   "id": "nav-in-customer-units",
+   "description": "Navigation labels use the customer's own units (ages, materials, cities, product names) rather than abstract sections.",
+   "niches": [
+    "kids-toys",
+    "furniture-home",
+    "hotel-travel",
+    "restaurant"
+   ],
+   "seenOn": [
+    "GRIMM'S",
+    "Parachute",
+    "AutoCamp",
+    "sweetgreen"
+   ],
+   "template": "{unit 1} | {unit 2} | {unit 3}  (age bands, materials, towns, menu sections)",
+   "avoids": ""
+  },
+  {
+   "id": "tasting-notes-not-adjectives",
+   "description": "Product descriptions as 3-4 flavour/material/ingredient nouns, often separated by commas or pipes, with origin named.",
+   "niches": [
+    "coffee-cafe",
+    "restaurant",
+    "beauty-skincare",
+    "fashion-ecommerce"
+   ],
+   "seenOn": [
+    "Workshop Coffee",
+    "Onyx Coffee Lab",
+    "Stumptown Coffee",
+    "sweetgreen"
+   ],
+   "template": "{Origin/farm} — {note}, {note}, {note}",
+   "avoids": ""
+  },
+  {
+   "id": "named-testimonial-with-context",
+   "description": "Testimonials carry a full name plus role and company, or the reviewer's own context (age, skin type, job), and often a number.",
+   "niches": [
+    "saas",
+    "developer-tool",
+    "beauty-skincare",
+    "fintech"
+   ],
+   "seenOn": [
+    "Supabase",
+    "Plausible",
+    "Gumroad",
+    "Tatcha"
+   ],
+   "template": "\"{specific before/after with a number}\" — {Full Name}, {role}, {company or city}",
+   "avoids": ""
+  },
+  {
+   "id": "founder-letter-voice",
+   "description": "Somewhere on the page the company speaks as people: founding year, team size, a thank-you or P.S., a signed letter.",
+   "niches": [
+    "saas",
+    "fashion-ecommerce",
+    "nonprofit"
+   ],
+   "seenOn": [
+    "Basecamp",
+    "Plausible",
+    "Patagonia",
+    "Kotn"
+   ],
+   "template": "{Year}: {what we did}. Today, {count}. — {first name}, {role}",
+   "avoids": ""
+  },
+  {
+   "id": "exact-place-and-hours",
+   "description": "Physical businesses write addresses, neighbourhoods, opening hours and lead times in full sentences or lists.",
+   "niches": [
+    "coffee-cafe",
+    "restaurant",
+    "hotel-travel"
+   ],
+   "seenOn": [
+    "Monmouth Coffee",
+    "Tartine Bakery",
+    "Workshop Coffee",
+    "AutoCamp"
+   ],
+   "template": "{Street}, {neighbourhood}. {Days} {open}–{close}. {one practical rule: card only / walk-in / 7-day notice}",
+   "avoids": ""
+  },
+  {
+   "id": "price-and-terms-on-homepage",
+   "description": "The price and its terms appear on the homepage as plain text, not hidden behind 'See pricing'.",
+   "niches": [
+    "health-clinic",
+    "saas",
+    "fintech",
+    "furniture-home"
+   ],
+   "seenOn": [
+    "Parsley Health",
+    "Mailchimp",
+    "Monzo",
+    "Floyd"
+   ],
+   "template": "{price}/{period} ({condition}) · {what's included in one line}",
+   "avoids": ""
+  },
+  {
+   "id": "measured-comparison-named-rival",
+   "description": "Comparisons give a measured multiple or percent against a named alternative.",
+   "niches": [
+    "saas",
+    "ai-product",
+    "fintech"
+   ],
+   "seenOn": [
+    "Plausible",
+    "Anthropic",
+    "Wise"
+   ],
+   "template": "{number}x {smaller/faster/cheaper} than {named alternative}, {measured how}",
+   "avoids": ""
+  },
+  {
+   "id": "one-joke-then-facts",
+   "description": "Wit appears once, as a single line, and is immediately followed by plain operational facts. The AI sample instead puts a quip in nearly every block.",
+   "niches": [
+    "coffee-cafe",
+    "restaurant",
+    "jewelry",
+    "saas"
+   ],
+   "seenOn": [
+    "Stumptown Coffee",
+    "sweetgreen",
+    "Mejuri",
+    "Ghost"
+   ],
+   "template": "{one-line joke}. {Fact with a number}. {Fact with a place or time}.",
+   "avoids": ""
+  },
+  {
+   "id": "question-head-as-offer",
+   "description": "Question headlines are used only when the next element answers them with an action (demo, quiz, calculator).",
+   "niches": [
+    "saas",
+    "coffee-cafe"
+   ],
+   "seenOn": [
+    "Basecamp",
+    "Counter Culture Coffee",
+    "Basecamp"
+   ],
+   "template": "{Question the visitor would ask}? → [{button that answers it}]",
+   "avoids": ""
+  },
+  {
+   "id": "keep-native-names",
+   "description": "Dish, farm, place and company names stay in their original language or exact form instead of being translated into generic descriptions.",
+   "niches": [
+    "restaurant",
+    "coffee-cafe",
+    "kids-toys"
+   ],
+   "seenOn": [
+    "Dishoom",
+    "Onyx Coffee Lab",
+    "Monmouth Coffee",
+    "GRIMM'S"
+   ],
+   "template": "{Native name} — {2-3 word plain gloss}",
+   "avoids": ""
+  },
+  {
+   "id": "product-name-as-headline",
+   "description": "Section heads are the actual product or release name, sometimes with a version, instead of a benefit slogan.",
+   "niches": [
+    "ai-product",
+    "fintech",
+    "furniture-home",
+    "coffee-cafe"
+   ],
+   "seenOn": [
+    "Anthropic",
+    "Monzo",
+    "Floyd",
+    "Stumptown Coffee"
+   ],
+   "template": "{Product name} {version/variant}",
+   "avoids": ""
+  },
+  {
+   "id": "audience-subheads-for-x",
+   "description": "When a product serves several groups, sub-heads are literal 'For X' labels.",
+   "niches": [
+    "fintech",
+    "developer-tool"
+   ],
+   "seenOn": [
+    "Wise",
+    "Wise",
+    "Stripe",
+    "Mercury"
+   ],
+   "template": "For {audience noun}  |  {Brand} for {audience}",
+   "avoids": ""
+  },
+  {
+   "id": "since-year-history",
+   "description": "Credibility from a dated history line, not adjectives.",
+   "niches": [
+    "furniture-home",
+    "hotel-travel",
+    "fashion-ecommerce",
+    "restaurant"
+   ],
+   "seenOn": [
+    "Floyd",
+    "Intrepid Travel",
+    "Kotn",
+    "Dishoom"
+   ],
+   "template": "Since {year}, {we} {verb} {specific object}.",
+   "avoids": ""
+  },
+  {
+   "id": "caption-as-story",
+   "description": "Image captions carry an exact place, year or person, turning photos into evidence.",
+   "niches": [
+    "restaurant",
+    "nonprofit",
+    "fashion-ecommerce"
+   ],
+   "seenOn": [
+    "Dishoom",
+    "GiveDirectly",
+    "Kotn"
+   ],
+   "template": "{ABOVE/LEFT}: {who/what}, {place}, {year}",
+   "avoids": ""
+  },
+  {
+   "id": "let-sentences-run-long",
+   "description": "Real body copy keeps about one sentence in nine at 20+ words (median 11% of sentences) and mixes in 1-6 word lines; the AI sample has about half as many long sentences (6.5%).",
+   "niches": [
+    "general"
+   ],
+   "seenOn": [
+    "Basecamp",
+    "Monmouth Coffee",
+    "AutoCamp"
+   ],
+   "template": "One explanatory sentence of 20-30 words per section that lists the real parts (who, where, how many), then a short follow-up.",
+   "avoids": ""
+  }
+ ]
+}

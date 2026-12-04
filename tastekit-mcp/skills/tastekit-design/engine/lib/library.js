@@ -31,6 +31,8 @@ export function library() {
         layout: readJson("layout/patterns.json", { grids: [], sections: {}, pageRhythms: [] }),
         niches,
         motion: undefined,
+        styles: readJson("styles/styles.json", []),
+        copy: readJson("copy/copy.json", { composite: { tells: [], threshold: 3 }, measured: {}, tells: [], patterns: [] }),
         systems: readJson("webflow/systems.json", { about: "", findings: [], typeSystems: [], labelSystems: [], emphasisDevices: [], colorSystems: [], bannedTreatments: [], antiSlop: [] }),
     };
     const ms = readJson("motion/systems.json", {});

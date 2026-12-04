@@ -1,0 +1,183 @@
+{
+  "id": "aurora-ui",
+  "name": "Aurora UI (mesh / blurred gradient glow)",
+  "aliases": ["aurora", "aurora gradient", "mesh gradient", "gradient blobs", "northern lights background", "glow gradient", "stripe gradient", "ambient gradient"],
+  "summary": "Soft, irregular, heavily blurred colour fields (blobs, ribbons or mesh gradients) that drift behind the content like northern lights, usually 2-4 analogous hues fading into a neutral ground. It sets mood and brand colour without adding UI chrome; the interface on top stays simple (often with glass or plain cards). On dark backgrounds it is usually a faint glow at the top of the page; on light pages it's pastel.",
+  "era": "Named 'Aurora UI — new visual trend for 2021' by HYPE4 (Malewicz), 7 Mar 2021; earlier: Stripe's animated WebGL mesh gradient (2020) and iOS/macOS wallpapers. Status: stable/trending in AI and dev-tool marketing (Clerk, Raycast, Stripe), but the purple-blue 'AI glow' version is now a strong cliché.",
+  "promptKeywords": ["aurora", "aurora gradient", "mesh gradient", "gradient background", "glow", "glowing", "northern lights", "dreamy", "ethereal", "stripe-like gradient", "blurry gradient", "ambient"],
+  "fitsNiches": ["ai-product", "saas", "developer-tool", "fintech", "music-artist", "event-conference", "beauty-skincare", "hotel-travel", "creative-agency"],
+  "avoidNiches": ["law-consulting", "restaurant", "architecture-studio", "real-estate", "kids-toys", "furniture-home"],
+  "fitsVibes": ["futuristic", "dreamy", "calm", "soft", "immersive", "cinematic", "modern", "premium", "techy"],
+  "intensity": {
+    "accent": "One aurora field behind the hero only (top 60-100vh), masked to fade out before the first content section; or a faint radial glow (8-15% alpha) at the top of a dark page.",
+    "full": "Fixed, slowly drifting aurora behind the whole page with sections and cards floating above it on glass or solid neutral surfaces; colour changes subtly per section (primary-led at top, secondary-led lower down)."
+  },
+  "references": [
+    {
+      "name": "Stripe.com",
+      "url": "https://stripe.com/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "brand gradient stops in CSS: --gradient-color #533afd → --stop-color #fb76fa/#ec8fff/#da56ed → --suite-color #ff6118/#fc5/#f44bcc/#ea2261; stat gradients linear-gradient(270deg,#ffd601 …,#ee30fb …,#635bff …); radar ellipse lemon→magenta with filter: blur(50px)",
+        "border": "",
+        "boxShadow": "",
+        "radius": "100% (ellipse orbs)",
+        "other": "Hero mesh itself is rendered in canvas/WebGL; CSS uses blurred radial-gradient orbs inside bento tiles (rotate 25.862deg, aspect-ratio-shaped)."
+      },
+      "notes": "The archetype. Note the hue sequence: blurple (primary) → pink/magenta (bridge) → orange/yellow (warm end) — analogous neighbours, then a warm contrast at the edge."
+    },
+    {
+      "name": "Clerk.com",
+      "url": "https://clerk.com/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "radial-gradient(56.55% 86.7% at 49.83% 100%,#644af614 19.14%,#5de3ff08 56.24%,#5de3ff00 100%); radial-gradient(50% 1439.69%,#644af6 21.07%,#5de3ff4d 100%); top light radial-gradient(55.43% 125.9% at top,#ffffff1a,#fff0 85%); vignette radial-gradient(73.27% 73.27% at 50% 29.11%,#0000 34.32%,var(--color-gray-950))",
+        "border": "",
+        "boxShadow": "",
+        "radius": "",
+        "other": "Dark page gray-950 / #141417; two-hue glow violet #644af6 → cyan #5de3ff"
+      },
+      "notes": "Dark-mode aurora done subtly: glow alphas of only 3-8% (#644af614 = 8%, #5de3ff08 = 3%), plus a vignette back to the page colour. Two hues only."
+    },
+    {
+      "name": "Aceternity UI — Aurora Background component",
+      "url": "https://ui.aceternity.com/components/aurora-background",
+      "source": "component-library",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "--aurora: repeating-linear-gradient(100deg, #3b82f6 10%, #a5b4fc 15%, #93c5fd 20%, #ddd6fe 25%, #60a5fa 30%); layered with --white-gradient (light) or --dark-gradient (dark) repeating-linear-gradient(100deg,#fff 0%,#fff 7%,transparent 10%,transparent 12%,#fff 16%)",
+        "border": "",
+        "boxShadow": "",
+        "radius": "",
+        "other": "opacity-50, blur-[10px], invert (light) / invert-0 (dark), after: mix-blend-difference, background-size 300%/200%, animation aurora 60s linear infinite (background-position 50% 50% → 350% 50%), mask-image radial-gradient(ellipse at 100% 0%, black 10%, transparent 70%); page bg zinc-50 / zinc-900"
+      },
+      "notes": "Source from the shadcn registry JSON. Shows the 'one hue family' approach: five blues/indigos/violets (analogous), 50% opacity, masked to a corner, 60s drift."
+    },
+    {
+      "name": "Raycast",
+      "url": "https://raycast.com/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "blur(2px) on panel",
+        "background": "radial-gradient(85.77% 49.97% at 51% 5.12%,#5056eb1c 0%,#dee2ff14 45.83%,#f1f2ff05 100%),#00000070",
+        "border": "1px solid #ffffff14",
+        "boxShadow": "0 0 40px 20px #ffffff08",
+        "radius": "16px",
+        "other": ""
+      },
+      "notes": "Aurora as a panel-level glow: indigo at 11% fading to near-white 2% — light coming from the top centre."
+    },
+    {
+      "name": "HYPE4 / UX Collective — Aurora UI: new visual trend for 2021",
+      "url": "https://uxdesign.cc/aurora-ui-new-visual-trend-for-2021-c763a7daa7e2",
+      "source": "article",
+      "verified": false,
+      "observedCss": { "backdropFilter": "", "background": "", "border": "", "boxShadow": "", "radius": "", "other": "" },
+      "notes": "From search summary: irregular mostly-oval shapes, blurred and blended into an uneven gradient, then a glass/transparent/opaque overlay. Published 7 Mar 2021."
+    },
+    {
+      "name": "Resend.com",
+      "url": "https://resend.com/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "radial-gradient(42% 8% at 50% 0,#ffffff1a 0%,#fff0 100%),linear-gradient(#111 0%,#00000080 100%); radial-gradient(30% 36% at 0 60%,#ffffff0d 0,#ffffff05 54%,#fff0 100%)",
+        "border": "",
+        "boxShadow": "",
+        "radius": "",
+        "other": "Dot grid radial-gradient(#2b2b2b 1px,#0000 1px)"
+      },
+      "notes": "Achromatic 'aurora': white glows at 2-10% on near-black — proof the effect works without any hue (monochrome brands)."
+    }
+  ],
+  "recipe": {
+    "tokens": {
+      "--aurora-1": "var(--primary-400)",
+      "--aurora-2": "var(--secondary-300)",
+      "--aurora-3": "var(--primary-200)",
+      "--aurora-blur": "80px",
+      "--aurora-opacity": "0.55",
+      "--aurora-ground": "var(--neutral-50)",
+      "--aurora-duration": "40s"
+    },
+    "css": ":root {\n  --aurora-ground: var(--neutral-50);\n  --aurora-1: var(--primary-400);\n  --aurora-2: var(--secondary-300);\n  --aurora-3: var(--primary-200);\n  --aurora-opacity: 0.55;\n  --aurora-blur: 80px;\n  --text: var(--neutral-900);\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --aurora-ground: var(--neutral-950);\n    --aurora-1: var(--primary-600);\n    --aurora-2: var(--secondary-500);\n    --aurora-3: var(--primary-800);\n    --aurora-opacity: 0.35;\n    --text: var(--neutral-50);\n  }\n}\n.aurora { position: relative; isolation: isolate; background: var(--aurora-ground); color: var(--text); overflow: hidden; }\n.aurora::before {\n  content: \"\"; position: absolute; inset: -20%; z-index: -1; pointer-events: none;\n  background:\n    radial-gradient(35% 40% at 20% 25%, var(--aurora-1), transparent 70%),\n    radial-gradient(30% 35% at 75% 20%, var(--aurora-2), transparent 70%),\n    radial-gradient(40% 30% at 55% 70%, var(--aurora-3), transparent 70%);\n  filter: blur(var(--aurora-blur)) saturate(120%);\n  opacity: var(--aurora-opacity);\n  animation: aurora-drift var(--aurora-duration, 40s) ease-in-out infinite alternate;\n  /* fade the glow out before content sections */\n  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 90%);\n  mask-image: linear-gradient(to bottom, black 40%, transparent 90%);\n}\n@keyframes aurora-drift {\n  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }\n  50% { transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.08); }\n  100% { transform: translate3d(-3%, 2%, 0) rotate(-6deg) scale(1.02); }\n}\n@media (prefers-reduced-motion: reduce) { .aurora::before { animation: none; } }\n/* subtle dark-page variant (Clerk/Raycast): single glow at the top, 6-12% alpha */\n.aurora--subtle::before {\n  inset: 0 0 auto 0; height: 70vh; filter: none; animation: none; opacity: 1;\n  background: radial-gradient(60% 80% at 50% 0%, color-mix(in oklch, var(--primary-500) 14%, transparent), color-mix(in oklch, var(--secondary-400) 5%, transparent) 55%, transparent 100%);\n}\n.aurora .card { background: color-mix(in oklch, var(--aurora-ground) 82%, transparent); border: 1px solid color-mix(in oklch, var(--text) 10%, transparent); border-radius: 20px; padding: 28px; }\n.aurora .btn-primary { background: var(--neutral-950); color: var(--neutral-50); border-radius: 999px; padding: 12px 22px; }\n@media (prefers-color-scheme: dark) { .aurora .btn-primary { background: var(--neutral-50); color: var(--neutral-950); } }\n/* optional grain to kill banding */\n.aurora::after { content: \"\"; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.06; background-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\"); }",
+    "rules": [
+      "2-3 colour fields from ANALOGOUS positions (primary + a neighbour hue) — the secondary scale should be within ~60-90° of the primary hue, or used at lower opacity.",
+      "Blobs are large (30-50% of the viewport), irregular, heavily blurred (60-120px) and never sharp-edged.",
+      "Light pages: pastel steps (200-400) at 40-60% opacity over neutral-50. Dark pages: 500-700 steps at 25-40%, or a single 8-15% glow (Clerk uses 3-8%).",
+      "Fade the aurora out (mask) before dense content; never put body text directly over the brightest part.",
+      "Drift slowly (30-60s per cycle; Aceternity uses 60s) or not at all; disable for reduced motion.",
+      "Add 4-8% noise grain to prevent gradient banding on large screens.",
+      "UI on top is calm: neutral solid or glass cards, neutral (black/white) primary button — the aurora already is the colour.",
+      "Avoid the default purple-blue-pink AI palette unless the brand actually owns it; derive blobs from the brand's own primary/secondary."
+    ]
+  },
+  "color": {
+    "light": "Ground neutral-50. Blobs: primary-400 (largest, top-left), secondary-300 (top-right), primary-200 (bottom-centre) at ~55% opacity, blur 80px, masked to the hero. Text neutral-900; cards neutral-50 at 82% with neutral-900/10% border; primary CTA neutral-950 (or primary-700) with neutral-50 text.",
+    "dark": "Ground neutral-950. Either full aurora with primary-600, secondary-500, primary-800 at ~35%, or the subtle top glow: primary-500 at 14% → secondary-400 at 5% → transparent. Text neutral-50, muted neutral-400; CTA neutral-50 with neutral-950 text or primary-400.",
+    "principles": [
+      "Saturation lives only in the background light; foreground UI is near-neutral so the glow reads as atmosphere.",
+      "Analogous hues blend cleanly; complementary hues (e.g. blue + orange) meet as grey/brown mud in the overlap — keep complements apart or let one be tiny (Stripe puts orange only at the far edge).",
+      "In dark mode, less is more: 3-15% alpha glows look premium; 50%+ looks like a screensaver.",
+      "Monochrome aurora (white at 2-10% on black, like Resend) suits neutral brands."
+    ],
+    "hueCount": "2-3 (primary, a neighbour, optional secondary as an accent); 4+ hues tends to look like a stock 'AI' wallpaper.",
+    "avoid": [
+      "Generic violet #7c3aed + pink + cyan blobs unrelated to the brand.",
+      "Complementary blobs overlapping (muddy midpoint).",
+      "Text over the hottest spot of the gradient.",
+      "Hard-edged circles with blur(20px) (looks like 2021 Dribbble)."
+    ]
+  },
+  "typography": [
+    "Clean, airy sans with large display sizes (Geist, Inter Tight, Satoshi, General Sans, Manrope) or an elegant serif for beauty/travel (Instrument Serif, Fraunces).",
+    "Headings in solid neutral, not gradient text — or gradient text only on one word.",
+    "Avoid heavy blackletter or brutal display faces."
+  ],
+  "components": [
+    "GET it: hero background, section backgrounds behind pricing or CTA, behind glass cards, login/onboarding screens, empty states.",
+    "MAY: inside individual bento tiles as an illustration (Stripe).",
+    "MUST NOT: behind long text or data tables, inside buttons, as border gradients on every card."
+  ],
+  "motion": [
+    "Slow drift/rotate (30-60s) with ease-in-out alternate; optional subtle cursor-follow glow on desktop.",
+    "Scroll-linked hue shift between sections is fine if subtle.",
+    "Reduced motion: static gradient."
+  ],
+  "accessibility": [
+    "Check text contrast at the brightest and darkest points of the gradient behind it; add a neutral scrim or card when in doubt.",
+    "Moving backgrounds can trigger vestibular issues — honour prefers-reduced-motion.",
+    "Do not encode meaning in the gradient colours."
+  ],
+  "performance": [
+    "filter: blur() on huge layers is expensive when animated — animate transform only and promote the layer (will-change: transform) or use a pre-blurred image/SVG.",
+    "WebGL mesh gradients (Stripe) are smooth but cost JS and GPU; a static or CSS-only aurora is enough for most sites.",
+    "Avoid fixed-position blurred layers on mobile (repaints on scroll); use absolute within the hero."
+  ],
+  "browserSupport": "Radial gradients, filter: blur and mask-image are supported in all evergreen browsers (mask-image unprefixed in Chrome 120+, use -webkit- for older WebKit). color-mix() in evergreen browsers.",
+  "combinesWith": ["glassmorphism", "liquid-glass", "minimalism", "bento-grid"],
+  "clashesWith": ["neubrutalism", "flat-design", "neumorphism", "skeuomorphism"],
+  "sloppyVersion": [
+    "Violet → fuchsia → cyan blobs on near-black behind a centred 'The AI platform for X' headline with gradient text — the most common AI landing page.",
+    "Three perfectly round blurred circles in corners.",
+    "Aurora under every section so the page has no calm areas.",
+    "Gradient-bordered glowing cards on top of the aurora."
+  ],
+  "sources": [
+    "https://stripe.com/",
+    "https://clerk.com/",
+    "https://ui.aceternity.com/components/aurora-background",
+    "https://ui.aceternity.com/registry/aurora-background.json",
+    "https://raycast.com/",
+    "https://resend.com/",
+    "https://uxdesign.cc/aurora-ui-new-visual-trend-for-2021-c763a7daa7e2",
+    "https://hype4.academy/articles/design/aurora-ui-new-visual-trend-for-2021"
+  ]
+}

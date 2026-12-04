@@ -10,6 +10,9 @@ import { composeDNA, brandHexes, diverseDNAs, paletteSummary } from "./lib/compo
 import { buildPalette, MOODS } from "./lib/color.js";
 import { detectNiche, getNiche, library } from "./lib/library.js";
 import { nichePlaybook, typographyReport, layoutReport, paletteReport } from "./lib/reports.js";
+import { imageryBlock } from "./lib/imagery.js";
+import { copyBlock } from "./lib/copy.js";
+import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
 
 export const VERSION = "0.2.0";
 
@@ -18,8 +21,9 @@ Whenever the user asks you to design or build a UI (page, site, landing page, da
 1. start_design_brief → interview the user (don't invent answers).
 2. recommend_directions → show 2–3 directions, let the user pick.
 3. get_design_spec → build strictly from the spec. It composes a unique "design DNA" for this brand (fonts, colour, section patterns) from a researched library of 26 niches, 100+ free fonts and 130+ layout patterns.
-4. audit_ui → fix every error/warning, then show the result.
-Focused tools when you only need one layer: get_niche_playbook, get_typography, get_color_palette, get_layout_patterns.
+4. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself before showing it. A clean lint is not proof of good design.
+Focused tools when you only need one layer: get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
+Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.
 Skip the interview only if the user explicitly says so; then still use a direction and the audit.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -65,8 +69,19 @@ export function createServer(): McpServer {
         const pal = d.defaultTheme === "dark" ? dna.color.dark : dna.color.light;
         return `### ${label}: ${r.name} (\`${r.id}\`${variant ? `, variant ${variant}` : ""})\n${r.tagline}\n- Why: ${r.why.join("; ") || "general fit"}\n- Fonts (chosen for this brand): ${fonts}\n- Colour mood: ${dna.color.mood.name} — ${paletteSummary(pal)}\n- Hero: ${dna.layout.sections.find((s) => s.slot === "hero")?.pattern.name ?? "—"}\n- Motion: ${d.motion.personality}\n- Feels like: ${d.reference}`;
       };
+      const req = styleRequest(brief);
+      const sug = suggestStyles(brief, detectNiche([brief.product, brief.audience, brief.pageType].filter(Boolean).join(" "))?.id);
+      const styleLine = req.picked
+        ? `## Visual style\nThe user asked for **${req.picked.style.name}** (${req.picked.intensity}). get_design_spec includes its recipe.`
+        : req.none
+          ? `## Visual style\nNone (the user said so).`
+          : `## Optional visual style\n${[
+              ...(sug.noneFirst || !sug.options.length ? ["**None** — this brand reads best without an effect (recommended)"] : []),
+              ...sug.options.map((o) => `**${o.style.name}** (\`${o.style.id}\`) — ${o.why.join("; ")}`),
+              ...(!sug.noneFirst && sug.options.length ? ["**None**"] : []),
+            ].map((x) => `- ${x}`).join("\n")}\nMention these as optional. If the user picks one, pass it as \`style\` to get_design_spec.`;
       return text(
-        `# Recommended directions\n\n${picks.map((p, i) => fmt(p, i === 0 ? "Best match" : `Option ${i + 1}`)).join("\n\n")}\n\n${fmt(wildcard, "Wildcard")}\n\nPresent these to the user (name, one line, why) and ask which one to build. They can also mix (e.g. "option 1 but darker"). Then call get_design_spec with the brief + chosen directionId (and its variant, if one is shown, so the spec matches what the user saw). Full list: list_directions.`,
+        `# Recommended directions\n\n${picks.map((p, i) => fmt(p, i === 0 ? "Best match" : `Option ${i + 1}`)).join("\n\n")}\n\n${fmt(wildcard, "Wildcard")}\n\nPresent these to the user (name, one line, why) and ask which one to build. They can also mix (e.g. "option 1 but darker"). Then call get_design_spec with the brief + chosen directionId (and its variant, if one is shown, so the spec matches what the user saw). Full list: list_directions.\n\n${styleLine}`,
       );
     },
   );
@@ -148,11 +163,76 @@ export function createServer(): McpServer {
   );
 
   server.registerTool(
+    "get_copy_guide",
+    {
+      title: "Get copy guide",
+      description:
+        "How to write the page copy so it doesn't read as AI, measured on 43 real homepages vs generated pages: AI copy gives itself away by its SHAPE (2-word section heads, stacked fragments like 'Name it.', mirrored pairs, ', not X', 'for people who…', friendly-aside heads like 'Before you order'), not its buzzwords. Returns the voice, shape rules, real-site patterns with templates for this niche, and the tells to avoid. get_design_spec already includes it.",
+      inputSchema: { product: z.string(), vibe: z.string(), content: z.string().optional(), directionId: z.string().optional(), variant: z.number().int().min(0).optional() },
+    },
+    async ({ product, vibe, content, directionId, variant }) => {
+      const brief = BriefSchema.parse({ product, vibe, content });
+      const dna = composeDNA(brief, directionId ? getDirection(directionId) : undefined, variant ?? 0);
+      return text(copyBlock(dna.copy, { niche: dna.niche, headlineRule: dna.typography?.system?.type.headlineCopy, content }));
+    },
+  );
+
+  server.registerTool(
+    "get_imagery",
+    {
+      title: "Get imagery plan",
+      description:
+        "Image plan for a brand, from 46 measured homepages: an image budget (more is not better), which sections get photos and which deliberately don't, what each photo shows with a search query, ONE treatment and ONE frame (CSS in brand shades), how to hot-link free photos without API keys (Unsplash/Pexels/Openverse URL formats), a data-replace convention so users can swap photos later, and the brand's graphic-language motifs + branded placeholder for missing photos. get_design_spec already includes it; call this to work on imagery alone.",
+      inputSchema: {
+        product: z.string(),
+        vibe: z.string(),
+        motion: z.string().optional(),
+        style: z.string().optional(),
+        directionId: z.string().optional(),
+        variant: z.number().int().min(0).optional(),
+      },
+    },
+    async ({ product, vibe, motion, style, directionId, variant }) => {
+      const brief = BriefSchema.parse({ product, vibe, motion, style });
+      const dna = composeDNA(brief, directionId ? getDirection(directionId) : undefined, variant ?? 0);
+      return text(imageryBlock(dna.imagery));
+    },
+  );
+
+  server.registerTool(
+    "get_visual_style",
+    {
+      title: "Get visual style",
+      description:
+        "Optional visual styles: glassmorphism, liquid glass, aurora, minimalism, neumorphism, claymorphism, neubrutalism, bento grid, skeuomorphism, flat, Material 3. Researched from real sites; recipes use the primary/secondary/neutral shade variables. No args: list them. `id`: the full recipe, colour usage, components, accessibility and the slop version to avoid. `product` + `vibe`: suggest 0–2 that fit (none is often right). Apply a style only when the user wants it.",
+      inputSchema: {
+        id: z.string().optional().describe("Style id or name, e.g. 'glassmorphism', 'bento', 'neo-brutalism'"),
+        product: z.string().optional(),
+        vibe: z.string().optional(),
+      },
+    },
+    async ({ id, product, vibe }) => {
+      if (id) {
+        const s = getStyle(id);
+        if (!s) return { ...text(`No style matched "${id}".\n\n${styleCatalog()}`), isError: true };
+        return text(styleDoc(s));
+      }
+      if (product || vibe) {
+        const b = { product: product ?? "", vibe: vibe ?? "" };
+        const sug = suggestStyles(b, detectNiche(product ?? "")?.id);
+        const opts = sug.options.map((o) => `- **${o.style.name}** (\`${o.style.id}\`) — ${o.why.join("; ")}`);
+        return text(`# Style suggestions\n${sug.noneFirst || !opts.length ? "- **None** (recommended: this brand reads best without an effect)\n" : ""}${opts.join("\n")}${!sug.noneFirst && opts.length ? "\n- **None**" : ""}\n\nAsk the user; apply one only if they want it.`);
+      }
+      return text(styleCatalog());
+    },
+  );
+
+  server.registerTool(
     "get_color_palette",
     {
       title: "Get colour palette",
       description:
-        "Build a light + dark colour palette (CSS tokens, all text pairs WCAG-checked) from a brand colour or a mood. Neutrals are tinted to the accent so it doesn't look like a template. Call with no args to list the 22 colour moods.",
+        "Build a primary + secondary + neutral shade system (50–950 per scale, derived from one source variable each, so changing --primary re-themes everything) plus light/dark semantic tokens, all text pairs WCAG-checked, from a brand colour or a mood. Neutrals are tinted to the accent so it doesn't look like a template. Call with no args to list the 22 colour moods.",
       inputSchema: {
         product: z.string().optional(),
         vibe: z.string().optional(),
@@ -208,7 +288,7 @@ export function createServer(): McpServer {
     {
       title: "Get motion recipes",
       description:
-        "Get copy-paste animation recipes (vanilla CSS/JS, reduced-motion safe). Call with no ids to list all, or with ids for the code.",
+        "Get copy-paste animation recipes (vanilla CSS/JS, reduced-motion safe), including the signature scroll moments (horizontal-rail, pinned-image-sequence, zoom-through-hero, stacked-sticky-sections). Call with no ids to list all, or with ids for the code.",
       inputSchema: { ids: z.array(z.string()).optional().describe("Recipe ids, e.g. ['line-reveal-headline','marquee']") },
     },
     async ({ ids }) => {
@@ -220,9 +300,9 @@ export function createServer(): McpServer {
   server.registerTool(
     "audit_ui",
     {
-      title: "Audit UI for AI slop",
+      title: "Lint UI for AI slop",
       description:
-        "Run on the UI code you just wrote (HTML/JSX/CSS/Vue/Svelte). Detects AI-slop patterns (purple gradients, generic fonts, template layouts, buzzword copy, emoji icons), missing reduced-motion and basic a11y issues. Fix everything it reports before showing the user.",
+        "Run on the UI code you just wrote (HTML/JSX/CSS/Vue/Svelte). Detects AI-slop patterns (purple gradients, generic fonts, template layouts, buzzword copy, emoji icons), missing reduced-motion and basic a11y issues. It is a lint for known patterns, not a quality score: fix every error and warning, but a clean result does not mean the page looks designed.",
       inputSchema: {
         code: z.string().describe("The full UI code (concatenate files if several)"),
         directionId: z.string().optional().describe("The direction used, to check tokens were applied"),

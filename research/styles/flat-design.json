@@ -1,0 +1,245 @@
+{
+  "id": "flat-design",
+  "name": "Flat design (and Flat 2.0)",
+  "aliases": [
+    "flat",
+    "flat UI",
+    "flat 2.0",
+    "semi-flat",
+    "almost flat",
+    "metro style",
+    "solid colour UI"
+  ],
+  "summary": "Solid colour fills, no gradients, no textures, no blur; shapes are simple and edges crisp. Pure flat (Metro, 2011-13) lost clickability signifiers, so the durable version is Flat 2.0: still solid colours, but with one functional depth cue — a solid bottom 'lip' on buttons (Duolingo, GOV.UK) or a subtle shadow — plus very clear focus states. Colour is used as large bold fields and as a semantic system (action, success, error).",
+  "era": "Microsoft Metro / Windows 8 (2011-12), iOS 7 (2013), Google flat illustration era; NN/g critique 'Flat Design: Its Origins, Its Problems, and Why Flat 2.0 Is Better for Users' (Kate Moran, 2015). Status: stable; Flat 2.0 underpins most government/education/product design systems (GOV.UK, Duolingo). Pure flat with no signifiers is dated.",
+  "promptKeywords": [
+    "flat",
+    "flat design",
+    "flat ui",
+    "solid colours",
+    "simple shapes",
+    "no shadows",
+    "duolingo style",
+    "illustrated flat",
+    "government style",
+    "metro",
+    "accessible simple"
+  ],
+  "fitsNiches": [
+    "edtech",
+    "nonprofit",
+    "kids-toys",
+    "saas",
+    "health-clinic",
+    "fitness-gym",
+    "event-conference",
+    "fintech",
+    "coffee-cafe",
+    "restaurant"
+  ],
+  "avoidNiches": [
+    "jewelry",
+    "fashion-ecommerce",
+    "hotel-travel",
+    "wedding",
+    "beauty-skincare"
+  ],
+  "fitsVibes": [
+    "friendly",
+    "clear",
+    "approachable",
+    "playful",
+    "trustworthy",
+    "readable",
+    "bold",
+    "energetic",
+    "clean"
+  ],
+  "intensity": {
+    "accent": "Flat colour blocks for one section (e.g. a solid primary-600 CTA band) and Flat 2.0 buttons; rest of the site follows another style.",
+    "full": "Entire UI in solid fills: neutral-50 page, solid colour section bands, flat illustrations, buttons with a solid 2-4px bottom lip in a darker step, 2px borders on secondary controls, high-visibility focus (yellow GOV.UK-style or thick primary ring)."
+  },
+  "references": [
+    {
+      "name": "GOV.UK (GOV.UK Frontend)",
+      "url": "https://www.gov.uk/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "button #0f7a52 (green) with white text; --govuk-brand-colour #1d70b8; --govuk-template-background-colour #f4f8fb; --govuk-body-background-colour #ffffff; --govuk-surface-background-colour #f4f8fb",
+        "border": "button border: 2px solid rgba(0,0,0,0); --govuk-border-colour #cecece; --govuk-input-border-colour #0b0c0c; --govuk-surface-border-colour #8eb8dc",
+        "boxShadow": "button: 0 2px 0 #083d29 (solid lip, darker green, zero blur)",
+        "radius": "0",
+        "other": "Focus: background #ffdd00 + box-shadow 0 -2px #ffdd00, 0 4px #0b0c0c, outline 3px solid transparent; text #0b0c0c; secondary text #484949; link #1a65a6, hover #0f385c, visited #54319f; error #ca3535; success #0f7a52; font 'GDS Transport', 19px buttons"
+      },
+      "notes": "Gold standard Flat 2.0: zero radius, solid fills, a 2px solid darker lip as the only depth cue, and an unmistakable yellow focus state that is independent of the brand colour."
+    },
+    {
+      "name": "Duolingo design site / brand",
+      "url": "https://design.duolingo.com/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "button #fff; brand colours present in CSS: #58CC02 (green), #1CB0F6 (blue), #CE82FF (purple), greys #E5E5E5, #AFAFAF, #4B4B4B",
+        "border": "2px solid #e5e5e5; hover 2px solid #cecece; dividers border-bottom 2px solid #e5e5e5",
+        "boxShadow": "0px 2px 0px 0px #e8e8e8 (rest); hover 0px 2px 0px 0px #cecece; active box-shadow none (button sinks)",
+        "radius": "0.75em",
+        "other": "Button text #1cb0f6"
+      },
+      "notes": "Friendly Flat 2.0: thick 2px borders, solid bottom lip that disappears on press, rounded corners, bright saturated brand set on white."
+    },
+    {
+      "name": "NHS.UK (NHS design system)",
+      "url": "https://www.nhs.uk/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "page #f0f4f5; button #007f3b (green); card #fff; text #212b32",
+        "border": "button 2px solid rgba(0,0,0,0); card 1px solid #d8dde0",
+        "boxShadow": "button 0 4px 0 #00401e (solid darker lip); focus 0 4px 0 0 #212b32",
+        "radius": ".25rem button; cards square",
+        "other": "Focus: background #ffeb3b, text #212b32, outline 4px transparent; links box-shadow 0 -2px #ffeb3b, 0 4px #212b32"
+      },
+      "notes": "Same Flat 2.0 grammar as GOV.UK: solid button with a 4px lip in the 50%-darker step of the same green, yellow brand-independent focus, cool tinted grey page (#f0f4f5)."
+    },
+    {
+      "name": "NN/g — Flat Design: Its Origins, Its Problems, and Why Flat 2.0 Is Better (Kate Moran, 27 Sep 2015)",
+      "url": "https://www.nngroup.com/articles/flat-design/",
+      "source": "article",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "",
+        "border": "",
+        "boxShadow": "",
+        "radius": "",
+        "other": ""
+      },
+      "notes": "Flat = 'absence of glossy or three-dimensional visual effects'; popularised by Microsoft Metro/Windows 8; main problem is lost clickability signifiers, which slowly reduces efficiency. Recommends Flat 2.0: mostly flat with subtle shadows/highlights/layers; avoid decorative long shadows; keep clickable elements recognisable."
+    },
+    {
+      "name": "Duolingo.com (app marketing site)",
+      "url": "https://www.duolingo.com/",
+      "source": "live",
+      "verified": false,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "",
+        "border": "",
+        "boxShadow": "",
+        "radius": "",
+        "other": "Landing CSS contained no extractable tokens (JS-rendered)"
+      },
+      "notes": "Widely recognised flat-illustration brand; values taken from design.duolingo.com instead."
+    },
+    {
+      "name": "Microsoft Metro / Windows 8 (historic)",
+      "url": "https://www.nngroup.com/articles/flat-design/",
+      "source": "article",
+      "verified": false,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "",
+        "border": "",
+        "boxShadow": "",
+        "radius": "",
+        "other": ""
+      },
+      "notes": "Historic origin of the style ('authentically digital') per NN/g."
+    }
+  ],
+  "recipe": {
+    "tokens": {
+      "--flat-page": "var(--neutral-50)",
+      "--flat-action": "var(--primary-600)",
+      "--flat-action-lip": "var(--primary-800)",
+      "--flat-border": "var(--neutral-200)",
+      "--flat-border-strong": "var(--neutral-900)",
+      "--flat-focus": "var(--secondary-300)",
+      "--flat-radius": "0 | 0.75em"
+    },
+    "css": ":root {\n  --flat-page: var(--neutral-50);\n  --flat-surface: white;\n  --flat-text: var(--neutral-900);\n  --flat-muted: var(--neutral-600);\n  --flat-border: var(--neutral-200);\n  --flat-action: var(--primary-600);\n  --flat-action-hover: var(--primary-700);\n  --flat-action-lip: var(--primary-800);\n  --flat-focus-bg: #ffdd00;\n  --flat-focus-ink: var(--neutral-950);\n  --flat-radius: 12px;\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --flat-page: var(--neutral-950);\n    --flat-surface: var(--neutral-900);\n    --flat-text: var(--neutral-50);\n    --flat-muted: var(--neutral-400);\n    --flat-border: var(--neutral-700);\n    --flat-action: var(--primary-400);\n    --flat-action-hover: var(--primary-300);\n    --flat-action-lip: var(--primary-700);\n  }\n}\nbody { background: var(--flat-page); color: var(--flat-text); }\n.flat-band { background: var(--primary-600); color: var(--neutral-50); }\n.flat-band--alt { background: var(--secondary-200); color: var(--secondary-950); }\n.flat-card { background: var(--flat-surface); border: 2px solid var(--flat-border); border-radius: var(--flat-radius); padding: 24px; }\n.btn {\n  display: inline-block; font-weight: 700; padding: 12px 22px;\n  border: 2px solid transparent; border-radius: var(--flat-radius);\n  background: var(--flat-action); color: var(--neutral-50);\n  box-shadow: 0 4px 0 var(--flat-action-lip);\n  transform: translateY(0); transition: transform 60ms, box-shadow 60ms;\n}\n@media (prefers-color-scheme: dark) { .btn { color: var(--neutral-950); } }\n.btn:hover { background: var(--flat-action-hover); }\n.btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--flat-action-lip); }\n.btn--secondary { background: var(--flat-surface); color: var(--flat-action); border-color: var(--flat-border); box-shadow: 0 4px 0 var(--flat-border); }\n.input { border: 2px solid var(--neutral-900); border-radius: 0; padding: 10px 12px; background: var(--flat-surface); color: var(--flat-text); }\n@media (prefers-color-scheme: dark) { .input { border-color: var(--neutral-300); } }\n/* GOV.UK-style focus: brand-independent, unmistakable */\na:focus-visible, .btn:focus-visible, .input:focus-visible {\n  outline: 3px solid transparent;\n  background: var(--flat-focus-bg); color: var(--flat-focus-ink);\n  box-shadow: 0 -2px var(--flat-focus-bg), 0 4px var(--flat-focus-ink);\n}\n.input:focus-visible { background: var(--flat-surface); color: var(--flat-text); box-shadow: inset 0 0 0 2px var(--flat-focus-ink); outline: 3px solid var(--flat-focus-bg); }\na { color: var(--primary-700); text-decoration: underline; }\n@media (prefers-color-scheme: dark) { a { color: var(--primary-300); } }\n.status-success { background: color-mix(in oklch, var(--secondary-500) 15%, var(--flat-surface)); color: var(--secondary-900); }",
+    "rules": [
+      "No gradients, no blur, no soft shadows. The ONLY depth allowed is a solid zero-blur 'lip' under buttons (2px GOV.UK, 2-4px Duolingo) in a darker step of the same hue, removed on press.",
+      "Borders are 2px solid (Duolingo, GOV.UK inputs) — thicker than minimal hairlines, thinner than brutalist ink.",
+      "Pick radius 0 (institutional, GOV.UK) or ~0.75em (friendly, Duolingo) and apply everywhere.",
+      "Colour as big solid bands per section; alternate neutral-50 / primary-600 / secondary-100 bands to structure the page.",
+      "Buttons must look clickable: filled, bold label, lip; links underlined.",
+      "Focus state is high-visibility and brand-independent (yellow #ffdd00 + dark underline pattern) — flat UIs have nothing else to show focus.",
+      "Semantic colours (success, error) are fixed and separate from brand colours where possible.",
+      "Flat illustrations with the same 2-4 brand colours, no gradients, consistent stroke or no stroke."
+    ]
+  },
+  "color": {
+    "light": "Page neutral-50 or white; surfaces white with neutral-200 2px borders; text neutral-900, secondary text neutral-600. Primary action primary-600 with neutral-50 label and primary-800 lip. Section bands: primary-600 (white text), secondary-200 (secondary-950 text). Links primary-700 underlined. Focus yellow #ffdd00 + neutral-950 underline.",
+    "dark": "Page neutral-950, surfaces neutral-900, borders neutral-700, text neutral-50. Action primary-400 with neutral-950 label and primary-700 lip. Bands primary-800 (neutral-50 text) / secondary-900 (secondary-100 text). Links primary-300. Keep the yellow focus.",
+    "principles": [
+      "Saturation lives in big flat fields and the action colour; flat design tolerates high saturation because there are no effects competing.",
+      "Each hue has one job: primary = action/brand, secondary = highlight/success or illustration accent, neutrals = structure.",
+      "Use the scale for states, not opacity: hover = +100 step, lip = +200 step.",
+      "Illustrations reuse exactly the UI palette (primary 400-700, secondary 200-500, neutral)."
+    ],
+    "hueCount": "2-4: primary + secondary + 1-2 illustration/semantic hues (Duolingo uses green, blue, purple, red, yellow but each with a strict role).",
+    "avoid": [
+      "Flat colour with no signifiers (buttons indistinguishable from labels).",
+      "Long shadows (the 2014 trend NN/g calls decorative).",
+      "Gradients 'just a little' — breaks the style.",
+      "Pastel-on-white low-contrast fills for buttons."
+    ]
+  },
+  "typography": [
+    "Clear, sturdy sans with good legibility: GOV.UK uses GDS Transport (proprietary; free look-alikes: Public Sans, Inter, Arimo); friendly flat: Nunito, DIN Round-like (free: Varela Round, Baloo 2, Lexend), Feather Bold-like heavy rounded for Duolingo-style headings (free: Nunito Black, Fredoka).",
+    "Bold weights for buttons and headings; 16-19px body (GOV.UK buttons at 19px).",
+    "Sentence case labels."
+  ],
+  "components": [
+    "GET it: everything — buttons (with lip), cards (2px border), inputs, tabs, progress bars, badges, illustrations, section bands.",
+    "Signature: chunky progress bars, pill badges, solid icon tiles.",
+    "MUST NOT: glass overlays, blurred backgrounds, skeuomorphic textures."
+  ],
+  "motion": [
+    "Snappy: 60-150ms press (button sinks into its lip), 200ms colour transitions.",
+    "Playful flat brands: bouncy illustration micro-animations (Lottie) on success.",
+    "No parallax or blur transitions."
+  ],
+  "accessibility": [
+    "NN/g: flat UIs remove signifiers — compensate with filled buttons, lips, underlined links, action-verb labels.",
+    "Brand-independent, high-contrast focus (GOV.UK pattern) — WCAG 2.4.7/2.4.11.",
+    "Check text on every solid band (white on primary-600 must be ≥4.5:1; otherwise use primary-700).",
+    "Don't rely on colour alone for status (add icons/text)."
+  ],
+  "performance": [
+    "Lightest style to render; SVG flat illustrations are tiny."
+  ],
+  "browserSupport": "Universal.",
+  "combinesWith": [
+    "minimalism",
+    "bento-grid",
+    "material-design",
+    "neubrutalism",
+    "claymorphism"
+  ],
+  "clashesWith": [
+    "glassmorphism",
+    "liquid-glass",
+    "aurora-ui",
+    "neumorphism",
+    "skeuomorphism"
+  ],
+  "sloppyVersion": [
+    "2013 flat: turquoise/alizarin/'flat UI colors' palette, long shadows on icons, no button affordance.",
+    "Generic corporate flat illustrations of people with purple skin and oversized limbs.",
+    "Faint 1px grey borders and grey buttons — flat AND low-contrast.",
+    "Brand-coloured focus ring that's invisible on brand-coloured bands."
+  ],
+  "sources": [
+    "https://www.gov.uk/",
+    "https://www.nhs.uk/",
+    "https://design.duolingo.com/",
+    "https://www.duolingo.com/",
+    "https://www.nngroup.com/articles/flat-design/"
+  ]
+}

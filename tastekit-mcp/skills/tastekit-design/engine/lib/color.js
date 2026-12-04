@@ -104,66 +104,204 @@ export const MOODS = [
     { id: "rust-denim", name: "Rust & denim", neutralHue: 70, neutralChroma: 0.012, accent: { l: 0.55, c: 0.13, h: 45 }, highlightShift: 200, paperL: 0.955, inkL: 0.17, strategy: "two-tone", personality: ["rugged", "streetwear", "vintage", "casual"], bestFor: ["fashion-ecommerce", "furniture-home", "coffee-cafe"] },
     { id: "cream-cocoa-pop", name: "Cream, cocoa & pop", neutralHue: 70, neutralChroma: 0.03, accent: { l: 0.62, c: 0.19, h: 30 }, highlightShift: -170, paperL: 0.95, inkL: 0.18, strategy: "colour-block", personality: ["playful", "warm", "gen-z", "goofy", "coffee"], bestFor: ["coffee-cafe", "kids-toys", "restaurant"] },
 ];
-function neutral(l, mood, chromaScale = 1) {
-    return oklchToHex({ l, c: mood.neutralChroma * chromaScale, h: mood.neutralHue });
+// ---------- shade scales ----------
+// Two brand scales (primary, secondary) and a tinted neutral scale, 11 steps each.
+// Each scale follows ONE source variable (--primary, --secondary, --neutral-tint), so a user
+// who changes one brand colour re-themes every shade. The hex values are a fallback; browsers
+// with relative colour syntax derive the steps live from the source.
+export const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+const BRAND_L = { 50: 0.975, 100: 0.95, 200: 0.9, 300: 0.83, 400: 0.74, 500: 0.65, 600: 0.56, 700: 0.47, 800: 0.39, 900: 0.31, 950: 0.22 };
+const BRAND_C = { 50: 0.12, 100: 0.22, 200: 0.42, 300: 0.66, 400: 0.88, 500: 1, 600: 1, 700: 0.92, 800: 0.8, 900: 0.68, 950: 0.55 };
+const NEUTRAL_L = { 50: 0.985, 100: 0.962, 200: 0.895, 300: 0.83, 400: 0.71, 500: 0.58, 600: 0.48, 700: 0.39, 800: 0.29, 900: 0.205, 950: 0.15 };
+const NEUTRAL_C = { 50: 0.4, 100: 0.65, 200: 0.8, 300: 0.9, 400: 1, 500: 1.1, 600: 1.2, 700: 1.2, 800: 1.1, 900: 0.9, 950: 0.75 };
+const varName = (k) => k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
+/** Largest chroma that stays inside sRGB at this lightness + hue (so CSS and the fallback agree). */
+function maxChroma(l, h) {
+    let lo = 0, hi = 0.4;
+    for (let i = 0; i < 24; i++) {
+        const mid = (lo + hi) / 2;
+        const rgb = oklchToRgbRaw({ l, c: mid, h });
+        if (rgb.every((v) => v >= 0 && v <= 1))
+            lo = mid;
+        else
+            hi = mid;
+    }
+    return Math.floor(lo * 1000) / 1000;
+}
+function brandScale(name, hex) {
+    const o = rgbToOklch(hexToRgb(hex));
+    const anchor = STEPS.reduce((b, s) => (Math.abs(BRAND_L[s] - o.l) < Math.abs(BRAND_L[b] - o.l) ? s : b), 500);
+    const steps = {};
+    const derived = {};
+    for (const s of STEPS) {
+        if (s === anchor) {
+            steps[s] = hex.toUpperCase();
+            derived[s] = `var(--${name})`;
+        }
+        else {
+            const cap = maxChroma(BRAND_L[s], o.h);
+            steps[s] = oklchToHex({ l: BRAND_L[s], c: Math.min(o.c * BRAND_C[s], cap), h: o.h });
+            derived[s] = `oklch(from var(--${name}) ${BRAND_L[s]} min(calc(c * ${BRAND_C[s]}), ${cap}) h)`;
+        }
+    }
+    return { name, source: hex.toUpperCase(), anchor, steps, derived };
+}
+function neutralScale(hue, chroma, source) {
+    const steps = {};
+    const derived = {};
+    for (const s of STEPS) {
+        const c = +(chroma * NEUTRAL_C[s]).toFixed(4);
+        steps[s] = oklchToHex({ l: NEUTRAL_L[s], c, h: hue });
+        derived[s] = `oklch(from var(--neutral-tint) ${NEUTRAL_L[s]} ${c} h)`;
+    }
+    return { name: "neutral", source, anchor: null, steps, derived };
+}
+/** Resolve a role reference ("primary-600" or "#FFFFFF") to hex. */
+export function resolveRef(scales, ref) {
+    const m = ref.match(/^(primary|secondary|neutral)-(\d+)$/);
+    return m ? scales[m[1]].steps[Number(m[2])] : ref;
+}
+const refVar = (ref) => (/^(primary|secondary|neutral)-\d+$/.test(ref) ? `var(--${ref})` : ref);
+/** First step (in the given order) whose colour reaches `target` contrast on `bg`. */
+function firstStep(scale, order, bg, target) {
+    return order.find((s) => contrast(scale.steps[s], bg) >= target);
+}
+const darkerFrom = (a) => STEPS.slice(STEPS.indexOf(a));
+const lighterFrom = (a) => STEPS.slice(0, STEPS.indexOf(a) + 1).reverse();
+/** Resolve role references into a hex palette. */
+export function resolveRoles(scales, roles) {
+    const out = {};
+    for (const [k, v] of Object.entries(roles))
+        if (v)
+            out[k] = resolveRef(scales, v);
+    return out;
 }
 /**
- * Build a full light + dark palette. `brandHexes[0]` (if any) becomes the accent,
- * `brandHexes[1]` the highlight. Neutrals are tinted toward the accent so the
- * page feels of one piece (pure #FFF/#000 greys read as template).
+ * Build a full light + dark palette on top of three shade scales. `brandHexes[0]` (if any) is
+ * --primary, `brandHexes[1]` --secondary. Neutrals are tinted toward the brand hue so the page
+ * feels of one piece (pure #FFF/#000 greys read as template). Every text pair reaches WCAG AA.
  */
 export function buildPalette(mood, brandHexes = []) {
     const notes = [];
     let accent = mood.accent;
     let m = mood;
+    const tintFromBrand = !!brandHexes[0] && rgbToOklch(hexToRgb(brandHexes[0])).c > 0.02;
     if (brandHexes[0]) {
         accent = rgbToOklch(hexToRgb(brandHexes[0]));
-        // tint neutrals toward the brand hue, gently
-        m = { ...mood, neutralHue: accent.c > 0.02 ? accent.h : mood.neutralHue };
-        notes.push(`Accent taken from your brand colour ${brandHexes[0].toUpperCase()}; neutrals tinted toward its hue.`);
+        m = { ...mood, neutralHue: tintFromBrand ? accent.h : mood.neutralHue };
+        notes.push(`--primary is your brand colour ${brandHexes[0].toUpperCase()}${tintFromBrand ? "; the neutral greys are tinted toward its hue" : ""}.`);
     }
-    const accentHex = brandHexes[0]?.toUpperCase() ?? oklchToHex(accent);
-    const highlightHex = brandHexes[1]?.toUpperCase() ?? (m.highlightShift
-        ? oklchToHex({ l: Math.min(0.75, Math.max(0.45, accent.l)), c: Math.max(0.08, accent.c * 0.9), h: (accent.h + m.highlightShift + 360) % 360 })
-        : accentHex);
+    const primaryHex = brandHexes[0]?.toUpperCase() ?? oklchToHex(accent);
+    const sameHighlight = !brandHexes[1] && !m.highlightShift;
+    const secondaryHex = brandHexes[1]?.toUpperCase() ??
+        (m.highlightShift
+            ? oklchToHex({ l: Math.min(0.75, Math.max(0.45, accent.l)), c: Math.max(0.08, accent.c * 0.9), h: (accent.h + m.highlightShift + 360) % 360 })
+            : oklchToHex({ l: Math.min(0.75, Math.max(0.45, accent.l)), c: accent.c * 0.6, h: (accent.h + 30) % 360 }));
+    const scales = {
+        primary: brandScale("primary", primaryHex),
+        secondary: brandScale("secondary", secondaryHex),
+        neutral: neutralScale(m.neutralHue, m.neutralChroma, tintFromBrand ? "var(--primary)" : oklchToHex({ l: 0.6, c: Math.max(0.04, m.neutralChroma * 3), h: m.neutralHue })),
+    };
+    const P = scales.primary, N = scales.neutral;
+    const H = sameHighlight ? P : scales.secondary;
+    const hx = (ref) => resolveRef(scales, ref);
+    const ref = (s, step, fallback) => (step ? `${s.name}-${step}` : fallback);
     // ---- light ----
-    const lbg = neutral(m.paperL, m, 0.65);
-    const lsurface = neutral(Math.min(0.995, m.paperL + 0.02), m, 0.4);
-    const ltext = neutral(0.2, m, 1.2);
-    let lmuted = neutral(0.48, m, 1.2);
-    lmuted = ensureContrast(lmuted, lbg, 4.6);
-    const lborder = neutral(m.paperL - 0.09, m);
-    // accent used for buttons/links on light bg: must reach 3:1 for UI, 4.5:1 if used as text
-    let laccent = accentHex;
-    const laccentAsText = ensureContrast(accentHex, lbg, 4.5);
-    if (m.strategy === "colour-block" && contrast(accentHex, lbg) < 3) {
-        notes.push(`Accent ${accentHex} is too light for text on the light background: use it as a colour BLOCK (section fill, sticker, highlighter) with --text on top, and use --accent-ink (${laccentAsText}) for accent-coloured text.`);
+    const lbg = N.steps[100];
+    const lmuted = ref(N, firstStep(N, [600, 700, 800], lbg, 4.6), "neutral-900");
+    const anchor = P.anchor;
+    let laccent = `primary-${anchor}`;
+    const inkStep = firstStep(P, darkerFrom(anchor), lbg, 4.5);
+    const laccentInk = ref(P, inkStep, "neutral-900");
+    if (m.strategy === "colour-block" && contrast(P.steps[anchor], lbg) < 3) {
+        notes.push(`--primary ${P.steps[anchor]} is too light for text on the light background: use it as a colour BLOCK (section fill, sticker, highlighter) with --text on top, and use --accent-ink (${hx(laccentInk)}) for accent-coloured text.`);
     }
-    else if (contrast(accentHex, lbg) < 3) {
-        laccent = laccentAsText;
-        notes.push(`Accent darkened to ${laccent} for contrast on the light background.`);
+    else if (contrast(P.steps[anchor], lbg) < 3) {
+        laccent = laccentInk;
+        notes.push(`In light mode --accent uses ${laccent} (darker than --primary) for contrast; dark mode uses a lighter step.`);
     }
-    const laccentText = textOn(laccent, ltext);
+    const ltextHex = N.steps[900];
+    const lAccentText = textOn(hx(laccent), ltextHex);
+    const light = {
+        bg: "neutral-100",
+        surface: "neutral-50",
+        text: "neutral-900",
+        muted: lmuted,
+        border: "neutral-200",
+        accent: laccent,
+        accentText: lAccentText === ltextHex ? "neutral-900" : lAccentText,
+        highlight: ref(H, firstStep(H, darkerFrom(H.anchor), lbg, 4.5), "neutral-900"),
+    };
+    if (m.strategy === "colour-block" || contrast(hx(laccent), lbg) < 4.5)
+        light.accentInk = laccentInk;
     // ---- dark ----
-    const dbg = neutral(m.inkL, m, 0.7);
-    const dsurface = neutral(m.inkL + 0.045, m, 0.7);
-    const dtext = neutral(0.93, m, 0.8);
-    const dmuted = ensureContrast(neutral(0.68, m, 0.9), dbg, 4.6);
-    const dborder = neutral(m.inkL + 0.1, m);
-    const accentO = rgbToOklch(hexToRgb(accentHex));
-    let daccent = accentO.l < 0.55 ? oklchToHex({ ...accentO, l: Math.max(0.72, accentO.l + 0.3), c: Math.min(accentO.c, 0.16) }) : accentHex;
-    if (m.strategy === "ink-only")
-        daccent = oklchToHex({ l: 0.8, c: 0.08, h: m.neutralHue });
-    daccent = ensureContrast(daccent, dbg, 4.5);
-    const daccentText = textOn(daccent, dbg);
-    // Highlight is used for small text (prices, labels), so it must pass 4.5:1 too.
-    const dhighlight = ensureContrast(highlightHex, dbg, 4.5);
-    const lhighlight = ensureContrast(highlightHex, lbg, 4.5);
-    const light = { bg: lbg, surface: lsurface, text: ltext, muted: lmuted, border: lborder, accent: laccent, accentText: laccentText, highlight: lhighlight };
-    const dark = { bg: dbg, surface: dsurface, text: dtext, muted: dmuted, border: dborder, accent: daccent, accentText: daccentText, highlight: dhighlight };
-    if (m.strategy === "colour-block" || contrast(laccent, lbg) < 4.5)
-        light.accentInk = laccentAsText;
-    return { mood: m, light, dark, notes };
+    const dbg = N.steps[950];
+    const daccent = m.strategy === "ink-only"
+        ? ref(N, firstStep(N, [300, 200, 100], dbg, 4.5), "neutral-50")
+        : ref(P, firstStep(P, lighterFrom(anchor), dbg, 4.5), "neutral-100");
+    const dAccentText = textOn(hx(daccent), dbg);
+    const dark = {
+        bg: "neutral-950",
+        surface: "neutral-900",
+        text: "neutral-100",
+        muted: ref(N, firstStep(N, [400, 300, 200], dbg, 4.6), "neutral-100"),
+        border: "neutral-800",
+        accent: daccent,
+        accentText: dAccentText === dbg ? "neutral-950" : dAccentText,
+        // Highlight is used for small text (prices, labels), so it must pass 4.5:1 too.
+        highlight: ref(H, firstStep(H, lighterFrom(H.anchor), dbg, 4.5), "neutral-100"),
+    };
+    return { mood: m, light: resolveRoles(scales, light), dark: resolveRoles(scales, dark), notes, scales, roles: { light, dark } };
+}
+/** CSS declarations for semantic tokens pointing at shade variables. */
+export function roleVars(roles, indent = "  ") {
+    return Object.entries(roles)
+        .filter(([, v]) => v)
+        .map(([k, v]) => `${indent}--${varName(k)}: ${refVar(v)};`)
+        .join("\n");
+}
+/**
+ * Full colour CSS: source variables, the three scales (hex fallback + live derivation),
+ * and the semantic tokens for the chosen theme.
+ */
+export function colorCss(r, theme = "light") {
+    const S = r.scales;
+    const scaleLines = (key, indent) => ["primary", "secondary", "neutral"]
+        .map((n) => STEPS.map((s) => `${indent}--${n}-${s}: ${S[n][key][s]};`).join("\n"))
+        .join("\n");
+    const base = theme === "dark" ? r.roles.dark : r.roles.light;
+    return [
+        `:root {`,
+        `  /* Brand colours: change these and every shade + token follows. */`,
+        `  --primary: ${S.primary.source};`,
+        `  --secondary: ${S.secondary.source};`,
+        `  --neutral-tint: ${S.neutral.source};`,
+        `  /* Shades (fallback values; derived live below where supported) */`,
+        scaleLines("steps", "  "),
+        `  /* Semantic tokens: always style with these or with the shades, never raw hex */`,
+        roleVars(base),
+        `}`,
+        `@supports (color: oklch(from red l c h)) {`,
+        `  :root {`,
+        scaleLines("derived", "    "),
+        `  }`,
+        `}`,
+        theme === "both"
+            ? `[data-theme="dark"] {\n${roleVars(r.roles.dark)}\n}\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n${roleVars(r.roles.dark, "    ")}\n  }\n}`
+            : "",
+    ]
+        .filter(Boolean)
+        .join("\n");
+}
+/** Short guide to the shade system, shared by the spec and the palette report. */
+export function shadeGuide(r) {
+    const a = (n) => `--${n} = ${r.scales[n].source} (sits on ${n}-${r.scales[n].anchor})`;
+    return [
+        `- Two brand colours, each with 11 shades: ${a("primary")}; ${a("secondary")}. Greys come from \`--neutral-*\`${r.scales.neutral.source === "var(--primary)" ? ", tinted by --primary" : ""}.`,
+        `- Use shades by step: \`--primary-500\`, \`--primary-100\` for a tinted panel, \`--neutral-200\` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.`,
+        `- To re-theme, change only \`--primary\` / \`--secondary\`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.`,
+        `- Never add colours outside these scales.`,
+    ].join("\n");
 }
 /** How close the mood's accent hue is to accents actually observed in a niche (0..1). */
 export function paletteAffinity(mood, observed) {

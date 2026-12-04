@@ -1,0 +1,175 @@
+{
+  "id": "claymorphism",
+  "name": "Claymorphism",
+  "aliases": ["clay UI", "clay", "inflated UI", "puffy UI", "soft 3D", "bubbly UI", "toy-like UI"],
+  "summary": "Puffy, inflated-looking elements made with one soft outer drop shadow plus two inner shadows (a dark one bottom-right for volume, a light one top-left for the highlight) and very large corner radii, in bright pastel or candy colours. Unlike neumorphism the element can be a different colour from the background, so contrast and hierarchy survive. On real sites it usually appears as soft 3D clay illustrations plus a few clay buttons/cards, not as a full UI.",
+  "era": "Named by Michał Malewicz (HYPE4) in late 2021; covered by Smashing Magazine (Adrian Bece, March 2022) and LogRocket. Status: niche but stable for playful brands; the 3D-clay illustration side (Blender/Spline renders) is more widespread than the CSS UI side.",
+  "promptKeywords": ["clay", "claymorphism", "puffy", "inflated", "bubbly", "squishy", "toy-like", "soft 3d", "candy", "playful 3d", "plasticine"],
+  "fitsNiches": ["kids-toys", "edtech", "nonprofit", "fitness-gym", "coffee-cafe", "event-conference", "ai-product", "saas"],
+  "avoidNiches": ["law-consulting", "jewelry", "architecture-studio", "fashion-ecommerce", "health-clinic", "real-estate", "hotel-travel", "wedding"],
+  "fitsVibes": ["playful", "friendly", "fun", "quirky", "soft", "cute", "warm", "approachable"],
+  "intensity": {
+    "accent": "Primary CTA button and 1-3 feature/pricing cards in clay; plus 3D clay illustrations in the hero. Rest of the page flat with the same pastel palette.",
+    "full": "Pastel page background (primary-100), all cards white or primary-50 clay blocks with 32-48px radius, clay buttons in primary-400/secondary-400, clay chips and toggles, 3D clay mascots/icons. Typography and layout stay simple and very legible."
+  },
+  "references": [
+    {
+      "name": "HYPE4 — How to create claymorphism using CSS",
+      "url": "https://hype4.academy/articles/coding/how-to-create-claymorphism-using-css",
+      "source": "article",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "body #D6A2FF (lilac); card #ffffff; text #2D3557",
+        "border": "none",
+        "boxShadow": "0 35px 68px 0 rgba(170,63,254,0.42), inset 0 -8px 16px 0 #D6A2FF",
+        "radius": "30px",
+        "other": "Rules: light/pastel/vivid colours, big rounded corners, double inner shadow + outer shadow; at least two box-shadows."
+      },
+      "notes": "From the group that named the style. Note the outer shadow is a SATURATED purple at 42% (hue of the background, not grey) and the inner shadow is the page colour."
+    },
+    {
+      "name": "Smashing Magazine — Claymorphism: Will It Stick Around? (Adrian Bece, 16 Mar 2022)",
+      "url": "https://www.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend/",
+      "source": "article",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "rgb(249,174,1) example; button hsl(360,100%,27%) → hover hsl(360,100%,20%)",
+        "border": "",
+        "boxShadow": "8px 8px 16px 0 rgba(0,0,0,.25), inset -8px -8px 12px 0 rgba(0,0,0,.25), inset 8px 8px 12px 0 rgba(255,255,255,0.4)",
+        "radius": "48px box; 32px default utility; 1rem button",
+        "other": "Utility .clay with --clay-background, --clay-border-radius, --clay-shadow-outset, --clay-shadow-inset-primary, --clay-shadow-inset-secondary"
+      },
+      "notes": "Malewicz warning quoted: can feel 'child-like'; recommends minimal typography, strong accent colours, good contrast. Real-world examples cited: Aimchess (soft 3D charts), Matter app, Meta Horizon Worlds."
+    },
+    {
+      "name": "LogRocket — Implementing claymorphism with CSS",
+      "url": "https://blog.logrocket.com/implementing-claymorphism-css",
+      "source": "article",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "page hsl(120deg 35% 82%); card hsl(120deg 20% 95%); text hsl(120deg 5% 35%); Tailwind demo bg gradient hsl(302,33%,70%)→hsl(302,33%,95%), button gradient hsl(227,65%,75%)→hsl(277,50%,65%)",
+        "border": "",
+        "boxShadow": "34px 34px 68px hsl(120deg 10% 50%), inset -8px -8px 16px hsl(120deg 20% 50% / 70%), inset 0px 14px 28px hsl(120deg 20% 95%); button: 16px 16px 32px 0 hsl(277deg 50% 65% / 50%), inset -16px -16px 32px 0 hsl(277deg 50% 65%), inset 8px 8px 16px 0 hsl(227deg 65% 75% / 45%)",
+        "radius": "50px card; optional squircle via paint(squircle) (Chromium only)",
+        "other": "Font Nunito"
+      },
+      "notes": "All shadows are hue-matched HSL (same hue, lower lightness) — the key to clean clay. Rules: object lighter than background (also in dark mode); outer shadow slightly darker than background; drop shadows weak on dark variants."
+    },
+    {
+      "name": "clay.css (codeadrian) — source",
+      "url": "https://github.com/codeadrian/clay.css",
+      "source": "github",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "rgba(0,0,0,0.005) default",
+        "border": "",
+        "boxShadow": "8px 8px 16px 0 rgba(0,0,0,0.25), inset -8px -8px 16px 0 rgba(0,0,0,0.25), inset 8px 8px 16px 0 rgba(255,255,255,0.2)",
+        "radius": "32px",
+        "other": "npm claymorphism-css; Sass mixin"
+      },
+      "notes": "Drop-in default recipe; neutral black/white alphas — better to swap for hue-matched shadows."
+    },
+    {
+      "name": "Clay (clay.com) homepage refresh — clay illustrations by Hudson Christie",
+      "url": "https://www.itsnicethat.com/articles/clay-illustration-sponsored-content-130826",
+      "source": "article",
+      "verified": false,
+      "observedCss": { "backdropFilter": "", "background": "", "border": "", "boxShadow": "", "radius": "", "other": "" },
+      "notes": "Real brand using handmade claymation/clay imagery on its website (sponsored It's Nice That piece; from search summary, not fetched). Shows the illustration-led variant."
+    },
+    {
+      "name": "Dribbble clay UI concepts (e.g. Meng To 'Claymorphism UI', bank apps)",
+      "url": "https://dribbble.com/tags/claymorphism",
+      "source": "dribbble",
+      "verified": false,
+      "observedCss": { "backdropFilter": "", "background": "", "border": "", "boxShadow": "", "radius": "", "other": "" },
+      "notes": "Dribbble-only: entire app UIs in clay. In real builds only CTAs, cards and illustrations survive."
+    }
+  ],
+  "recipe": {
+    "tokens": {
+      "--clay-page": "var(--primary-100)",
+      "--clay-surface": "var(--neutral-50)",
+      "--clay-radius": "32px",
+      "--clay-outer": "0 20px 40px color-mix(in oklch, var(--primary-700) 30%, transparent)",
+      "--clay-inset-dark": "inset -8px -8px 16px color-mix(in oklch, var(--primary-300) 70%, transparent)",
+      "--clay-inset-light": "inset 8px 8px 16px color-mix(in oklch, white 75%, transparent)",
+      "--clay-text": "var(--neutral-900)"
+    },
+    "css": ":root {\n  --clay-page: var(--primary-100);\n  --clay-surface: var(--neutral-50);\n  --clay-text: var(--neutral-900);\n  --clay-radius: 32px;\n  --clay-outer: 0 20px 40px color-mix(in oklch, var(--primary-700) 28%, transparent);\n  --clay-inset-dark: inset -8px -8px 16px color-mix(in oklch, var(--primary-300) 65%, transparent);\n  --clay-inset-light: inset 8px 8px 16px color-mix(in oklch, white 75%, transparent);\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    /* LogRocket rule: object stays lighter than the background in dark mode */\n    --clay-page: var(--neutral-950);\n    --clay-surface: var(--neutral-800);\n    --clay-text: var(--neutral-50);\n    --clay-outer: 0 20px 40px color-mix(in oklch, black 55%, transparent);\n    --clay-inset-dark: inset -8px -8px 16px color-mix(in oklch, black 35%, transparent);\n    --clay-inset-light: inset 8px 8px 16px color-mix(in oklch, white 12%, transparent);\n  }\n}\nbody { background: var(--clay-page); color: var(--clay-text); }\n.clay {\n  background: var(--clay-surface);\n  border-radius: var(--clay-radius);\n  box-shadow: var(--clay-outer), var(--clay-inset-dark), var(--clay-inset-light);\n}\n.clay-card { padding: 32px; }\n.clay-btn {\n  --btn: var(--primary-500);\n  background: var(--btn);\n  color: white;\n  font-weight: 700;\n  border-radius: 999px;\n  padding: 14px 28px;\n  box-shadow: 0 12px 24px color-mix(in oklch, var(--primary-700) 35%, transparent),\n              inset -6px -6px 12px color-mix(in oklch, var(--primary-800) 45%, transparent),\n              inset 6px 6px 12px color-mix(in oklch, var(--primary-200) 70%, transparent);\n  transition: transform 160ms cubic-bezier(0.3, 0.7, 0.4, 1.5);\n}\n.clay-btn:hover { transform: translateY(-2px) scale(1.02); }\n.clay-btn:active { transform: scale(0.96); }\n.clay-btn--secondary { --btn: var(--secondary-400); color: var(--neutral-950); box-shadow: 0 12px 24px color-mix(in oklch, var(--secondary-700) 35%, transparent), inset -6px -6px 12px color-mix(in oklch, var(--secondary-700) 40%, transparent), inset 6px 6px 12px color-mix(in oklch, var(--secondary-100) 75%, transparent); }\n.clay-chip { background: var(--secondary-200); color: var(--secondary-900); border-radius: 999px; padding: 6px 14px; box-shadow: inset -3px -3px 6px color-mix(in oklch, var(--secondary-400) 60%, transparent), inset 3px 3px 6px color-mix(in oklch, white 70%, transparent); }\n:focus-visible { outline: 3px solid var(--primary-700); outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .clay-btn { transition: none; } .clay-btn:hover, .clay-btn:active { transform: none; } }",
+    "rules": [
+      "Three shadows: one outer (large, soft, offset down), one dark inset bottom-right (volume), one light inset top-left (highlight).",
+      "All shadow colours are hue-matched to the element/background (darker or lighter steps of the same scale), never plain grey (LogRocket, HYPE4).",
+      "Radius is big: 24-48px for cards, full pill for buttons and chips.",
+      "Elements are lighter than the page behind them (white/primary-50 cards on primary-100), also in dark mode.",
+      "Use pastel grounds (100-200 steps) and saturated-but-light element colours (300-500 steps).",
+      "Keep typography simple and strong to counter the child-like feel (Malewicz).",
+      "Press = scale down (0.96) with a springy curve; hover = small lift.",
+      "Pair with 3D clay-style illustrations for coherence; flat line icons look off."
+    ]
+  },
+  "color": {
+    "light": "Page primary-100 (pastel); cards neutral-50 or primary-50 with outer shadow primary-700 at ~28%, inset dark primary-300 at 65%, inset light white 75%. Primary button primary-500 with white text (check 4.5:1, otherwise primary-600), insets primary-800/primary-200. Secondary button/chips secondary-300/400 with secondary-900/neutral-950 text. Headings neutral-900, body neutral-700.",
+    "dark": "Page neutral-950 (or primary-950), cards neutral-800 so they stay lighter than the page; insets black 35% / white 12%; buttons primary-400 with neutral-950 text; chips secondary-300. Clay is weaker in dark mode (drop shadows lose effect) — prefer light mode for this style.",
+    "principles": [
+      "Saturation lives in the elements (buttons, chips, illustrations), the page is a pale tint of the primary hue.",
+      "Two brand hues work well (primary for main actions, secondary for chips/tags/secondary cards); a third candy colour can appear in illustrations only.",
+      "Shadows carry the hue (purple shadows under purple UI) — this is what makes it look like coloured clay instead of grey plastic.",
+      "Keep text out of the pastel range: neutral-900/700 for copy."
+    ],
+    "hueCount": "2 brand hues + neutrals in UI; illustrations may add 1-2 candy accents.",
+    "avoid": [
+      "Grey/black shadows on pastel elements (dirty look).",
+      "White text on pastel 200-300 buttons (fails contrast).",
+      "Dark mode with clay cards darker than the page.",
+      "Full rainbow of pastel cards each in a different hue."
+    ]
+  },
+  "typography": [
+    "Rounded or friendly geometric sans with heavy display weights: Nunito, Baloo 2, Fredoka, Quicksand (body sparingly), Plus Jakarta Sans, Lexend, Gabarito.",
+    "Bold/ExtraBold headings, regular body at 16-18px, generous line-height.",
+    "Avoid thin serifs and condensed grotesks — they fight the puffy shapes."
+  ],
+  "components": [
+    "GET it: primary/secondary buttons, pricing/feature cards, chips/tags, toggles, avatar frames, illustrated icons, small stat cards.",
+    "MAY: nav as a single clay pill bar.",
+    "MUST NOT: data tables, long text blocks, footer, every container on the page, form fields (use flat fields with a thick focus ring)."
+  ],
+  "motion": [
+    "Springy, squishy: scale 0.96 on press, 1.02-1.05 on hover with overshoot curves (cubic-bezier(0.3,0.7,0.4,1.5)).",
+    "Floating idle animation on 3D illustrations (translateY 4-8px, 4-6s).",
+    "Respect prefers-reduced-motion."
+  ],
+  "accessibility": [
+    "Smashing: no glaring issues like neumorphism, but check contrast for low-contrast-sensitivity and colour-blind users.",
+    "White on pastel fails — use dark text on 100-300 steps, white only on ≥600 steps.",
+    "Strong 3px focus ring in primary-700; the soft shadows don't indicate focus.",
+    "The 3D effect makes elements look more important than they are — keep hierarchy deliberate."
+  ],
+  "performance": [
+    "Three box-shadows per element is fine; avoid animating box-shadow itself — animate transform.",
+    "3D clay illustrations: export as optimised WebP/AVIF; avoid live WebGL for decoration."
+  ],
+  "browserSupport": "Universal (box-shadow inset). Squircle masks via paint(squircle) are Chromium-only — optional.",
+  "combinesWith": ["flat-design", "bento-grid", "glassmorphism"],
+  "clashesWith": ["neubrutalism", "minimalism", "skeuomorphism", "liquid-glass"],
+  "sloppyVersion": [
+    "Every element puffy, including inputs and nav links, in six different pastel hues.",
+    "Generic grey rgba(0,0,0,.25) shadows on a lilac page.",
+    "White text on pastel buttons.",
+    "Childish Comic-style fonts on a fintech/B2B product."
+  ],
+  "sources": [
+    "https://hype4.academy/articles/coding/how-to-create-claymorphism-using-css",
+    "https://www.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend/",
+    "https://blog.logrocket.com/implementing-claymorphism-css",
+    "https://github.com/codeadrian/clay.css",
+    "https://raw.githubusercontent.com/codeadrian/clay.css/HEAD/src/clay.scss",
+    "https://www.itsnicethat.com/articles/clay-illustration-sponsored-content-130826",
+    "https://dribbble.com/tags/claymorphism"
+  ]
+}

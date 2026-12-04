@@ -11,6 +11,7 @@ Motion is a spectrum: **none → subtle → expressive → cinematic**. AI motio
 1. **Get the motion DNA.** MCP `get_design_spec` (its Motion section), or `node ../tastekit-design/engine/cli.js spec … --motion <level>`. It picks, seeded per brand:
    - a **motion system** from [references/systems.md](references/systems.md), e.g. architectural single curve, fintech calm utility, agency cinematic, luxury slow reveal, kinetic type
    - 3–5 **patterns** with tested code, from [references/patterns.md](references/patterns.md)
+   - 0–2 **signature moments** bound to a named section: the scroll behaviours visitors remember (see below)
    - an optional **WebGL signature** (cinematic, or expressive + futuristic/immersive briefs only)
 2. **By hand:** pick one system, then its patterns at or below the brief's level. Fill any gap with one hover pattern (`micro`) and, for expressive+, one text or image reveal. List or fetch code with MCP `get_motion_recipes` or `engine/cli.js recipes [ids]`.
 3. **Choose the lightest tool** from [references/tools.md](references/tools.md):
@@ -18,6 +19,18 @@ Motion is a spectrum: **none → subtle → expressive → cinematic**. AI motio
    - GSAP (3.x, all plugins free) for pins and timelines
    - Lenis only on cinematic storytelling pages
    - never AOS
+
+## Signature moments (optional)
+Dependency-free recipes in [references/moments.md](references/moments.md), each owning ONE section:
+- `horizontal-rail`: the section pins and its row scrolls sideways (a restaurant menu, products, work). On phones it's a native swipe strip.
+- `pinned-image-sequence`: full-screen photos that change every `--scrolls-per-image` (default 3) wheel notches, with a slow crossfade, caption and counter (travel, real estate, portfolios).
+- `zoom-through-hero`: a framed hero photo grows to full-bleed as you scroll.
+- `stacked-sticky-sections`: steps or features slide over each other like cards (pure CSS).
+
+They're optional:
+- Calm or minimal brands, and `subtle` or `none` motion, get **none** unless the user asks for one by name.
+- `expressive` gets at most 1, and `cinematic` at most 2.
+- If a moment pins a section, no other section is pinned.
 
 ## Rules (measured)
 - **One easing per page.** Exits are faster than entrances.

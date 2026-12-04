@@ -1,0 +1,6207 @@
+{
+ "description": "Measured homepage copy of real, well-written sites (TasteKit copy research). Quotes are <=12 words, used as evidence only.",
+ "fetchedOn": "2026-12-04",
+ "method": "See research/copy/BRIEF.md. Headline 'form' is a heuristic: label (<=3 words, no end punctuation), fragment (<=3 words + full stop), fragment-stack (>=2 segments of <=4 words), sentence (contains a verb/pronoun from a lexicon), phrase (other). Proper-noun detection only works on sentence-case text; Title Case/ALL CAPS heads only match a small name lexicon.",
+ "niches": [
+  "ai-product",
+  "beauty-skincare",
+  "coffee-cafe",
+  "developer-tool",
+  "edtech",
+  "fashion-ecommerce",
+  "fintech",
+  "fitness-gym",
+  "furniture-home",
+  "health-clinic",
+  "hotel-travel",
+  "jewelry",
+  "kids-toys",
+  "nonprofit",
+  "restaurant",
+  "saas",
+  "wedding"
+ ],
+ "counts": {
+  "sites": 43,
+  "niches": 17
+ },
+ "aggregate": {
+  "pages": 43,
+  "headlines": 238,
+  "heroWordsMean": 5.5,
+  "heroWordsMedian": 5,
+  "sectionHeadlineWordsMean": 4.7,
+  "sectionHeadlineWordsMedian": 4,
+  "headlinesShare_le3Words": 0.4,
+  "headlineForms": {
+   "label": 0.37,
+   "fragment": 0.03,
+   "fragment-stack": 0.03,
+   "phrase": 0.18,
+   "sentence": 0.39
+  },
+  "headlinesEndingFullStop": 0.13,
+  "headlinesQuestion": 0.02,
+  "headlinesWithNumber": 0.13,
+  "headlinesWithProperNoun": 0.24,
+  "headlinesNamingBrand": 0.12,
+  "perPageHeadlineWordStdevMedian": 1.74,
+  "bodyPagesWith10PlusSentences": 36,
+  "bodySentenceWordsMedianOfPages": 10.6,
+  "bodySentenceLengthCVMedian": 0.58,
+  "bodyShareSentences_ge20WordsMedian": 0.11,
+  "bodyShareSentences_le6WordsMedian": 0.355,
+  "bodySpecificShareMedian": 0.38,
+  "bodyYouShareMedian": 0.26,
+  "bodyWeShareMedian": 0.14,
+  "exclamationsPer100SentencesMean": 2.5,
+  "emDashPer100VisibleWordsMedian": 0.09,
+  "ctaLabels": 132,
+  "ctaAvgWords": 2.72,
+  "ctaGenericShare": 0.16
+ },
+ "sites": [
+  {
+   "id": "basecamp",
+   "name": "Basecamp",
+   "niche": "saas",
+   "url": "https://basecamp.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Manage any project, coordinate every team. Master your company with Basecamp.",
+    "words": 11,
+    "segments": 2,
+    "form": "sentence",
+    "endsWithFullStop": true,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": true,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Take a minute to meet some of our customers",
+     "words": 9,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "How about a quick demonstration?",
+     "words": 5,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": true,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Remember when companies cared about service?",
+     "words": 6,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": true,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Durable infrastructure",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Want to see a live demo and ask some questions first?",
+     "words": 11,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": true,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    11,
+    9,
+    5,
+    6,
+    2,
+    11
+   ],
+   "primaryCTAs": [
+    "Try Basecamp free",
+    "Sign up free",
+    "Check out more example projects"
+   ],
+   "ctaAvgWords": 3.7,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Features",
+    "Sign in",
+    "Sign up free"
+   ],
+   "body": {
+    "sentencesMeasured": 36,
+    "lowConfidence": false,
+    "avgSentenceWords": 10.9,
+    "sentenceWordsStdev": 6.2,
+    "sentenceLengthCV": 0.57,
+    "shareSentences_le6Words": 0.19,
+    "shareSentences_ge20Words": 0.11,
+    "specificShare": 0.14,
+    "specificBreakdown": {
+     "number": 4,
+     "time": 0,
+     "material": 0,
+     "proper": 1
+    },
+    "weShare": 0.42,
+    "youShare": 0.19,
+    "neitherShare": 0.5,
+    "emDashPer100BodyWords": 0.51,
+    "emDashPer100VisibleWords": 0.17,
+    "exclamationsPer100Sentences": 2.8
+   },
+   "pronounStance": "we",
+   "notes": [
+    "Body reads like a signed letter: first-person history ('20 years ago we were in the same boat'), an aside to the reader, and a thank-you close.",
+    "Section heads are spoken questions and invitations, not slogans; long and conversational (6-10 words)."
+   ],
+   "tellHits": {
+    "rhetorical-question-headline": [
+     "How about a quick demonstration?",
+     "Remember when companies cared about service?",
+     "Want to see a live demo and ask some questions first?"
+    ],
+    "no-x-no-y": [
+     "No slides, no sales pitch."
+    ],
+    "adjective-stack": [
+     "Unfortunately, most project management systems are bloated, complicated, and confusing."
+    ],
+    "exclamation": [
+     "We still do!"
+    ]
+   }
+  },
+  {
+   "id": "linear",
+   "name": "Linear",
+   "niche": "saas",
+   "url": "https://linear.app/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "The product development system for teams and agents",
+    "words": 8,
+    "segments": 1,
+    "form": "phrase",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Intake and integrations",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Planning and monitoring",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "AI and automations",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Build, review, and ship",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Built for the future. Available today.",
+     "words": 6,
+     "segments": 2,
+     "form": "fragment-stack",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    8,
+    3,
+    3,
+    3,
+    4,
+    6
+   ],
+   "primaryCTAs": [
+    "Get started",
+    "Contact sales",
+    "Open app",
+    "Download"
+   ],
+   "ctaAvgWords": 1.8,
+   "ctaGeneric": [
+    "Get started"
+   ],
+   "navLabels": [
+    "Features",
+    "Method",
+    "Customers",
+    "Pricing",
+    "Docs",
+    "Contact"
+   ],
+   "body": {
+    "sentencesMeasured": 24,
+    "lowConfidence": false,
+    "avgSentenceWords": 10.2,
+    "sentenceWordsStdev": 4.4,
+    "sentenceLengthCV": 0.43,
+    "shareSentences_le6Words": 0.38,
+    "shareSentences_ge20Words": 0.08,
+    "specificShare": 0.38,
+    "specificBreakdown": {
+     "number": 1,
+     "time": 0,
+     "material": 0,
+     "proper": 8
+    },
+    "weShare": 0.0,
+    "youShare": 0.08,
+    "neitherShare": 0.92,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Hero = category noun phrase (what it is), no verb, no full stop.",
+    "Section heads are plain 'X and Y' product-area labels; the UI demo itself carries the specifics (issue titles, real-looking commits)."
+   ],
+   "tellHits": {
+    "fragment-stack-headline": [
+     "Built for the future. Available today."
+    ],
+    "built-for-opener": [
+     "Built for the future. Available today."
+    ],
+    "from-x-to-y": [
+     "From drafting PRDs to pushing PRs.",
+     "From ambitious startups to major enterprises."
+    ],
+    "triad-list": [
+     "Build, review, and ship"
+    ],
+    "hype-adjective": [
+     "Linear is shaped by the practices and principles of world-class product teams."
+    ],
+    "adjective-stack": [
+     "Automatically turn conversations and customer feedback into actionable issues that are instantly…"
+    ],
+    "sentence-length-uniform": true
+   }
+  },
+  {
+   "id": "mailchimp",
+   "name": "Mailchimp",
+   "niche": "saas",
+   "url": "https://mailchimp.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Turn ideas into emails that connect",
+    "words": 6,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Make Mailchimp work for you",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    },
+    {
+     "quote": "Businesses like yours are thriving with Mailchimp",
+     "words": 7,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    },
+    {
+     "quote": "One marketing platform to unite 300+ apps",
+     "words": 7,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Millions of users trust us with their email marketing. You can too.",
+     "words": 12,
+     "segments": 2,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    6,
+    5,
+    7,
+    7,
+    12
+   ],
+   "primaryCTAs": [
+    "Start Free Trial",
+    "See pricing",
+    "Request demo",
+    "Call +1 (800) 330-4838"
+   ],
+   "ctaAvgWords": 2.8,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Products",
+    "Solutions",
+    "Resources",
+    "Pricing"
+   ],
+   "body": {
+    "sentencesMeasured": 21,
+    "lowConfidence": false,
+    "avgSentenceWords": 10.3,
+    "sentenceWordsStdev": 6.9,
+    "sentenceLengthCV": 0.67,
+    "shareSentences_le6Words": 0.33,
+    "shareSentences_ge20Words": 0.1,
+    "specificShare": 0.48,
+    "specificBreakdown": {
+     "number": 8,
+     "time": 0,
+     "material": 0,
+     "proper": 2
+    },
+    "weShare": 0.19,
+    "youShare": 0.29,
+    "neitherShare": 0.67,
+    "emDashPer100BodyWords": 0.93,
+    "emDashPer100VisibleWords": 0.09,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Offer copy is concrete: '50% off for 12 months', 'Send up to 6,000 emails each month', a phone number as a CTA.",
+    "Even the trust line pairs a vague claim with a direct turn to the reader ('You can too.')."
+   ],
+   "tellHits": {}
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost",
+   "niche": "saas",
+   "url": "https://ghost.org/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Turn your audience into a business.",
+    "words": 6,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": true,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Easy site design",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Advanced creator tools",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Grow your audiences",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Run your business",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Built to last",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "primaryCTAs": [
+    "Get Started — free",
+    "Try Ghost completely free for 14 days →",
+    "Start publishing now →"
+   ],
+   "ctaAvgWords": 4.3,
+   "ctaGeneric": [
+    "Get Started — free"
+   ],
+   "navLabels": [
+    "Product",
+    "Explore",
+    "Resources",
+    "Pricing",
+    "Sign in"
+   ],
+   "body": {
+    "sentencesMeasured": 43,
+    "lowConfidence": false,
+    "avgSentenceWords": 11.0,
+    "sentenceWordsStdev": 6.4,
+    "sentenceLengthCV": 0.59,
+    "shareSentences_le6Words": 0.33,
+    "shareSentences_ge20Words": 0.14,
+    "specificShare": 0.12,
+    "specificBreakdown": {
+     "number": 4,
+     "time": 0,
+     "material": 0,
+     "proper": 1
+    },
+    "weShare": 0.02,
+    "youShare": 0.47,
+    "neitherShare": 0.53,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.22,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "you",
+   "notes": [
+    "Proof by named customers as h3s (404 Media, Platformer, Kickstarter) and a hard number ($100,000,000+) as a heading.",
+    "Body admits the old pain plainly ('has been difficult and complicated') before the claim; a joke in the editor copy ('drag & oops')."
+   ],
+   "tellHits": {
+    "built-for-opener": [
+     "Built to last"
+    ],
+    "triad-list": [
+     "Ghost is open source, independent, and funded 100% by its users."
+    ],
+    "headline-rhythm-uniform": true,
+    "mostly-short-headlines": true
+   }
+  },
+  {
+   "id": "plausible",
+   "name": "Plausible",
+   "niche": "saas",
+   "url": "https://plausible.io/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Easy to use and privacy-friendly Google Analytics alternative",
+    "words": 8,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Why use Plausible Analytics?",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": true,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": true,
+     "case": "title"
+    },
+    {
+     "quote": "It's time to ditch Google Analytics",
+     "words": 6,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Lightweight script that keeps your site speed fast",
+     "words": 8,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "No need for cookie banners or GDPR consent",
+     "words": 8,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Traffic based plans that match your growth",
+     "words": 7,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    8,
+    4,
+    6,
+    8,
+    8,
+    7
+   ],
+   "primaryCTAs": [
+    "Start free trial",
+    "View live demo",
+    "Contact us"
+   ],
+   "ctaAvgWords": 2.7,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Pricing",
+    "Log in",
+    "Start free trial"
+   ],
+   "body": {
+    "sentencesMeasured": 25,
+    "lowConfidence": false,
+    "avgSentenceWords": 11.4,
+    "sentenceWordsStdev": 6.8,
+    "sentenceLengthCV": 0.6,
+    "shareSentences_le6Words": 0.32,
+    "shareSentences_ge20Words": 0.12,
+    "specificShare": 0.44,
+    "specificBreakdown": {
+     "number": 7,
+     "time": 0,
+     "material": 0,
+     "proper": 4
+    },
+    "weShare": 0.36,
+    "youShare": 0.32,
+    "neitherShare": 0.44,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "we+you",
+   "notes": [
+    "Names the competitor in the hero and gives measured comparisons ('54 times smaller', '135KB less JavaScript').",
+    "Signs off with a P.S. stating team size and founding year ('team of 11, running since 2018')."
+   ],
+   "tellHits": {
+    "rhetorical-question-headline": [
+     "Why use Plausible Analytics?"
+    ],
+    "from-x-to-y": [
+     "From small sites to hundreds of millions of monthly visitors, Plausible is…"
+    ],
+    "no-x-no-y": [
+     "No outside investors, no acquisition targets."
+    ],
+    "vague-social-proof": [
+     "From small sites to hundreds of millions of monthly visitors, Plausible is…"
+    ],
+    "adjective-stack": [
+     "We're a completely independent, self-funded, bootstrapped and profitable team of 11, running…"
+    ]
+   }
+  },
+  {
+   "id": "gumroad",
+   "name": "Gumroad",
+   "niche": "saas",
+   "url": "https://gumroad.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Go from 0 to $1",
+    "words": 5,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": true,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "We want you to try them, lots of them, and find out…",
+     "words": 14,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Unlimited possibilities",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Don't take risks. That's scary!",
+     "words": 5,
+     "segments": 2,
+     "form": "fragment-stack",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Place small bets. That's exciting!",
+     "words": 5,
+     "segments": 2,
+     "form": "fragment-stack",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Share your work. Someone out there needs it.",
+     "words": 8,
+     "segments": 2,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    5,
+    14,
+    2,
+    5,
+    5,
+    8
+   ],
+   "primaryCTAs": [
+    "Start selling",
+    "Find out how"
+   ],
+   "ctaAvgWords": 2.5,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Discover",
+    "Blog",
+    "Pricing",
+    "Features",
+    "About",
+    "Log in"
+   ],
+   "body": {
+    "sentencesMeasured": 32,
+    "lowConfidence": false,
+    "avgSentenceWords": 10.7,
+    "sentenceWordsStdev": 6.5,
+    "sentenceLengthCV": 0.6,
+    "shareSentences_le6Words": 0.38,
+    "shareSentences_ge20Words": 0.12,
+    "specificShare": 0.25,
+    "specificBreakdown": {
+     "number": 5,
+     "time": 1,
+     "material": 0,
+     "proper": 2
+    },
+    "weShare": 0.06,
+    "youShare": 0.28,
+    "neitherShare": 0.72,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 6.2
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Hero is a tiny concrete goal with numbers instead of an abstract promise.",
+    "Testimonials are long first-person stories with named creators and dollar figures ('$10k+ per month')."
+   ],
+   "tellHits": {
+    "fragment-stack-headline": [
+     "Don't take risks. That's scary!",
+     "Place small bets. That's exciting!"
+    ],
+    "whether-youre": [
+     "Whether you need more balance, flexibility, or just a different gig, we…"
+    ],
+    "hype-adjective": [
+     "Seamlessly connect your Gumroad account to thousands of apps in your current…"
+    ],
+    "exclamation": [
+     "Don't take risks. That's scary!",
+     "Place small bets. That's exciting!",
+     "...start selling a side project!",
+     "...start by selling a blog post!"
+    ],
+    "fragment-stack-repeats": true
+   }
+  },
+  {
+   "id": "stripe",
+   "name": "Stripe",
+   "niche": "developer-tool",
+   "url": "https://stripe.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Financial infrastructure to grow your revenue.",
+    "words": 6,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": true,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Flexible solutions for every business model.",
+     "words": 6,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "The backbone of global commerce",
+     "words": 5,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Reliable, extensible infrastructure for every stack.",
+     "words": 6,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Businesses on Stripe generated $1.9T in 2025.",
+     "words": 7,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    },
+    {
+     "quote": "150K+ users have their best day ever on Stripe.",
+     "words": 9,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    6,
+    6,
+    5,
+    6,
+    7,
+    9
+   ],
+   "primaryCTAs": [
+    "Start now",
+    "Contact sales",
+    "Sign up with Google",
+    "View developer docs"
+   ],
+   "ctaAvgWords": 2.8,
+   "ctaGeneric": [
+    "Start now"
+   ],
+   "navLabels": [
+    "Products",
+    "Solutions",
+    "Developers",
+    "Resources",
+    "Pricing"
+   ],
+   "body": {
+    "sentencesMeasured": 39,
+    "lowConfidence": false,
+    "avgSentenceWords": 13.4,
+    "sentenceWordsStdev": 6.7,
+    "sentenceLengthCV": 0.5,
+    "shareSentences_le6Words": 0.26,
+    "shareSentences_ge20Words": 0.21,
+    "specificShare": 0.36,
+    "specificBreakdown": {
+     "number": 6,
+     "time": 0,
+     "material": 0,
+     "proper": 8
+    },
+    "weShare": 0.13,
+    "youShare": 0.28,
+    "neitherShare": 0.64,
+    "emDashPer100BodyWords": 0.96,
+    "emDashPer100VisibleWords": 0.64,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Numbers carry their unit and context ('payments volume processed in 2025', 'historical uptime').",
+    "Headline footnote markers (banking,1) show legal precision rather than hype."
+   ],
+   "tellHits": {
+    "hype-adjective": [
+     "Get insights into how other brands have unified their online and in-store…"
+    ],
+    "em-dash-heavy": true
+   }
+  },
+  {
+   "id": "vercel",
+   "name": "Vercel",
+   "niche": "developer-tool",
+   "url": "https://vercel.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Agentic Infrastructure",
+    "words": 2,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Build agents on infrastructure that thinks like them",
+     "words": 8,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Ship apps that scale from zero to millions instantly",
+     "words": 9,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Host platforms that serve every customer",
+     "words": 6,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Recently shipped",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Built by you, or your agents",
+     "words": 6,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    2,
+    8,
+    9,
+    6,
+    2,
+    6
+   ],
+   "primaryCTAs": [
+    "Deploy now",
+    "Get a Demo",
+    "Talk to sales",
+    "Sign Up"
+   ],
+   "ctaAvgWords": 2.5,
+   "ctaGeneric": [
+    "Sign Up"
+   ],
+   "navLabels": [
+    "Products",
+    "Resources",
+    "Enterprise",
+    "Pricing"
+   ],
+   "body": {
+    "sentencesMeasured": 3,
+    "lowConfidence": true,
+    "avgSentenceWords": 9.3,
+    "sentenceWordsStdev": 0.5,
+    "sentenceLengthCV": 0.05,
+    "shareSentences_le6Words": 0.0,
+    "shareSentences_ge20Words": 0.0,
+    "specificShare": 0.67,
+    "specificBreakdown": {
+     "number": 2,
+     "time": 0,
+     "material": 0,
+     "proper": 0
+    },
+    "weShare": 0.0,
+    "youShare": 0.0,
+    "neitherShare": 1.0,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Proof lines are customer + metric + 'on Vercel' (e.g. Zapier, 100 million monthly visits).",
+    "Example of a REAL 2-word fragment hero: short heads are not wrong alone; the AI tell is stacking them everywhere."
+   ],
+   "tellHits": {
+    "mirrored-pair-headline": [
+     "Built by you, or your agents"
+    ],
+    "built-for-opener": [
+     "Built by you, or your agents"
+    ],
+    "noun-that-verbs-tagline": [
+     "Host platforms that serve every customer"
+    ],
+    "from-x-to-y": [
+     "Ship apps that scale from zero to millions instantly"
+    ]
+   }
+  },
+  {
+   "id": "supabase",
+   "name": "Supabase",
+   "niche": "developer-tool",
+   "url": "https://supabase.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Build in a weekend / Scale to millions",
+    "words": 7,
+    "segments": 2,
+    "form": "fragment-stack",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Use Supabase with React",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": true,
+     "case": "title"
+    },
+    {
+     "quote": "Kickstart your next project with production ready templates",
+     "words": 8,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "How industry leaders are building with Supabase",
+     "words": 7,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    },
+    {
+     "quote": "Join the community",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Open source from day one",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    7,
+    4,
+    8,
+    7,
+    3,
+    5
+   ],
+   "primaryCTAs": [
+    "Start your project",
+    "Request a demo",
+    "Sign in"
+   ],
+   "ctaAvgWords": 2.7,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Product",
+    "Developers",
+    "Solutions",
+    "Pricing",
+    "Docs",
+    "Blog"
+   ],
+   "body": {
+    "sentencesMeasured": 30,
+    "lowConfidence": false,
+    "avgSentenceWords": 9.1,
+    "sentenceWordsStdev": 4.8,
+    "sentenceLengthCV": 0.52,
+    "shareSentences_le6Words": 0.37,
+    "shareSentences_ge20Words": 0.03,
+    "specificShare": 0.23,
+    "specificBreakdown": {
+     "number": 4,
+     "time": 0,
+     "material": 0,
+     "proper": 3
+    },
+    "weShare": 0.33,
+    "youShare": 0.07,
+    "neitherShare": 0.6,
+    "emDashPer100BodyWords": 0.36,
+    "emDashPer100VisibleWords": 0.21,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "we",
+   "notes": [
+    "Hero is a two-part mirrored pair (an AI-like shape) but each half has a concrete time/scale anchor.",
+    "Product list in body is literal component names (Postgres database, Edge Functions, Realtime, Storage)."
+   ],
+   "tellHits": {
+    "fragment-stack-headline": [
+     "Build in a weekend / Scale to millions"
+    ],
+    "from-x-to-y": [
+     "From first line of code to fully licensed fintech in three months."
+    ],
+    "vague-social-proof": [
+     "Trusted by fast-growing companies worldwide"
+    ],
+    "hype-adjective": [
+     "Lovable has unlocked that ability for the other 99%.",
+     "Empowering 2,000+ employees to build production software with AI."
+    ]
+   }
+  },
+  {
+   "id": "resend",
+   "name": "Resend",
+   "niche": "developer-tool",
+   "url": "https://resend.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Email for developers",
+    "words": 3,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Integrate",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "First-class developer experience",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Test mode",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Modular webhooks",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Reach humans, not spam folders",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    3,
+    1,
+    3,
+    2,
+    2,
+    5
+   ],
+   "primaryCTAs": [
+    "Get started",
+    "Setup prompt"
+   ],
+   "ctaAvgWords": 2,
+   "ctaGeneric": [
+    "Get started"
+   ],
+   "navLabels": [
+    "Log in",
+    "Get started"
+   ],
+   "body": {
+    "sentencesMeasured": 37,
+    "lowConfidence": false,
+    "avgSentenceWords": 12.8,
+    "sentenceWordsStdev": 4.7,
+    "sentenceLengthCV": 0.37,
+    "shareSentences_le6Words": 0.05,
+    "shareSentences_ge20Words": 0.11,
+    "specificShare": 0.41,
+    "specificBreakdown": {
+     "number": 0,
+     "time": 0,
+     "material": 0,
+     "proper": 15
+    },
+    "weShare": 0.11,
+    "youShare": 0.54,
+    "neitherShare": 0.35,
+    "emDashPer100BodyWords": 0.42,
+    "emDashPer100VisibleWords": 0.15,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "you",
+   "notes": [
+    "Hero = product category + audience in 3 words.",
+    "Most section heads are literal feature names (Test mode, Modular webhooks, Verify DNS records)."
+   ],
+   "tellHits": {
+    "not-x-antithesis": [
+     "Reach humans, not spam folders"
+    ],
+    "hype-adjective": [
+     "Unlock powerful insights and understand exactly how your audience is interacting with…",
+     "Resend is driving remarkable developer experiences that enable success stories, empower businesses,…"
+    ],
+    "headline-rhythm-uniform": true,
+    "mostly-short-headlines": true,
+    "sentence-length-uniform": true,
+    "second-person-overload": true,
+    "vague-cta-majority": true
+   }
+  },
+  {
+   "id": "posthog",
+   "name": "PostHog",
+   "niche": "developer-tool",
+   "url": "https://posthog.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Your product's context layer",
+    "words": 4,
+    "segments": 1,
+    "form": "phrase",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Ask PostHog anything",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    },
+    {
+     "quote": "Give agents product context",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "How PostHog helps you build better products",
+     "words": 7,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    },
+    {
+     "quote": "We read 149 trillion rows",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "We ingested 8.59 billion events",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    4,
+    3,
+    4,
+    7,
+    5,
+    5
+   ],
+   "primaryCTAs": [
+    "Get started",
+    "Install with AI"
+   ],
+   "ctaAvgWords": 2.5,
+   "ctaGeneric": [
+    "Get started"
+   ],
+   "navLabels": [
+    "Products",
+    "Docs",
+    "Community",
+    "Company"
+   ],
+   "body": {
+    "sentencesMeasured": 54,
+    "lowConfidence": false,
+    "avgSentenceWords": 9.6,
+    "sentenceWordsStdev": 4.9,
+    "sentenceLengthCV": 0.51,
+    "shareSentences_le6Words": 0.24,
+    "shareSentences_ge20Words": 0.06,
+    "specificShare": 0.33,
+    "specificBreakdown": {
+     "number": 11,
+     "time": 0,
+     "material": 0,
+     "proper": 7
+    },
+    "weShare": 0.09,
+    "youShare": 0.26,
+    "neitherShare": 0.67,
+    "emDashPer100BodyWords": 0.19,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Live operational numbers as headings, with a day attached ('On Wednesday...').",
+    "Numbered steps are full sentences ('Get the data in'), and the demo shows a realistic customer problem."
+   ],
+   "tellHits": {
+    "vague-cta-majority": true
+   }
+  },
+  {
+   "id": "monzo",
+   "name": "Monzo",
+   "niche": "fintech",
+   "url": "https://monzo.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Spend your money on life, not your life on money",
+    "words": 10,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Quit the app juggling act",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "It all starts with a Hot Coral card",
+     "words": 8,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "The bank made for travel",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Save like a superhero",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Apply for an account in 10 minutes",
+     "words": 7,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    10,
+    5,
+    8,
+    5,
+    4,
+    7
+   ],
+   "primaryCTAs": [
+    "Open a free Monzo account",
+    "Explore Salary Sorter",
+    "Explore Pots"
+   ],
+   "ctaAvgWords": 3.3,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Personal",
+    "Business",
+    "Company",
+    "Blog"
+   ],
+   "body": {
+    "sentencesMeasured": 68,
+    "lowConfidence": false,
+    "avgSentenceWords": 12.0,
+    "sentenceWordsStdev": 6.6,
+    "sentenceLengthCV": 0.55,
+    "shareSentences_le6Words": 0.24,
+    "shareSentences_ge20Words": 0.12,
+    "specificShare": 0.43,
+    "specificBreakdown": {
+     "number": 20,
+     "time": 0,
+     "material": 0,
+     "proper": 9
+    },
+    "weShare": 0.16,
+    "youShare": 0.57,
+    "neitherShare": 0.41,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "you",
+   "notes": [
+    "Feature heads are plain verbs + object ('Sort your salary', 'Put bills in their place', 'Round up your spare change').",
+    "Specifics sit in the body: '3.80% AER', 'as little as £1', 'Ages 18-70', 'in 60 seconds'."
+   ],
+   "tellHits": {
+    "not-x-antithesis": [
+     "Spend your money on life, not your life on money"
+    ],
+    "whether-youre": [
+     "Whether you're new to credit or a seasoned pro, there's something to…"
+    ],
+    "from-x-to-y": [
+     "From everyday spending to bigger goals, it's the one app to fit…"
+    ],
+    "triad-list": [
+     "No waiting, no guessing, and no more napkin maths."
+    ],
+    "no-x-no-y": [
+     "No waiting, no guessing, and no more napkin maths."
+    ],
+    "second-person-overload": true
+   }
+  },
+  {
+   "id": "mercury",
+   "name": "Mercury",
+   "niche": "fintech",
+   "url": "https://mercury.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Radically different banking",
+    "words": 3,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Loved by 450K+ of the most ambitious entrepreneurs on the planet",
+     "words": 11,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Apply online in 10 minutes",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Earn 1.5% cashback on credit spend",
+     "words": 6,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Earn up to 4.36% yield with Mercury Treasury",
+     "words": 8,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": true,
+     "namesBrand": true,
+     "case": "sentence"
+    },
+    {
+     "quote": "$1B in annualized revenue and 4+ years profitable",
+     "words": 8,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    3,
+    11,
+    5,
+    6,
+    8,
+    8
+   ],
+   "primaryCTAs": [
+    "Open account",
+    "Launch demo",
+    "Explore credit cards"
+   ],
+   "ctaAvgWords": 2.3,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Products",
+    "Solutions",
+    "Resources",
+    "Pricing",
+    "Log in"
+   ],
+   "body": {
+    "sentencesMeasured": 28,
+    "lowConfidence": false,
+    "avgSentenceWords": 5.9,
+    "sentenceWordsStdev": 4.3,
+    "sentenceLengthCV": 0.73,
+    "shareSentences_le6Words": 0.71,
+    "shareSentences_ge20Words": 0.04,
+    "specificShare": 0.14,
+    "specificBreakdown": {
+     "number": 4,
+     "time": 0,
+     "material": 0,
+     "proper": 0
+    },
+    "weShare": 0.04,
+    "youShare": 0.29,
+    "neitherShare": 0.68,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.62,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Benefit heads each carry one number with unit (10 minutes, 1.5%, 4.36%).",
+    "Body uses before/after pairs ('Banking's been a headache. Now, it's a head start.') - a rhythm AI also overuses."
+   ],
+   "tellHits": {
+    "hype-adjective": [
+     "Next-level account security"
+    ],
+    "em-dash-heavy": true
+   }
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "niche": "fintech",
+   "url": "https://wise.com/gb/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "The current account for home and abroad",
+    "words": 7,
+    "segments": 1,
+    "form": "phrase",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "We move billions for millions worldwide, every year",
+     "words": 8,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "The account that moves with you",
+     "words": 6,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "One smart app, 60 million downloads",
+     "words": 6,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Your money, not ours",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Wise works nearly everywhere",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    7,
+    8,
+    6,
+    6,
+    4,
+    4
+   ],
+   "primaryCTAs": [
+    "Open an account in minutes",
+    "Send money now",
+    "Open a free account"
+   ],
+   "ctaAvgWords": 4,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Personal",
+    "Business",
+    "Platform",
+    "Help",
+    "Log in"
+   ],
+   "body": {
+    "sentencesMeasured": 24,
+    "lowConfidence": false,
+    "avgSentenceWords": 9.5,
+    "sentenceWordsStdev": 4.9,
+    "sentenceLengthCV": 0.52,
+    "shareSentences_le6Words": 0.38,
+    "shareSentences_ge20Words": 0.0,
+    "specificShare": 0.33,
+    "specificBreakdown": {
+     "number": 7,
+     "time": 0,
+     "material": 0,
+     "proper": 1
+    },
+    "weShare": 0.08,
+    "youShare": 0.42,
+    "neitherShare": 0.5,
+    "emDashPer100BodyWords": 0.87,
+    "emDashPer100VisibleWords": 0.14,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "you",
+   "notes": [
+    "Audience sub-heads are literal ('For relocators', 'For travellers', 'For kids').",
+    "Claims carry measured caveats: 'Over 70% arrive in under 20 seconds', '150+ countries', '2 million ATMs'."
+   ],
+   "tellHits": {
+    "mirrored-pair-headline": [
+     "One smart app, 60 million downloads",
+     "Your money, not ours"
+    ],
+    "noun-that-verbs-tagline": [
+     "The account that moves with you"
+    ],
+    "not-x-antithesis": [
+     "Your money, not ours",
+     "Enter new markets in minutes, not months."
+    ],
+    "triad-list": [
+     "Repeat payments, rate guarantees and more."
+    ]
+   }
+  },
+  {
+   "id": "counterculture",
+   "name": "Counter Culture Coffee",
+   "niche": "coffee-cafe",
+   "url": "https://counterculturecoffee.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Our Coffees",
+    "words": 2,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": "no text hero; first h1 is a product-grid label",
+   "sectionHeadlines": [
+    {
+     "quote": "What our customers are saying",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Gift a Coffee Subscription",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Brew Guides",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Subscribe & Save",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Can't Decide?",
+     "words": 2,
+     "segments": 1,
+     "form": "fragment",
+     "endsWithFullStop": false,
+     "question": true,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    2,
+    5,
+    4,
+    2,
+    2,
+    2
+   ],
+   "primaryCTAs": [
+    "SHOP NOW",
+    "START A SUBSCRIPTION",
+    "Take the quiz",
+    "EXPLORE THE GUIDE"
+   ],
+   "ctaAvgWords": 2.8,
+   "ctaGeneric": [
+    "SHOP NOW"
+   ],
+   "navLabels": [
+    "Coffee",
+    "Subscriptions",
+    "Gifts",
+    "Learn",
+    "Coffee Quiz"
+   ],
+   "body": {
+    "sentencesMeasured": 11,
+    "lowConfidence": false,
+    "avgSentenceWords": 5.3,
+    "sentenceWordsStdev": 2.1,
+    "sentenceLengthCV": 0.41,
+    "shareSentences_le6Words": 0.64,
+    "shareSentences_ge20Words": 0.0,
+    "specificShare": 0.36,
+    "specificBreakdown": {
+     "number": 4,
+     "time": 0,
+     "material": 0,
+     "proper": 0
+    },
+    "weShare": 0.36,
+    "youShare": 0.27,
+    "neitherShare": 0.45,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 18.2
+   },
+   "pronounStance": "we+you",
+   "notes": [
+    "Section heads are plain nouns or store labels ('Brew Guides'), not taglines.",
+    "Copy volume is low; values appear as 2-word proof chips (B Corp Certified, Transparently Traded)."
+   ],
+   "tellHits": {
+    "rhetorical-question-headline": [
+     "Can't Decide?"
+    ],
+    "exclamation": [
+     "Our 2026 Holiday Gift Guide is here!",
+     "Our 2026 Holiday Gift Guide has arrived!"
+    ],
+    "headline-rhythm-uniform": true,
+    "mostly-short-headlines": true,
+    "sentence-length-uniform": true
+   }
+  },
+  {
+   "id": "workshop",
+   "name": "Workshop Coffee",
+   "niche": "coffee-cafe",
+   "url": "https://www.workshopcoffee.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Christmas at Workshop",
+    "words": 3,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": true,
+    "case": "sentence"
+   },
+   "heroNote": "seasonal banner h2 (no h1)",
+   "sectionHeadlines": [
+    {
+     "quote": "New Roasts",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Available year-round",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Workshop Cafe & Academy",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "title"
+    },
+    {
+     "quote": "The Workshop Ethos",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "title"
+    },
+    {
+     "quote": "Become a Wholesale Partner",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    }
+   ],
+   "headlineWordCounts": [
+    3,
+    2,
+    2,
+    3,
+    3,
+    4
+   ],
+   "primaryCTAs": [
+    "Shop Now",
+    "Visit Us",
+    "Read Journal",
+    "Wholesale Enquiry"
+   ],
+   "ctaAvgWords": 2,
+   "ctaGeneric": [
+    "Shop Now"
+   ],
+   "navLabels": [
+    "Find Your Coffee",
+    "Log in",
+    "Cart"
+   ],
+   "body": {
+    "sentencesMeasured": 13,
+    "lowConfidence": false,
+    "avgSentenceWords": 14.2,
+    "sentenceWordsStdev": 5.6,
+    "sentenceLengthCV": 0.4,
+    "shareSentences_le6Words": 0.08,
+    "shareSentences_ge20Words": 0.15,
+    "specificShare": 0.38,
+    "specificBreakdown": {
+     "number": 3,
+     "time": 0,
+     "material": 1,
+     "proper": 1
+    },
+    "weShare": 0.38,
+    "youShare": 0.08,
+    "neitherShare": 0.54,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.32,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "we",
+   "notes": [
+    "Product cards use 3 tasting notes (e.g. lime curd / blackcurrant / cane sugar) - flavour words, not adjectives.",
+    "Place and track record are exact: a named street in Belgravia, '15 years of roasting'."
+   ],
+   "tellHits": {
+    "from-x-to-y": [
+     "From independent cafés to five-star hotels, 15 years of roasting for the…"
+    ],
+    "adjective-stack": [
+     "We're devoted to preserving, refining and enhancing our raw beans into truly…"
+    ],
+    "headline-rhythm-uniform": true,
+    "mostly-short-headlines": true,
+    "sentence-length-uniform": true,
+    "em-dash-heavy": true
+   }
+  },
+  {
+   "id": "monmouth",
+   "name": "Monmouth Coffee",
+   "niche": "coffee-cafe",
+   "url": "https://www.monmouthcoffee.co.uk/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Announcements",
+    "words": 1,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": "no h1; page opens on a news block",
+   "sectionHeadlines": [
+    {
+     "quote": "About Us",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "New on the Counter",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Finca Don Carlos",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Latest News",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Our Shops",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    1,
+    2,
+    4,
+    3,
+    2,
+    2
+   ],
+   "primaryCTAs": [
+    "Farm info",
+    "Continue reading",
+    "Christmas treats"
+   ],
+   "ctaAvgWords": 2,
+   "ctaGeneric": [],
+   "navLabels": [
+    "MENU"
+   ],
+   "body": {
+    "sentencesMeasured": 21,
+    "lowConfidence": false,
+    "avgSentenceWords": 14.8,
+    "sentenceWordsStdev": 8.1,
+    "sentenceLengthCV": 0.55,
+    "shareSentences_le6Words": 0.1,
+    "shareSentences_ge20Words": 0.29,
+    "specificShare": 0.57,
+    "specificBreakdown": {
+     "number": 6,
+     "time": 0,
+     "material": 3,
+     "proper": 3
+    },
+    "weShare": 0.62,
+    "youShare": 0.0,
+    "neitherShare": 0.38,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 4.8
+   },
+   "pronounStance": "we",
+   "notes": [
+    "Headings are farm names and shop neighbourhoods (Covent Garden, Bermondsey, The Borough).",
+    "Body is plain first-person-plural diary ('Last month we had the great pleasure of heading down to Cornwall'); opening hours written out in full."
+   ],
+   "tellHits": {
+    "exclamation": [
+     "Panettone have arrived on our counters!"
+    ],
+    "headline-rhythm-uniform": true,
+    "mostly-short-headlines": true
+   }
+  },
+  {
+   "id": "onyx",
+   "name": "Onyx Coffee Lab",
+   "niche": "coffee-cafe",
+   "url": "https://onyxcoffeelab.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Join Our Pilgrimage",
+    "words": 3,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "title"
+   },
+   "heroNote": "no h1; first h2",
+   "sectionHeadlines": [
+    {
+     "quote": "BOX SETS",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    },
+    {
+     "quote": "Classes",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Explore Our Coffee",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Wholesale",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Come Visit Us",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    }
+   ],
+   "headlineWordCounts": [
+    3,
+    2,
+    1,
+    3,
+    1,
+    3
+   ],
+   "primaryCTAs": [
+    "Explore Now",
+    "See Box Sets",
+    "Explore Coffee Subscriptions",
+    "Our Locations"
+   ],
+   "ctaAvgWords": 2.5,
+   "ctaGeneric": [
+    "Explore Now"
+   ],
+   "navLabels": [
+    "Coffee",
+    "Subscribe",
+    "Tea",
+    "Chocolate",
+    "Wholesale",
+    "Locations",
+    "Learn"
+   ],
+   "body": {
+    "sentencesMeasured": 80,
+    "lowConfidence": false,
+    "avgSentenceWords": 9.3,
+    "sentenceWordsStdev": 7.0,
+    "sentenceLengthCV": 0.75,
+    "shareSentences_le6Words": 0.56,
+    "shareSentences_ge20Words": 0.15,
+    "specificShare": 0.41,
+    "specificBreakdown": {
+     "number": 21,
+     "time": 0,
+     "material": 0,
+     "proper": 12
+    },
+    "weShare": 0.33,
+    "youShare": 0.17,
+    "neitherShare": 0.56,
+    "emDashPer100BodyWords": 0.54,
+    "emDashPer100VisibleWords": 0.19,
+    "exclamationsPer100Sentences": 6.2
+   },
+   "pronounStance": "we",
+   "notes": [
+    "Coffee cards = origin + farm + 4 flavour notes separated by pipes.",
+    "Uses a named region and farm (Huehuetenango, Finca El Injerto) inside a single descriptive sentence."
+   ],
+   "tellHits": {
+    "whether-youre": [
+     "Whether you're team Framily, team Krampus, or making room for both, we're…",
+     "Whether you've been with us from the start or you're just discovering…"
+    ],
+    "triad-list": [
+     "We're baristas, roasters and cafe owners.",
+     "Morning, midday, or even an after-work snack."
+    ],
+    "hype-adjective": [
+     "Sign up for Onyx emails to unlock access to everything we're excited…"
+    ],
+    "exclamation": [
+     "Explore our box sets for smaller sample packs or even a collection…",
+     "Get something for all the people in your circle this year!",
+     "Learn More By Clicking Below!",
+     "We get new single origins each week that come from all around…",
+     "Explore the new offerings and find your new favorite way to start…"
+    ],
+    "headline-rhythm-uniform": true,
+    "mostly-short-headlines": true
+   }
+  },
+  {
+   "id": "stumptown",
+   "name": "Stumptown Coffee",
+   "niche": "coffee-cafe",
+   "url": "https://www.stumptowncoffee.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Join the Club",
+    "words": 3,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": "no h1; first h2",
+   "sectionHeadlines": [
+    {
+     "quote": "Join the Club",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Holiday Dressing",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "NANO CHALLA",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    }
+   ],
+   "headlineWordCounts": [
+    3,
+    3,
+    2,
+    2
+   ],
+   "primaryCTAs": [
+    "SHOP THE GIFT GUIDE",
+    "Subscribe",
+    "Get Evergreen",
+    "Get Nano Challa"
+   ],
+   "ctaAvgWords": 2.5,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Coffee Quiz"
+   ],
+   "body": {
+    "sentencesMeasured": 43,
+    "lowConfidence": false,
+    "avgSentenceWords": 10.3,
+    "sentenceWordsStdev": 5.4,
+    "sentenceLengthCV": 0.53,
+    "shareSentences_le6Words": 0.37,
+    "shareSentences_ge20Words": 0.05,
+    "specificShare": 0.44,
+    "specificBreakdown": {
+     "number": 3,
+     "time": 0,
+     "material": 1,
+     "proper": 15
+    },
+    "weShare": 0.05,
+    "youShare": 0.28,
+    "neitherShare": 0.67,
+    "emDashPer100BodyWords": 0.45,
+    "emDashPer100VisibleWords": 0.25,
+    "exclamationsPer100Sentences": 2.3
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "CTAs name the product: 'Get Evergreen', 'Get Nano Challa'.",
+    "Wit is one aside, then facts ('No secret handshakes required.'); artist credited by name and city."
+   ],
+   "tellHits": {
+    "for-people-who": [
+     "The Stumptown Coffee Club is our coffee subscription built for people who…"
+    ],
+    "hype-adjective": [
+     "An iconic brewer with a timeless design, the Chemex lives on kitchen…"
+    ],
+    "exclamation": [
+     "You are $45 away from free shipping!"
+    ],
+    "mostly-short-headlines": true
+   }
+  },
+  {
+   "id": "dishoom",
+   "name": "Dishoom",
+   "niche": "restaurant",
+   "url": "https://www.dishoom.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "\"Look across the bay. You'll be walking and eating your way…",
+    "words": 11,
+    "segments": 2,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "\"From Bombay with Love\"",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Christmas at Dishoom",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": true,
+     "case": "sentence"
+    },
+    {
+     "quote": "Eat your way through the city",
+     "words": 6,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Rejoice in festive fare",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Brand-new Christmas buns have arrived",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    11,
+    4,
+    3,
+    6,
+    4,
+    5
+   ],
+   "primaryCTAs": [
+    "Book a table",
+    "Explore cafés",
+    "Book Christmas",
+    "Buy a gift voucher"
+   ],
+   "ctaAvgWords": 2.8,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Book a table",
+    "Cafés",
+    "Menus",
+    "Shop",
+    "Festivities"
+   ],
+   "body": {
+    "sentencesMeasured": 47,
+    "lowConfidence": false,
+    "avgSentenceWords": 10.6,
+    "sentenceWordsStdev": 7.1,
+    "sentenceLengthCV": 0.67,
+    "shareSentences_le6Words": 0.36,
+    "shareSentences_ge20Words": 0.11,
+    "specificShare": 0.45,
+    "specificBreakdown": {
+     "number": 5,
+     "time": 0,
+     "material": 3,
+     "proper": 13
+    },
+    "weShare": 0.06,
+    "youShare": 0.09,
+    "neitherShare": 0.85,
+    "emDashPer100BodyWords": 0.2,
+    "emDashPer100VisibleWords": 0.28,
+    "exclamationsPer100Sentences": 2.1
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Image captions as storytelling: 'ABOVE:' + exact place and year (a named café on Grant Road, 1914).",
+    "Dish names stay in their own language with 2-3 sensory adjectives (velvety, soft, plump)."
+   ],
+   "tellHits": {
+    "triad-list": [
+     "ABOVE: Succulent grills, perky salads and silky curries"
+    ],
+    "hype-adjective": [
+     "The evening brings smoky, melt-in-mouth grills, robust and spicy curries."
+    ],
+    "exclamation": [
+     "Etc., etc., etc!"
+    ],
+    "em-dash-heavy": true
+   }
+  },
+  {
+   "id": "tartine",
+   "name": "Tartine Bakery",
+   "niche": "restaurant",
+   "url": "https://tartinebakery.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Welcome to Tartine",
+    "words": 3,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": true,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Tartine Happenings",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": true,
+     "case": "sentence"
+    },
+    {
+     "quote": "SPECIAL ORDER CAKES",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    },
+    {
+     "quote": "PRE ORDER CAKES & TARTS",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    },
+    {
+     "quote": "Gift Cards",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "WHO WE ARE",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    }
+   ],
+   "headlineWordCounts": [
+    3,
+    2,
+    3,
+    4,
+    2,
+    3
+   ],
+   "primaryCTAs": [
+    "Order",
+    "National Shipping",
+    "Inner Sunset SF",
+    "Mill Valley"
+   ],
+   "ctaAvgWords": 2,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Order",
+    "National Shipping"
+   ],
+   "body": {
+    "sentencesMeasured": 27,
+    "lowConfidence": false,
+    "avgSentenceWords": 10.0,
+    "sentenceWordsStdev": 7.8,
+    "sentenceLengthCV": 0.77,
+    "shareSentences_le6Words": 0.48,
+    "shareSentences_ge20Words": 0.15,
+    "specificShare": 0.44,
+    "specificBreakdown": {
+     "number": 8,
+     "time": 0,
+     "material": 0,
+     "proper": 4
+    },
+    "weShare": 0.26,
+    "youShare": 0.15,
+    "neitherShare": 0.59,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 3.7
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Operational specifics in body: 'seven day lead time', pick-up street address, '4 locations' / '7 locations'.",
+    "Location names are the buttons."
+   ],
+   "tellHits": {
+    "meet-introducing-opener": [
+     "Welcome to Tartine"
+    ],
+    "exclamation": [
+     "You can send as a gift or treat yourself!"
+    ],
+    "headline-rhythm-uniform": true,
+    "mostly-short-headlines": true
+   }
+  },
+  {
+   "id": "sweetgreen",
+   "name": "sweetgreen",
+   "niche": "restaurant",
+   "url": "https://www.sweetgreen.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "SERVED WARMMM",
+    "words": 2,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "caps"
+   },
+   "heroNote": "hero is a styled <p>, no h1",
+   "sectionHeadlines": [
+    {
+     "quote": "Harvest Bowl",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Miso Glazed Salmon",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "SWEETGREEN FOR WORK",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "caps"
+    },
+    {
+     "quote": "All the ways we keep your workplace working",
+     "words": 8,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Step inside the sweetgreen kitchen",
+     "words": 5,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    2,
+    2,
+    3,
+    3,
+    8,
+    5
+   ],
+   "primaryCTAs": [
+    "Order now",
+    "Open in app",
+    "Let us know"
+   ],
+   "ctaAvgWords": 2.7,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Warm Bowls and Plates",
+    "Salads",
+    "Sides"
+   ],
+   "body": {
+    "sentencesMeasured": 21,
+    "lowConfidence": false,
+    "avgSentenceWords": 12.2,
+    "sentenceWordsStdev": 8.6,
+    "sentenceLengthCV": 0.7,
+    "shareSentences_le6Words": 0.38,
+    "shareSentences_ge20Words": 0.19,
+    "specificShare": 0.43,
+    "specificBreakdown": {
+     "number": 3,
+     "time": 0,
+     "material": 1,
+     "proper": 5
+    },
+    "weShare": 0.24,
+    "youShare": 0.05,
+    "neitherShare": 0.71,
+    "emDashPer100BodyWords": 0.39,
+    "emDashPer100VisibleWords": 0.2,
+    "exclamationsPer100Sentences": 4.8
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Menu items are full ingredient lists plus allergens, no adjectives.",
+    "Hero plays with spelling ('WARMMM') - one joke, then plain menu data."
+   ],
+   "tellHits": {
+    "exclamation": [
+     "Check out our regional bakery partners here!"
+    ],
+    "mostly-short-headlines": true
+   }
+  },
+  {
+   "id": "patagonia",
+   "name": "Patagonia",
+   "niche": "fashion-ecommerce",
+   "url": "https://www.patagonia.com/home/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Gift Guide",
+    "words": 2,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": "seasonal",
+   "sectionHeadlines": [
+    {
+     "quote": "Best Sellers",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Used to be cool. Still is.",
+     "words": 6,
+     "segments": 2,
+     "form": "fragment-stack",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Latest Stories",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Activism",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    2,
+    2,
+    6,
+    2,
+    1
+   ],
+   "primaryCTAs": [
+    "Shop Now",
+    "Read Yvon’s Letter",
+    "View Ironclad Guarantee",
+    "Explore Worn Wear"
+   ],
+   "ctaAvgWords": 2.8,
+   "ctaGeneric": [
+    "Shop Now"
+   ],
+   "navLabels": [
+    "Women’s",
+    "Men’s",
+    "Kids’ & Baby",
+    "Packs & Gear",
+    "Stories",
+    "Activism"
+   ],
+   "body": {
+    "sentencesMeasured": 19,
+    "lowConfidence": false,
+    "avgSentenceWords": 7.8,
+    "sentenceWordsStdev": 5.8,
+    "sentenceLengthCV": 0.75,
+    "shareSentences_le6Words": 0.68,
+    "shareSentences_ge20Words": 0.05,
+    "specificShare": 0.21,
+    "specificBreakdown": {
+     "number": 3,
+     "time": 0,
+     "material": 0,
+     "proper": 1
+    },
+    "weShare": 0.47,
+    "youShare": 0.11,
+    "neitherShare": 0.47,
+    "emDashPer100BodyWords": 1.35,
+    "emDashPer100VisibleWords": 0.3,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "we",
+   "notes": [
+    "One-liner with a signed founder letter as the CTA ('Read Yvon's Letter').",
+    "Shipping and guarantees in exact days ('within 1-2 business days')."
+   ],
+   "tellHits": {
+    "fragment-stack-headline": [
+     "Used to be cool. Still is."
+    ],
+    "mostly-short-headlines": true,
+    "em-dash-heavy": true
+   }
+  },
+  {
+   "id": "kotn",
+   "name": "Kotn",
+   "niche": "fashion-ecommerce",
+   "url": "https://kotn.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Shop New Arrivals",
+    "words": 3,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "title"
+   },
+   "heroNote": "no h1; first section h2",
+   "sectionHeadlines": [
+    {
+     "quote": "Gifts That Last",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Shop the Gift Guide",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "25 schools built. 5,127 farms supported.",
+     "words": 6,
+     "segments": 2,
+     "form": "fragment-stack",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "About us",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Follow along on Instagram",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    3,
+    3,
+    4,
+    6,
+    2,
+    4
+   ],
+   "primaryCTAs": [
+    "Shop now",
+    "Follow @kotn"
+   ],
+   "ctaAvgWords": 2,
+   "ctaGeneric": [
+    "Shop now"
+   ],
+   "navLabels": [
+    "Gifts for Her",
+    "Gifts for Him",
+    "Little Luxuries",
+    "Gifts for Home",
+    "Our Schools"
+   ],
+   "body": {
+    "sentencesMeasured": 19,
+    "lowConfidence": false,
+    "avgSentenceWords": 10.4,
+    "sentenceWordsStdev": 7.1,
+    "sentenceLengthCV": 0.68,
+    "shareSentences_le6Words": 0.42,
+    "shareSentences_ge20Words": 0.11,
+    "specificShare": 0.47,
+    "specificBreakdown": {
+     "number": 6,
+     "time": 0,
+     "material": 0,
+     "proper": 3
+    },
+    "weShare": 0.26,
+    "youShare": 0.26,
+    "neitherShare": 0.47,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "we+you",
+   "notes": [
+    "Impact told as a dated story: 2016, 2017, '37 students' in the first school.",
+    "Product names carry colour names ('Gypsum', 'Tawny Port') and prices."
+   ],
+   "tellHits": {
+    "fragment-stack-headline": [
+     "25 schools built. 5,127 farms supported."
+    ],
+    "mirrored-pair-headline": [
+     "25 schools built. 5,127 farms supported."
+    ],
+    "noun-that-verbs-tagline": [
+     "Gifts That Last"
+    ],
+    "hype-adjective": [
+     "Curated picks for everyone on your list."
+    ],
+    "headline-rhythm-uniform": true,
+    "vague-cta-majority": true
+   }
+  },
+  {
+   "id": "tatcha",
+   "name": "Tatcha",
+   "niche": "beauty-skincare",
+   "url": "https://www.tatcha.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Delivered with Love",
+    "words": 3,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": "seasonal",
+   "sectionHeadlines": [
+    {
+     "quote": "The Gift Guide",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Shop by Skin Type",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Matcha Moments Gift Set",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Curate a Gift Set",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Ritual Finder",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    3,
+    3,
+    4,
+    4,
+    4,
+    2
+   ],
+   "primaryCTAs": [
+    "Shop Gifts",
+    "Add to Bag",
+    "Discover Gifts"
+   ],
+   "ctaAvgWords": 2.3,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Skin Type",
+    "Benefits",
+    "Our Story",
+    "Ritual Finder"
+   ],
+   "body": {
+    "sentencesMeasured": 39,
+    "lowConfidence": false,
+    "avgSentenceWords": 7.9,
+    "sentenceWordsStdev": 5.7,
+    "sentenceLengthCV": 0.72,
+    "shareSentences_le6Words": 0.49,
+    "shareSentences_ge20Words": 0.03,
+    "specificShare": 0.26,
+    "specificBreakdown": {
+     "number": 2,
+     "time": 0,
+     "material": 1,
+     "proper": 7
+    },
+    "weShare": 0.03,
+    "youShare": 0.1,
+    "neitherShare": 0.87,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.02,
+    "exclamationsPer100Sentences": 15.4
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Reviews quoted at length with the reviewer's age, skin type and job ('I work in film and television').",
+    "Origin story names the founder and Japan in a single long sentence."
+   ],
+   "tellHits": {
+    "hype-adjective": [
+     "Share timeless skincare gifts, just in time.",
+     "Explore curated gifts for your whole list."
+    ],
+    "exclamation": [
+     "\"I have been using this face cream for years and absolutely nothing…",
+     "This cream is like heaven on my face!!",
+     "Highly recommended!!\""
+    ],
+    "headline-rhythm-uniform": true
+   }
+  },
+  {
+   "id": "brightland",
+   "name": "Brightland",
+   "niche": "beauty-skincare",
+   "url": "https://brightland.co/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "The Holiday Hosting Set",
+    "words": 4,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "title"
+   },
+   "heroNote": "first h1 is the logo; second h1 used",
+   "sectionHeadlines": [
+    {
+     "quote": "Gifts in Good Taste",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Oils & Vinegars",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Corporate Gifting",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Loved by 600,000+ Customers",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "California-Grown",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    4,
+    4,
+    2,
+    2,
+    4,
+    1
+   ],
+   "primaryCTAs": [
+    "Shop Best Sellers",
+    "Add to Cart — $120",
+    "Shop the Set",
+    "Subscribe & save 10%"
+   ],
+   "ctaAvgWords": 3.2,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Shop all"
+   ],
+   "body": {
+    "sentencesMeasured": 80,
+    "lowConfidence": false,
+    "avgSentenceWords": 8.6,
+    "sentenceWordsStdev": 5.9,
+    "sentenceLengthCV": 0.69,
+    "shareSentences_le6Words": 0.54,
+    "shareSentences_ge20Words": 0.07,
+    "specificShare": 0.4,
+    "specificBreakdown": {
+     "number": 4,
+     "time": 0,
+     "material": 23,
+     "proper": 5
+    },
+    "weShare": 0.06,
+    "youShare": 0.11,
+    "neitherShare": 0.85,
+    "emDashPer100BodyWords": 0.29,
+    "emDashPer100VisibleWords": 0.89,
+    "exclamationsPer100Sentences": 3.8
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "CTA buttons carry the price ('Add to Cart — $120').",
+    "Set descriptions are inventory lists: product names + count + material ('two gold spouts', '20 recipe cards')."
+   ],
+   "tellHits": {
+    "triad-list": [
+     "The classics, boxed and ready.",
+     "Shopping for colleagues, clients, or large events?",
+     "Freshly crushed garlic, rich and savory"
+    ],
+    "hype-adjective": [
+     "Always clean, crafted for flavor, and 100% California made to the highest…",
+     "Seamless bulk-ordering, concierge support, and volume discounts for a gift-ready festive season."
+    ],
+    "exclamation": [
+     "'Tis the season for gift giving!",
+     "\"The olive oils are an absolute game changer!",
+     "Drizzle any of flavors to finish a dish and you will feel…"
+    ],
+    "headline-rhythm-uniform": true,
+    "em-dash-heavy": true
+   }
+  },
+  {
+   "id": "floyd",
+   "name": "Floyd",
+   "niche": "furniture-home",
+   "url": "https://www.floydhome.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Floyd Home",
+    "words": 2,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": true,
+    "case": "sentence"
+   },
+   "heroNote": "h1 is the brand; the real hero line is an h2",
+   "sectionHeadlines": [
+    {
+     "quote": "Since 2013, Floyd has made modular furniture designed to grow with you…",
+     "words": 12,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    },
+    {
+     "quote": "01 - CHOOSE",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    },
+    {
+     "quote": "02 - ADD",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    },
+    {
+     "quote": "03 - CHANGE",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    },
+    {
+     "quote": "NEW: THE FLOYD BED - UPHOLSTERED",
+     "words": 5,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "caps"
+    }
+   ],
+   "headlineWordCounts": [
+    2,
+    12,
+    2,
+    2,
+    2,
+    5
+   ],
+   "primaryCTAs": [
+    "Shop All",
+    "The Floyd Bed In Color"
+   ],
+   "ctaAvgWords": 3.5,
+   "ctaGeneric": [
+    "Shop All"
+   ],
+   "navLabels": [
+    "Shop",
+    "Membership",
+    "Stories for Home",
+    "Trade & Contract",
+    "Contact"
+   ],
+   "body": {
+    "sentencesMeasured": 33,
+    "lowConfidence": false,
+    "avgSentenceWords": 8.7,
+    "sentenceWordsStdev": 5.8,
+    "sentenceLengthCV": 0.67,
+    "shareSentences_le6Words": 0.42,
+    "shareSentences_ge20Words": 0.06,
+    "specificShare": 0.42,
+    "specificBreakdown": {
+     "number": 10,
+     "time": 1,
+     "material": 0,
+     "proper": 3
+    },
+    "weShare": 0.06,
+    "youShare": 0.21,
+    "neitherShare": 0.73,
+    "emDashPer100BodyWords": 1.4,
+    "emDashPer100VisibleWords": 0.4,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Promo lines give a price ceiling ('Queen Bed w/ Headboard For Under $1,200').",
+    "Uses numbered 3-step labels (real sites do this too - not an AI-only tell)."
+   ],
+   "tellHits": {
+    "hype-adjective": [
+     "Members save 20% sitewide and can save even more—shop our modular Add-On…",
+     "A timeless tudor revival home that's proof great spaces come together over…"
+    ],
+    "mostly-short-headlines": true,
+    "em-dash-heavy": true,
+    "vague-cta-majority": true,
+    "numbered-eyebrows": true
+   }
+  },
+  {
+   "id": "burrow",
+   "name": "Burrow",
+   "niche": "furniture-home",
+   "url": "https://burrow.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "We Fixed What Furniture Gets Wrong",
+    "words": 6,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "title"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "We've rethought everything — starting with modularity.",
+     "words": 6,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Furniture Designed for modern life at home",
+     "words": 7,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Fast, affordable shipping",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    6,
+    6,
+    7,
+    3
+   ],
+   "primaryCTAs": [
+    "Shop now",
+    "Shop Bestsellers",
+    "Free Swatches",
+    "Schedule Consultation"
+   ],
+   "ctaAvgWords": 2,
+   "ctaGeneric": [
+    "Shop now"
+   ],
+   "navLabels": [
+    "Storage",
+    "Seating",
+    "Sleeper Sofas",
+    "Dining",
+    "Bedroom",
+    "Outdoor"
+   ],
+   "body": {
+    "sentencesMeasured": 22,
+    "lowConfidence": false,
+    "avgSentenceWords": 8.3,
+    "sentenceWordsStdev": 5.3,
+    "sentenceLengthCV": 0.64,
+    "shareSentences_le6Words": 0.45,
+    "shareSentences_ge20Words": 0.09,
+    "specificShare": 0.18,
+    "specificBreakdown": {
+     "number": 2,
+     "time": 0,
+     "material": 0,
+     "proper": 2
+    },
+    "weShare": 0.14,
+    "youShare": 0.32,
+    "neitherShare": 0.64,
+    "emDashPer100BodyWords": 0.55,
+    "emDashPer100VisibleWords": 0.26,
+    "exclamationsPer100Sentences": 4.5
+   },
+   "pronounStance": "you",
+   "notes": [
+    "Hero is a first-person claim with a verb ('We Fixed...').",
+    "Body grounds claims in a problem ('fit through even the tightest spaces', 'Delivered in days, not months')."
+   ],
+   "tellHits": {
+    "not-x-antithesis": [
+     "Delivered in days, not months.",
+     "Unlike other furniture brands, we keep inventory on hand thanks to our…",
+     "And it arrives in normal shipping boxes, not expensive freight."
+    ],
+    "from-x-to-y": [
+     "Cushions engineered for every lounge style -- from supportive to sink-in.",
+     "From hidden storage to truly comfortable sleeper sofas, every detail solves a…"
+    ],
+    "triad-list": [
+     "Pieces that adapt, move, and grow with you."
+    ],
+    "exclamation": [
+     "Don't just take it from us!"
+    ],
+    "em-dash-heavy": true
+   }
+  },
+  {
+   "id": "parachute",
+   "name": "Parachute",
+   "niche": "furniture-home",
+   "url": "https://www.parachutehome.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Gifts To Wish For",
+    "words": 4,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "title"
+   },
+   "heroNote": "seasonal",
+   "sectionHeadlines": [
+    {
+     "quote": "Best Sellers",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Cold outside. Cozy inside.",
+     "words": 4,
+     "segments": 2,
+     "form": "fragment-stack",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "A more considered palette.",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Back In Stock",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Our most-loved fabrications.",
+     "words": 3,
+     "segments": 1,
+     "form": "fragment",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    4,
+    2,
+    4,
+    4,
+    3,
+    3
+   ],
+   "primaryCTAs": [
+    "Shop Gift Guide",
+    "Shop all bestsellers",
+    "Shop all bedding"
+   ],
+   "ctaAvgWords": 3,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Best Sellers",
+    "New",
+    "Bedding",
+    "Pillows + Duvets",
+    "Mattress",
+    "Bath + Robes",
+    "Decor"
+   ],
+   "body": {
+    "sentencesMeasured": 1,
+    "lowConfidence": true,
+    "avgSentenceWords": 3,
+    "sentenceWordsStdev": 0.0,
+    "sentenceLengthCV": 0.0,
+    "shareSentences_le6Words": 1.0,
+    "shareSentences_ge20Words": 0.0,
+    "specificShare": 0.0,
+    "specificBreakdown": {
+     "number": 0,
+     "time": 0,
+     "material": 0,
+     "proper": 0
+    },
+    "weShare": 0.0,
+    "youShare": 0.0,
+    "neitherShare": 1.0,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.14,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Material names are the sub-navigation (Percale, Linen, Brushed Cotton).",
+    "Product rows show price ranges, not adjectives."
+   ],
+   "tellHits": {
+    "fragment-stack-headline": [
+     "Cold outside. Cozy inside."
+    ],
+    "short-fragment-with-full-stop": [
+     "A more considered palette.",
+     "Our most-loved fabrications."
+    ],
+    "mirrored-pair-headline": [
+     "Cold outside. Cozy inside."
+    ],
+    "headline-rhythm-uniform": true
+   }
+  },
+  {
+   "id": "schoolhouse",
+   "name": "Schoolhouse",
+   "niche": "furniture-home",
+   "url": "https://www.schoolhouse.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "'Tis the Season for Color",
+    "words": 5,
+    "segments": 1,
+    "form": "phrase",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": "h1 is visually hidden 'Schoolhouse homepage'",
+   "sectionHeadlines": [
+    {
+     "quote": "Worth the Wait",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Shop Our Favorites",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Layers of the Season",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Shop By Category",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    }
+   ],
+   "headlineWordCounts": [
+    5,
+    3,
+    3,
+    4,
+    3
+   ],
+   "primaryCTAs": [
+    "SHOP NOW",
+    "SHOP LIGHTING"
+   ],
+   "ctaAvgWords": 2,
+   "ctaGeneric": [
+    "SHOP NOW"
+   ],
+   "navLabels": [
+    "Lighting",
+    "Bedding"
+   ],
+   "body": {
+    "sentencesMeasured": 7,
+    "lowConfidence": true,
+    "avgSentenceWords": 9.7,
+    "sentenceWordsStdev": 4.1,
+    "sentenceLengthCV": 0.42,
+    "shareSentences_le6Words": 0.29,
+    "shareSentences_ge20Words": 0.0,
+    "specificShare": 0.0,
+    "specificBreakdown": {
+     "number": 0,
+     "time": 0,
+     "material": 0,
+     "proper": 0
+    },
+    "weShare": 0.14,
+    "youShare": 0.14,
+    "neitherShare": 0.71,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Colour copy names actual colours ('Rich reds, deep greens').",
+    "Deadline promo has a real date ('Order by 12/13')."
+   ],
+   "tellHits": {
+    "headline-rhythm-uniform": true,
+    "mostly-short-headlines": true,
+    "vague-cta-majority": true
+   }
+  },
+  {
+   "id": "lovevery",
+   "name": "Lovevery",
+   "niche": "kids-toys",
+   "url": "https://lovevery.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Save up to 25% and get any Mini Kit free when you…",
+    "words": 13,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": true,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Explore The Play Kits by Age",
+     "words": 6,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "We did all the research so you don't have to",
+     "words": 10,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    13,
+    6,
+    10
+   ],
+   "primaryCTAs": [
+    "Shop The Play Kits",
+    "Explore The Play Kits"
+   ],
+   "ctaAvgWords": 4,
+   "ctaGeneric": [],
+   "navLabels": [
+    "0-12 Months",
+    "1-Year-Old",
+    "2-Year-Old",
+    "3-Year-Old",
+    "4-Year-Old"
+   ],
+   "body": {
+    "sentencesMeasured": 5,
+    "lowConfidence": true,
+    "avgSentenceWords": 10,
+    "sentenceWordsStdev": 4.3,
+    "sentenceLengthCV": 0.43,
+    "shareSentences_le6Words": 0.4,
+    "shareSentences_ge20Words": 0.0,
+    "specificShare": 0.4,
+    "specificBreakdown": {
+     "number": 1,
+     "time": 0,
+     "material": 0,
+     "proper": 1
+    },
+    "weShare": 0.4,
+    "youShare": 0.4,
+    "neitherShare": 0.2,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "we+you",
+   "notes": [
+    "Navigation is literally the child's age.",
+    "A single sourced-sounding stat carries the argument ('Ninety percent of your child's physical brain growth occurs by age 5')."
+   ],
+   "tellHits": {}
+  },
+  {
+   "id": "grimms",
+   "name": "GRIMM'S",
+   "niche": "kids-toys",
+   "url": "https://www.grimms.eu/en/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "GRIMM'S Spiel und Holz Design",
+    "words": 5,
+    "segments": 1,
+    "form": "phrase",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": true,
+    "case": "title"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "For Little Storytellers",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "New 2026",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Made with love in Germany & Europe",
+     "words": 6,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Our Large Rainbow Natural",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Tips and inspiration for living together with children",
+     "words": 8,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    5,
+    3,
+    2,
+    6,
+    4,
+    8
+   ],
+   "primaryCTAs": [
+    "Start shopping",
+    "Discover the collection",
+    "Dive in"
+   ],
+   "ctaAvgWords": 2.3,
+   "ctaGeneric": [
+    "Start shopping",
+    "Discover the collection",
+    "Dive in"
+   ],
+   "navLabels": [
+    "Babies (0-1)",
+    "Toddlers (1-3)",
+    "Preschool (3-6)",
+    "School children and adults",
+    "Children's furniture"
+   ],
+   "body": {
+    "sentencesMeasured": 3,
+    "lowConfidence": true,
+    "avgSentenceWords": 11,
+    "sentenceWordsStdev": 9.9,
+    "sentenceLengthCV": 0.9,
+    "shareSentences_le6Words": 0.67,
+    "shareSentences_ge20Words": 0.33,
+    "specificShare": 0.0,
+    "specificBreakdown": {
+     "number": 0,
+     "time": 0,
+     "material": 0,
+     "proper": 0
+    },
+    "weShare": 0.33,
+    "youShare": 0.67,
+    "neitherShare": 0.33,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "we+you",
+   "notes": [
+    "Age bands as navigation with numbers in brackets.",
+    "Keeps the German company name in the hero instead of a slogan."
+   ],
+   "tellHits": {
+    "built-for-opener": [
+     "Made with love in Germany & Europe"
+    ],
+    "hype-adjective": [
+     "Natural materials and a timeless, minimalist design make our furniture a perfect…"
+    ],
+    "vague-cta-majority": true
+   }
+  },
+  {
+   "id": "givedirectly",
+   "name": "GiveDirectly",
+   "niche": "nonprofit",
+   "url": "https://www.givedirectly.org/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Send money directly to people who need it most.",
+    "words": 9,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": true,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Giving cash is simple",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Read independent reviews and real-world coverage of our work",
+     "words": 9,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "2,322,233 people reached worldwide",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Explore highlights from the field",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    9,
+    4,
+    9,
+    4,
+    5
+   ],
+   "primaryCTAs": [
+    "Give $60 monthly",
+    "Give now",
+    "Read the research"
+   ],
+   "ctaAvgWords": 2.7,
+   "ctaGeneric": [],
+   "navLabels": [
+    "What we do",
+    "Values",
+    "Team",
+    "Financials",
+    "FAQ",
+    "Donate"
+   ],
+   "body": {
+    "sentencesMeasured": 14,
+    "lowConfidence": false,
+    "avgSentenceWords": 21.1,
+    "sentenceWordsStdev": 9.6,
+    "sentenceLengthCV": 0.45,
+    "shareSentences_le6Words": 0.07,
+    "shareSentences_ge20Words": 0.64,
+    "specificShare": 0.5,
+    "specificBreakdown": {
+     "number": 4,
+     "time": 0,
+     "material": 0,
+     "proper": 3
+    },
+    "weShare": 0.29,
+    "youShare": 0.07,
+    "neitherShare": 0.64,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.06,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "The donate button states the amount and frequency ('Give $60 monthly').",
+    "News heads are findings with numbers ('cut infant deaths in half', 'from 20% to 50%') and named countries."
+   ],
+   "tellHits": {
+    "for-people-who": [
+     "Send money directly to people who need it most."
+    ],
+    "hype-adjective": [
+     "Your donation empowers families in poverty to choose how best to improve…"
+    ]
+   }
+  },
+  {
+   "id": "charitywater",
+   "name": "charity: water",
+   "niche": "nonprofit",
+   "url": "https://www.charitywater.org/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "The perfect gift",
+    "words": 3,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": "seasonal",
+   "sectionHeadlines": [
+    {
+     "quote": "Other Ways to Give",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "The perfect gift already exists",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Fine gifts come with a certificate; yours comes with coordinates",
+     "words": 10,
+     "segments": 2,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    3,
+    4,
+    5,
+    10
+   ],
+   "primaryCTAs": [
+    "GIVE NOW"
+   ],
+   "ctaAvgWords": 2,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Careers"
+   ],
+   "body": {
+    "sentencesMeasured": 21,
+    "lowConfidence": false,
+    "avgSentenceWords": 12.4,
+    "sentenceWordsStdev": 7.2,
+    "sentenceLengthCV": 0.58,
+    "shareSentences_le6Words": 0.24,
+    "shareSentences_ge20Words": 0.14,
+    "specificShare": 0.33,
+    "specificBreakdown": {
+     "number": 3,
+     "time": 0,
+     "material": 0,
+     "proper": 4
+    },
+    "weShare": 0.19,
+    "youShare": 0.19,
+    "neitherShare": 0.67,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Uses a 4-adjective luxury-ad parody (Irreplaceable / Lasting / Iconic / Timeless) knowingly, then undercuts it.",
+    "A real triad of fragments appears in body ('Give clean water. Get proof...'), showing triads alone are not proof of AI."
+   ],
+   "tellHits": {}
+  },
+  {
+   "id": "autocamp",
+   "name": "AutoCamp",
+   "niche": "hotel-travel",
+   "url": "https://autocamp.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Where boutique hotel meets nature escape.",
+    "words": 6,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": true,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Inspired Design.",
+     "words": 2,
+     "segments": 1,
+     "form": "fragment",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Iconic Destinations.",
+     "words": 2,
+     "segments": 1,
+     "form": "fragment",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Corporate Meetings & Offsites",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Weddings & Events",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "AutoCamp in the Headlines",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": true,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    6,
+    2,
+    2,
+    3,
+    2,
+    4
+   ],
+   "primaryCTAs": [
+    "BOOK NOW",
+    "Check Availability",
+    "Explore Locations"
+   ],
+   "ctaAvgWords": 2,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Asheville, NC",
+    "Cape Cod, MA",
+    "Catskills, NY",
+    "Joshua Tree, CA",
+    "Yosemite, CA",
+    "Zion, UT"
+   ],
+   "body": {
+    "sentencesMeasured": 44,
+    "lowConfidence": false,
+    "avgSentenceWords": 14.7,
+    "sentenceWordsStdev": 8.5,
+    "sentenceLengthCV": 0.58,
+    "shareSentences_le6Words": 0.2,
+    "shareSentences_ge20Words": 0.32,
+    "specificShare": 0.5,
+    "specificBreakdown": {
+     "number": 1,
+     "time": 0,
+     "material": 0,
+     "proper": 21
+    },
+    "weShare": 0.3,
+    "youShare": 0.41,
+    "neitherShare": 0.41,
+    "emDashPer100BodyWords": 0.47,
+    "emDashPer100VisibleWords": 0.22,
+    "exclamationsPer100Sentences": 4.5
+   },
+   "pronounStance": "we+you",
+   "notes": [
+    "Every location blurb names a real nearby place (Virgin River, Woods Hole, Woodstock, Mariposa).",
+    "Its two-word 'Inspired Design.' / 'Iconic Destinations.' heads are the generic part of an otherwise specific page."
+   ],
+   "tellHits": {
+    "short-fragment-with-full-stop": [
+     "Inspired Design.",
+     "Iconic Destinations."
+    ],
+    "whether-youre": [
+     "Whether you're exploring the national park or taking a dip in the…",
+     "Retreat to AutoCamp Catskills, whether you're hiking one of the scenic trails…"
+    ],
+    "from-x-to-y": [
+     "From stargazing stories to design deep-dives, see what the press is saying…"
+    ],
+    "triad-list": [
+     "With room for six, it's perfect for families and groups."
+    ],
+    "hype-adjective": [
+     "The AutoCamp experience combines the best of mid-century design with modern amenities:…",
+     "Inside of a timeless 31-foot Airstream you'll find a bright and airy…",
+     "Elevate your next corporate event, retreat or meeting with nature as your…"
+    ],
+    "exclamation": [
+     "One of the best, most unique lodging experiences I've had!",
+     "Nothing is more fun than staying in an Airstream where you have…"
+    ],
+    "mostly-short-headlines": true
+   }
+  },
+  {
+   "id": "intrepid",
+   "name": "Intrepid Travel",
+   "niche": "hotel-travel",
+   "url": "https://www.intrepidtravel.com/en",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Real and remarkable small group trips worldwide",
+    "words": 7,
+    "segments": 1,
+    "form": "phrase",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "What sets us apart",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Led by locals",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Share the journey",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Popular destinations",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Get inspired on The Good Times",
+     "words": 6,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    7,
+    4,
+    3,
+    3,
+    2,
+    6
+   ],
+   "primaryCTAs": [
+    "Search",
+    "Read about our purpose",
+    "Meet the Foundation"
+   ],
+   "ctaAvgWords": 2.7,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Destinations",
+    "Deals",
+    "Purpose",
+    "Subscribe"
+   ],
+   "body": {
+    "sentencesMeasured": 12,
+    "lowConfidence": false,
+    "avgSentenceWords": 12.4,
+    "sentenceWordsStdev": 7.5,
+    "sentenceLengthCV": 0.6,
+    "shareSentences_le6Words": 0.33,
+    "shareSentences_ge20Words": 0.08,
+    "specificShare": 0.42,
+    "specificBreakdown": {
+     "number": 5,
+     "time": 0,
+     "material": 0,
+     "proper": 0
+    },
+    "weShare": 0.25,
+    "youShare": 0.25,
+    "neitherShare": 0.58,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Proof is dated and counted ('since 1989', 'over 100 countries').",
+    "Value heads are 3-word plain statements ('Led by locals')."
+   ],
+   "tellHits": {
+    "for-people-who": [
+     "Explore with people who want to experience a place and share in…"
+    ]
+   }
+  },
+  {
+   "id": "brilliant",
+   "name": "Brilliant",
+   "niche": "edtech",
+   "url": "https://brilliant.org/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Your personal tutor for math and coding",
+    "words": 7,
+    "segments": 1,
+    "form": "phrase",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Meet Koji, your personal tutor",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "A visual, interactive tutor, not a cheating machine",
+     "words": 8,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Start at the right level, with a plan that adapts",
+     "words": 10,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Track your progress and know what to practice next",
+     "words": 9,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "From grade 5 to college and beyond",
+     "words": 7,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    7,
+    5,
+    8,
+    10,
+    9,
+    7
+   ],
+   "primaryCTAs": [
+    "Get started",
+    "I’m a learner",
+    "I’m a parent or teacher"
+   ],
+   "ctaAvgWords": 3.3,
+   "ctaGeneric": [
+    "Get started"
+   ],
+   "navLabels": [
+    "Sign in"
+   ],
+   "body": {
+    "sentencesMeasured": 50,
+    "lowConfidence": false,
+    "avgSentenceWords": 11.7,
+    "sentenceWordsStdev": 5.9,
+    "sentenceLengthCV": 0.51,
+    "shareSentences_le6Words": 0.22,
+    "shareSentences_ge20Words": 0.1,
+    "specificShare": 0.5,
+    "specificBreakdown": {
+     "number": 6,
+     "time": 1,
+     "material": 0,
+     "proper": 18
+    },
+    "weShare": 0.0,
+    "youShare": 0.3,
+    "neitherShare": 0.7,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 10.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "The CTA asks who you are ('I'm a learner' / 'I'm a parent or teacher').",
+    "Tutor is a named character described doing concrete actions (asks guiding questions, sketches on your screen)."
+   ],
+   "tellHits": {
+    "meet-introducing-opener": [
+     "Meet Koji, your personal tutor"
+    ],
+    "not-x-antithesis": [
+     "A visual, interactive tutor, not a cheating machine"
+    ],
+    "from-x-to-y": [
+     "From grade 5 to college and beyond"
+    ],
+    "triad-list": [
+     "To learn more, click on the seal or go to www.kidsafe.com."
+    ],
+    "hype-adjective": [
+     "Brilliant is crafted by award-winning teachers, subject-matter experts, and learning designers from…"
+    ],
+    "adjective-stack": [
+     "Every student gets an interactive, personalized learning program – one that sees…"
+    ],
+    "exclamation": [
+     "I had 8th graders say, 'This makes me want to do more…",
+     "I wasn't getting the slope unit in class, but it finally clicked…",
+     "She'll get stuck on a problem and then yell, 'Never mind, Mom,…",
+     "GREAT little app!",
+     "Visual learning changed everything!"
+    ]
+   }
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "niche": "ai-product",
+   "url": "https://www.anthropic.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "AI research and products that put safety at the frontier.",
+    "words": 10,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": true,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Introducing Claude Opus 5.5",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": true,
+     "namesBrand": true,
+     "case": "title"
+    },
+    {
+     "quote": "Introducing Claude Sonnet 5.5",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": true,
+     "namesBrand": true,
+     "case": "title"
+    }
+   ],
+   "headlineWordCounts": [
+    10,
+    4,
+    4
+   ],
+   "primaryCTAs": [
+    "Try Claude",
+    "Read announcement",
+    "Read more"
+   ],
+   "ctaAvgWords": 2,
+   "ctaGeneric": [
+    "Read more"
+   ],
+   "navLabels": [
+    "Research",
+    "Policy",
+    "Commitments",
+    "Company",
+    "News"
+   ],
+   "body": {
+    "sentencesMeasured": 5,
+    "lowConfidence": true,
+    "avgSentenceWords": 16.8,
+    "sentenceWordsStdev": 5.6,
+    "sentenceLengthCV": 0.34,
+    "shareSentences_le6Words": 0.0,
+    "shareSentences_ge20Words": 0.4,
+    "specificShare": 0.6,
+    "specificBreakdown": {
+     "number": 3,
+     "time": 0,
+     "material": 0,
+     "proper": 0
+    },
+    "weShare": 0.4,
+    "youShare": 0.0,
+    "neitherShare": 0.6,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "we",
+   "notes": [
+    "Release blurbs give measured deltas ('costs 40% less', 'runs 30%+ faster').",
+    "Headings are product names + version numbers."
+   ],
+   "tellHits": {
+    "meet-introducing-opener": [
+     "Introducing Claude Opus 5.5",
+     "Introducing Claude Sonnet 5.5"
+    ]
+   }
+  },
+  {
+   "id": "parsley",
+   "name": "Parsley Health",
+   "niche": "health-clinic",
+   "url": "https://www.parsleyhealth.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Medical care that uncovers the root cause of your symptoms",
+    "words": 10,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Finally, a doctor who asks why — not just what.",
+     "words": 9,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Functional medicine, now accessible with insurance.",
+     "words": 6,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Two ways to get started",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "We get to the root of complex and chronic conditions",
+     "words": 10,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "89% of Parsley members improve or eliminate symptoms",
+     "words": 8,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    10,
+    9,
+    6,
+    5,
+    10,
+    8
+   ],
+   "primaryCTAs": [
+    "Join now",
+    "Call/Text us",
+    "See all reviews"
+   ],
+   "ctaAvgWords": 2.3,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Complete Care Membership",
+    "Clinical Lab Review",
+    "Pricing & Insurance",
+    "What We Treat"
+   ],
+   "body": {
+    "sentencesMeasured": 48,
+    "lowConfidence": false,
+    "avgSentenceWords": 11.8,
+    "sentenceWordsStdev": 6.8,
+    "sentenceLengthCV": 0.58,
+    "shareSentences_le6Words": 0.25,
+    "shareSentences_ge20Words": 0.15,
+    "specificShare": 0.35,
+    "specificBreakdown": {
+     "number": 9,
+     "time": 0,
+     "material": 0,
+     "proper": 8
+    },
+    "weShare": 0.04,
+    "youShare": 0.17,
+    "neitherShare": 0.79,
+    "emDashPer100BodyWords": 0.35,
+    "emDashPer100VisibleWords": 0.19,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Price on the homepage in full ('$150/month or $1,500/year').",
+    "Stat heading with a percent and a defined outcome."
+   ],
+   "tellHits": {
+    "triad-list": [
+     "\"I've tried every method, doctor, and diet."
+    ],
+    "hype-adjective": [
+     "High cholesterol, hypertension, family history of heart disease, elevated inflammation markers, cardiovascular…",
+     "\"The whole practice is unique, revolutionary, more of what we need in…"
+    ],
+    "adjective-stack": [
+     "Your care team, led by your board-certified clinician, supports you in establishing,…"
+    ]
+   }
+  },
+  {
+   "id": "strava",
+   "name": "Strava",
+   "niche": "fitness-gym",
+   "url": "https://www.strava.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Community-Powered Motivation",
+    "words": 2,
+    "segments": 1,
+    "form": "label",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Join for the tracking, stay for the community.",
+     "words": 8,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Explore our features.",
+     "words": 3,
+     "segments": 1,
+     "form": "fragment",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Feature highlight: Beacon.",
+     "words": 3,
+     "segments": 1,
+     "form": "fragment",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Here's how a Strava subscription takes your experience to the next level.",
+     "words": 12,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": true,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    2,
+    8,
+    3,
+    3,
+    12
+   ],
+   "primaryCTAs": [
+    "Join us for free.",
+    "Sign Up With Google",
+    "Sign Up With Email"
+   ],
+   "ctaAvgWords": 4,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Log In",
+    "Sign Up"
+   ],
+   "body": {
+    "sentencesMeasured": 17,
+    "lowConfidence": false,
+    "avgSentenceWords": 12.2,
+    "sentenceWordsStdev": 9.9,
+    "sentenceLengthCV": 0.81,
+    "shareSentences_le6Words": 0.35,
+    "shareSentences_ge20Words": 0.18,
+    "specificShare": 0.29,
+    "specificBreakdown": {
+     "number": 1,
+     "time": 1,
+     "material": 0,
+     "proper": 3
+    },
+    "weShare": 0.06,
+    "youShare": 0.53,
+    "neitherShare": 0.41,
+    "emDashPer100BodyWords": 0.97,
+    "emDashPer100VisibleWords": 0.0,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "you",
+   "notes": [
+    "Lists real scenes instead of abstractions ('the best trail to catch the sunset', 'the city's toughest climb').",
+    "Hero is a 2-word compound label - generic, but the body is concrete ('over 200 million')."
+   ],
+   "tellHits": {
+    "short-fragment-with-full-stop": [
+     "Explore our features.",
+     "Feature highlight: Beacon."
+    ],
+    "mirrored-pair-headline": [
+     "Join for the tracking, stay for the community."
+    ],
+    "colon-title-headline": [
+     "Feature highlight: Beacon."
+    ],
+    "triad-list": [
+     "iPhone, Android & web apps"
+    ],
+    "mostly-short-headlines": true,
+    "second-person-overload": true
+   }
+  },
+  {
+   "id": "barrys",
+   "name": "Barry's",
+   "niche": "fitness-gym",
+   "url": "https://www.barrys.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Try the best workout in the world",
+    "words": 7,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "What to Expect in Your First Workout",
+     "words": 7,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "RUN x",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "LIFT",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    },
+    {
+     "quote": "YOU'RE EXACTLY WHERE YOU NEED TO BE",
+     "words": 7,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    },
+    {
+     "quote": "8+ Million Strong",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    7,
+    7,
+    2,
+    1,
+    7,
+    3
+   ],
+   "primaryCTAs": [
+    "BOOK YOUR FIRST CLASS",
+    "Find a Barry's Near Me",
+    "Learn more about the workout"
+   ],
+   "ctaAvgWords": 4.7,
+   "ctaGeneric": [],
+   "navLabels": [
+    "THE WORKOUT",
+    "THE LIFESTYLE",
+    "Shop",
+    "LOCATIONS",
+    "BOOK YOUR FIRST CLASS"
+   ],
+   "body": {
+    "sentencesMeasured": 9,
+    "lowConfidence": true,
+    "avgSentenceWords": 12.9,
+    "sentenceWordsStdev": 7.5,
+    "sentenceLengthCV": 0.58,
+    "shareSentences_le6Words": 0.22,
+    "shareSentences_ge20Words": 0.11,
+    "specificShare": 0.56,
+    "specificBreakdown": {
+     "number": 0,
+     "time": 0,
+     "material": 0,
+     "proper": 5
+    },
+    "weShare": 0.11,
+    "youShare": 0.44,
+    "neitherShare": 0.44,
+    "emDashPer100BodyWords": 0.86,
+    "emDashPer100VisibleWords": 0.6,
+    "exclamationsPer100Sentences": 11.1
+   },
+   "pronounStance": "you",
+   "notes": [
+    "Amenities named by brand (Dyson hair dryers, OUAI products) instead of 'premium amenities'.",
+    "Primary CTA is specific to the first visit ('Book your first class')."
+   ],
+   "tellHits": {
+    "from-x-to-y": [
+     "From iconic Barry's apparel to exclusive collaborations, the Barry's Shop brings Red…"
+    ],
+    "triad-list": [
+     "Private showers, plush towels, and Dyson hair dryers."
+    ],
+    "exclamation": [
+     "Enjoy OUAI products including: Hand Wash, Hand Lotion (can be used for…"
+    ],
+    "em-dash-heavy": true,
+    "numbered-eyebrows": true
+   }
+  },
+  {
+   "id": "mejuri",
+   "name": "Mejuri",
+   "niche": "jewelry",
+   "url": "https://www.mejuri.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "CYBER SALE: 15-20% OFF EVERYTHING",
+    "words": 5,
+    "segments": 1,
+    "form": "phrase",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": true,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "caps"
+   },
+   "heroNote": "seasonal promo",
+   "sectionHeadlines": [
+    {
+     "quote": "Picked Just For You",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Stores & services",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "GIFTS FOR THE MAXIMALIST",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    },
+    {
+     "quote": "GIFTS FOR THE MINIMALIST",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "caps"
+    }
+   ],
+   "headlineWordCounts": [
+    5,
+    4,
+    2,
+    4,
+    4
+   ],
+   "primaryCTAs": [
+    "SHOP NOW",
+    "15-20% OFF SOLID GOLD"
+   ],
+   "ctaAvgWords": 3,
+   "ctaGeneric": [
+    "SHOP NOW"
+   ],
+   "navLabels": [],
+   "body": {
+    "sentencesMeasured": 31,
+    "lowConfidence": false,
+    "avgSentenceWords": 5.2,
+    "sentenceWordsStdev": 3.1,
+    "sentenceLengthCV": 0.6,
+    "shareSentences_le6Words": 0.74,
+    "shareSentences_ge20Words": 0.0,
+    "specificShare": 0.1,
+    "specificBreakdown": {
+     "number": 0,
+     "time": 1,
+     "material": 0,
+     "proper": 2
+    },
+    "weShare": 0.1,
+    "youShare": 0.19,
+    "neitherShare": 0.74,
+    "emDashPer100BodyWords": 0.62,
+    "emDashPer100VisibleWords": 0.32,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "notes": [
+    "Self-aware promo voice ('Not a bug. Black Friday is over.').",
+    "Brand manifesto uses rhythm of short fragments ('For marking milestones. For owning your everyday.') - real brands also do this."
+   ],
+   "tellHits": {
+    "triad-list": [
+     "For work, play, and whatever's in between."
+    ],
+    "headline-rhythm-uniform": true,
+    "em-dash-heavy": true,
+    "vague-cta-majority": true
+   }
+  },
+  {
+   "id": "withjoy",
+   "name": "Joy",
+   "niche": "wedding",
+   "url": "https://withjoy.com/",
+   "verified": true,
+   "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+   "hero": {
+    "quote": "Create a personalised website, set up an all-in-one gift list…",
+    "words": 10,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": true,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Create a wedding website and gift list that's uniquely yours.",
+     "words": 10,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Your wedding planning in ChatGPT.",
+     "words": 5,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Schedule messages for every guest, wherever they are.",
+     "words": 8,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    10,
+    10,
+    5,
+    8
+   ],
+   "primaryCTAs": [
+    "Get Started",
+    "Find an Event",
+    "Explore Gift List"
+   ],
+   "ctaAvgWords": 2.7,
+   "ctaGeneric": [
+    "Get Started"
+   ],
+   "navLabels": [
+    "Joy Wedding",
+    "Joy Baby",
+    "Joy Events",
+    "Joy Pro",
+    "Find an Event"
+   ],
+   "body": {
+    "sentencesMeasured": 21,
+    "lowConfidence": false,
+    "avgSentenceWords": 12.2,
+    "sentenceWordsStdev": 5.1,
+    "sentenceLengthCV": 0.42,
+    "shareSentences_le6Words": 0.14,
+    "shareSentences_ge20Words": 0.05,
+    "specificShare": 0.24,
+    "specificBreakdown": {
+     "number": 0,
+     "time": 0,
+     "material": 0,
+     "proper": 5
+    },
+    "weShare": 0.1,
+    "youShare": 0.67,
+    "neitherShare": 0.29,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.08,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "you",
+   "notes": [
+    "Feature names are the nouns couples use (Save the Dates, Smart RSVP, Hotel Room Blocks).",
+    "Promises 'free' and 'zero-fee cash funds' concretely."
+   ],
+   "tellHits": {
+    "hype-adjective": [
+     "Unlock discounted group hotel rates for your guests, at no cost to…"
+    ],
+    "sentence-length-uniform": true,
+    "second-person-overload": true
+   }
+  }
+ ],
+ "control": {
+  "note": "Real site with generic AI-sounding marketing paragraphs, kept separate to calibrate tells",
+  "sites": [
+   {
+    "id": "beyondtellerrand",
+    "name": "beyond tellerrand",
+    "niche": "event-conference",
+    "url": "https://beyondtellerrand.com/",
+    "verified": true,
+    "verifiedHow": "homepage HTML fetched with curl on 2026-12-04; text extracted from h1/h2/h3/p/a/button in page source",
+    "hero": {
+     "quote": "Europe's best loved conference for coders & creatives.",
+     "words": 7,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    "heroNote": null,
+    "sectionHeadlines": [
+     {
+      "quote": "Upcoming events",
+      "words": 2,
+      "segments": 1,
+      "form": "label",
+      "endsWithFullStop": false,
+      "question": false,
+      "hasNumber": false,
+      "hasProperNoun": false,
+      "namesBrand": false,
+      "case": "sentence"
+     },
+     {
+      "quote": "A history of incredible speakers from every corner of the globe",
+      "words": 11,
+      "segments": 1,
+      "form": "phrase",
+      "endsWithFullStop": false,
+      "question": false,
+      "hasNumber": false,
+      "hasProperNoun": false,
+      "namesBrand": false,
+      "case": "sentence"
+     },
+     {
+      "quote": "Event Themes",
+      "words": 2,
+      "segments": 1,
+      "form": "label",
+      "endsWithFullStop": false,
+      "question": false,
+      "hasNumber": false,
+      "hasProperNoun": true,
+      "namesBrand": false,
+      "case": "sentence"
+     },
+     {
+      "quote": "Good times from past events",
+      "words": 5,
+      "segments": 1,
+      "form": "phrase",
+      "endsWithFullStop": false,
+      "question": false,
+      "hasNumber": false,
+      "hasProperNoun": false,
+      "namesBrand": false,
+      "case": "sentence"
+     },
+     {
+      "quote": "Become part of the family",
+      "words": 5,
+      "segments": 1,
+      "form": "phrase",
+      "endsWithFullStop": false,
+      "question": false,
+      "hasNumber": false,
+      "hasProperNoun": false,
+      "namesBrand": false,
+      "case": "sentence"
+     }
+    ],
+    "headlineWordCounts": [
+     7,
+     2,
+     11,
+     2,
+     5,
+     5
+    ],
+    "primaryCTAs": [
+     "Buy Tickets",
+     "Subscribe"
+    ],
+    "ctaAvgWords": 1.5,
+    "ctaGeneric": [],
+    "navLabels": [
+     "Events",
+     "Friends",
+     "Blog",
+     "Photos"
+    ],
+    "body": {
+     "sentencesMeasured": 20,
+     "lowConfidence": false,
+     "avgSentenceWords": 14.7,
+     "sentenceWordsStdev": 9.8,
+     "sentenceLengthCV": 0.67,
+     "shareSentences_le6Words": 0.25,
+     "shareSentences_ge20Words": 0.3,
+     "specificShare": 0.2,
+     "specificBreakdown": {
+      "number": 1,
+      "time": 0,
+      "material": 0,
+      "proper": 3
+     },
+     "weShare": 0.35,
+     "youShare": 0.3,
+     "neitherShare": 0.5,
+     "emDashPer100BodyWords": 0.0,
+     "emDashPer100VisibleWords": 0.0,
+     "exclamationsPer100Sentences": 20.0
+    },
+    "pronounStance": "we+you",
+    "notes": [
+     "Control case: a real, well-loved event whose intro paragraphs read like AI marketing ('transformative journey', 'unparalleled', 'cutting-edge').",
+     "Used to measure how buzzword/structure tells also fire on real-but-generic copy."
+    ],
+    "tellHits": {
+     "hype-adjective": [
+      "Embark on a transformative journey at our upcoming events all over Europe,…",
+      "Dive into cutting-edge trends, participate in hands-on workshops, and connect with industry…",
+      "Elevate your skills and be part of the dynamic future unfolding in…",
+      "Renowned industry leaders and visionaries have graced our stage, sharing unparalleled insights,…"
+     ],
+     "exclamation": [
+      "There's only one thing that captures the vibe at beyond tellerrand better…",
+      "We hope you can join at the next event!",
+      "Lettering is everywhere!",
+      "Thank you!"
+     ]
+    }
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "site": "Aesop",
+   "url": "https://www.aesop.com/uk/",
+   "reason": "HTTP 403 to automated fetch - skipped"
+  },
+  {
+   "site": "Ace & Tate",
+   "url": "https://www.aceandtate.com/gb",
+   "reason": "HTTP 403 to automated fetch - skipped"
+  },
+  {
+   "site": "Catbird",
+   "url": "https://www.catbirdnyc.com/",
+   "reason": "HTTP 403 - skipped"
+  },
+  {
+   "site": "Oatly",
+   "url": "https://www.oatly.com/",
+   "reason": "client-rendered; source holds only the h1 'the Original Oat Drink Company' - too little copy to measure"
+  },
+  {
+   "site": "HAY",
+   "url": "https://www.hay.com/",
+   "reason": "client-rendered; no headings in source"
+  },
+  {
+   "site": "Teenage Engineering",
+   "url": "https://teenage.engineering/",
+   "reason": "client-rendered; no headings in source"
+  },
+  {
+   "site": "Everlane",
+   "url": "https://www.everlane.com/",
+   "reason": "source has nav + 3 sentences only"
+  },
+  {
+   "site": "Taylor Stitch",
+   "url": "https://www.taylorstitch.com/",
+   "reason": "source is menus and account forms only"
+  },
+  {
+   "site": "Cuyana",
+   "url": "https://www.cuyana.com/",
+   "reason": "source mostly cart/gift-wrap UI"
+  },
+  {
+   "site": "Glossier",
+   "url": "https://www.glossier.com/",
+   "reason": "source mostly promo banners"
+  },
+  {
+   "site": "Vitruvi",
+   "url": "https://www.vitruvi.com/",
+   "reason": "source mostly sale banners"
+  },
+  {
+   "site": "Maiden Home",
+   "url": "https://maidenhome.com/",
+   "reason": "source mostly cart/region UI"
+  },
+  {
+   "site": "The Hoxton",
+   "url": "https://thehoxton.com/",
+   "reason": "source mostly booking-form strings"
+  }
+ ]
+}

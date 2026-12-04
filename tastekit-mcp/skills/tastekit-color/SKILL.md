@@ -1,6 +1,6 @@
 ---
 name: tastekit-color
-description: Use when choosing colours, a palette, theme tokens or light/dark mode for any UI, or when a design's colours look generic (purple/indigo gradients, Tailwind blue, pure grey neutrals). Builds contrast-checked light + dark palettes in OKLCH from a brand colour or one of 22 researched colour moods.
+description: Use when choosing colours, a palette, theme tokens or light/dark mode for any UI, or when a design's colours look generic (purple/indigo gradients, Tailwind blue, pure grey neutrals). Builds a primary + secondary + neutral shade system (50–950, like `text-primary-500`) in OKLCH from a brand colour or one of 22 researched colour moods; one brand colour change re-themes every shade.
 ---
 
 # TasteKit Colour
@@ -9,10 +9,14 @@ Generic AI colour is easy to spot: an indigo/purple gradient, `bg-blue-600` butt
 
 ## How to build a palette
 1. **Generate it.** Use MCP `get_color_palette`, or `node ../tastekit-design/engine/cli.js palette --product "…" --vibe "…" [--brand "#hex #hex"] [--mood id] [--variant N]`.
-   - With a brand colour, it becomes the accent and the neutrals are tinted toward its hue.
+   - With a brand colour, it becomes `--primary` (a second hex becomes `--secondary`) and the neutral greys are tinted toward its hue.
    - Without one, a mood is picked from the vibe and niche (seeded per brand).
    - Every text pair is WCAG-checked: text and muted ≥ 4.5:1, accent text ≥ 4.5:1.
-2. **Paste the tokens** (`:root` + `[data-theme="dark"]`, plus the `prefers-color-scheme` block if the theme is "both"). Use only `var(--…)` in the UI.
+2. **Paste the colour CSS as-is.** It holds:
+   - the source colours `--primary`, `--secondary`, `--neutral-tint`;
+   - three shade scales `--primary-50…950`, `--secondary-50…950`, `--neutral-50…950` (hex fallback, then derived live from the source with `oklch(from var(--primary) …)` inside `@supports`);
+   - semantic tokens (`--bg`, `--text`, `--accent`…) that point at shade steps, re-pointed for dark mode.
+   Style only with the semantic tokens or the shades (`var(--primary-100)`, Tailwind `bg-primary-100`, `text-neutral-600`). Never raw hex. Changing `--primary` re-themes the whole site; if the new colour is much lighter/darker, re-run the palette so contrast stays checked.
 3. **Follow the mood's strategy:**
    - **ink-only**: hierarchy from type and space. Colour is almost absent.
    - **single-accent**: the accent has ONE job (primary action, OR tags, OR stat units). Never a highlighted word in a headline.

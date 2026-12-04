@@ -1,0 +1,275 @@
+{
+  "id": "minimalism",
+  "name": "Minimalism",
+  "aliases": [
+    "minimal",
+    "minimalist",
+    "clean",
+    "swiss",
+    "less is more",
+    "quiet UI",
+    "whitespace-driven",
+    "monochrome"
+  ],
+  "summary": "Hierarchy built from typography, spacing and alignment instead of decoration: near-white or near-black grounds, one or zero accent colours, hairline dividers, few or no shadows, and generous whitespace. Done well it feels confident and expensive; done badly it is an empty template. The craft is in type scale, spacing rhythm and the restraint of the single accent.",
+  "era": "Swiss/International Typographic Style (1950s) → Dieter Rams / Apple → web minimalism of the 2010s. Status: stable, evergreen; the dominant look of premium tech (Vercel, Linear docs), fashion and studio sites. Risk: it is also the default 'AI template' look, so it needs a distinctive type choice and grid to avoid genericness.",
+  "promptKeywords": [
+    "minimal",
+    "minimalist",
+    "clean",
+    "simple",
+    "whitespace",
+    "swiss",
+    "quiet",
+    "understated",
+    "monochrome",
+    "black and white",
+    "zen",
+    "scandinavian",
+    "muji",
+    "apple-like",
+    "less is more"
+  ],
+  "fitsNiches": [
+    "architecture-studio",
+    "designer-portfolio",
+    "photographer-portfolio",
+    "fashion-ecommerce",
+    "furniture-home",
+    "jewelry",
+    "beauty-skincare",
+    "law-consulting",
+    "developer-tool",
+    "saas",
+    "ai-product",
+    "coffee-cafe",
+    "hotel-travel",
+    "wedding",
+    "real-estate"
+  ],
+  "avoidNiches": [
+    "kids-toys"
+  ],
+  "fitsVibes": [
+    "minimal",
+    "clean",
+    "calm",
+    "quiet",
+    "refined",
+    "elegant",
+    "premium",
+    "editorial",
+    "precise",
+    "neutral",
+    "modern"
+  ],
+  "intensity": {
+    "accent": "Keep the site's existing palette but strip decoration in one area: e.g. a product detail or pricing section with no cards, only hairline rules, aligned type and one accent link colour.",
+    "full": "Whole site in neutral-50/neutral-950 with a single accent (primary-600) used only for links/CTA and focus; no shadows, no gradients; sections separated by whitespace (96-160px) and 1px neutral-200 rules; one typeface family in 2-3 weights; strict 12-column grid."
+  },
+  "references": [
+    {
+      "name": "Vercel (Geist design system)",
+      "url": "https://vercel.com/home",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "light: --ds-background-100 hsl(0,0%,100%), --ds-background-200 hsl(0,0%,98%), --ds-gray-100 hsl(0,0%,95%); dark: background-100 hsl(0,0%,4%), background-200 hsl(0,0%,0%), gray-100 hsl(0,0%,10%)",
+        "border": "--ds-gray-alpha-400: #00000014 (black 8%) light / #ffffff24 (white 14%) dark",
+        "boxShadow": "minimal",
+        "radius": "mostly 6-12px (.375rem, .5rem, .75rem), pills 9999px",
+        "other": "Text --ds-gray-1000 hsl(0,0%,9%) light / hsl(0,0%,93%) dark; single accent blue-700 hsl(212,100%,48%)"
+      },
+      "notes": "Pure achromatic neutrals; borders as alpha black/white (8%/14%) so they work on any surface; one blue accent."
+    },
+    {
+      "name": "rauno.me (Rauno Freiberg)",
+      "url": "https://rauno.me/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "--colors-bg: #FFF light / #000 dark; Radix-style 12-step gray scale",
+        "border": "grid lines from --colors-gray9 with gradient masks fading to transparent",
+        "boxShadow": "",
+        "radius": "",
+        "other": "Fonts observed: JetBrains Mono, Georgia, var(--fonts-body)"
+      },
+      "notes": "Personal-site minimalism: pure white/black ground, a single gray ramp, decoration limited to faded hairline grid lines."
+    },
+    {
+      "name": "Teenage Engineering",
+      "url": "https://teenage.engineering/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "most frequent colours #fff, #000000, #E5E5E5, #272727, #f5f5f5, #f1f2f2, #d7d8db",
+        "border": "",
+        "boxShadow": "almost none",
+        "radius": "0 is the most common radius value",
+        "other": "Custom typeface tokens --te-20 / --te-40; 'TechnoType' family observed"
+      },
+      "notes": "Industrial minimalism: square corners, light greys and black, product photography carries all colour."
+    },
+    {
+      "name": "Are.na",
+      "url": "https://www.are.na/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "#FFF, #000, greys #696969",
+        "border": "inset 1px 0 0 var(--colors-gray2) hairline dividers",
+        "boxShadow": "0 0 0 2px var(--colors-focus) focus ring",
+        "radius": "var(--radii-*) tokens, few rounded surfaces",
+        "other": "Mono + sans families (var(--fonts-mono), 'areal')"
+      },
+      "notes": "Content-first minimalism with mono UI labels and hairline dividers."
+    },
+    {
+      "name": "Apple iPhone product page",
+      "url": "https://www.apple.com/iphone-17-pro/",
+      "source": "live",
+      "verified": true,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "tile bg rgb(245,245,247) / rgb(255,255,255); dark tiles rgb(29,29,31), rgb(22,22,23)",
+        "border": "none",
+        "boxShadow": "none",
+        "radius": "--sk-tile-border-radius: 28px",
+        "other": "12-column grid (--sk-cssgrid-columns:12)"
+      },
+      "notes": "Minimal colour system: off-white (#f5f5f7) instead of pure white for surfaces, near-black (#1d1d1f) instead of #000."
+    },
+    {
+      "name": "minimal.gallery",
+      "url": "https://minimal.gallery/",
+      "source": "gallery",
+      "verified": false,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "",
+        "border": "",
+        "boxShadow": "",
+        "radius": "",
+        "other": ""
+      },
+      "notes": "Curated gallery of minimal sites (named in TasteKit research brief) — use for inspiration."
+    },
+    {
+      "name": "Aesop",
+      "url": "https://www.aesop.com/",
+      "source": "live",
+      "verified": false,
+      "observedCss": {
+        "backdropFilter": "",
+        "background": "",
+        "border": "",
+        "boxShadow": "",
+        "radius": "",
+        "other": "Fetch blocked (HTTP 403) — not verified"
+      },
+      "notes": "Often cited warm minimalism (beige grounds, serif + sans). Unverified here."
+    }
+  ],
+  "recipe": {
+    "tokens": {
+      "--bg": "var(--neutral-50)",
+      "--surface": "var(--neutral-100)",
+      "--text": "var(--neutral-950)",
+      "--text-muted": "var(--neutral-600)",
+      "--rule": "color-mix(in oklch, var(--neutral-950) 8%, transparent)",
+      "--accent": "var(--primary-600)",
+      "--radius": "0px or 6px (pick one)",
+      "--section-gap": "clamp(96px, 12vw, 160px)"
+    },
+    "css": ":root {\n  --bg: var(--neutral-50);\n  --surface: var(--neutral-100);\n  --text: var(--neutral-950);\n  --text-muted: var(--neutral-600);\n  --rule: color-mix(in oklch, var(--neutral-950) 8%, transparent);\n  --accent: var(--primary-600);\n  --radius: 6px;\n  --section-gap: clamp(96px, 12vw, 160px);\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --bg: var(--neutral-950);\n    --surface: var(--neutral-900);\n    --text: var(--neutral-50);\n    --text-muted: var(--neutral-400);\n    --rule: color-mix(in oklch, white 12%, transparent);\n    --accent: var(--primary-400);\n  }\n}\nbody { background: var(--bg); color: var(--text); }\nsection + section { margin-top: var(--section-gap); }\nhr, .rule { border: 0; border-top: 1px solid var(--rule); }\n.card { background: transparent; border-top: 1px solid var(--rule); padding: 24px 0; border-radius: 0; }\n.card--surface { background: var(--surface); border: 0; border-radius: var(--radius); padding: 32px; }\n.card p { color: var(--text-muted); max-width: 62ch; }\n.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: var(--radius); font-weight: 500; }\n.btn-primary { background: var(--text); color: var(--bg); }\n.btn-primary:hover { background: color-mix(in oklch, var(--text) 85%, var(--bg)); }\n.btn-ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--rule); }\na { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }\n:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }",
+    "rules": [
+      "One accent hue maximum, used only for links, focus and at most one CTA. Many minimal sites use black as the CTA and the accent only for links.",
+      "Neutrals do the work: 3-4 steps (50, 100, 600, 950) cover 90% of the page.",
+      "Use off-white/off-black (neutral-50 / neutral-950 with a hint of brand hue) rather than #fff/#000 for warmth — or pure white/black deliberately for a stark technical feel (Vercel, rauno.me).",
+      "Borders as alpha of the text colour (8% light, 12-14% dark) so they adapt to any surface.",
+      "No drop shadows, no gradients, no glows. Depth = whitespace and type size.",
+      "Pick one radius for the site (0 or ~6px) and use it everywhere.",
+      "Section spacing ≥ 96px desktop; line length 55-75ch; strict grid alignment (left edges line up).",
+      "Hierarchy from a confident type scale (ratio 1.25-1.5) and weight contrast, not colour.",
+      "Imagery: large, high-quality, consistent colour grade — it carries the colour the UI doesn't."
+    ]
+  },
+  "color": {
+    "light": "Page neutral-50, alt sections neutral-100, text neutral-950, secondary text neutral-600, hairlines neutral-950 at 8% (≈neutral-200), CTA = neutral-950 fill with neutral-50 text OR primary-600 fill; links primary-600; focus primary-600. Secondary scale unused or reserved for one tag/status.",
+    "dark": "Page neutral-950, alt sections neutral-900, text neutral-50, secondary text neutral-400, hairlines white 12%, CTA neutral-50 fill with neutral-950 text or primary-400; links primary-400.",
+    "principles": [
+      "Saturation lives in at most one small element type (links or a CTA) — and in photography.",
+      "Generate neutrals with a tiny chroma from the primary hue (warm or cool grey) so the page has character without colour.",
+      "Contrast is high (≥ 12:1 for body text); minimalism fails when it goes light-grey-on-white for 'elegance'."
+    ],
+    "hueCount": "0-1 hues (+ neutrals). Two hues only if the second is a tiny status colour.",
+    "avoid": [
+      "Light grey body text (neutral-400 on neutral-50).",
+      "Gradient accent buttons.",
+      "Multiple accent colours for different sections.",
+      "Pure #000 text on pure #fff with no other neutral steps (harsh, unstyled look) unless intentional."
+    ]
+  },
+  "typography": [
+    "Type IS the design: choose one characterful family (a neo-grotesk, a refined serif, or a mono for technical brands) and use 2-3 weights.",
+    "Large display sizes with tight tracking (-0.02 to -0.04em) and generous line-height for body (1.5-1.7).",
+    "Free options: Inter Tight, Geist, Instrument Sans, Hanken Grotesk, Newsreader / Instrument Serif for editorial minimalism, JetBrains Mono / Geist Mono for technical.",
+    "Avoid default Inter-everything with no scale contrast — that's the AI template."
+  ],
+  "components": [
+    "Lists with hairline dividers instead of cards; text links instead of buttons where possible; underlined links.",
+    "Cards only as flat neutral-100 blocks or not at all; no shadows.",
+    "Navigation as a plain text row; no pill backgrounds.",
+    "Forms: 1px bottom-border or full hairline inputs, labels above.",
+    "Must not: icon-in-circle feature grids, gradient blobs, testimonial carousels with avatars and stars everywhere."
+  ],
+  "motion": [
+    "Subtle: 150-250ms opacity/translate fades, underline draw-in on hover.",
+    "Image reveals (clip-path) are fine if slow and few.",
+    "No bouncy springs, no parallax overload."
+  ],
+  "accessibility": [
+    "Don't let 'quiet' become low contrast: body text ≥ 7:1 ideally, muted text ≥ 4.5:1.",
+    "Links must be distinguishable without colour (underline) because the accent is used sparingly.",
+    "Hairline-only buttons need a 3:1 boundary contrast — use text colour at ≥ 40% for outlines that indicate interactivity, or fill the button.",
+    "Visible focus ring in the accent colour."
+  ],
+  "performance": [
+    "Cheapest style to render; main cost is large images — use AVIF/WebP and responsive sizes.",
+    "Load one font family with 2-3 weights (variable font)."
+  ],
+  "browserSupport": "Universal. color-mix() is supported in all evergreen browsers since 2023; provide hex fallbacks if older browsers matter.",
+  "combinesWith": [
+    "bento-grid",
+    "glassmorphism",
+    "liquid-glass",
+    "flat-design",
+    "aurora-ui",
+    "skeuomorphism"
+  ],
+  "clashesWith": [
+    "neubrutalism",
+    "claymorphism"
+  ],
+  "sloppyVersion": [
+    "Centered hero with Inter 64px headline, grey subhead, two buttons (black + outline), then a 3-column icon feature grid — the default AI landing page.",
+    "Light-grey text everywhere for 'elegance'.",
+    "Random rounded-2xl cards with soft shadow-sm on a white page (that's not minimal, it's generic).",
+    "Whitespace that is uneven rather than systematic.",
+    "Stock-photo hero with no colour grading."
+  ],
+  "sources": [
+    "https://vercel.com/home",
+    "https://rauno.me/",
+    "https://teenage.engineering/",
+    "https://www.are.na/",
+    "https://www.apple.com/iphone-17-pro/",
+    "https://minimal.gallery/",
+    "https://www.nngroup.com/articles/flat-design/",
+    "https://www.aesop.com/"
+  ]
+}

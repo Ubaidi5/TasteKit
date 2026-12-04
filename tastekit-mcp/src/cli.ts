@@ -21,6 +21,9 @@ import { detectNiche, getNiche, library } from "./lib/library.js";
 import { recommend } from "./lib/recommend.js";
 import { layoutReport, nichePlaybook, paletteReport, typographyReport } from "./lib/reports.js";
 import { buildSpec, motionCatalog, motionRecipeDoc } from "./lib/spec.js";
+import { getStyle, styleCatalog, styleDoc, suggestStyles } from "./lib/styles.js";
+import { imageryBlock } from "./lib/imagery.js";
+import { copyBlock } from "./lib/copy.js";
 
 function parse(argv: string[]) {
   const flags: Record<string, string> = {};
@@ -57,6 +60,7 @@ const brief = (): Brief => ({
   goal: flags.goal,
   pageType: flags.pageType ?? flags["page-type"],
   references: flags.references,
+  style: flags.style,
   theme: flags.theme,
   motion: flags.motion,
   brand: flags.brand,
@@ -139,6 +143,29 @@ switch (cmd) {
     out(buildSpec(d!, b, composeDNA(b, d, variant)));
     break;
   }
+  case "copy": {
+    const b = brief();
+    const dna = composeDNA(b, flags.direction ? getDirection(flags.direction) : undefined, variant);
+    out(copyBlock(dna.copy, { niche: dna.niche, headlineRule: dna.typography?.system?.type.headlineCopy, content: b.content }));
+    break;
+  }
+  case "imagery": {
+    const dna = composeDNA(brief(), flags.direction ? getDirection(flags.direction) : undefined, variant);
+    out(imageryBlock(dna.imagery));
+    break;
+  }
+  case "style": {
+    if (pos.length) {
+      const s = getStyle(pos.join(" "));
+      if (!s) fail(`Unknown style "${pos.join(" ")}". Run: tastekit style`);
+      out(styleDoc(s!));
+    } else if (flags.product || flags.vibe) {
+      const b = brief();
+      const sug = suggestStyles(b, detectNiche(b.product)?.id);
+      out(`${sug.noneFirst || !sug.options.length ? "none (recommended)\n" : ""}${sug.options.map((o) => `${o.style.id} — ${o.why.join("; ")}`).join("\n")}`);
+    } else out(styleCatalog());
+    break;
+  }
   case "recipes": {
     out(pos.length ? pos.map(motionRecipeDoc).join("\n\n") : motionCatalog());
     break;
@@ -163,7 +190,10 @@ switch (cmd) {
     out(`TasteKit CLI
   niche [id|text]                     niche playbook (no arg: list)
   typography --product --vibe         pick fonts for a brand
-  palette [--product --vibe --brand --mood]   light/dark palette
+  palette [--product --vibe --brand --mood]   light/dark palette + shades
+  copy --product --vibe [--content]     voice, headline shape, patterns, AI-copy tells
+  imagery --product --vibe [--motion]  image budget, shot list, treatment, motifs
+  style [id] [--product --vibe]       visual styles (glass, bento…): list, one recipe, or suggestions
   layout (--product | --section X)    page composition / section patterns
   directions [--product --vibe]       list or recommend directions
   spec --direction --product --vibe   full design spec (design DNA)

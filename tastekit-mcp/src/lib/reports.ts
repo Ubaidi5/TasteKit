@@ -2,7 +2,7 @@
 // composer so the skills generator can reuse the same wording.
 
 import type { Palette } from "../data/directions.js";
-import type { PaletteResult } from "./color.js";
+import { colorCss, shadeGuide, STEPS, type PaletteResult } from "./color.js";
 import { contrast } from "./color.js";
 import type { DesignDNA } from "./compose.js";
 import { library, type ColorSystem, type Niche, type SectionPattern } from "./library.js";
@@ -112,12 +112,6 @@ ${rules.overused.slice(0, 14).map((o) => `- ${o.family} → try ${o.useInstead.s
 `;
 }
 
-function tokens(p: Palette, sel: string): string {
-  return `${sel} {\n${Object.entries(p)
-    .map(([k, v]) => `  --${k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}: ${v};`)
-    .join("\n")}\n}`;
-}
-
 export function paletteReport(r: PaletteResult, niche?: Niche, cs?: ColorSystem | null): string {
   const checks = (p: Palette) =>
     [
@@ -128,9 +122,15 @@ export function paletteReport(r: PaletteResult, niche?: Niche, cs?: ColorSystem 
   return `# Colour: ${r.mood.name} (\`${r.mood.id}\`, ${r.mood.strategy})
 Personality: ${r.mood.personality.join(", ")}
 ${r.notes.length ? "\n" + list(r.notes) + "\n" : ""}
+## Shades
+| step | ${STEPS.join(" | ")} |
+|---|${STEPS.map(() => "---").join("|")}|
+${(["primary", "secondary", "neutral"] as const).map((n) => `| ${n} | ${STEPS.map((st) => (r.scales[n].anchor === st ? `**${r.scales[n].steps[st]}**` : r.scales[n].steps[st])).join(" | ")} |`).join("\n")}
+
+${shadeGuide(r)}
+
 \`\`\`css
-${tokens(r.light, ":root")}
-${tokens(r.dark, '[data-theme="dark"]')}
+${colorCss(r, "both")}
 \`\`\`
 Contrast — light: ${checks(r.light)}
 Contrast — dark: ${checks(r.dark)}

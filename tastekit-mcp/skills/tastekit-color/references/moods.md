@@ -2,366 +2,500 @@
 
 # Colour moods (22)
 
-Tokens below are the mood with no brand colour. With a brand colour, run the engine: the brand hex becomes the accent and neutrals re-tint.
+Tokens below are the mood with no brand colour. With a brand colour, run the engine: the brand hex becomes `--primary` and the greys re-tint.
+
+## Shade system
+Every palette is two brand scales (`--primary-50…950`, `--secondary-50…950`) plus a tinted `--neutral-50…950`. Each scale is derived in CSS from ONE source variable (`--primary`, `--secondary`, `--neutral-tint`) with relative colour syntax, with hex fallbacks, so changing one brand colour re-themes every shade. The brand hex sits exactly on the step nearest its lightness (bold below). Semantic tokens (--bg, --text, --accent…) point at steps; dark mode only re-points them.
 
 ## Parchment & ink (`parchment-ink`) — ink-only
 _luxurious, editorial, calm, timeless_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F8F2EB | #100D07 |
-| surface | #FDF9F5 | #1B1611 |
-| text | #1C150B | #EEE7DE |
-| muted | #655C50 | #9E978E |
-| border | #DDD4C9 | #29231A |
-| accent | #291F18 | #DCB783 |
-| accentText | #FFFFFF | #100D07 |
-| highlight | #291F18 | #887C73 |
+| bg | #F7F1EA | #0F0A06 |
+| surface | #FDF9F5 | #1C160F |
+| text | #1C160F | #F7F1EA |
+| muted | #655C50 | #A8A095 |
+| border | #E2DBD2 | #312A20 |
+| accent | #291F18 | #CEC6BC |
+| accentText | #FFFFFF | #0F0A06 |
+| highlight | #291F18 | #998C84 |
 
-Contrast text/bg: light 16.3 · dark 15.8
+primary: 50 #F8F6F5 · 100 #F1EEEC · 200 #E3DDD9 · 300 #CEC5BF · 400 #B4A8A0 · 500 #998C84 · 600 #7E7269 · 700 #635851 · 800 #4C433D · 900 #362F2A · **950 #291F18**
+secondary: 50 #F7F7F6 · 100 #EFEEEC · 200 #DFDEDA · 300 #C9C7C2 · 400 #ADAAA4 · 500 #928F87 · 600 #77746D · **700 #58554E** · 800 #47453F · 900 #32302C · 950 #1C1A17
+neutral: 50 #FDF9F5 · 100 #F7F1EA · 200 #E2DBD2 · 300 #CEC6BC · 400 #A8A095 · 500 #81796E · 600 #655C50 · 700 #4C4438 · 800 #312A20 · 900 #1C160F · 950 #0F0A06
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-950, accentText→#FFFFFF, highlight→primary-950
+
+Contrast text/bg: light 16.0 · dark 17.6
 
 ## Terracotta & clay (`terracotta-clay`) — single-accent
 _warm, earthy, organic, handmade_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F9EEE6 | #17100A |
-| surface | #FCF5F0 | #221A14 |
-| text | #201308 | #F2E5DB |
-| muted | #6B5A4D | #A3958B |
-| border | #E0CFC3 | #32261C |
-| accent | #B95C3A | #C36543 |
-| accentText | #FFFFFF | #17100A |
-| highlight | #2B7B43 | #3F8D54 |
-| accentInk | #AA4F2C | — |
+| bg | #FBF0E8 | #110904 |
+| surface | #FFF9F4 | #1F150D |
+| text | #1F150D | #FBF0E8 |
+| muted | #6B5A4D | #AE9E92 |
+| border | #E7DAD0 | #36281D |
+| accent | #B95C3A | #D0714F |
+| accentText | #FFFFFF | #110904 |
+| highlight | #236B39 | #3F8D54 |
+| accentInk | #903F20 | — |
 
-Contrast text/bg: light 15.9 · dark 15.3
+primary: 50 #FFF4F1 · 100 #FFE9E2 · 200 #FFD3C3 · 300 #F8B59D · 400 #E89173 · 500 #D0714F · **600 #B95C3A** · 700 #903F20 · 800 #712D13 · 900 #531C06 · 950 #330C00
+secondary: 50 #F1FAF2 · 100 #E3F4E6 · 200 #C8E8CD · 300 #A4D6AD · 400 #7ABD88 · 500 #55A369 · **600 #3F8D54** · 700 #236B39 · 800 #155229 · 900 #063B19 · 950 #00220A
+neutral: 50 #FFF9F4 · 100 #FBF0E8 · 200 #E7DAD0 · 300 #D3C4B9 · 400 #AE9E92 · 500 #87776A · 600 #6B5A4D · 700 #514135 · 800 #36281D · 900 #1F150D · 950 #110904
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-600, accentText→#FFFFFF, highlight→secondary-700, accentInk→primary-700
+
+Contrast text/bg: light 16.0 · dark 17.6
 
 ## Espresso & crema (`espresso-crema`) — two-tone
 _warm, cozy, premium, coffee_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F8ECE1 | #160D06 |
-| surface | #FBF4ED | #20170F |
-| text | #211204 | #F4E5D8 |
-| muted | #6C5A48 | #A49587 |
-| border | #DFCDBD | #312317 |
-| accent | #6E401E | #CC9874 |
-| accentText | #FFFFFF | #160D06 |
-| highlight | #6C5019 | #947742 |
+| bg | #FCF0E5 | #120903 |
+| surface | #FFF9F3 | #20150A |
+| text | #20150A | #FCF0E5 |
+| muted | #6C5A48 | #AF9E8E |
+| border | #E8DACC | #37281A |
+| accent | #6E401E | #B58260 |
+| accentText | #FFFFFF | #120903 |
+| highlight | #6C5019 | #A88A55 |
 
-Contrast text/bg: light 15.7 · dark 15.6
+primary: 50 #FCF5F1 · 100 #F8ECE4 · 200 #F1D9CA · 300 #E3BFA7 · 400 #CEA081 · 500 #B58260 · 600 #996846 · 700 #7B4F31 · **800 #6E401E** · 900 #452813 · 950 #2A1405
+secondary: 50 #FAF6F0 · 100 #F5EEE2 · 200 #EADCC6 · 300 #D9C4A1 · 400 #C2A778 · 500 #A88A55 · 600 #8D6F3B · **700 #6C5019** · 800 #574118 · 900 #3E2D0B · 950 #251801
+neutral: 50 #FFF9F3 · 100 #FCF0E5 · 200 #E8DACC · 300 #D4C4B6 · 400 #AF9E8E · 500 #887766 · 600 #6C5A48 · 700 #534131 · 800 #37281A · 900 #20150A · 950 #120903
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-800, accentText→#FFFFFF, highlight→secondary-700
+
+Contrast text/bg: light 16.0 · dark 17.6
 
 ## Olive grove (`olive-grove`) — single-accent
 _natural, calm, organic, wellness_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F3F2E9 | #101009 |
-| surface | #F9F9F3 | #1A1A12 |
-| text | #18170A | #E9E9DD |
-| muted | #5F5F4F | #9A998D |
-| border | #D6D5C6 | #28271C |
-| accent | #5D6B2B | #B6C785 |
-| accentText | #FFFFFF | #101009 |
-| highlight | #8A533F | #AB715C |
+| bg | #F3F3E9 | #0C0C05 |
+| surface | #FBFAF4 | #18180E |
+| text | #18180E | #F3F3E9 |
+| muted | #5F5F4F | #A3A294 |
+| border | #DEDDD1 | #2D2C1F |
+| accent | #5D6B2B | #889757 |
+| accentText | #FFFFFF | #0C0C05 |
+| highlight | #8A533F | #BA7F69 |
 
-Contrast text/bg: light 16.0 · dark 15.6
+primary: 50 #F6F8F0 · 100 #ECF1E2 · 200 #DAE2C7 · 300 #C2CEA3 · 400 #A4B37A · 500 #889757 · 600 #6E7C3C · **700 #5D6B2B** · 800 #404B1A · 900 #2C350C · 950 #181E01
+secondary: 50 #FDF5F2 · 100 #FAEBE6 · 200 #F3D7CD · 300 #E7BDAE · 400 #D29C89 · 500 #BA7F69 · 600 #9D6450 · **700 #8A533F** · 800 #62392A · 900 #47261A · 950 #2B130A
+neutral: 50 #FBFAF4 · 100 #F3F3E9 · 200 #DEDDD1 · 300 #C9C8BB · 400 #A3A294 · 500 #7C7B6C · 600 #5F5F4F · 700 #474637 · 800 #2D2C1F · 900 #18180E · 950 #0C0C05
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-700, accentText→#FFFFFF, highlight→secondary-700
+
+Contrast text/bg: light 16.0 · dark 17.6
 
 ## Forest & brass (`forest-brass`) — two-tone
 _heritage, premium, trustworthy, classic_
 
 | token | light | dark |
 |---|---|---|
-| bg | #ECF2ED | #080C09 |
-| surface | #F4F8F5 | #121612 |
-| text | #101812 | #E3EAE4 |
-| muted | #576158 | #939B94 |
-| border | #CCD6CD | #1D241E |
-| accent | #124830 | #7EB396 |
-| accentText | #FFFFFF | #080C09 |
-| highlight | #6C5019 | #947742 |
+| bg | #EEF4EF | #080D09 |
+| surface | #F7FBF8 | #131914 |
+| text | #131914 | #EEF4EF |
+| muted | #576158 | #9BA49D |
+| border | #D7DFD8 | #262E27 |
+| accent | #124830 | #689D81 |
+| accentText | #FFFFFF | #080D09 |
+| highlight | #6C5019 | #A88A55 |
 
-Contrast text/bg: light 15.9 · dark 16.1
+primary: 50 #F2F9F5 · 100 #E6F2EB · 200 #CEE4D7 · 300 #AED1BD · 400 #89B79E · 500 #689D81 · 600 #4E8166 · 700 #38664E · **800 #124830** · 900 #183828 · 950 #082014
+secondary: 50 #FAF6F0 · 100 #F5EEE2 · 200 #EADCC6 · 300 #D9C4A1 · 400 #C2A778 · 500 #A88A55 · 600 #8D6F3B · **700 #6C5019** · 800 #574118 · 900 #3E2D0B · 950 #251801
+neutral: 50 #F7FBF8 · 100 #EEF4EF · 200 #D7DFD8 · 300 #C1CAC3 · 400 #9BA49D · 500 #747D75 · 600 #576158 · 700 #3E4840 · 800 #262E27 · 900 #131914 · 950 #080D09
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-800, accentText→#FFFFFF, highlight→secondary-700
+
+Contrast text/bg: light 16.0 · dark 17.6
 
 ## Oxblood (`oxblood`) — single-accent
 _bold, editorial, fashion, confident_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F7F0EF | #0F0A09 |
-| surface | #FCF7F6 | #191413 |
-| text | #1C1412 | #EEE6E4 |
-| muted | #665B59 | #9F9694 |
-| border | #DCD1D0 | #27201E |
-| accent | #831922 | #F07E7C |
+| bg | #F8F1EF | #0F0A09 |
+| surface | #FDF9F8 | #1C1514 |
+| text | #1C1514 | #F8F1EF |
+| muted | #665B59 | #A99F9D |
+| border | #E3DAD9 | #322927 |
+| accent | #831922 | #D76867 |
 | accentText | #FFFFFF | #0F0A09 |
-| highlight | #831922 | #C55857 |
+| highlight | #831922 | #D76867 |
 
-Contrast text/bg: light 16.1 · dark 16.0
+primary: 50 #FFF4F3 · 100 #FEE9E7 · 200 #FED1CF · 300 #FEB0AC · 400 #EF8A87 · 500 #D76867 · 600 #B84D4D · 700 #963638 · **800 #831922** · 900 #571619 · 950 #370509
+secondary: 50 #FDF5F1 · 100 #F9EBE4 · 200 #F2D8C9 · 300 #E5BEA7 · 400 #D09E80 · 500 #B8815F · 600 #9B6645 · **700 #794726** · 800 #613A21 · 900 #462713 · 950 #2B1405
+neutral: 50 #FDF9F8 · 100 #F8F1EF · 200 #E3DAD9 · 300 #CEC5C3 · 400 #A99F9D · 500 #827876 · 600 #665B59 · 700 #4C4240 · 800 #322927 · 900 #1C1514 · 950 #0F0A09
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-800, accentText→#FFFFFF, highlight→primary-800
+
+Contrast text/bg: light 16.1 · dark 17.6
 
 ## Signal red on newsprint (`signal-red`) — single-accent
 _bold, swiss, graphic, confident_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F7F5F0 | #0A0906 |
-| surface | #FDFCF9 | #14130F |
-| text | #181610 | #EAE8E2 |
-| muted | #605D56 | #9A9892 |
-| border | #DAD7D0 | #211F1A |
-| accent | #DB2E1E | #E63B29 |
-| accentText | #FFFFFF | #0A0906 |
-| highlight | #D62718 | #E63B29 |
-| accentInk | #D62718 | — |
+| bg | #F4F2EE | #0C0B08 |
+| surface | #FBFAF7 | #191713 |
+| text | #191713 | #F4F2EE |
+| muted | #605D56 | #A4A19B |
+| border | #DEDCD6 | #2D2B25 |
+| accent | #DB2E1E | #F54A37 |
+| accentText | #FFFFFF | #0C0B08 |
+| highlight | #AB0B01 | #F54A37 |
+| accentInk | #AB0B01 | — |
 
-Contrast text/bg: light 16.6 · dark 16.3
+primary: 50 #FFF4F2 · 100 #FFE9E5 · 200 #FFD2CA · 300 #FFB1A3 · 400 #FF806D · 500 #F54A37 · **600 #DB2E1E** · 700 #AB0B01 · 800 #850600 · 900 #600300 · 950 #3A0100
+secondary: 50 #FFF5ED · 100 #FDEBDC · 200 #F9D6BC · 300 #F0BB91 · 400 #DE9960 · 500 #C67A35 · **600 #AF651A** · 700 #864901 · 800 #673701 · 900 #4A2601 · 950 #2B1400
+neutral: 50 #FBFAF7 · 100 #F4F2EE · 200 #DEDCD6 · 300 #C9C7C1 · 400 #A4A19B · 500 #7D7A73 · 600 #605D56 · 700 #47453E · 800 #2D2B25 · 900 #191713 · 950 #0C0B08
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-600, accentText→#FFFFFF, highlight→primary-700, accentInk→primary-700
+
+Contrast text/bg: light 16.0 · dark 17.6
 
 ## Cobalt on paper (`cobalt-paper`) — single-accent
 _precise, technical, trustworthy, graphic_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F4F7FA | #090B0D |
-| surface | #FCFEFF | #131517 |
-| text | #13161A | #E5E8EC |
-| muted | #5A5E63 | #95999D |
-| border | #D5DADE | #1F2225 |
-| accent | #1C4CC8 | #8FB3FE |
-| accentText | #FFFFFF | #090B0D |
-| highlight | #1C4CC8 | #3D73F2 |
+| bg | #F0F3F6 | #090B0E |
+| surface | #F8FAFC | #15171A |
+| text | #15171A | #F0F3F6 |
+| muted | #5A5E63 | #9EA2A6 |
+| border | #D9DDE0 | #282C30 |
+| accent | #1C4CC8 | #5388FF |
+| accentText | #FFFFFF | #090B0E |
+| highlight | #1C4CC8 | #5388FF |
 
-Contrast text/bg: light 16.9 · dark 16.0
+primary: 50 #F3F7FF · 100 #E7EFFF · 200 #CEDEFF · 300 #ACC7FF · 400 #80A9FF · 500 #5388FF · 600 #3569E7 · **700 #1C4CC8** · 800 #153B99 · 900 #0A2773 · 950 #01124C
+secondary: 50 #F7F5FF · 100 #EFECFF · 200 #DFD8FD · 300 #CABEF6 · 400 #AE9EE7 · 500 #9480D1 · 600 #7965B3 · **700 #604B97** · 800 #493973 · 900 #332655 · 950 #1D1336
+neutral: 50 #F8FAFC · 100 #F0F3F6 · 200 #D9DDE0 · 300 #C4C8CC · 400 #9EA2A6 · 500 #767B7F · 600 #5A5E63 · 700 #41454A · 800 #282C30 · 900 #15171A · 950 #090B0E
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-700, accentText→#FFFFFF, highlight→primary-700
+
+Contrast text/bg: light 16.1 · dark 17.7
 
 ## Ultramarine block (`ultramarine-block`) — colour-block
 _bold, artistic, confident, creative_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F3F5FA | #08090C |
-| surface | #FAFCFF | #111316 |
-| text | #13161C | #E5E8ED |
-| muted | #5A5E65 | #95989E |
-| border | #D4D8DE | #1C1F24 |
-| accent | #2031C2 | #80A0F9 |
-| accentText | #FFFFFF | #08090C |
-| highlight | #7E440C | #A86B3A |
+| bg | #F0F3F7 | #090B0E |
+| surface | #F8FAFD | #15171B |
+| text | #15171B | #F0F3F7 |
+| muted | #5A5E65 | #9EA2A8 |
+| border | #D9DCE2 | #282C31 |
+| accent | #2031C2 | #5F85FF |
+| accentText | #FFFFFF | #090B0E |
+| highlight | #7E440C | #BE7F4E |
 | accentInk | #2031C2 | — |
 
-Contrast text/bg: light 16.6 · dark 16.2
+primary: 50 #F3F7FF · 100 #E8EEFF · 200 #D0DEFF · 300 #B0C6FF · 400 #87A7FF · 500 #5F85FF · 600 #3F62F3 · 700 #2D48CA · **800 #2031C2** · 900 #13217A · 950 #070C51
+secondary: 50 #FEF5EF · 100 #FBEBE0 · 200 #F5D8C3 · 300 #EABD9D · 400 #D69D72 · 500 #BE7F4E · 600 #A16432 · **700 #7E440C** · 800 #653811 · 900 #4A2605 · 950 #2C1300
+neutral: 50 #F8FAFD · 100 #F0F3F7 · 200 #D9DCE2 · 300 #C4C7CD · 400 #9EA2A8 · 500 #777B81 · 600 #5A5E65 · 700 #41454C · 800 #282C31 · 900 #15171B · 950 #090B0E
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-800, accentText→#FFFFFF, highlight→secondary-700, accentInk→primary-800
+
+Contrast text/bg: light 16.1 · dark 17.7
 
 ## Acid lime (`acid-lime`) — colour-block
 _rebellious, gen-z, loud, sporty, creative_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F5F5F3 | #070706 |
-| surface | #FBFCFA | #10110F |
-| text | #161713 | #E7E8E5 |
-| muted | #5D5E5A | #989995 |
-| border | #D7D8D4 | #1C1D1A |
+| bg | #F2F3F0 | #0B0B09 |
+| surface | #FAFAF8 | #171815 |
+| text | #171815 | #F2F3F0 |
+| muted | #5D5E5A | #A1A29E |
+| border | #DCDDD9 | #2B2C28 |
 | accent | #C0F447 | #C0F447 |
-| accentText | #161713 | #070706 |
-| highlight | #8957BA | #C593FB |
-| accentInk | #597700 | — |
+| accentText | #171815 | #0B0B09 |
+| highlight | #6E4199 | #C593FB |
+| accentInk | #4C6500 | — |
 
-Contrast text/bg: light 16.5 · dark 16.4
+primary: 50 #F3FAE9 · 100 #E7F4D4 · **200 #C0F447** · 300 #B4D673 · 400 #92BD21 · 500 #799F02 · 600 #628202 · 700 #4C6500 · 800 #394D00 · 900 #273701 · 950 #151F00
+secondary: 50 #F9F5FF · 100 #F3EAFF · 200 #E7D5FF · 300 #D7B7FC · **400 #C593FB** · 500 #A574D9 · 600 #8A58BB · 700 #6E4199 · 800 #552F78 · 900 #3D1E59 · 950 #240C39
+neutral: 50 #FAFAF8 · 100 #F2F3F0 · 200 #DCDDD9 · 300 #C7C8C4 · 400 #A1A29E · 500 #7A7B77 · 600 #5D5E5A · 700 #444641 · 800 #2B2C28 · 900 #171815 · 950 #0B0B09
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-200, accentText→neutral-900, highlight→secondary-700, accentInk→primary-700
+
+Contrast text/bg: light 16.0 · dark 17.7
 
 ## Safety orange (`safety-orange`) — single-accent
 _energetic, industrial, sporty, technical_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F6F3F0 | #0B0907 |
-| surface | #FCFAF8 | #151210 |
-| text | #191512 | #EBE7E4 |
-| muted | #625C58 | #9C9794 |
-| border | #DAD5D1 | #221E1C |
-| accent | #B64A00 | #F06A1C |
-| accentText | #FFFFFF | #0B0907 |
-| highlight | #B64A00 | #F06A1C |
+| bg | #F5F2EF | #0D0B09 |
+| surface | #FCFAF8 | #1A1614 |
+| text | #1A1614 | #F5F2EF |
+| muted | #625C58 | #A5A09D |
+| border | #E0DBD8 | #2F2A27 |
+| accent | #953B01 | #F06A1C |
+| accentText | #FFFFFF | #0D0B09 |
+| highlight | #953B01 | #F06A1C |
 
-Contrast text/bg: light 16.4 · dark 16.2
+primary: 50 #FFF4F0 · 100 #FEEAE0 · 200 #FED3C0 · 300 #FFB390 · 400 #FC854B · **500 #F06A1C** · 600 #BD4D00 · 700 #953B01 · 800 #732C01 · 900 #531E00 · 950 #310F00
+secondary: 50 #FDF6EC · 100 #F9ECDC · 200 #F2DABA · 300 #E6C08E · 400 #D2A15B · **500 #C38C37** · 600 #9C6801 · 700 #7B5101 · 800 #5E3D01 · 900 #432B01 · 950 #271700
+neutral: 50 #FCFAF8 · 100 #F5F2EF · 200 #E0DBD8 · 300 #CBC6C3 · 400 #A5A09D · 500 #7E7975 · 600 #625C58 · 700 #494440 · 800 #2F2A27 · 900 #1A1614 · 950 #0D0B09
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-700, accentText→#FFFFFF, highlight→primary-700
+
+Contrast text/bg: light 16.1 · dark 17.6
 
 ## Bubblegum pop (`bubblegum`) — colour-block
 _playful, gen-z, cute, fun_
 
 | token | light | dark |
 |---|---|---|
-| bg | #FDF2F6 | #140D10 |
-| surface | #FFFAFC | #1F171A |
-| text | #1E1218 | #F1E4E9 |
-| muted | #69585F | #A2949A |
-| border | #E3D2D9 | #2E2328 |
+| bg | #FAEFF4 | #10090C |
+| surface | #FFF8FB | #1E1418 |
+| text | #1E1418 | #FAEFF4 |
+| muted | #69585F | #AC9DA3 |
+| border | #E5D8DE | #34272D |
 | accent | #E97AB2 | #E97AB2 |
-| accentText | #1E1218 | #140D10 |
-| highlight | #4F790E | #88B555 |
-| accentInk | #B1477F | — |
+| accentText | #1E1418 | #10090C |
+| highlight | #436804 | #88B555 |
+| accentInk | #903266 | — |
 
-Contrast text/bg: light 16.6 · dark 15.5
+primary: 50 #FFF3F8 · 100 #FFE7F1 · 200 #FFCEE4 · 300 #F9ADD0 · **400 #E97AB2** · 500 #D1649C · 600 #B24981 · 700 #903266 · 800 #71224E · 900 #531337 · 950 #340420
+secondary: 50 #F3F9EE · 100 #E8F3DE · 200 #D2E6BF · 300 #B4D396 · **400 #88B555** · 500 #739F3F · 600 #59831F · 700 #436804 · 800 #324F01 · 900 #223800 · 950 #112000
+neutral: 50 #FFF8FB · 100 #FAEFF4 · 200 #E5D8DE · 300 #D1C3C9 · 400 #AC9DA3 · 500 #85757C · 600 #69585F · 700 #4F4047 · 800 #34272D · 900 #1E1418 · 950 #10090C
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-400, accentText→neutral-900, highlight→secondary-700, accentInk→primary-700
+
+Contrast text/bg: light 16.0 · dark 17.6
 
 ## Blush & skin (`blush-skin`) — single-accent
 _soft, beauty, gentle, feminine_
 
 | token | light | dark |
 |---|---|---|
-| bg | #FCF1ED | #17100D |
-| surface | #FFF9F6 | #221A17 |
-| text | #20120E | #F2E5E0 |
-| muted | #6A5954 | #A39590 |
-| border | #E2D2CC | #322621 |
+| bg | #FBF0EC | #110907 |
+| surface | #FFF9F6 | #1E1411 |
+| text | #1E1411 | #FBF0EC |
+| muted | #6A5954 | #AD9E98 |
+| border | #E6D9D5 | #352823 |
 | accent | #AD7671 | #AD7671 |
-| accentText | #20120E | #17100D |
-| highlight | #95605C | #AD7671 |
-| accentInk | #95605C | — |
+| accentText | #1E1411 | #110907 |
+| highlight | #7B4C48 | #AD7671 |
+| accentInk | #7B4C48 | — |
 
-Contrast text/bg: light 16.4 · dark 15.3
+primary: 50 #FCF5F4 · 100 #F9EBE9 · 200 #F1D7D4 · 300 #E4BCB8 · 400 #CF9C97 · **500 #AD7671** · 600 #9A645F · 700 #7B4C48 · 800 #603936 · 900 #462624 · 950 #2A1311
+secondary: 50 #FAF6F3 · 100 #F4EDE9 · 200 #E8DBD3 · 300 #D6C3B6 · 400 #BEA595 · **500 #9B806E** · 600 #896E5D · 700 #6C5546 · 800 #544034 · 900 #3C2D22 · 950 #231810
+neutral: 50 #FFF9F6 · 100 #FBF0EC · 200 #E6D9D5 · 300 #D2C4BF · 400 #AD9E98 · 500 #867671 · 600 #6A5954 · 700 #51413B · 800 #352823 · 900 #1E1411 · 950 #110907
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-500, accentText→neutral-900, highlight→primary-700, accentInk→primary-700
+
+Contrast text/bg: light 16.1 · dark 17.6
 
 ## Sage clinic (`sage-clinic`) — single-accent
 _calm, trustworthy, healthy, clean_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F1F7F4 | #0C110E |
-| surface | #F9FDFB | #161B18 |
-| text | #101814 | #E2EAE6 |
-| muted | #56605C | #929A97 |
-| border | #D1DAD5 | #212825 |
-| accent | #2F6050 | #88BBA8 |
-| accentText | #FFFFFF | #0C110E |
-| highlight | #78472A | #A77254 |
+| bg | #EEF4F1 | #080C0A |
+| surface | #F7FBF9 | #131916 |
+| text | #131916 | #EEF4F1 |
+| muted | #56605C | #9BA4A0 |
+| border | #D7DEDB | #252D2A |
+| accent | #2F6050 | #699B8A |
+| accentText | #FFFFFF | #080C0A |
+| highlight | #78472A | #B78163 |
 
-Contrast text/bg: light 16.6 · dark 15.6
+primary: 50 #F2F8F6 · 100 #E6F1ED · 200 #CFE4DB · 300 #AFD0C3 · 400 #8AB6A6 · 500 #699B8A · 600 #4F806F · **700 #2F6050** · 800 #284D41 · 900 #19372D · 950 #082018
+secondary: 50 #FCF5F1 · 100 #F9EBE4 · 200 #F1D8CB · 300 #E4BEA9 · 400 #D09E83 · 500 #B78163 · 600 #9A6649 · **700 #78472A** · 800 #603A24 · 900 #462816 · 950 #2A1406
+neutral: 50 #F7FBF9 · 100 #EEF4F1 · 200 #D7DEDB · 300 #C1CAC5 · 400 #9BA4A0 · 500 #737D78 · 600 #56605C · 700 #3E4843 · 800 #252D2A · 900 #131916 · 950 #080C0A
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-700, accentText→#FFFFFF, highlight→secondary-700
+
+Contrast text/bg: light 16.0 · dark 17.7
 
 ## Sand & sea (`sand-sea`) — two-tone
 _relaxed, travel, airy, coastal_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F6F1E8 | #130F09 |
-| surface | #FBF8F3 | #1D1912 |
-| text | #1C1509 | #EEE7DC |
-| muted | #655C4F | #9E978C |
-| border | #DBD3C6 | #2C251B |
-| accent | #1B6F80 | #7FCCDE |
-| accentText | #FFFFFF | #130F09 |
-| highlight | #7E5C2A | #997644 |
+| bg | #F7F2E9 | #0E0A05 |
+| surface | #FDFAF4 | #1C160E |
+| text | #1C160E | #F7F2E9 |
+| muted | #655C4F | #A8A094 |
+| border | #E2DBD1 | #312A1F |
+| accent | #1B6F80 | #4F9CAE |
+| accentText | #FFFFFF | #0E0A05 |
+| highlight | #7E5C2A | #AC8856 |
 
-Contrast text/bg: light 16.1 · dark 15.5
+primary: 50 #F0F9FB · 100 #E2F2F6 · 200 #C6E4EC · 300 #A1D1DD · 400 #75B7C7 · 500 #4F9CAE · 600 #318092 · **700 #1B6F80** · 800 #0C4D5A · 900 #013741 · 950 #011F25
+secondary: 50 #FBF6F0 · 100 #F6EDE2 · 200 #ECDBC6 · 300 #DCC3A2 · 400 #C5A579 · 500 #AC8856 · 600 #906D3C · **700 #7E5C2A** · 800 #59401A · 900 #402C0C · 950 #261701
+neutral: 50 #FDFAF4 · 100 #F7F2E9 · 200 #E2DBD1 · 300 #CEC6BB · 400 #A8A094 · 500 #81796C · 600 #655C4F · 700 #4C4437 · 800 #312A1F · 900 #1C160E · 950 #0E0A05
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-700, accentText→#FFFFFF, highlight→secondary-700
+
+Contrast text/bg: light 16.1 · dark 17.7
 
 ## Midnight & gold (`midnight-gold`) — single-accent
 _luxurious, night, cinematic, premium_
 
 | token | light | dark |
 |---|---|---|
-| bg | #EEF2F9 | #07090D |
-| surface | #F6F9FD | #101317 |
-| text | #11161E | #E3E8F0 |
-| muted | #585E68 | #9399A1 |
-| border | #CFD5DE | #1B1F27 |
-| accent | #8A6700 | #D1AC5A |
-| accentText | #FFFFFF | #07090D |
-| highlight | #8A6700 | #D1AC5A |
+| bg | #EFF3F9 | #080B10 |
+| surface | #F8FAFE | #14171D |
+| text | #14171D | #EFF3F9 |
+| muted | #585E68 | #9CA2AB |
+| border | #D8DDE5 | #272C34 |
+| accent | #735601 | #D1AC5A |
+| accentText | #FFFFFF | #080B10 |
+| highlight | #735601 | #D1AC5A |
 
-Contrast text/bg: light 16.2 · dark 16.2
+primary: 50 #FBF6ED · 100 #F6EEDD · 200 #ECDCBC · 300 #DDC491 · **400 #D1AC5A** · 500 #AD8A35 · 600 #926F11 · 700 #735601 · 800 #584102 · 900 #3F2D01 · 950 #241900
+secondary: 50 #F6F7F1 · 100 #EEF0E5 · 200 #DDE1CC · 300 #C6CBAB · **400 #ACB383** · 500 #8E9465 · 600 #73794C · 700 #5A5F36 · 800 #444826 · 900 #303317 · 950 #1A1C08
+neutral: 50 #F8FAFE · 100 #EFF3F9 · 200 #D8DDE5 · 300 #C2C8D0 · 400 #9CA2AB · 500 #757B84 · 600 #585E68 · 700 #3F454F · 800 #272C34 · 900 #14171D · 950 #080B10
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-700, accentText→#FFFFFF, highlight→primary-700
+
+Contrast text/bg: light 16.1 · dark 17.7
 
 ## Graphite & mint (`graphite-mint`) — single-accent
 _technical, developer, precise, modern_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F4F7F9 | #060709 |
-| surface | #FCFEFF | #0F1112 |
-| text | #131719 | #E5E8EB |
-| muted | #5A5E61 | #95999B |
-| border | #D6DADD | #1A1D1F |
-| accent | #0A8255 | #65E0A5 |
-| accentText | #FFFFFF | #060709 |
-| highlight | #0A8255 | #65E0A5 |
+| bg | #F0F3F5 | #090B0D |
+| surface | #F9FAFC | #151819 |
+| text | #151819 | #F0F3F5 |
+| muted | #5A5E61 | #9EA2A5 |
+| border | #DADDDF | #282C2E |
+| accent | #016C46 | #65E0A5 |
+| accentText | #FFFFFF | #090B0D |
+| highlight | #016C46 | #65E0A5 |
 
-Contrast text/bg: light 16.8 · dark 16.4
+primary: 50 #EEFBF3 · 100 #DEF5E7 · 200 #BDEBD1 · **300 #65E0A5** · 400 #5AC390 · 500 #1DA871 · 600 #028A5A · 700 #016C46 · 800 #005334 · 900 #003B24 · 950 #002112
+secondary: 50 #F0F9F8 · 100 #E1F3F1 · 200 #C5E6E3 · 300 #9ED3D0 · **400 #69BFBA** · 500 #48A09B · 600 #288480 · 700 #0E6865 · 800 #01504D · 900 #013936 · 950 #01201F
+neutral: 50 #F9FAFC · 100 #F0F3F5 · 200 #DADDDF · 300 #C4C8CA · 400 #9EA2A5 · 500 #777B7E · 600 #5A5E61 · 700 #424649 · 800 #282C2E · 900 #151819 · 950 #090B0D
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-700, accentText→#FFFFFF, highlight→primary-700
+
+Contrast text/bg: light 16.0 · dark 17.7
 
 ## Plum velvet (`plum-velvet`) — two-tone
 _sensual, night, music, moody_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F7F1F7 | #0E0A0D |
-| surface | #FDF9FC | #181317 |
-| text | #1B131A | #EDE5EC |
-| muted | #645A62 | #9D959C |
-| border | #DCD2DB | #261F25 |
-| accent | #6F285C | #D686BD |
-| accentText | #FFFFFF | #0E0A0D |
-| highlight | #834012 | #AE673D |
+| bg | #F6F0F6 | #0E090D |
+| surface | #FDF9FC | #1B151A |
+| text | #1B151A | #F6F0F6 |
+| muted | #645A62 | #A79EA6 |
+| border | #E1DAE0 | #30282F |
+| accent | #6F285C | #BF71A7 |
+| accentText | #FFFFFF | #0E090D |
+| highlight | #834012 | #C47B50 |
 
-Contrast text/bg: light 16.4 · dark 15.9
+primary: 50 #FEF3FA · 100 #FBE8F4 · 200 #F6D2E9 · 300 #EBB4D8 · 400 #D790C0 · 500 #BF71A7 · 600 #A1568B · 700 #823F6F · **800 #6F285C** · 900 #4A1D3D · 950 #2D0C24
+secondary: 50 #FFF5EF · 100 #FDEAE1 · 200 #F8D6C4 · 300 #EEBB9E · 400 #DC9974 · 500 #C47B50 · 600 #A66036 · **700 #834012** · 800 #693514 · 900 #4D2307 · 950 #2F1100
+neutral: 50 #FDF9FC · 100 #F6F0F6 · 200 #E1DAE0 · 300 #CDC4CB · 400 #A79EA6 · 500 #80777F · 600 #645A62 · 700 #4B424A · 800 #30282F · 900 #1B151A · 950 #0E090D
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-800, accentText→#FFFFFF, highlight→secondary-700
+
+Contrast text/bg: light 16.0 · dark 17.6
 
 ## Chalk & charcoal (`chalk-charcoal`) — ink-only
 _minimal, architectural, serious, monochrome_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F5F5F5 | #070707 |
-| surface | #FCFCFC | #101010 |
-| text | #161616 | #E8E8E8 |
-| muted | #5D5D5D | #989898 |
-| border | #D7D7D7 | #1D1D1D |
-| accent | #161616 | #EAA9BB |
-| accentText | #FFFFFF | #070707 |
-| highlight | #161616 | #797979 |
+| bg | #F2F2F2 | #0B0B0B |
+| surface | #FAFAFA | #171717 |
+| text | #171717 | #F2F2F2 |
+| muted | #5D5D5D | #A1A1A1 |
+| border | #DCDCDC | #2B2B2B |
+| accent | #161616 | #C7C7C7 |
+| accentText | #FFFFFF | #0B0B0B |
+| highlight | #161616 | #8F8F8F |
 
-Contrast text/bg: light 16.6 · dark 16.4
+primary: 50 #F7F7F7 · 100 #EEEEEE · 200 #DEDEDE · 300 #C7C7C7 · 400 #ABABAB · 500 #8F8F8F · 600 #747474 · 700 #5B5B5B · 800 #454545 · 900 #303030 · **950 #161616**
+secondary: 50 #F7F7F7 · 100 #EEEEEE · 200 #DEDEDE · 300 #C7C7C7 · 400 #ABABAB · 500 #8F8F8F · 600 #747474 · **700 #555555** · 800 #454545 · 900 #303030 · 950 #1B1B1B
+neutral: 50 #FAFAFA · 100 #F2F2F2 · 200 #DCDCDC · 300 #C7C7C7 · 400 #A1A1A1 · 500 #7A7A7A · 600 #5D5D5D · 700 #454545 · 800 #2B2B2B · 900 #171717 · 950 #0B0B0B
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-950, accentText→#FFFFFF, highlight→primary-950
+
+Contrast text/bg: light 16.0 · dark 17.6
 
 ## Sunflower & ink (`sunflower-ink`) — colour-block
 _cheerful, kids, friendly, optimistic_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F8F5EE | #0D0B07 |
-| surface | #FDFCF7 | #171510 |
-| text | #19160D | #EBE8DF |
-| muted | #615D52 | #9B988F |
-| border | #DBD7CD | #242119 |
+| bg | #F5F2EB | #0D0B06 |
+| surface | #FCFAF6 | #1A1710 |
+| text | #1A1710 | #F5F2EB |
+| muted | #615D52 | #A5A197 |
+| border | #DFDCD4 | #2E2B22 |
 | accent | #F4CE23 | #F4CE23 |
-| accentText | #19160D | #0D0B07 |
-| highlight | #5F6BB8 | #98A7F9 |
-| accentInk | #836E18 | — |
+| accentText | #1A1710 | #0D0B06 |
+| highlight | #4A5498 | #98A7F9 |
+| accentInk | #6C5901 | — |
 
-Contrast text/bg: light 16.6 · dark 16.0
+primary: 50 #FBF7E8 · 100 #F6EFD3 · 200 #EDDEA8 · **300 #F4CE23** · 400 #C9A80F · 500 #A98D02 · 600 #8A7303 · 700 #6C5901 · 800 #534400 · 900 #3A2F01 · 950 #211A00
+secondary: 50 #F4F6FE · 100 #EAEEFE · 200 #D4DCFF · 300 #B8C4FB · **400 #98A7F9** · 500 #7B88D8 · 600 #616DBA · 700 #4A5498 · 800 #373F77 · 900 #252B59 · 950 #131638
+neutral: 50 #FCFAF6 · 100 #F5F2EB · 200 #DFDCD4 · 300 #CBC7BE · 400 #A5A197 · 500 #7E7A6F · 600 #615D52 · 700 #49453A · 800 #2E2B22 · 900 #1A1710 · 950 #0D0B06
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-300, accentText→neutral-900, highlight→secondary-700, accentInk→primary-700
+
+Contrast text/bg: light 16.0 · dark 17.6
 
 ## Rust & denim (`rust-denim`) — two-tone
 _rugged, streetwear, vintage, casual_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F4EFEB | #120F0B |
-| surface | #F9F6F3 | #1C1915 |
-| text | #1A150F | #ECE7E1 |
-| muted | #635C55 | #9D9791 |
-| border | #D8D1CA | #2A2520 |
-| accent | #AE5528 | #BD6336 |
-| accentText | #FFFFFF | #120F0B |
-| highlight | #2372AC | #3380BB |
-| accentInk | #A95123 | — |
+| bg | #F6F2ED | #0E0B07 |
+| surface | #FCFAF7 | #1A1612 |
+| text | #1A1612 | #F6F2ED |
+| muted | #635C55 | #A6A09A |
+| border | #E1DBD6 | #302A24 |
+| accent | #AE5528 | #CF7347 |
+| accentText | #FFFFFF | #0E0B07 |
+| highlight | #165F93 | #4A96D2 |
 
-Contrast text/bg: light 15.9 · dark 15.5
+primary: 50 #FFF4F0 · 100 #FEEAE0 · 200 #FED3C1 · 300 #F7B699 · 400 #E7936D · 500 #CF7347 · **600 #AE5528** · 700 #8F4016 · 800 #702F09 · 900 #531E00 · 950 #310F00
+secondary: 50 #F0F8FF · 100 #E1F1FF · 200 #C4E2FD · 300 #9DCDF7 · 400 #71B2E8 · 500 #4A96D2 · **600 #2977B1** · 700 #165F93 · 800 #084973 · 900 #003355 · 950 #001C32
+neutral: 50 #FCFAF7 · 100 #F6F2ED · 200 #E1DBD6 · 300 #CCC6C0 · 400 #A6A09A · 500 #807972 · 600 #635C55 · 700 #4A443D · 800 #302A24 · 900 #1A1612 · 950 #0E0B07
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-600, accentText→#FFFFFF, highlight→secondary-700
+
+Contrast text/bg: light 16.1 · dark 17.6
 
 ## Cream, cocoa & pop (`cream-cocoa-pop`) — colour-block
 _playful, warm, gen-z, goofy, coffee_
 
 | token | light | dark |
 |---|---|---|
-| bg | #F7EDE1 | #181007 |
-| surface | #FBF4ED | #221A11 |
-| text | #201303 | #F3E6D7 |
-| muted | #6B5A48 | #A39687 |
-| border | #DECEBC | #322618 |
+| bg | #FBF1E5 | #110903 |
+| surface | #FFF9F2 | #1F1509 |
+| text | #1F1509 | #FBF1E5 |
+| muted | #6B5A48 | #AE9F8E |
+| border | #E7DACC | #362819 |
 | accent | #E14B39 | #E14B39 |
-| accentText | #201303 | #181007 |
-| highlight | #16738A | #0195B5 |
-| accentInk | #C63020 | — |
+| accentText | #1F1509 | #110903 |
+| highlight | #03657C | #0195B5 |
+| accentInk | #CC3626 | — |
 
-Contrast text/bg: light 15.7 · dark 15.3
+primary: 50 #FFF4F2 · 100 #FFE9E5 · 200 #FFD2CA · 300 #FFB1A3 · 400 #FF806D · **500 #E14B39** · 600 #CC3626 · 700 #A71D10 · 800 #830D04 · 900 #600400 · 950 #3A0200
+secondary: 50 #EDF9FD · 100 #DDF3FA · 200 #BCE6F4 · 300 #90D3E9 · 400 #59B9D6 · **500 #0195B5** · 600 #01829E · 700 #03657C · 800 #004D5F · 900 #013744 · 950 #001F27
+neutral: 50 #FFF9F2 · 100 #FBF1E5 · 200 #E7DACC · 300 #D3C5B5 · 400 #AE9F8E · 500 #877765 · 600 #6B5A48 · 700 #524230 · 800 #362819 · 900 #1F1509 · 950 #110903
+
+Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted→neutral-600, border→neutral-200, accent→primary-500, accentText→neutral-900, highlight→secondary-700, accentInk→primary-600
+
+Contrast text/bg: light 16.1 · dark 17.7
 

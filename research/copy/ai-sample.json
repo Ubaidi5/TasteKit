@@ -1,0 +1,1024 @@
+{
+ "description": "The same measurements on TasteKit's six generated example pages (the AI sample).",
+ "source": "worktree root: <name>/index.html",
+ "note": "Section headlines include every h2 and section-level h3 (khaka uses h3 as its section titles). Only bachat, khaka, ringsix and safar have >=10 body sentences.",
+ "aggregate": {
+  "pages": 6,
+  "headlines": 44,
+  "heroWordsMean": 5,
+  "heroWordsMedian": 4.0,
+  "sectionHeadlineWordsMean": 2.9,
+  "sectionHeadlineWordsMedian": 2.0,
+  "headlinesShare_le3Words": 0.61,
+  "headlineForms": {
+   "label": 0.59,
+   "fragment": 0.02,
+   "fragment-stack": 0.11,
+   "phrase": 0.05,
+   "sentence": 0.23
+  },
+  "headlinesEndingFullStop": 0.2,
+  "headlinesQuestion": 0.07,
+  "headlinesWithNumber": 0.09,
+  "headlinesWithProperNoun": 0.16,
+  "headlinesNamingBrand": 0.0,
+  "perPageHeadlineWordStdevMedian": 1.3,
+  "bodyPagesWith10PlusSentences": 4,
+  "bodySentenceWordsMedianOfPages": 9.6,
+  "bodySentenceLengthCVMedian": 0.61,
+  "bodyShareSentences_ge20WordsMedian": 0.065,
+  "bodyShareSentences_le6WordsMedian": 0.4,
+  "bodySpecificShareMedian": 0.43,
+  "bodyYouShareMedian": 0.28,
+  "bodyWeShareMedian": 0.17,
+  "exclamationsPer100SentencesMean": 0.0,
+  "emDashPer100VisibleWordsMedian": 0.26,
+  "ctaLabels": 12,
+  "ctaAvgWords": 3.67,
+  "ctaGenericShare": 0.0
+ },
+ "pages": [
+  {
+   "id": "bachat",
+   "name": "Bachat",
+   "niche": "fintech",
+   "url": "bachat/index.html",
+   "verified": true,
+   "verifiedHow": "generated page file in worktree",
+   "hero": {
+    "quote": "Save the change. Keep the plan.",
+    "words": 6,
+    "segments": 2,
+    "form": "fragment-stack",
+    "endsWithFullStop": true,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "What could you have by next year?",
+     "words": 7,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": true,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Spend Rs 480. Save Rs 20.",
+     "words": 6,
+     "segments": 2,
+     "form": "fragment-stack",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "title"
+    },
+    {
+     "quote": "Name it. Watch it fill.",
+     "words": 5,
+     "segments": 2,
+     "form": "fragment-stack",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Money that grows clean.",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "People who finally kept going",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Is my money safe?",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": true,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Questions, answered",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Start with Rs 100 today.",
+     "words": 5,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    6,
+    7,
+    6,
+    5,
+    4,
+    5,
+    4,
+    2,
+    5
+   ],
+   "primaryCTAs": [
+    "Get the app",
+    "Send link"
+   ],
+   "ctaAvgWords": 2.5,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Get the app",
+    "Menu",
+    "Privacy",
+    "Terms",
+    "Complaints",
+    "Careers"
+   ],
+   "body": {
+    "sentencesMeasured": 14,
+    "lowConfidence": false,
+    "avgSentenceWords": 9.5,
+    "sentenceWordsStdev": 5.9,
+    "sentenceLengthCV": 0.62,
+    "shareSentences_le6Words": 0.36,
+    "shareSentences_ge20Words": 0.07,
+    "specificShare": 0.29,
+    "specificBreakdown": {
+     "number": 1,
+     "time": 0,
+     "material": 0,
+     "proper": 3
+    },
+    "weShare": 0.14,
+    "youShare": 0.57,
+    "neitherShare": 0.36,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.14,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "you",
+   "tellHits": {
+    "fragment-stack-headline": [
+     "Save the change. Keep the plan.",
+     "Spend Rs 480. Save Rs 20.",
+     "Name it. Watch it fill."
+    ],
+    "short-fragment-with-full-stop": [
+     "Money that grows clean."
+    ],
+    "mirrored-pair-headline": [
+     "Save the change. Keep the plan.",
+     "Spend Rs 480. Save Rs 20.",
+     "Questions, answered"
+    ],
+    "two-word-comma-headline": [
+     "Questions, answered"
+    ],
+    "rhetorical-question-headline": [
+     "What could you have by next year?",
+     "Is my money safe?"
+    ],
+    "noun-that-verbs-tagline": [
+     "Money that grows clean."
+    ],
+    "not-x-antithesis": [
+     "Your savings sit in a Shariah-compliant account with our partner bank and…"
+    ],
+    "no-x-no-y": [
+     "No account fee, no minimum balance, no lock-in."
+    ],
+    "for-people-who": [
+     "People who finally kept going"
+    ],
+    "future-self-aphorism": [
+     "You won't miss it.",
+     "Your future self will notice."
+    ],
+    "fragment-stack-repeats": true,
+    "second-person-overload": true,
+    "numbered-eyebrows": true
+   }
+  },
+  {
+   "id": "goofyjin",
+   "name": "GoofyJin",
+   "niche": "coffee-cafe",
+   "url": "goofyjin/index.html",
+   "verified": true,
+   "verifiedHow": "generated page file in worktree",
+   "hero": {
+    "quote": "Serious beans, goofy people.",
+    "words": 4,
+    "segments": 1,
+    "form": "phrase",
+    "endsWithFullStop": true,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Grown clean",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Roasted small",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Menu",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Espresso bar",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Cold & slow",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Not coffee",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Something to bite",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    4,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    3
+   ],
+   "primaryCTAs": [
+    "See the menu"
+   ],
+   "ctaAvgWords": 3,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Menu",
+    "Dark"
+   ],
+   "body": {
+    "sentencesMeasured": 9,
+    "lowConfidence": true,
+    "avgSentenceWords": 8.7,
+    "sentenceWordsStdev": 3.5,
+    "sentenceLengthCV": 0.4,
+    "shareSentences_le6Words": 0.44,
+    "shareSentences_ge20Words": 0.0,
+    "specificShare": 0.33,
+    "specificBreakdown": {
+     "number": 1,
+     "time": 0,
+     "material": 2,
+     "proper": 0
+    },
+    "weShare": 0.0,
+    "youShare": 0.33,
+    "neitherShare": 0.67,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.61,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "you",
+   "tellHits": {
+    "short-fragment-with-full-stop": [
+     "Serious beans, goofy people."
+    ],
+    "mirrored-pair-headline": [
+     "Serious beans, goofy people."
+    ],
+    "not-x-antithesis": [
+     "Small batches, so the bag you drink from is days old, not…"
+    ],
+    "your-x-your-y-your-z": [
+     "Bring your laptop, your best friend, or your worst opinions."
+    ],
+    "triad-list": [
+     "Bring your laptop, your best friend, or your worst opinions."
+    ],
+    "for-people-who": [
+     "Organic, small-batch coffee for people who take their cup seriously and nothing…"
+    ],
+    "headline-rhythm-uniform": true,
+    "mostly-short-headlines": true,
+    "em-dash-heavy": true
+   }
+  },
+  {
+   "id": "kaarvan",
+   "name": "Kaarvan",
+   "niche": "fashion-ecommerce",
+   "url": "kaarvan/index.html",
+   "verified": true,
+   "verifiedHow": "generated page file in worktree",
+   "hero": {
+    "quote": "Cloth you can feel was made by hand.",
+    "words": 8,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": true,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "The monsoon edit",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Rohi Kurta",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Before you order",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Size guide",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    8,
+    3,
+    2,
+    3,
+    2
+   ],
+   "primaryCTAs": [
+    "Shop the edit",
+    "Shop the monsoon edit →",
+    "Add to bag"
+   ],
+   "ctaAvgWords": 3.3,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Shop",
+    "Story",
+    "Shipping & returns",
+    "Search",
+    "Bag"
+   ],
+   "body": {
+    "sentencesMeasured": 7,
+    "lowConfidence": true,
+    "avgSentenceWords": 7.7,
+    "sentenceWordsStdev": 2.9,
+    "sentenceLengthCV": 0.38,
+    "shareSentences_le6Words": 0.43,
+    "shareSentences_ge20Words": 0.0,
+    "specificShare": 0.86,
+    "specificBreakdown": {
+     "number": 2,
+     "time": 1,
+     "material": 2,
+     "proper": 1
+    },
+    "weShare": 0.0,
+    "youShare": 0.0,
+    "neitherShare": 1.0,
+    "emDashPer100BodyWords": 1.85,
+    "emDashPer100VisibleWords": 0.52,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "tellHits": {
+    "before-you-heading": [
+     "Before you order"
+    ],
+    "mostly-short-headlines": true,
+    "em-dash-heavy": true
+   }
+  },
+  {
+   "id": "khaka",
+   "name": "Khaka Studio",
+   "niche": "architecture-studio",
+   "url": "khaka/index.html",
+   "verified": true,
+   "verifiedHow": "generated page file in worktree",
+   "hero": {
+    "quote": "Built for Lahore light",
+    "words": 4,
+    "segments": 1,
+    "form": "sentence",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Work",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Selected",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Courtyard House",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Approach",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Studio",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Record",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Visit",
+     "words": 1,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Book a site consultation",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    4,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "primaryCTAs": [
+    "Book a site visit →",
+    "Choose a date and time→",
+    "Next: the work→"
+   ],
+   "ctaAvgWords": 4,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Book a site visit"
+   ],
+   "body": {
+    "sentencesMeasured": 14,
+    "lowConfidence": false,
+    "avgSentenceWords": 11.6,
+    "sentenceWordsStdev": 5.1,
+    "sentenceLengthCV": 0.44,
+    "shareSentences_le6Words": 0.21,
+    "shareSentences_ge20Words": 0.07,
+    "specificShare": 0.71,
+    "specificBreakdown": {
+     "number": 2,
+     "time": 1,
+     "material": 1,
+     "proper": 6
+    },
+    "weShare": 0.21,
+    "youShare": 0.14,
+    "neitherShare": 0.71,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.19,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "tellHits": {
+    "built-for-opener": [
+     "Built for Lahore light"
+    ],
+    "headline-rhythm-uniform": true,
+    "mostly-short-headlines": true,
+    "sentence-length-uniform": true
+   }
+  },
+  {
+   "id": "ringsix",
+   "name": "Ring Six",
+   "niche": "fitness-gym",
+   "url": "ringsix/index.html",
+   "verified": true,
+   "verifiedHow": "generated page file in worktree",
+   "hero": {
+    "quote": "Show up. Hit back.",
+    "words": 4,
+    "segments": 2,
+    "form": "fragment-stack",
+    "endsWithFullStop": true,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": false,
+    "namesBrand": false,
+    "case": "sentence"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Two ways in",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Your coaches",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "The floor",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Members say",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "First time?",
+     "words": 2,
+     "segments": 1,
+     "form": "fragment",
+     "endsWithFullStop": false,
+     "question": true,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Okay, that's enough scrolling.",
+     "words": 4,
+     "segments": 1,
+     "form": "sentence",
+     "endsWithFullStop": true,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    4,
+    3,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "primaryCTAs": [
+    "Book free class"
+   ],
+   "ctaAvgWords": 3,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Classes",
+    "Coaches",
+    "Price",
+    "FAQ",
+    "Book free class"
+   ],
+   "body": {
+    "sentencesMeasured": 24,
+    "lowConfidence": false,
+    "avgSentenceWords": 7.1,
+    "sentenceWordsStdev": 4.2,
+    "sentenceLengthCV": 0.6,
+    "shareSentences_le6Words": 0.58,
+    "shareSentences_ge20Words": 0.04,
+    "specificShare": 0.25,
+    "specificBreakdown": {
+     "number": 2,
+     "time": 1,
+     "material": 1,
+     "proper": 2
+    },
+    "weShare": 0.04,
+    "youShare": 0.38,
+    "neitherShare": 0.62,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.18,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "you",
+   "tellHits": {
+    "fragment-stack-headline": [
+     "Show up. Hit back."
+    ],
+    "short-fragment-with-full-stop": [
+     "Okay, that's enough scrolling."
+    ],
+    "mirrored-pair-headline": [
+     "Show up. Hit back."
+    ],
+    "rhetorical-question-headline": [
+     "First time?"
+    ],
+    "cute-self-aware-closer": [
+     "Okay, that's enough scrolling."
+    ],
+    "not-x-antithesis": [
+     "Your shoulders will feel it tomorrow, not your stomach today.",
+     "A coach sets your weight, not your ego."
+    ],
+    "before-you-heading": [
+     "Two ways in",
+     "First time?"
+    ],
+    "for-people-who": [
+     "Boxing and strength classes in Gulberg for people who've never thrown a…"
+    ],
+    "headline-rhythm-uniform": true,
+    "mostly-short-headlines": true,
+    "numbered-eyebrows": true
+   }
+  },
+  {
+   "id": "safar",
+   "name": "Safar North",
+   "niche": "hotel-travel",
+   "url": "safar/index.html",
+   "verified": true,
+   "verifiedHow": "generated page file in worktree",
+   "hero": {
+    "quote": "Hunza, Skardu / Fairy Meadows",
+    "words": 4,
+    "segments": 2,
+    "form": "fragment-stack",
+    "endsWithFullStop": false,
+    "question": false,
+    "hasNumber": false,
+    "hasProperNoun": true,
+    "namesBrand": false,
+    "case": "title"
+   },
+   "heroNote": null,
+   "sectionHeadlines": [
+    {
+     "quote": "Pick your pace",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "First time up north",
+     "words": 4,
+     "segments": 1,
+     "form": "phrase",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Before you pack",
+     "words": 3,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Next seats",
+     "words": 2,
+     "segments": 1,
+     "form": "label",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": false,
+     "hasProperNoun": false,
+     "namesBrand": false,
+     "case": "sentence"
+    },
+    {
+     "quote": "Hold your seat / Pay 30% when we call",
+     "words": 8,
+     "segments": 2,
+     "form": "sentence",
+     "endsWithFullStop": false,
+     "question": false,
+     "hasNumber": true,
+     "hasProperNoun": true,
+     "namesBrand": false,
+     "case": "sentence"
+    }
+   ],
+   "headlineWordCounts": [
+    4,
+    3,
+    4,
+    3,
+    2,
+    8
+   ],
+   "primaryCTAs": [
+    "See departures from Rs 68,000 per seat",
+    "Hold for 48 hours→"
+   ],
+   "ctaAvgWords": 5.5,
+   "ctaGeneric": [],
+   "navLabels": [
+    "Departures",
+    "WhatsApp",
+    "Instagram"
+   ],
+   "body": {
+    "sentencesMeasured": 18,
+    "lowConfidence": false,
+    "avgSentenceWords": 9.7,
+    "sentenceWordsStdev": 6.2,
+    "sentenceLengthCV": 0.63,
+    "shareSentences_le6Words": 0.44,
+    "shareSentences_ge20Words": 0.06,
+    "specificShare": 0.56,
+    "specificBreakdown": {
+     "number": 7,
+     "time": 0,
+     "material": 0,
+     "proper": 3
+    },
+    "weShare": 0.22,
+    "youShare": 0.17,
+    "neitherShare": 0.72,
+    "emDashPer100BodyWords": 0.0,
+    "emDashPer100VisibleWords": 0.33,
+    "exclamationsPer100Sentences": 0.0
+   },
+   "pronounStance": "third/neutral",
+   "tellHits": {
+    "fragment-stack-headline": [
+     "Hunza, Skardu / Fairy Meadows"
+    ],
+    "before-you-heading": [
+     "Pick your pace",
+     "First time up north",
+     "Before you pack"
+    ],
+    "for-people-who": [
+     "05From people who went"
+    ],
+    "em-dash-heavy": true
+   }
+  }
+ ]
+}
