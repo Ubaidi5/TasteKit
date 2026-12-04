@@ -348,7 +348,7 @@ for (const slug of readdirSync(join(SRC, "design-md")).sort()) {
   if (btn && !btnHeight) {
     const t = resolve(btn.typography);
     const tp = pad(btn.padding);
-    if (t && typeof t === "object" && tp?.y != null) {
+    if (t && typeof t === "object" && tp?.y) {
       const size = px(t.fontSize);
       const lhRaw = String(t.lineHeight ?? "1.2");
       const lhPx = /px|rem/.test(lhRaw) ? px(lhRaw) : size * (num(lhRaw) ?? 1.2);

@@ -402,18 +402,18 @@
  },
  "shape": {
   "buttonShape": {
-   "pill": "44% (32)",
-   "rounded": "36% (26)",
+   "pill": "42% (30)",
+   "rounded": "39% (28)",
    "near-square": "13% (9)",
    "square": "7% (5)"
   },
   "buttonRadiusPx": {
-   "n": 40,
+   "n": 42,
    "min": 0,
    "p25": 4,
    "median": 8,
    "p75": 8,
-   "max": 16
+   "max": 540
   },
   "cardRadiusPx": {
    "n": 67,
@@ -444,16 +444,16 @@
    "false": "15% (12)"
   },
   "cardVsButtonRadius": {
-   "pill buttons": "46% (31)",
+   "pill buttons": "43% (29)",
    "card rounder than button": "36% (24)",
    "same radius": "16% (11)",
-   "button rounder than card": "1% (1)"
+   "button rounder than card": "4% (3)"
   }
  },
  "components": {
   "buttonHeightPx": {
-   "n": 71,
-   "min": 18,
+   "n": 69,
+   "min": 24,
    "p25": 38,
    "median": 40,
    "p75": 48,
@@ -1049,8 +1049,7 @@
     "max": 4.5
    },
    "buttonShape": {
-    "rounded": "67% (4)",
-    "pill": "17% (1)",
+    "rounded": "83% (5)",
     "near-square": "17% (1)"
    },
    "cardRadius": {
@@ -1108,8 +1107,8 @@
     "max": 6
    },
    "buttonShape": {
-    "pill": "80% (4)",
-    "rounded": "20% (1)"
+    "pill": "60% (3)",
+    "rounded": "40% (2)"
    },
    "cardRadius": {
     "n": 5,
@@ -1350,8 +1349,8 @@
     "max": 8.5
    },
    "buttonShape": {
-    "pill": "49% (27)",
-    "rounded": "31% (17)",
+    "pill": "45% (25)",
+    "rounded": "35% (19)",
     "near-square": "15% (8)",
     "square": "5% (3)"
    },
@@ -1405,8 +1404,8 @@
   "Display weight on product sites is spread out: 700 27%, 500 22%, 600 16%, 400 16%, 300 7%. This differs from the Webflow templates (mostly 400/300): bold display is normal for tech and product brands, light display for editorial and creative ones.",
   "Pure white canvas is normal (67% use #fff or #000 as the page) and 90% of canvases are untinted. The softened part is the INK: 68% avoid pure black/white text (near-black like #0c0a08 or #181a20). TasteKit's 'no pure #FFF' rule is a differentiation choice, not something every professional site follows.",
   "Primary action colour: 42% of sites make the main CTA neutral (black or white pill/button) and keep brand colour for small moments. The rest use one chromatic primary, mostly blue, green or red. 'Use the primary only for the main action, never for text or large areas' is a top Do/Don't theme.",
-  "Buttons: rounded 51%, pill 27%, near-square (≤4px) 14%, square 8%. Height median 40px (p25 38, p75 48); horizontal padding 16-24px (median 20). Inputs median 44px. Touch targets 40-44px. Automotive is the outlier: 60% square buttons and 0px cards.",
-  "Radius is a system, not one value: median 5 steps plus a pill token (86%). Most common relation: cards rounder than buttons (38%), then pill buttons with rounded cards (29%), same radius (19%). Card radius median 12px (8-16).",
+  "Buttons: pill 42%, rounded 39%, near-square (≤4px) 13%, square 7%, and the split follows the category: pills lead in fintech (71%), AI (58%), media (57%) and retail (60%); rounded leads in dev tools (83%), SaaS (88%) and backend (75%); automotive is square (60%, with 0px cards). Height median 40px (p25 38, p75 48); horizontal padding 16-24px (median 20). Inputs median 44px. Touch targets 40-44px.",
+  "Radius is a system, not one value: median 5 steps plus a pill token (86%). Pill buttons with rounded cards is the most common pairing (43%), then cards rounder than buttons (36%), then one shared radius (16%); buttons rounder than cards is rare (4%). Card radius median 12px (8-16).",
   "Spacing: base unit 4px on 82% of sites, about 8 named steps, the largest (section) step median 96px (p25 64).",
   "Breakpoints: 1024 (89%), 768 (82%), 1280 (66%), 1440 (61%), then 480/640. This matches Tailwind v4's md/lg/xl defaults; 1440 is the common design canvas and 1536 is rare.",
   "Responsive habits named in the files: nav collapses to a menu (69%), rows that don't fit become horizontal scrollers or carousels (25%), and display type steps down at smaller breakpoints (25%). Only 12% say the primary CTA stays visible when the nav collapses, which is an easy quality win.",

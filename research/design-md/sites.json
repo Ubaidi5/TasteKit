@@ -8482,7 +8482,7 @@
     ],
     "hasPillToken": true,
     "buttonRadius": 540,
-    "buttonShape": "pill",
+    "buttonShape": "rounded",
     "cardRadius": 8,
     "inputRadius": 540
    },
@@ -8525,8 +8525,8 @@
      "toast"
     ],
     "button": {
-     "height": 18,
-     "heightFrom": "padding+line-height",
+     "height": null,
+     "heightFrom": null,
      "padX": 14,
      "padY": 0
     },
@@ -14975,7 +14975,7 @@
     ],
     "hasPillToken": true,
     "buttonRadius": 100,
-    "buttonShape": "pill",
+    "buttonShape": "rounded",
     "cardRadius": 8,
     "inputRadius": 6
    },
@@ -15024,8 +15024,8 @@
      "toast"
     ],
     "button": {
-     "height": 24,
-     "heightFrom": "padding+line-height",
+     "height": null,
+     "heightFrom": null,
      "padX": 12,
      "padY": 0
     },

@@ -237,6 +237,56 @@ export function audit(rawCode: string, directionId?: string, fonts?: string[]) {
   if (scaleHovers > 3)
     add({ rule: "scale-hover-everywhere", severity: "info", message: `hover:scale on ${scaleHovers} elements.`, fix: "Pick one considered hover behaviour per component type (see spec motion recipes)." });
 
+  // --- Shape, components & type mechanics (calibrated on research/design-md: 82 real sites) ---
+  const cssText = (code.match(/<style[\s\S]*?<\/style>/gi) ?? []).map((b) => b.replace(/<\/?style[^>]*>/gi, " ")).join("\n") || (/<[a-z]/i.test(code) ? "" : code);
+  const cssRules = [...cssText.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }));
+  const pxOf = (v: string) => {
+    const vals = [...v.matchAll(/([\d.]+)\s*(px|rem)\b/g)].map((m) => Number(m[1]) * (m[2] === "rem" ? 16 : 1));
+    return vals.length ? Math.max(...vals) : null;
+  };
+
+  const tapTags = [...tags(code, "button"), ...tags(code, "a")];
+  const smallTw = tapTags.filter((t) => /\b(?:h|size)-(?:6|7|8|9)\b/.test(t) && !/\bmin-h-(?:1[1-9]|touch|\[4\d)/.test(t)).length;
+  const smallCss = cssRules.filter((r) => /(?:^|[\s,>])(?:button|\.btn[\w-]*|\.button[\w-]*|\.cta[\w-]*)\b/.test(r.sel) && /(?:^|[;\s])height\s*:\s*([\d.]+)px/.test(r.body) && Number(r.body.match(/(?:^|[;\s])height\s*:\s*([\d.]+)px/)![1]) < 40).length;
+  if (smallTw + smallCss)
+    add({ rule: "small-touch-target", severity: smallTw + smallCss >= 3 ? "warning" : "info", message: `${smallTw + smallCss} button(s)/link(s) sized under 40px tall. Real sites size main buttons 40–48px and keep tap targets at 44px.`, fix: "Use the spec's control heights (h-control-md / --control-md); small and icon buttons keep a 44px hit area (min-h-11 or a ::before overlay)." });
+
+  const TW_WEIGHT: Record<string, number> = { thin: 100, extralight: 200, light: 300, normal: 400, medium: 500, semibold: 600, bold: 700, extrabold: 800, black: 900 };
+  const headingWeights = new Set<number>();
+  for (const n of ["h1", "h2", "h3"])
+    for (const t of tags(code, n)) {
+      const m = t.match(/\bfont-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)\b/);
+      if (m) headingWeights.add(TW_WEIGHT[m[1]]);
+    }
+  for (const r of cssRules.filter((r) => /(?:^|[\s,>])h[1-3]\b/.test(r.sel))) {
+    const w = r.body.match(/font-weight\s*:\s*(\d{3}|bold|normal)/);
+    if (w) headingWeights.add(w[1] === "bold" ? 700 : w[1] === "normal" ? 400 : Number(w[1]));
+  }
+  if (headingWeights.size >= 3)
+    add({ rule: "heading-weight-sprawl", severity: "info", message: `${headingWeights.size} different heading weights (${[...headingWeights].sort().join(", ")}). 55% of real sites use one heading weight and 83% use two or fewer.`, fix: "Use the Type system's h1/h2 weights for every heading; make hierarchy with size, case or colour instead." });
+
+  const radii = new Set<string>();
+  for (const c of classAttrs) for (const m of c.matchAll(/\brounded(?:-[trblse]{1,2})?(?:-(xs|sm|md|lg|xl|2xl|3xl|4xl|\[[^\]]+\]|[a-z]+))?(?=[\s"'`]|$)/g)) if (!/^(?:full|none)$/.test(m[1] ?? "")) radii.add(`tw:${m[1] ?? "DEFAULT"}`);
+  for (const r of cssRules) for (const m of r.body.matchAll(/border-radius\s*:\s*([^;]+)/g)) {
+    const v = m[1].trim();
+    if (/var\(|^0(?:px)?$|50%|9999?px|999px/.test(v)) continue;
+    radii.add(`css:${v}`);
+  }
+  if (radii.size > 5)
+    add({ rule: "radius-sprawl", severity: "info", message: `${radii.size} different corner radii. Real design systems use about 4–5 steps plus a pill, each with a job.`, fix: "Use the spec's radius roles only: --radius-button, --radius-input, --radius-card, --radius-image and the pill." });
+
+  const looseCss = cssRules.filter((r) => {
+    if (!/(?:^|[\s,>])(?:h1|\.display|\.hero[\w-]*title)\b/.test(r.sel)) return false;
+    const size = pxOf(r.body.match(/font-size\s*:\s*([^;]+)/)?.[1] ?? "");
+    const lhRaw = r.body.match(/line-height\s*:\s*([^;]+)/)?.[1]?.trim();
+    if (!size || size < 48 || !lhRaw) return false;
+    const lh = /px/.test(lhRaw) ? Number.parseFloat(lhRaw) / size : /%/.test(lhRaw) ? Number.parseFloat(lhRaw) / 100 : Number.parseFloat(lhRaw);
+    return lh >= 1.3;
+  }).length;
+  const looseTw = tags(code, "h1").filter((t) => /\btext-(?:[5-9]xl|\[(?:4[89]|[5-9]\d|1\d\d)px\])/.test(t) && /\bleading-(?:snug|normal|relaxed|loose)\b/.test(t)).length;
+  if (looseCss + looseTw)
+    add({ rule: "loose-display-leading", severity: "info", message: "A 48px+ headline is set at line-height 1.3 or more. Measured on real sites: about 1.1 at 48–63px, 1.05 at 64–79px, 1.0 at 80px+.", fix: "Tighten display line-height to the spec's size curve (leading-none / leading-tight in Tailwind); loosen it only on the mobile size." });
+
   // --- Motion & a11y ---
   const styles = (code.match(/<style[\s\S]*?<\/style>|style=\{\{[\s\S]*?\}\}|style="[^"]*"/gi) ?? []).join("\n");
   const cssish = /<html|<body|<div|<section/i.test(code) ? styles + "\n" + classAttrs.join("\n") : code; // plain CSS/JS input: scan all

@@ -446,7 +446,35 @@ let copyCount = 0;
   }
 }
 
-console.log(`library: ${niches.length} niches, ${fontCount} fonts, ${pairCount} pairings, ${patCount} layout patterns, ${sysCount} webflow systems, ${motionCount} motion patterns, ${styleCount} visual styles, ${copyCount} copy tells+patterns`);
+// ---------- design-md calibration (round 3 study set) ----------
+// Distributions measured across real sites' DESIGN.md files. Shares ("51% (38)") become fractions.
+let calSites = 0;
+{
+  const cp = join(RES, "design-md/systems.json");
+  if (existsSync(cp)) {
+    const C = read(cp);
+    const frac = (o) => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [k, Number(String(v).match(/^([\d.]+)%/)?.[1] ?? 0) / 100]).filter(([, v]) => v > 0));
+    const curves = arr(C.typography?.sizeCurves).map((c) => ({ size: str(c.size), n: Number(c.n), lineHeight: Number(c.lineHeight?.median), trackingEm: Number(c.trackingEm?.median) })).filter((c) => c.lineHeight > 0);
+    if (curves.length < 4) warn("design-md: fewer than 4 size curves");
+    const cats = Object.fromEntries(Object.entries(C.byCategory ?? {}).map(([k, v]) => [k, { sites: Number(v.sites), buttonShape: frac(v.buttonShape), elevation: frac(v.elevation), cardRadius: v.cardRadius ?? null, displaySize: v.displaySize ?? null }]));
+    out("calibration/design-md.json", {
+      about: str(C.about),
+      source: C.source ?? {},
+      findings: arr(C.findings).map(str),
+      sizeCurves: curves,
+      typography: { scaleRatio: C.typography?.scaleRatio ?? null, displaySizePx: C.typography?.displaySizePx ?? null, displayWeight: frac(C.typography?.displayWeight), distinctHeadingWeights: frac(C.typography?.distinctHeadingWeights), familyCount: frac(C.typography?.familyCount) },
+      shape: { buttonShape: frac(C.shape?.buttonShape), buttonRadiusPx: C.shape?.buttonRadiusPx ?? null, cardRadiusPx: C.shape?.cardRadiusPx ?? null, inputRadiusPx: C.shape?.inputRadiusPx ?? null, cardVsButtonRadius: frac(C.shape?.cardVsButtonRadius) },
+      components: { buttonHeightPx: C.components?.buttonHeightPx ?? null, buttonPadXPx: C.components?.buttonPadXPx ?? null, inputHeightPx: C.components?.inputHeightPx ?? null },
+      spacing: { base: frac(C.spacing?.base), maxStepPx: C.spacing?.maxStepPx ?? null },
+      elevation: frac(C.elevation?.strategy),
+      responsive: { breakpointsPx: frac(C.responsive?.breakpointsPx), touchTargetPx: C.responsive?.touchTargetPx ?? null },
+      byCategory: cats,
+    });
+    calSites = Number(C.source?.sites ?? 0);
+  }
+}
+
+console.log(`library: ${niches.length} niches, ${fontCount} fonts, ${pairCount} pairings, ${patCount} layout patterns, ${sysCount} webflow systems, ${motionCount} motion patterns, ${styleCount} visual styles, ${copyCount} copy tells+patterns, ${calSites} calibration sites`);
 if (report.length) console.log(`\n${report.length} notes:\n- ${report.join("\n- ")}`);
 // Structural failures (no niches / no fonts) fail the import.
 if (!niches.length || !fontCount) {

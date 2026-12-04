@@ -40,14 +40,17 @@ You are building UI that must NOT look AI-generated. The usual AI output is the 
    - Brand assets always win: pass brand colours and fonts in `brand`.
 5. **Build.** Real content, or specific realistic placeholders marked `[REPLACE]`. Follow the spec's **Imagery** plan: the image budget (not a photo in every section), hot-linked free photos with `data-replace` labels, one treatment and one frame, and the graphic-language motif. Use semantic HTML, visible focus states, alt text, and a `prefers-reduced-motion` fallback.
    - Never put a visible `[REPLACE: …]` in display type (headlines, prices, names): it wrecks the design. Write a believable placeholder there and mark it with an HTML comment `<!-- [REPLACE] … -->`. Visible `[REPLACE]` is fine only in small text such as an address or hours.
-6. **Lint.** Run the audit (a lint for known AI-slop patterns) with the spec's fonts and fix every error and warning. A clean lint is NOT proof the page looks designed: always check the page yourself at 375px and 1440px (open it in the browser if you can).
+6. **Lint.** Run the audit (a lint for known AI-slop patterns) with the spec's fonts and fix every error and warning. A clean lint is NOT proof the page looks designed: always check the page yourself at 375px, 768px, 1024px and 1440px (open it in the browser if you can). Nothing scrolls sideways, tap targets are 44px+, the primary CTA is reachable on mobile.
 7. **Tell the user** which direction, fonts, colour mood and hero pattern you used, what's still `[REPLACE]`, and what you'd tweak next.
+
+Shape, control sizes, elevation, the size curve and the responsive plan are calibrated on 82 real sites: see `tastekit-layout/references/components-and-responsive.md`. Build with the spec's radius roles (`--radius-button/input/card/image`), control heights and section spacing; don't invent new values.
 
 Reference data: [references/templates.md](references/templates.md) has per-template measurements (fonts, sizes, palettes with shares, section order) of 30 Webflow templates in 6 categories. Study the systems; never clone one.
 
 ## Non-negotiables
 - Fonts come only from the spec (or the user's brand). Never fall back to the AI-default fonts listed in `tastekit-typography`.
 - Headlines follow the spec's **Type system**, **Section labels** and **Emphasis**, all measured from 30 professional Webflow templates. Never style ONE word differently inside a headline (italic/serif/colour). That is the #1 AI tell, and the lint flags it.
+- Shape follows the spec's **Shape & components**: four radius roles plus a pill, the given control heights, and its elevation strategy (no shadowed cards unless it says so). Layout follows its **Responsive** plan.
 - Colour follows the spec's **Colour system** (accent share and job), from the spec's tokens. Neutrals stay tinted: no pure #FFF/#000, no Tailwind grays.
 - Every section uses the spec's pattern. If the generic version (centered hero + 2 buttons, 3 icon cards, testimonial cards, 3-column pricing) creeps back in, replace it.
 - Copy follows the spec's **Copy** section: section heads of about 4 words (full sentences for argument sections), no stacked fragments, mirrored pairs, ", not X" or "for people who…", one long specific sentence per section, and CTAs that name the thing. No "unlock / elevate / seamless", no fake round numbers, no "John Doe".
