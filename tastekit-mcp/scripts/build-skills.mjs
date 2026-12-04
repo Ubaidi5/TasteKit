@@ -244,7 +244,7 @@ Use Tailwind v4's defaults (sm 640, md 768, lg 1024, xl 1280); design at 375 and
 ## Per direction (what the spec gives)
 | Direction | Buttons | Inputs | Cards | Elevation | Section gap |
 |---|---|---|---|---|---|
-${DIRECTIONS.map((d) => { const u = pickUiSystem({ direction: d, rand: rng(1) }); return `| ${esc(d.name)} | ${u.buttonShape} ${rad(u.radius.button)} | ${rad(u.radius.input)} | ${rad(u.radius.card)} | ${u.elevation.strategy} | ${u.spacing.section}/${u.spacing.sectionSm}px |`; }).join("\n")}
+${DIRECTIONS.map((d) => { const u = pickUiSystem({ direction: d, rand: rng(1) }); return `| ${esc(d.name)} | ${u.buttonShape === "pill" ? "pill" : `${u.buttonShape} ${rad(u.radius.button)}`} | ${rad(u.radius.input)} | ${rad(u.radius.card)} | ${u.elevation.strategy} | ${u.spacing.section}/${u.spacing.sectionSm}px |`; }).join("\n")}
 `;
     write("tastekit-layout/references/components-and-responsive.md", md);
   }
