@@ -12,6 +12,7 @@ TasteKit helps AI build UI that does not look AI-generated. It ships as an **MCP
 | `research/typography/` | 279 verified free fonts, pairings, type rules |
 | `research/layout/` | 196 section/layout patterns |
 | `research/webflow/` | 30 Webflow templates measured from live CSS → type, label, emphasis and colour systems |
+| `research/design-md/` | Study set from 82 DESIGN.md analyses of real sites (MIT, VoltAgent/awesome-design-md): type curves, component sizes, radius, elevation, breakpoints. Calibration data, never cloned |
 | `research/motion/` | Motion patterns from award sites, 631 measured Webflow interactions, 16 tested WebGL recipes, motion tool catalog |
 | `goofyjin/`, `ringsix/`, `kaarvan/`, `bachat/`, `khaka/`, `safar/` | Example pages built with TasteKit (coffee, boxing gym, khaddar store, fintech, architecture studio, travel) |
 

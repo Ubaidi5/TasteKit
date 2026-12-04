@@ -33,6 +33,7 @@ export function library() {
         motion: undefined,
         styles: readJson("styles/styles.json", []),
         copy: readJson("copy/copy.json", { composite: { tells: [], threshold: 3 }, measured: {}, tells: [], patterns: [] }),
+        calibration: readJson("calibration/design-md.json", { about: "", source: {}, findings: [], sizeCurves: [], typography: { scaleRatio: null, displaySizePx: null, displayWeight: {}, distinctHeadingWeights: {}, familyCount: {} }, shape: { buttonShape: {}, buttonRadiusPx: null, cardRadiusPx: null, inputRadiusPx: null, cardVsButtonRadius: {} }, components: { buttonHeightPx: null, buttonPadXPx: null, inputHeightPx: null }, spacing: { base: {}, maxStepPx: null }, elevation: {}, responsive: { breakpointsPx: {}, touchTargetPx: null }, byCategory: {} }),
         systems: readJson("webflow/systems.json", { about: "", findings: [], typeSystems: [], labelSystems: [], emphasisDevices: [], colorSystems: [], bannedTreatments: [], antiSlop: [] }),
     };
     const ms = readJson("motion/systems.json", {});

@@ -1,0 +1,503 @@
+{
+ "about": "Measurements distilled from DESIGN.md analyses of real, shipped websites (VoltAgent/awesome-design-md). Study data only: distributions and rule frequencies across many sites, never one site's design. Use it to calibrate TasteKit's type, shape, component, elevation and responsive defaults.",
+ "source": {
+  "repo": "https://github.com/VoltAgent/awesome-design-md",
+  "licence": "MIT (files without a getdesign.md licence line)",
+  "proIncluded": false,
+  "sites": 82,
+  "skippedPro": 50
+ },
+ "findings": [
+  "Corpus bias: 82 product/brand sites, mostly tech (AI, dev tools, backend, SaaS, fintech) plus media, retail and automotive. Use it for universal mechanics (type curves, component sizes, elevation, breakpoints) and for tech niches; do NOT use it to set the look of cafés, weddings, salons or other consumer niches.",
+  "Elevation: 55% of sites build depth with hairlines, 31% keep shadows for overlays only (menus, modals, toasts), 12% use flat fills; only 2% put shadows on ordinary cards. 'No drop shadows on cards' is the second most common Don't (75%). Strong support for TasteKit's card-soup and card-lift rules.",
+  "Line-height falls as size grows, and the curve is tight: 24-31px ≈1.25, 32-47px ≈1.2, 48-63px ≈1.1, 64-79px ≈1.05, 80-111px ≈1.0, 112px+ ≈0.9. Body is 16px at 1.5 on nearly every site.",
+  "Tracking on these product sites is milder than on the Webflow templates: median 0 up to 47px, about -0.01em at 48-63px and about -0.02em from 64px (p25 -0.025em). -0.04/-0.05em is the extreme, not the norm.",
+  "Type scale: display/body ratio median 4x (p25 3.5x, p75 5x); display median 64px (p25 56, p75 80). 74% use 1-2 families (a third family is almost always a mono for code or labels). 55% use ONE weight for all headings.",
+  "Display weight on product sites is spread out: 700 27%, 500 22%, 600 16%, 400 16%, 300 7%. This differs from the Webflow templates (mostly 400/300): bold display is normal for tech and product brands, light display for editorial and creative ones.",
+  "Pure white canvas is normal (67% use #fff or #000 as the page) and 90% of canvases are untinted. The softened part is the INK: 68% avoid pure black/white text (near-black like #0c0a08 or #181a20). TasteKit's 'no pure #FFF' rule is a differentiation choice, not something every professional site follows.",
+  "Primary action colour: 42% of sites make the main CTA neutral (black or white pill/button) and keep brand colour for small moments. The rest use one chromatic primary, mostly blue, green or red. 'Use the primary only for the main action, never for text or large areas' is a top Do/Don't theme.",
+  "Buttons: pill 42%, rounded 39%, near-square (≤4px) 13%, square 7%, and the split follows the category: pills lead in fintech (71%), AI (58%), media (57%) and retail (60%); rounded leads in dev tools (83%), SaaS (88%) and backend (75%); automotive is square (60%, with 0px cards). Height median 40px (p25 38, p75 48); horizontal padding 16-24px (median 20). Inputs median 44px. Touch targets 40-44px.",
+  "Radius is a system, not one value: median 5 steps plus a pill token (86%). Pill buttons with rounded cards is the most common pairing (43%), then cards rounder than buttons (36%), then one shared radius (16%); buttons rounder than cards is rare (4%). Card radius median 12px (8-16).",
+  "Spacing: base unit 4px on 82% of sites, about 8 named steps, the largest (section) step median 96px (p25 64).",
+  "Breakpoints: 1024 (89%), 768 (82%), 1280 (66%), 1440 (61%), then 480/640. This matches Tailwind v4's md/lg/xl defaults; 1440 is the common design canvas and 1536 is rare.",
+  "Responsive habits named in the files: nav collapses to a menu (69%), rows that don't fit become horizontal scrollers or carousels (25%), and display type steps down at smaller breakpoints (25%). Only 12% say the primary CTA stays visible when the nav collapses, which is an easy quality win.",
+  "Do/Don't themes, by how many sites state them: radius discipline (89% Do / 82% Don't), no shadows (75% Don't), weight restraint (63% / 55%), one accent only (54% / 42%), no gradients (38% Don't), no decoration (39% Don't). Every system writes rules about WHERE its few tokens may go, not just what they are."
+ ],
+ "sizeCurves": [
+  {
+   "size": "24-31",
+   "n": 87,
+   "lineHeight": 1.25,
+   "trackingEm": 0
+  },
+  {
+   "size": "32-47",
+   "n": 100,
+   "lineHeight": 1.2,
+   "trackingEm": 0
+  },
+  {
+   "size": "48-63",
+   "n": 75,
+   "lineHeight": 1.1,
+   "trackingEm": -0.0104
+  },
+  {
+   "size": "64-79",
+   "n": 37,
+   "lineHeight": 1.05,
+   "trackingEm": -0.02
+  },
+  {
+   "size": "80-111",
+   "n": 27,
+   "lineHeight": 1,
+   "trackingEm": -0.0179
+  },
+  {
+   "size": "112+",
+   "n": 5,
+   "lineHeight": 0.897,
+   "trackingEm": -0.0079
+  }
+ ],
+ "typography": {
+  "scaleRatio": {
+   "n": 72,
+   "min": 2.25,
+   "p25": 3.73,
+   "median": 4.38,
+   "p75": 5,
+   "max": 8.5
+  },
+  "displaySizePx": {
+   "n": 72,
+   "min": 33,
+   "p25": 57,
+   "median": 64,
+   "p75": 80,
+   "max": 144
+  },
+  "displayWeight": {
+   "300": 0.07,
+   "330": 0.01,
+   "340": 0.01,
+   "400": 0.17,
+   "480": 0.01,
+   "500": 0.22,
+   "540": 0.01,
+   "600": 0.17,
+   "700": 0.28,
+   "800": 0.03,
+   "900": 0.01
+  },
+  "distinctHeadingWeights": {
+   "1": 0.54,
+   "2": 0.29,
+   "3": 0.15,
+   "4": 0.01
+  },
+  "familyCount": {
+   "1": 0.32,
+   "2": 0.43,
+   "3": 0.21,
+   "4": 0.01,
+   "5": 0.03
+  }
+ },
+ "shape": {
+  "buttonShape": {
+   "pill": 0.42,
+   "rounded": 0.39,
+   "near-square": 0.13,
+   "square": 0.07
+  },
+  "buttonRadiusPx": {
+   "n": 42,
+   "min": 0,
+   "p25": 4,
+   "median": 8,
+   "p75": 8,
+   "max": 540
+  },
+  "cardRadiusPx": {
+   "n": 67,
+   "min": 0,
+   "p25": 8,
+   "median": 12,
+   "p75": 16,
+   "max": 40
+  },
+  "inputRadiusPx": {
+   "n": 65,
+   "min": 0,
+   "p25": 4,
+   "median": 8,
+   "p75": 8,
+   "max": 540
+  },
+  "cardVsButtonRadius": {
+   "pill buttons": 0.43,
+   "card rounder than button": 0.36,
+   "same radius": 0.16,
+   "button rounder than card": 0.04
+  }
+ },
+ "components": {
+  "buttonHeightPx": {
+   "n": 69,
+   "min": 24,
+   "p25": 38,
+   "median": 40,
+   "p75": 48,
+   "max": 54
+  },
+  "buttonPadXPx": {
+   "n": 71,
+   "min": 12,
+   "p25": 16,
+   "median": 20,
+   "p75": 24,
+   "max": 96
+  },
+  "inputHeightPx": {
+   "n": 39,
+   "min": 32,
+   "p25": 40,
+   "median": 44,
+   "p75": 44,
+   "max": 56
+  }
+ },
+ "spacing": {
+  "base": {
+   "1": 0.04,
+   "2": 0.14,
+   "4": 0.82
+  },
+  "maxStepPx": {
+   "n": 72,
+   "min": 28,
+   "p25": 64,
+   "median": 96,
+   "p75": 96,
+   "max": 192
+  }
+ },
+ "elevation": {
+  "hairline": 0.55,
+  "overlays-only": 0.32,
+  "flat-fill": 0.11,
+  "shadow": 0.02
+ },
+ "responsive": {
+  "breakpointsPx": {
+   "1024px": 0.89,
+   "768px": 0.82,
+   "1280px": 0.66,
+   "1440px": 0.61,
+   "480px": 0.33,
+   "640px": 0.25,
+   "1200px": 0.18,
+   "425px": 0.13,
+   "320px": 0.11,
+   "1920px": 0.11,
+   "960px": 0.07,
+   "576px": 0.05,
+   "600px": 0.05
+  },
+  "touchTargetPx": {
+   "n": 43,
+   "min": 24,
+   "p25": 40,
+   "median": 44,
+   "p75": 44,
+   "max": 50
+  }
+ },
+ "byCategory": {
+  "Media & Consumer Tech": {
+   "sites": 16,
+   "buttonShape": {
+    "pill": 0.57,
+    "rounded": 0.14,
+    "near-square": 0.14,
+    "square": 0.14
+   },
+   "elevation": {
+    "hairline": 0.69,
+    "overlays-only": 0.19,
+    "flat-fill": 0.06,
+    "shadow": 0.06
+   },
+   "cardRadius": {
+    "n": 12,
+    "min": 0,
+    "p25": 4,
+    "median": 16,
+    "p75": 16,
+    "max": 24
+   },
+   "displaySize": {
+    "n": 14,
+    "min": 33,
+    "p25": 48,
+    "median": 64,
+    "p75": 76,
+    "max": 144
+   }
+  },
+  "AI & LLM Platforms": {
+   "sites": 13,
+   "buttonShape": {
+    "pill": 0.58,
+    "rounded": 0.25,
+    "near-square": 0.17
+   },
+   "elevation": {
+    "hairline": 0.54,
+    "overlays-only": 0.31,
+    "flat-fill": 0.15
+   },
+   "cardRadius": {
+    "n": 11,
+    "min": 4,
+    "p25": 8,
+    "median": 12,
+    "p75": 16,
+    "max": 40
+   },
+   "displaySize": {
+    "n": 12,
+    "min": 36,
+    "p25": 64,
+    "median": 80,
+    "p75": 84,
+    "max": 128
+   }
+  },
+  "Fintech & Crypto": {
+   "sites": 9,
+   "buttonShape": {
+    "pill": 0.71,
+    "rounded": 0.14,
+    "near-square": 0.14
+   },
+   "elevation": {
+    "hairline": 0.33,
+    "overlays-only": 0.33,
+    "flat-fill": 0.22,
+    "shadow": 0.11
+   },
+   "cardRadius": {
+    "n": 6,
+    "min": 8,
+    "p25": 12,
+    "median": 20,
+    "p75": 24,
+    "max": 24
+   },
+   "displaySize": {
+    "n": 7,
+    "min": 52,
+    "p25": 60,
+    "median": 64,
+    "p75": 126,
+    "max": 136
+   }
+  },
+  "Backend, Database & DevOps": {
+   "sites": 9,
+   "buttonShape": {
+    "rounded": 0.75,
+    "pill": 0.13,
+    "near-square": 0.13
+   },
+   "elevation": {
+    "hairline": 0.44,
+    "overlays-only": 0.44,
+    "flat-fill": 0.11
+   },
+   "cardRadius": {
+    "n": 7,
+    "min": 6,
+    "p25": 12,
+    "median": 12,
+    "p75": 12,
+    "max": 16
+   },
+   "displaySize": {
+    "n": 8,
+    "min": 36,
+    "p25": 64,
+    "median": 72,
+    "p75": 72,
+    "max": 88
+   }
+  },
+  "Productivity & SaaS": {
+   "sites": 8,
+   "buttonShape": {
+    "rounded": 0.88,
+    "pill": 0.13
+   },
+   "elevation": {
+    "hairline": 0.63,
+    "overlays-only": 0.25,
+    "flat-fill": 0.13
+   },
+   "cardRadius": {
+    "n": 8,
+    "min": 8,
+    "p25": 12,
+    "median": 12,
+    "p75": 12,
+    "max": 12
+   },
+   "displaySize": {
+    "n": 8,
+    "min": 56,
+    "p25": 64,
+    "median": 72,
+    "p75": 80,
+    "max": 96
+   }
+  },
+  "Automotive": {
+   "sites": 7,
+   "buttonShape": {
+    "square": 0.6,
+    "pill": 0.2,
+    "near-square": 0.2
+   },
+   "elevation": {
+    "hairline": 0.86,
+    "flat-fill": 0.14
+   },
+   "cardRadius": {
+    "n": 5,
+    "min": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 0,
+    "max": 0
+   },
+   "displaySize": {
+    "n": 5,
+    "min": 56,
+    "p25": 64,
+    "median": 64,
+    "p75": 80,
+    "max": 80
+   }
+  },
+  "Developer Tools & IDEs": {
+   "sites": 7,
+   "buttonShape": {
+    "rounded": 0.83,
+    "near-square": 0.17
+   },
+   "elevation": {
+    "hairline": 0.57,
+    "overlays-only": 0.43
+   },
+   "cardRadius": {
+    "n": 6,
+    "min": 4,
+    "p25": 8,
+    "median": 12,
+    "p75": 12,
+    "max": 12
+   },
+   "displaySize": {
+    "n": 6,
+    "min": 48,
+    "p25": 64,
+    "median": 64,
+    "p75": 64,
+    "max": 72
+   }
+  },
+  "E-commerce & Retail": {
+   "sites": 6,
+   "buttonShape": {
+    "pill": 0.6,
+    "rounded": 0.4
+   },
+   "elevation": {
+    "overlays-only": 0.67,
+    "hairline": 0.17,
+    "flat-fill": 0.17
+   },
+   "cardRadius": {
+    "n": 5,
+    "min": 0,
+    "p25": 8,
+    "median": 12,
+    "p75": 14,
+    "max": 24
+   },
+   "displaySize": {
+    "n": 5,
+    "min": 48,
+    "p25": 64,
+    "median": 64,
+    "p75": 96,
+    "max": 96
+   }
+  },
+  "Design & Creative Tools": {
+   "sites": 6,
+   "buttonShape": {
+    "pill": 0.5,
+    "rounded": 0.33,
+    "near-square": 0.17
+   },
+   "elevation": {
+    "hairline": 0.67,
+    "overlays-only": 0.33
+   },
+   "cardRadius": {
+    "n": 6,
+    "min": 8,
+    "p25": 12,
+    "median": 20,
+    "p75": 24,
+    "max": 24
+   },
+   "displaySize": {
+    "n": 6,
+    "min": 48,
+    "p25": 72,
+    "median": 80,
+    "p75": 86,
+    "max": 110
+   }
+  },
+  "Uncategorised": {
+   "sites": 1,
+   "buttonShape": {
+    "pill": 1
+   },
+   "elevation": {
+    "overlays-only": 1
+   },
+   "cardRadius": {
+    "n": 1,
+    "min": 16,
+    "p25": 16,
+    "median": 16,
+    "p75": 16,
+    "max": 16
+   },
+   "displaySize": {
+    "n": 1,
+    "min": 64,
+    "p25": 64,
+    "median": 64,
+    "p75": 64,
+    "max": 64
+   }
+  }
+ }
+}

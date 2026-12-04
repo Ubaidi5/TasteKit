@@ -10,6 +10,8 @@ import { styleBlock } from "./styles.js";
 import { imageryBlock } from "./imagery.js";
 import { copyBlock } from "./copy.js";
 import { MOMENTS, type Moment } from "../data/moments.js";
+import { lineHeightFor, pickUiSystem, trackingFor, uiCssVars, uiResponsiveBlock, uiShapeBlock, uiTheme } from "./ui-system.js";
+import { rng, seedFrom } from "./seed.js";
 
 export const ANTI_SLOP_RULES = [
   "No purple/indigo/violet-to-blue gradients. No gradient text unless the direction asks for it.",
@@ -109,6 +111,7 @@ export function buildSpec(d: Direction, brief: Brief, dna?: DesignDNA): string {
   const structure = structureFor(brief, dna?.niche?.id);
   const stack = (brief.stack ?? "").toLowerCase();
   const tailwind = /tailwind|react|next|vue|nuxt|svelte/.test(stack);
+  const ui = dna?.ui ?? pickUiSystem({ direction: d, rand: rng(seedFrom(d.id, brief.product, "ui")) });
 
   const tokens = [
     dna ? colorCss(dna.color, theme) : "",
@@ -119,6 +122,7 @@ export function buildSpec(d: Direction, brief: Brief, dna?: DesignDNA): string {
     ty?.mono ? `  --font-mono: "${ty.mono.family}", ui-monospace, monospace;` : !ty && d.fonts.mono ? `  --font-mono: "${d.fonts.mono}", monospace;` : `  --font-mono: ui-monospace, monospace;`,
     dna ? "" : cssVars(primary),
     `  --radius: ${d.shape.radius.match(/\d+px/)?.[0] ?? "0px"};`,
+    ...uiCssVars(ui),
     `  --ease: ${d.motion.easing.match(/cubic-bezier\([^)]+\)/)?.[0] ?? "cubic-bezier(0.16, 1, 0.3, 1)"};`,
     typeScale(d, ty?.scale.ratio, ty?.system?.h1Size),
     `}`,
@@ -142,9 +146,15 @@ Keep the CSS variables above in your global CSS, then extend Tailwind so classes
 theme: { extend: {
   colors: { bg: 'var(--bg)', surface: 'var(--surface)', text: 'var(--text)', muted: 'var(--muted)', border: 'var(--border)', accent: 'var(--accent)', 'accent-text': 'var(--accent-text)', highlight: 'var(--highlight)',${dna ? `\n    ${["primary", "secondary", "neutral"].map((n) => `${n}: { ${STEPS.map((st) => `${st}: 'var(--${n}-${st})'`).join(", ")} }`).join(",\n    ")}` : ""} },
   fontFamily: { display: 'var(--font-display)', body: 'var(--font-body)', mono: 'var(--font-mono)' },
-  borderRadius: { DEFAULT: 'var(--radius)' },
+  borderRadius: { DEFAULT: 'var(--radius)', button: 'var(--radius-button)', input: 'var(--radius-input)', card: 'var(--radius-card)', image: 'var(--radius-image)' },
+  spacing: { 'control-sm': 'var(--control-sm)', 'control-md': 'var(--control-md)', 'control-lg': 'var(--control-lg)', input: 'var(--input-h)', touch: 'var(--touch-min)', section: 'var(--space-section)', 'section-sm': 'var(--space-section-sm)' },
+  boxShadow: { overlay: 'var(--shadow-overlay)' },
   transitionTimingFunction: { brand: 'var(--ease)' },
 }}
+\`\`\`
+Tailwind v4 (CSS-first): add this to your main CSS for the shape, size and spacing utilities (\`rounded-card\`, \`rounded-button\`, \`h-control-md\`, \`h-input\`, \`min-h-touch\`, \`py-section\`, \`md:py-section\` with \`py-section-sm\` on mobile, \`shadow-overlay\`):
+\`\`\`css
+${uiTheme(ui)}
 \`\`\`
 Use \`motion-reduce:\` variants (or the global reduced-motion block) on every animated element.`
     : "";
@@ -190,6 +200,7 @@ ${brief.brand ? `- **Brand (overrides defaults):** ${brief.brand}` : ""}
 
 ## Typography
 ${typographyBlock(d, ty, tailwind)}
+- Size curve (median of real sites, for every size you set, including the mobile size of each headline): ${[24, 32, 40, 56, 72, 96, 128].map((px) => `${px}px → ${lineHeightFor(px)} / ${trackingFor(px) === 0 ? "0" : trackingFor(px) + "em"}`).join(" · ")} (line-height / tracking). Body: 16–18px at 1.5.
 
 ## Tokens
 \`\`\`css
@@ -203,16 +214,15 @@ Accent share of the page: **${dna.colorSystem.accentShare}** (measured on ${dna.
 ${list(dna.colorSystem.rules)}
 - Muted text = the text colour at 60–80% opacity (or --muted). Separate sections with 1px hairlines / close tones; at most ONE inverted band.` : ""}
 
-## Shape
-- Radius: ${d.shape.radius}
-- Borders: ${d.shape.border}
-- Shadows: ${d.shape.shadow}
+${uiShapeBlock(ui)}
 
 ${dna?.style ? styleBlock(dna.style, dna.color, theme) + "\n" : ""}
 ## Layout
 ${list(d.layout)}
 
 ${layoutBlock(structure, dna)}
+
+${uiResponsiveBlock(ui)}
 
 ## Components
 ${list(d.components)}
@@ -233,7 +243,7 @@ ${list(ANTI_SLOP_RULES)}
 
 ## Before you show the result
 1. Run \`audit_ui\` with your code and \`directionId: "${d.id}"\`${ty ? `, \`fonts: ${JSON.stringify([...new Set([ty.display.family, ty.body.family, ...(ty.accent ? [ty.accent.family] : []), ...(ty.mono ? [ty.mono.family] : [])])])}\`` : ""}. Fix every error and warning.
-2. Check it at 375px and 1440px widths.
+2. Check it at 375px, 768px, 1024px and 1440px: nothing overflows sideways, tap targets are 44px+, the primary CTA is reachable on mobile.
 3. Tell the user which direction you used and what you'd tweak next.
 `.replace(/\n{3,}/g, "\n\n");
 }

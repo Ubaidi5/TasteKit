@@ -21,6 +21,9 @@ import { TREATMENTS } from "../dist/data/imagery.js";
 import { styleRequest, suggestStyles, getStyle, themeCss } from "../dist/lib/styles.js";
 import { getDirection } from "../dist/data/directions.js";
 import { clashCount, expandVibe, textTraits } from "../dist/lib/taste.js";
+import { lineHeightFor, pickUiSystem, shapeFromText, trackingFor } from "../dist/lib/ui-system.js";
+import { mobileHeadingCss, minPx } from "../dist/lib/systems.js";
+import { rng } from "../dist/lib/seed.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -581,6 +584,99 @@ t("spec: recipe code is fetched on demand so the spec fits the MCP output limit"
     }
   }
   assert.ok(max < 56000, `largest spec ${max} chars (${at})`);
+});
+
+// ---------- calibration (research/design-md study set) ----------
+t("calibration: loads with size curves and numeric shares", () => {
+  const C = library().calibration;
+  assert.ok(C.sizeCurves.length >= 5, "size curves");
+  assert.ok(C.findings.length >= 5, "findings");
+  for (const v of Object.values(C.shape.buttonShape)) assert.equal(typeof v, "number");
+  const sum = Object.values(C.elevation).reduce((a, b) => a + b, 0);
+  assert.ok(sum > 0.95 && sum < 1.05, `elevation shares sum ${sum}`);
+});
+t("calibration: size curve loosens as size drops; tracking never positive", () => {
+  const sizes = [24, 32, 40, 56, 72, 96, 128];
+  for (let i = 1; i < sizes.length; i++) assert.ok(lineHeightFor(sizes[i]) <= lineHeightFor(sizes[i - 1]), `lh at ${sizes[i]}`);
+  assert.ok(lineHeightFor(40) >= 1.15 && lineHeightFor(96) <= 1.05);
+  for (const px of sizes) assert.ok(trackingFor(px) <= 0 && trackingFor(px) >= -0.03, `tracking at ${px}`);
+});
+t("ui: shape read from direction text (pill, square, near-square, ranges)", () => {
+  assert.equal(shapeFromText("16–24px cards, 999px buttons").shape, "pill");
+  assert.equal(shapeFromText("16–24px cards, 999px buttons").radius.card, 20);
+  assert.equal(shapeFromText("20–28px on images, 999px pills for buttons").shape, "pill");
+  assert.equal(shapeFromText("0px (sharp). Pills only for tags.").shape, "square");
+  assert.equal(shapeFromText("0 or full circles, nothing in between").shape, "square");
+  assert.equal(shapeFromText("4px").shape, "near-square");
+  const r = shapeFromText("6–10px");
+  assert.equal(r.radius.button, 6);
+  assert.equal(r.radius.card, 10);
+  assert.equal(shapeFromText(""), null);
+});
+t("ui: every direction gets usable controls; same seed, same system", () => {
+  for (const d of DIRECTIONS) {
+    const u = pickUiSystem({ direction: d, rand: rng(7) });
+    assert.ok(u.controls.md >= 40 && u.controls.touch >= 44, d.id);
+    assert.ok(u.radius.card >= 0 && u.spacing.section >= 64 && u.spacing.sectionSm >= 40, d.id);
+    assert.ok(u.responsive.some((x) => /768/.test(x)), d.id);
+    assert.deepEqual(u, pickUiSystem({ direction: d, rand: rng(7) }), `${d.id} deterministic`);
+  }
+  assert.equal(pickUiSystem({ direction: getDirection("swiss-editorial") ?? DIRECTIONS[0], rand: rng(1) }).shapeFrom, "direction");
+  // No direction: calibrated pick; tech niches get denser controls than consumer niches.
+  assert.equal(pickUiSystem({ nicheId: "saas", rand: rng(1) }).controls.md, 40);
+  assert.equal(pickUiSystem({ nicheId: "coffee-cafe", rand: rng(1) }).controls.md, 44);
+  assert.equal(pickUiSystem({ nicheId: "saas", rand: rng(1) }).shapeFrom, "calibrated");
+});
+t("ui: DNA carries the UI system; a visual style takes over the shape", () => {
+  const b = { product: "Ledgerly — B2B accounting SaaS", vibe: "calm precise" };
+  const dna = composeDNA(b, DIRECTIONS[0]);
+  assert.ok(dna.ui && dna.ui.controls.md === 40);
+  const styled = composeDNA({ ...b, style: "neubrutalism" }, DIRECTIONS[0]);
+  if (styled.style) assert.equal(styled.ui.shapeFrom, "style");
+});
+t("spec: shape & components, responsive, tokens and Tailwind v4 @theme", () => {
+  const d = DIRECTIONS[0];
+  const b = { product: "Ledgerly — B2B accounting SaaS", vibe: "calm precise", stack: "Next.js + Tailwind" };
+  const s = buildSpec(d, b, composeDNA(b, d));
+  assert.match(s, /## Shape & components/);
+  assert.match(s, /## Responsive/);
+  assert.match(s, /--radius-button: /);
+  assert.match(s, /--control-md: \d+px/);
+  assert.match(s, /@theme \{[\s\S]*--spacing-section: \d+px/);
+  assert.match(s, /Size curve/);
+  assert.match(s, /768px, 1024px and 1440px/);
+  assert.doesNotMatch(s, /^## Shape$/m);
+  // No DNA (direction only) still gets the blocks.
+  const plain = buildSpec(d, { product: "x", vibe: "calm" });
+  assert.match(plain, /## Shape & components/);
+  assert.match(plain, /--radius-card: /);
+});
+t("type: mobile headline line-height loosens from the size curve; caps skipped", () => {
+  assert.equal(minPx("clamp(2.5rem, 6vw, 6rem)"), 40);
+  assert.equal(minPx("8vw"), 30);
+  assert.equal(minPx("72px"), 72);
+  const base = { type: { h1: { lineHeight: "0.9" }, h2: { lineHeight: "1.1" } }, h1Size: "clamp(2.5rem, 7vw, 7rem)", h2Size: "clamp(1.75rem, 3vw, 2.5rem)", h1Tracking: "-0.04em", h2Tracking: "-0.02em", h1Case: "none", h2Case: "none" };
+  const css = mobileHeadingCss(base);
+  assert.match(css, /@media \(max-width: 767px\)/);
+  assert.match(css, /h1, \.display \{ line-height: 1\.\d+; letter-spacing: -?0?\.?\d*(?:em)?; \}/);
+  assert.ok(!/-0\.04em/.test(css), "tracking relaxed on mobile");
+  assert.equal(mobileHeadingCss({ ...base, h1Case: "upper", h2Case: "upper" }), "");
+  assert.equal(mobileHeadingCss({ ...base, h1Size: "6rem", h2Size: "4rem" }), "");
+});
+t("audit: calibrated component rules fire on real problems only", () => {
+  assert.ok(rules('<button class="h-8 px-3">Go</button>').includes("small-touch-target"));
+  assert.ok(rules("<style>.btn{height:32px}</style><a class='btn'>x</a>").includes("small-touch-target"));
+  assert.ok(!rules('<button class="h-11 px-5">Go</button><button class="size-9 min-h-11">x</button>').includes("small-touch-target"));
+  assert.ok(!rules('<img class="h-8" src="a.png" alt="">').includes("small-touch-target"));
+  assert.ok(rules('<h1 class="font-light">a</h1><h2 class="font-semibold">b</h2><h3 class="font-bold">c</h3>').includes("heading-weight-sprawl"));
+  assert.ok(!rules('<h1 class="font-medium">a</h1><h2 class="font-medium">b</h2><h3 class="font-semibold">c</h3>').includes("heading-weight-sprawl"));
+  assert.ok(rules("<style>h1{font-weight:300}h2{font-weight:600}h3{font-weight:800}</style><h1>a</h1>").includes("heading-weight-sprawl"));
+  assert.ok(rules('<div class="rounded-sm"></div><div class="rounded-md"></div><div class="rounded-lg"></div><div class="rounded-xl"></div><div class="rounded-2xl"></div><div class="rounded-3xl"></div>').includes("radius-sprawl"));
+  assert.ok(!rules('<div class="rounded-md"></div><div class="rounded-xl"></div><a class="rounded-full"></a><div class="rounded-none"></div>').includes("radius-sprawl"));
+  assert.ok(rules("<style>h1{font-size:64px;line-height:1.5}</style><h1>a</h1>").includes("loose-display-leading"));
+  assert.ok(rules('<h1 class="text-6xl leading-relaxed">a</h1>').includes("loose-display-leading"));
+  assert.ok(!rules("<style>h1{font-size:64px;line-height:1.05}</style><h1>a</h1>").includes("loose-display-leading"));
+  assert.ok(!rules("<style>h1{font-size:28px;line-height:1.4}</style><h1>a</h1>").includes("loose-display-leading"));
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);

@@ -4,6 +4,7 @@
 import { library } from "./library.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
+import { lineHeightFor, trackingFor } from "./ui-system.js";
 const overlap = (a = [], b = []) => {
     const s = new Set(b.map((x) => x.toLowerCase()));
     return a.filter((x) => s.has(x.toLowerCase())).length;
@@ -111,6 +112,36 @@ export function pickColorSystem(opts) {
     })), opts.rand, 4, 4) ?? null;
 }
 const caseCss = (c) => (c === "upper" ? " text-transform: uppercase;" : "");
+/** Smallest rendered size of a clamp()/vw/rem/px value, in px (vw measured at a 375px phone). */
+export function minPx(size) {
+    const first = size.match(/clamp\(\s*([^,]+),/)?.[1] ?? size;
+    const m = first.match(/([\d.]+)\s*(rem|px|vw|em)/);
+    if (!m)
+        return null;
+    const n = Number(m[1]);
+    return m[2] === "px" ? n : m[2] === "vw" ? n * 3.75 : n * 16;
+}
+/**
+ * Line-height and tracking for the mobile size of a headline. A 0.9 line-height that suits 96px
+ * makes a 40px phone headline collide; the measured size curve loosens it. Caps have no descenders: skipped.
+ */
+export function mobileHeadingCss(p) {
+    const rows = [];
+    const one = (sel, size, lh, tracking, kase) => {
+        const px = minPx(size);
+        if (px == null || px >= 48 || kase === "upper")
+            return;
+        const want = lineHeightFor(px);
+        const have = Number.parseFloat(lh);
+        if (!Number.isFinite(have) || want - have < 0.08)
+            return;
+        const tr = Math.max(Number.parseFloat(tracking) || 0, trackingFor(px));
+        rows.push(`  ${sel} { line-height: ${want}; letter-spacing: ${tr === 0 ? "0" : `${tr}em`}; }`);
+    };
+    one("h1, .display", p.h1Size, String(p.type.h1.lineHeight), p.h1Tracking, p.h1Case);
+    one("h2", p.h2Size, String(p.type.h2.lineHeight), p.h2Tracking, p.h2Case);
+    return rows.length ? `@media (max-width: 767px) { /* mobile sizes: line-height from the measured size curve */\n${rows.join("\n")}\n}` : "";
+}
 /** Exact CSS for the picked system (uses the spec's font variables). */
 export function systemCss(p) {
     const t = p.type;
@@ -119,5 +150,8 @@ export function systemCss(p) {
         `h2 { font-family: var(--font-display); font-size: ${p.h2Size}; font-weight: ${p.h2Weight}; line-height: ${t.h2.lineHeight}; letter-spacing: ${p.h2Tracking};${caseCss(p.h2Case)} text-wrap: balance; font-synthesis: none; }`,
         `body { font-size: ${t.body.size}; font-weight: ${p.bodyWeight}; line-height: ${t.body.lineHeight}; }`,
         `h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphasis — see Type system */`,
-    ].join("\n");
+        mobileHeadingCss(p),
+    ]
+        .filter(Boolean)
+        .join("\n");
 }

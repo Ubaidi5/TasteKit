@@ -1,6 +1,7 @@
 // The "design DNA" composer. Given a brief (and optionally a direction),
 // it picks typography, colour, layout and motion from the library with
 // seeded variation, so every brand gets its own combination.
+import { pickUiSystem } from "./ui-system.js";
 import { motionLevel, tokenize } from "./brief-utils.js";
 import { buildPalette, resolveRoles, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch } from "./color.js";
 import { pickColorSystem, pickSystems } from "./systems.js";
@@ -417,7 +418,8 @@ export function composeDNA(brief, direction, variant = 0) {
     const style = styleRequest(brief).picked ?? null;
     const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
     const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
-    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, layout };
+    const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
+    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, layout };
 }
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */
 function applyColorSystem(p, cs) {

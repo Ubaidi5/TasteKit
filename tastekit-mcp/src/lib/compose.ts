@@ -2,6 +2,7 @@
 // it picks typography, colour, layout and motion from the library with
 // seeded variation, so every brand gets its own combination.
 
+import { pickUiSystem, type UiSystem } from "./ui-system.js";
 import { type Direction, type Palette } from "../data/directions.js";
 import { type Brief, motionLevel, tokenize } from "./brief-utils.js";
 import { buildPalette, resolveRoles, type RoleMap, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch, type ColorMood, type PaletteResult } from "./color.js";
@@ -42,6 +43,8 @@ export interface DesignDNA {
   imagery: ImageryDNA;
   /** voice, shape rules, real-site patterns and the structural tells to avoid */
   copy: CopyDNA;
+  /** radius per role, control sizes, spacing, elevation and the responsive plan (calibrated on real sites) */
+  ui: UiSystem;
   layout: {
     grid?: { id: string; name: string; description: string };
     rhythm?: { id: string; name: string; description: string };
@@ -471,7 +474,8 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const style = styleRequest(brief).picked ?? null;
   const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
   const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
-  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, layout };
+  const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
+  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, layout };
 }
 
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */

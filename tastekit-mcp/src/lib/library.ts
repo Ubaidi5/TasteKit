@@ -167,6 +167,23 @@ export interface VisualStyle {
   references: Array<{ name: string; url: string; verified: boolean; notes: string }>;
 }
 
+/** Quartiles of one measurement across the DESIGN.md study set. */
+export interface Quantiles { n: number; min: number; p25: number; median: number; p75: number; max: number }
+/** Distributions measured across real sites' DESIGN.md files (research/design-md). Shares are fractions 0–1. */
+export interface Calibration {
+  about: string;
+  source: Record<string, unknown>;
+  findings: string[];
+  sizeCurves: Array<{ size: string; n: number; lineHeight: number; trackingEm: number }>;
+  typography: { scaleRatio: Quantiles | null; displaySizePx: Quantiles | null; displayWeight: Record<string, number>; distinctHeadingWeights: Record<string, number>; familyCount: Record<string, number> };
+  shape: { buttonShape: Record<string, number>; buttonRadiusPx: Quantiles | null; cardRadiusPx: Quantiles | null; inputRadiusPx: Quantiles | null; cardVsButtonRadius: Record<string, number> };
+  components: { buttonHeightPx: Quantiles | null; buttonPadXPx: Quantiles | null; inputHeightPx: Quantiles | null };
+  spacing: { base: Record<string, number>; maxStepPx: Quantiles | null };
+  elevation: Record<string, number>;
+  responsive: { breakpointsPx: Record<string, number>; touchTargetPx: Quantiles | null };
+  byCategory: Record<string, { sites: number; buttonShape: Record<string, number>; elevation: Record<string, number>; cardRadius: Quantiles | null; displaySize: Quantiles | null }>;
+}
+
 export interface CopyTell { id: string; name: string; description: string; detection: string; fix: string; verdict: string; realShare: number; aiShare: number; examples: string[] }
 export interface CopyPattern { id: string; description: string; niches: string[]; seenOn: string[]; template: string; avoids: string }
 export interface CopyLibrary { composite: { tells: string[]; threshold: number }; measured: Record<string, any>; tells: CopyTell[]; patterns: CopyPattern[] }
@@ -182,6 +199,7 @@ let cache:
       motion: MotionLibrary;
       styles: VisualStyle[];
       copy: CopyLibrary;
+      calibration: Calibration;
     }
   | undefined;
 
@@ -203,6 +221,7 @@ export function library() {
     motion: undefined as unknown as MotionLibrary,
     styles: readJson<VisualStyle[]>("styles/styles.json", []),
     copy: readJson<CopyLibrary>("copy/copy.json", { composite: { tells: [], threshold: 3 }, measured: {}, tells: [], patterns: [] }),
+    calibration: readJson<Calibration>("calibration/design-md.json", { about: "", source: {}, findings: [], sizeCurves: [], typography: { scaleRatio: null, displaySizePx: null, displayWeight: {}, distinctHeadingWeights: {}, familyCount: {} }, shape: { buttonShape: {}, buttonRadiusPx: null, cardRadiusPx: null, inputRadiusPx: null, cardVsButtonRadius: {} }, components: { buttonHeightPx: null, buttonPadXPx: null, inputHeightPx: null }, spacing: { base: {}, maxStepPx: null }, elevation: {}, responsive: { breakpointsPx: {}, touchTargetPx: null }, byCategory: {} }),
     systems: readJson<WebflowSystems>("webflow/systems.json", { about: "", findings: [], typeSystems: [], labelSystems: [], emphasisDevices: [], colorSystems: [], bannedTreatments: [], antiSlop: [] }),
   };
   const ms = readJson<Partial<MotionLibrary> & { systems?: MotionSystem[] }>("motion/systems.json", {});
