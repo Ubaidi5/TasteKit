@@ -16,10 +16,15 @@
 
 Shared reveal observer:
 ```js
+const watch = new Map();
 const io = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  for (const e of entries) if (e.isIntersecting) { watch.get(e.target).forEach((el) => el.classList.add('is-in')); io.unobserve(e.target); }
 }, { rootMargin: '0px 0px -10% 0px' });
-document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+document.querySelectorAll('[data-reveal]').forEach((el) => {
+  const t = getComputedStyle(el).clipPath !== 'none' && el.parentElement ? el.parentElement : el; // clipped: watch the parent
+  if (!watch.has(t)) { watch.set(t, []); io.observe(t); }
+  watch.get(t).push(el);
+});
 ```
 
 ## subtle

@@ -243,7 +243,7 @@ img { max-width: 100%; }
 .fx > canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; z-index: -1; }
 .fx.is-ready > canvas { opacity: 1; }
 .fx.fx-fallback > canvas { display: none; }
-.fx-grain { --fx-bg: #120903; /* neutral-950 */ --fx-ink: #7B4F31; /* primary-700 */ --fx-grain: 0.09; --fx-field: 0.5;
+.fx-grain { --fx-bg: var(--neutral-950); --fx-ink: var(--primary-700); --fx-grain: 0.09; --fx-field: 0.5;
   color: var(--neutral-100); background: radial-gradient(70% 60% at 30% 40%, color-mix(in oklab, var(--fx-ink) 35%, var(--fx-bg)), var(--fx-bg) 70%);
   min-height: 86vh; padding-block: clamp(96px, 14vw, 180px); align-content: end; row-gap: 48px; }
 .fx-grain .label { grid-column: 1 / -1; }

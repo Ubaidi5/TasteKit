@@ -84,7 +84,7 @@ Seen on: GSAP: classic ScrollTrigger pin + x tween with ease 'none' (most-used e
 </div></section>
 ```
 ```css
-.hs-track{display:flex;gap:2vw;padding:0 6vw;overflow-x:auto;scroll-snap-type:x mandatory}
+.hs-track{display:flex;gap:2vw;padding:0 6vw;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6vw}
 .hs-track figure{flex:0 0 min(70vw,720px);margin:0;scroll-snap-align:start}
 .hs-track img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .hs.is-pinned .hs-track{overflow:visible;scroll-snap-type:none;width:max-content}

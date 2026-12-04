@@ -21,10 +21,11 @@ Seen on: Codrops ScrollAnimationsGrid: clipPath 'inset(0% 0% 100% 0%)' -> 'inset
 ```
 ```js
 if (document.documentElement.classList.contains('motion-ok')) {
+  // The figure starts fully clipped, and a fully clipped element never reports as intersecting: watch its parent.
   const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    if (e.isIntersecting) { e.target.querySelectorAll(':scope > [data-reveal]').forEach((el) => el.classList.add('is-in')); io.unobserve(e.target); }
   }), { threshold: 0.2 });
-  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+  new Set([...document.querySelectorAll('[data-reveal]')].map((el) => el.parentElement)).forEach((p) => io.observe(p));
 }
 ```
 Reduced motion: motion-ok never set: image is visible and unclipped from the start.

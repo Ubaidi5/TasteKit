@@ -28,7 +28,7 @@ The section pins to the screen and its row of items scrolls sideways as the visi
 .rail-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0 6vw 2rem; }
 .rail-count { font-variant-numeric: tabular-nums; color: var(--muted); }
 .rail-track { display: flex; gap: var(--rail-gap); margin: 0; padding: 0 6vw; list-style: none;
-  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 6vw; /* snap to the gutter, not the screen edge */ overscroll-behavior-x: contain; scrollbar-width: none; }
 .rail-track::-webkit-scrollbar { display: none; }
 .rail-item { flex: 0 0 min(78vw, 420px); scroll-snap-align: start; }
 /* Pinned mode: JS adds .is-pinned (desktop + motion allowed) and sets the section height. */
