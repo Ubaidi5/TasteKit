@@ -502,9 +502,10 @@ t("imagery: budgeted, image-free sections, niche-safe treatments, portfolio show
 });
 
 t("copy: composite tells separate the generated example pages from plain real-style copy", () => {
-  const page = (n) => readFileSync(new URL(`../../${n}/index.html`, import.meta.url), "utf8");
+  const page = (n, f = "index") => readFileSync(new URL(`../../${n}/${f}.html`, import.meta.url), "utf8");
   assert.ok(detectCopyTells(page("bachat")).score >= 3, "bachat reads as AI");
-  assert.ok(detectCopyTells(page("ringsix")).score >= 3, "ringsix reads as AI");
+  assert.ok(detectCopyTells(page("ringsix", "index-v1-old")).score >= 3, "old ringsix reads as AI");
+  assert.ok(detectCopyTells(page("ringsix")).score < 3, "rebuilt ringsix (phase-3 spec) passes");
   assert.ok(detectCopyTells(page("khaka")).score < 3);
   const real = `<h1>Email for developers</h1><h2>Dishoom serves Bombay comfort food in eight cafés across the UK.</h2><h2>Menu</h2><h2>Visit us</h2>
     <p>Since 2013 we have roasted coffee in small batches on a 15-kilo Probat in Lahore, and we ship on Tuesdays.</p><p>Open 8am to 11pm.</p><a>Book a table for tonight</a>`;
