@@ -3,449 +3,729 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GoofyJin — Organic Coffee</title>
-<meta name="description" content="GoofyJin is an organic coffee shop in Pakistan. Small-batch beans, slow pours, and a menu that doesn't take itself too seriously.">
+<title>GoofyJin · Organic coffee</title>
+<meta name="description" content="GoofyJin is an organic coffee shop in Pakistan. Certified organic beans, roasted in small batches and poured to order.">
 <script>
   try { var t = localStorage.getItem('gj-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');
 </script>
-<!-- TasteKit design DNA: Quiet Luxury × Coffee shop · Erode + Switzer (Fontshare) · Espresso & crema -->
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=erode@300,400&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<!-- TasteKit design DNA #1o84yjw: Quiet Luxury × Coffee shop · Gloock + PT Serif + Fragment Mono · "No hue — photos carry colour" -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock:wght@400&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Fragment+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
 <style>
+:root {
+  /* Brand colours: change these and every shade + token follows. */
+  --primary: #6E401E;
+  --secondary: #6C5019;
+  --neutral-tint: #A57543;
+  --primary-50: #FCF5F1; --primary-100: #F8ECE4; --primary-200: #F1D9CA; --primary-300: #E3BFA7; --primary-400: #CEA081;
+  --primary-500: #B58260; --primary-600: #996846; --primary-700: #7B4F31; --primary-800: #6E401E; --primary-900: #452813; --primary-950: #2A1405;
+  --secondary-50: #FAF6F0; --secondary-100: #F5EEE2; --secondary-200: #EADCC6; --secondary-300: #D9C4A1; --secondary-400: #C2A778;
+  --secondary-500: #A88A55; --secondary-600: #8D6F3B; --secondary-700: #6C5019; --secondary-800: #574118; --secondary-900: #3E2D0B; --secondary-950: #251801;
+  --neutral-50: #FFF9F3; --neutral-100: #FCF0E5; --neutral-200: #E8DACC; --neutral-300: #D4C4B6; --neutral-400: #AF9E8E;
+  --neutral-500: #887766; --neutral-600: #6C5A48; --neutral-700: #534131; --neutral-800: #37281A; --neutral-900: #20150A; --neutral-950: #120903;
+  --bg: var(--neutral-100);
+  --surface: var(--neutral-50);
+  --text: var(--neutral-900);
+  --muted: var(--neutral-600);
+  --border: var(--neutral-200);
+  --accent: var(--neutral-900);
+  --accent-text: var(--neutral-100);
+  --highlight: var(--primary-800);
+  --accent-ink: var(--neutral-900);
+}
+@supports (color: oklch(from red l c h)) {
   :root {
-    --font-display: "Erode", Georgia, serif;
-    --font-body: "Switzer", system-ui, sans-serif;
-    --bg: #F8ECE1;
-    --surface: #FBF4ED;
-    --text: #211204;
-    --muted: #6C5A48;
-    --border: #DFCDBD;
-    --accent: #6E401E;
-    --accent-text: #FFFFFF;
-    --highlight: #6C5019;
-    --radius: 0px;
-    --ease: cubic-bezier(0.65, 0, 0.35, 1);
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --text-sm: 0.85rem;
-    --text-base: 1rem;
-    --text-lg: 1.328rem;
-    --text-xl: 1.66rem;
-    --text-2xl: 2.075rem;
-    --text-3xl: 2.594rem;
-    --text-hero: clamp(3rem, 1.5rem + 6vw, 7.5rem);
-    --gutter: clamp(1.25rem, 6vw, 6rem);
-    --section: clamp(7rem, 16vw, 13rem);
+    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.014) h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.029) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.06) h);
+    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.109) h);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.181) h);
+    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.161) h);
+    --primary-600: oklch(from var(--primary) 0.56 min(calc(c * 1), 0.138) h);
+    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.116) h);
+    --primary-800: var(--primary);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.076) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.054) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.023) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.046) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.095) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.168) h);
+    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.152) h);
+    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.134) h);
+    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.115) h);
+    --secondary-700: var(--secondary);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.08) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.064) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.045) h);
+    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.012 h);
+    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0195 h);
+    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.024 h);
+    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.027 h);
+    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.03 h);
+    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.033 h);
+    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.036 h);
+    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.036 h);
+    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.033 h);
+    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.027 h);
+    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0225 h);
   }
-  [data-theme="dark"] {
-    --bg: #160D06; --surface: #20170F; --text: #F4E5D8; --muted: #A49587;
-    --border: #312317; --accent: #CC9874; --accent-text: #160D06; --highlight: #CC9874;
+}
+[data-theme="dark"] {
+  --bg: var(--neutral-950); --surface: var(--neutral-900); --text: var(--neutral-100); --muted: var(--neutral-400);
+  --border: var(--neutral-800); --accent: var(--neutral-100); --accent-text: var(--neutral-950); --highlight: var(--primary-500); --accent-ink: var(--neutral-100);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--neutral-950); --surface: var(--neutral-900); --text: var(--neutral-100); --muted: var(--neutral-400);
+    --border: var(--neutral-800); --accent: var(--neutral-100); --accent-text: var(--neutral-950); --highlight: var(--primary-500); --accent-ink: var(--neutral-100);
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #160D06; --surface: #20170F; --text: #F4E5D8; --muted: #A49587;
-      --border: #312317; --accent: #CC9874; --accent-text: #160D06; --highlight: #CC9874;
-    }
-  }
+}
+:root {
+  --font-display: "Gloock", Georgia, serif;
+  --font-body: "PT Serif", Georgia, serif;
+  --font-accent: "Fragment Mono", ui-monospace, monospace;
+  --font-mono: "Fragment Mono", ui-monospace, monospace;
+  --radius: 0px;
+  --ease: cubic-bezier(.19, 1, .22, 1);
+  --ease-ui: cubic-bezier(0.65, 0, 0.35, 1);
+  --text-sm: 0.708rem;
+  --text-base: 1.063rem;
+  --text-lg: 1.594rem;
+  --text-xl: 2.391rem;
+  --text-2xl: 3.586rem;
+  --gutter: 6vw;
+}
 
-  *, *::before, *::after { box-sizing: border-box; }
-  html.lenis { height: auto; }
-  .lenis.lenis-smooth { scroll-behavior: auto !important; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 400 var(--text-base)/1.65 var(--font-body);
-    -webkit-font-smoothing: antialiased;
-    transition: background-color .8s var(--ease), color .8s var(--ease);
-  }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; line-height: 1; letter-spacing: -0.02em; }
-  .tone-2 { color: var(--muted); } /* emphasis = a whole line in muted ink, never one styled word */
-  p { margin: 0; }
-  img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  a { color: inherit; }
-  :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
-  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--accent); color: var(--accent-text); padding: .6rem 1rem; }
-  .skip:focus { top: 1rem; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 1.45; -webkit-font-smoothing: antialiased; transition: background-color .6s var(--ease-ui), color .6s var(--ease-ui); }
+h1, .display { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 400; line-height: 1.05; letter-spacing: 0em; text-wrap: balance; font-synthesis: none; margin: 0; }
+h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 400; line-height: 1.1; letter-spacing: 0em; text-wrap: balance; font-synthesis: none; margin: 0; }
+h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-lg); line-height: 1.15; margin: 0; }
+h1 em, h1 i, h2 em, h2 i { font-style: normal; }
+p { margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; }
+.wrap { padding-inline: var(--gutter); }
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-  .label { font: 500 0.6875rem/1.4 var(--font-body); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
-  .wrap { padding-inline: var(--gutter); max-width: 1680px; margin-inline: auto; }
-  /* 12-col grid, copy in cols 3–8, images bleed */
-  .grid12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+/* Bracketed mono label */
+.label { font-family: var(--font-accent); font-size: 13px; text-transform: uppercase; letter-spacing: 0; opacity: .6; }
+.label::before { content: "["; margin-right: .35em; }
+.label::after { content: "]"; margin-left: .35em; }
 
-  .cta {
-    display: inline-flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--text);
-    font: 500 0.75rem/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; padding-block: .6rem;
-  }
-  .cta::after { content: ""; width: 2.5rem; height: 1px; background: currentColor; transition: width .7s var(--ease); }
-  .cta:hover::after, .cta:focus-visible::after { width: 5rem; }
-  .u-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease-out); text-decoration: none; }
-  .u-link:hover, .u-link:focus-visible { background-size: 100% 1px; }
+/* Buttons: uppercase text link with a line that extends on hover */
+.cta { display: inline-flex; align-items: center; gap: .9em; font-family: var(--font-accent); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--text); padding-block: .6em; background: none; border: 0; cursor: pointer; }
+.cta::after { content: ""; width: 32px; height: 1px; background: currentColor; transition: width .5s var(--ease); }
+.cta:hover::after, .cta:focus-visible::after { width: 72px; }
+.text-btn { font-family: var(--font-accent); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: inherit; background: none; border: 0; padding: .5em 0; cursor: pointer; }
 
-  /* ---------- Nav: wordmark + Menu → full-screen overlay with preview ---------- */
-  .site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem var(--gutter); mix-blend-mode: normal; transition: background-color .6s var(--ease); }
-  .site-header.is-scrolled { background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); }
-  .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; }
-  /* [REPLACE] logo placeholder */
-  .logo-mark { width: 2.1rem; height: 2.1rem; border: 1px solid currentColor; display: grid; place-items: center; font: italic 300 1.05rem/1 var(--font-display); }
-  .brand-name { font: 400 1.4rem/1 var(--font-display); letter-spacing: -0.01em; }
-  .header-actions { display: flex; gap: 2rem; align-items: center; }
-  .text-btn { background: none; border: 0; color: inherit; cursor: pointer; padding: .5rem 0; font: 500 0.75rem/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--accent-text); padding: .6em 1em; z-index: 100; }
+.skip:focus { left: 8px; }
 
-  .overlay {
-    position: fixed; inset: 0; z-index: 60; background: var(--bg);
-    display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center; padding: 6rem var(--gutter) 3rem;
-    clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 1s var(--ease), visibility 0s linear 1s;
-  }
-  .overlay.is-open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 1s var(--ease), visibility 0s; }
-  .overlay .close { position: absolute; top: 1.4rem; right: var(--gutter); }
-  .overlay ul { grid-column: 1 / span 6; list-style: none; margin: 0; padding: 0; }
-  .overlay li a { display: inline-block; font: 300 clamp(3rem, 7vw, 7rem)/1.08 var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
-  .overlay li a:hover em, .overlay li a:focus-visible em { color: var(--accent); }
-  .overlay .preview { grid-column: 8 / span 5; aspect-ratio: 4/5; overflow: hidden; position: relative; }
-  .overlay .preview img { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease); }
-  .overlay .preview img.on { opacity: 1; }
-  @media (max-width: 820px) {
-    .overlay ul { grid-column: 1 / -1; }
-    .overlay li a { font-size: 11vw; }
-    .overlay .preview { display: none; }
-  }
+/* Grain motif: one fixed layer over the page */
+.grain::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .08; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 128px; }
+[data-theme="dark"] .grain::after { mix-blend-mode: screen; opacity: .06; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .grain::after { mix-blend-mode: screen; opacity: .06; } }
 
-  /* ---------- Hero: scattered collage around a centred headline ---------- */
-  .hero { position: relative; min-height: 112svh; display: grid; place-items: center; padding: 9rem var(--gutter) 6rem; overflow: hidden; }
-  .hero-title { position: relative; z-index: 2; text-align: center; font-size: var(--text-hero); max-width: 12ch; }
-  .hero-sub { position: relative; z-index: 2; margin: 2.25rem auto 0; max-width: 34ch; text-align: center; color: var(--muted); }
-  .hero-cta { position: relative; z-index: 2; display: flex; justify-content: center; margin-top: 2rem; }
-  .shot { position: absolute; z-index: 1; overflow: hidden; }
-  .shot figure { margin: 0; height: 100%; }
-  .s1 { width: clamp(9rem, 17vw, 17rem); aspect-ratio: 4/5; top: 13%; left: 5%; rotate: -3deg; }
-  .s2 { width: clamp(7rem, 12vw, 12rem); aspect-ratio: 1; top: 9%; right: 12%; rotate: 2.5deg; }
-  .s3 { width: clamp(8rem, 15vw, 15rem); aspect-ratio: 3/4; bottom: 9%; left: 13%; rotate: 2deg; }
-  .s4 { width: clamp(10rem, 19vw, 19rem); aspect-ratio: 4/3; bottom: 13%; right: 4%; rotate: -2deg; }
-  .s5 { width: clamp(6rem, 9vw, 9rem); aspect-ratio: 1; top: 46%; right: 2%; rotate: 4deg; }
-  @media (max-width: 820px) {
-    .hero { min-height: auto; padding-top: 8rem; display: block; }
-    .hero-title { margin-inline: auto; }
-    .shot { position: relative; inset: auto; display: inline-block; margin-top: 2.5rem; }
-    .s1 { width: 46%; margin-left: 2%; }
-    .s4 { width: 46%; margin-left: 4%; vertical-align: top; margin-top: 4.5rem; }
-    .s2, .s3, .s5 { display: none; }
-  }
+/* Photos: warm grade, arch frame */
+.ph { position: relative; margin: 0; overflow: hidden; background: var(--neutral-200); }
+.ph > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph.t-warm > img { filter: saturate(.9) sepia(.08) contrast(.98) brightness(1.02); }
+.ph.t-warm::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: color-mix(in oklch, var(--primary-100) 22%, transparent); mix-blend-mode: multiply; }
+.ph.f-arch { border-radius: 999px 999px 0 0 / 50% 50% 0 0; aspect-ratio: 3 / 4; }
+.ph.ph.ph:not(:has(img)), .ph.ph.ph.is-empty { display: grid; place-items: end start; padding: 12px; min-height: 120px; background: var(--primary-100); color: var(--primary-800); font: 500 .75rem/1.3 var(--font-mono); }
+.ph.ph.ph:not(:has(img))::after, .ph.ph.ph.is-empty::after { content: attr(data-replace); position: relative; inset: auto; background: none; mix-blend-mode: normal; opacity: 1; z-index: 1; }
 
-  /* ---------- Story: stacked quote lines with hanging quote ---------- */
-  .story { padding-block: var(--section); }
-  .story .label { grid-column: 3 / span 6; margin-bottom: 2.5rem; }
-  .quote { grid-column: 2 / span 8; margin: 0; }
-  .quote p { font: 300 clamp(2.25rem, 1rem + 4.2vw, 5.25rem)/1.06 var(--font-display); letter-spacing: -0.02em; }
-  .quote p span { display: block; }
-  .quote p em { font-style: italic; color: var(--accent); }
-  .quote .hang { margin-left: -0.42em; }
-  .quote footer { margin-top: 2.25rem; }
-  .story-body { grid-column: 3 / span 5; margin-top: 4rem; display: grid; gap: 1.25rem; max-width: 34ch; }
-  @media (max-width: 820px) {
-    .story .label, .quote, .story-body { grid-column: 1 / -1; }
-    .quote p { font-size: 9vw; }
-  }
+/* ---------- Header + full-screen overlay ---------- */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 18px var(--gutter); color: var(--text); background: color-mix(in oklch, var(--bg) 88%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+.wordmark { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; text-decoration: none; }
+.header-right { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); }
+.header-hours { font-family: var(--font-accent); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 
-  /* ---------- Sourcing chapters (process, image bleeds to col 12) ---------- */
-  .chapter { padding-bottom: var(--section); row-gap: 2rem; align-items: end; }
-  .chapter .copy { grid-column: 3 / span 4; display: grid; gap: 1.1rem; }
-  .chapter .copy .n { font: italic 300 var(--text-2xl)/1 var(--font-display); color: var(--accent); }
-  .chapter .copy h2 { font-size: var(--text-3xl); }
-  .chapter .copy p { color: var(--muted); max-width: 34ch; }
-  .chapter figure { grid-column: 8 / span 5; margin: 0 calc(var(--gutter) * -1) 0 0; aspect-ratio: 4/5; }
-  .chapter.flip .copy { grid-column: 8 / span 4; order: 2; }
-  .chapter.flip figure { grid-column: 1 / span 6; order: 1; margin: 0 0 0 calc(var(--gutter) * -1); aspect-ratio: 5/4; }
-  @media (max-width: 820px) {
-    .chapter .copy, .chapter.flip .copy, .chapter figure, .chapter.flip figure { grid-column: 1 / -1; order: 0; margin: 0; }
-  }
+.overlay { position: fixed; inset: 0; z-index: 60; background: var(--bg); color: var(--text); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-content: center; padding: 96px var(--gutter) 48px; visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .35s var(--ease-ui), visibility 0s .35s; }
+.overlay.is-open { visibility: visible; clip-path: inset(0 0 0 0); transition: clip-path .7s var(--ease), visibility 0s; }
+.overlay .close { position: absolute; top: 18px; right: var(--gutter); }
+.overlay ol { grid-column: 1 / 8; list-style: none; margin: 0; padding: 0; counter-reset: nav; }
+.overlay li { counter-increment: nav; border-top: 1px solid var(--border); }
+.overlay li:last-child { border-bottom: 1px solid var(--border); }
+.overlay li a { display: flex; align-items: baseline; gap: 1.2rem; font-family: var(--font-display); font-size: clamp(2.5rem, 6.5vw, 6rem); line-height: 1.1; text-decoration: none; padding: .08em 0; }
+.overlay li a::before { content: "0" counter(nav); font-family: var(--font-accent); font-size: 12px; color: var(--muted); transform: translateY(-1.6em); }
+.overlay li a span { transition: transform .5s var(--ease); }
+.overlay li a:hover span, .overlay li a:focus-visible span { transform: translateX(.25em); }
+.contact-panel { grid-column: 9 / 13; align-self: end; display: grid; gap: 28px; }
+.contact-panel dt { margin-bottom: 6px; }
+.contact-panel dd { margin: 0; font-size: 1.125rem; }
 
-  /* ---------- Menu: two-column sections with dietary letters ---------- */
-  .menu { padding-bottom: var(--section); }
-  .menu-head { grid-column: 3 / span 8; display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 4rem; }
-  .menu-head h2 { font-size: clamp(2.75rem, 1.5rem + 4vw, 5.5rem); }
-  .menu-cols { grid-column: 3 / span 8; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2.5rem, 6vw, 6rem); row-gap: 3.5rem; }
-  .menu-sec h3 {
-    font: 500 0.75rem/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
-    border-bottom: 1px solid var(--border); padding-bottom: .9rem; margin-bottom: .4rem;
-  }
-  .menu-sec ul { list-style: none; margin: 0; padding: 0; }
-  .menu-sec li { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding-block: .95rem; border-bottom: 1px solid var(--border); }
-  .menu-sec .name { font: 400 1.35rem/1.2 var(--font-display); }
-  .menu-sec .tags { font: 600 0.6875rem/1 var(--font-body); letter-spacing: 0.08em; color: var(--accent); margin-left: .45rem; vertical-align: 0.3em; }
-  .menu-sec .price { font: 500 0.95rem/1.4 var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .menu-sec .desc { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); margin-top: .2rem; }
-  .menu-key { grid-column: 3 / span 8; margin-top: 2.5rem; color: var(--muted); font-size: 0.875rem; }
-  @media (max-width: 820px) {
-    .menu-head, .menu-cols, .menu-key { grid-column: 1 / -1; }
-    .menu-cols { grid-template-columns: 1fr; }
-  }
+/* ---------- Hero: feature slider with counter + thumbs ---------- */
+.hero { padding-top: clamp(120px, 16vh, 168px); }
+.hero-head { align-items: end; row-gap: 28px; padding-bottom: clamp(32px, 5vh, 56px); }
+.hero-head .label { grid-column: 1 / -1; }
+.hero-head h1 { grid-column: 1 / 9; }
+.hero-head h1 .l2 { display: block; color: var(--muted); }
+.hero-side { grid-column: 9 / 13; display: grid; gap: 20px; }
+.hero-side p { max-width: 34ch; }
+.slider { position: relative; }
+.slides { position: relative; height: 70vh; min-height: 420px; overflow: clip; background: var(--neutral-900); }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--ease-ui); }
+.slide.is-on { opacity: 1; }
+.slide .ph { height: 100%; background: transparent; }
+.slider-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px var(--gutter); border-bottom: 1px solid var(--border); }
+.counter { font-family: var(--font-accent); font-size: 13px; font-variant-numeric: tabular-nums; }
+.slider-ctrl { display: flex; gap: 20px; }
+.thumbs { list-style: none; margin: 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
+.thumbs button { all: unset; box-sizing: border-box; display: grid; gap: 8px; width: 100%; padding: 20px 0 28px; cursor: pointer; border-top: 2px solid transparent; margin-top: -1px; transition: border-color .4s var(--ease-ui); }
+.thumbs button[aria-current="true"] { border-top-color: var(--text); }
+.thumbs button:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
+.thumbs .t-line { font-size: 1.0625rem; color: var(--muted); transition: color .4s var(--ease-ui); }
+.thumbs button[aria-current="true"] .t-line, .thumbs button:hover .t-line { color: var(--text); }
 
-  /* ---------- Gallery: full-width divider image ---------- */
-  .divider { height: 40vh; overflow: hidden; margin-bottom: var(--section); }
-  @media (max-width: 820px) { .divider { height: 30vh; } }
+/* ---------- Story: heritage block ---------- */
+.story { padding-block: clamp(120px, 18vw, 220px); align-items: center; }
+.story .ph { grid-column: 1 / 6; }
+.story-copy { grid-column: 7 / 12; display: grid; gap: 24px; }
+.story-copy p { max-width: 40ch; font-size: 1.0625rem; }
+.dropcap::first-letter { float: left; font-family: var(--font-display); font-size: 4.6em; line-height: .8; padding: .06em .1em 0 0; }
+.story-copy .aside { color: var(--muted); }
 
-  /* ---------- Visit + closing giant link ---------- */
-  .visit { padding-bottom: clamp(5rem, 10vw, 9rem); row-gap: 3rem; }
-  .visit .label { grid-column: 3 / span 8; }
-  .visit dl { grid-column: 3 / span 8; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 0; border-top: 1px solid var(--border); padding-top: 2rem; }
-  .visit dd { margin: .5rem 0 0; font: 400 var(--text-lg)/1.35 var(--font-display); }
-  @media (max-width: 820px) { .visit .label, .visit dl { grid-column: 1 / -1; } .visit dl { grid-template-columns: 1fr; } }
+/* ---------- Menu: horizontal rail + dotted-leader lists ---------- */
+.rail { --rail-gap: clamp(16px, 3vw, 56px); position: relative; border-top: 1px solid var(--border); }
+.rail-pin { padding-block: clamp(48px, 8vh, 96px); }
+.rail-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; padding: 0 var(--gutter) 2.5rem; }
+.rail-head > div { display: grid; gap: 16px; }
+.rail-count { font-family: var(--font-accent); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); margin: 0; }
+.rail-track { display: flex; gap: var(--rail-gap); margin: 0; padding: 0 var(--gutter); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; }
+.rail-track::-webkit-scrollbar { display: none; }
+.rail-item { flex: 0 0 min(84vw, 520px); scroll-snap-align: start; border-top: 1px solid var(--text); padding-top: 20px; }
+.rail-item header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+.rail-item .note { font-style: italic; color: var(--muted); font-size: 14px; }
+.rail.is-pinned .rail-pin { box-sizing: border-box; position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.rail.is-pinned .rail-track { overflow: visible; scroll-snap-type: none; width: max-content; will-change: transform; }
+.menu-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.menu-list li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: 10px; }
+.menu-list .name { font-size: 1.125rem; }
+.menu-list .tag { font-family: var(--font-accent); font-size: 11px; color: var(--muted); margin-left: .5em; }
+.menu-list .lead { border-bottom: 1px dotted color-mix(in oklch, var(--text) 45%, transparent); transform: translateY(-.3em); }
+.menu-list .price { font-family: var(--font-display); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.menu-list .desc { grid-column: 1 / -1; font-size: 14px; font-style: italic; color: var(--muted); }
+.menu-key { padding: 2rem var(--gutter) 0; font-family: var(--font-accent); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
 
-  .giant { display: block; padding: clamp(3rem, 8vw, 7rem) var(--gutter); border-top: 1px solid var(--border); text-decoration: none; }
-  .giant span { display: block; font: 300 clamp(3.25rem, 1rem + 9vw, 11rem)/0.95 var(--font-display); letter-spacing: -0.03em; }
-  .giant .tone-2 { color: var(--accent); }
-  .giant .arrow { display: inline-block; transition: transform .7s var(--ease); }
-  .giant:hover .arrow, .giant:focus-visible .arrow { transform: translateX(0.25em); }
+/* ---------- Gallery: pinned image sequence ---------- */
+.seq-intro { padding-block: clamp(96px, 14vw, 180px) clamp(40px, 6vw, 72px); row-gap: 20px; border-top: 1px solid var(--border); }
+.seq-intro .label { grid-column: 1 / -1; }
+.seq-intro h2 { grid-column: 1 / 8; }
+.seq-intro p { grid-column: 8 / 12; align-self: end; max-width: 36ch; }
+.seq { position: relative; }
+.seq-frame { margin: 0 0 4vh; }
+.seq-frame .ph { aspect-ratio: 3 / 2; background: var(--neutral-900); }
+.seq-frame figcaption { padding: 12px var(--gutter) 0; font-size: 1.0625rem; }
+.seq-n { font-family: var(--font-accent); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); margin-right: .75em; }
+.seq-count { display: none; }
+.seq.is-pinned .seq-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--neutral-950); }
+.seq.is-pinned .seq-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in oklch, var(--neutral-950) 62%, transparent), transparent 45%); }
+.seq.is-pinned .seq-frame { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s var(--ease-ui); }
+.seq.is-pinned .seq-frame .ph { height: 100%; aspect-ratio: auto; }
+.seq.is-pinned .seq-frame img { transform: scale(1.06); transition: transform 1.8s var(--ease); }
+.seq.is-pinned .seq-frame.is-on { opacity: 1; }
+.seq.is-pinned .seq-frame.is-on img { transform: scale(1); }
+.seq.is-pinned .seq-frame figcaption { position: absolute; left: var(--gutter); right: 30vw; bottom: 6vh; z-index: 1; padding: 0; color: var(--neutral-50); font-size: clamp(1.0625rem, 1.6vw, 1.375rem); max-width: 34ch; }
+.seq.is-pinned .seq-n { color: inherit; opacity: .7; }
+.seq.is-pinned .seq-count { display: block; position: absolute; right: var(--gutter); bottom: 6vh; z-index: 2; margin: 0; color: var(--neutral-50); font-family: var(--font-accent); font-size: 13px; font-variant-numeric: tabular-nums; }
 
-  .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-block: 1.75rem; border-top: 1px solid var(--border); }
+/* ---------- Visit: WebGL grain band ---------- */
+.fx { position: relative; isolation: isolate; overflow: hidden; }
+.fx > canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; z-index: -1; }
+.fx.is-ready > canvas { opacity: 1; }
+.fx.fx-fallback > canvas { display: none; }
+.fx-grain { --fx-bg: #120903; /* neutral-950 */ --fx-ink: #7B4F31; /* primary-700 */ --fx-grain: 0.09; --fx-field: 0.5;
+  color: var(--neutral-100); background: radial-gradient(70% 60% at 30% 40%, color-mix(in oklab, var(--fx-ink) 35%, var(--fx-bg)), var(--fx-bg) 70%);
+  min-height: 86vh; padding-block: clamp(96px, 14vw, 180px); align-content: end; row-gap: 48px; }
+.fx-grain .label { grid-column: 1 / -1; }
+.fx-grain h2 { grid-column: 1 / 8; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.05; }
+.fx-grain h2 .l2 { display: block; color: var(--neutral-400); }
+.visit-dl { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; row-gap: 28px; margin: 0; padding-top: 28px; border-top: 1px solid color-mix(in oklch, var(--neutral-100) 22%, transparent); }
+.visit-dl dt { margin-bottom: 8px; }
+.visit-dl dd { margin: 0; font-size: 1.125rem; }
+.fx-grain .cta { grid-column: 1 / -1; color: var(--neutral-100); justify-self: start; }
 
-  /* ---------- Motion (cinematic, reduced-motion safe) ---------- */
-  .line-reveal > span { display: block; overflow: hidden; padding-bottom: .08em; }
-  .line-reveal > span > span { display: block; transform: translateY(105%); transition: transform 1.2s var(--ease-out); }
-  .line-reveal.is-in > span > span { transform: none; }
-  .line-reveal.is-in > span:nth-child(2) > span { transition-delay: .1s; }
-  .line-reveal.is-in > span:nth-child(3) > span { transition-delay: .2s; }
-  .curtain { overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease); }
-  .curtain img { transform: scale(1.15); transition: transform 1.7s var(--ease); }
-  .curtain.is-in { clip-path: inset(0); }
-  .curtain.is-in img { transform: scale(1); }
-  .fade { opacity: 0; transform: translateY(22px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
-  .fade.is-in { opacity: 1; transform: none; }
-  .quote p span { opacity: 0; transform: translateY(0.4em); transition: opacity 1s var(--ease), transform 1s var(--ease); }
-  .quote.is-in p span { opacity: 1; transform: none; }
-  .quote.is-in p span:nth-child(2) { transition-delay: .08s; } .quote.is-in p span:nth-child(3) { transition-delay: .16s; }
-  .quote.is-in p span:nth-child(4) { transition-delay: .24s; } .quote.is-in p span:nth-child(5) { transition-delay: .32s; }
-  [data-parallax] { will-change: transform; }
+/* ---------- Footer: single row ---------- */
+.site-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; min-height: 64px; padding-block: 18px; font-size: 14px; color: var(--muted); }
+.site-footer nav { display: flex; gap: 24px; }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.credit { display: inline-flex; align-items: center; gap: 10px; }
+.credit .avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--text); color: var(--bg); display: inline-grid; place-items: center; font-family: var(--font-display); font-size: 12px; }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
-    .curtain { clip-path: none; } .curtain img { transform: none; }
-    .line-reveal > span > span, .fade, .quote p span { transform: none; opacity: 1; }
-    [data-parallax] { transform: none !important; }
-  }
+/* ---------- Motion ---------- */
+.motion-ok [data-hero-title] { visibility: hidden; animation: hero-failsafe 0s 2.5s forwards; }
+@keyframes hero-failsafe { to { visibility: visible; } }
+.lmr { font-kerning: none; }
+.curtain { overflow: hidden; }
+.motion-ok .curtain { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s cubic-bezier(.76, 0, .24, 1); }
+.motion-ok .curtain img { transform: scale(1.15); transition: transform 1.6s var(--ease); }
+.motion-ok .curtain.is-in { clip-path: inset(0 0 0 0); }
+.motion-ok .curtain.is-in img { transform: none; }
+.f-arch.curtain { border-radius: 999px 999px 0 0 / 50% 50% 0 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 899px) {
+  .hero-head h1, .hero-side, .story .ph, .story-copy, .seq-intro h2, .seq-intro p, .fx-grain h2 { grid-column: 1 / -1; }
+  .story { row-gap: 48px; }
+  .story .ph { max-width: 420px; }
+  .overlay ol { grid-column: 1 / -1; }
+  .contact-panel { grid-column: 1 / -1; margin-top: 40px; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .header-hours { display: none; }
+  .slides { height: auto; aspect-ratio: 4 / 5; min-height: 0; }
+  .thumbs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; column-gap: 20px; }
+  .thumbs li { flex: 0 0 72vw; scroll-snap-align: start; }
+  .overlay li a { font-size: 11vw; }
+  .contact-panel { grid-template-columns: 1fr; gap: 20px; }
+  .visit-dl { grid-template-columns: 1fr; }
+  .site-footer { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
 </style>
 </head>
-<body>
+<body class="grain">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <a class="brand" href="#top" aria-label="GoofyJin home">
-    <!-- [REPLACE] Swap for <img src="logo.svg" alt="GoofyJin" width="34" height="34"> -->
-    <span class="logo-mark" aria-hidden="true">Gj</span>
-    <span class="brand-name">GoofyJin</span>
-  </a>
-  <div class="header-actions">
-    <button class="text-btn theme-toggle u-link" type="button"><span class="theme-label">Dark</span></button>
-    <button class="text-btn menu-open" type="button" aria-expanded="false" aria-controls="overlay">Menu +</button>
+  <!-- [REPLACE] Swap the wordmark for your logo: <img src="logo.svg" alt="GoofyJin" height="28"> -->
+  <a class="wordmark" href="#top">GoofyJin</a>
+  <div class="header-right">
+    <!-- [REPLACE] your real opening hours -->
+    <span class="header-hours">Daily 8:00 – 00:00</span>
+    <button class="text-btn theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button>
+    <button class="text-btn menu-open" type="button" aria-expanded="false" aria-controls="overlay">Menu</button>
   </div>
 </header>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Site menu">
-  <button class="text-btn close" type="button">Close ×</button>
-  <ul>
-    <li><a href="#story" data-preview="0">The <em>story</em></a></li>
-    <li><a href="#sourcing" data-preview="1">Bean <em>to cup</em></a></li>
-    <li><a href="#menu" data-preview="2">The <em>menu</em></a></li>
-    <li><a href="#visit" data-preview="3">Come <em>by</em></a></li>
-  </ul>
-  <div class="preview" aria-hidden="true">
-    <img class="on" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=75&auto=format&fit=crop" alt="">
-    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&q=75&auto=format&fit=crop" alt="">
-    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=75&auto=format&fit=crop" alt="">
-    <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=900&q=75&auto=format&fit=crop" alt="">
-  </div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Site menu" data-lenis-prevent>
+  <button class="text-btn close" type="button">Close</button>
+  <ol>
+    <li><a href="#menu"><span>Menu</span></a></li>
+    <li><a href="#story"><span>Our beans</span></a></li>
+    <li><a href="#farms"><span>The farms</span></a></li>
+    <li><a href="#visit"><span>Visit</span></a></li>
+  </ol>
+  <dl class="contact-panel">
+    <div><dt class="label">Address</dt><dd>[REPLACE: Street, Area, City]</dd></div>
+    <div><dt class="label">Hours</dt><dd>[REPLACE: Daily, 8am – 12am]</dd></div>
+    <div><dt class="label">Instagram</dt><dd><a href="#">[REPLACE: @goofyjin]</a></dd></div>
+  </dl>
 </div>
 
 <main id="main">
-  <!-- Hero: scattered image collage -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="shot s1" data-parallax="-0.08"><figure class="curtain" data-hero><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=75&auto=format&fit=crop" alt="Barista pouring water from a gooseneck kettle into a pour-over" fetchpriority="high"></figure></div>
-    <div class="shot s2" data-parallax="0.12"><figure class="curtain" data-hero><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500&q=75&auto=format&fit=crop" alt="Freshly roasted coffee beans"></figure></div>
-    <div class="shot s3" data-parallax="0.06"><figure class="curtain" data-hero><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=75&auto=format&fit=crop" alt="Friends clinking lattes over a wooden table"></figure></div>
-    <div class="shot s4" data-parallax="-0.05"><figure class="curtain" data-hero><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=800&q=75&auto=format&fit=crop" alt="Bright café counter with an espresso machine and hanging bulbs"></figure></div>
-    <div class="shot s5" data-parallax="0.15"><figure class="curtain" data-hero><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&q=75&auto=format&fit=crop" alt="A cup of black coffee with crema"></figure></div>
-    <div>
-      <h1 id="hero-title" class="hero-title line-reveal" data-hero>
-        <span><span>Serious beans,</span></span>
-        <span><span class="tone-2">goofy people.</span></span>
-      </h1>
-      <p class="hero-sub fade" data-hero>Organic, small-batch coffee for people who take their cup seriously and nothing else.</p>
-      <div class="hero-cta fade" data-hero><a class="cta" href="#menu">See the menu</a></div>
-    </div>
-  </section>
-
-  <!-- Story: stacked quote lines, hanging quote -->
-  <section class="story wrap grid12" id="story" aria-label="Our story">
-    <span class="label fade" data-reveal>The story</span>
-    <!-- [REPLACE] your founder's real words -->
-    <blockquote class="quote" data-reveal>
-      <p>
-        <span class="hang">“We wanted coffee</span>
-        <span>this good to come</span>
-        <span>without the attitude.</span>
-        <span>So we kept the beans</span>
-        <span><em>organic</em>, and the mood light.”</span>
-      </p>
-      <footer class="label">— [REPLACE: Founder name], GoofyJin</footer>
-    </blockquote>
-    <div class="story-body fade" data-reveal>
-      <p>Bring your laptop, your best friend, or your worst opinions.</p>
-      <p>Chai bhi milti hai. Hum judge nahi karte.</p>
-    </div>
-  </section>
-
-  <!-- Sourcing as chapters -->
-  <section class="wrap grid12 chapter" id="sourcing" aria-labelledby="ch1">
-    <div class="copy fade" data-reveal>
-      <span class="n">i.</span>
-      <h2 id="ch1">Grown clean</h2>
-      <!-- [REPLACE] real sourcing details -->
-      <p>Certified organic beans from small farms. No synthetic pesticides, nothing in your cup you can't pronounce.</p>
-    </div>
-    <figure class="curtain" data-reveal data-parallax="-0.04"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=1200&q=80&auto=format&fit=crop" alt="Ground coffee, whole beans and a latte on a wooden board" loading="lazy"></figure>
-  </section>
-  <section class="wrap grid12 chapter flip" aria-labelledby="ch2">
-    <div class="copy fade" data-reveal>
-      <span class="n">ii.</span>
-      <h2 id="ch2">Roasted small</h2>
-      <p>Small batches, so the bag you drink from is days old, not months. Every shot is pulled to order.</p>
-    </div>
-    <figure class="curtain" data-reveal data-parallax="0.04"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1400&q=80&auto=format&fit=crop" alt="Three portafilters holding beans, grounds and a finished latte" loading="lazy"></figure>
-  </section>
-
-  <!-- Menu: two-column sections with dietary letters -->
-  <section class="menu wrap grid12" id="menu" aria-labelledby="menu-title">
-    <div class="menu-head">
-      <h2 id="menu-title" class="line-reveal" data-reveal><span><span>Menu</span></span></h2>
-      <span class="label">Prices in PKR · tax included</span>
-    </div>
-    <!-- [REPLACE] demo menu: items, notes and prices -->
-    <div class="menu-cols">
-      <div class="menu-sec fade" data-reveal>
-        <h3>Espresso bar</h3>
-        <ul>
-          <li><span class="name">Espresso<span class="tags">VG</span></span><span class="price">Rs 450</span><span class="desc">Double shot, chocolatey, no nonsense.</span></li>
-          <li><span class="name">Cortado</span><span class="price">Rs 550</span><span class="desc">Equal parts espresso and steamed milk.</span></li>
-          <li><span class="name">Flat White</span><span class="price">Rs 650</span><span class="desc">Velvety microfoam, stronger than it looks.</span></li>
-          <li><span class="name">Gur Latte</span><span class="price">Rs 850</span><span class="desc">Jaggery, cardamom, espresso. The one everyone orders.</span></li>
-        </ul>
-      </div>
-      <div class="menu-sec fade" data-reveal>
-        <h3>Cold &amp; slow</h3>
-        <ul>
-          <li><span class="name">Cold Brew<span class="tags">VG</span></span><span class="price">Rs 700</span><span class="desc">Steeped 18 hours. Smooth, never bitter.</span></li>
-          <li><span class="name">Elaichi Cold Brew</span><span class="price">Rs 800</span><span class="desc">With a green-cardamom cream float.</span></li>
-          <li><span class="name">Pour-over of the week<span class="tags">VG</span></span><span class="price">Rs 900</span><span class="desc">Single origin, brewed by hand. Ask what's on.</span></li>
-        </ul>
-      </div>
-      <div class="menu-sec fade" data-reveal>
-        <h3>Not coffee</h3>
-        <ul>
-          <li><span class="name">Kashmiri Chai<span class="tags">V</span></span><span class="price">Rs 550</span><span class="desc">Pink, salty-sweet, crushed pistachio on top.</span></li>
-          <li><span class="name">Ceremonial Matcha<span class="tags">V</span></span><span class="price">Rs 950</span><span class="desc">Whisked to order, oat or regular milk.</span></li>
-        </ul>
-      </div>
-      <div class="menu-sec fade" data-reveal>
-        <h3>Something to bite</h3>
-        <ul>
-          <li><span class="name">Banana Walnut Bread<span class="tags">V</span></span><span class="price">Rs 550</span><span class="desc">Baked every morning, served warm.</span></li>
-          <li><span class="name">Almond Croissant<span class="tags">V</span></span><span class="price">Rs 750</span><span class="desc">Twice-baked, flaky, frangipane inside.</span></li>
-          <li><span class="name">Chicken Pesto Panini</span><span class="price">Rs 1,250</span><span class="desc">Basil pesto, mozzarella, sun-dried tomato.</span></li>
-        </ul>
+    <div class="hero-head wrap grid12">
+      <span class="label">Organic coffee · Pakistan</span>
+      <h1 id="hero-title" data-hero-title>Organic coffee, roasted in small batches <span class="l2">and poured to order.</span></h1>
+      <div class="hero-side">
+        <p>GoofyJin serves certified organic beans from small farms, roasted a few kilos at a time, so the bag behind the bar is always days old.</p>
+        <a class="cta" href="#menu">See the menu, 12 drinks and bakes</a>
       </div>
     </div>
-    <p class="menu-key">V vegetarian · VG vegan on request · Oat or almond milk +Rs 150</p>
+
+    <div class="slider" aria-roledescription="carousel" aria-label="Inside GoofyJin">
+      <div class="slides">
+        <div class="slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 3">
+          <figure class="ph t-warm hero-media" data-replace="hero: your counter and espresso machine, wide, morning light"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=2400&h=1350&fit=crop&crop=entropy&q=70&auto=format" alt="Café counter with an espresso machine under hanging bulbs" width="2400" height="1350" fetchpriority="high"></figure>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+          <figure class="ph t-warm" data-replace="hero: your slow bar, a pour-over being brewed"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=2400&h=1350&fit=crop&crop=entropy&q=70&auto=format" alt="Water poured from a gooseneck kettle into a pour-over cone" width="2400" height="1350" loading="lazy"></figure>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+          <figure class="ph t-warm" data-replace="hero: two of your drinks on a table in the café"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=2400&h=1350&fit=crop&crop=entropy&q=70&auto=format" alt="Two lattes on a table beside green plants" width="2400" height="1350" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="slider-bar">
+        <p class="counter" aria-live="polite"><span class="now">1</span> / 3</p>
+        <div class="slider-ctrl">
+          <button class="text-btn prev" type="button" aria-label="Previous photo">Prev</button>
+          <button class="text-btn next" type="button" aria-label="Next photo">Next</button>
+        </div>
+      </div>
+      <ul class="thumbs">
+        <li><button type="button" aria-current="true" data-go="0"><span class="label">The bar</span><span class="t-line">Every espresso is pulled to order</span></button></li>
+        <li><button type="button" data-go="1"><span class="label">Slow bar</span><span class="t-line">A single-origin pour-over, changed each week</span></button></li>
+        <li><button type="button" data-go="2"><span class="label">The room</span><span class="t-line">Gur Latte, the drink most people order first</span></button></li>
+      </ul>
+    </div>
   </section>
 
-  <!-- Gallery: full-width divider -->
-  <div class="divider curtain" data-reveal role="img" aria-label="Two lattes beside green plants">
-    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=2000&q=80&auto=format&fit=crop" alt="" loading="lazy" data-parallax="0.08">
-  </div>
+  <section class="story wrap grid12" id="story" aria-labelledby="story-title">
+    <figure class="ph t-warm f-arch curtain" data-reveal data-replace="story: hands tamping or pouring at your bar, 3:4 portrait"><img src="https://images.unsplash.com/photo-1774294503075-c20da7d4636d?w=1000&h=1333&fit=crop&crop=entropy&q=70&auto=format" alt="Barista tamping coffee grounds into a portafilter" width="1000" height="1333" loading="lazy"></figure>
+    <div class="story-copy">
+      <span class="label">Our beans</span>
+      <h2 id="story-title" class="lmr" data-line-reveal>GoofyJin buys only certified organic coffee.</h2>
+      <p class="dropcap">We buy from small farms that grow without synthetic pesticides, roast the green beans in batches of a few kilos, and grind each dose only when your order reaches the bar.</p>
+      <p>The beans change with the harvest. Ask at the slow bar what came in this week.</p>
+      <p class="aside">Chai bhi milti hai.</p>
+    </div>
+  </section>
 
-  <!-- Visit -->
-  <section class="visit wrap grid12" id="visit" aria-label="Visit">
-    <span class="label">Come by</span>
-    <dl class="fade" data-reveal>
-      <div><dt class="label">Find us</dt><dd>[REPLACE: Street, Area, City]</dd></div>
-      <div><dt class="label">Open</dt><dd>[REPLACE: Daily, 8am – 12am]</dd></div>
-      <div><dt class="label">Say hi</dt><dd><a class="u-link" href="#">[REPLACE: @goofyjin]</a></dd></div>
+  <section class="rail" id="menu" aria-labelledby="rail-title">
+    <div class="rail-pin">
+      <header class="rail-head">
+        <div><span class="label">Prices in rupees</span><h2 id="rail-title">Menu</h2></div>
+        <p class="rail-count" aria-hidden="true"><span class="rail-now">01</span> / 04</p>
+      </header>
+      <ul class="rail-track">
+        <li class="rail-item">
+          <header><h3>Espresso bar</h3><span class="note">Double shot as standard</span></header>
+          <ul class="menu-list">
+            <li><span class="name">Espresso<span class="tag">VG</span></span><span class="lead"></span><span class="price">450</span><span class="desc">Double shot, dark chocolate finish</span></li>
+            <li><span class="name">Cortado</span><span class="lead"></span><span class="price">550</span><span class="desc">Equal parts espresso and steamed milk</span></li>
+            <li><span class="name">Flat White</span><span class="lead"></span><span class="price">650</span><span class="desc">Double ristretto, thin microfoam</span></li>
+            <li><span class="name">Gur Latte</span><span class="lead"></span><span class="price">850</span><span class="desc">Jaggery, cardamom, espresso</span></li>
+          </ul>
+        </li>
+        <li class="rail-item">
+          <header><h3>Cold &amp; slow</h3><span class="note">Steeped overnight</span></header>
+          <ul class="menu-list">
+            <li><span class="name">Cold Brew<span class="tag">VG</span></span><span class="lead"></span><span class="price">700</span><span class="desc">Steeped 18 hours, served over ice</span></li>
+            <li><span class="name">Elaichi Cold Brew</span><span class="lead"></span><span class="price">800</span><span class="desc">Green-cardamom cream float</span></li>
+            <li><span class="name">Pour-over of the week<span class="tag">VG</span></span><span class="lead"></span><span class="price">900</span><span class="desc">Single origin, brewed by hand</span></li>
+          </ul>
+        </li>
+        <li class="rail-item">
+          <header><h3>Not coffee</h3><span class="note">Chai bhi milti hai</span></header>
+          <ul class="menu-list">
+            <li><span class="name">Kashmiri Chai<span class="tag">V</span></span><span class="lead"></span><span class="price">550</span><span class="desc">Pink tea, a pinch of salt, crushed pistachio</span></li>
+            <li><span class="name">Ceremonial Matcha<span class="tag">V</span></span><span class="lead"></span><span class="price">950</span><span class="desc">Whisked to order, oat or dairy</span></li>
+          </ul>
+        </li>
+        <li class="rail-item">
+          <header><h3>Something to bite</h3><span class="note">Baked each morning</span></header>
+          <ul class="menu-list">
+            <li><span class="name">Banana Walnut Bread<span class="tag">V</span></span><span class="lead"></span><span class="price">550</span><span class="desc">Served warm, a thick slice</span></li>
+            <li><span class="name">Almond Croissant<span class="tag">V</span></span><span class="lead"></span><span class="price">750</span><span class="desc">Twice-baked, frangipane inside</span></li>
+            <li><span class="name">Chicken Pesto Panini</span><span class="lead"></span><span class="price">1,250</span><span class="desc">Basil pesto, mozzarella, sun-dried tomato</span></li>
+          </ul>
+        </li>
+      </ul>
+      <p class="menu-key">V vegetarian · VG vegan on request · Oat or almond milk +Rs 150</p>
+    </div>
+  </section>
+
+  <section class="seq-intro wrap grid12" id="farms" aria-labelledby="farms-title">
+    <span class="label">The farms</span>
+    <h2 id="farms-title">Where the cherries are picked</h2>
+    <p>Coffee is a fruit. Each cherry is picked by hand when it turns red, then pulped, dried and shipped green to us for roasting.</p>
+  </section>
+  <section class="seq" aria-label="Photos from the farms" style="--scrolls-per-image: 3">
+    <div class="seq-stage">
+      <figure class="seq-frame is-on">
+        <div class="ph t-warm" data-replace="gallery: a farmer at your origin farm with the harvest"><img src="https://images.unsplash.com/photo-1772228616071-aa344913b93e?w=2400&h=1600&fit=crop&crop=entropy&q=70&auto=format" alt="Farmer holding a bucket of ripe red coffee cherries" width="2400" height="1600" loading="lazy"></div>
+        <figcaption><span class="seq-n">01</span>Harvest. One morning's picking, carried down in a bucket.</figcaption>
+      </figure>
+      <figure class="seq-frame">
+        <div class="ph t-warm" data-replace="gallery: hands picking cherries at your origin farm"><img src="https://images.unsplash.com/photo-1642613630414-1d9938f4fe02?w=2400&h=1600&fit=crop&crop=entropy&q=70&auto=format" alt="A person picking ripe coffee cherries from a branch" width="2400" height="1600" loading="lazy"></div>
+        <figcaption><span class="seq-n">02</span>Only the red cherries come off the branch.</figcaption>
+      </figure>
+      <figure class="seq-frame">
+        <div class="ph t-warm" data-replace="gallery: the hillside or rows at your origin farm"><img src="https://images.unsplash.com/photo-1762686852371-763b689910b2?w=2400&h=1600&fit=crop&crop=entropy&q=70&auto=format" alt="Rows of coffee plants on a hillside with mountains behind" width="2400" height="1600" loading="lazy"></div>
+        <figcaption><span class="seq-n">03</span>Rows of coffee plants on a steep hillside.</figcaption>
+      </figure>
+      <figure class="seq-frame">
+        <div class="ph t-warm" data-replace="gallery: a grower you buy from, among the plants"><img src="https://images.unsplash.com/photo-1597816760638-406d7271105c?w=2400&h=1600&fit=crop&crop=entropy&q=70&auto=format" alt="A woman in a green jacket standing among coffee plants" width="2400" height="1600" loading="lazy"></div>
+        <figcaption><span class="seq-n">04</span>Picking season lasts a few months each year.</figcaption>
+      </figure>
+      <figure class="seq-frame">
+        <div class="ph t-warm" data-replace="gallery: your own roasted beans, close up"><img src="https://images.unsplash.com/photo-1561986810-4f3ba2f46ceb?w=2400&h=1600&fit=crop&crop=entropy&q=70&auto=format" alt="A pile of freshly roasted coffee beans" width="2400" height="1600" loading="lazy"></div>
+        <figcaption><span class="seq-n">05</span>Roasted, rested for a few days, then ground at the bar.</figcaption>
+      </figure>
+      <p class="seq-count" aria-hidden="true"><span class="seq-now">01</span> / 05</p>
+    </div>
+  </section>
+
+  <section class="fx fx-grain wrap grid12" id="visit" data-fx="grain-noise-field" aria-labelledby="visit-title">
+    <canvas aria-hidden="true"></canvas>
+    <span class="label">Visit</span>
+    <h2 id="visit-title" class="lmr" data-line-reveal>Visit GoofyJin <span class="l2">for a Gur Latte and a window seat.</span></h2>
+    <dl class="visit-dl">
+      <div><dt class="label">Address</dt><dd>[REPLACE: Street, Area, City]</dd></div>
+      <div><dt class="label">Hours</dt><dd>[REPLACE: Daily, 8am – 12am]</dd></div>
+      <div><dt class="label">Instagram</dt><dd><a href="#">[REPLACE: @goofyjin]</a></dd></div>
     </dl>
+    <!-- [REPLACE] point at your Google Maps link -->
+    <a class="cta" href="#">Get directions to GoofyJin</a>
   </section>
-
-  <!-- CTA: giant link -->
-  <!-- [REPLACE] point at your Google Maps link -->
-  <a class="giant" href="#">
-    <span class="label">Get directions</span>
-    <span>Come in serious,</span>
-    <span class="tone-2">leave a little goofy <span class="arrow" aria-hidden="true">→</span></span>
-  </a>
 
   <footer class="site-footer wrap">
-    <span class="brand-name">GoofyJin</span>
-    <span class="label">© 2026 GoofyJin · Organic coffee, Pakistan</span>
+    <span>© 2026 GoofyJin</span>
+    <nav aria-label="Footer"><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#">Instagram</a></nav>
+    <span class="credit"><span class="avatar" aria-hidden="true">T</span>Built with TasteKit</span>
   </footer>
 </main>
 
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<!-- Photos: Unsplash (free licence), hot-linked. Swap each data-replace with your own. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
 <script>
-(function () {
-  var root = document.documentElement;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Photo failure -> branded placeholder
+  document.querySelectorAll('.ph > img').forEach((img) => img.addEventListener('error', () => { img.parentElement.classList.add('is-empty'); img.remove(); }, { once: true }));
 
   // Theme toggle
-  var toggle = document.querySelector('.theme-toggle'), label = toggle.querySelector('.theme-label');
-  function current() { return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
-  function sync() { var t = current(); label.textContent = t === 'dark' ? 'Light' : 'Dark'; toggle.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' theme'); }
-  toggle.addEventListener('click', function () { var n = current() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('gj-theme', n); } catch (e) {} sync(); });
+  const toggle = document.querySelector('.theme-toggle'), tl = toggle.querySelector('.theme-label');
+  const current = () => root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const sync = () => { tl.textContent = current() === 'dark' ? 'Light' : 'Dark'; };
+  toggle.addEventListener('click', () => { const n = current() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('gj-theme', n); } catch (e) {} sync(); });
   sync();
 
-  // Overlay menu with image preview, focus trap, Esc
-  var overlay = document.getElementById('overlay'), openBtn = document.querySelector('.menu-open'), closeBtn = overlay.querySelector('.close');
-  var previews = overlay.querySelectorAll('.preview img');
-  function setMenu(open) {
-    overlay.classList.toggle('is-open', open); openBtn.setAttribute('aria-expanded', String(open));
-    (open ? closeBtn : openBtn).focus();
+  // Smooth scroll (desktop pointers only)
+  let lenis = null;
+  if (!reduce && !matchMedia('(pointer: coarse)').matches && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: true, autoRaf: true });
   }
-  openBtn.addEventListener('click', function () { setMenu(true); });
-  closeBtn.addEventListener('click', function () { setMenu(false); });
-  overlay.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { setMenu(false); });
-    a.addEventListener('mouseenter', function () { previews.forEach(function (p, i) { p.classList.toggle('on', String(i) === a.dataset.preview); }); });
-  });
-  overlay.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setMenu(false);
-    if (e.key === 'Tab') {
-      var f = overlay.querySelectorAll('button, a'); var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
 
-  var header = document.querySelector('.site-header');
-  function onScroll() { header.classList.toggle('is-scrolled', scrollY > 40); }
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // Shared reveal observer
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
-  document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
-  // Wait for fonts (no layout jump), but never more than 1.2s.
-  Promise.race([document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(), new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
-    document.querySelectorAll('[data-hero]').forEach(function (el, i) { setTimeout(function () { el.classList.add('is-in'); }, reduce ? 0 : i * 90); });
+  // Overlay menu: focus trap, Esc closes
+  const overlay = document.getElementById('overlay'), openBtn = document.querySelector('.menu-open'), closeBtn = overlay.querySelector('.close');
+  const focusables = () => [...overlay.querySelectorAll('a, button')];
+  const openMenu = () => { overlay.classList.add('is-open'); openBtn.setAttribute('aria-expanded', 'true'); lenis && lenis.stop(); document.body.style.overflow = 'hidden'; setTimeout(() => closeBtn.focus(), 50); };
+  const closeMenu = (refocus = true) => { overlay.classList.remove('is-open'); openBtn.setAttribute('aria-expanded', 'false'); lenis && lenis.start(); document.body.style.overflow = ''; if (refocus) openBtn.focus(); };
+  openBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', () => closeMenu());
+  overlay.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+    if (e.key !== 'Tab') return;
+    const f = focusables(), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
+  overlay.querySelectorAll('ol a').forEach((a) => a.addEventListener('click', (e) => {
+    const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+    e.preventDefault(); closeMenu(false);
+    lenis ? lenis.scrollTo(t, { offset: -60 }) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }));
 
-  if (reduce) return;
-  var lenis = window.Lenis ? new Lenis({ lerp: 0.08 }) : null;
-  if (lenis) document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) { var id = a.getAttribute('href'); if (id.length < 2) return; var t = document.querySelector(id); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -30, duration: 1.6 }); } });
-  });
-  var layers = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
-  function parallax() {
-    var vh = innerHeight;
-    layers.forEach(function (el) {
-      var r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
-      el.style.transform = 'translate3d(0,' + ((r.top + r.height / 2 - vh / 2) * (parseFloat(el.dataset.parallax) || 0)).toFixed(1) + 'px,0)';
+  // Hero slider
+  const slides = [...document.querySelectorAll('.slide')], thumbs = [...document.querySelectorAll('.thumbs button')], now = document.querySelector('.counter .now');
+  let cur = 0;
+  const go = (i) => {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => { s.classList.toggle('is-on', k === cur); s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+    thumbs.forEach((b, k) => b.setAttribute('aria-current', k === cur ? 'true' : 'false'));
+    now.textContent = cur + 1;
+  };
+  document.querySelector('.slider .prev').addEventListener('click', () => go(cur - 1));
+  document.querySelector('.slider .next').addEventListener('click', () => go(cur + 1));
+  thumbs.forEach((b) => b.addEventListener('click', () => go(+b.dataset.go)));
+
+  // Curtain reveals (1 editorial image)
+  if (root.classList.contains('motion-ok')) {
+    // Observe the parent: a fully clipped element (clip-path inset 100%) never counts as intersecting.
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -15% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el.parentElement));
+  }
+
+  // Hero entrance + masked line reveals (GSAP)
+  if (window.gsap && window.SplitText) {
+    gsap.registerPlugin(SplitText, ScrollTrigger);
+    if (lenis) { lenis.on('scroll', ScrollTrigger.update); }
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (ctx) => {
+      document.fonts.ready.then(() => ctx.add(() => {
+        const split = SplitText.create('[data-hero-title]', { type: 'lines', mask: 'lines' });
+        gsap.set('[data-hero-title]', { visibility: 'visible', animation: 'none' });
+        gsap.timeline({ defaults: { ease: 'power4.out' } })
+          .from('.hero-media img', { scale: 1.12, duration: 1.4 })
+          .from(split.lines, { yPercent: 100, duration: 1.0, stagger: 0.08 }, 0.15)
+          .from('.site-header', { opacity: 0, duration: 0.6 }, 0.6);
+        document.querySelectorAll('[data-line-reveal]').forEach((el) => {
+          SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true,
+            onSplit(self) { return gsap.from(self.lines, { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }); } });
+        });
+      }));
     });
   }
-  requestAnimationFrame(function raf(t) { if (lenis) lenis.raf(t); parallax(); requestAnimationFrame(raf); });
+})();
+
+// Horizontal rail (menu)
+(() => {
+  const rail = document.querySelector('.rail');
+  if (!rail) return;
+  const pin = rail.querySelector('.rail-pin'), track = rail.querySelector('.rail-track');
+  const now = rail.querySelector('.rail-now'), n = track.children.length;
+  const mq = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+  let dist = 0, ticking = false;
+  const update = () => {
+    ticking = false;
+    if (!rail.classList.contains('is-pinned')) return;
+    const p = dist ? Math.min(1, Math.max(0, -rail.getBoundingClientRect().top / dist)) : 0;
+    track.style.transform = 'translate3d(' + (-p * dist) + 'px,0,0)';
+    if (now) now.textContent = String(Math.round(p * (n - 1)) + 1).padStart(2, '0');
+  };
+  const measure = () => {
+    const pinned = rail.classList.contains('is-pinned');
+    dist = pinned ? Math.max(0, track.scrollWidth - pin.clientWidth) : 0;
+    rail.style.height = pinned ? 'calc(100svh + ' + dist + 'px)' : '';
+    update();
+  };
+  const set = () => { rail.classList.toggle('is-pinned', mq.matches); if (!mq.matches) track.style.transform = ''; measure(); };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  document.fonts && document.fonts.ready.then(measure);
+  mq.addEventListener('change', set);
+  track.addEventListener('focusin', (e) => {
+    const item = e.target.closest('.rail-item');
+    if (!item || !rail.classList.contains('is-pinned')) return;
+    const x = Math.min(dist, Math.max(0, item.offsetLeft - innerWidth * 0.06));
+    scrollTo({ top: rail.getBoundingClientRect().top + scrollY + x, behavior: 'instant' });
+  });
+  set();
+})();
+
+// Pinned image sequence (farms)
+(() => {
+  const seq = document.querySelector('.seq');
+  if (!seq) return;
+  const frames = [...seq.querySelectorAll('.seq-frame')], now = seq.querySelector('.seq-now');
+  const mq = matchMedia('(prefers-reduced-motion: no-preference)');
+  const NOTCH = 100;
+  let step = 300, idx = -1, ticking = false;
+  const show = (i) => { if (i === idx) return; idx = i; frames.forEach((f, k) => f.classList.toggle('is-on', k === i)); if (now) now.textContent = String(i + 1).padStart(2, '0'); };
+  const update = () => { ticking = false; if (!seq.classList.contains('is-pinned')) return; const y = -seq.getBoundingClientRect().top; show(Math.min(frames.length - 1, Math.max(0, Math.floor(y / step)))); };
+  const measure = () => {
+    step = (parseFloat(getComputedStyle(seq).getPropertyValue('--scrolls-per-image')) || 3) * NOTCH;
+    seq.style.height = seq.classList.contains('is-pinned') ? 'calc(100svh + ' + step * frames.length + 'px)' : '';
+    update();
+  };
+  const set = () => { seq.classList.toggle('is-pinned', mq.matches); idx = -1; if (mq.matches) show(0); else frames.forEach((f) => f.classList.add('is-on')); measure(); };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', measure);
+  mq.addEventListener('change', set);
+  set();
+})();
+
+// WebGL grain field (visit band)
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
+function cssColor(el, name, fallback = '#888') {
+  const v = getComputedStyle(el).getPropertyValue(name).trim() || fallback;
+  const c = (cssColor.ctx ||= Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true }));
+  c.clearRect(0, 0, 1, 1); c.fillStyle = fallback; c.fillStyle = v; c.fillRect(0, 0, 1, 1);
+  const d = c.getImageData(0, 0, 1, 1).data;
+  return [d[0] / 255, d[1] / 255, d[2] / 255];
+}
+function cssNum(el, name, fallback) { const n = parseFloat(getComputedStyle(el).getPropertyValue(name)); return Number.isFinite(n) ? n : fallback; }
+function fxFail(root, why) { root.classList.add('fx-fallback'); root.dataset.fxState = 'fallback'; if (why) console.warn('[fx]', why); }
+function fxLifecycle(root, canvas, o) {
+  let raf = 0, visible = false, last = 0, time = o.startTime || 0, ready = false;
+  function size() {
+    const r = root.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, o.maxDpr || 2);
+    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    o.onResize(w, h);
+    if (!raf) draw(0);
+  }
+  function draw(dt) {
+    try { o.onFrame(time, dt); } catch (e) { cancelAnimationFrame(raf); raf = -1; fxFail(root, e); return; }
+    if (!ready) { ready = true; root.classList.add('is-ready'); }
+  }
+  function loop(now) { if (raf === -1) return; raf = requestAnimationFrame(loop); const dt = last ? Math.min((now - last) / 1000, 0.05) : 0; last = now; time += dt; draw(dt); }
+  function update() {
+    if (raf === -1) return;
+    const run = visible && !document.hidden && !REDUCED.matches;
+    if (run && !raf) { last = 0; raf = requestAnimationFrame(loop); }
+    else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (!run) draw(0);
+    root.dataset.fxState = raf ? 'running' : REDUCED.matches ? 'static' : 'paused';
+  }
+  new ResizeObserver(size).observe(root);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }, { rootMargin: '64px' }).observe(root);
+  document.addEventListener('visibilitychange', update);
+  REDUCED.addEventListener('change', update);
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cancelAnimationFrame(raf); raf = -1; root.classList.add('fx-fallback'); });
+  size();
+}
+function glProgram(gl, vsSrc, fsSrc) {
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, vsSrc)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fsSrc)); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const name = gl.getActiveUniform(p, i).name.replace(/\[0\]$/, ''); u[name] = gl.getUniformLocation(p, name); }
+  return { p, u };
+}
+(() => {
+  const VS = `#version 300 es
+out vec2 vUv;
+void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); vUv = p; gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+  const root = document.querySelector('[data-fx="grain-noise-field"]');
+  if (!root) return;
+  const canvas = root.querySelector('canvas');
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (!gl) { fxFail(root, 'no webgl2'); return; }
+  const FS = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform vec2 uRes; uniform float uTime, uGrain, uField, uGrainFrame;
+uniform vec3 uBg, uInk;
+vec3 h3(vec3 p){ p = vec3(dot(p,vec3(127.1,311.7,74.7)), dot(p,vec3(269.5,183.3,246.1)), dot(p,vec3(113.5,271.9,124.6))); return fract(sin(p)*43758.5453)*2.0-1.0; }
+float gnoise(vec3 p){
+  vec3 i = floor(p), f = fract(p), u = f*f*f*(f*(f*6.0-15.0)+10.0);
+  float a = dot(h3(i), f), b = dot(h3(i+vec3(1,0,0)), f-vec3(1,0,0));
+  float c = dot(h3(i+vec3(0,1,0)), f-vec3(0,1,0)), d = dot(h3(i+vec3(1,1,0)), f-vec3(1,1,0));
+  float e = dot(h3(i+vec3(0,0,1)), f-vec3(0,0,1)), g = dot(h3(i+vec3(1,0,1)), f-vec3(1,0,1));
+  float k = dot(h3(i+vec3(0,1,1)), f-vec3(0,1,1)), l = dot(h3(i+vec3(1,1,1)), f-vec3(1,1,1));
+  return 1.7 * mix(mix(mix(a,b,u.x), mix(c,d,u.x), u.y), mix(mix(e,g,u.x), mix(k,l,u.x), u.y), u.z);
+}
+float fbm(vec3 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ s += a * gnoise(p); p = p * 2.03 + 17.1; a *= 0.5; } return s; }
+float hash12(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+void main(){
+  vec2 p = (vUv - 0.5) * vec2(uRes.x / uRes.y, 1.0);
+  float t = uTime * 0.035;
+  float f = fbm(vec3(p * 1.4, t));
+  float ridge = 1.0 - abs(fbm(vec3(p * 2.2 + f, t * 1.4)));
+  float v = smoothstep(0.25, 1.0, ridge) * uField + smoothstep(-0.4, 0.6, f) * 0.35;
+  vec3 col = mix(uBg, uInk, clamp(v, 0.0, 1.0));
+  col *= 1.0 - 0.35 * dot(vUv - 0.5, vUv - 0.5) * 2.0;
+  float g = hash12(gl_FragCoord.xy + uGrainFrame * 17.13) - 0.5;
+  col += g * uGrain;
+  o = vec4(col, 1.0);
+}`;
+  try {
+    const { p, u } = glProgram(gl, VS, FS);
+    const grain = cssNum(root, '--fx-grain', 0.09), field = cssNum(root, '--fx-field', 0.5);
+    gl.bindVertexArray(gl.createVertexArray());
+    let lastGrain = -1;
+    fxLifecycle(root, canvas, {
+      startTime: 4,
+      onResize: (w, h) => gl.viewport(0, 0, w, h),
+      onFrame: (time, dt) => {
+        const gf = Math.floor(time * 24);
+        if (dt && gf === lastGrain) return;
+        lastGrain = gf;
+        gl.useProgram(p);
+        gl.uniform2f(u.uRes, canvas.width, canvas.height);
+        gl.uniform1f(u.uTime, time); gl.uniform1f(u.uGrainFrame, gf % 997);
+        gl.uniform1f(u.uGrain, grain); gl.uniform1f(u.uField, field);
+        gl.uniform3fv(u.uBg, cssColor(root, '--fx-bg')); gl.uniform3fv(u.uInk, cssColor(root, '--fx-ink'));
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      },
+    });
+  } catch (e) { fxFail(root, e); }
 })();
 </script>
 </body>
