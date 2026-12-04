@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoofyJin — Organic Coffee</title>
+<meta name="description" content="GoofyJin is an organic coffee shop in Pakistan. Small-batch beans, slow pours, and a menu that doesn't take itself too seriously.">
+<script>
+  try { var t = localStorage.getItem('gj-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<!-- TasteKit design DNA: Quiet Luxury × Coffee shop · Erode + Switzer (Fontshare) · Espresso & crema -->
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=erode@300,400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: "Erode", Georgia, serif;
+    --font-body: "Switzer", system-ui, sans-serif;
+    --bg: #F8ECE1;
+    --surface: #FBF4ED;
+    --text: #211204;
+    --muted: #6C5A48;
+    --border: #DFCDBD;
+    --accent: #6E401E;
+    --accent-text: #FFFFFF;
+    --highlight: #6C5019;
+    --radius: 0px;
+    --ease: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --text-sm: 0.85rem;
+    --text-base: 1rem;
+    --text-lg: 1.328rem;
+    --text-xl: 1.66rem;
+    --text-2xl: 2.075rem;
+    --text-3xl: 2.594rem;
+    --text-hero: clamp(3rem, 1.5rem + 6vw, 7.5rem);
+    --gutter: clamp(1.25rem, 6vw, 6rem);
+    --section: clamp(7rem, 16vw, 13rem);
+  }
+  [data-theme="dark"] {
+    --bg: #160D06; --surface: #20170F; --text: #F4E5D8; --muted: #A49587;
+    --border: #312317; --accent: #CC9874; --accent-text: #160D06; --highlight: #CC9874;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #160D06; --surface: #20170F; --text: #F4E5D8; --muted: #A49587;
+      --border: #312317; --accent: #CC9874; --accent-text: #160D06; --highlight: #CC9874;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html.lenis { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 var(--text-base)/1.65 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .8s var(--ease), color .8s var(--ease);
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; line-height: 1; letter-spacing: -0.02em; }
+  .tone-2 { color: var(--muted); } /* emphasis = a whole line in muted ink, never one styled word */
+  p { margin: 0; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--accent); color: var(--accent-text); padding: .6rem 1rem; }
+  .skip:focus { top: 1rem; }
+
+  .label { font: 500 0.6875rem/1.4 var(--font-body); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+  .wrap { padding-inline: var(--gutter); max-width: 1680px; margin-inline: auto; }
+  /* 12-col grid, copy in cols 3–8, images bleed */
+  .grid12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+
+  .cta {
+    display: inline-flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--text);
+    font: 500 0.75rem/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; padding-block: .6rem;
+  }
+  .cta::after { content: ""; width: 2.5rem; height: 1px; background: currentColor; transition: width .7s var(--ease); }
+  .cta:hover::after, .cta:focus-visible::after { width: 5rem; }
+  .u-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease-out); text-decoration: none; }
+  .u-link:hover, .u-link:focus-visible { background-size: 100% 1px; }
+
+  /* ---------- Nav: wordmark + Menu → full-screen overlay with preview ---------- */
+  .site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem var(--gutter); mix-blend-mode: normal; transition: background-color .6s var(--ease); }
+  .site-header.is-scrolled { background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); }
+  .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; }
+  /* [REPLACE] logo placeholder */
+  .logo-mark { width: 2.1rem; height: 2.1rem; border: 1px solid currentColor; display: grid; place-items: center; font: italic 300 1.05rem/1 var(--font-display); }
+  .brand-name { font: 400 1.4rem/1 var(--font-display); letter-spacing: -0.01em; }
+  .header-actions { display: flex; gap: 2rem; align-items: center; }
+  .text-btn { background: none; border: 0; color: inherit; cursor: pointer; padding: .5rem 0; font: 500 0.75rem/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; }
+
+  .overlay {
+    position: fixed; inset: 0; z-index: 60; background: var(--bg);
+    display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center; padding: 6rem var(--gutter) 3rem;
+    clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 1s var(--ease), visibility 0s linear 1s;
+  }
+  .overlay.is-open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 1s var(--ease), visibility 0s; }
+  .overlay .close { position: absolute; top: 1.4rem; right: var(--gutter); }
+  .overlay ul { grid-column: 1 / span 6; list-style: none; margin: 0; padding: 0; }
+  .overlay li a { display: inline-block; font: 300 clamp(3rem, 7vw, 7rem)/1.08 var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
+  .overlay li a:hover em, .overlay li a:focus-visible em { color: var(--accent); }
+  .overlay .preview { grid-column: 8 / span 5; aspect-ratio: 4/5; overflow: hidden; position: relative; }
+  .overlay .preview img { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease); }
+  .overlay .preview img.on { opacity: 1; }
+  @media (max-width: 820px) {
+    .overlay ul { grid-column: 1 / -1; }
+    .overlay li a { font-size: 11vw; }
+    .overlay .preview { display: none; }
+  }
+
+  /* ---------- Hero: scattered collage around a centred headline ---------- */
+  .hero { position: relative; min-height: 112svh; display: grid; place-items: center; padding: 9rem var(--gutter) 6rem; overflow: hidden; }
+  .hero-title { position: relative; z-index: 2; text-align: center; font-size: var(--text-hero); max-width: 12ch; }
+  .hero-sub { position: relative; z-index: 2; margin: 2.25rem auto 0; max-width: 34ch; text-align: center; color: var(--muted); }
+  .hero-cta { position: relative; z-index: 2; display: flex; justify-content: center; margin-top: 2rem; }
+  .shot { position: absolute; z-index: 1; overflow: hidden; }
+  .shot figure { margin: 0; height: 100%; }
+  .s1 { width: clamp(9rem, 17vw, 17rem); aspect-ratio: 4/5; top: 13%; left: 5%; rotate: -3deg; }
+  .s2 { width: clamp(7rem, 12vw, 12rem); aspect-ratio: 1; top: 9%; right: 12%; rotate: 2.5deg; }
+  .s3 { width: clamp(8rem, 15vw, 15rem); aspect-ratio: 3/4; bottom: 9%; left: 13%; rotate: 2deg; }
+  .s4 { width: clamp(10rem, 19vw, 19rem); aspect-ratio: 4/3; bottom: 13%; right: 4%; rotate: -2deg; }
+  .s5 { width: clamp(6rem, 9vw, 9rem); aspect-ratio: 1; top: 46%; right: 2%; rotate: 4deg; }
+  @media (max-width: 820px) {
+    .hero { min-height: auto; padding-top: 8rem; display: block; }
+    .hero-title { margin-inline: auto; }
+    .shot { position: relative; inset: auto; display: inline-block; margin-top: 2.5rem; }
+    .s1 { width: 46%; margin-left: 2%; }
+    .s4 { width: 46%; margin-left: 4%; vertical-align: top; margin-top: 4.5rem; }
+    .s2, .s3, .s5 { display: none; }
+  }
+
+  /* ---------- Story: stacked quote lines with hanging quote ---------- */
+  .story { padding-block: var(--section); }
+  .story .label { grid-column: 3 / span 6; margin-bottom: 2.5rem; }
+  .quote { grid-column: 2 / span 8; margin: 0; }
+  .quote p { font: 300 clamp(2.25rem, 1rem + 4.2vw, 5.25rem)/1.06 var(--font-display); letter-spacing: -0.02em; }
+  .quote p span { display: block; }
+  .quote p em { font-style: italic; color: var(--accent); }
+  .quote .hang { margin-left: -0.42em; }
+  .quote footer { margin-top: 2.25rem; }
+  .story-body { grid-column: 3 / span 5; margin-top: 4rem; display: grid; gap: 1.25rem; max-width: 34ch; }
+  @media (max-width: 820px) {
+    .story .label, .quote, .story-body { grid-column: 1 / -1; }
+    .quote p { font-size: 9vw; }
+  }
+
+  /* ---------- Sourcing chapters (process, image bleeds to col 12) ---------- */
+  .chapter { padding-bottom: var(--section); row-gap: 2rem; align-items: end; }
+  .chapter .copy { grid-column: 3 / span 4; display: grid; gap: 1.1rem; }
+  .chapter .copy .n { font: italic 300 var(--text-2xl)/1 var(--font-display); color: var(--accent); }
+  .chapter .copy h2 { font-size: var(--text-3xl); }
+  .chapter .copy p { color: var(--muted); max-width: 34ch; }
+  .chapter figure { grid-column: 8 / span 5; margin: 0 calc(var(--gutter) * -1) 0 0; aspect-ratio: 4/5; }
+  .chapter.flip .copy { grid-column: 8 / span 4; order: 2; }
+  .chapter.flip figure { grid-column: 1 / span 6; order: 1; margin: 0 0 0 calc(var(--gutter) * -1); aspect-ratio: 5/4; }
+  @media (max-width: 820px) {
+    .chapter .copy, .chapter.flip .copy, .chapter figure, .chapter.flip figure { grid-column: 1 / -1; order: 0; margin: 0; }
+  }
+
+  /* ---------- Menu: two-column sections with dietary letters ---------- */
+  .menu { padding-bottom: var(--section); }
+  .menu-head { grid-column: 3 / span 8; display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 4rem; }
+  .menu-head h2 { font-size: clamp(2.75rem, 1.5rem + 4vw, 5.5rem); }
+  .menu-cols { grid-column: 3 / span 8; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2.5rem, 6vw, 6rem); row-gap: 3.5rem; }
+  .menu-sec h3 {
+    font: 500 0.75rem/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid var(--border); padding-bottom: .9rem; margin-bottom: .4rem;
+  }
+  .menu-sec ul { list-style: none; margin: 0; padding: 0; }
+  .menu-sec li { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding-block: .95rem; border-bottom: 1px solid var(--border); }
+  .menu-sec .name { font: 400 1.35rem/1.2 var(--font-display); }
+  .menu-sec .tags { font: 600 0.6875rem/1 var(--font-body); letter-spacing: 0.08em; color: var(--accent); margin-left: .45rem; vertical-align: 0.3em; }
+  .menu-sec .price { font: 500 0.95rem/1.4 var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .menu-sec .desc { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); margin-top: .2rem; }
+  .menu-key { grid-column: 3 / span 8; margin-top: 2.5rem; color: var(--muted); font-size: 0.875rem; }
+  @media (max-width: 820px) {
+    .menu-head, .menu-cols, .menu-key { grid-column: 1 / -1; }
+    .menu-cols { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Gallery: full-width divider image ---------- */
+  .divider { height: 40vh; overflow: hidden; margin-bottom: var(--section); }
+  @media (max-width: 820px) { .divider { height: 30vh; } }
+
+  /* ---------- Visit + closing giant link ---------- */
+  .visit { padding-bottom: clamp(5rem, 10vw, 9rem); row-gap: 3rem; }
+  .visit .label { grid-column: 3 / span 8; }
+  .visit dl { grid-column: 3 / span 8; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 0; border-top: 1px solid var(--border); padding-top: 2rem; }
+  .visit dd { margin: .5rem 0 0; font: 400 var(--text-lg)/1.35 var(--font-display); }
+  @media (max-width: 820px) { .visit .label, .visit dl { grid-column: 1 / -1; } .visit dl { grid-template-columns: 1fr; } }
+
+  .giant { display: block; padding: clamp(3rem, 8vw, 7rem) var(--gutter); border-top: 1px solid var(--border); text-decoration: none; }
+  .giant span { display: block; font: 300 clamp(3.25rem, 1rem + 9vw, 11rem)/0.95 var(--font-display); letter-spacing: -0.03em; }
+  .giant .tone-2 { color: var(--accent); }
+  .giant .arrow { display: inline-block; transition: transform .7s var(--ease); }
+  .giant:hover .arrow, .giant:focus-visible .arrow { transform: translateX(0.25em); }
+
+  .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-block: 1.75rem; border-top: 1px solid var(--border); }
+
+  /* ---------- Motion (cinematic, reduced-motion safe) ---------- */
+  .line-reveal > span { display: block; overflow: hidden; padding-bottom: .08em; }
+  .line-reveal > span > span { display: block; transform: translateY(105%); transition: transform 1.2s var(--ease-out); }
+  .line-reveal.is-in > span > span { transform: none; }
+  .line-reveal.is-in > span:nth-child(2) > span { transition-delay: .1s; }
+  .line-reveal.is-in > span:nth-child(3) > span { transition-delay: .2s; }
+  .curtain { overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease); }
+  .curtain img { transform: scale(1.15); transition: transform 1.7s var(--ease); }
+  .curtain.is-in { clip-path: inset(0); }
+  .curtain.is-in img { transform: scale(1); }
+  .fade { opacity: 0; transform: translateY(22px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+  .fade.is-in { opacity: 1; transform: none; }
+  .quote p span { opacity: 0; transform: translateY(0.4em); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+  .quote.is-in p span { opacity: 1; transform: none; }
+  .quote.is-in p span:nth-child(2) { transition-delay: .08s; } .quote.is-in p span:nth-child(3) { transition-delay: .16s; }
+  .quote.is-in p span:nth-child(4) { transition-delay: .24s; } .quote.is-in p span:nth-child(5) { transition-delay: .32s; }
+  [data-parallax] { will-change: transform; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+    .curtain { clip-path: none; } .curtain img { transform: none; }
+    .line-reveal > span > span, .fade, .quote p span { transform: none; opacity: 1; }
+    [data-parallax] { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="GoofyJin home">
+    <!-- [REPLACE] Swap for <img src="logo.svg" alt="GoofyJin" width="34" height="34"> -->
+    <span class="logo-mark" aria-hidden="true">Gj</span>
+    <span class="brand-name">GoofyJin</span>
+  </a>
+  <div class="header-actions">
+    <button class="text-btn theme-toggle u-link" type="button"><span class="theme-label">Dark</span></button>
+    <button class="text-btn menu-open" type="button" aria-expanded="false" aria-controls="overlay">Menu +</button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Site menu">
+  <button class="text-btn close" type="button">Close ×</button>
+  <ul>
+    <li><a href="#story" data-preview="0">The <em>story</em></a></li>
+    <li><a href="#sourcing" data-preview="1">Bean <em>to cup</em></a></li>
+    <li><a href="#menu" data-preview="2">The <em>menu</em></a></li>
+    <li><a href="#visit" data-preview="3">Come <em>by</em></a></li>
+  </ul>
+  <div class="preview" aria-hidden="true">
+    <img class="on" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=75&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&q=75&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=75&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=900&q=75&auto=format&fit=crop" alt="">
+  </div>
+</div>
+
+<main id="main">
+  <!-- Hero: scattered image collage -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="shot s1" data-parallax="-0.08"><figure class="curtain" data-hero><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=75&auto=format&fit=crop" alt="Barista pouring water from a gooseneck kettle into a pour-over" fetchpriority="high"></figure></div>
+    <div class="shot s2" data-parallax="0.12"><figure class="curtain" data-hero><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500&q=75&auto=format&fit=crop" alt="Freshly roasted coffee beans"></figure></div>
+    <div class="shot s3" data-parallax="0.06"><figure class="curtain" data-hero><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=75&auto=format&fit=crop" alt="Friends clinking lattes over a wooden table"></figure></div>
+    <div class="shot s4" data-parallax="-0.05"><figure class="curtain" data-hero><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=800&q=75&auto=format&fit=crop" alt="Bright café counter with an espresso machine and hanging bulbs"></figure></div>
+    <div class="shot s5" data-parallax="0.15"><figure class="curtain" data-hero><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&q=75&auto=format&fit=crop" alt="A cup of black coffee with crema"></figure></div>
+    <div>
+      <h1 id="hero-title" class="hero-title line-reveal" data-hero>
+        <span><span>Serious beans,</span></span>
+        <span><span class="tone-2">goofy people.</span></span>
+      </h1>
+      <p class="hero-sub fade" data-hero>Organic, small-batch coffee for people who take their cup seriously and nothing else.</p>
+      <div class="hero-cta fade" data-hero><a class="cta" href="#menu">See the menu</a></div>
+    </div>
+  </section>
+
+  <!-- Story: stacked quote lines, hanging quote -->
+  <section class="story wrap grid12" id="story" aria-label="Our story">
+    <span class="label fade" data-reveal>The story</span>
+    <!-- [REPLACE] your founder's real words -->
+    <blockquote class="quote" data-reveal>
+      <p>
+        <span class="hang">“We wanted coffee</span>
+        <span>this good to come</span>
+        <span>without the attitude.</span>
+        <span>So we kept the beans</span>
+        <span><em>organic</em>, and the mood light.”</span>
+      </p>
+      <footer class="label">— [REPLACE: Founder name], GoofyJin</footer>
+    </blockquote>
+    <div class="story-body fade" data-reveal>
+      <p>Bring your laptop, your best friend, or your worst opinions.</p>
+      <p>Chai bhi milti hai. Hum judge nahi karte.</p>
+    </div>
+  </section>
+
+  <!-- Sourcing as chapters -->
+  <section class="wrap grid12 chapter" id="sourcing" aria-labelledby="ch1">
+    <div class="copy fade" data-reveal>
+      <span class="n">i.</span>
+      <h2 id="ch1">Grown clean</h2>
+      <!-- [REPLACE] real sourcing details -->
+      <p>Certified organic beans from small farms. No synthetic pesticides, nothing in your cup you can't pronounce.</p>
+    </div>
+    <figure class="curtain" data-reveal data-parallax="-0.04"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=1200&q=80&auto=format&fit=crop" alt="Ground coffee, whole beans and a latte on a wooden board" loading="lazy"></figure>
+  </section>
+  <section class="wrap grid12 chapter flip" aria-labelledby="ch2">
+    <div class="copy fade" data-reveal>
+      <span class="n">ii.</span>
+      <h2 id="ch2">Roasted small</h2>
+      <p>Small batches, so the bag you drink from is days old, not months. Every shot is pulled to order.</p>
+    </div>
+    <figure class="curtain" data-reveal data-parallax="0.04"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1400&q=80&auto=format&fit=crop" alt="Three portafilters holding beans, grounds and a finished latte" loading="lazy"></figure>
+  </section>
+
+  <!-- Menu: two-column sections with dietary letters -->
+  <section class="menu wrap grid12" id="menu" aria-labelledby="menu-title">
+    <div class="menu-head">
+      <h2 id="menu-title" class="line-reveal" data-reveal><span><span>Menu</span></span></h2>
+      <span class="label">Prices in PKR · tax included</span>
+    </div>
+    <!-- [REPLACE] demo menu: items, notes and prices -->
+    <div class="menu-cols">
+      <div class="menu-sec fade" data-reveal>
+        <h3>Espresso bar</h3>
+        <ul>
+          <li><span class="name">Espresso<span class="tags">VG</span></span><span class="price">Rs 450</span><span class="desc">Double shot, chocolatey, no nonsense.</span></li>
+          <li><span class="name">Cortado</span><span class="price">Rs 550</span><span class="desc">Equal parts espresso and steamed milk.</span></li>
+          <li><span class="name">Flat White</span><span class="price">Rs 650</span><span class="desc">Velvety microfoam, stronger than it looks.</span></li>
+          <li><span class="name">Gur Latte</span><span class="price">Rs 850</span><span class="desc">Jaggery, cardamom, espresso. The one everyone orders.</span></li>
+        </ul>
+      </div>
+      <div class="menu-sec fade" data-reveal>
+        <h3>Cold &amp; slow</h3>
+        <ul>
+          <li><span class="name">Cold Brew<span class="tags">VG</span></span><span class="price">Rs 700</span><span class="desc">Steeped 18 hours. Smooth, never bitter.</span></li>
+          <li><span class="name">Elaichi Cold Brew</span><span class="price">Rs 800</span><span class="desc">With a green-cardamom cream float.</span></li>
+          <li><span class="name">Pour-over of the week<span class="tags">VG</span></span><span class="price">Rs 900</span><span class="desc">Single origin, brewed by hand. Ask what's on.</span></li>
+        </ul>
+      </div>
+      <div class="menu-sec fade" data-reveal>
+        <h3>Not coffee</h3>
+        <ul>
+          <li><span class="name">Kashmiri Chai<span class="tags">V</span></span><span class="price">Rs 550</span><span class="desc">Pink, salty-sweet, crushed pistachio on top.</span></li>
+          <li><span class="name">Ceremonial Matcha<span class="tags">V</span></span><span class="price">Rs 950</span><span class="desc">Whisked to order, oat or regular milk.</span></li>
+        </ul>
+      </div>
+      <div class="menu-sec fade" data-reveal>
+        <h3>Something to bite</h3>
+        <ul>
+          <li><span class="name">Banana Walnut Bread<span class="tags">V</span></span><span class="price">Rs 550</span><span class="desc">Baked every morning, served warm.</span></li>
+          <li><span class="name">Almond Croissant<span class="tags">V</span></span><span class="price">Rs 750</span><span class="desc">Twice-baked, flaky, frangipane inside.</span></li>
+          <li><span class="name">Chicken Pesto Panini</span><span class="price">Rs 1,250</span><span class="desc">Basil pesto, mozzarella, sun-dried tomato.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="menu-key">V vegetarian · VG vegan on request · Oat or almond milk +Rs 150</p>
+  </section>
+
+  <!-- Gallery: full-width divider -->
+  <div class="divider curtain" data-reveal role="img" aria-label="Two lattes beside green plants">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=2000&q=80&auto=format&fit=crop" alt="" loading="lazy" data-parallax="0.08">
+  </div>
+
+  <!-- Visit -->
+  <section class="visit wrap grid12" id="visit" aria-label="Visit">
+    <span class="label">Come by</span>
+    <dl class="fade" data-reveal>
+      <div><dt class="label">Find us</dt><dd>[REPLACE: Street, Area, City]</dd></div>
+      <div><dt class="label">Open</dt><dd>[REPLACE: Daily, 8am – 12am]</dd></div>
+      <div><dt class="label">Say hi</dt><dd><a class="u-link" href="#">[REPLACE: @goofyjin]</a></dd></div>
+    </dl>
+  </section>
+
+  <!-- CTA: giant link -->
+  <!-- [REPLACE] point at your Google Maps link -->
+  <a class="giant" href="#">
+    <span class="label">Get directions</span>
+    <span>Come in serious,</span>
+    <span class="tone-2">leave a little goofy <span class="arrow" aria-hidden="true">→</span></span>
+  </a>
+
+  <footer class="site-footer wrap">
+    <span class="brand-name">GoofyJin</span>
+    <span class="label">© 2026 GoofyJin · Organic coffee, Pakistan</span>
+  </footer>
+</main>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Theme toggle
+  var toggle = document.querySelector('.theme-toggle'), label = toggle.querySelector('.theme-label');
+  function current() { return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function sync() { var t = current(); label.textContent = t === 'dark' ? 'Light' : 'Dark'; toggle.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' theme'); }
+  toggle.addEventListener('click', function () { var n = current() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('gj-theme', n); } catch (e) {} sync(); });
+  sync();
+
+  // Overlay menu with image preview, focus trap, Esc
+  var overlay = document.getElementById('overlay'), openBtn = document.querySelector('.menu-open'), closeBtn = overlay.querySelector('.close');
+  var previews = overlay.querySelectorAll('.preview img');
+  function setMenu(open) {
+    overlay.classList.toggle('is-open', open); openBtn.setAttribute('aria-expanded', String(open));
+    (open ? closeBtn : openBtn).focus();
+  }
+  openBtn.addEventListener('click', function () { setMenu(true); });
+  closeBtn.addEventListener('click', function () { setMenu(false); });
+  overlay.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { setMenu(false); });
+    a.addEventListener('mouseenter', function () { previews.forEach(function (p, i) { p.classList.toggle('on', String(i) === a.dataset.preview); }); });
+  });
+  overlay.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setMenu(false);
+    if (e.key === 'Tab') {
+      var f = overlay.querySelectorAll('button, a'); var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  var header = document.querySelector('.site-header');
+  function onScroll() { header.classList.toggle('is-scrolled', scrollY > 40); }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Shared reveal observer
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+  // Wait for fonts (no layout jump), but never more than 1.2s.
+  Promise.race([document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(), new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
+    document.querySelectorAll('[data-hero]').forEach(function (el, i) { setTimeout(function () { el.classList.add('is-in'); }, reduce ? 0 : i * 90); });
+  });
+
+  if (reduce) return;
+  var lenis = window.Lenis ? new Lenis({ lerp: 0.08 }) : null;
+  if (lenis) document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { var id = a.getAttribute('href'); if (id.length < 2) return; var t = document.querySelector(id); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -30, duration: 1.6 }); } });
+  });
+  var layers = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  function parallax() {
+    var vh = innerHeight;
+    layers.forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+      el.style.transform = 'translate3d(0,' + ((r.top + r.height / 2 - vh / 2) * (parseFloat(el.dataset.parallax) || 0)).toFixed(1) + 'px,0)';
+    });
+  }
+  requestAnimationFrame(function raf(t) { if (lenis) lenis.raf(t); parallax(); requestAnimationFrame(raf); });
+})();
+</script>
+</body>
+</html>
