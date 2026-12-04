@@ -46,6 +46,8 @@ export interface DesignDNA {
     grid?: { id: string; name: string; description: string };
     rhythm?: { id: string; name: string; description: string };
     sections: Array<{ slot: string; pattern: SectionPattern; mustHave?: string[] }>;
+    /** sections the niche usually has that were left out because the brief gives them no content */
+    leftOut?: Array<{ slot: string; why: string }>;
   };
 }
 
@@ -300,6 +302,34 @@ export function audienceType(brief?: Brief): "b2b" | "consumer" | "unknown" {
 
 const B2B_PATTERN = /\b(?:teams?|enterprise|b2b|company logos?|logo quotes?|offices|sales|procurement|seats|organi[sz]ations|customer logos)\b/i;
 
+/**
+ * Sections that only exist when the business sells that thing. A café page is a location page with a menu;
+ * it gets a product grid and subscription tiles only when the brief says it sells beans or a subscription online.
+ * Keyed by niche id: slot -> the brief words that prove the offer exists.
+ */
+const OFFER_SECTIONS: Record<string, Record<string, { proof: RegExp; why: string }>> = {
+  "coffee-cafe": {
+    "product-grid": {
+      proof: /\b(?:online|e-?commerce|web ?shop|deliver(?:y|ies|s)?|ship(?:s|ping)?|roaster(?:y|ies)?|retail|bags? of|beans? (?:to|for) (?:buy|sale|take home)|sells?|selling|store|order (?:online|ahead))\b/,
+      why: "the brief doesn't say the café sells beans or orders online; add it back if it does",
+    },
+    pricing: {
+      proof: /\b(?:subscri\w*|club|membership|monthly|plans?)\b/,
+      why: "the brief has no subscription or club; add it back if there is one",
+    },
+  },
+};
+
+export function dropUnofferedSections(order: string[], nicheId: string | undefined, brief?: Brief): { order: string[]; leftOut: Array<{ slot: string; why: string }> } {
+  const rules = nicheId ? OFFER_SECTIONS[nicheId] : undefined;
+  if (!rules || !brief) return { order, leftOut: [] };
+  const text = [brief.product, brief.goal, brief.pageType, brief.content, brief.audience].filter(Boolean).join(" ").toLowerCase();
+  const leftOut = Object.entries(rules)
+    .filter(([slot, r]) => order.includes(slot) && !r.proof.test(text))
+    .map(([slot, r]) => ({ slot, why: r.why }));
+  return { order: order.filter((x) => !leftOut.some((l) => l.slot === x)), leftOut };
+}
+
 export function pickLayout(words: string[], niche: Niche | undefined, rand: () => number, slots?: string[], primary?: string[], brief?: Brief) {
   const lib = library().layout;
   const groups = vibeGroups(brief?.vibe);
@@ -318,6 +348,8 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
       order = [...order.slice(0, at), ...new Set(must), ...order.slice(at)];
     }
   }
+  const offer = slots ? { order, leftOut: [] } : dropUnofferedSections(order, niche?.id, brief);
+  order = offer.order;
 
   // Niche-specific patterns found by the niche researchers, slotted by name.
   const nicheExtras: Record<string, SectionPattern[]> = {};
@@ -385,7 +417,7 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
     ...x,
     mustHave: (niche?.sections.mustHave ?? []).filter((m) => sectionSlot(m) === x.slot || (x.slot === "nav" && /announcement|promo bar|search|bag|cart icon/i.test(m))),
   }));
-  return { grid, rhythm, sections: withMust };
+  return { grid, rhythm, sections: withMust, leftOut: offer.leftOut };
 }
 
 export function briefWords(brief: Brief, direction?: Direction, niche?: Niche): string[] {

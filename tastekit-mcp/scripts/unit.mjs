@@ -8,7 +8,10 @@ import { brandHexes, composeDNA, sectionSlot } from "../dist/lib/compose.js";
 import { detectNiche, library } from "../dist/lib/library.js";
 import { motionLevel, themeChoice } from "../dist/lib/brief-utils.js";
 import { recommend } from "../dist/lib/recommend.js";
-import { buildSpec } from "../dist/lib/spec.js";
+import { buildSpec, motionRecipeDoc } from "../dist/lib/spec.js";
+import { MOTION } from "../dist/data/motion.js";
+import { MOMENTS } from "../dist/data/moments.js";
+import { DIRECTIONS } from "../dist/data/directions.js";
 import { pickMoments } from "../dist/lib/motion-pick.js";
 import { detectCopyTells } from "../dist/lib/copy.js";
 import { readFileSync } from "node:fs";
@@ -526,6 +529,58 @@ t("copy: spec carries the copy plan with patterns for the niche", () => {
   assert.match(spec, /One joke per page/);
   const quiet = buildSpec(d, { ...b, vibe: "calm, minimal" }, composeDNA({ ...b, vibe: "calm, minimal" }, d));
   assert.match(quiet, /No jokes or cute asides/);
+});
+
+// --- Found while rebuilding GoofyJin from the phase-3 spec (2026-12-04) ---
+t("reveal: recipes that start fully clipped watch the parent, not the clipped element", () => {
+  // A fully clipped element (clip-path: inset(100%…)) never reports as intersecting, so the curtain never opened.
+  const fullClip = /inset\(\s*(?:100%\s+0|0%?\s+0%?\s+100%)/;
+  const recipes = [...MOTION.map((r) => ({ id: r.id, css: r.css, js: r.js })), ...library().motion.patterns.map((p) => ({ id: p.id, css: p.css, js: p.js }))];
+  const clipped = recipes.filter((r) => r.css && fullClip.test(r.css) && /IntersectionObserver/.test(r.js ?? ""));
+  assert.ok(clipped.length >= 2, "curtain + clip-wipe are covered");
+  for (const r of clipped) assert.match(r.js, /parentElement/, `${r.id} observes the clipped element itself`);
+});
+t("rail: snap scrollers pad the snap point to the gutter", () => {
+  const rail = MOMENTS.find((m) => m.id === "horizontal-rail");
+  assert.match(rail.css, /scroll-snap-type: x mandatory;[^}]*scroll-padding-inline/);
+  for (const p of library().motion.patterns.filter((x) => /scroll-snap-type:\s*x mandatory/.test(x.css ?? "") && /padding:\s*0 6vw/.test(x.css)))
+    assert.match(p.css, /scroll-padding-inline/, `${p.id} snaps items to the screen edge`);
+});
+t("imagery: index tiles are counted apart from the editorial budget", () => {
+  const d = getDirection("quiet-luxury");
+  const b = { product: "Beanery — coffee roastery selling beans online", vibe: "premium, earthy, cinematic", motion: "cinematic" };
+  const spec = buildSpec(d, b, composeDNA(b, d));
+  const m = spec.match(/## Imagery — (\d+) images \(budget (\d+)–(\d+)\)( \+ (\d+) index tiles?)?/);
+  assert.ok(m, "imagery heading");
+  assert.ok(+m[1] <= +m[3], `editorial count ${m[1]} is over its own budget ${m[3]}`);
+  if (/\| product-grid \|/.test(spec)) assert.ok(m[5], "tiles are named in the heading");
+});
+t("layout: a café gets shop and subscription sections only when the brief sells them", () => {
+  const d = getDirection("quiet-luxury");
+  const cafe = { product: "GoofyJin — organic coffee shop in Pakistan (small-batch beans, slow pours, playful menu)", vibe: "premium, earthy, cinematic", content: "Menu: Espresso Rs 450, Flat White Rs 650" };
+  const slots = (b) => composeDNA(b, d).layout.sections.map((s) => s.slot);
+  assert.ok(!slots(cafe).includes("product-grid") && !slots(cafe).includes("pricing"), slots(cafe).join(","));
+  assert.match(buildSpec(d, cafe, composeDNA(cafe, d)), /Left out: \*\*product-grid\*\*/);
+  const shop = { ...cafe, goal: "sell beans online and grow the monthly subscription" };
+  assert.ok(slots(shop).includes("product-grid") && slots(shop).includes("pricing"), slots(shop).join(","));
+  // Other niches keep their sections untouched.
+  const saas = { product: "Ledgerly — accounting SaaS for small businesses", vibe: "precise, calm" };
+  assert.deepEqual(composeDNA(saas, getDirection("swiss-editorial")).layout.leftOut ?? [], []);
+});
+t("spec: recipe code is fetched on demand so the spec fits the MCP output limit", () => {
+  // One café spec was 65.8k chars and broke the 25k-token tool limit (~2.6 chars/token for this mix).
+  let max = 0, at = "";
+  for (const d of DIRECTIONS) for (const product of ["GoofyJin — organic coffee shop", "Noor Studio — architecture studio", "Ledgerly — B2B accounting SaaS"]) {
+    const b = { product, vibe: "premium, bold, cinematic", motion: "cinematic", theme: "both" };
+    const s = buildSpec(d, b, composeDNA(b, d));
+    if (s.length > max) { max = s.length; at = `${d.id} / ${product}`; }
+    const fetch = s.match(/call `get_motion_recipes` with `ids: \[([^\]]*)\]`/);
+    if (/Use exactly these patterns \([1-9]/.test(s)) {
+      assert.ok(fetch, `${d.id}: no fetch line`);
+      for (const id of [...fetch[1].matchAll(/"([^"]+)"/g)].map((x) => x[1])) assert.doesNotMatch(motionRecipeDoc(id), /Unknown recipe/, `${id} can't be fetched`);
+    }
+  }
+  assert.ok(max < 56000, `largest spec ${max} chars (${at})`);
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);

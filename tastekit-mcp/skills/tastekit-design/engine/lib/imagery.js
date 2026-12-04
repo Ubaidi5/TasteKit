@@ -192,8 +192,12 @@ export const SOURCING = [
     "Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.",
 ];
 export function imageryBlock(im, sourcesNote = "") {
-    const total = im.shots.reduce((n, s) => n + s.count, 0);
-    return `## Imagery — ${total} images (budget ${im.budget.min}–${im.budget.max})
+    // Index tiles (one per real product/project) sit outside the editorial budget, so they are counted apart:
+    // a single total ("15 images, budget 6–9") reads as a plan that breaks its own budget.
+    const editorial = im.shots.filter((s) => !TILE_SLOTS.has(s.slot)).reduce((n, s) => n + s.count, 0);
+    const tiles = im.shots.filter((s) => TILE_SLOTS.has(s.slot)).reduce((n, s) => n + s.count, 0);
+    const tileNote = tiles ? ` + ${tiles} index tile${tiles === 1 ? "" : "s"} (one per real item, outside the budget)` : "";
+    return `## Imagery — ${editorial} images (budget ${im.budget.min}–${im.budget.max})${tileNote}
 ${im.budget.why}. More is not better: an image in every card is the AI-template look.
 
 | Section | Images | What the photo shows | Search query | Aspect |

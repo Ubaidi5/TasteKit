@@ -327,6 +327,23 @@ export function patternBlock(p: MotionPattern): string {
   ].filter(Boolean).join("\n");
 }
 
+/**
+ * A recipe without its code: the spec names it and its limits, and the code comes from get_motion_recipes.
+ * Full code for every recipe pushed get_design_spec past the MCP output limit (65k chars for one café page).
+ */
+export function patternSummary(p: MotionPattern): string {
+  const params = Object.entries(p.params ?? {}).filter(([, v]) => v !== "" && v != null).map(([k, v]) => `${k} ${typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ");
+  return [
+    `- **${p.name}** (\`${p.id}\`, ${p.level}${p.library !== "none" ? `, ${p.library}` : ""})${params ? ` · measured: ${params}` : ""}`,
+    p.reducedMotion ? `  Reduced motion: ${p.reducedMotion}` : "",
+    p.avoidWhen ? `  Don't use for: ${p.avoidWhen}` : "",
+  ].filter(Boolean).join("\n");
+}
+
+function fetchLine(ids: string[]): string {
+  return `**Get the code before you build:** call \`get_motion_recipes\` with \`ids: [${ids.map((i) => `"${i}"`).join(", ")}]\` (engine: \`recipes ${ids.join(" ")}\`). Use it as-is; tune only the knobs it names.`;
+}
+
 function motionBlock(m: NonNullable<DesignDNA["motion"]>, level: string, directionRecipes: MotionRecipe[] = []): string {
   const M = library().motion;
   const meas = M.measured as { durations?: { by_trigger?: Record<string, { median: number; p25: number; p75: number }> } };
@@ -346,15 +363,16 @@ Each one owns exactly the section named. Everything else on the page stays calm 
 ${m.moments.map((x) => momentBlock(x.moment, { slot: x.slot, patternName: x.pattern?.name, asked: x.asked })).join("\n\n")}
 
 ` : ""}Use exactly these patterns (${m.patterns.length}):
-${m.patterns.map(patternBlock).join("\n\n")}
+${m.patterns.map(patternSummary).join("\n")}
 ${(() => {
   // The direction's own signature (e.g. a terminal typewriter for dev tools), if it isn't a generic reveal.
   // A WebGL signature already owns the hero; don't stack the direction's cinematic hero on top.
   const sig = directionRecipes.find((r) => !(m.webgl && r.level === "cinematic") && !/fade-up|stagger|underline|smooth-scroll/.test(r.id) && !m.patterns.some((p) => p.id === r.id));
   return sig ? `\n#### Direction signature: ${sig.name} (\`${sig.id}\`, ${sig.level})\n${sig.use}\n${sig.html ? "\`\`\`html\n" + sig.html + "\n\`\`\`\n" : ""}\`\`\`css\n${sig.css}\n\`\`\`${sig.js ? "\n\`\`\`js\n" + sig.js + "\n\`\`\`" : ""}` : "";
 })()}
-${m.webgl ? `\n### ${level === "cinematic" ? "WebGL signature — build it in the hero (or one full-bleed band)" : "Optional WebGL signature — use once, in the hero or one band"}\n${patternBlock(m.webgl)}${M.webglRules.length ? `\nWebGL rules:\n${M.webglRules.slice(0, 6).map((r) => `- ${r}`).join("\n")}` : ""}` : ""}
+${m.webgl ? `\n### ${level === "cinematic" ? "WebGL signature — build it in the hero (or one full-bleed band)" : "Optional WebGL signature — use once, in the hero or one band"}\n${patternSummary(m.webgl)}${m.webgl.fallback ? `\n  Fallback: ${m.webgl.fallback}` : ""}${M.webglRules.length ? `\nWebGL rules:\n${M.webglRules.slice(0, 6).map((r) => `- ${r}`).join("\n")}` : ""}` : ""}
 
+${m.patterns.length || m.webgl ? fetchLine([...m.patterns.map((p) => p.id), ...(m.webgl ? [m.webgl.id] : [])]) + "\n" : ""}
 Motion never-do (habits that read as AI-generated):
 ${M.aiSlop.slice(0, 8).map((x) => `- ${x}`).join("\n")}`;
 }
@@ -400,7 +418,7 @@ ${L.grid ? `- Grid: **${L.grid.name}** — ${L.grid.description}` : ""}
 ${L.rhythm ? `- Rhythm: **${L.rhythm.name}** — ${L.rhythm.description}` : ""}
 
 ${secs}
-
+${L.leftOut?.length ? `\nLeft out: ${L.leftOut.map((l) => `**${l.slot}** (${l.why})`).join("; ")}.\n` : ""}
 Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3-column pricing). Leave out sections the brand has no real content for.
 **Anti-template:** ${structure.antiTemplate}`;
 }
