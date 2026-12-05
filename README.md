@@ -1,37 +1,190 @@
 # TasteKit
 
-TasteKit helps AI build UI that does not look AI-generated. It ships as an **MCP server** and a set of **Claude skills** that share one design library built from research on real, professionally designed sites.
+**Make AI build UI that does not look AI-generated.**
 
-## What's here
+[![npm](https://img.shields.io/npm/v/tastekit-mcp?label=npm)](https://www.npmjs.com/package/tastekit-mcp) ![status: beta](https://img.shields.io/badge/status-beta-orange) [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-| Folder | What it is |
+Ask any AI tool for a website and you get the same page: a purple gradient, the Inter font, and three cards with icons in circles. TasteKit fixes that. It is a free, open source MCP server (plus a set of Claude skills) that gives your AI a design process and a researched design library to build from.
+
+> **TasteKit is in beta.** Phases 1 and 2 are complete, which covers about 60% of the goal. See the [roadmap](#roadmap).
+
+## What it does
+
+When you ask your AI tool for a page, TasteKit changes how it works:
+
+1. **Interview.** Before writing code, the AI asks what you are building, who it is for, how it should feel, your references, how much motion you want, and what real content you have.
+2. **Direction.** It suggests 2–3 of 14 design directions, plus a contrasting wildcard, and you pick one.
+3. **Design DNA.** It composes a design for your brand: fonts, a contrast-checked colour palette, a type scale, and one non-generic layout pattern per section. The same brand always gets the same design; two coffee shops get different ones.
+4. **Build from a spec.** It builds from a full spec with font links, colour tokens, wireframes, copy guidance and tested animation recipes.
+5. **Lint.** Before showing you anything, it checks its own code for AI-default patterns and fixes them.
+
+Everything comes from research on real, professionally designed sites:
+
+| | |
 |---|---|
-| `tastekit-mcp/` | MCP server + CLI (TypeScript). `src/` engine, `library/` generated design data, `skills/` generated Claude skills, `scripts/` import/build/tests |
-| `research/` | Raw research the library is built from |
-| `research/niches/` | 26 niche playbooks (expectations, must-have sections, clichés, references) |
-| `research/typography/` | 279 verified free fonts, pairings, type rules |
-| `research/layout/` | 196 section/layout patterns |
-| `research/webflow/` | 30 Webflow templates measured from live CSS → type, label, emphasis and colour systems |
-| `research/design-md/` | Study set from 82 DESIGN.md analyses of real sites (MIT, VoltAgent/awesome-design-md): type curves, component sizes, radius, elevation, breakpoints. Calibration data, never cloned |
-| `research/motion/` | Motion patterns from award sites, 631 measured Webflow interactions, 16 tested WebGL recipes, motion tool catalog |
-| `goofyjin/`, `ringsix/`, `kaarvan/`, `bachat/`, `khaka/`, `safar/` | Example pages built with TasteKit (coffee, boxing gym, khaddar store, fintech, architecture studio, travel) |
+| 26 | niche playbooks (restaurants, SaaS, clinics, fashion, portfolios…) |
+| 279 | free fonts with pairings and type rules |
+| 196 | section and layout patterns |
+| 14 | design directions |
+| 82 | DESIGN.md studies used to calibrate sizes, radius, spacing and breakpoints |
+| 631 | measured Webflow interactions behind the motion recipes |
 
-## How it works
+## Installation
 
-Each brand gets a seeded **design DNA**: fonts + a measured type system, colour palette + colour system, one section pattern per slot, and a motion system with tested recipes (optionally WebGL). The same brand always gets the same DNA; `variant` re-rolls. `audit_ui` checks the result for AI-slop patterns.
+TasteKit runs locally through `npx`. You need [Node.js 18 or newer](https://nodejs.org). No account or API key.
 
-## Build & test
+Every tool below runs the same command: `npx -y tastekit-mcp`.
+
+### Claude Code
+
+```bash
+claude mcp add tastekit -- npx -y tastekit-mcp
+```
+
+### Claude Desktop
+
+Open **Settings → Developer → Edit Config** and add:
+
+```json
+{
+  "mcpServers": {
+    "tastekit": { "command": "npx", "args": ["-y", "tastekit-mcp"] }
+  }
+}
+```
+
+Restart Claude Desktop.
+
+### Cursor
+
+Add this to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
+
+```json
+{
+  "mcpServers": {
+    "tastekit": { "command": "npx", "args": ["-y", "tastekit-mcp"] }
+  }
+}
+```
+
+### Google Antigravity
+
+1. In the agent side panel, click **…** → **MCP Servers** → **Manage MCP Servers** → **View raw config**.
+2. Add TasteKit to `mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "tastekit": { "command": "npx", "args": ["-y", "tastekit-mcp"] }
+  }
+}
+```
+
+3. Save, then click **Refresh** under Installed MCP Servers. In the Antigravity CLI, run `/mcp` to check it is listed.
+
+The global file is `~/.gemini/config/mcp_config.json`; a workspace can have its own at `.agents/mcp_config.json`. See [Antigravity's MCP docs](https://antigravity.google/docs/mcp).
+
+### VS Code (GitHub Copilot agent mode)
+
+```bash
+code --add-mcp "{\"name\":\"tastekit\",\"command\":\"npx\",\"args\":[\"-y\",\"tastekit-mcp\"]}"
+```
+
+Or add it to `.vscode/mcp.json` by hand. Note that VS Code uses `servers`, not `mcpServers`:
+
+```json
+{
+  "servers": {
+    "tastekit": { "type": "stdio", "command": "npx", "args": ["-y", "tastekit-mcp"] }
+  }
+}
+```
+
+### Windsurf
+
+Open Cascade's **MCP** menu → **Open MCP config** (or Windsurf Settings → MCP), add the same `mcpServers` block as Cursor, then press refresh.
+
+### OpenAI Codex
+
+```bash
+codex mcp add tastekit -- npx -y tastekit-mcp
+```
+
+This writes to `~/.codex/config.toml`, which the Codex CLI, IDE extension and app share.
+
+### Gemini CLI
+
+Add the same `mcpServers` block as Cursor to `~/.gemini/settings.json` (all projects) or `.gemini/settings.json` (one project). Run `/mcp` in Gemini CLI to check it is listed.
+
+### Claude skills (no MCP server)
+
+The same library ships as nine Claude skills with a bundled engine, so they work without the MCP server:
+
+```bash
+git clone https://github.com/Ubaidi5/TasteKit
+cp -r TasteKit/tastekit-mcp/skills/* ~/.claude/skills/
+```
+
+### If it does not start on Windows
+
+Some clients cannot run `npx` directly on Windows. Use `cmd` to run it:
+
+```json
+{ "command": "cmd", "args": ["/c", "npx", "-y", "tastekit-mcp"] }
+```
+
+## Use it
+
+Ask for UI as you normally would:
+
+> Build me a landing page for my bakery in Lahore.
+
+The AI calls TasteKit on its own. To make sure it does, say **"use TasteKit"**. Answer its interview questions with real details; the more it knows about your brand, the less generic the result.
+
+You can also use the CLI without any AI tool:
+
+```bash
+npx -p tastekit-mcp tastekit typography --product "organic coffee shop" --vibe "warm playful"
+npx -p tastekit-mcp tastekit audit index.html
+```
+
+All tools, directions and CLI commands are listed in [tastekit-mcp/README.md](tastekit-mcp/README.md).
+
+## Examples
+
+Pages built with TasteKit, in this repo. Open any `index.html` in a browser.
+
+| Folder | Brand |
+|---|---|
+| `bachat/` | Halal round-up savings app |
+| `kaarvan/` | Handwoven khaddar store |
+| `khaka/` | Architecture and interiors studio |
+| `dera71/` | Nihari and biryani restaurant |
+| `muskaan/` | Dental clinic |
+| `jugaadlab/` | Robotics and coding classes for kids |
+| `designer-portfolio/` | Product designer portfolio |
+| `goofyjin/`, `ringsix/`, `safar/` | Coffee, boxing gym, travel |
+
+## Roadmap
+
+TasteKit is in **beta**.
+
+- [x] **Phase 1: design foundations.** Niche playbooks, typography, colour and layout systems measured from real templates, copy and imagery guidance, optional visual styles, and component sizes calibrated from 82 DESIGN.md studies.
+- [x] **Phase 2: motion.** Patterns from award-winning sites, 631 measured Webflow interactions and tested WebGL recipes.
+- [ ] **What's next (the remaining ~40%).** More niches and per-niche page templates, a hosted remote endpoint, a screenshot-based visual audit, and community-contributed directions.
+
+## Contributing
 
 ```bash
 cd tastekit-mcp
 npm install
 node scripts/import-research.mjs   # research/ → library/
-npm run build                      # tsc + regenerate skills/
-npm test                           # unit regression groups + MCP e2e (stdio + http)
+npm run build                      # compile + regenerate skills/
+npm test                           # unit tests + MCP end-to-end (stdio and HTTP)
 ```
 
-CLI: `node dist/cli.js` (spec, typography, palette, layout, recipes, audit …). Preview examples with any static server from the repo root, e.g. `python3 -m http.server 4174`.
+The raw research lives in `research/` and the generated design data in `tastekit-mcp/library/`. Issues and pull requests are welcome, especially new niches and directions.
 
-## Roadmap
+## License
 
-About 40% of the "make every UI unique" goal is covered so far: phase 1 (niches, typography, colour and layout systems from measured templates) and phase 2 (motion and WebGL). The remaining ~60% is still to come.
+MIT. Built by [KarachiSol](https://karachisol.com).
