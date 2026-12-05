@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jugaad Lab · Weekend robotics and coding for ages 9 to 15, Islamabad</title>
+<meta name="description" content="Jugaad Lab in F-7, Islamabad. Saturday robotics, coding and 3D printing classes for ages 9 to 15, eight children per class. The first class is free.">
+<!-- TasteKit design DNA: Handmade Collage × Kids · Dela Gothic One + Karla + Space Mono · Terracotta & leaf -->
+<!-- Demo brand: names, prices, phone and address are placeholders. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ok')</script>
+<style>
+:root {
+  --primary: #B95C3A; --secondary: #3F8D54; --neutral-tint: #A27651;
+  --primary-100: #FFE9E2; --primary-200: #FFD3C3; --primary-300: #F8B59D; --primary-500: #D0714F; --primary-600: #B95C3A; --primary-700: #903F20; --primary-800: #712D13; --primary-900: #531C06;
+  --secondary-100: #E3F4E6; --secondary-200: #C8E8CD; --secondary-300: #A4D6AD; --secondary-600: #3F8D54; --secondary-700: #236B39; --secondary-800: #155229;
+  --neutral-50: #FFF9F4; --neutral-100: #FBF0E8; --neutral-200: #E7DAD0; --neutral-300: #D3C4B9; --neutral-600: #6B5A4D; --neutral-700: #514135; --neutral-800: #36281D; --neutral-900: #1F150D; --neutral-950: #110904;
+  --bg: var(--neutral-100); --surface: var(--neutral-50); --text: var(--neutral-900); --muted: var(--neutral-600); --border: var(--neutral-200);
+  --accent: var(--primary-600); --cta: var(--secondary-700);
+  --font-display: "Dela Gothic One", system-ui, sans-serif; --font-body: "Karla", system-ui, sans-serif; --font-mono: "Space Mono", ui-monospace, monospace;
+  --radius: 6px; --radius-pill: 999px; --control-sm: 36px; --control-md: 44px; --control-lg: 48px;
+  --space-section: 96px; --space-section-sm: 56px; --gutter: 6vw;
+  --ease: cubic-bezier(0.34, 1.56, 0.64, 1); --paper: 2px 3px 0 rgba(0, 0, 0, .12);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+h1 { font-family: var(--font-display); font-size: clamp(3.5rem, 10vw, 9rem); font-weight: 400; line-height: .95; letter-spacing: .01em; text-transform: uppercase; }
+h2 { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 6rem); font-weight: 400; line-height: 1; letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.15; text-transform: uppercase; }
+@media (max-width: 767px) { h1 { line-height: 1.05; } h2 { line-height: 1.15; } .hero h1 { font-size: 9vw; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--secondary-700); outline-offset: 3px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 200; padding: 10px 16px; background: var(--surface); }
+.skip:focus { top: 12px; }
+.wrap { padding-inline: var(--gutter); }
+.lbl { font-size: 16px; color: var(--muted); }
+.on-color .lbl { color: var(--primary-100); }
+.mono { font-family: var(--font-mono); }
+
+/* Buttons look like paper labels; primary is the one green thing */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: var(--control-lg); padding: 0 24px; border: 0; border-radius: var(--radius); background: var(--cta); color: #fff; font: 700 17px/1 var(--font-body); text-decoration: none; cursor: pointer; box-shadow: var(--paper); transform: rotate(-1deg); transition: transform .4s var(--ease), background-color .3s; }
+.btn:hover { transform: rotate(1deg) scale(1.03); background: var(--secondary-800); }
+.btn:active { transform: scale(.97); }
+.lud { position: relative; text-decoration: none; }
+.lud::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.1em; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform .4s cubic-bezier(.65, 0, .35, 1); }
+.lud:hover::after, .lud:focus-visible::after { transform: scaleX(1); transform-origin: 0 50%; }
+
+.sticker { display: inline-block; padding: 6px 14px; border-radius: var(--radius-pill); background: var(--secondary-200); color: var(--secondary-800); font: 700 14px/1.3 var(--font-mono); text-transform: uppercase; box-shadow: var(--paper); transform: rotate(-3deg); transition: transform .4s var(--ease); }
+.sticker:hover { transform: rotate(4deg) scale(1.06); }
+
+/* Tape + paper */
+.taped { position: relative; background: var(--surface); padding: 12px 12px 16px; box-shadow: var(--paper); }
+.taped::before { content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; transform: translateX(-50%) rotate(-4deg); background: color-mix(in oklch, var(--secondary-200) 80%, transparent); box-shadow: 0 1px 0 rgba(0, 0, 0, .06); z-index: 2; }
+.ph { position: relative; margin: 0; overflow: hidden; background: var(--neutral-200); border-radius: var(--radius); }
+.ph > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph.is-empty { display: grid; place-items: end start; padding: 12px; min-height: 120px; background: var(--primary-100); color: var(--primary-800); font: 500 .75rem/1.3 var(--font-mono); }
+.ph.is-empty::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, color-mix(in oklch, var(--primary-600) 30%, transparent) 0 20px, transparent 20px 40px); }
+.ph.is-empty::after { content: attr(data-replace); position: relative; z-index: 1; }
+
+/* Hand-drawn scribble under a whole phrase */
+.scribble { position: relative; display: inline-block; }
+.scribble svg { position: absolute; left: -2%; bottom: -.35em; width: 104%; height: .5em; overflow: visible; }
+.scribble path { fill: none; stroke: var(--secondary-300); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s .5s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .scribble path { animation: none; stroke-dashoffset: 0; } }
+
+/* ---------- Nav: icon + label tabs ---------- */
+.nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 80px; padding-inline: var(--gutter); background: var(--bg); border-bottom: 2px dashed var(--neutral-300); }
+.brand { font-family: var(--font-display); font-size: 1.25rem; text-transform: uppercase; text-decoration: none; line-height: 1; }
+.brand small { display: block; font: 400 12px/1.4 var(--font-mono); text-transform: none; color: var(--muted); margin-top: 4px; }
+.tabs { display: flex; gap: 4px; list-style: none; padding: 0; }
+.tabs a { display: grid; justify-items: center; gap: 4px; min-width: 72px; padding: 8px 6px; text-decoration: none; border-radius: var(--radius); }
+.tabs svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease); }
+.tabs .t-label { font: 400 12px/1 var(--font-mono); text-transform: uppercase; white-space: nowrap; }
+.tabs a:hover svg { transform: rotate(-8deg) scale(1.1); }
+.tabs a[aria-current="true"] { color: var(--primary-700); }
+.tabs a[aria-current="true"] svg { transform: rotate(-8deg) scale(1.15); }
+@media (max-width: 899px) {
+  .nav { height: 56px; }
+  .brand small { display: none; }
+  .tabs a { min-width: 44px; min-height: 44px; padding: 6px; align-content: center; }
+  .tabs svg { width: 24px; height: 24px; }
+  .tabs .t-label { display: none; }
+  .tabs a[aria-current="true"] .t-label { display: block; }
+}
+@media (max-width: 479px) { .brand { font-size: 1rem; } .tabs { gap: 0; } }
+
+/* ---------- Hero: the kit is the hero ---------- */
+.hero { position: relative; background: var(--primary-600); color: #fff; padding: 0 var(--gutter) var(--space-section); overflow: hidden; }
+.awning { height: clamp(48px, 7vw, 88px); margin-inline: calc(var(--gutter) * -1);
+  background: repeating-linear-gradient(90deg, var(--primary-800) 0 40px, var(--secondary-100) 40px 80px);
+  -webkit-mask: radial-gradient(circle at 20px 0, #000 20px, transparent 20.5px) 0 100% / 40px 20px repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - 20px) no-repeat;
+          mask: radial-gradient(circle at 20px 0, #000 20px, transparent 20.5px) 0 100% / 40px 20px repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - 20px) no-repeat; }
+.hero-head { margin-top: 40px; display: grid; gap: 8px; }
+.hero h1 .l { display: block; }
+.hero h1 .r { text-align: right; }
+.motion-ok .cc-ready .ch { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.motion-ok .cc-ready .ch > span { display: inline-block; animation: char-in .7s cubic-bezier(.215, .61, .355, 1) both; animation-delay: calc(var(--i) * 22ms + 60ms); }
+@keyframes char-in { from { transform: translateY(110%) rotate(8deg); } }
+.kit-row { display: grid; grid-template-columns: 1fr minmax(0, 560px) 1fr; align-items: center; gap: 32px; margin-top: 40px; }
+.kit-photo { transform: rotate(-2deg); }
+.kit-photo .ph { aspect-ratio: 4 / 3; }
+.kit-photo figcaption { margin-top: 10px; font: 400 13px/1.4 var(--font-mono); color: var(--muted); }
+.kit-meta { font: 400 14px/1.6 var(--font-mono); }
+.kit-meta b { display: block; font-size: 18px; }
+.kit-meta.right { text-align: right; }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; margin-top: 48px; text-align: center; }
+.hero-cta p { font-size: 16px; color: var(--primary-100); }
+.arrow-doodle { width: 90px; height: 50px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 899px) {
+  .kit-row { grid-template-columns: 1fr 1fr; }
+  .kit-photo { grid-column: 1 / -1; grid-row: 1; }
+  .kit-meta.right { text-align: right; }
+  .arrow-doodle { display: none; }
+}
+
+/* Marquee */
+.mq { overflow: clip; white-space: nowrap; background: var(--neutral-900); color: var(--primary-200); padding-block: 14px; }
+.mq-track { display: inline-flex; animation: mq 30s linear infinite; }
+.mq-track span { font: 400 clamp(1.25rem, 2.6vw, 2rem)/1.2 var(--font-display); text-transform: uppercase; }
+.mq:hover .mq-track, .mq:focus-within .mq-track { animation-play-state: paused; }
+@keyframes mq { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } .mq { white-space: normal; } }
+
+/* ---------- Batches rail ---------- */
+.rail-sec { background: var(--bg); }
+.rail { --rail-gap: clamp(20px, 3vw, 48px); position: relative; }
+.rail-pin { padding-block: clamp(56px, 8vh, 96px); }
+.rail-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; padding: 0 var(--gutter) 2.5rem; }
+.rail-head h2 { margin-top: 8px; }
+.rail-count { font: 700 1.25rem/1 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rail-track { display: flex; align-items: flex-start; gap: var(--rail-gap); margin: 0; padding: 20px var(--gutter) 16px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; }
+.rail-track::-webkit-scrollbar { display: none; }
+.rail-item { flex: 0 0 min(80vw, 400px); scroll-snap-align: start; }
+.rail.is-pinned .rail-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding-top: 96px; }
+.rail.is-pinned .rail-track { overflow: visible; scroll-snap-type: none; width: max-content; will-change: transform; }
+.polaroid { transform: rotate(var(--r, -1.5deg)); }
+.polaroid .ph { aspect-ratio: 4 / 5; border-radius: 2px; }
+.polaroid .ph img { transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+.polaroid:hover .ph img { transform: scale(1.05); }
+.pol-body { padding: 14px 6px 4px; display: grid; gap: 6px; }
+.pol-age { font: 700 13px/1 var(--font-mono); text-transform: uppercase; color: var(--primary-700); }
+.pol-body p { font-size: 16px; color: var(--neutral-700); }
+.pol-when { font: 400 13px/1.4 var(--font-mono); color: var(--muted); }
+.rail-item:nth-child(2) { --r: 1.5deg; margin-top: 24px; } .rail-item:nth-child(3) { --r: -.5deg; } .rail-item:nth-child(4) { --r: 2deg; margin-top: 16px; }
+
+/* ---------- Saturday: asymmetric bento ---------- */
+.bento-sec { background: var(--primary-700); color: #fff; padding: var(--space-section) var(--gutter); }
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 160px; gap: 12px; margin-top: 40px; }
+.tile { border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; box-shadow: var(--paper); }
+.tile p { font-size: 16px; }
+.t-big { grid-column: span 2; grid-row: span 2; background: var(--surface); color: var(--text); }
+.t-big ol { list-style: none; padding: 0; display: grid; gap: 0; margin-top: 4px; }
+.t-big li { display: grid; grid-template-columns: 64px 1fr; padding: 9px 0; border-top: 2px dashed var(--neutral-200); }
+.t-big li .mono { font-size: 14px; color: var(--primary-700); }
+.t-s1 { background: var(--primary-200); color: var(--primary-900); transform: rotate(1deg); }
+.t-s2 { background: var(--neutral-900); color: var(--neutral-100); }
+.t-wide { grid-column: span 2; background: var(--secondary-100); color: var(--secondary-800); }
+.t-tall { grid-column: span 2; grid-row: span 1; background: var(--primary-600); border: 2px dashed var(--primary-200); }
+.big-n { font: 400 clamp(2.5rem, 4vw, 3.5rem)/1 var(--font-display); }
+@media (max-width: 899px) { .bento { grid-template-columns: 1fr 1fr; } .t-big { grid-row: span 3; } }
+@media (max-width: 599px) { .bento { grid-template-columns: 1fr; grid-auto-rows: auto; } .t-big, .t-wide, .t-tall { grid-column: auto; grid-row: auto; } .tile { min-height: 160px; } .bento-sec { padding-block: var(--space-section-sm); } }
+
+/* ---------- Proof: one statistic + three points ---------- */
+.proof { background: var(--bg); padding: var(--space-section) var(--gutter); display: grid; grid-template-columns: 6fr 6fr; gap: 40px 6vw; align-items: center; }
+.stat { font: 400 clamp(6rem, 16vw, 14rem)/.9 var(--font-display); color: var(--primary-600); }
+.stat-cap { margin-top: 16px; font-size: 1.25rem; font-weight: 600; max-width: 26ch; }
+.points { list-style: none; padding: 0; display: grid; gap: 20px; }
+.points li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
+.points svg { width: 32px; height: 32px; fill: none; stroke: var(--secondary-700); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.points b { display: block; font-size: 18px; }
+.points p { color: var(--neutral-700); }
+@media (max-width: 899px) { .proof { grid-template-columns: 1fr; padding-block: var(--space-section-sm); } }
+
+/* ---------- Term kit ---------- */
+.kit { background: var(--primary-600); color: #fff; padding: var(--space-section) var(--gutter); }
+.kit-grid { display: grid; grid-template-columns: 55fr 45fr; gap: 48px 5vw; margin-top: 40px; align-items: start; }
+.box { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.box li { background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 16px; box-shadow: var(--paper); display: grid; grid-template-columns: 48px 1fr; gap: 4px 14px; transform: rotate(var(--r, 0deg)); }
+.box li:nth-child(3n+1) { --r: -1deg; } .box li:nth-child(3n+2) { --r: .8deg; }
+.box .n { grid-row: 1 / 3; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-200); font: 700 14px/1 var(--font-mono); color: var(--primary-900); }
+.box b { font-weight: 700; }
+.box span { font-size: 15px; color: var(--neutral-700); }
+.buy { position: sticky; top: 104px; background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 28px; box-shadow: var(--paper); display: grid; gap: 18px; }
+.ages { display: flex; flex-wrap: wrap; gap: 8px; }
+.ages button { min-height: 44px; padding: 0 16px; border: 2px solid var(--neutral-900); border-radius: var(--radius-pill); background: transparent; font: 700 15px/1 var(--font-body); color: var(--text); cursor: pointer; }
+.ages button[aria-pressed="true"] { background: var(--neutral-900); color: var(--neutral-100); }
+.skills { list-style: none; padding: 0; display: grid; gap: 8px; }
+.skills li { display: flex; gap: 10px; align-items: baseline; }
+.skills li::before { content: "✓"; font-weight: 700; color: var(--secondary-700); }
+.price { font: 400 2.25rem/1 var(--font-display); }
+.price small { font: 400 14px/1 var(--font-mono); color: var(--muted); margin-left: 6px; }
+.advisor { margin-top: 32px; max-width: 56ch; font-size: 1.125rem; }
+.advisor footer { margin-top: 8px; font: 400 14px/1.4 var(--font-mono); color: var(--primary-100); }
+@media (max-width: 899px) { .kit-grid { grid-template-columns: 1fr; } .buy { position: static; } .kit { padding-block: var(--space-section-sm); } }
+@media (max-width: 499px) { .box { grid-template-columns: 1fr; } }
+
+/* ---------- Parents ---------- */
+.parents { background: var(--bg); padding: var(--space-section) var(--gutter); }
+.quotes { list-style: none; padding: 0; max-width: 640px; margin-top: 48px; display: grid; gap: 48px; }
+.who { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; font-size: 13px; color: var(--muted); }
+.who b { display: block; color: var(--text); font-size: 15px; }
+.face { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--secondary-200); color: var(--secondary-800); font: 700 15px/1 var(--font-mono); }
+.quotes li:nth-child(2) .face { background: var(--primary-200); color: var(--primary-900); }
+.pull { margin-top: 16px; font-size: 22px; font-weight: 700; line-height: 1.35; }
+.quotes li > p:last-child { margin-top: 8px; color: var(--neutral-700); }
+
+/* ---------- FAQ ---------- */
+.faq { background: var(--surface); padding: var(--space-section) var(--gutter); border-top: 2px dashed var(--neutral-300); }
+.acc { max-width: 720px; margin-top: 40px; }
+.acc details { border-top: 2px dashed var(--neutral-300); }
+.acc details:last-child { border-bottom: 2px dashed var(--neutral-300); }
+.acc summary { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: 1.2rem; font-weight: 700; cursor: pointer; list-style: none; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::after { content: "+"; font: 400 1.5rem/1 var(--font-display); color: var(--primary-600); transition: transform .4s var(--ease); }
+.acc details[open] summary::after { transform: rotate(45deg); }
+.acc .a { padding-bottom: 20px; color: var(--neutral-700); max-width: 62ch; }
+
+/* ---------- Sign-off + footer ---------- */
+.signoff { background: var(--secondary-100); color: var(--secondary-800); padding: var(--space-section) var(--gutter); }
+.signoff h2 { font-size: clamp(2.75rem, 7vw, 6.5rem); max-width: 14ch; }
+.signoff .row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 40px; }
+.signoff .row a.lud { font-weight: 700; font-size: 1.125rem; padding-block: 10px; }
+@media (max-width: 767px) { .signoff h2 { font-size: 11vw; } .signoff { padding-block: var(--space-section-sm); } }
+.foot { background: var(--neutral-900); color: var(--neutral-200); padding: 48px var(--gutter) 32px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; font-size: 15px; }
+.foot h3 { font: 400 12px/1.4 var(--font-mono); text-transform: uppercase; color: var(--neutral-300); margin-bottom: 8px; }
+.foot ul { list-style: none; padding: 0; }
+.foot li a { display: inline-block; padding-block: 10px; }
+.foot .small { grid-column: 1 / -1; font: 400 12px/1.5 var(--font-mono); color: var(--neutral-300); padding-top: 24px; border-top: 1px solid var(--neutral-700); }
+@media (max-width: 767px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
+
+/* Text scramble needs a mono face so width never jumps */
+[data-scramble] { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top">Jugaad Lab<small>F-7 Markaz, Islamabad</small></a>
+  <nav aria-label="Sections">
+    <ul class="tabs">
+      <li><a href="#top" data-spy="top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15.5 16 6l11 9.8M8.5 13v13.2h15V13"/><path d="M13.5 26v-6.5h5V26"/></svg><span class="t-label" data-scramble>Home</span></a></li>
+      <li><a href="#batches" data-spy="batches"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="10" width="18" height="14" rx="3"/><path d="M16 10V5.5M13 16.5h.1M19 16.5h.1M12.5 20.5c2 1.3 5 1.3 7 0M4 15v4M28 15v4"/><circle cx="16" cy="4.5" r="1.5"/></svg><span class="t-label" data-scramble>Batches</span></a></li>
+      <li><a href="#saturday" data-spy="saturday"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9.5v7l4.5 3"/></svg><span class="t-label" data-scramble>Saturday</span></a></li>
+      <li><a href="#kit" data-spy="kit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11.5 16 6l11 5.5v10L16 27 5 21.5z"/><path d="m5 11.5 11 5.3 11-5.3M16 16.8V27"/></svg><span class="t-label" data-scramble>Kit</span></a></li>
+      <li><a href="#trial" data-spy="trial"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5.5" y="8" width="21" height="18" rx="2.5"/><path d="M5.5 13.5h21M11 5v5M21 5v5M12 19.5l3 3 5.5-5.5"/></svg><span class="t-label" data-scramble>Free trial</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero on-color" id="top" aria-labelledby="hero-title" data-spy-target>
+    <div class="awning" aria-hidden="true"></div>
+    <div class="hero-head">
+      <p class="lbl">(Saturdays, ages 9 to 15)</p>
+      <h1 id="hero-title" aria-label="Robots on Saturdays"><span class="l" data-cc>Robots on</span><span class="l r" data-cc>Saturdays</span></h1>
+    </div>
+    <div class="kit-row">
+      <p class="kit-meta"><b>Term 1 kit</b>Line-following robot<br>10 Saturdays</p>
+      <figure class="kit-photo taped">
+        <div class="ph" data-replace="hero: flat-lay photo of your own term kit on one colour">
+          <img src="https://images.unsplash.com/photo-1577962144759-8dec6b55c952?w=1200&h=900&fit=crop&crop=entropy&q=70&auto=format" width="1200" height="900" alt="Electronic parts laid out on a pale table: an Arduino board, breadboards, a battery pack, motors, knobs and LEDs">
+        </div>
+        <figcaption>What every child gets on day one, and takes home in week 10.</figcaption>
+      </figure>
+      <p class="kit-meta right"><b>Rs 18,000</b>per term<br>kit included</p>
+    </div>
+    <div class="hero-cta">
+      <svg class="arrow-doodle" viewBox="0 0 90 50" aria-hidden="true"><path d="M4 10c18 26 44 32 74 24M66 26l12 8-12 7"/></svg>
+      <a class="btn" href="#trial">Book a free trial class</a>
+      <p>Saturday 10:00 to 13:00. <span class="scribble">Parents can stay and watch<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8c40-6 90-7 130-3 22 2 44 1 66-3"/></svg></span>.</p>
+    </div>
+  </section>
+
+  <div class="mq" role="region" aria-label="Subjects">
+    <div class="mq-track"><span>Scratch · Arduino · Python · 3D printing · Soldering at 13+ · Line followers · Sumo bots ·&nbsp;</span><span aria-hidden="true">Scratch · Arduino · Python · 3D printing · Soldering at 13+ · Line followers · Sumo bots ·&nbsp;</span></div>
+  </div>
+
+  <!-- Batches by age (rail) -->
+  <section class="rail-sec" id="batches" aria-labelledby="rail-title" data-spy-target>
+    <div class="rail">
+      <div class="rail-pin">
+        <header class="rail-head">
+          <div><p class="lbl">(Batches)</p><h2 id="rail-title">Pick by age</h2></div>
+          <p class="rail-count" aria-hidden="true"><span class="rail-now">01</span> / 04</p>
+        </header>
+        <ul class="rail-track" role="list">
+          <li class="rail-item"><a class="polaroid taped" href="#trial" style="display:block;text-decoration:none">
+            <div class="ph"><img src="https://images.unsplash.com/photo-1758612898304-1a6bb546ac44?w=800&h=1000&fit=crop&crop=entropy&q=70&auto=format" width="800" height="1000" loading="lazy" alt="A boy typing on a laptop at a desk with a notebook beside him"></div>
+            <div class="pol-body"><span class="pol-age">Ages 9–10</span><h3>Scratch and bots</h3><p>Drag-and-drop code that drives a two-wheel robot around a taped maze.</p><span class="pol-when">Sat 10:00 · 8 seats</span></div>
+          </a></li>
+          <li class="rail-item"><a class="polaroid taped" href="#trial" style="display:block;text-decoration:none">
+            <div class="ph"><img src="https://images.unsplash.com/photo-1767954561407-7014cb8fb16c?w=800&h=1000&fit=crop&crop=entropy&q=70&auto=format" width="800" height="1000" loading="lazy" alt="A child reaching towards a large humanoid robot under coloured lights"></div>
+            <div class="pol-body"><span class="pol-age">Ages 11–12</span><h3>Robotics 1</h3><p>Sensors, motors and a line-following robot that races on demo day.</p><span class="pol-when">Sat 10:00 · 8 seats</span></div>
+          </a></li>
+          <li class="rail-item"><a class="polaroid taped" href="#trial" style="display:block;text-decoration:none">
+            <div class="ph"><img src="https://images.unsplash.com/photo-1585980243496-fe29a36bd382?w=800&h=1000&fit=crop&crop=entropy&q=70&auto=format" width="800" height="1000" loading="lazy" alt="A group of children crowded around a 3D printer watching it print"></div>
+            <div class="pol-body"><span class="pol-age">Ages 12–13</span><h3>Makers and 3D printing</h3><p>Design a part on Tinkercad on Saturday, hold the print the next week.</p><span class="pol-when">Sat 14:00 · 8 seats</span></div>
+          </a></li>
+          <li class="rail-item"><a class="polaroid taped" href="#trial" style="display:block;text-decoration:none">
+            <div class="ph"><img src="https://images.unsplash.com/photo-1631378297854-185cff6b0986?w=800&h=1000&fit=crop&crop=entropy&q=70&auto=format" width="800" height="1000" loading="lazy" alt="An Arduino board wired to sensors on a breadboard"></div>
+            <div class="pol-body"><span class="pol-age">Ages 13–15</span><h3>Arduino and Python</h3><p>Real code, a soldering iron (with goggles), and a weather station for the school roof.</p><span class="pol-when">Sat 14:00 · 8 seats</span></div>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- A Saturday (bento) -->
+  <section class="bento-sec on-color" id="saturday" aria-labelledby="sat-title" data-spy-target>
+    <p class="lbl">(A Saturday)</p>
+    <h2 id="sat-title" style="margin-top:8px">What happens from 10:00 to 13:00</h2>
+    <div class="bento">
+      <div class="tile t-big">
+        <h3>The morning class</h3>
+        <ol>
+          <li><span class="mono">10:00</span><span>Show what broke last week, and how it got fixed</span></li>
+          <li><span class="mono">10:20</span><span>One new idea, explained in 15 minutes</span></li>
+          <li><span class="mono">10:35</span><span>Build in pairs at the benches</span></li>
+          <li><span class="mono">11:45</span><span>Paratha roll break</span></li>
+          <li><span class="mono">12:05</span><span>Test runs on the floor track</span></li>
+          <li><span class="mono">12:45</span><span>Pack up, write one line in the logbook</span></li>
+        </ol>
+      </div>
+      <div class="tile t-s1"><span class="big-n">8</span><p>children per class, with 2 instructors</p></div>
+      <div class="tile t-s2"><span class="big-n">0</span><p>slides. Every lesson starts with a part in their hands.</p></div>
+      <div class="tile t-wide"><h3>Demo day, every 10 weeks</h3><p>Families come in on the last Saturday of the term to race the robots on the big track.</p></div>
+      <div class="tile t-tall"><h3>Safe by design</h3><p>Batteries under 9 volts for ages 9 to 12. Soldering starts at 13, with goggles and one instructor per bench.</p></div>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <section class="proof" aria-labelledby="proof-title">
+    <div>
+      <p class="lbl">(Since 2023)</p>
+      <h2 class="stat" id="proof-title">212</h2>
+      <p class="stat-cap">robots built by students and taken home at the end of term</p>
+    </div>
+    <div>
+      <ul class="points">
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 17l7 7L26 9"/></svg><div><b>Instructors are engineers</b><p>From NUST and Air University, each police-verified and trained to teach children.</p></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 17l7 7L26 9"/></svg><div><b>A logbook comes home every week</b><p>One page on what your child built, what went wrong, and what they tried next.</p></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 17l7 7L26 9"/></svg><div><b>Miss a Saturday, catch up on Sunday</b><p>A 90-minute catch-up slot at 11:00, at no extra cost.</p></div></li>
+      </ul>
+      <p style="margin-top:32px"><a class="btn" href="#trial">Book a free trial class</a></p>
+    </div>
+  </section>
+
+  <!-- Term kit -->
+  <section class="kit on-color" id="kit" aria-labelledby="kit-title" data-spy-target>
+    <p class="lbl">(What is in the box)</p>
+    <h2 id="kit-title" style="margin-top:8px">The term 1 kit</h2>
+    <div class="kit-grid">
+      <div>
+        <ul class="box">
+          <li><span class="n">01</span><b>Arduino Uno board</b><span>The robot’s brain, programmed from a laptop</span></li>
+          <li><span class="n">02</span><b>Two geared motors</b><span>Wheels that can turn on the spot</span></li>
+          <li><span class="n">03</span><b>Line sensor strip</b><span>Five eyes that see black tape on a white floor</span></li>
+          <li><span class="n">04</span><b>Ultrasonic sensor</b><span>Stops the robot before it hits a wall</span></li>
+          <li><span class="n">05</span><b>Breadboard and 40 wires</b><span>Build circuits with no soldering</span></li>
+          <li><span class="n">06</span><b>Battery pack, 4 × AA</b><span>6 volts, safe for small hands</span></li>
+        </ul>
+        <blockquote class="advisor"><p>“By week four most children stop asking what to build and start arguing about how to build it. That argument is the lesson.”</p><footer>Ayesha Malik, head instructor, MS Mechatronics</footer></blockquote>
+      </div>
+      <aside class="buy" aria-labelledby="buy-title">
+        <h3 id="buy-title" style="font-size:2rem">Line-following robot</h3>
+        <div class="ages" role="group" aria-label="Age band">
+          <button type="button" aria-pressed="false">9–10</button><button type="button" aria-pressed="true">11–12</button><button type="button" aria-pressed="false">12–13</button><button type="button" aria-pressed="false">13–15</button>
+        </div>
+        <ul class="skills"><li>Reading a circuit diagram</li><li>Writing if/else in real code</li><li>Debugging with a partner</li></ul>
+        <p class="price">Rs 18,000<small>per 10-week term, kit included</small></p>
+        <a class="btn" href="#trial" style="justify-content:center">Book a free trial class</a>
+        <p style="font-size:14px;color:var(--muted)">Siblings get 15% off. Pay by bank transfer or in two instalments.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Parents -->
+  <section class="parents" aria-labelledby="parents-title">
+    <p class="lbl">(Parents)</p>
+    <h2 id="parents-title" style="margin-top:8px">What parents told us</h2>
+    <ul class="quotes">
+      <li><div class="who"><span class="face" aria-hidden="true">RK</span><div><b>Rabia K.</b>Mother of Hamza, 11</div></div><p class="pull">He took the TV remote apart, and then he put it back together.</p><p>After six Saturdays Hamza explained to his uncle how a motor driver works. We bought the term 2 kit before he finished asking.</p></li>
+      <li><div class="who"><span class="face" aria-hidden="true">TA</span><div><b>Tariq A.</b>Father of Inaya, 14</div></div><p class="pull">Inaya wrote her first Python script for the school science fair, and won it.</p><p>Her weather station still runs on the school roof. The instructors answered her WhatsApp questions on weeknights, which we did not expect.</p></li>
+      <li><div class="who"><span class="face" aria-hidden="true">SN</span><div><b>Sadia N.</b>Mother of twins, 9</div></div><p class="pull">Three hours on a Saturday with no screen fights at home.</p><p>The twins come back tired and talking over each other about whose robot was faster.</p></li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" aria-labelledby="faq-title">
+    <p class="lbl">(Questions)</p>
+    <h2 id="faq-title" style="margin-top:8px">Questions parents ask</h2>
+    <div class="acc">
+      <details open><summary>My child has never coded. Is that a problem?</summary><p class="a">No. Most children who join at 9 or 10 have never written a line of code. The first class starts with a robot that moves when you press a button, and builds from there.</p></details>
+      <details><summary>What happens in the free trial class?</summary><p class="a">Your child joins a real Saturday class for the full three hours and keeps the logbook page. You can stay in the parents’ corner and watch. There is no payment and no form to sign on the day.</p></details>
+      <details><summary>Do they need a laptop?</summary><p class="a">No. The lab has 12 laptops. Children aged 13 and up can bring their own if they want to keep working at home.</p></details>
+      <details><summary>What if my child breaks something?</summary><p class="a">That is most of the job. Broken parts are replaced from the spares box, and the only rule is that they explain what happened in the logbook.</p></details>
+      <details><summary>Can girls and boys join the same batch?</summary><p class="a">Yes, all batches are mixed. About 40% of current students are girls, and two of the four instructors are women.</p></details>
+      <details><summary>Is there chai for parents who wait?</summary><p class="a">Yes, and the paratha rolls from the stall downstairs reach the parents’ corner at 11:45 along with the children’s.</p></details>
+    </div>
+  </section>
+
+  <!-- Sign-off -->
+  <section class="signoff" id="trial" aria-labelledby="trial-title" data-spy-target>
+    <p class="lbl" style="color:var(--secondary-800)">(Free trial)</p>
+    <h2 id="trial-title" style="margin-top:8px">First Saturday free. Next one: 12 December, 10:00.</h2>
+    <div class="row">
+      <a class="btn" href="https://wa.me/923000000071?text=Free%20trial%20class">Book a free trial class</a>
+      <a class="lud" href="mailto:hello@jugaadlab.pk">hello@jugaadlab.pk</a>
+      <span class="sticker">3 seats left</span>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="brand" style="color:var(--neutral-100)">Jugaad Lab</p>
+    <p style="margin-top:12px;max-width:36ch">2nd floor, 14 F-7 Markaz, Islamabad. Saturdays 10:00 to 17:00, Sunday catch-ups 11:00.</p>
+  </div>
+  <div><h3>Safety</h3><ul><li><a class="lud" href="#">Child safety policy</a></li><li><a class="lud" href="#">Instructor checks</a></li><li><a class="lud" href="#">Battery and tool rules</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li><a class="lud" href="https://wa.me/923000000071">WhatsApp</a></li><li><a class="lud" href="mailto:hello@jugaadlab.pk">Email</a></li><li><a class="lud" href="https://instagram.com/">Instagram</a></li></ul></div>
+  <p class="small">© 2026 Jugaad Lab · Photos on Unsplash: Robin Glauser, Vitaly Gariev, Enchanted Tools, Adam Winger, Vishnu Mohanan</p>
+</footer>
+
+<script>
+const motionOK = document.documentElement.classList.contains('motion-ok');
+document.querySelectorAll('.ph > img').forEach((img) => img.addEventListener('error', () => { img.parentElement.classList.add('is-empty'); img.remove(); }, { once: true }));
+
+// Character cascade on the hero headline (CSS, once, on load).
+if (motionOK) {
+  let i = 0;
+  document.querySelectorAll('[data-cc]').forEach((el) => {
+    el.innerHTML = [...el.textContent].map((c) => c === ' ' ? ' ' : `<span class="ch" aria-hidden="true"><span style="--i:${i++}">${c}</span></span>`).join('');
+    el.classList.add('cc-ready');
+  });
+}
+
+// Decode / scramble on nav labels (hover and focus).
+(() => {
+  const GLYPHS = '!<>-_/[]{}=+*^?#%';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const scramble = (el, duration = 600, fps = 30) => {
+    const final = el.dataset.text || (el.dataset.text = el.textContent);
+    if (reduce.matches || el._scr) return;
+    const t0 = performance.now(); let last = 0; el._scr = true;
+    requestAnimationFrame(function tick(now) {
+      const p = Math.min(1, (now - t0) / duration);
+      if (now - last >= 1000 / fps) {
+        last = now;
+        const keep = Math.floor(p * final.length);
+        el.textContent = final.slice(0, keep) + [...final.slice(keep)].map((c) => c === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join('');
+      }
+      if (p < 1) requestAnimationFrame(tick); else { el.textContent = final; el._scr = false; }
+    });
+  };
+  document.querySelectorAll('.tabs a').forEach((a) => {
+    const label = a.querySelector('[data-scramble]');
+    a.setAttribute('aria-label', label.textContent);
+    a.addEventListener('pointerenter', () => scramble(label));
+    a.addEventListener('focus', () => scramble(label));
+  });
+})();
+
+// Active tab follows the section in view.
+(() => {
+  const links = document.querySelectorAll('[data-spy]');
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((l) => l.setAttribute('aria-current', l.dataset.spy === e.target.id ? 'true' : 'false'));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('[data-spy-target]').forEach((s) => io.observe(s));
+})();
+
+// Age chips on the kit panel.
+document.querySelectorAll('.ages button').forEach((b, _, all) => b.addEventListener('click', () => all.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'))));
+
+// Marquee pauses offscreen.
+const mqIO = new IntersectionObserver((es) => es.forEach((e) => { e.target.querySelector('.mq-track').style.animationPlayState = e.isIntersecting ? '' : 'paused'; }));
+document.querySelectorAll('.mq').forEach((m) => mqIO.observe(m));
+
+// Batches rail: pins on desktop and scrubs sideways.
+(() => {
+  const rail = document.querySelector('.rail');
+  const pin = rail.querySelector('.rail-pin'), track = rail.querySelector('.rail-track');
+  const now = rail.querySelector('.rail-now'), n = track.children.length;
+  const mq = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+  let dist = 0, ticking = false;
+  const update = () => {
+    ticking = false;
+    if (!rail.classList.contains('is-pinned')) return;
+    const p = dist ? Math.min(1, Math.max(0, -rail.getBoundingClientRect().top / dist)) : 0;
+    track.style.transform = 'translate3d(' + (-p * dist) + 'px,0,0)';
+    now.textContent = String(Math.round(p * (n - 1)) + 1).padStart(2, '0');
+  };
+  const measure = () => {
+    const pinned = rail.classList.contains('is-pinned');
+    dist = pinned ? Math.max(0, track.scrollWidth - pin.clientWidth) : 0;
+    rail.style.height = pinned ? 'calc(100svh + ' + dist + 'px)' : '';
+    update();
+  };
+  const set = () => { rail.classList.toggle('is-pinned', mq.matches); if (!mq.matches) track.style.transform = ''; measure(); };
+  track.addEventListener('scroll', () => {
+    if (rail.classList.contains('is-pinned')) return;
+    const max = track.scrollWidth - track.clientWidth;
+    now.textContent = String(Math.round((max ? track.scrollLeft / max : 0) * (n - 1)) + 1).padStart(2, '0');
+  }, { passive: true });
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  mq.addEventListener('change', set);
+  track.addEventListener('focusin', (e) => {
+    const item = e.target.closest('.rail-item');
+    if (!item || !rail.classList.contains('is-pinned')) return;
+    const x = Math.min(dist, Math.max(0, item.offsetLeft - innerWidth * 0.06));
+    scrollTo({ top: rail.getBoundingClientRect().top + scrollY + x, behavior: 'instant' });
+  });
+  set();
+})();
+</script>
+</body>
+</html>

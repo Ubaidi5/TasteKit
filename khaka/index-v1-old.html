@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khaka Studio — Architecture & Interiors, Lahore</title>
+<meta name="description" content="Khaka Studio designs houses and interiors in Lahore that stay cool without fighting the climate. Book a site consultation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400&family=Hanken+Grotesk:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-display: "Syncopate", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --font-accent: "Fragment Mono", ui-monospace, monospace;
+  --bg: #F8F2EB;
+  --surface: #FDF9F5;
+  --text: #1C150B;
+  --muted: #655C50;
+  --border: #DDD4C9;
+  --accent: #291F18;
+  --accent-text: #FFFFFF;
+  --highlight: #291F18;
+  --radius: 0px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: 24px;
+  --margin: 6vw;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, .display { font-family: var(--font-display); font-size: clamp(1.86rem, 5.58vw, 5.27rem); font-weight: 400; line-height: 0.9; letter-spacing: 0em; text-transform: uppercase; text-wrap: balance; font-synthesis: none; margin: 0; }
+h2 { font-family: var(--font-display); font-size: clamp(1.24rem, 2.48vw, 2.17rem); font-weight: 400; line-height: 1; letter-spacing: 0em; text-transform: uppercase; text-wrap: balance; font-synthesis: none; margin: 0; }
+body { font-size: 16px; font-weight: 400; line-height: 1.55; }
+h3 { font-family: var(--font-body); font-weight: 500; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.015em; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mono { font-family: var(--font-accent); font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em; }
+.muted { color: var(--muted); }
+.u-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease); text-decoration: none; }
+.u-link:hover, .u-link:focus-visible { background-size: 100% 1px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem 1rem; z-index: 50; }
+
+/* 12-col grid; labels in cols 1-3, content from col 4 */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-inline: var(--margin); }
+.chapter { border-top: 1px solid var(--border); padding-block: clamp(4rem, 10vw, 10rem); }
+.side-label { grid-column: 1 / 4; display: flex; gap: .75rem; align-items: baseline; margin-bottom: 2rem; }
+.side-label .n { font-family: var(--font-accent); font-size: 13px; color: var(--muted); }
+.side-label h3 { position: sticky; top: 6rem; }
+.content { grid-column: 4 / 13; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--bg) 92%, transparent); border-bottom: 1px solid var(--border); }
+.nav .grid { align-items: center; height: 64px; }
+.wordmark { grid-column: 1 / 4; font-family: var(--font-display); font-size: 13px; text-decoration: none; letter-spacing: .04em; }
+.chapters { grid-column: 4 / 10; display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+.chapters a { text-decoration: none; font-size: 14px; }
+.chapters a span { font-family: var(--font-accent); font-size: 11px; color: var(--muted); margin-right: .35rem; }
+.nav-cta { grid-column: 10 / 13; justify-self: end; font-weight: 500; font-size: 14px; }
+.menu-btn { display: none; }
+
+/* hero: two-line split headline */
+.hero { padding-top: clamp(3rem, 8vw, 7rem); }
+.hero h1 { grid-column: 1 / 13; display: grid; }
+.hero h1 .l1 { justify-self: start; }
+.hero h1 .l2 { justify-self: end; color: var(--muted); }
+.hero-meta { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: clamp(2.5rem, 5vw, 4.5rem); align-items: end; }
+.hero-meta p.lede { grid-column: 4 / 9; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.4; }
+.hero-meta .facts { grid-column: 10 / 13; justify-self: end; text-align: right; display: grid; gap: .25rem; }
+.hero-meta .scroll { grid-column: 1 / 4; }
+.hero-figure { margin: clamp(2rem, 4vw, 3.5rem) 0 0; }
+.hero-figure .frame { aspect-ratio: 21 / 9; overflow: hidden; }
+.hero-figure figcaption { display: flex; justify-content: space-between; padding: .9rem var(--margin) 0; }
+
+/* project index */
+.filters { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.5rem; }
+.filters button { all: unset; cursor: pointer; font-size: 15px; padding-bottom: 2px; border-bottom: 1px solid transparent; color: var(--muted); }
+.filters button[aria-pressed="true"] { color: var(--text); border-bottom-color: currentColor; }
+.filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.index { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--border); }
+.index li { display: grid; grid-template-columns: 4fr 2fr 2fr 1fr; gap: var(--gutter); align-items: baseline; padding: 1.35rem 0; border-top: 1px solid var(--border); transition: padding .4s var(--ease); }
+.index li:hover { padding-left: .75rem; }
+.index li[hidden] { display: none; }
+.index .name { font-size: clamp(1.15rem, 1.8vw, 1.6rem); font-weight: 500; letter-spacing: -0.015em; }
+.index .yr { text-align: right; }
+.preview { position: fixed; width: 260px; aspect-ratio: 4 / 5; pointer-events: none; opacity: 0; transition: opacity .25s; z-index: 30; overflow: hidden; }
+.preview.on { opacity: 1; }
+
+/* case study: sticky facts + image sequence */
+.case { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); }
+.case h2 { grid-column: 1 / 10; margin-bottom: 2.5rem; }
+.facts-list { grid-column: 1 / 3; align-self: start; position: sticky; top: 6rem; margin: 0; display: grid; gap: 1.1rem; }
+.facts-list dt { font-family: var(--font-accent); font-size: 11px; text-transform: uppercase; color: var(--muted); }
+.facts-list dd { margin: .2rem 0 0; font-size: 15px; }
+.case-body { grid-column: 4 / 10; display: grid; gap: 2rem; }
+.case-body p { font-size: 1.125rem; max-width: 60ch; }
+.case-body .wide { aspect-ratio: 16 / 10; overflow: hidden; }
+.case-body .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+.case-body .pair figure { aspect-ratio: 4 / 5; overflow: hidden; margin: 0; }
+.case-body figure { margin: 0; }
+.caption { margin-top: .6rem; }
+
+/* approach: named pillars */
+.pillars { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+.pillars li { display: grid; grid-template-columns: 5rem 1fr 1.2fr; gap: var(--gutter); align-items: baseline; }
+.pillars .num { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.6rem); color: var(--border); }
+.pillars h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.pillars p { color: var(--muted); max-width: 46ch; }
+.statement { font-size: clamp(1.4rem, 2.6vw, 2.25rem); line-height: 1.22; letter-spacing: -0.02em; max-width: 26ch; margin-bottom: clamp(3rem, 6vw, 5rem); font-weight: 500; }
+.statement .tone-2 { color: var(--muted); }
+
+/* timeline */
+.timeline { list-style: none; margin: clamp(4rem, 8vw, 7rem) 0 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gutter); padding: 1.5rem 0; border-top: 1px solid var(--border); }
+.timeline .y { font-family: var(--font-accent); font-size: 14px; }
+
+/* studio */
+.cities { font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.3; letter-spacing: -0.015em; max-width: 30ch; }
+.people { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); margin-top: clamp(3rem, 6vw, 5rem); list-style: none; padding: 0; }
+.people li { border-top: 1px solid var(--text); padding-top: 1rem; }
+.people .who { font-weight: 500; font-size: 1.1rem; }
+.wordlist { font-size: clamp(1.3rem, 2.4vw, 2rem); line-height: 1.3; font-weight: 400; max-width: 960px; letter-spacing: -0.01em; }
+.wordlist + .mono { margin-top: 3rem; }
+.proof .mono { display: block; margin-bottom: 1rem; color: var(--muted); }
+
+/* booking */
+.book { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 2.5rem; }
+.book-intro { grid-column: 1 / 10; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); }
+.book-intro h2 { grid-column: 1 / 7; }
+.book-intro p { grid-column: 1 / 6; margin-top: 1.25rem; color: var(--muted); }
+.cal { grid-column: 1 / 6; background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; }
+.cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.cal-head button { all: unset; cursor: pointer; padding: .25rem .6rem; border: 1px solid var(--border); }
+.cal-head button:focus-visible { outline: 2px solid var(--accent); }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.days .dow { font-family: var(--font-accent); font-size: 11px; color: var(--muted); text-align: center; padding-bottom: .4rem; }
+.days button { all: unset; box-sizing: border-box; text-align: center; padding: .65rem 0; font-size: 14px; cursor: pointer; border: 1px solid transparent; font-variant-numeric: tabular-nums; }
+.days button:hover:not(:disabled) { border-color: var(--text); }
+.days button:focus-visible { outline: 2px solid var(--accent); }
+.days button:disabled { color: var(--border); cursor: default; }
+.days button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+.slots { grid-column: 6 / 10; display: flex; flex-direction: column; }
+.slots fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.slots legend { margin-bottom: .75rem; }
+.slots label { display: flex; justify-content: space-between; border: 1px solid var(--border); padding: .8rem 1rem; cursor: pointer; font-variant-numeric: tabular-nums; }
+.slots input { position: absolute; opacity: 0; }
+.slots input:checked + label { border-color: var(--text); background: var(--surface); }
+.slots input:focus-visible + label { outline: 2px solid var(--accent); }
+.summary { margin-top: auto; padding-top: 1.5rem; display: grid; gap: .9rem; }
+.summary input[type=text], .summary input[type=tel] { font: inherit; padding: .8rem 1rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 0; }
+.btn { font: inherit; font-weight: 500; border: 0; background: var(--accent); color: var(--accent-text); padding: 1rem 1.25rem; cursor: pointer; display: flex; justify-content: space-between; }
+.btn:disabled { opacity: .45; cursor: default; }
+.confirm-msg { font-weight: 500; }
+.address { grid-column: 1 / 10; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); border-top: 1px solid var(--border); padding-top: 1.5rem; }
+.address .mono { color: var(--muted); display: block; margin-bottom: .3rem; }
+
+/* footer: next-page link */
+.foot { border-top: 1px solid var(--border); padding: clamp(3rem, 6vw, 5rem) var(--margin) 2rem; }
+.next { display: flex; justify-content: space-between; align-items: baseline; text-decoration: none; font-family: var(--font-display); font-size: clamp(1.4rem, 4.6vw, 4.4rem); text-transform: uppercase; line-height: 1; }
+.next .arrow { transition: transform .4s var(--ease); font-family: var(--font-body); }
+.next:hover .arrow, .next:focus-visible .arrow { transform: translateX(10px); }
+.foot-line { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem); color: var(--muted); }
+
+/* reveal */
+.stagger > * { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.stagger.is-in > * { opacity: 1; transform: none; }
+.stagger.is-in > *:nth-child(2) { transition-delay: .08s; }
+.stagger.is-in > *:nth-child(3) { transition-delay: .16s; }
+.stagger.is-in > *:nth-child(4) { transition-delay: .24s; }
+.stagger.is-in > *:nth-child(5) { transition-delay: .32s; }
+
+@media (max-width: 900px) {
+  :root { --margin: 20px; --gutter: 16px; }
+  .chapters { display: none; }
+  .nav-cta { grid-column: 7 / 13; }
+  .side-label, .content, .hero-meta p.lede, .hero-meta .facts, .hero-meta .scroll { grid-column: 1 / -1; }
+  .side-label h3 { position: static; }
+  .hero-meta { row-gap: 1.5rem; }
+  .hero-meta .facts { justify-self: start; text-align: left; }
+  .hero-meta .scroll { display: none; }
+  .hero-figure .frame { aspect-ratio: 4 / 5; }
+  .hero-figure figcaption { flex-direction: column; gap: .25rem; }
+  .index li { grid-template-columns: 1fr auto; row-gap: .2rem; }
+  .index .typ { grid-column: 1; grid-row: 2; }
+  .index .loc { display: none; }
+  .index .yr { grid-row: 1; grid-column: 2; }
+  .case > *, .facts-list, .case-body { grid-column: 1 / -1 !important; }
+  .facts-list { position: static; grid-template-columns: 1fr 1fr; margin-bottom: 2rem; }
+  .pillars li { grid-template-columns: 3rem 1fr; }
+  .pillars p { grid-column: 2; }
+  .people { grid-template-columns: 1fr 1fr; }
+  .book > *, .book-intro > * { grid-column: 1 / -1 !important; }
+  .address { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: .3rem; }
+  .preview { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .stagger > * { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="grid" aria-label="Main">
+    <a class="wordmark" href="#top">Khaka</a>
+    <ul class="chapters">
+      <li><a class="u-link" href="#work"><span>01</span>Work</a></li>
+      <li><a class="u-link" href="#approach"><span>02</span>Approach</a></li>
+      <li><a class="u-link" href="#studio"><span>03</span>Studio</a></li>
+      <li><a class="u-link" href="#visit"><span>04</span>Visit</a></li>
+    </ul>
+    <a class="nav-cta u-link" href="#visit">Book a site visit →</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="grid stagger" data-hero>
+      <h1 id="hero-title"><span class="l1">Built for</span><span class="l2">Lahore light</span></h1>
+      <div class="hero-meta">
+        <p class="mono scroll muted">Scroll ↓</p>
+        <p class="lede">Khaka is a twelve-person architecture and interiors studio in Gulberg. We design houses that stay cool through June by shading, cross-breeze and brick, before a single AC is sized.</p>
+        <div class="facts mono muted"><span>Architecture · Interiors</span><span>Gulberg III, Lahore</span><span>Since 2014</span></div>
+      </div>
+    </div>
+    <!-- [REPLACE] latest completed project photo, not stock -->
+    <figure class="hero-figure">
+      <div class="frame"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=75&auto=format&fit=crop" alt="Low brick house with deep overhangs and a lawn at dusk"></div>
+      <figcaption class="mono muted"><span>Courtyard House, DHA Phase 6</span><span>Residential · Completed 2024</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="chapter grid" id="work" aria-labelledby="work-title">
+    <div class="side-label"><span class="n">01</span><h3 id="work-title">Work</h3></div>
+    <div class="content">
+      <div class="filters" role="group" aria-label="Filter projects by typology">
+        <button type="button" aria-pressed="true" data-f="all">All</button>
+        <button type="button" aria-pressed="false" data-f="house">Houses</button>
+        <button type="button" aria-pressed="false" data-f="interior">Interiors</button>
+        <button type="button" aria-pressed="false" data-f="farmhouse">Farmhouses</button>
+        <button type="button" aria-pressed="false" data-f="commercial">Commercial</button>
+      </div>
+      <!-- [REPLACE] real project list -->
+      <ul class="index stagger" data-reveal>
+        <li data-t="house" data-img="photo-1600585154340-be6161a56a0c"><span class="name">Courtyard House</span><span class="typ muted">House</span><span class="loc muted">DHA Phase 6</span><span class="yr mono">2024</span></li>
+        <li data-t="interior" data-img="photo-1600607687939-ce8a6c25118c"><span class="name">Mian Apartment</span><span class="typ muted">Interior</span><span class="loc muted">Gulberg II</span><span class="yr mono">2024</span></li>
+        <li data-t="farmhouse" data-img="photo-1600047509807-ba8f99d2cdde"><span class="name">Bedian Farmhouse</span><span class="typ muted">Farmhouse</span><span class="loc muted">Bedian Road</span><span class="yr mono">2023</span></li>
+        <li data-t="commercial" data-img="photo-1600210492486-724fe5c67fb0"><span class="name">Paper & Pine Café</span><span class="typ muted">Commercial</span><span class="loc muted">MM Alam Road</span><span class="yr mono">2023</span></li>
+        <li data-t="house" data-img="photo-1512917774080-9991f1c4c750"><span class="name">Two Sisters House</span><span class="typ muted">House</span><span class="loc muted">Model Town</span><span class="yr mono">2022</span></li>
+        <li data-t="interior" data-img="photo-1618221195710-dd6b41faaea6"><span class="name">Haveli Rooms</span><span class="typ muted">Interior</span><span class="loc muted">Walled City</span><span class="yr mono">2021</span></li>
+      </ul>
+    </div>
+  </section>
+  <div class="preview" aria-hidden="true"><img alt="" src=""></div>
+
+  <section class="chapter grid" aria-labelledby="case-title">
+    <div class="side-label"><span class="n">01.1</span><h3>Selected</h3></div>
+    <div class="content case">
+      <h2 id="case-title">Courtyard House</h2>
+      <!-- [REPLACE] project facts -->
+      <dl class="facts-list">
+        <div><dt>Location</dt><dd>DHA Phase 6, Lahore</dd></div>
+        <div><dt>Client</dt><dd>Private family</dd></div>
+        <div><dt>Area</dt><dd>1 kanal · 5,400 sq ft</dd></div>
+        <div><dt>Status</dt><dd>Completed 2024</dd></div>
+        <div><dt>Team</dt><dd>Sana Rauf, Hamza Butt</dd></div>
+        <div><dt>Photography</dt><dd>[REPLACE]</dd></div>
+      </dl>
+      <div class="case-body stagger" data-reveal>
+        <p>The family asked for one thing: a house where the children could play outside in May. Every room opens onto a planted courtyard, shaded on the west by a double-skin jali wall in local brick.</p>
+        <figure><div class="wide"><img loading="lazy" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1600&q=75&auto=format&fit=crop" alt="Living room opening onto a planted courtyard through full-height glass"></div><figcaption class="caption mono muted">Living room facing the courtyard</figcaption></figure>
+        <p>Peak indoor temperature in the first summer stayed 6°C below the street <!-- [REPLACE] measured figure -->, with ceiling fans doing most of the work.</p>
+        <div class="pair">
+          <figure><img loading="lazy" src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=900&q=75&auto=format&fit=crop" alt="Bedroom with timber floor and soft daylight"></figure>
+          <figure><img loading="lazy" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=900&q=75&auto=format&fit=crop" alt="Exterior of the house with a long horizontal roof and lawn"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter grid" id="approach" aria-labelledby="approach-title">
+    <div class="side-label"><span class="n">02</span><h3 id="approach-title">Approach</h3></div>
+    <div class="content">
+      <p class="statement">We draw the shade before the facade. <span class="tone-2">Then the breeze, then the rooms.</span></p>
+      <ol class="pillars stagger" data-reveal>
+        <li><span class="num">01</span><h3>Shade first</h3><p>Overhangs, jali screens and planted edges sized to the Lahore sun path, so walls never take the afternoon heat directly.</p></li>
+        <li><span class="num">02</span><h3>Brick that breathes</h3><p>Cavity walls in local kiln brick and lime plaster. Cheaper to build than imported cladding, and cooler for decades.</p></li>
+        <li><span class="num">03</span><h3>Rooms around air</h3><p>Courtyards and stairwells planned as chimneys, so hot air leaves from the top and garden air comes in low.</p></li>
+        <li><span class="num">04</span><h3>One drawing set</h3><p>Architecture and interiors drawn by the same team, so the contractor never guesses where a light or a cupboard goes.</p></li>
+      </ol>
+      <ol class="timeline stagger" data-reveal aria-label="Studio history">
+        <!-- [REPLACE] real milestones -->
+        <li><span class="y">2014</span><span>First house, for the founder's parents in Model Town.</span></li>
+        <li><span class="y">2018</span><span>Interiors studio added; first restaurant on MM Alam Road.</span></li>
+        <li><span class="y">2021</span><span>Haveli Rooms restoration in the Walled City.</span></li>
+        <li><span class="y">2024</span><span>Courtyard House shortlisted for an IAP award.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="chapter grid" id="studio" aria-labelledby="studio-title">
+    <div class="side-label"><span class="n">03</span><h3 id="studio-title">Studio</h3></div>
+    <div class="content">
+      <p class="cities">Lahore, Islamabad, Sialkot, Multan, Faisalabad, Dubai. <span class="muted">Built in six cities, drawn in one room in Gulberg.</span></p>
+      <!-- [REPLACE] real team -->
+      <ul class="people stagger" data-reveal>
+        <li><p class="who">Sana Rauf</p><p class="muted">Principal architect</p></li>
+        <li><p class="who">Hamza Butt</p><p class="muted">Project architect</p></li>
+        <li><p class="who">Mehreen Qazi</p><p class="muted">Head of interiors</p></li>
+        <li><p class="who">Ali Raza</p><p class="muted">Site lead</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chapter grid proof" aria-label="Clients and publications">
+    <div class="side-label"><span class="n">03.1</span><h3>Record</h3></div>
+    <div class="content">
+      <!-- [REPLACE] real clients and press -->
+      <span class="mono">Built for</span>
+      <p class="wordlist">Private families / Paper & Pine / Lahore Biennale Foundation / Gulberg Montessori / Bedian Farms / The Walled City Authority</p>
+      <span class="mono">Published in</span>
+      <p class="wordlist">Dawn Images / ArchDaily / Aurora / Architecture Pakistan</p>
+    </div>
+  </section>
+
+  <section class="chapter grid" id="visit" aria-labelledby="visit-title">
+    <div class="side-label"><span class="n">04</span><h3>Visit</h3></div>
+    <div class="content book">
+      <div class="book-intro">
+        <h2 id="visit-title">Book a site consultation</h2>
+        <p>An hour on your plot with an architect. We look at sun, setbacks and budget, and you leave with a one-page brief. Rs 15,000, adjusted against the design fee. <!-- [REPLACE] fee --></p>
+      </div>
+      <div class="cal" aria-label="Choose a date">
+        <div class="cal-head">
+          <button type="button" id="prev" aria-label="Previous month">←</button>
+          <p id="month" class="mono" aria-live="polite"></p>
+          <button type="button" id="next" aria-label="Next month">→</button>
+        </div>
+        <div class="days" id="days"></div>
+      </div>
+      <form class="slots" id="slots">
+        <fieldset>
+          <legend class="mono muted" id="slot-legend">Pick a date first</legend>
+          <input type="radio" name="t" id="t1" value="9:00" disabled><label for="t1"><span>Morning</span><span>9:00</span></label>
+          <input type="radio" name="t" id="t2" value="11:30" disabled><label for="t2"><span>Late morning</span><span>11:30</span></label>
+          <input type="radio" name="t" id="t3" value="16:30" disabled><label for="t3"><span>Evening light</span><span>16:30</span></label>
+        </fieldset>
+        <div class="summary">
+          <label class="mono muted" for="nm">Your name</label>
+          <input type="text" id="nm" autocomplete="name" required>
+          <label class="mono muted" for="ph">Phone (WhatsApp)</label>
+          <input type="tel" id="ph" autocomplete="tel" placeholder="03xx xxxxxxx" required>
+          <button class="btn" type="submit" id="confirm" disabled><span id="sum">Choose a date and time</span><span aria-hidden="true">→</span></button>
+          <p class="confirm-msg" id="done" role="status"></p>
+        </div>
+      </form>
+      <div class="address">
+        <!-- [REPLACE] address & contacts -->
+        <div><span class="mono">Studio</span>42-C, Main Boulevard, Gulberg III, Lahore</div>
+        <div><span class="mono">Call</span><a class="u-link" href="tel:+924235770000">+92 42 3577 0000</a></div>
+        <div><span class="mono">Write</span><a class="u-link" href="mailto:studio@khaka.pk">studio@khaka.pk</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="next" href="#work"><span>Next: the work</span><span class="arrow" aria-hidden="true">→</span></a>
+  <div class="foot-line mono"><span>© 2026 Khaka Studio</span><a class="u-link" href="https://instagram.com/">Instagram</a><span>Mon–Sat, 9:00–18:00</span></div>
+</footer>
+
+<script>
+// Reveal: hero on load, the rest on scroll.
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+}, { rootMargin: '0px 0px -10% 0px' });
+document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+const hero = document.querySelector('[data-hero]');
+const showHero = () => requestAnimationFrame(() => hero.classList.add('is-in'));
+Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(showHero);
+
+// Typology filter
+const rows = [...document.querySelectorAll('.index li')];
+document.querySelectorAll('.filters button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  rows.forEach((r) => { r.hidden = b.dataset.f !== 'all' && r.dataset.t !== b.dataset.f; });
+}));
+
+// Hover image preview (pointer devices only)
+const pv = document.querySelector('.preview'), pvImg = pv.querySelector('img');
+if (matchMedia('(hover: hover)').matches) rows.forEach((r) => {
+  r.addEventListener('mouseenter', () => { pvImg.src = `https://images.unsplash.com/${r.dataset.img}?w=520&q=70&auto=format&fit=crop`; pv.classList.add('on'); });
+  r.addEventListener('mouseleave', () => pv.classList.remove('on'));
+  r.addEventListener('mousemove', (e) => { pv.style.left = e.clientX + 24 + 'px'; pv.style.top = e.clientY - 140 + 'px'; });
+});
+
+// Booking calendar
+const daysEl = document.getElementById('days'), monthEl = document.getElementById('month');
+const today = new Date(); today.setHours(0, 0, 0, 0);
+let view = new Date(today.getFullYear(), today.getMonth(), 1), picked = null;
+const fmt = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+function render() {
+  monthEl.textContent = view.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  daysEl.innerHTML = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<span class="dow">${d}</span>`).join('');
+  const offset = (view.getDay() + 6) % 7;
+  for (let i = 0; i < offset; i++) daysEl.append(document.createElement('span'));
+  const n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+  for (let d = 1; d <= n; d++) {
+    const date = new Date(view.getFullYear(), view.getMonth(), d);
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = d;
+    b.setAttribute('aria-label', fmt(date));
+    b.disabled = date <= today || date.getDay() === 0; // closed Sundays
+    b.setAttribute('aria-pressed', String(!!picked && +picked === +date));
+    b.addEventListener('click', () => { picked = date; render(); enableSlots(); });
+    daysEl.append(b);
+  }
+  document.getElementById('prev').disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+}
+const slotInputs = [...document.querySelectorAll('.slots input[type=radio]')];
+function enableSlots() {
+  slotInputs.forEach((i) => (i.disabled = false));
+  document.getElementById('slot-legend').textContent = `Times on ${fmt(picked)}`;
+  update();
+}
+const btn = document.getElementById('confirm'), sum = document.getElementById('sum');
+function update() {
+  const t = slotInputs.find((i) => i.checked);
+  btn.disabled = !(picked && t);
+  sum.textContent = picked && t ? `Confirm ${fmt(picked)}, ${t.value}` : picked ? 'Now pick a time' : 'Choose a date and time';
+}
+slotInputs.forEach((i) => i.addEventListener('change', update));
+document.getElementById('prev').addEventListener('click', () => { view.setMonth(view.getMonth() - 1); render(); });
+document.getElementById('next').addEventListener('click', () => { view.setMonth(view.getMonth() + 1); render(); });
+document.getElementById('slots').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!e.target.reportValidity()) return;
+  const t = slotInputs.find((i) => i.checked);
+  // [REPLACE] send to the studio's booking backend / WhatsApp
+  document.getElementById('done').textContent = `Requested: ${fmt(picked)} at ${t.value}. We'll confirm on WhatsApp within a working day.`;
+});
+render();
+</script>
+</body>
+</html>
