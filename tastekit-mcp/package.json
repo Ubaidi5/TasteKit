@@ -2,6 +2,16 @@
   "name": "tastekit-mcp",
   "version": "0.2.0",
   "description": "Free MCP server that makes AI coding tools interview you first, pick a real design direction, and build UI without AI slop.",
+  "homepage": "https://github.com/Ubaidi5/TasteKit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ubaidi5/TasteKit.git",
+    "directory": "tastekit-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/Ubaidi5/TasteKit/issues"
+  },
+  "author": "Ubaid Hussain",
   "type": "module",
   "bin": {
     "tastekit-mcp": "dist/index.js",
