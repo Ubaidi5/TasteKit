@@ -14,6 +14,8 @@ export interface Brief {
   stack?: string;
   /** optional visual style: glassmorphism, bento grid, neubrutalism… or none */
   style?: string;
+  /** niche id, pinned by decide_design so later layers never re-guess it from the audience text */
+  niche?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";

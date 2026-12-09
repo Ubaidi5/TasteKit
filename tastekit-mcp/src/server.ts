@@ -9,7 +9,7 @@ import { buildSpec, motionCatalog, motionRecipeDoc } from "./lib/spec.js";
 import { audit, formatAudit } from "./lib/audit.js";
 import { composeDNA, brandHexes, diverseDNAs, paletteSummary } from "./lib/compose.js";
 import { buildPalette, MOODS } from "./lib/color.js";
-import { detectNiche, getNiche, library } from "./lib/library.js";
+import { detectNiche, getNiche, library, nicheOf } from "./lib/library.js";
 import { nichePlaybook, typographyReport, layoutReport, paletteReport } from "./lib/reports.js";
 import { imageryBlock } from "./lib/imagery.js";
 import { copyBlock } from "./lib/copy.js";
@@ -90,7 +90,7 @@ export function createServer(): McpServer {
         return `### ${label}: ${r.name} (\`${r.id}\`${variant ? `, variant ${variant}` : ""})\n${r.tagline}\n- Why: ${r.why.join("; ") || "general fit"}\n- Fonts (chosen for this brand): ${fonts}\n- Colour mood: ${dna.color.mood.name} — ${paletteSummary(pal)}\n- Hero: ${dna.layout.sections.find((s) => s.slot === "hero")?.pattern.name ?? "—"}\n- Motion: ${d.motion.personality}\n- Feels like: ${d.reference}`;
       };
       const req = styleRequest(brief);
-      const sug = suggestStyles(brief, detectNiche([brief.product, brief.audience, brief.pageType].filter(Boolean).join(" "))?.id);
+      const sug = suggestStyles(brief, nicheOf(brief)?.id);
       const styleLine = req.picked
         ? `## Visual style\nThe user asked for **${req.picked.style.name}** (${req.picked.intensity}). get_design_spec includes its recipe.`
         : req.none

@@ -11,6 +11,8 @@ const overlap = (a = [], b = []) => {
     return a.filter((x) => s.has(x.toLowerCase())).length;
 };
 const RANK = { subtle: 1, expressive: 2, cinematic: 3 };
+/** Section patterns built from type alone: no room for a photo moment. */
+export const TEXT_ONLY = /\bno (?:images?|photos?|thumbnails?)\b|\b(?:type|text)[- ]only\b|\bcredits?[- ]roll|\bword ?list\b|\binline text list\b|\bnames? (?:index|list)\b|\bmarquee of names\b/i;
 /** GSAP patterns that pin a section; dropped when a signature moment already pins one. */
 const PINNING = new Set(["pinned-steps", "horizontal-scroll-section", "sticky-cards-stack"]);
 /**
@@ -24,7 +26,15 @@ export function pickMoments(opts) {
     const lvl = RANK[opts.level];
     const vibe = new Set(expandVibe(opts.vibe).map((t) => t.toLowerCase()));
     const taken = new Set(opts.heroTaken ? ["hero"] : []);
-    const slotFor = (m) => m.slots.find((s) => !taken.has(s) && opts.sections.some((x) => x.slot === s));
+    // A photo moment never lands on a section whose pattern is type-only (a credits roll, a name list):
+    // the moment would need photos the section's own design and the imagery plan both leave out.
+    const holds = (m, slot) => {
+        if (!m.minImages)
+            return true;
+        const p = opts.sections.find((x) => x.slot === slot)?.pattern;
+        return !p || !TEXT_ONLY.test(`${p.id} ${p.name} ${p.description}`);
+    };
+    const slotFor = (m) => m.slots.find((s) => !taken.has(s) && opts.sections.some((x) => x.slot === s) && holds(m, s));
     const scored = MOMENTS.map((m) => {
         const asked = m.asks.test(opts.briefText);
         const nicheFit = !!opts.nicheId && m.bestFor.includes(opts.nicheId);

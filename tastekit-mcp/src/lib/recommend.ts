@@ -1,6 +1,6 @@
 import { DIRECTIONS, type Direction } from "../data/directions.js";
 import { type Brief, motionLevel, tokenize } from "./brief-utils.js";
-import { detectNiche } from "./library.js";
+import { detectNiche, nicheOf } from "./library.js";
 
 // Which directions suit each niche (best first). Informed by the niche research.
 export const NICHE_DIRECTIONS: Record<string, string[]> = {
@@ -104,7 +104,7 @@ function scoreDirection(d: Direction, brief: Brief, nicheId?: string): Recommend
 }
 
 export function recommend(brief: Brief, count = 3): { picks: Recommendation[]; wildcard: Recommendation } {
-  const niche = detectNiche([brief.product, brief.audience, brief.pageType].filter(Boolean).join(" "));
+  const niche = nicheOf(brief);
   const ranked = DIRECTIONS.map((d) => scoreDirection(d, brief, niche?.id)).sort((a, b) => b.score - a.score);
   const picks = ranked.slice(0, Math.max(1, count - 1));
   // A deliberately different option so the user isn't choosing between near-identical looks.

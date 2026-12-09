@@ -16,6 +16,8 @@ export interface Shot {
   subject: string;
   query: string;
   aspect: string;
+  /** index tiles (one per real item) and a signature moment's photos sit outside the editorial budget */
+  of?: "tile" | "moment";
 }
 
 export interface ImageryDNA {
@@ -122,7 +124,8 @@ const queryOf = (s: string, extra: string) =>
   [...new Set(`${extra} ${s}`.replace(/\([^)]*\)/g, " ").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)))].slice(0, 5).join(" ");
 
 function subjectFor(slot: string, niche: Niche | undefined): string {
-  const pool = niche?.imagery ?? [];
+  // The niche notes mix shot ideas with delivery notes ("Large JPG/AVIF with srcset"); only shot ideas make a subject.
+  const pool = (niche?.imagery ?? []).filter((x) => !/\b(?:jpe?g|avif|webp|srcset|px|lazy|placeholder|loading|cdn|file size|compress\w*)\b/i.test(x));
   const re = SLOT_WORDS[slot];
   return (re && pool.find((x) => re.test(x))) ?? pool[0] ?? "the real product, place or people of this brand";
 }
@@ -140,8 +143,11 @@ export function planShots(opts: {
   const isTile = (slot: string) => TILE_SLOTS.has(slot) || (portfolio && slot === "gallery");
   for (const { slot, pattern } of opts.sections) {
     if (["nav", "footer"].includes(slot)) continue;
-    const moment = opts.moments?.find((m) => m.slot === slot)?.moment.id;
+    const owner = opts.moments?.find((m) => m.slot === slot)?.moment;
+    const moment = owner?.id;
     let count = slotCount(slot, pattern, opts.niche?.id);
+    // A moment's section always gets the photos the moment needs (a counter-scrolling wall with no photos is nothing).
+    if (owner?.minImages) count = Math.max(count, owner.id === "counter-columns" ? 9 : owner.minImages);
     if (moment === "pinned-image-sequence") count = 5;
     else if (moment === "horizontal-rail" && count) count = Math.max(count, 6);
     else if (moment === "zoom-through-hero") count = 1;
@@ -152,12 +158,12 @@ export function planShots(opts: {
   }
   // Over budget: trim the lowest-priority sections first (down to 0, then they join noImage).
   const rank = (s: string) => { const i = PRIORITY.indexOf(s); return i < 0 ? PRIORITY.length : i; };
-  const editorial = shots.filter((s) => !isTile(s.slot));
+  const editorial = shots.filter((s) => !isTile(s.slot) && !opts.moments?.some((m) => m.slot === s.slot && m.moment.minImages >= 4));
   let total = editorial.reduce((n, s) => n + s.count, 0);
   for (const s of [...editorial].sort((a, b) => rank(b.slot) - rank(a.slot))) {
     if (total <= opts.budget.max) break;
-    const fixed = opts.moments?.some((m) => m.slot === s.slot);
-    const floor = fixed || ["hero", "gallery"].includes(s.slot) ? Math.min(s.count, s.slot === "hero" ? 1 : 3) : 0;
+    const need = opts.moments?.find((m) => m.slot === s.slot)?.moment.minImages ?? 0;
+    const floor = Math.max(need, ["hero", "gallery"].includes(s.slot) || need ? Math.min(s.count, s.slot === "hero" ? 1 : 3) : 0);
     const cut = Math.min(s.count - floor, total - opts.budget.max);
     s.count -= cut;
     total -= cut;
@@ -171,7 +177,14 @@ export function planShots(opts: {
     s.count = 0;
   }
   for (const s of shots.filter((x) => !x.count)) noImage.push(s.slot);
-  return { shots: shots.filter((s) => s.count).map((s) => (isTile(s.slot) ? { ...s, subject: `${s.subject} (one per real item: these are index tiles, not decoration)` } : s)), noImage };
+  const owned = (slot: string) => opts.moments?.some((m) => m.slot === slot && m.moment.minImages >= 4);
+  return {
+    shots: shots.filter((s) => s.count).map((s) =>
+      isTile(s.slot) ? { ...s, of: "tile" as const, subject: `${s.subject} (one per real item: these are index tiles, not decoration)` }
+      : owned(s.slot) ? { ...s, of: "moment" as const }
+      : s),
+    noImage,
+  };
 }
 
 const fitScore = (personality: string[], vibe: Set<string>) => personality.filter((p) => vibe.has(p)).length;
@@ -245,10 +258,10 @@ export const SOURCING = [
 export function imageryBlock(im: ImageryDNA, sourcesNote = ""): string {
   // Index tiles (one per real product/project) sit outside the editorial budget, so they are counted apart:
   // a single total ("15 images, budget 6–9") reads as a plan that breaks its own budget.
-  const editorial = im.shots.filter((s) => !TILE_SLOTS.has(s.slot)).reduce((n, s) => n + s.count, 0);
-  const tiles = im.shots.filter((s) => TILE_SLOTS.has(s.slot)).reduce((n, s) => n + s.count, 0);
-  const tileNote = tiles ? ` + ${tiles} index tile${tiles === 1 ? "" : "s"} (one per real item, outside the budget)` : "";
-  return `## Imagery — ${editorial} images (budget ${im.budget.min}–${im.budget.max})${tileNote}
+  const sum = (f: (s: Shot) => boolean) => im.shots.filter(f).reduce((n, s) => n + s.count, 0);
+  const editorial = sum((s) => !s.of), tiles = sum((s) => s.of === "tile"), moment = sum((s) => s.of === "moment");
+  const tileNote = (tiles ? ` + ${tiles} index tile${tiles === 1 ? "" : "s"} (one per real item)` : "") + (moment ? ` + ${moment} for the signature moments` : "") + (tiles || moment ? ", outside the budget" : "");
+  return `## Imagery — ${editorial} image${editorial === 1 ? "" : "s"} (budget ${im.budget.min}–${im.budget.max})${tileNote}
 ${im.budget.why}. More is not better: an image in every card is the AI-template look.
 
 | Section | Images | What the photo shows | Search query | Aspect |

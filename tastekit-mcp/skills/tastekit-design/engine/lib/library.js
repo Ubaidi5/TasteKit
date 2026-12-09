@@ -60,6 +60,19 @@ export function getNiche(id) {
     return library().niches.find((n) => n.id === id);
 }
 /** Match free text (product description etc.) to a niche id. */
+/**
+ * The brief's niche. A niche pinned by decide_design wins; otherwise the product line decides, and only
+ * when it names nothing do audience/page type count. (The decided audience sentence mentions "brides",
+ * which used to flip "wedding and portrait photographer" from the photographer niche to the wedding one.)
+ */
+export function nicheOf(brief) {
+    if (brief.niche) {
+        const n = library().niches.find((x) => x.id === brief.niche);
+        if (n)
+            return n;
+    }
+    return detectNiche(brief.product ?? "") ?? detectNiche([brief.product, brief.audience, brief.pageType].filter(Boolean).join(" "));
+}
 export function detectNiche(text) {
     const t = ` ${text.toLowerCase()} `;
     let best;

@@ -1,6 +1,7 @@
 // The "design DNA" composer. Given a brief (and optionally a direction),
 // it picks typography, colour, layout and motion from the library with
 // seeded variation, so every brand gets its own combination.
+import { MOMENTS } from "../data/moments.js";
 import { pickUiSystem } from "./ui-system.js";
 import { motionLevel, tokenize } from "./brief-utils.js";
 import { buildPalette, resolveRoles, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch } from "./color.js";
@@ -9,7 +10,7 @@ import { pickMotion } from "./motion-pick.js";
 import { styleRequest } from "./styles.js";
 import { pickImagery } from "./imagery.js";
 import { pickCopy } from "./copy.js";
-import { detectNiche, getFont, library } from "./library.js";
+import { nicheOf, getFont, library } from "./library.js";
 import { pickManyWeighted, pickWeighted, rng, seedFrom } from "./seed.js";
 import { clashCount, expandVibe, fitCount, groupFit, textTraits, vibeGroups } from "./taste.js";
 const SECTION_ALIASES = [
@@ -302,6 +303,9 @@ export function pickLayout(words, niche, rand, slots, primary, brief) {
     }
     const offer = slots ? { order, leftOut: [] } : dropUnofferedSections(order, niche?.id, brief);
     order = offer.order;
+    // Patterns made for one kind of business inside a broad niche only compete when the brief is that business.
+    const what = `${brief?.product ?? ""} ${brief?.content ?? ""}`;
+    const scoped = (p) => !p.onlyFor || new RegExp(p.onlyFor, "i").test(what);
     // Niche-specific patterns found by the niche researchers, slotted by name.
     const nicheExtras = {};
     for (const np of niche?.layoutPatterns ?? []) {
@@ -326,7 +330,7 @@ export function pickLayout(words, niche, rand, slots, primary, brief) {
     };
     const sections = order
         .map((slot) => {
-        const lib_ = (lib.sections[slot] ?? []).filter((p) => !p.generic);
+        const lib_ = (lib.sections[slot] ?? []).filter((p) => !p.generic && scoped(p));
         const scoreOf = (p) => {
             const traits = [...p.personality, ...textTraits(p.description)];
             let sc = overlap(p.personality, primary ?? words) * 2 + overlap(p.personality, words) * 0.5 + (p.seenOn?.length ? 0.5 : 0);
@@ -363,7 +367,9 @@ export function pickLayout(words, niche, rand, slots, primary, brief) {
     const top = primary ?? words;
     const gScore = (personality) => (personality.includes("generic") ? -99 : overlap(personality, top) * 3 + overlap(personality, words));
     const grid = pickWeighted(lib.grids.map((g) => ({ item: g, score: gScore(g.personality) })), rand, 3, 1.5);
-    const rhythm = pickWeighted(lib.pageRhythms.map((r) => ({ item: r, score: gScore(r.personality) })), rand, 3, 1.5);
+    // Sideways page rhythms only when the brief asks for sideways scrolling (as a default it felt hijacked).
+    const sideways = !!MOMENTS.find((m) => m.id === "horizontal-rail")?.asks.test([brief?.product, brief?.vibe, brief?.references, brief?.motion, brief?.content].filter(Boolean).join(" "));
+    const rhythm = pickWeighted(lib.pageRhythms.filter((r) => sideways || !/\b(?:sideways|horizontal)\b/i.test(`${r.name} ${r.description}`)).map((r) => ({ item: r, score: gScore(r.personality) })), rand, 3, 1.5);
     // Attach the niche's must-have items to the section they belong to (a store's nav must have search + bag).
     const withMust = sections.map((x) => ({
         ...x,
@@ -391,7 +397,7 @@ export function brandKey(brief) {
     return (m ? m[1] : p).toLowerCase().replace(/\s+/g, " ").trim();
 }
 export function composeDNA(brief, direction, variant = 0) {
-    const niche = detectNiche([brief.product, brief.audience, brief.pageType].filter(Boolean).join(" "));
+    const niche = nicheOf(brief);
     const words = briefWords(brief, direction, niche);
     const seed = seedFrom(brandKey(brief), brief.brand, direction?.id, variant);
     const rand = rng(seed);

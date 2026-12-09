@@ -67,6 +67,8 @@ export interface SectionPattern {
   bestFor: string[];
   generic?: boolean;
   seenOn?: string[];
+  /** regex (case-insensitive) the brief's product/content must match: a pattern for one kind of business inside a broad niche (a planning app's toolset strip is not for a wedding photographer) */
+  onlyFor?: string;
 }
 
 export interface LayoutLibrary {
@@ -251,6 +253,16 @@ export function getNiche(id: string): Niche | undefined {
 }
 
 /** Match free text (product description etc.) to a niche id. */
+/**
+ * The brief's niche. A niche pinned by decide_design wins; otherwise the product line decides, and only
+ * when it names nothing do audience/page type count. (The decided audience sentence mentions "brides",
+ * which used to flip "wedding and portrait photographer" from the photographer niche to the wedding one.)
+ */
+export function nicheOf(brief: { niche?: string; product?: string; audience?: string; pageType?: string }): Niche | undefined {
+  if (brief.niche) { const n = library().niches.find((x) => x.id === brief.niche); if (n) return n; }
+  return detectNiche(brief.product ?? "") ?? detectNiche([brief.product, brief.audience, brief.pageType].filter(Boolean).join(" "));
+}
+
 export function detectNiche(text: string): Niche | undefined {
   const t = ` ${text.toLowerCase()} `;
   let best: { n: Niche; s: number } | undefined;

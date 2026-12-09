@@ -1525,7 +1525,8 @@
     "seenOn": [
      "Zola",
      "Joy (withjoy)"
-    ]
+    ],
+    "onlyFor": "\\b(?:platform|app|registry|rsvp|wedding website|website builder|planning tool|marketplace|directory)\\b"
    }
   ],
   "story": [

@@ -328,7 +328,7 @@ Don't use for: The hero (the LCP image must not move in), dense product UIs, mor
 
 ---
 
-_Sections:_ gallery, product-grid, team · _Best for:_ photographer-portfolio, designer-portfolio, creative-agency, fashion-ecommerce, wedding, hotel-travel · _From level:_ expressive
+_Sections:_ gallery, product-grid, work-index · _Best for:_ photographer-portfolio, designer-portfolio, creative-agency, fashion-ecommerce, wedding, hotel-travel · _From level:_ expressive
 
 ## Counter-scrolling columns (`counter-columns`)
 A three-column image wall where the middle column drifts up while the outer ones drift down as the visitor scrolls past, so the grid feels alive and slightly tilted in time. No pinning; the page scrolls normally.
