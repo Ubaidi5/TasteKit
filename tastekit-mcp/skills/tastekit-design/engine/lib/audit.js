@@ -155,6 +155,16 @@ export function audit(rawCode, directionId, fonts) {
             return false;
         const word = (hit[2] ?? hit[3] ?? "").trim();
         const rest = inner.replace(hit[0], " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+        // Line-level emphasis is what professionals do: the styled part is a whole line (its own <br>-separated line
+        // or a block span), or the headline is a two/three-word name split into tones (NOOR HEIGHTS).
+        const lines = inner.split(/<br\s*\/?>/i).map((l) => l.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()).filter(Boolean);
+        const wholeLine = lines.length > 1 && lines.some((l) => l === word);
+        const block = /display\s*:\s*block|\b(?:line|block|row)\b/i.test(hit[0].slice(0, hit[0].indexOf(">")));
+        // A name split into two tones: 2–3 capitalised words, the styled one only recoloured (not italic/serif/script).
+        const all = `${rest} ${word}`.split(/\s+/);
+        const nameSplit = all.length <= 3 && all.every((w) => /^[A-Z0-9]/.test(w)) && !/<(?:em|i)\b|italic|serif|script/i.test(hit[0].slice(0, hit[0].indexOf(">") + 1));
+        if (wholeLine || block || nameSplit)
+            return false;
         return word.split(/\s+/).length <= 3 && rest.length > 0;
     });
     if (accentWordHeads.length)

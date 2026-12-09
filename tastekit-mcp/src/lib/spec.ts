@@ -8,6 +8,7 @@ import { systemCss } from "./systems.js";
 import { colorCss, shadeGuide, STEPS } from "./color.js";
 import { styleBlock } from "./styles.js";
 import { imageryBlock } from "./imagery.js";
+import { heroBlock } from "./hero.js";
 import { copyBlock } from "./copy.js";
 import { MOMENTS, type Moment } from "../data/moments.js";
 import { lineHeightFor, pickUiSystem, trackingFor, uiCssVars, uiResponsiveBlock, uiShapeBlock, uiTheme } from "./ui-system.js";
@@ -25,7 +26,7 @@ export const ANTI_SLOP_RULES = [
   "One primary accent colour used with restraint. Colours come ONLY from the tokens and the primary / secondary / neutral shades below.",
   "Every animation must have a prefers-reduced-motion fallback. Never `transition: all`.",
   "Real hierarchy: one dominant element per section. Big type contrast between headline and body.",
-  "Never style ONE word differently inside a headline (an italic/serif word, a coloured word, a highlighted word). 0 of 30 professional templates do it; it is the #1 AI tell. Emphasis applies to a whole line, a whole clause, or an attached object (number, image, index).",
+  "Never style ONE word differently inside a headline sentence (an italic/serif word, a coloured word, a highlighted word). 0 of 30 professional templates do it; it is the #1 AI tell. Emphasis applies to a whole line set on its own line (a serif second line in italic), a whole clause, a brand or product name split into two tones, or an attached object (number, image, index).",
   "No 4–6 word slogan headlines on every section. Follow the Type system's headline-copy rule (a name/label, or a full sentence with a full stop).",
   "Accessible: 4.5:1 text contrast, visible focus states, alt text, semantic HTML landmarks.",
 ];
@@ -220,7 +221,7 @@ ${dna?.style ? styleBlock(dna.style, dna.color, theme) + "\n" : ""}
 ## Layout
 ${list(d.layout)}
 
-${layoutBlock(structure, dna)}
+${dna ? heroBlock(dna.hero) + "\n\n" : ""}${layoutBlock(structure, dna)}
 
 ${uiResponsiveBlock(ui)}
 
@@ -414,7 +415,7 @@ ${p.label.css}. (Instead of letter-spaced tiny-caps eyebrows.)
 
 ### Emphasis — ${p.emphasis.name}
 ${p.emphasis.how}
-The ONLY emphasis device on this page. Never italicise, recolour or swap the font of a single word inside a headline.
+The ONLY emphasis device in section headlines (the hero follows its recipe, always line-level). Never italicise, recolour or swap the font of a single word inside a sentence.
 ${library().typeRules.treatments.length ? `\nOptional extra signature (once at most): **${library().typeRules.treatments.find((x) => x.personality.some((q) => t.personality.includes(q)))?.name ?? library().typeRules.treatments[0].name}**.` : ""}`;
 }
 

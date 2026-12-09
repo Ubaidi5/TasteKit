@@ -21,5 +21,6 @@ The AI-default page is always the same stack: centered hero → logo strip → 3
 - One primary action per section.
 
 ## Files
+- [references/heroes.md](references/heroes.md): the hero catalog. Full hero recipes in 14 families (depth order, subject, type tuned to the image, objects around the headline, mobile, motion). The spec picks one; switch with `hero: "<id>"`.
 - [references/grids-and-rhythm.md](references/grids-and-rhythm.md): grid systems and page rhythms.
 - `references/sections/<section>.md`: every pattern for that section, with wireframe, description, personality, niches and the sites where it was seen.

@@ -12,6 +12,7 @@
 //   tastekit recipes   [id id ...]
 //   tastekit audit     <file...> [--direction id] [--fonts "A,B"]
 
+import { heroCatalog } from "./lib/hero.js";
 import { readFileSync } from "node:fs";
 import { DIRECTIONS, getDirection } from "./data/directions.js";
 import { audit, formatAudit } from "./lib/audit.js";
@@ -68,6 +69,7 @@ const brief = (): Brief => ({
   brand: flags.brand,
   content: flags.content,
   stack: flags.stack,
+  hero: flags.hero,
 });
 
 switch (cmd) {
@@ -162,6 +164,11 @@ switch (cmd) {
   case "imagery": {
     const dna = composeDNA(brief(), flags.direction ? getDirection(flags.direction) : undefined, variant);
     out(imageryBlock(dna.imagery));
+    break;
+  }
+  case "heroes":
+  case "hero": {
+    out(heroCatalog(pos.join(" ") || undefined));
     break;
   }
   case "style": {
