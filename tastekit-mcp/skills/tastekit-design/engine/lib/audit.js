@@ -175,7 +175,11 @@ export function audit(rawCode, directionId, fonts) {
         add({ rule: "emoji-icons", severity: "warning", message: `${emojiIcons} emoji used as icons.`, fix: "Use a consistent SVG icon set (Lucide, Phosphor) or no icons." });
     // --- Layout ---
     const classAttrs = code.match(/\bclass(?:Name)?\s*=\s*(?:"[^"]*"|'[^']*'|\{`[^`]*`\})/g) ?? [];
-    const threeCols = classAttrs.filter((c) => /(?:^|[\s"'`:])(?:\w+:)?grid-cols-3\b/.test(c)).length + count(code, /grid-template-columns\s*:\s*repeat\(\s*3\s*,/g);
+    // Three equal columns are only the AI tell when they hold feature/service cards. Photo walls (counter-scrolling
+    // columns, galleries), pricing collections the spec prescribes, stats rows and footers are not that.
+    const NOT_CARDS = /drift|gallery|photo|image|img|masonry|price|pricing|plan|tier|collection|package|stats?\b|metric|footer|credits?|logo|calendar|month/i;
+    const cssThree = [...code.matchAll(/([^{}]{0,200})\{[^{}]*grid-template-columns\s*:\s*repeat\(\s*3\s*,/g)].filter((m) => !NOT_CARDS.test(m[1])).length;
+    const threeCols = classAttrs.filter((c) => /(?:^|[\s"'`:])(?:\w+:)?grid-cols-3\b/.test(c) && !NOT_CARDS.test(c)).length + cssThree;
     const iconCircles = classAttrs.filter((c) => /\brounded-full\b/.test(c) && /\bbg-[a-z]+-(?:50|100)\b/.test(c)).length;
     if (threeCols >= 2 || (threeCols >= 1 && iconCircles >= 2))
         add({ rule: "three-card-grid", severity: "warning", message: "The classic 3-identical-cards feature grid (often with icons in coloured circles).", fix: "Show features as real product moments: alternating rows, a bento with unequal tiles, a numbered list, or one deep-dive." });

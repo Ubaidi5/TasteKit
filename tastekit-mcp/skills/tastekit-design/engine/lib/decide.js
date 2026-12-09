@@ -71,7 +71,7 @@ export function decide(request, given = {}, variant = 0) {
     const motion = keep("motion", asksMotion ?? call.motion, asksMotion ? "the words you used" : call.motion === "subtle" ? "trust comes from calm here; one signature moment is still allowed if you ask" : call.motion === "cinematic" ? "award-level sites in this niche tell the story with scroll; you get signature moments" : "noticeable motion with 1–2 signature moments, never on every section");
     const theme = keep("theme", request.match(THEME_WORDS)?.[0] ?? "you decide", "the direction's own default");
     const style = keep("style", "none", "most brands read best without a visual effect");
-    const brief = { ...given, product, vibe, audience, goal, pageType, motion, theme, style };
+    const brief = { ...given, product, vibe, audience, goal, pageType, motion, theme, style, ...(niche && !given.niche ? { niche: niche.id } : {}) };
     const { picks } = recommend(brief);
     // The top pick usually; the runner-up for some brands (and on re-roll) so a niche doesn't always get one look.
     const top = picks.slice(0, 2);

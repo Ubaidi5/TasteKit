@@ -54,6 +54,6 @@ Reference data: [references/templates.md](references/templates.md) has per-templ
 - Headlines follow the spec's **Type system**, **Section labels** and **Emphasis**, all measured from 30 professional Webflow templates. Never style ONE word differently inside a headline (italic/serif/colour). That is the #1 AI tell, and the lint flags it.
 - Shape follows the spec's **Shape & components**: four radius roles plus a pill, the given control heights, and its elevation strategy (no shadowed cards unless it says so). Layout follows its **Responsive** plan.
 - Colour follows the spec's **Colour system** (accent share and job), from the spec's tokens. Neutrals stay tinted: no pure #FFF/#000, no Tailwind grays.
-- Every section uses the spec's pattern. If the generic version (centered hero + 2 buttons, 3 icon cards, testimonial cards, 3-column pricing) creeps back in, replace it.
+- Every section uses the spec's pattern. If the generic version (centered hero + 2 buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one) creeps back in, replace it.
 - Copy follows the spec's **Copy** section: section heads of about 4 words (full sentences for argument sections), no stacked fragments, mirrored pairs, ", not X" or "for people who…", one long specific sentence per section, and CTAs that name the thing. No "unlock / elevate / seamless", no fake round numbers, no "John Doe".
 - Don't copy any reference site. The playbooks describe patterns, not designs to clone.

@@ -413,6 +413,6 @@ ${L.rhythm ? `- Rhythm: **${L.rhythm.name}** — ${L.rhythm.description}` : ""}
 
 ${secs}
 ${L.leftOut?.length ? `\nLeft out: ${L.leftOut.map((l) => `**${l.slot}** (${l.why})`).join("; ")}.\n` : ""}
-Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3-column pricing). Leave out sections the brand has no real content for.
+Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one). Leave out sections the brand has no real content for.
 **Anti-template:** ${structure.antiTemplate}`;
 }

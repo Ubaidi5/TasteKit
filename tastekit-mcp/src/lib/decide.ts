@@ -104,7 +104,7 @@ export function decide(request: string, given: Partial<Brief> = {}, variant = 0)
   const theme = keep("theme", request.match(THEME_WORDS)?.[0] ?? "you decide", "the direction's own default");
   const style = keep("style", "none", "most brands read best without a visual effect");
 
-  const brief: Brief = { ...given, product, vibe, audience, goal, pageType, motion, theme, style };
+  const brief: Brief = { ...given, product, vibe, audience, goal, pageType, motion, theme, style, ...(niche && !given.niche ? { niche: niche.id } : {}) };
   const { picks } = recommend(brief);
   // The top pick usually; the runner-up for some brands (and on re-roll) so a niche doesn't always get one look.
   const top = picks.slice(0, 2);

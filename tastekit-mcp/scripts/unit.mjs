@@ -721,4 +721,47 @@ t("audit: calibrated component rules fire on real problems only", () => {
   assert.ok(!rules("<style>h1{font-size:28px;line-height:1.4}</style><h1>a</h1>").includes("loose-display-leading"));
 });
 
+t("decide: the decided niche sticks (audience text never re-detects another niche)", () => {
+  const d = decide("Website for a wedding and portrait photographer in Lahore");
+  assert.equal(d.niche?.id, "photographer-portfolio");
+  assert.equal(d.brief.niche, "photographer-portfolio");
+  assert.equal(composeDNA(d.brief, d.direction).niche?.id, "photographer-portfolio");
+  // Without the pinned id, product text still beats the audience sentence ("brides/clients").
+  const { niche: _, ...loose } = d.brief;
+  assert.equal(composeDNA(loose, d.direction).niche?.id, "photographer-portfolio");
+});
+t("layout: platform-only patterns stay out of other businesses in a broad niche", () => {
+  const toolset = library().layout.sections.features.find((p) => p.id === "feat-planning-toolset-thumb-strip");
+  assert.ok(toolset?.onlyFor, "toolset strip is scoped");
+  for (let v = 0; v < 8; v++) {
+    const d = decide("Wedding photographer in Lahore", {}, v);
+    assert.ok(!composeDNA(d.brief, d.direction, v).layout.sections.some((s) => s.pattern.id === toolset.id), `variant ${v}`);
+  }
+  assert.ok(new RegExp(toolset.onlyFor, "i").test("wedding planning app with registry and RSVP"));
+});
+t("moments: every photo moment gets a section that carries its photos", () => {
+  for (const m of MOMENTS) assert.equal(typeof m.minImages, "number", m.id);
+  for (const r of ["Website for a wedding and portrait photographer in Lahore", "Wedding photographer in Lahore", "wedding planning app with registry and RSVP", "fashion store in Karachi", "architecture studio"]) {
+    for (let v = 0; v < 4; v++) {
+      const d = decide(r, {}, v);
+      const dna = composeDNA(d.brief, d.direction, v);
+      for (const x of dna.motion?.moments ?? []) {
+        if (!x.moment.minImages) continue;
+        const shot = dna.imagery.shots.find((s) => s.slot === x.slot);
+        assert.ok(shot && shot.count >= x.moment.minImages, `${r} v${v}: ${x.moment.id} on ${x.slot} has ${shot?.count ?? 0} photos`);
+      }
+      assert.ok(!/sideways|horizontal/i.test(dna.layout.rhythm?.description ?? ""), `${r} v${v}: sideways rhythm without an ask`);
+    }
+  }
+  // A type-only section (credits roll) never hosts a photo moment.
+  const credits = library().layout.sections.team.find((p) => p.id === "team-credits-roll-roster");
+  const got = pickMoments({ level: "cinematic", vibe: "editorial, cinematic", nicheId: "wedding", briefText: "counter-scrolling columns", sections: [{ slot: "team", pattern: credits }], rand: rng(1) });
+  assert.ok(!got.some((x) => x.moment.minImages && x.slot === "team"));
+});
+t("audit: three equal columns are only flagged when they are feature cards", () => {
+  assert.ok(!rules("<style>.drift{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.collections{display:grid;grid-template-columns:repeat(3,1fr)}</style><h1>a</h1>").includes("three-card-grid"));
+  assert.ok(rules("<style>.features{display:grid;grid-template-columns:repeat(3,1fr)}.services{display:grid;grid-template-columns:repeat(3,1fr)}</style><h1>a</h1>").includes("three-card-grid"));
+  assert.ok(!rules('<div class="grid grid-cols-3 gallery"></div><div class="grid md:grid-cols-3 pricing"></div>').includes("three-card-grid"));
+});
+
 console.log(`✔ unit: ${n} regression groups passed`);
