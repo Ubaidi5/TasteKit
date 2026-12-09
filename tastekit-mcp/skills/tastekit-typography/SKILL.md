@@ -22,7 +22,7 @@ Typography is the #1 reason UI looks AI-generated. Every AI tool reaches for the
    - Next.js: `next/font`.
 
 ## Hard rules
-- **Never style one word differently inside a headline** (serif-italic word, coloured word, highlighted word). 0 of 30 professional templates do it, and it is the #1 AI tell. Emphasis goes on a whole line or clause, or an attached object (number, image, index). `audit_ui` flags it (`accent-word-headline`).
+- **Never style one word differently inside a headline** (serif-italic word, coloured word, highlighted word). 0 of 30 professional templates do it, and it is the #1 AI tell. Emphasis goes on a whole line (a second line in italic, on its own line), a whole clause, a brand name split into two tones, or an attached object (number, image, index). `audit_ui` flags it (`accent-word-headline`).
 - Headline copy follows the system: a 1–3 word name/label, or a full sentence ending in a full stop. Not a 4–6 word slogan on every section.
 - Display type defaults to regular/light weight. Bold display only when the system says so.
 - Never use these AI-default fonts unless they are the user's brand fonts: see "Overused" in [references/rules.md](references/rules.md).

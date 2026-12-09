@@ -69,6 +69,8 @@ export interface SectionPattern {
   seenOn?: string[];
   /** regex (case-insensitive) the brief's product/content must match: a pattern for one kind of business inside a broad niche (a planning app's toolset strip is not for a wedding photographer) */
   onlyFor?: string;
+  /** photos this section carries (set by the hero catalog) */
+  images?: number;
 }
 
 export interface LayoutLibrary {

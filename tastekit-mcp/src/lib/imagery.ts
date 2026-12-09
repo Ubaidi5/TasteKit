@@ -70,7 +70,7 @@ function slotCount(slot: string, p: SectionPattern | undefined, nicheId?: string
   const mentions = /\b(?:photo|image|portrait|picture|video)s?\b/i.test(t);
   if (/\bno (?:images?|photos?)\b/i.test(t)) return 0;
   switch (slot) {
-    case "hero": return heroCount(p);
+    case "hero": return p?.images ?? heroCount(p);
     case "gallery": return 6;
     case "work-index": return mentions ? 5 : 0;
     case "product-grid": return 6;

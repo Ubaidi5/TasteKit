@@ -20,6 +20,7 @@ You are building UI that must NOT look AI-generated. The usual AI output is the 
 | Direction | `recommend_directions` | `directions --product … --vibe …` | — |
 | Typography | `get_typography` | `typography --product … --vibe …` | `tastekit-typography` |
 | Colour | `get_color_palette` | `palette --product … --vibe … [--brand "#hex"]` | `tastekit-color` |
+| Hero | `get_hero_catalog` | `heroes [id/family/niche]` | `tastekit-layout` |
 | Layout | `get_layout_patterns` | `layout --product …` / `layout --section hero` | `tastekit-layout` |
 | Motion | `get_motion_recipes` | `recipes [ids]` | `tastekit-motion` |
 | Copy | `get_copy_guide` | `copy --product … --vibe …` | `tastekit-copy` |
@@ -51,7 +52,8 @@ Reference data: [references/templates.md](references/templates.md) has per-templ
 
 ## Non-negotiables
 - Fonts come only from the spec (or the user's brand). Never fall back to the AI-default fonts listed in `tastekit-typography`.
-- Headlines follow the spec's **Type system**, **Section labels** and **Emphasis**, all measured from 30 professional Webflow templates. Never style ONE word differently inside a headline (italic/serif/colour). That is the #1 AI tell, and the lint flags it.
+- Headlines follow the spec's **Type system**, **Section labels** and **Emphasis**, all measured from 30 professional Webflow templates. Never style ONE word differently inside a headline sentence (italic/serif/colour). That is the #1 AI tell, and the lint flags it. Line-level emphasis is fine: a second line in italic on its own line, a whole clause, a brand name split into two tones.
+- Build the hero exactly from the spec's **Hero** block: its layer order (what sits in front of what), type size and placement, the colour sampled from the image, and the objects around the headline. It is the part of the page people judge first.
 - Shape follows the spec's **Shape & components**: four radius roles plus a pill, the given control heights, and its elevation strategy (no shadowed cards unless it says so). Layout follows its **Responsive** plan.
 - Colour follows the spec's **Colour system** (accent share and job), from the spec's tokens. Neutrals stay tinted: no pure #FFF/#000, no Tailwind grays.
 - Every section uses the spec's pattern. If the generic version (centered hero + 2 buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one) creeps back in, replace it.

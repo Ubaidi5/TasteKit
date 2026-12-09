@@ -3,25 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TasteKit · Moments Lab</title>
-<meta name="description" content="Every TasteKit signature scroll moment on one page, using the exact recipe code.">
+<title>Moments Lab · TasteKit</title>
+<meta name="description" content="Every TasteKit signature scroll moment on one page, running the exact recipe code the engine hands to the builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root { --bg: #f4f1ea; --surface: #e9e3d6; --text: #1d1b17; --muted: #6b655a; --border: #d3ccbd; --accent: #d9542b; --primary-200: #c9d6cf;
-  --neutral-50: #f7f5f0; --neutral-950: #141310; --ease: cubic-bezier(.22, 1, .36, 1); --radius-image: 4px; color-scheme: light; }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 ui-sans-serif, system-ui, sans-serif; overflow-x: clip; }
-h1, h2, h3 { line-height: 1.05; letter-spacing: -.02em; margin: 0 0 .5em; font-weight: 600; }
-img { max-width: 100%; }
-a { color: inherit; }
-.lab { font: 12px/1.4 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 1rem; }
-.top { padding: 14vh 6vw 8vh; max-width: 70rem; }
-.top h1 { font-size: clamp(2.6rem, 8vw, 7rem); }
-.toc { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; list-style: none; }
-.lab-head { padding: 16vh 6vw 6vh; max-width: 52rem; border-top: 1px solid var(--border); }
-.lab-head h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+
+:root {
+  --paper: #f1eee7; --paper-2: #e8e3d8; --paper-3: #ddd6c8; --ink: #15130f; --ink-2: #3b372f; --muted: #756e60;
+  --rule: rgba(21, 19, 15, .14); --rule-strong: rgba(21, 19, 15, .32); --accent: #d24f29;
+  --night: #121110; --night-2: #1d1b17; --night-rule: rgba(241, 238, 231, .14); --night-muted: #a59e8f;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif; --sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gutter: clamp(20px, 4vw, 64px); --ease: cubic-bezier(.22, 1, .36, 1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+::selection { background: var(--accent); color: var(--paper); }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; font-feature-settings: "tnum"; }
+.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 2px; }
+.u:hover, .u:focus-visible, .u[aria-current="page"] { background-size: 100% 1px; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
+  padding: 14px var(--gutter); background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid transparent; transition: border-color .4s var(--ease); }
+.bar.is-stuck { border-bottom-color: var(--rule); }
+.mark { display: inline-flex; align-items: baseline; gap: 10px; font: 400 27px/1 var(--serif); letter-spacing: -.01em; padding-block: 9px; }
+.mark sup { font: 500 10px/1 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
+.nav a { font-size: 14px; font-weight: 500; display: inline-flex; gap: 6px; align-items: baseline; padding-block: 12px; }
+.nav a span { font: 500 9.5px/1 var(--mono); color: var(--muted); }
+.bar-end { justify-self: end; display: flex; gap: 22px; align-items: center; color: var(--muted); }
+.bar-end a { color: var(--ink); font-size: 14px; font-weight: 500; padding-block: 12px; }
+.clock { min-width: 11ch; text-align: right; }
+@media (max-width: 860px) {
+  .bar { grid-template-columns: 1fr auto; }
+  .nav { grid-column: 1 / -1; order: 3; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .clock { display: none; }
+}
+
+/* reveal */
+.rv { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; }
+.rv-clip { clip-path: inset(12% 0 0 0 round 12px); transition: clip-path 1.3s var(--ease); transition-delay: var(--d, 0s); }
+.rv-clip.in { clip-path: inset(0 0 0 0 round 12px); }
+@media (prefers-reduced-motion: reduce) { .rv, .rv-clip { opacity: 1; transform: none; clip-path: none; transition: none; } }
+
+/* footer */
+.foot { background: var(--night); color: var(--paper); padding: clamp(64px, 10vw, 140px) var(--gutter) 0; overflow: hidden; }
+.foot-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; padding-bottom: clamp(48px, 7vw, 96px); border-bottom: 1px solid var(--night-rule); }
+.foot-lede { grid-column: 1 / span 6; font: 400 clamp(28px, 3.4vw, 48px)/1.08 var(--serif); letter-spacing: -.01em; margin: 0; max-width: 20ch; }
+.foot-lede em { color: var(--night-muted); }
+.foot-cols { grid-column: 8 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.foot-cols p { margin: 0 0 14px; color: var(--night-muted); }
+.foot-cols a { display: block; padding-block: 7px; font-size: 15px; }
+.foot-word { font: 400 clamp(110px, 27vw, 430px)/.72 var(--serif); letter-spacing: -.045em; margin: 0; padding-top: .12em; white-space: nowrap; transform: translateY(.1em); }
+.foot-meta { display: flex; justify-content: space-between; gap: 24px; padding: 22px 0 26px; color: var(--night-muted); border-top: 1px solid var(--night-rule); position: relative; z-index: 1; background: var(--night); flex-wrap: wrap; }
+@media (max-width: 860px) { .foot-lede, .foot-cols { grid-column: 1 / -1; } }
+
+:root { --bg: var(--paper); --surface: var(--paper-2); --text: var(--ink); --border: #d3ccbd; --primary-200: #d9cbb8;
+  --neutral-50: #f7f5f0; --neutral-950: var(--night); --radius-image: 4px; }
+/* the bar steps aside while a moment pins the screen, and comes back on the way up */
+.bar { transition: border-color .4s var(--ease), transform .5s var(--ease); }
+.bar.is-away { transform: translateY(-101%); }
+main h1, main h2, main h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.025em; line-height: 1; margin: 0 0 .5em; }
+.lab { font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 1rem; }
+code { font: 13px var(--mono); }
+
+.ml-intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; padding: clamp(48px, 9vh, 120px) var(--gutter) clamp(48px, 7vh, 88px); }
+.ml-k { grid-column: 1 / -1; display: flex; justify-content: space-between; color: var(--muted); padding-bottom: 22px; margin: 0 0 clamp(32px, 6vh, 72px); border-bottom: 1px solid var(--rule); }
+.ml-intro h1 { grid-column: 1 / span 9; margin: 0; font: 400 clamp(50px, 8vw, 140px)/.92 var(--serif); letter-spacing: -.035em; }
+.ml-intro h1 span, .ml-intro h1 em { display: block; } .ml-intro h1 em { color: var(--muted); }
+.ml-side { grid-column: 10 / -1; align-self: end; margin: 0; padding-bottom: .5em; color: var(--ink-2); max-width: 34ch; }
+
+.ml-index { padding: 0 var(--gutter) clamp(72px, 10vw, 140px); }
+.ml-index ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.ml-index a { display: grid; grid-template-columns: 70px minmax(0, 1fr) 190px 150px 110px 40px; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--rule); transition: padding .5s var(--ease), color .3s var(--ease); }
+.ml-index a:hover, .ml-index a:focus-visible { padding-left: 14px; }
+.ml-index a:hover .ml-go { transform: translateY(4px); color: var(--accent); }
+.ml-index .mono { color: var(--muted); }
+.ml-name { font: 400 clamp(28px, 3vw, 44px)/1 var(--serif); letter-spacing: -.02em; }
+.ml-go { justify-self: end; transition: transform .4s var(--ease), color .3s; }
+.ml-th { display: grid; grid-template-columns: 70px minmax(0, 1fr) 190px 150px 110px 40px; gap: 16px; color: var(--muted); padding: 12px 0; }
+.ml-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+.ml-dot.off { background: transparent; box-shadow: inset 0 0 0 1px var(--rule-strong); }
+
+.ml-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px 24px; padding: clamp(96px, 16vh, 180px) var(--gutter) clamp(40px, 6vh, 72px); border-top: 1px solid var(--rule); }
+.ml-head-k { grid-column: 1 / span 3; color: var(--muted); margin: 0; padding-top: .9em; }
+.ml-head h2 { grid-column: 4 / span 7; margin: 0; font-size: clamp(42px, 5.6vw, 96px); line-height: .96; letter-spacing: -.03em; }
+.ml-what { grid-column: 4 / span 6; margin: 10px 0 0; font-size: 18px; color: var(--ink-2); }
+.ml-facts { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 26px 0 0; }
+.ml-facts div { border-top: 1px solid var(--rule); padding-top: 12px; }
+.ml-facts dt { color: var(--muted); margin-bottom: 6px; } .ml-facts dd { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
 .spacer { height: 40vh; }
-footer { padding: 10vh 6vw; color: var(--muted); border-top: 1px solid var(--border); }
+@media (max-width: 860px) {
+  .ml-intro h1, .ml-side { grid-column: 1 / -1; } .ml-side { padding-top: 28px; }
+  .ml-th { display: none; }
+  .ml-index a { grid-template-columns: 44px minmax(0, 1fr) 30px; } .ml-index a > :nth-child(3), .ml-index a > :nth-child(4), .ml-index a > :nth-child(5) { display: none; }
+  .ml-head > * { grid-column: 1 / -1 !important; } .ml-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 /* ---- horizontal-rail ---- */
 .rail { --rail-gap: clamp(16px, 2vw, 32px); position: relative; }
 .rail-pin { padding-block: clamp(48px, 8vh, 96px); }
@@ -142,43 +232,105 @@ footer { padding: 10vh 6vw; color: var(--muted); border-top: 1px solid var(--bor
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
+<header class="bar" id="bar">
+  <a class="mark" href="../index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
+  <nav class="nav" aria-label="Sections">
+    <a class="u" href="../index.html#work"><span>01</span>Work</a>
+    <a class="u" href="../hero-lab/index.html"><span>02</span>Hero Lab</a>
+    <a class="u" aria-current="page" href="../moments-lab/index.html"><span>03</span>Moments Lab</a>
+  </nav>
+  <div class="bar-end"><span class="mono clock" data-clock aria-label="Local time in Lahore">LHR --:--:--</span><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a></div>
+</header>
 <main>
-<section class="top">
-  <p class="lab">TasteKit · generated from src/data/moments.ts</p>
-  <h1>Moments Lab</h1>
-  <p>Every signature moment TasteKit can give a page, running the exact recipe code it hands to the AI. Scroll slowly, then fast, then back up. Try a phone width and reduced motion too.</p>
-  <ul class="toc"><li><a href="#horizontal-rail">Horizontal rail</a></li><li><a href="#pinned-image-sequence">Pinned photo stack</a></li><li><a href="#zoom-through-hero">Zoom-through hero</a></li><li><a href="#stacked-sticky-sections">Stacked sticky sections</a></li><li><a href="#layered-rise">Layered rise</a></li><li><a href="#counter-columns">Counter-scrolling columns</a></li><li><a href="#scrubbed-statement">Scrubbed statement</a></li><li><a href="#hover-preview-index">Index with floating preview</a></li></ul>
-</section>
-<header class="lab-head" id="horizontal-rail"><p class="lab">Pins the screen · from expressive</p><h2>Horizontal rail</h2><p>The section pins to the screen and its row of items scrolls sideways as the visitor keeps scrolling down, with a live counter. One vertical pixel moves the row one pixel, so it never feels hijacked.</p></header>
+  <section class="ml-intro" aria-labelledby="ml-title">
+    <p class="ml-k mono rv"><span>Lab 02 · Moments Lab</span><span>8 moments · 4 pin the screen</span></p>
+    <h1 id="ml-title" class="rv"><span>Eight moments</span><em>worth scrolling for.</em></h1>
+    <p class="ml-side rv" style="--d:.15s">The memorable part of a page, running on the exact code TasteKit hands to the builder. Scroll slowly, then fast, then back up. Try a phone width and reduced motion too.</p>
+  </section>
+  <nav class="ml-index" aria-label="Moments">
+    <div class="ml-th mono" aria-hidden="true"><span>No.</span><span>Moment</span><span>Screen</span><span>Motion</span><span>Needs</span><span></span></div>
+    <ol>
+      <li class="rv" style="--d:0.00s"><a href="#horizontal-rail"><span class="mono">M01</span><span class="ml-name">Horizontal rail</span><span class="mono"><i class="ml-dot"></i>Pins</span><span class="mono">expressive</span><span class="mono">4 photos</span><span class="ml-go" aria-hidden="true">↓</span></a></li>
+      <li class="rv" style="--d:0.04s"><a href="#pinned-image-sequence"><span class="mono">M02</span><span class="ml-name">Pinned photo stack</span><span class="mono"><i class="ml-dot"></i>Pins</span><span class="mono">expressive</span><span class="mono">5 photos</span><span class="ml-go" aria-hidden="true">↓</span></a></li>
+      <li class="rv" style="--d:0.08s"><a href="#zoom-through-hero"><span class="mono">M03</span><span class="ml-name">Zoom-through hero</span><span class="mono"><i class="ml-dot"></i>Pins</span><span class="mono">expressive</span><span class="mono">1 photo</span><span class="ml-go" aria-hidden="true">↓</span></a></li>
+      <li class="rv" style="--d:0.12s"><a href="#stacked-sticky-sections"><span class="mono">M04</span><span class="ml-name">Stacked sticky sections</span><span class="mono"><i class="ml-dot off"></i>Scrolls freely</span><span class="mono">expressive</span><span class="mono">Type only</span><span class="ml-go" aria-hidden="true">↓</span></a></li>
+      <li class="rv" style="--d:0.16s"><a href="#layered-rise"><span class="mono">M05</span><span class="ml-name">Layered rise</span><span class="mono"><i class="ml-dot off"></i>Scrolls freely</span><span class="mono">expressive</span><span class="mono">1 photo</span><span class="ml-go" aria-hidden="true">↓</span></a></li>
+      <li class="rv" style="--d:0.20s"><a href="#counter-columns"><span class="mono">M06</span><span class="ml-name">Counter-scrolling columns</span><span class="mono"><i class="ml-dot off"></i>Scrolls freely</span><span class="mono">expressive</span><span class="mono">7 photos</span><span class="ml-go" aria-hidden="true">↓</span></a></li>
+      <li class="rv" style="--d:0.24s"><a href="#scrubbed-statement"><span class="mono">M07</span><span class="ml-name">Scrubbed statement</span><span class="mono"><i class="ml-dot"></i>Pins</span><span class="mono">expressive</span><span class="mono">Type only</span><span class="ml-go" aria-hidden="true">↓</span></a></li>
+      <li class="rv" style="--d:0.28s"><a href="#hover-preview-index"><span class="mono">M08</span><span class="ml-name">Index with floating preview</span><span class="mono"><i class="ml-dot off"></i>Scrolls freely</span><span class="mono">subtle</span><span class="mono">4 photos</span><span class="ml-go" aria-hidden="true">↓</span></a></li>
+    </ol>
+  </nav>
+<header class="ml-head" id="horizontal-rail">
+  <p class="mono ml-head-k rv">M01 · Pins the screen</p>
+  <h2 class="rv">Horizontal rail</h2>
+  <p class="ml-what rv">The section pins to the screen and its row of items scrolls sideways as the visitor keeps scrolling down, with a live counter. One vertical pixel moves the row one pixel, so it never feels hijacked.</p>
+  <dl class="ml-facts rv">
+    <div><dt class="mono">Motion</dt><dd>Expressive and up</dd></div>
+    <div><dt class="mono">Needs</dt><dd>4 photos</dd></div>
+    <div><dt class="mono">Phone</dt><dd>Below 900px it never pins: the row becomes a native swipe strip with scroll-snap (what phone users expect).</dd></div>
+    <div><dt class="mono">Best for</dt><dd>restaurant, fashion ecommerce, furniture home, music artist</dd></div>
+  </dl>
+</header>
 <section class="rail" aria-labelledby="rail-title">
   <div class="rail-pin">
     <header class="rail-head"><h2 id="rail-title">The menu</h2><p class="rail-count" aria-hidden="true"><span class="rail-now">01</span> / 06</p></header>
-    <ul class="rail-track"><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(20%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(60%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(200%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(20%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2001%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 1</strong> · Rs 450</p></li><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(50%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(90%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(230%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(50%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2002%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 2</strong> · Rs 570</p></li><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(80%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(120%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(260%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(80%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2003%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 3</strong> · Rs 690</p></li><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(110%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(150%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(290%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(110%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2004%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 4</strong> · Rs 810</p></li><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(140%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(180%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(320%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(140%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2005%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 5</strong> · Rs 930</p></li><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(170%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(210%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(350%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(170%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2006%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 6</strong> · Rs 1050</p></li></ul>
+    <ul class="rail-track"><li class="rail-item"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=72&h=675" alt="" style="width:100%;display:block"><p><strong>Oat flat white</strong> · Rs 450</p></li><li class="rail-item"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=72&h=675" alt="" style="width:100%;display:block"><p><strong>Chitral pour-over</strong> · Rs 570</p></li><li class="rail-item"><img src="https://images.unsplash.com/photo-1561986810-4f3ba2f46ceb?auto=format&fit=crop&w=900&q=72&h=675" alt="" style="width:100%;display:block"><p><strong>House beans, 250 g</strong> · Rs 690</p></li><li class="rail-item"><img src="https://images.unsplash.com/photo-1774294503075-c20da7d4636d?auto=format&fit=crop&w=900&q=72&h=675" alt="" style="width:100%;display:block"><p><strong>Barista class</strong> · Rs 810</p></li><li class="rail-item"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=900&q=72&h=675" alt="" style="width:100%;display:block"><p><strong>Late table</strong> · Rs 930</p></li><li class="rail-item"><img src="https://images.unsplash.com/photo-1707665231481-f0d3e1fceb0b?auto=format&fit=crop&w=900&q=72&h=675" alt="" style="width:100%;display:block"><p><strong>Saffron cake</strong> · Rs 1050</p></li></ul>
   </div>
 </section>
 <div class="spacer"></div>
-<header class="lab-head" id="pinned-image-sequence"><p class="lab">Pins the screen · from expressive</p><h2>Pinned photo stack</h2><p>Full-screen photos held in place while the visitor scrolls. Each new photo wipes up from the bottom over the previous one, which sinks back slightly, so the page is always visibly moving: no dead scroll, no sudden swaps. A caption, a counter and a thin progress line keep the visitor oriented. It feels like turning the pages of a photo book.</p></header>
+<header class="ml-head" id="pinned-image-sequence">
+  <p class="mono ml-head-k rv">M02 · Pins the screen</p>
+  <h2 class="rv">Pinned photo stack</h2>
+  <p class="ml-what rv">Full-screen photos held in place while the visitor scrolls. Each new photo wipes up from the bottom over the previous one, which sinks back slightly, so the page is always visibly moving: no dead scroll, no sudden swaps. A caption, a counter and a thin progress line keep the visitor oriented. It feels like turning the pages of a photo book.</p>
+  <dl class="ml-facts rv">
+    <div><dt class="mono">Motion</dt><dd>Expressive and up</dd></div>
+    <div><dt class="mono">Needs</dt><dd>5 photos</dd></div>
+    <div><dt class="mono">Phone</dt><dd>Pinned on phones too, because full-screen photos are the point; one swipe moves the wipe continuously. The scrim keeps captions readable on any photo.</dd></div>
+    <div><dt class="mono">Best for</dt><dd>hotel travel, photographer portfolio, real estate, architecture studio, wedding</dd></div>
+  </dl>
+</header>
 <section class="seq" aria-label="Photo stack" style="--seq-pace: 1">
   <div class="seq-stage">
-    <figure class="seq-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%20viewBox%3D'0%200%20600%20400'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(200%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(240%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'140'%20r%3D'132'%20fill%3D'hsl(20%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'248'%20width%3D'300'%20height%3D'120'%20fill%3D'hsl(200%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'48'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3Ephoto%2001%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder photo 1"><figcaption><span class="seq-n">01</span>Hunza — apricot trees above the river at 6 am.</figcaption></figure>
-    <figure class="seq-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%20viewBox%3D'0%200%20600%20400'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(30%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(70%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'140'%20r%3D'132'%20fill%3D'hsl(210%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'248'%20width%3D'300'%20height%3D'120'%20fill%3D'hsl(30%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'48'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3Ephoto%2002%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder photo 2"><figcaption><span class="seq-n">02</span>Hunza — apricot trees above the river at 7 am.</figcaption></figure>
-    <figure class="seq-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%20viewBox%3D'0%200%20600%20400'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(260%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(300%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'140'%20r%3D'132'%20fill%3D'hsl(80%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'248'%20width%3D'300'%20height%3D'120'%20fill%3D'hsl(260%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'48'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3Ephoto%2003%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder photo 3"><figcaption><span class="seq-n">03</span>Hunza — apricot trees above the river at 8 am.</figcaption></figure>
-    <figure class="seq-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%20viewBox%3D'0%200%20600%20400'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(120%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(160%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'140'%20r%3D'132'%20fill%3D'hsl(300%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'248'%20width%3D'300'%20height%3D'120'%20fill%3D'hsl(120%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'48'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3Ephoto%2004%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder photo 4"><figcaption><span class="seq-n">04</span>Hunza — apricot trees above the river at 9 am.</figcaption></figure>
-    <figure class="seq-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%20viewBox%3D'0%200%20600%20400'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(340%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(20%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'140'%20r%3D'132'%20fill%3D'hsl(160%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'248'%20width%3D'300'%20height%3D'120'%20fill%3D'hsl(340%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'48'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3Ephoto%2005%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder photo 5"><figcaption><span class="seq-n">05</span>Hunza — apricot trees above the river at 10 am.</figcaption></figure>
+    <figure class="seq-frame"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=72&h=600" alt="Northern valley, photo 1"><figcaption><span class="seq-n">01</span>Hunza — apricot trees above the river at 6 am.</figcaption></figure>
+    <figure class="seq-frame"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=72&h=600" alt="Northern valley, photo 2"><figcaption><span class="seq-n">02</span>Hunza — apricot trees above the river at 7 am.</figcaption></figure>
+    <figure class="seq-frame"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=72&h=600" alt="Northern valley, photo 3"><figcaption><span class="seq-n">03</span>Hunza — apricot trees above the river at 8 am.</figcaption></figure>
+    <figure class="seq-frame"><img src="https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&w=900&q=72&h=600" alt="Northern valley, photo 4"><figcaption><span class="seq-n">04</span>Hunza — apricot trees above the river at 9 am.</figcaption></figure>
+    <figure class="seq-frame"><img src="https://images.unsplash.com/photo-1735052712464-9d24b69be5f5?auto=format&fit=crop&w=900&q=72&h=600" alt="Northern valley, photo 5"><figcaption><span class="seq-n">05</span>Hunza — apricot trees above the river at 10 am.</figcaption></figure>
     <p class="seq-count" aria-hidden="true"><span class="seq-now">01</span> / 05</p>
     <div class="seq-bar" aria-hidden="true"><span></span></div>
   </div>
 </section>
 <div class="spacer"></div>
-<header class="lab-head" id="zoom-through-hero"><p class="lab">Pins the screen · from expressive</p><h2>Zoom-through hero</h2><p>The hero image starts as a framed picture under the headline and grows to full-bleed as the visitor scrolls, while the headline steps back. A strong first moment for places, spaces and objects.</p></header>
+<header class="ml-head" id="zoom-through-hero">
+  <p class="mono ml-head-k rv">M03 · Pins the screen</p>
+  <h2 class="rv">Zoom-through hero</h2>
+  <p class="ml-what rv">The hero image starts as a framed picture under the headline and grows to full-bleed as the visitor scrolls, while the headline steps back. A strong first moment for places, spaces and objects.</p>
+  <dl class="ml-facts rv">
+    <div><dt class="mono">Motion</dt><dd>Expressive and up</dd></div>
+    <div><dt class="mono">Needs</dt><dd>1 photo</dd></div>
+    <div><dt class="mono">Phone</dt><dd>Works on phones; the start frame is narrower (8% inset) so the photo is still big.</dd></div>
+    <div><dt class="mono">Best for</dt><dd>hotel travel, real estate, automotive, architecture studio, fashion ecommerce</dd></div>
+  </dl>
+</header>
 <section class="zoom" aria-labelledby="zoom-title">
   <div class="zoom-stage">
     <div class="zoom-copy"><h1 id="zoom-title" style="font-size:clamp(2.5rem,7vw,6rem);max-width:14ch">Zoom-through hero</h1></div>
-    <div class="zoom-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'3200'%20height%3D'1800'%20viewBox%3D'0%200%203200%201800'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(190%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(230%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'2240'%20cy%3D'630'%20r%3D'704'%20fill%3D'hsl(10%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'256'%20y%3D'1116'%20width%3D'1600'%20height%3D'540'%20fill%3D'hsl(190%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'256'%20y%3D'216'%20font-family%3D'monospace'%20font-size%3D'160'%20fill%3D'white'%20opacity%3D'.8'%3Ehero%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder hero"></div>
+    <div class="zoom-frame"><img src="https://images.unsplash.com/photo-1688850771112-57db075cca0c?auto=format&fit=crop&w=900&q=72&h=506" alt="A haveli courtyard at dusk"></div>
   </div>
 </section>
 <div class="spacer"></div>
-<header class="lab-head" id="stacked-sticky-sections"><p class="lab">No pinning · from expressive</p><h2>Stacked sticky sections</h2><p>Each step or feature is a full-screen panel that slides up over the previous one like a deck of cards. Pure CSS (position: sticky), so it is light and never fights the scroll.</p></header>
+<header class="ml-head" id="stacked-sticky-sections">
+  <p class="mono ml-head-k rv">M04 · Scrolls freely</p>
+  <h2 class="rv">Stacked sticky sections</h2>
+  <p class="ml-what rv">Each step or feature is a full-screen panel that slides up over the previous one like a deck of cards. Pure CSS (position: sticky), so it is light and never fights the scroll.</p>
+  <dl class="ml-facts rv">
+    <div><dt class="mono">Motion</dt><dd>Expressive and up</dd></div>
+    <div><dt class="mono">Needs</dt><dd>Type only</dd></div>
+    <div><dt class="mono">Phone</dt><dd>Works on phones; panels taller than the screen fall back to normal scrolling.</dd></div>
+    <div><dt class="mono">Best for</dt><dd>saas, fintech, fitness gym, edtech, ai product</dd></div>
+  </dl>
+</header>
 <div class="stack">
   <section class="stack-panel" aria-labelledby="s0"><div class="stack-inner"><p class="lab">01</p><h2 id="s0" style="font-size:clamp(2rem,6vw,5rem)">Brief</h2><p>Each panel slides over the last one like a card.</p></div></section>
   <section class="stack-panel" aria-labelledby="s1"><div class="stack-inner"><p class="lab">02</p><h2 id="s1" style="font-size:clamp(2rem,6vw,5rem)">Sketch</h2><p>Each panel slides over the last one like a card.</p></div></section>
@@ -186,44 +338,114 @@ footer { padding: 10vh 6vw; color: var(--muted); border-top: 1px solid var(--bor
   <section class="stack-panel" aria-labelledby="s3"><div class="stack-inner"><p class="lab">04</p><h2 id="s3" style="font-size:clamp(2rem,6vw,5rem)">Ship</h2><p>Each panel slides over the last one like a card.</p></div></section>
 </div>
 <div class="spacer"></div>
-<header class="lab-head" id="layered-rise"><p class="lab">No pinning · from expressive</p><h2>Layered rise</h2><p>A large image rises from below the fold into place while two offset colour blocks behind it rise at different speeds and settle a beat earlier, so the picture lands on a stack of shapes with real depth. Scrubbed to the scroll (it plays backwards if you scroll up), no pinning. The portfolio-site effect people remember.</p></header>
+<header class="ml-head" id="layered-rise">
+  <p class="mono ml-head-k rv">M05 · Scrolls freely</p>
+  <h2 class="rv">Layered rise</h2>
+  <p class="ml-what rv">A large image rises from below the fold into place while two offset colour blocks behind it rise at different speeds and settle a beat earlier, so the picture lands on a stack of shapes with real depth. Scrubbed to the scroll (it plays backwards if you scroll up), no pinning. The portfolio-site effect people remember.</p>
+  <dl class="ml-facts rv">
+    <div><dt class="mono">Motion</dt><dd>Expressive and up</dd></div>
+    <div><dt class="mono">Needs</dt><dd>1 photo</dd></div>
+    <div><dt class="mono">Phone</dt><dd>Single column, image under the copy, travel halved. Blocks stay inside the section (overflow clipped), so nothing scrolls sideways.</dd></div>
+    <div><dt class="mono">Best for</dt><dd>designer portfolio, creative agency, photographer portfolio, architecture studio, fashion ecommerce</dd></div>
+  </dl>
+</header>
 <section class="rise" aria-labelledby="rise-title">
   <div class="rise-copy"><p class="lab">Case study · 2026</p><h2 id="rise-title" style="font-size:clamp(2rem,5vw,4.5rem)">Layered rise</h2><p>The photo rises from below and lands on two colour blocks that arrive a beat earlier. Scroll back up and it plays in reverse.</p></div>
-  <div class="rise-stage"><span class="rise-block rise-block--a" aria-hidden="true"></span><span class="rise-block rise-block--b" aria-hidden="true"></span><figure class="rise-media"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(15%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(55%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(195%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(15%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Eproject%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder project photo"></figure></div>
+  <div class="rise-stage"><span class="rise-block rise-block--a" aria-hidden="true"></span><span class="rise-block rise-block--b" aria-hidden="true"></span><figure class="rise-media"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=72&h=1125" alt="Courtyard house, project photo"></figure></div>
 </section>
 <section class="rise rise--flip" aria-labelledby="rise-title-2">
   <div class="rise-copy"><p class="lab">Flipped</p><h2 id="rise-title-2" style="font-size:clamp(2rem,5vw,4.5rem)">Second rise, mirrored</h2><p>Use <code>.rise--flip</code> when two sit on one page.</p></div>
-  <div class="rise-stage"><span class="rise-block rise-block--a" aria-hidden="true"></span><span class="rise-block rise-block--b" aria-hidden="true"></span><figure class="rise-media"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(280%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(320%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(100%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(280%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Eproject%202%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder project photo"></figure></div>
+  <div class="rise-stage"><span class="rise-block rise-block--a" aria-hidden="true"></span><span class="rise-block rise-block--b" aria-hidden="true"></span><figure class="rise-media"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=72&h=1125" alt="Living room with arched niches"></figure></div>
 </section>
 <div class="spacer"></div>
-<header class="lab-head" id="counter-columns"><p class="lab">No pinning · from expressive</p><h2>Counter-scrolling columns</h2><p>A three-column image wall where the middle column drifts up while the outer ones drift down as the visitor scrolls past, so the grid feels alive and slightly tilted in time. No pinning; the page scrolls normally.</p></header>
+<header class="ml-head" id="counter-columns">
+  <p class="mono ml-head-k rv">M06 · Scrolls freely</p>
+  <h2 class="rv">Counter-scrolling columns</h2>
+  <p class="ml-what rv">A three-column image wall where the middle column drifts up while the outer ones drift down as the visitor scrolls past, so the grid feels alive and slightly tilted in time. No pinning; the page scrolls normally.</p>
+  <dl class="ml-facts rv">
+    <div><dt class="mono">Motion</dt><dd>Expressive and up</dd></div>
+    <div><dt class="mono">Needs</dt><dd>7 photos</dd></div>
+    <div><dt class="mono">Phone</dt><dd>Two columns, half the drift; the third column is hidden, so put the least important images there.</dd></div>
+    <div><dt class="mono">Best for</dt><dd>photographer portfolio, designer portfolio, creative agency, fashion ecommerce, wedding</dd></div>
+  </dl>
+</header>
 <section class="drift" aria-label="Counter-scrolling gallery">
-  <div class="drift-col"><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(10%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(50%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(190%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(10%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'200'%20viewBox%3D'0%200%20200%20200'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(60%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(100%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'140'%20cy%3D'70'%20r%3D'44'%20fill%3D'hsl(240%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'16'%20y%3D'124'%20width%3D'100'%20height%3D'60'%20fill%3D'hsl(60%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'16'%20y%3D'24'%20font-family%3D'monospace'%20font-size%3D'10'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'800'%20viewBox%3D'0%200%20600%20800'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(110%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(150%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'280'%20r%3D'132'%20fill%3D'hsl(290%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'496'%20width%3D'300'%20height%3D'240'%20fill%3D'hsl(110%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'96'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(160%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(200%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(340%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(160%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure></div>
-  <div class="drift-col drift-col--up"><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'200'%20viewBox%3D'0%200%20200%20200'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(210%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(250%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'140'%20cy%3D'70'%20r%3D'44'%20fill%3D'hsl(30%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'16'%20y%3D'124'%20width%3D'100'%20height%3D'60'%20fill%3D'hsl(210%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'16'%20y%3D'24'%20font-family%3D'monospace'%20font-size%3D'10'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'800'%20viewBox%3D'0%200%20600%20800'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(260%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(300%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'280'%20r%3D'132'%20fill%3D'hsl(80%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'496'%20width%3D'300'%20height%3D'240'%20fill%3D'hsl(260%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'96'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(310%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(350%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(130%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(310%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'200'%20viewBox%3D'0%200%20200%20200'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(350%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(30%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'140'%20cy%3D'70'%20r%3D'44'%20fill%3D'hsl(170%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'16'%20y%3D'124'%20width%3D'100'%20height%3D'60'%20fill%3D'hsl(350%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'16'%20y%3D'24'%20font-family%3D'monospace'%20font-size%3D'10'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure></div>
-  <div class="drift-col"><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'800'%20viewBox%3D'0%200%20600%20800'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(90%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(130%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'280'%20r%3D'132'%20fill%3D'hsl(270%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'496'%20width%3D'300'%20height%3D'240'%20fill%3D'hsl(90%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'96'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(140%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(180%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(320%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(140%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'200'%20viewBox%3D'0%200%20200%20200'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(240%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(280%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'140'%20cy%3D'70'%20r%3D'44'%20fill%3D'hsl(60%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'16'%20y%3D'124'%20width%3D'100'%20height%3D'60'%20fill%3D'hsl(240%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'16'%20y%3D'24'%20font-family%3D'monospace'%20font-size%3D'10'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'800'%20viewBox%3D'0%200%20600%20800'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(300%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(340%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'280'%20r%3D'132'%20fill%3D'hsl(120%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'496'%20width%3D'300'%20height%3D'240'%20fill%3D'hsl(300%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'96'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure></div>
+  <div class="drift-col"><figure><img src="https://images.unsplash.com/photo-1688850771112-57db075cca0c?auto=format&fit=crop&w=900&q=72&h=1125" alt=""></figure><figure><img src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=900&q=72&h=900" alt=""></figure><figure><img src="https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&w=900&q=72&h=1200" alt=""></figure><figure><img src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=900&q=72&h=1125" alt=""></figure></div>
+  <div class="drift-col drift-col--up"><figure><img src="https://images.unsplash.com/photo-1727430256509-0f897d6f4765?auto=format&fit=crop&w=900&q=72&h=900" alt=""></figure><figure><img src="https://images.unsplash.com/photo-1674932668403-33398b81c92f?auto=format&fit=crop&w=900&q=72&h=1200" alt=""></figure><figure><img src="https://images.unsplash.com/photo-1707665231481-f0d3e1fceb0b?auto=format&fit=crop&w=900&q=72&h=1125" alt=""></figure><figure><img src="https://images.unsplash.com/photo-1738511980236-c670a95a3970?auto=format&fit=crop&w=900&q=72&h=900" alt=""></figure></div>
+  <div class="drift-col"><figure><img src="https://images.unsplash.com/photo-1735052712464-9d24b69be5f5?auto=format&fit=crop&w=900&q=72&h=1200" alt=""></figure><figure><img src="https://images.unsplash.com/photo-1684868265714-fd2300637c23?auto=format&fit=crop&w=900&q=72&h=1125" alt=""></figure><figure><img src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=900&q=72&h=900" alt=""></figure><figure><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=72&h=1200" alt=""></figure></div>
 </section>
 <div class="spacer"></div>
-<header class="lab-head" id="scrubbed-statement"><p class="lab">Pins the screen · from expressive</p><h2>Scrubbed statement</h2><p>One big statement sentence holds on screen while its words light up one by one as the visitor scrolls, like reading along. It turns the brand's point of view into the moment of the page. Words never move, only their opacity changes, so it stays readable.</p></header>
+<header class="ml-head" id="scrubbed-statement">
+  <p class="mono ml-head-k rv">M07 · Pins the screen</p>
+  <h2 class="rv">Scrubbed statement</h2>
+  <p class="ml-what rv">One big statement sentence holds on screen while its words light up one by one as the visitor scrolls, like reading along. It turns the brand's point of view into the moment of the page. Words never move, only their opacity changes, so it stays readable.</p>
+  <dl class="ml-facts rv">
+    <div><dt class="mono">Motion</dt><dd>Expressive and up</dd></div>
+    <div><dt class="mono">Needs</dt><dd>Type only</dd></div>
+    <div><dt class="mono">Phone</dt><dd>Works on phones; the sentence wraps and still lights up word by word.</dd></div>
+    <div><dt class="mono">Best for</dt><dd>creative agency, designer portfolio, ai product, saas, architecture studio</dd></div>
+  </dl>
+</header>
 <section class="scrub" aria-labelledby="scrub-label">
   <div class="scrub-stage"><p class="scrub-label" id="scrub-label">What we believe</p>
   <p class="scrub-text">We design small, slow websites for people who make things by hand, and we only take four projects a year so each one gets our full attention.</p></div>
 </section>
 <div class="spacer"></div>
-<header class="lab-head" id="hover-preview-index"><p class="lab">No pinning · from subtle</p><h2>Index with floating preview</h2><p>A big typographic list (projects, dishes, rooms, services). Hovering a row floats its image next to the pointer with a soft follow and a clip reveal, and the other rows dim. On touch screens each row shows a small inline thumbnail instead.</p></header>
+<header class="ml-head" id="hover-preview-index">
+  <p class="mono ml-head-k rv">M08 · Scrolls freely</p>
+  <h2 class="rv">Index with floating preview</h2>
+  <p class="ml-what rv">A big typographic list (projects, dishes, rooms, services). Hovering a row floats its image next to the pointer with a soft follow and a clip reveal, and the other rows dim. On touch screens each row shows a small inline thumbnail instead.</p>
+  <dl class="ml-facts rv">
+    <div><dt class="mono">Motion</dt><dd>Subtle and up</dd></div>
+    <div><dt class="mono">Needs</dt><dd>4 photos</dd></div>
+    <div><dt class="mono">Phone</dt><dd>No floating image (no pointer): each row shows a 64px thumbnail on the right.</dd></div>
+    <div><dt class="mono">Best for</dt><dd>designer portfolio, creative agency, architecture studio, photographer portfolio, restaurant</dd></div>
+  </dl>
+</header>
 <section class="index" aria-labelledby="index-title">
   <h2 id="index-title" style="font-size:clamp(2rem,5vw,4rem)">Selected work</h2>
   <ol class="index-list">
-    <li class="index-row"><a href="#index-title"><span class="index-n">01</span><span class="index-name">Kaarvan</span><span class="index-meta">Identity · 2021</span><img class="index-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(30%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(70%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(210%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(30%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3EKaarvan%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></a></li>
-    <li class="index-row"><a href="#index-title"><span class="index-n">02</span><span class="index-name">Dera 71</span><span class="index-meta">Identity · 2022</span><img class="index-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(90%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(130%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(270%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(90%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3EDera%2071%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></a></li>
-    <li class="index-row"><a href="#index-title"><span class="index-n">03</span><span class="index-name">Muskaan</span><span class="index-meta">Identity · 2023</span><img class="index-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(150%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(190%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(330%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(150%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3EMuskaan%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></a></li>
-    <li class="index-row"><a href="#index-title"><span class="index-n">04</span><span class="index-name">Jugaad Lab</span><span class="index-meta">Identity · 2024</span><img class="index-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(210%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(250%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(30%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(210%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3EJugaad%20Lab%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></a></li>
-    <li class="index-row"><a href="#index-title"><span class="index-n">05</span><span class="index-name">Safar</span><span class="index-meta">Identity · 2025</span><img class="index-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(270%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(310%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(90%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(270%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3ESafar%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></a></li>
+    <li class="index-row"><a href="#index-title"><span class="index-n">01</span><span class="index-name">Kaarvan</span><span class="index-meta">Identity · 2021</span><img class="index-thumb" src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=72&h=1125" alt=""></a></li>
+    <li class="index-row"><a href="#index-title"><span class="index-n">02</span><span class="index-name">Dera 71</span><span class="index-meta">Identity · 2022</span><img class="index-thumb" src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=900&q=72&h=1125" alt=""></a></li>
+    <li class="index-row"><a href="#index-title"><span class="index-n">03</span><span class="index-name">Muskaan</span><span class="index-meta">Identity · 2023</span><img class="index-thumb" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=72&h=1125" alt=""></a></li>
+    <li class="index-row"><a href="#index-title"><span class="index-n">04</span><span class="index-name">Jugaad Lab</span><span class="index-meta">Identity · 2024</span><img class="index-thumb" src="https://images.unsplash.com/photo-1758612898304-1a6bb546ac44?auto=format&fit=crop&w=900&q=72&h=1125" alt=""></a></li>
+    <li class="index-row"><a href="#index-title"><span class="index-n">05</span><span class="index-name">Safar</span><span class="index-meta">Identity · 2025</span><img class="index-thumb" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=72&h=1125" alt=""></a></li>
   </ol>
   <figure class="index-float" aria-hidden="true"><img alt=""></figure>
 </section>
 <div class="spacer"></div>
 </main>
-<footer>Built by scripts/build-moments-lab.mjs. Regenerate after changing a moment.</footer>
+<footer class="foot">
+  <div class="foot-top">
+    <p class="foot-lede">One line of brief in, <em>a designed site out.</em></p>
+    <div class="foot-cols">
+      <div><p class="mono">Explore</p><a class="u" href="../index.html#work">All work</a><a class="u" href="../hero-lab/index.html">Hero Lab</a><a class="u" href="../moments-lab/index.html">Moments Lab</a></div>
+      <div><p class="mono">Built from</p><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a><span style="display:block;padding-block:7px;color:var(--night-muted);font-size:15px">26 niche studies, 82 measured sites, 30 templates</span></div>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">TasteKit</p>
+  <div class="foot-meta mono"><span>© 2026 TasteKit</span><span>Every preview is the live page</span><span>Set in Instrument Serif &amp; Sans</span></div>
+</footer>
+<script>
+
+(() => {
+  const bar = document.getElementById('bar');
+  const onScroll = () => bar && bar.classList.toggle('is-stuck', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const clock = document.querySelector('[data-clock]');
+  if (clock) { const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    const tick = () => { clock.textContent = 'LHR ' + f.format(new Date()); }; tick(); setInterval(tick, 1000); }
+  const els = document.querySelectorAll('.rv, .rv-clip');
+  if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((e) => io.observe(e));
+})();
+(() => {
+  const bar = document.getElementById('bar'); let last = scrollY;
+  addEventListener('scroll', () => { const y = scrollY; bar.classList.toggle('is-away', y > last && y > 400); last = y; }, { passive: true });
+  bar.addEventListener('focusin', () => bar.classList.remove('is-away'));
+})();
+</script>
 <script>
 /* horizontal-rail */
 (() => {

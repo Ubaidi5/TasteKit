@@ -25,6 +25,8 @@ import { clashCount, expandVibe, textTraits } from "../dist/lib/taste.js";
 import { lineHeightFor, pickUiSystem, shapeFromText, trackingFor } from "../dist/lib/ui-system.js";
 import { mobileHeadingCss, minPx } from "../dist/lib/systems.js";
 import { rng } from "../dist/lib/seed.js";
+import { HEROES, HERO_FAMILIES } from "../dist/data/heroes.js";
+import { askedHero, heroBlock, heroCatalog, pickHero } from "../dist/lib/hero.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -762,6 +764,43 @@ t("audit: three equal columns are only flagged when they are feature cards", () 
   assert.ok(!rules("<style>.drift{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.collections{display:grid;grid-template-columns:repeat(3,1fr)}</style><h1>a</h1>").includes("three-card-grid"));
   assert.ok(rules("<style>.features{display:grid;grid-template-columns:repeat(3,1fr)}.services{display:grid;grid-template-columns:repeat(3,1fr)}</style><h1>a</h1>").includes("three-card-grid"));
   assert.ok(!rules('<div class="grid grid-cols-3 gallery"></div><div class="grid md:grid-cols-3 pricing"></div>').includes("three-card-grid"));
+});
+
+t("heroes: catalog is complete and every recipe is well formed", () => {
+  const ids = new Set();
+  for (const h of HEROES) {
+    assert.ok(!ids.has(h.id), `duplicate hero ${h.id}`); ids.add(h.id);
+    assert.ok(HERO_FAMILIES.some((f) => f.id === h.family), `${h.id}: unknown family`);
+    assert.ok(h.layers.length >= 2 && h.bestFor.length && h.wireframe && h.type.size && h.mobile && h.a11y, `${h.id}: missing fields`);
+    for (const nid of h.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${h.id}: unknown niche ${nid}`);
+  }
+  assert.ok(HERO_FAMILIES.every((f) => HEROES.some((h) => h.family === f.id)), "every family has a recipe");
+});
+t("heroes: asked by id or family, picked with variety, and written into the spec", () => {
+  assert.equal(askedHero("use hero photo-annotation-pin please")?.id, "photo-annotation-pin");
+  assert.equal(askedHero("cutout-stage")?.family, "cutout-stage");
+  assert.equal(pickHero({ brief: { product: "dental clinic", hero: "diagram-hub-nodes" }, nicheId: "health-clinic", rand: rng(1) }).recipe.id, "diagram-hub-nodes");
+  const picked = new Set();
+  for (let i = 0; i < 12; i++) {
+    const hd = pickHero({ brief: { product: "a café in Lahore", vibe: "warm" }, nicheId: "coffee-cafe", rand: rng(i + 1) });
+    picked.add(hd.recipe.id);
+    assert.equal(hd.alternatives.length, 2);
+    assert.ok(hd.alternatives.every((a) => a.family !== hd.recipe.family), "alternatives come from other families");
+  }
+  assert.ok(picked.size >= 3, `only ${picked.size} heroes over 12 seeds`);
+  const d = decide("website for a dental clinic in Karachi");
+  const dna = composeDNA(d.brief, d.direction);
+  const spec = buildSpec(d.direction, d.brief, dna);
+  assert.match(spec, /## Hero — /);
+  assert.ok(spec.includes(`\`${dna.hero.recipe.id}\``));
+  assert.match(heroBlock(dna.hero), /hero: "/);
+  assert.match(heroCatalog("health-clinic"), /photo-annotation-pin|object-three-zone/);
+});
+t("audit: line-level emphasis and two-tone names pass, one styled word still fails", () => {
+  assert.ok(!rules("<h1>Quiet<br><em>precision.</em></h1>").includes("accent-word-headline"));
+  assert.ok(!rules('<h1>NOOR <b class="gold">HEIGHTS</b></h1>').includes("accent-word-headline"));
+  assert.ok(!rules('<h1>Every face <span style="display:block">holds a story</span></h1>').includes("accent-word-headline"));
+  assert.ok(rules('<h2>Grown <span class="serif-italic">slow</span></h2>').includes("accent-word-headline"));
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);

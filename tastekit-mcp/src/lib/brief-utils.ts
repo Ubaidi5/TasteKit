@@ -16,6 +16,8 @@ export interface Brief {
   style?: string;
   /** niche id, pinned by decide_design so later layers never re-guess it from the audience text */
   niche?: string;
+  /** a hero recipe or family from the hero catalog (id or name) */
+  hero?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";

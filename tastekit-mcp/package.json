@@ -26,7 +26,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc && node scripts/build-skills.mjs && node scripts/build-moments-lab.mjs",
+    "build": "tsc && node scripts/build-skills.mjs && node scripts/build-moments-lab.mjs && node scripts/build-hero-lab.mjs",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "start:http": "node dist/http.js",

@@ -3,6 +3,7 @@
 // seeded variation, so every brand gets its own combination.
 
 import { MOMENTS } from "../data/moments.js";
+import { heroAsPattern, pickHero, type HeroDNA } from "./hero.js";
 import { pickUiSystem, type UiSystem } from "./ui-system.js";
 import { type Direction, type Palette } from "../data/directions.js";
 import { type Brief, motionLevel, tokenize } from "./brief-utils.js";
@@ -46,6 +47,8 @@ export interface DesignDNA {
   copy: CopyDNA;
   /** radius per role, control sizes, spacing, elevation and the responsive plan (calibrated on real sites) */
   ui: UiSystem;
+  /** the hero recipe from the hero catalog */
+  hero: HeroDNA;
   layout: {
     grid?: { id: string; name: string; description: string };
     rhythm?: { id: string; name: string; description: string };
@@ -471,6 +474,12 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const color = applyColorSystem(buildPalette(mood, hexes), colorSystem);
   const primary = [...tokenize(brief.vibe ?? ""), ...(direction ? direction.keywords : [])];
   const layout = pickLayout(words, niche, rand, undefined, primary, brief);
+  // The hero comes from the hero catalog (a full recipe), on its own seed so other layers don't shift it.
+  const hero = pickHero({ brief, nicheId: niche?.id, directionWords: primary, displayCategory: typography ? getFont(typography.pairing.display)?.category : undefined, rand: rng(seedFrom(seed, "hero")) });
+  const heroAt = layout.sections.findIndex((s) => s.slot === "hero");
+  const heroSection = { slot: "hero", pattern: heroAsPattern(hero.recipe), mustHave: heroAt >= 0 ? layout.sections[heroAt].mustHave : [] };
+  if (heroAt >= 0) layout.sections[heroAt] = heroSection;
+  else layout.sections.splice(layout.sections[0]?.slot === "nav" ? 1 : 0, 0, heroSection);
   const motion = pickMotion({
     vibe: brief.vibe, direction, nicheId: niche?.id, level: motionLevel(brief), rand,
     briefText: [brief.product, brief.audience, brief.goal].filter(Boolean).join(" "),
@@ -481,7 +490,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
   const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
   const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, layout };
+  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, layout };
 }
 
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */

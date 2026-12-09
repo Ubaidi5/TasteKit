@@ -1,92 +1,250 @@
-// Builds the GitHub Pages site: every top-level folder with an index.html is a site,
-// copied as-is, plus a gallery page that previews them all live.
+// Builds the GitHub Pages site: every top-level folder with an index.html is a site, copied as-is,
+// plus an index page that presents them all live, with each site's real fonts and colours.
 //   node scripts/build-gallery.mjs [outDir=_site]
 // Adding a new site = adding a folder with an index.html. Nothing else to register.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { FONTS_HREF, SHELL_CSS, SHELL_JS, bar, esc, foot } from "./shell.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, process.argv[2] ?? "_site");
 const SKIP = new Set(["tastekit-mcp", "research", "docs", "scripts", "node_modules", "_site", ".github", ".git", ".claude"]);
+const LABS = { "hero-lab": 1, "moments-lab": 2 };
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const meta = (html, re) => (html.match(re)?.[1] ?? "").replace(/\s+/g, " ").trim();
+const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
+
+/** Fonts the site loads (Google Fonts + Fontshare), in order. */
+function fontsOf(html) {
+  const out = [];
+  for (const m of html.matchAll(/fonts\.googleapis\.com\/css2?\?([^"'\s>]+)/g))
+    for (const f of m[1].replace(/&amp;/g, "&").split("&").filter((p) => p.startsWith("family="))) out.push(decodeURIComponent(f.slice(7).split(":")[0]).replace(/\+/g, " "));
+  for (const m of html.matchAll(/api\.fontshare\.com\/v2\/css\?([^"'\s>]+)/g))
+    for (const f of m[1].replace(/&amp;/g, "&").split("&").filter((p) => /^f(?:\[\]|%5B%5D)=/.test(p))) {
+      const id = decodeURIComponent(f.split("=")[1]).split("@")[0];
+      out.push(id.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "));
+    }
+  return [...new Set(out)].slice(0, 3);
+}
+const fontLinks = (html) => [...html.matchAll(/<link[^>]+href=["']([^"']*(?:fonts\.googleapis\.com\/css2?|api\.fontshare\.com\/v2\/css)[^"']*)["']/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+
+/** The site's colour tokens from :root, distinct, in the order the site declares them. */
+function paletteOf(html) {
+  const root = [...html.matchAll(/:root\s*\{([^}]*)\}/g)].map((m) => m[1]).join(";");
+  const seen = [];
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const near = (a, b) => { const [x, y] = [rgb(a), rgb(b)]; return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) < 28; };
+  for (const m of root.matchAll(/--[\w-]+\s*:\s*(#[0-9a-f]{6}|#[0-9a-f]{3})\b/gi)) {
+    let h = m[1].toLowerCase();
+    if (h.length === 4) h = "#" + [...h.slice(1)].map((c) => c + c).join("");
+    if (!seen.some((s) => near(s, h))) seen.push(h);
+  }
+  return seen.slice(0, 6);
+}
 
 const sites = readdirSync(ROOT)
   .filter((d) => !d.startsWith(".") && !SKIP.has(d) && statSync(join(ROOT, d)).isDirectory() && existsSync(join(ROOT, d, "index.html")))
   .map((d) => {
     const html = readFileSync(join(ROOT, d, "index.html"), "utf8");
-    const older = readdirSync(join(ROOT, d)).filter((f) => /^index-.*\.html$/.test(f)).sort();
+    const title = meta(html, /<title>([^<]*)<\/title>/i) || d;
+    const [name, ...rest] = title.split(/\s+[·—–|]\s+|,\s+/);
     return {
-      dir: d,
-      title: meta(html, /<title>([^<]*)<\/title>/i) || d,
-      description: meta(html, /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i),
-      older,
-      lab: d === "moments-lab",
+      dir: d, title, name: name.trim(), line: rest.join(", ").trim(),
+      older: readdirSync(join(ROOT, d)).filter((f) => /^index-.*\.html$/.test(f)).sort(),
+      fonts: fontsOf(html), links: fontLinks(html), palette: paletteOf(html), lab: LABS[d] ?? 0,
     };
   })
-  .sort((a, b) => Number(b.lab) - Number(a.lab) || a.dir.localeCompare(b.dir));
+  .sort((a, b) => a.dir.localeCompare(b.dir));
+const work = sites.filter((s) => !s.lab);
+const labs = sites.filter((s) => s.lab).sort((a, b) => a.lab - b.lab);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const s of sites) cpSync(join(ROOT, s.dir), join(OUT, s.dir), { recursive: true });
 writeFileSync(join(OUT, ".nojekyll"), "");
 
-const card = (s) => `<li class="card${s.lab ? " card--lab" : ""}">
-  <a class="shot" href="${s.dir}/index.html" aria-label="Open ${esc(s.title)}">
-    <iframe src="${s.dir}/index.html" title="${esc(s.title)} preview" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>
-  </a>
-  <div class="meta">
-    <h2><a href="${s.dir}/index.html">${esc(s.title)}</a></h2>
-    ${s.description ? `<p>${esc(s.description)}</p>` : ""}
-    <p class="links"><a href="${s.dir}/index.html">Open</a>${s.older.map((f) => ` · <a href="${s.dir}/${f}">${esc(f.replace(/^index-|\.html$/g, ""))}</a>`).join("")}</p>
-  </div>
-</li>`;
+// Counts for the intro, read from the engine when it is built.
+let heroCount = 0, familyCount = 0, momentCount = 0;
+try {
+  const h = await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/heroes.js")).href);
+  heroCount = h.HEROES.length; familyCount = h.HERO_FAMILIES.length;
+  momentCount = (await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/moments.js")).href)).MOMENTS.length;
+} catch { /* engine not built here: the labs still link */ }
+const nicheCount = existsSync(join(ROOT, "tastekit-mcp/library/niches")) ? readdirSync(join(ROOT, "tastekit-mcp/library/niches")).length : 26;
+
+const pad = (n) => String(n).padStart(2, "0");
+const allFontLinks = [...new Set(work.flatMap((s) => s.links))];
+
+const frame = (s, cls = "") => `<a class="frame rv-clip ${cls}" href="${s.dir}/index.html" aria-label="Open ${esc(s.name)}">
+      <span class="frame-bar mono"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">tastekit / ${esc(s.dir)}</span><span class="frame-go" aria-hidden="true">Open ↗</span></span>
+      <span class="shot"><iframe data-src="${s.dir}/index.html" title="${esc(s.name)}, live preview" scrolling="no" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe></span>
+    </a>`;
+
+const card = (s, i) => `<li class="work${i % 3 === 0 ? " work--wide" : ""}">
+    ${frame(s)}
+    <div class="work-meta rv">
+      <p class="work-n mono">${pad(i + 1)} <span>/ ${pad(work.length)}</span></p>
+      <h3 class="work-name"><a class="u" href="${s.dir}/index.html">${esc(s.name)}</a></h3>
+      ${s.line ? `<p class="work-line">${esc(s.line)}</p>` : ""}
+      <dl class="specs">
+        ${s.fonts.length ? `<div><dt class="mono">Type</dt><dd>${s.fonts.map((f) => `<span class="font" style="font-family:'${esc(f)}', var(--sans)">${esc(f)}</span>`).join('<span class="sep" aria-hidden="true">/</span>')}</dd></div>` : ""}
+        ${s.palette.length ? `<div><dt class="mono">Colour</dt><dd class="sw">${s.palette.map((c) => `<span class="swatch" style="--c:${c}" title="${c}"></span>`).join("")}<span class="mono hex">${s.palette.join(" ")}</span></dd></div>` : ""}
+        ${s.older.length ? `<div><dt class="mono">Earlier</dt><dd>${s.older.map((f) => `<a class="u" href="${s.dir}/${f}">${esc(f.replace(/^index-|\.html$/g, ""))}</a>`).join(", ")}</dd></div>` : ""}
+      </dl>
+    </div>
+  </li>`;
+
+const labCard = (s) => {
+  const hero = s.dir === "hero-lab";
+  return `<article class="lab">
+    <div class="lab-copy rv">
+      <p class="mono lab-k">Lab ${pad(s.lab)}</p>
+      <h3 class="lab-name">${hero ? "Hero Lab" : "Moments Lab"}</h3>
+      <p class="lab-text">${hero ? `${heroCount || "Every"} hero recipes in ${familyCount || 14} families, each rendered live: what sits in front of what, how the type is tuned to the image, and the small objects around the headline.` : `${momentCount || "Every"} signature scroll moments, running on the exact code the engine hands to the builder: the photo stack, the layered rise, counter-scrolling columns and more.`}</p>
+      <a class="lab-go u" href="${s.dir}/index.html">Enter the lab&nbsp;→</a>
+    </div>
+    ${frame(s, "frame--night")}
+  </article>`;
+};
 
 writeFileSync(join(OUT, "index.html"), `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TasteKit · Site previews</title>
-<meta name="description" content="Live previews of every site built with TasteKit.">
+<title>TasteKit · Index of work</title>
+<meta name="description" content="Every site designed with TasteKit, live, with its real fonts and colours, plus the Hero Lab and Moments Lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${FONTS_HREF}">
+${allFontLinks.map((h) => `<link rel="stylesheet" href="${esc(h)}" media="print" onload="this.media='all'">`).join("\n")}
 <style>
-:root { --bg: #f3f1ec; --text: #1c1b18; --muted: #6a665d; --border: #d6d1c6; --card: #fbfaf7; color-scheme: light; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 ui-sans-serif, system-ui, sans-serif; }
-header { padding: 10vh 5vw 5vh; max-width: 60rem; }
-h1 { font-size: clamp(2.4rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.03em; margin: 0 0 1rem; }
-header p { color: var(--muted); margin: 0; max-width: 46ch; }
-ul { list-style: none; margin: 0; padding: 0 5vw 10vh; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 32px 24px; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-.card--lab { grid-column: 1 / -1; }
-.shot { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--border); background: #e7e3da; }
-.card--lab .shot { aspect-ratio: 21 / 8; }
-.shot iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
-.meta { padding: 16px 18px 18px; }
-h2 { font-size: 1.1rem; margin: 0 0 .25rem; }
-h2 a { color: inherit; text-decoration: none; }
-.meta p { margin: 0; color: var(--muted); font-size: .92rem; }
-.links { margin-top: .5rem !important; }
-a { color: inherit; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+${SHELL_CSS}
+.intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; padding: clamp(48px, 9vh, 120px) var(--gutter) clamp(56px, 9vh, 110px); }
+.intro-k { grid-column: 1 / -1; display: flex; justify-content: space-between; color: var(--muted); padding-bottom: 22px; margin: 0 0 clamp(32px, 6vh, 72px); border-bottom: 1px solid var(--rule); }
+.intro h1 { grid-column: 1 / span 9; margin: 0; font: 400 clamp(50px, 8.2vw, 144px)/.92 var(--serif); letter-spacing: -.035em; }
+.intro h1 span, .intro h1 em { display: block; }
+.intro h1 em { color: var(--muted); }
+.intro-side { grid-column: 10 / -1; align-self: end; padding-bottom: .5em; }
+.intro-side p { margin: 0; color: var(--ink-2); max-width: 34ch; }
+.counts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(56px, 9vh, 110px); border-top: 1px solid var(--rule); }
+.counts div { padding: 22px 24px 0 0; border-right: 1px solid var(--rule); }
+.counts div + div { padding-left: 24px; }
+.counts div:last-child { border-right: 0; }
+.counts b { display: block; font: 400 clamp(46px, 5.6vw, 88px)/1 var(--serif); letter-spacing: -.03em; margin-bottom: 8px; }
+.counts span { color: var(--muted); }
+@media (max-width: 860px) {
+  .intro h1, .intro-side { grid-column: 1 / -1; }
+  .intro-side { padding-top: 28px; }
+  .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .counts div:nth-child(2) { border-right: 0; }
+  .counts div:nth-child(3) { padding-left: 0; }
+  .counts div:nth-child(n+3) { margin-top: 24px; border-top: 1px solid var(--rule); }
+}
+
+.frame { display: block; border-radius: 12px; overflow: hidden; background: var(--paper-2); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -40px rgba(21, 19, 15, .45); transition: box-shadow .6s var(--ease), transform .8s var(--ease), clip-path 1.3s var(--ease); }
+.frame:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--rule-strong), 0 50px 80px -46px rgba(21, 19, 15, .55); }
+.frame-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; height: 36px; padding: 0 14px; background: var(--paper); border-bottom: 1px solid var(--rule); color: var(--muted); }
+.dots { display: flex; gap: 6px; } .dots i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--rule-strong); }
+.url { text-transform: none; letter-spacing: .02em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.frame-go { justify-self: end; color: var(--ink); opacity: 0; transform: translateX(-6px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+.frame:hover .frame-go, .frame:focus-visible .frame-go { opacity: 1; transform: none; }
+.shot { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); }
+.shot iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 3200px; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
+.frame--night { background: var(--night-2); box-shadow: 0 0 0 1px var(--night-rule), 0 40px 80px -40px rgba(0, 0, 0, .8); }
+.frame--night .frame-bar { background: var(--night-2); border-color: var(--night-rule); color: var(--night-muted); }
+.frame--night .dots i { box-shadow: inset 0 0 0 1px var(--night-rule); }
+.frame--night .frame-go { color: var(--paper); }
+
+.labs { background: var(--night); color: var(--paper); padding: clamp(72px, 11vw, 150px) var(--gutter) clamp(40px, 6vw, 80px); }
+.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; margin-bottom: clamp(40px, 6vw, 80px); }
+.sec-head .mono { grid-column: 1 / span 3; color: var(--muted); align-self: start; margin: 0; padding-top: 1.1em; }
+.sec-head h2 { grid-column: 4 / span 6; margin: 0; font: 400 clamp(40px, 5.2vw, 84px)/.98 var(--serif); letter-spacing: -.03em; }
+.sec-head h2 em { display: block; color: var(--muted); }
+.sec-head p:last-child { grid-column: 10 / -1; margin: 0; color: var(--muted); max-width: 30ch; }
+.labs .sec-head .mono, .labs .sec-head p:last-child, .labs .sec-head h2 em { color: var(--night-muted); }
+.lab { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: center; padding-block: clamp(36px, 5vw, 72px); border-top: 1px solid var(--night-rule); }
+.lab-copy { grid-column: 1 / span 4; }
+.lab .frame { grid-column: 5 / -1; }
+.lab:nth-of-type(even) .lab-copy { grid-column: 9 / -1; order: 2; }
+.lab:nth-of-type(even) .frame { grid-column: 1 / span 8; }
+.lab-k { color: var(--accent); margin: 0 0 18px; }
+.lab-name { font: 400 clamp(42px, 4.8vw, 76px)/1 var(--serif); letter-spacing: -.03em; margin: 0 0 18px; }
+.lab-text { color: var(--night-muted); margin: 0 0 26px; max-width: 36ch; }
+.lab-go { font-weight: 500; display: inline-block; padding-block: 10px; }
+@media (max-width: 860px) {
+  .lab-copy, .lab .frame, .lab:nth-of-type(even) .lab-copy, .lab:nth-of-type(even) .frame { grid-column: 1 / -1; order: 0; }
+  .sec-head .mono, .sec-head h2, .sec-head p:last-child { grid-column: 1 / -1; }
+}
+
+.work-sec { padding: clamp(80px, 12vw, 160px) var(--gutter); }
+.works { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(64px, 8vw, 120px) clamp(24px, 3vw, 48px); }
+.work { display: grid; gap: 26px; align-content: start; min-width: 0; }
+.work--wide { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+.work--wide .frame { grid-column: 1 / span 8; }
+.work--wide .work-meta { grid-column: 9 / -1; }
+.work-n { color: var(--muted); margin: 0 0 14px; } .work-n span { opacity: .55; }
+.work-name { font: 400 clamp(36px, 3.6vw, 58px)/1 var(--serif); letter-spacing: -.025em; margin: 0; }
+.work-line { color: var(--ink-2); margin: 12px 0 0; max-width: 42ch; }
+.specs { margin: 24px 0 0; border-top: 1px solid var(--rule); }
+.specs div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 46px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.specs dt { color: var(--muted); } .specs dd { margin: 0; font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
+.font { font-size: 18px; } .sep { color: var(--muted); margin: 0 9px; }
+.sw { display: flex; align-items: center; min-width: 0; }
+.swatch { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(21, 19, 15, .16), 0 0 0 2px var(--paper); margin-right: -5px; transition: margin .5s var(--ease); }
+.work:hover .swatch, .work:focus-within .swatch { margin-right: 4px; }
+.hex { margin-left: 18px; color: var(--muted); text-transform: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 860px) { .works { grid-template-columns: minmax(0, 1fr); } .work--wide { grid-template-columns: minmax(0, 1fr); } .work--wide .frame, .work--wide .work-meta { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>Site previews</h1>
-  <p>${sites.length} live pages built with TasteKit, including the Moments Lab with every signature scroll moment. Each preview is the real page, scaled down.</p>
-</header>
-<main><ul>
-${sites.map(card).join("\n")}
-</ul></main>
+<div class="grain" aria-hidden="true"></div>
+${bar("work")}
+<main>
+  <section class="intro" aria-labelledby="intro-title">
+    <p class="intro-k mono rv"><span>Index of work</span><span>${new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span></p>
+    <h1 id="intro-title" class="rv"><span>${WORDS[work.length] ?? work.length} websites,</span><span>each designed</span><em>from a single sentence.</em></h1>
+    <div class="intro-side rv" style="--d:.15s"><p>TasteKit reads a one-line brief, studies the niche, and decides the type, colour, layout, hero and motion. Every page below is the real site, running live, scaled down to fit.</p></div>
+    <div class="counts rv" style="--d:.25s">
+      <div><b>${pad(work.length)}</b><span class="mono">Live sites</span></div>
+      <div><b>${heroCount || "—"}</b><span class="mono">Hero recipes</span></div>
+      <div><b>${pad(momentCount || 8)}</b><span class="mono">Scroll moments</span></div>
+      <div><b>${nicheCount}</b><span class="mono">Niches researched</span></div>
+    </div>
+  </section>
+${labs.length ? `
+  <section class="labs" aria-labelledby="labs-title">
+    <div class="sec-head"><p class="mono rv">Laboratory</p><h2 id="labs-title" class="rv">The parts, <em>taken apart.</em></h2><p class="rv">Two working rooms where every hero and every scroll moment can be seen on its own before it goes into a site.</p></div>
+    ${labs.map(labCard).join("\n    ")}
+  </section>` : ""}
+
+  <section class="work-sec" id="work" aria-labelledby="work-title">
+    <div class="sec-head"><p class="mono rv">Work · ${pad(work.length)}</p><h2 id="work-title" class="rv">Selected sites, <em>shown live.</em></h2><p class="rv">Hover a preview to scroll through the page. Fonts and colours are read from each site's own code.</p></div>
+    <ol class="works">
+${work.map(card).join("\n")}
+    </ol>
+  </section>
+</main>
+${foot()}
 <script>
-// Scale each 1440px-wide live page down to its card.
-const fit = () => document.querySelectorAll('.shot').forEach((s) => { const f = s.querySelector('iframe'); const k = s.clientWidth / 1440; f.style.transform = 'scale(' + k + ')'; f.style.height = (s.clientHeight / k) + 'px'; });
-addEventListener('resize', fit); fit();
+${SHELL_JS}
+// Live previews: load when near, fit the 1440px page to its frame, travel down the page on hover.
+(() => {
+  const shots = [...document.querySelectorAll('.shot')];
+  const H = 3200;
+  const fit = (s) => { const f = s.querySelector('iframe'); s._k = s.clientWidth / 1440; f.style.transform = 'scale(' + s._k + ')'; };
+  const load = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const f = e.target.querySelector('iframe'); if (!f.src) f.src = f.dataset.src; load.unobserve(e.target); }), { rootMargin: '700px 0px' });
+  shots.forEach((s) => { fit(s); load.observe(s); });
+  addEventListener('resize', () => shots.forEach(fit));
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.frame').forEach((a) => {
+    const s = a.querySelector('.shot'), f = s.querySelector('iframe');
+    a.addEventListener('mouseenter', () => { if (still.matches) return; const travel = H * s._k - s.clientHeight; f.style.transition = 'transform 9s cubic-bezier(.45,0,.3,1)'; f.style.transform = 'translate3d(0,' + (-travel) + 'px,0) scale(' + s._k + ')'; });
+    a.addEventListener('mouseleave', () => { f.style.transition = 'transform 1s cubic-bezier(.22,1,.36,1)'; f.style.transform = 'scale(' + s._k + ')'; });
+  });
+})();
 </script>
 </body>
 </html>
 `);
-console.log(`gallery: ${sites.length} sites → ${OUT}`);
+console.log(`gallery: ${work.length} sites + ${labs.length} labs → ${OUT}`);
