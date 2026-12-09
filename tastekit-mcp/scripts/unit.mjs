@@ -11,6 +11,7 @@ import { recommend } from "../dist/lib/recommend.js";
 import { buildSpec, motionRecipeDoc } from "../dist/lib/spec.js";
 import { MOTION } from "../dist/data/motion.js";
 import { MOMENTS } from "../dist/data/moments.js";
+import { decide } from "../dist/lib/decide.js";
 import { DIRECTIONS } from "../dist/data/directions.js";
 import { pickMoments } from "../dist/lib/motion-pick.js";
 import { detectCopyTells } from "../dist/lib/copy.js";
@@ -483,6 +484,25 @@ t("moments: variety — the horizontal rail is not the default, and two pins nev
   const rise = composeDNA({ product: "my portfolio", vibe: "bold", motion: "subtle", references: "the image comes from below with boxes behind it" }).motion.moments;
   assert.equal(rise[0]?.moment.id, "layered-rise");
   assert.equal(pickMoments({ level: "cinematic", vibe: "", briefText: "full-screen photos that change as I scroll, and the menu should scroll horizontally", sections: [{ slot: "gallery", pattern: {} }, { slot: "menu-list", pattern: {} }], rand: () => 0.5 }).filter((x) => x.moment.pins).length, 1, "two asked pins → only the first");
+});
+t("decide: one line in, full brief out; the user's words always win; brands vary", () => {
+  const d = decide("website for my bakery in Lahore");
+  assert.equal(d.niche?.id, "restaurant");
+  for (const k of ["vibe", "audience", "goal", "pageType", "motion"]) assert.ok(d.brief[k], `decided ${k}`);
+  assert.ok(d.direction && d.decisions.some((x) => x.field === "direction"));
+  const mine = decide("site for my café", { vibe: "moody, cinematic", motion: "subtle", brand: "#123456" });
+  assert.equal(mine.brief.vibe, "moody, cinematic");
+  assert.equal(mine.brief.motion, "subtle");
+  assert.equal(mine.brief.brand, "#123456");
+  assert.ok(mine.decisions.find((x) => x.field === "vibe").given);
+  assert.equal(decide("a bold, playful website for my gym").brief.vibe, "bold, playful", "vibe words in the request are used");
+  assert.equal(decide("portfolio, no animation please").brief.motion, "no animation");
+  assert.equal(decide("site for my dental clinic").brief.motion, "subtle", "trust niches stay calm");
+  const cafes = ["Chai Khana", "Brew Bros", "Kahwa House", "Bean There", "Roast Lab", "Daily Grind"].map((n) => decide(`website for ${n}, a coffee shop`));
+  assert.ok(new Set(cafes.map((c) => c.brief.vibe)).size >= 2, "different cafés get different feels");
+  assert.ok(new Set(cafes.map((c) => c.direction.id)).size >= 2, "different cafés get different directions");
+  const v1 = decide("website for Chai Khana, a coffee shop", {}, 1), v0 = decide("website for Chai Khana, a coffee shop", {}, 0);
+  assert.ok(v1.brief.vibe !== v0.brief.vibe || v1.direction.id !== v0.direction.id, "a variant is another take");
 });
 t("moments: spec names the section and prints the recipe", () => {
   const d = getDirection("warm-organic");

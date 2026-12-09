@@ -80,7 +80,7 @@ export const BRIEF_QUESTIONS = [
     },
 ];
 export const INTERVIEW_RULES = `
-HOW TO RUN THE INTERVIEW
+HOW TO RUN THE INTERVIEW (only when the user asked to steer the design; otherwise use decide_design, which decides for them)
 1. Do NOT write any UI code yet.
 2. Ask the questions in 2 short rounds (round 1: product, audience, goal, pageType, vibe; round 2: references, theme, motion, style, brand, content, stack). Skip any question the user already answered in their request.
 3. If your client has a structured question UI (multiple choice), use it for questions that have options.

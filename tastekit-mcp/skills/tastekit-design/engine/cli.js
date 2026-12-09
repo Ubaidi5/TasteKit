@@ -7,6 +7,7 @@
 //   tastekit palette   [--product "..."] [--vibe "..."] [--brand "#hex #hex"] [--mood id] [--variant N]
 //   tastekit layout    (--product "..." [--vibe "..."] | --section hero) [--variant N]
 //   tastekit directions [--product ... --vibe ... (recommend)]
+//   tastekit decide    "<the user's request>" [--brand … --content … --motion … any brief flag] [--variant N]
 //   tastekit spec      --direction id --product "..." --vibe "..." [--audience --goal --pageType --theme --motion --brand --content --stack --variant]
 //   tastekit recipes   [id id ...]
 //   tastekit audit     <file...> [--direction id] [--fonts "A,B"]
@@ -17,6 +18,7 @@ import { buildPalette, MOODS } from "./lib/color.js";
 import { brandHexes, composeDNA, diverseDNAs } from "./lib/compose.js";
 import { detectNiche, getNiche, library } from "./lib/library.js";
 import { recommend } from "./lib/recommend.js";
+import { decide, formatDecisions } from "./lib/decide.js";
 import { layoutReport, nichePlaybook, paletteReport, typographyReport } from "./lib/reports.js";
 import { buildSpec, motionCatalog, motionRecipeDoc } from "./lib/spec.js";
 import { getStyle, styleCatalog, styleDoc, suggestStyles } from "./lib/styles.js";
@@ -134,6 +136,15 @@ switch (cmd) {
             const r = all.find((x) => x.id === d.id);
             out(`${r.id}${variant ? ` (variant ${variant})` : ""}\t${r.name} — ${r.tagline}\n\tfonts: ${dna.typography ? `${dna.typography.display.family} + ${dna.typography.body.family}` : "—"} · colour: ${dna.color.mood.name} · why: ${r.why.join("; ") || "contrast option"}`);
         }
+        break;
+    }
+    case "decide": {
+        const request = pos.join(" ") || flags.request || flags.product;
+        if (!request)
+            fail('usage: decide "<the user\'s request>" [--brand … --content … --variant N]');
+        const given = Object.fromEntries(Object.entries(brief()).filter(([, x]) => x));
+        const d = decide(request, given, variant);
+        out(`${formatDecisions(d)}\n\n---\n\n${buildSpec(d.direction, d.brief, composeDNA(d.brief, d.direction, variant))}`);
         break;
     }
     case "spec": {

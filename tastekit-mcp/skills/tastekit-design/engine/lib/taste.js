@@ -123,3 +123,8 @@ export function fitCount(vibeTags, traits) {
     const t = new Set(traits);
     return new Set(vibeTags.filter((x) => t.has(x))).size;
 }
+/** Vibe words the user already used in free text ("a bold, playful site for my café" → bold, playful). */
+export function vibeWordsIn(text) {
+    const keys = new Set(Object.keys(SYNONYMS));
+    return [...new Set(tokenize((text ?? "").replace(/gen[\s-]?z/gi, "genz")).map(stem).filter((w) => keys.has(w)))];
+}
