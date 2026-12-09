@@ -207,6 +207,9 @@ img { max-width: 100%; }
 .rail-item .note { font-style: italic; color: var(--muted); font-size: 14px; }
 .rail.is-pinned .rail-pin { box-sizing: border-box; position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .rail.is-pinned .rail-track { overflow: visible; scroll-snap-type: none; width: max-content; will-change: transform; }
+/* Rail retired (TasteKit moments v2): every item on screen in a grid. No pinning, no sideways scroll. */
+.rail-track { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); overflow: visible; scroll-snap-type: none; width: auto; }
+.rail-item { flex: none; min-width: 0; }
 .menu-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .menu-list li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: 10px; }
 .menu-list .name { font-size: 1.125rem; }
@@ -228,15 +231,19 @@ img { max-width: 100%; }
 .seq-n { font-family: var(--font-accent); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); margin-right: .75em; }
 .seq-count { display: none; }
 .seq.is-pinned .seq-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--neutral-950); }
-.seq.is-pinned .seq-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in oklch, var(--neutral-950) 62%, transparent), transparent 45%); }
-.seq.is-pinned .seq-frame { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s var(--ease-ui); }
 .seq.is-pinned .seq-frame .ph { height: 100%; aspect-ratio: auto; }
-.seq.is-pinned .seq-frame img { transform: scale(1.06); transition: transform 1.8s var(--ease); }
-.seq.is-pinned .seq-frame.is-on { opacity: 1; }
-.seq.is-pinned .seq-frame.is-on img { transform: scale(1); }
 .seq.is-pinned .seq-frame figcaption { position: absolute; left: var(--gutter); right: 30vw; bottom: 6vh; z-index: 1; padding: 0; color: var(--neutral-50); font-size: clamp(1.0625rem, 1.6vw, 1.375rem); max-width: 34ch; }
 .seq.is-pinned .seq-n { color: inherit; opacity: .7; }
 .seq.is-pinned .seq-count { display: block; position: absolute; right: var(--gutter); bottom: 6vh; z-index: 2; margin: 0; color: var(--neutral-50); font-family: var(--font-accent); font-size: 13px; font-variant-numeric: tabular-nums; }
+/* Photo stack (TasteKit moments v2): each photo wipes up over the last, tied continuously to the scroll. JS sets --in / --out per frame. */
+.seq.is-pinned .seq-frame { --in: 0; --out: 0; position: absolute; inset: 0; margin: 0; overflow: hidden; clip-path: inset(calc((1 - var(--in)) * 100%) 0 0 0); transform: translateY(calc(var(--out) * -6vh)); }
+.seq.is-pinned .seq-frame:first-of-type { --in: 1; }
+.seq.is-pinned .seq-frame img { height: 100%; aspect-ratio: auto; transform: scale(calc(1.14 - .14 * var(--in))); }
+.seq.is-pinned .seq-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in oklch, var(--neutral-950) 62%, transparent), transparent 45%); box-shadow: inset 0 0 0 100vmax color-mix(in oklch, var(--neutral-950) calc(var(--out) * 45%), transparent); }
+.seq.is-pinned .seq-frame figcaption { opacity: calc((var(--in) - .55) * 3 - var(--out) * 4); transform: translateY(calc((1 - var(--in)) * 3vh)); }
+.seq-bar { display: none; }
+.seq.is-pinned .seq-bar { display: block; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 3.5vh; z-index: 2; height: 1px; background: color-mix(in oklch, var(--neutral-50) 25%, transparent); }
+.seq.is-pinned .seq-bar span { display: block; height: 100%; background: var(--neutral-50); transform-origin: left; transform: scaleX(var(--seq-done, 0)); }
 
 /* ---------- Visit: WebGL grain band ---------- */
 .fx { position: relative; isolation: isolate; overflow: hidden; }
@@ -378,7 +385,6 @@ img { max-width: 100%; }
     <div class="rail-pin">
       <header class="rail-head">
         <div><span class="label">Prices in rupees</span><h2 id="rail-title">Menu</h2></div>
-        <p class="rail-count" aria-hidden="true"><span class="rail-now">01</span> / 04</p>
       </header>
       <ul class="rail-track">
         <li class="rail-item">
@@ -423,9 +429,9 @@ img { max-width: 100%; }
     <h2 id="farms-title">Where the cherries are picked</h2>
     <p>Coffee is a fruit. Each cherry is picked by hand when it turns red, then pulped, dried and shipped green to us for roasting.</p>
   </section>
-  <section class="seq" aria-label="Photos from the farms" style="--scrolls-per-image: 3">
+  <section class="seq" aria-label="Photos from the farms" style="--seq-pace: 1">
     <div class="seq-stage">
-      <figure class="seq-frame is-on">
+      <figure class="seq-frame">
         <div class="ph t-warm" data-replace="gallery: a farmer at your origin farm with the harvest"><img src="https://images.unsplash.com/photo-1772228616071-aa344913b93e?w=2400&h=1600&fit=crop&crop=entropy&q=70&auto=format" alt="Farmer holding a bucket of ripe red coffee cherries" width="2400" height="1600" loading="lazy"></div>
         <figcaption><span class="seq-n">01</span>Harvest. One morning's picking, carried down in a bucket.</figcaption>
       </figure>
@@ -446,6 +452,7 @@ img { max-width: 100%; }
         <figcaption><span class="seq-n">05</span>Roasted, rested for a few days, then ground at the bar.</figcaption>
       </figure>
       <p class="seq-count" aria-hidden="true"><span class="seq-now">01</span> / 05</p>
+        <div class="seq-bar" aria-hidden="true"><span></span></div>
     </div>
   </section>
 
@@ -560,60 +567,42 @@ img { max-width: 100%; }
   }
 })();
 
-// Horizontal rail (menu)
-(() => {
-  const rail = document.querySelector('.rail');
-  if (!rail) return;
-  const pin = rail.querySelector('.rail-pin'), track = rail.querySelector('.rail-track');
-  const now = rail.querySelector('.rail-now'), n = track.children.length;
-  const mq = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
-  let dist = 0, ticking = false;
-  const update = () => {
-    ticking = false;
-    if (!rail.classList.contains('is-pinned')) return;
-    const p = dist ? Math.min(1, Math.max(0, -rail.getBoundingClientRect().top / dist)) : 0;
-    track.style.transform = 'translate3d(' + (-p * dist) + 'px,0,0)';
-    if (now) now.textContent = String(Math.round(p * (n - 1)) + 1).padStart(2, '0');
-  };
-  const measure = () => {
-    const pinned = rail.classList.contains('is-pinned');
-    dist = pinned ? Math.max(0, track.scrollWidth - pin.clientWidth) : 0;
-    rail.style.height = pinned ? 'calc(100svh + ' + dist + 'px)' : '';
-    update();
-  };
-  const set = () => { rail.classList.toggle('is-pinned', mq.matches); if (!mq.matches) track.style.transform = ''; measure(); };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', measure);
-  addEventListener('load', measure);
-  document.fonts && document.fonts.ready.then(measure);
-  mq.addEventListener('change', set);
-  track.addEventListener('focusin', (e) => {
-    const item = e.target.closest('.rail-item');
-    if (!item || !rail.classList.contains('is-pinned')) return;
-    const x = Math.min(dist, Math.max(0, item.offsetLeft - innerWidth * 0.06));
-    scrollTo({ top: rail.getBoundingClientRect().top + scrollY + x, behavior: 'instant' });
-  });
-  set();
-})();
 
-// Pinned image sequence (farms)
+// Photo stack (farms): each photo wipes up over the last as you scroll
 (() => {
   const seq = document.querySelector('.seq');
   if (!seq) return;
+  const box = seq.querySelector('.seq-pin') || seq; // the element whose height sets the pinned run
   const frames = [...seq.querySelectorAll('.seq-frame')], now = seq.querySelector('.seq-now');
   const mq = matchMedia('(prefers-reduced-motion: no-preference)');
-  const NOTCH = 100;
-  let step = 300, idx = -1, ticking = false;
-  const show = (i) => { if (i === idx) return; idx = i; frames.forEach((f, k) => f.classList.toggle('is-on', k === i)); if (now) now.textContent = String(i + 1).padStart(2, '0'); };
-  const update = () => { ticking = false; if (!seq.classList.contains('is-pinned')) return; const y = -seq.getBoundingClientRect().top; show(Math.min(frames.length - 1, Math.max(0, Math.floor(y / step)))); };
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  let step = innerHeight, tail = 0, shown = -1, ticking = false;
+  const update = () => {
+    ticking = false;
+    if (!seq.classList.contains('is-pinned')) return;
+    const y = -box.getBoundingClientRect().top;
+    // Frame k wipes in over the first 80% of its step; the rest is a short hold. Always moving with the scroll.
+    const ins = frames.map((f, k) => (k === 0 ? 1 : clamp((y - (k - 1) * step) / (step * 0.8))));
+    frames.forEach((f, k) => { f.style.setProperty('--in', ins[k].toFixed(4)); f.style.setProperty('--out', (ins[k + 1] || 0).toFixed(4)); });
+    seq.style.setProperty('--seq-done', clamp(y / (step * (frames.length - 1) + tail)).toFixed(4));
+    const cur = ins.reduce((a, v, k) => (v > 0.5 ? k : a), 0);
+    if (cur !== shown && now) { shown = cur; now.textContent = String(cur + 1).padStart(2, '0'); }
+  };
   const measure = () => {
-    step = (parseFloat(getComputedStyle(seq).getPropertyValue('--scrolls-per-image')) || 3) * NOTCH;
-    seq.style.height = seq.classList.contains('is-pinned') ? 'calc(100svh + ' + step * frames.length + 'px)' : '';
+    step = (parseFloat(getComputedStyle(seq).getPropertyValue('--seq-pace')) || 1) * innerHeight;
+    tail = step * 0.4;
+    box.style.height = seq.classList.contains('is-pinned') ? (innerHeight + step * (frames.length - 1) + tail) + 'px' : '';
     update();
   };
-  const set = () => { seq.classList.toggle('is-pinned', mq.matches); idx = -1; if (mq.matches) show(0); else frames.forEach((f) => f.classList.add('is-on')); measure(); };
+  const set = () => {
+    seq.classList.toggle('is-pinned', mq.matches);
+    if (mq.matches) frames.forEach((f) => { const img = f.querySelector('img'); if (img) img.loading = 'eager'; });
+    else frames.forEach((f) => { f.style.removeProperty('--in'); f.style.removeProperty('--out'); });
+    measure();
+  };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', measure);
+  addEventListener('load', measure);
   mq.addEventListener('change', set);
   set();
 })();
