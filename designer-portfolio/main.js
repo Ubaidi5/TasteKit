@@ -23,88 +23,42 @@ if (motionOK) {
   document.querySelectorAll('[data-bars], .quote').forEach((el) => io.observe(el));
 }
 
-// Horizontal rail: pins on desktop and scrubs sideways with vertical scroll.
-(() => {
-  const rail = document.querySelector('.rail');
-  if (!rail) return;
-  const pin = rail.querySelector('.rail-pin'), track = rail.querySelector('.rail-track');
-  const now = rail.querySelector('.rail-now'), n = track.children.length;
-  const mq = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
-  let dist = 0, ticking = false;
-  const update = () => {
-    ticking = false;
-    if (!rail.classList.contains('is-pinned')) return;
-    const p = dist ? Math.min(1, Math.max(0, -rail.getBoundingClientRect().top / dist)) : 0;
-    track.style.transform = 'translate3d(' + (-p * dist) + 'px,0,0)';
-    if (now) now.textContent = String(Math.round(p * (n - 1)) + 1).padStart(2, '0');
-  };
-  const measure = () => {
-    const pinned = rail.classList.contains('is-pinned');
-    dist = pinned ? Math.max(0, track.scrollWidth - pin.clientWidth) : 0;
-    rail.style.height = pinned ? 'calc(100svh + ' + dist + 'px)' : '';
-    update();
-  };
-  const set = () => {
-    rail.classList.toggle('is-pinned', mq.matches);
-    if (!mq.matches) track.style.transform = '';
-    measure();
-  };
-  // Swipe mode: the counter follows the native scroll position.
-  track.addEventListener('scroll', () => {
-    if (rail.classList.contains('is-pinned') || !now) return;
-    const max = track.scrollWidth - track.clientWidth;
-    const p = max ? track.scrollLeft / max : 0;
-    now.textContent = String(Math.round(p * (n - 1)) + 1).padStart(2, '0');
-  }, { passive: true });
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', measure);
-  addEventListener('load', measure);
-  mq.addEventListener('change', set);
-  track.addEventListener('focusin', (e) => {
-    const item = e.target.closest('.rail-item');
-    if (!item || !rail.classList.contains('is-pinned')) return;
-    const x = Math.min(dist, Math.max(0, item.offsetLeft - innerWidth * 0.06));
-    scrollTo({ top: rail.getBoundingClientRect().top + scrollY + x, behavior: 'instant' });
-  });
-  set();
-})();
 
-// Pinned image sequence: one photo per ~3 wheel notches.
+// Photo stack: each process photo wipes up over the last as you scroll.
 (() => {
   const seq = document.querySelector('.seq');
   if (!seq) return;
+  const box = seq.querySelector('.seq-pin') || seq; // the element whose height sets the pinned run
   const frames = [...seq.querySelectorAll('.seq-frame')], now = seq.querySelector('.seq-now');
   const mq = matchMedia('(prefers-reduced-motion: no-preference)');
-  const NOTCH = 100;
-  let step = 300, idx = -1, ticking = false;
-  const show = (i) => {
-    if (i === idx) return;
-    idx = i;
-    frames.forEach((f, k) => f.classList.toggle('is-on', k === i));
-    if (now) now.textContent = String(i + 1).padStart(2, '0');
-  };
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  let step = innerHeight, tail = 0, shown = -1, ticking = false;
   const update = () => {
     ticking = false;
     if (!seq.classList.contains('is-pinned')) return;
-    const y = -seq.getBoundingClientRect().top;
-    show(Math.min(frames.length - 1, Math.max(0, Math.floor(y / step))));
+    const y = -box.getBoundingClientRect().top;
+    // Frame k wipes in over the first 80% of its step; the rest is a short hold. Always moving with the scroll.
+    const ins = frames.map((f, k) => (k === 0 ? 1 : clamp((y - (k - 1) * step) / (step * 0.8))));
+    frames.forEach((f, k) => { f.style.setProperty('--in', ins[k].toFixed(4)); f.style.setProperty('--out', (ins[k + 1] || 0).toFixed(4)); });
+    seq.style.setProperty('--seq-done', clamp(y / (step * (frames.length - 1) + tail)).toFixed(4));
+    const cur = ins.reduce((a, v, k) => (v > 0.5 ? k : a), 0);
+    if (cur !== shown && now) { shown = cur; now.textContent = String(cur + 1).padStart(2, '0'); }
   };
   const measure = () => {
-    step = (parseFloat(getComputedStyle(seq).getPropertyValue('--scrolls-per-image')) || 3) * NOTCH;
-    seq.style.height = seq.classList.contains('is-pinned') ? 'calc(100svh + ' + step * frames.length + 'px)' : '';
+    step = (parseFloat(getComputedStyle(seq).getPropertyValue('--seq-pace')) || 1) * innerHeight;
+    tail = step * 0.4;
+    box.style.height = seq.classList.contains('is-pinned') ? (innerHeight + step * (frames.length - 1) + tail) + 'px' : '';
     update();
   };
   const set = () => {
     seq.classList.toggle('is-pinned', mq.matches);
-    idx = -1;
-    if (mq.matches) {
-      show(0);
-      frames.forEach((f) => { const img = f.querySelector('img'); if (img) img.loading = 'eager'; });
-    } else frames.forEach((f) => f.classList.add('is-on'));
+    if (mq.matches) frames.forEach((f) => { const img = f.querySelector('img'); if (img) img.loading = 'eager'; });
+    else frames.forEach((f) => { f.style.removeProperty('--in'); f.style.removeProperty('--out'); });
     measure();
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', measure);
+  addEventListener('load', measure);
   mq.addEventListener('change', set);
   set();
 })();

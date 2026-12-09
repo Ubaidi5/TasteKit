@@ -33,7 +33,7 @@ const GOOD = `<html><head><link href="https://fonts.googleapis.com/css2?family=G
 
 async function exercise(client, label) {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["audit_ui", "get_color_palette", "get_copy_guide", "get_design_spec", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_niche_playbook", "get_typography", "get_visual_style", "list_directions", "recommend_directions", "start_design_brief"]);
+  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_copy_guide", "get_design_spec", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_niche_playbook", "get_typography", "get_visual_style", "list_directions", "recommend_directions", "start_design_brief"]);
   const prompts = (await client.listPrompts()).prompts.map((p) => p.name);
   assert.ok(prompts.includes("design"));
 
@@ -43,6 +43,11 @@ async function exercise(client, label) {
     return r.content[0].text;
   };
 
+  const decided = await call("decide_design", { request: "website for my bakery in Lahore" });
+  assert.match(decided, /## What TasteKit decided/);
+  assert.match(decided, /\| direction \|/);
+  assert.match(decided, /## Fonts|font/i);
+  assert.ok(decided.length < 65000, `decide_design output ${decided.length} chars`);
   const interview = await call("start_design_brief", { request: "make me a landing page" });
   assert.match(interview, /\[vibe\]/);
 
@@ -107,7 +112,7 @@ async function exercise(client, label) {
   assert.match(recs2, /Optional visual style\n- \*\*None\*\*/, "quiet brand gets None first");
 
   const moment = await call("get_motion_recipes", { ids: ["pinned-image-sequence"] });
-  assert.match(moment, /--scrolls-per-image/);
+  assert.match(moment, /--seq-pace/);
   const catalog = await call("get_motion_recipes");
   assert.match(catalog, /signature moments/);
   const recipes = await call("get_motion_recipes", { ids: ["marquee"] });
@@ -127,7 +132,7 @@ async function exercise(client, label) {
   const badDir = await client.callTool({ name: "get_design_spec", arguments: { directionId: "nope", product: "x", vibe: "y" } });
   assert.ok(badDir.isError);
 
-  console.log(`✔ ${label}: 13 tools, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
+  console.log(`✔ ${label}: 14 tools, decide, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
   return spec;
 }
 

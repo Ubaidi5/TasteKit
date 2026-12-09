@@ -4,6 +4,7 @@ import { BRIEF_QUESTIONS, INTERVIEW_RULES } from "./data/brief.js";
 import { DIRECTIONS, getDirection } from "./data/directions.js";
 import { briefShape, BriefSchema } from "./lib/brief.js";
 import { recommend } from "./lib/recommend.js";
+import { decide, formatDecisions } from "./lib/decide.js";
 import { buildSpec, motionCatalog, motionRecipeDoc } from "./lib/spec.js";
 import { audit, formatAudit } from "./lib/audit.js";
 import { composeDNA, brandHexes, diverseDNAs, paletteSummary } from "./lib/compose.js";
@@ -16,15 +17,15 @@ import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from ".
 
 export const VERSION = "0.2.0";
 
-const INSTRUCTIONS = `TasteKit helps you build UI that does not look AI-generated.
-Whenever the user asks you to design or build a UI (page, site, landing page, dashboard, component, app screen), follow this flow BEFORE writing UI code:
-1. start_design_brief → interview the user (don't invent answers).
-2. recommend_directions → show 2–3 directions, let the user pick.
-3. get_design_spec → build strictly from the spec. It composes a unique "design DNA" for this brand (fonts, colour, section patterns) from a researched library of 26 niches, 100+ free fonts and 130+ layout patterns.
-4. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself before showing it. A clean lint is not proof of good design.
+const INSTRUCTIONS = `TasteKit helps you build UI that does not look AI-generated. TasteKit is the creative director: the user should not have to brainstorm the design.
+Whenever the user asks you to design or build a UI (page, site, landing page, portfolio, store, dashboard, component, app screen), BEFORE writing UI code:
+1. decide_design → pass the user's request verbatim (plus anything they already said: brand colours, real content, stack). It decides audience, goal, page type, feel, motion, signature scroll moments and design direction from researched niche data, and returns the full build spec. Do NOT interview the user first; only ask one question if you can't tell what the product is.
+2. Build strictly from the spec (fetch the motion recipes it names with get_motion_recipes).
+3. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself at phone and desktop widths. A clean lint is not proof of good design.
+4. Show the result with TasteKit's decision table; the user steers in plain words ("calmer", "darker", "more playful") or asks for another take (variant).
+Use start_design_brief + recommend_directions + get_design_spec only when the user explicitly wants to choose the direction themselves.
 Focused tools when you only need one layer: get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
-Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.
-Skip the interview only if the user explicitly says so; then still use a direction and the audit.`;
+Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
 
@@ -36,7 +37,7 @@ export function createServer(): McpServer {
     {
       title: "Start design brief",
       description:
-        "ALWAYS call this first when the user asks for any UI, page, website, landing page, dashboard or component. Returns the design interview to run with the user before writing code, so the result has a real design direction instead of generic AI output.",
+        "Only when the user explicitly wants to steer the design themselves (\"ask me first\", \"let me choose\"). Otherwise call decide_design, which decides for them. Returns a short design interview.",
       inputSchema: { request: z.string().optional().describe("The user's original request, verbatim") },
     },
     async ({ request }) => {
@@ -47,6 +48,25 @@ export function createServer(): McpServer {
       return text(
         `# Design interview\n${request ? `User request: "${request}"\n` : ""}\n${INTERVIEW_RULES}\n\n## Questions\n${qs}\n\nAsk naturally and briefly, in the user's language. Skip what their request already answers.`,
       );
+    },
+  );
+
+  server.registerTool(
+    "decide_design",
+    {
+      title: "Decide the design (creative director)",
+      description:
+        "Call this FIRST when the user asks for any UI, page, website, portfolio, store or landing page. Pass their request verbatim. TasteKit decides the whole brief (audience, goal, page type, feel, motion level, signature scroll moments) and the design direction from its niche research, seeded per brand so two similar businesses get different designs, then returns the decision table and the complete build spec. No interview needed. Anything the user already said (pass it in the brief fields) always wins.",
+      inputSchema: {
+        request: z.string().describe("The user's request, verbatim"),
+        variant: z.number().int().min(0).optional().describe("0 by default. 1, 2, … gives another take (different feel, direction, fonts, colour) for the same brand"),
+        ...Object.fromEntries(Object.entries(briefShape).map(([k, v]) => [k, (v as z.ZodTypeAny).optional()])),
+      },
+    },
+    async ({ request, variant, ...given }) => {
+      const v = variant ?? 0;
+      const d = decide(request, given as Record<string, string>, v);
+      return text(`${formatDecisions(d)}\n\n---\n\n${buildSpec(d.direction, d.brief, composeDNA(d.brief, d.direction, v))}`);
     },
   );
 
@@ -288,7 +308,7 @@ export function createServer(): McpServer {
     {
       title: "Get motion recipes",
       description:
-        "Get copy-paste animation recipes (vanilla CSS/JS, reduced-motion safe), including the signature scroll moments (horizontal-rail, pinned-image-sequence, zoom-through-hero, stacked-sticky-sections). Call with no ids to list all, or with ids for the code.",
+        "Get copy-paste animation recipes (vanilla CSS/JS, reduced-motion safe), including the signature moments (layered-rise, pinned-image-sequence, counter-columns, scrubbed-statement, hover-preview-index, zoom-through-hero, stacked-sticky-sections, horizontal-rail). Call with no ids to list all, or with ids for the code.",
       inputSchema: { ids: z.array(z.string()).optional().describe("Recipe ids, e.g. ['line-reveal-headline','marquee']") },
     },
     async ({ ids }) => {

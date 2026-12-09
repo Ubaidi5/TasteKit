@@ -11,6 +11,7 @@ import { recommend } from "../dist/lib/recommend.js";
 import { buildSpec, motionRecipeDoc } from "../dist/lib/spec.js";
 import { MOTION } from "../dist/data/motion.js";
 import { MOMENTS } from "../dist/data/moments.js";
+import { decide } from "../dist/lib/decide.js";
 import { DIRECTIONS } from "../dist/data/directions.js";
 import { pickMoments } from "../dist/lib/motion-pick.js";
 import { detectCopyTells } from "../dist/lib/copy.js";
@@ -447,9 +448,10 @@ t("moments: optional, level-budgeted, bound to a real section, asked ones always
   assert.equal(moments({ product: "cafe", vibe: "warm", motion: "none" }).length, 0);
   for (let v = 0; v < 4; v++) {
     const m = moments({ product: "Daal Roti — desi restaurant with a big menu", vibe: "warm, bold, playful", motion: "expressive" }, v);
-    assert.ok(m.length <= 1, "expressive budget is 1");
+    assert.ok(m.length <= 2 && m.filter((x) => x.moment.pins).length <= 1, "expressive: ≤2, ≤1 pinning");
     const c = moments({ product: "Safar — guided trips to Hunza", vibe: "adventurous, calm, cinematic", motion: "cinematic" }, v);
-    assert.ok(c.length <= 2 && new Set(c.map((x) => x.slot)).size === c.length, "cinematic: ≤2 on different sections");
+    assert.ok(c.length <= 3 && new Set(c.map((x) => x.slot)).size === c.length, "cinematic: ≤3 on different sections");
+    assert.ok(c.filter((x) => x.moment.pins).length <= 1, "never two pinning moments");
   }
   const dna = composeDNA({ product: "Daal Roti — desi restaurant", vibe: "warm", motion: "expressive", content: "" }, undefined, 0);
   for (const x of dna.motion.moments) assert.ok(dna.layout.sections.some((s) => s.slot === x.slot), "moment bound to a section on the page");
@@ -462,11 +464,51 @@ t("moments: optional, level-budgeted, bound to a real section, asked ones always
   if (pinned.moments.some((x) => x.moment.pins)) assert.ok(!pinned.patterns.some((p) => ["pinned-steps", "horizontal-scroll-section", "sticky-cards-stack"].includes(p.id)), "one pinning mechanism");
   assert.equal(pickMoments({ level: "cinematic", vibe: "cinematic", briefText: "", sections: [{ slot: "hero", pattern: {} }], rand: () => 0.5, heroTaken: true }).length, 0, "WebGL owns the hero");
 });
+t("moments: variety — the horizontal rail is not the default, and two pins never stack", () => {
+  const briefs = [
+    ["Kaarvan — handmade leather bags", "earthy, crafted, warm"], ["Dera 71 — rooftop restaurant in Lahore", "warm, bold, cinematic"],
+    ["Ayesha Khan — product designer portfolio", "editorial, confident, creative"], ["Safar — guided trips to Hunza", "adventurous, cinematic, calm"],
+    ["Jugaad Lab — creative studio", "playful, bold, experimental"], ["Studio Noor — architecture practice", "minimal, precise, calm"],
+    ["Muskaan — dental clinic", "warm, calm, trustworthy"], ["GoofyJin — specialty coffee", "warm, playful, bold"],
+  ];
+  const ids = [];
+  for (const [product, vibe] of briefs) for (const motion of ["expressive", "cinematic"]) {
+    const ms = composeDNA({ product, vibe, motion }).motion?.moments ?? [];
+    assert.ok(ms.filter((x) => x.moment.pins).length <= 1, `one pin max: ${product}`);
+    ids.push(...ms.map((x) => x.moment.id));
+  }
+  const rail = ids.filter((x) => x === "horizontal-rail").length;
+  assert.ok(rail <= ids.length * 0.2, `rail is ${rail}/${ids.length} of picks`);
+  assert.ok(new Set(ids).size >= 4, `at least 4 different moments across briefs (got ${[...new Set(ids)].join(", ")})`);
+  for (const [product, vibe] of briefs) assert.ok(!(composeDNA({ product, vibe, motion: "cinematic" }).motion?.patterns ?? []).some((p) => p.id === "horizontal-scroll-section"), `no unasked GSAP sideways scroll: ${product}`);
+  const rise = composeDNA({ product: "my portfolio", vibe: "bold", motion: "subtle", references: "the image comes from below with boxes behind it" }).motion.moments;
+  assert.equal(rise[0]?.moment.id, "layered-rise");
+  assert.equal(pickMoments({ level: "cinematic", vibe: "", briefText: "full-screen photos that change as I scroll, and the menu should scroll horizontally", sections: [{ slot: "gallery", pattern: {} }, { slot: "menu-list", pattern: {} }], rand: () => 0.5 }).filter((x) => x.moment.pins).length, 1, "two asked pins → only the first");
+});
+t("decide: one line in, full brief out; the user's words always win; brands vary", () => {
+  const d = decide("website for my bakery in Lahore");
+  assert.equal(d.niche?.id, "restaurant");
+  for (const k of ["vibe", "audience", "goal", "pageType", "motion"]) assert.ok(d.brief[k], `decided ${k}`);
+  assert.ok(d.direction && d.decisions.some((x) => x.field === "direction"));
+  const mine = decide("site for my café", { vibe: "moody, cinematic", motion: "subtle", brand: "#123456" });
+  assert.equal(mine.brief.vibe, "moody, cinematic");
+  assert.equal(mine.brief.motion, "subtle");
+  assert.equal(mine.brief.brand, "#123456");
+  assert.ok(mine.decisions.find((x) => x.field === "vibe").given);
+  assert.equal(decide("a bold, playful website for my gym").brief.vibe, "bold, playful", "vibe words in the request are used");
+  assert.equal(decide("portfolio, no animation please").brief.motion, "no animation");
+  assert.equal(decide("site for my dental clinic").brief.motion, "subtle", "trust niches stay calm");
+  const cafes = ["Chai Khana", "Brew Bros", "Kahwa House", "Bean There", "Roast Lab", "Daily Grind"].map((n) => decide(`website for ${n}, a coffee shop`));
+  assert.ok(new Set(cafes.map((c) => c.brief.vibe)).size >= 2, "different cafés get different feels");
+  assert.ok(new Set(cafes.map((c) => c.direction.id)).size >= 2, "different cafés get different directions");
+  const v1 = decide("website for Chai Khana, a coffee shop", {}, 1), v0 = decide("website for Chai Khana, a coffee shop", {}, 0);
+  assert.ok(v1.brief.vibe !== v0.brief.vibe || v1.direction.id !== v0.direction.id, "a variant is another take");
+});
 t("moments: spec names the section and prints the recipe", () => {
   const d = getDirection("warm-organic");
   const b = { product: "Daal Roti — desi restaurant with a big menu", vibe: "warm, bold, playful", motion: "expressive — menu should scroll horizontally" };
   const spec = buildSpec(d, b, composeDNA(b, d));
-  assert.match(spec, /### Signature moments \(1\)/);
+  assert.match(spec, /### Signature moments \([12]\)/);
   assert.match(spec, /Horizontal rail \(`horizontal-rail`\) → the \*\*menu-list\*\* section/);
   assert.match(spec, /class="rail-track"/);
 });
@@ -509,7 +551,7 @@ t("imagery: budgeted, image-free sections, niche-safe treatments, portfolio show
 
 t("copy: composite tells separate the generated example pages from plain real-style copy", () => {
   const page = (n, f = "index") => readFileSync(new URL(`../../${n}/${f}.html`, import.meta.url), "utf8");
-  assert.ok(detectCopyTells(page("bachat")).score >= 3, "bachat reads as AI");
+  assert.ok(detectCopyTells(page("bachat", "index-v1-old")).score >= 3, "old bachat reads as AI");
   assert.ok(detectCopyTells(page("ringsix", "index-v1-old")).score >= 3, "old ringsix reads as AI");
   assert.ok(detectCopyTells(page("ringsix")).score < 3, "rebuilt ringsix (phase-3 spec) passes");
   assert.ok(detectCopyTells(page("khaka")).score < 3);

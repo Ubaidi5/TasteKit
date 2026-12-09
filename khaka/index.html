@@ -225,14 +225,18 @@ img { display: block; }
 .seq-n { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: .5em; }
 .seq-count { display: none; }
 .seq.is-pinned .seq-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--neutral-950); }
-.seq.is-pinned .seq-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in oklch, var(--neutral-950) 62%, transparent), transparent 45%); }
-.seq.is-pinned .seq-frame { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s var(--ease-out); }
-.seq.is-pinned .seq-frame img { height: 100%; aspect-ratio: auto; transform: scale(1.06); transition: transform 1.8s var(--ease-out), filter 1.2s var(--ease-out) .4s; }
-.seq.is-pinned .seq-frame.is-on { opacity: 1; }
-.seq.is-pinned .seq-frame.is-on img { transform: scale(1); filter: none; }
 .seq.is-pinned .seq-frame figcaption { position: absolute; left: var(--margin); right: 30vw; bottom: 6vh; z-index: 1; padding: 0; color: var(--neutral-50); font-size: 15px; }
 .seq.is-pinned .seq-frame figcaption .muted, .seq.is-pinned .seq-n { color: inherit; opacity: .7; }
 .seq.is-pinned .seq-count { display: block; position: absolute; right: var(--margin); bottom: 6vh; z-index: 2; margin: 0; color: var(--neutral-50); font: 400 15px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+/* Photo stack (TasteKit moments v2): each photo wipes up over the last, tied continuously to the scroll. JS sets --in / --out per frame. */
+.seq.is-pinned .seq-frame { --in: 0; --out: 0; position: absolute; inset: 0; margin: 0; overflow: hidden; clip-path: inset(calc((1 - var(--in)) * 100%) 0 0 0); transform: translateY(calc(var(--out) * -6vh)); }
+.seq.is-pinned .seq-frame:first-of-type { --in: 1; }
+.seq.is-pinned .seq-frame img { height: 100%; aspect-ratio: auto; transform: scale(calc(1.14 - .14 * var(--in))); filter: grayscale(calc(1 - var(--in))); }
+.seq.is-pinned .seq-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in oklch, var(--neutral-950) 62%, transparent), transparent 45%); box-shadow: inset 0 0 0 100vmax color-mix(in oklch, var(--neutral-950) calc(var(--out) * 45%), transparent); }
+.seq.is-pinned .seq-frame figcaption { opacity: calc((var(--in) - .55) * 3 - var(--out) * 4); transform: translateY(calc((1 - var(--in)) * 3vh)); }
+.seq-bar { display: none; }
+.seq.is-pinned .seq-bar { display: block; position: absolute; left: var(--margin); right: var(--margin); bottom: 3.5vh; z-index: 2; height: 1px; background: color-mix(in oklch, var(--neutral-50) 25%, transparent); }
+.seq.is-pinned .seq-bar span { display: block; height: 100%; background: var(--neutral-50); transform-origin: left; transform: scaleX(var(--seq-done, 0)); }
 .seq-foot { padding: 24px var(--margin) 0; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--font-display); }
 .seq-foot a, .contacts a.big { min-height: 44px; display: inline-flex; align-items: center; }
 
@@ -422,14 +426,14 @@ img { display: block; }
   <div class="preview" aria-hidden="true"><img alt=""></div>
 
   <!-- 01 Work: pinned image sequence -->
-  <section class="seq" id="work" aria-labelledby="work-title" style="--scrolls-per-image: 3">
+  <section class="seq" id="work" aria-labelledby="work-title" style="--seq-pace: 1">
     <div class="seq-head grid">
       <div class="side" style="position:static;margin:0"><span class="n">01</span><h2 class="sans" id="work-title" style="font-size:1.33rem">Work</h2></div>
       <p class="content statement">Six projects, one climate. <span class="l2">Each frame is a room we measured the next June.</span></p>
     </div>
     <div class="seq-pin"><div class="seq-stage">
       <!-- [REPLACE] project photography -->
-      <figure class="seq-frame is-on" data-replace="work: Courtyard House exterior at dusk"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2400&h=1600&fit=crop&crop=entropy&q=70&auto=format" alt="Low brick house with deep overhangs and a lawn at dusk" width="2400" height="1600" loading="lazy">
+      <figure class="seq-frame" data-replace="work: Courtyard House exterior at dusk"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2400&h=1600&fit=crop&crop=entropy&q=70&auto=format" alt="Low brick house with deep overhangs and a lawn at dusk" width="2400" height="1600" loading="lazy">
         <figcaption><span><span class="seq-n">01</span><b>Courtyard House</b></span><span class="muted">DHA Phase 6, 1 kanal, 6°C below the street in its first June</span></figcaption></figure>
       <figure class="seq-frame" data-replace="work: Mian Apartment living room"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=2400&h=1600&fit=crop&crop=entropy&q=70&auto=format" alt="Open living room with pale timber, a low sofa and tall windows" width="2400" height="1600" loading="lazy">
         <figcaption><span><span class="seq-n">02</span><b>Mian Apartment</b></span><span class="muted">Gulberg II, a 2,100 sq ft flat re-planned around one cross-breeze</span></figcaption></figure>
@@ -442,6 +446,7 @@ img { display: block; }
       <figure class="seq-frame" data-replace="work: Haveli Rooms restored room"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=2400&h=1600&fit=crop&crop=entropy&q=70&auto=format" alt="Room with arched niches, a timber bench and warm plaster walls" width="2400" height="1600" loading="lazy">
         <figcaption><span><span class="seq-n">06</span><b>Haveli Rooms</b></span><span class="muted">Walled City, lime plaster restored in 2021</span></figcaption></figure>
       <p class="seq-count" aria-hidden="true"><span class="seq-now">01</span> / 06</p>
+        <div class="seq-bar" aria-hidden="true"><span></span></div>
     </div></div>
     <p class="seq-foot meta"><span>Photographs by [REPLACE: photographer]</span><a class="lud" href="#top">Back to the index ↑</a></p>
   </section>
@@ -683,35 +688,36 @@ img { display: block; }
     });
   });
 
-  // Pinned image sequence
+  // Photo stack: each project photo wipes up over the last as you scroll
+  seqStack: {
   const seq = document.querySelector('.seq');
-  const frames = [...seq.querySelectorAll('.seq-frame')], seqNow = seq.querySelector('.seq-now');
+  if (!seq) break seqStack;
+  const box = seq.querySelector('.seq-pin') || seq; // the element whose height sets the pinned run
+  const frames = [...seq.querySelectorAll('.seq-frame')], now = seq.querySelector('.seq-now');
   const mq = matchMedia('(prefers-reduced-motion: no-preference)');
-  const NOTCH = 100;
-  let step = 300, idx = -1, ticking = false;
-  const show = (i) => {
-    if (i === idx) return;
-    idx = i;
-    frames.forEach((f, k) => f.classList.toggle('is-on', k === i));
-    if (seqNow) seqNow.textContent = String(i + 1).padStart(2, '0');
-  };
-  const pin = seq.querySelector('.seq-pin');
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  let step = innerHeight, tail = 0, shown = -1, ticking = false;
   const update = () => {
     ticking = false;
     if (!seq.classList.contains('is-pinned')) return;
-    const y = -pin.getBoundingClientRect().top;
-    show(Math.min(frames.length - 1, Math.max(0, Math.floor(y / step))));
+    const y = -box.getBoundingClientRect().top;
+    // Frame k wipes in over the first 80% of its step; the rest is a short hold. Always moving with the scroll.
+    const ins = frames.map((f, k) => (k === 0 ? 1 : clamp((y - (k - 1) * step) / (step * 0.8))));
+    frames.forEach((f, k) => { f.style.setProperty('--in', ins[k].toFixed(4)); f.style.setProperty('--out', (ins[k + 1] || 0).toFixed(4)); });
+    seq.style.setProperty('--seq-done', clamp(y / (step * (frames.length - 1) + tail)).toFixed(4));
+    const cur = ins.reduce((a, v, k) => (v > 0.5 ? k : a), 0);
+    if (cur !== shown && now) { shown = cur; now.textContent = String(cur + 1).padStart(2, '0'); }
   };
   const measure = () => {
-    step = (parseFloat(getComputedStyle(seq).getPropertyValue('--scrolls-per-image')) || 3) * NOTCH;
-    // Every image gets one step; the last one holds for an extra step before the page moves on.
-    pin.style.height = seq.classList.contains('is-pinned') ? 'calc(100svh + ' + step * frames.length + 'px)' : '';
+    step = (parseFloat(getComputedStyle(seq).getPropertyValue('--seq-pace')) || 1) * innerHeight;
+    tail = step * 0.4;
+    box.style.height = seq.classList.contains('is-pinned') ? (innerHeight + step * (frames.length - 1) + tail) + 'px' : '';
     update();
   };
   const set = () => {
     seq.classList.toggle('is-pinned', mq.matches);
-    idx = -1;
-    if (mq.matches) show(0); else frames.forEach((f) => f.classList.add('is-on'));
+    if (mq.matches) frames.forEach((f) => { const img = f.querySelector('img'); if (img) img.loading = 'eager'; });
+    else frames.forEach((f) => { f.style.removeProperty('--in'); f.style.removeProperty('--out'); });
     measure();
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
@@ -719,8 +725,11 @@ img { display: block; }
   addEventListener('load', measure);
   mq.addEventListener('change', set);
   set();
+  }
   function goToFrame(i) {
-    if (seq.classList.contains('is-pinned')) scrollTo({ top: pin.getBoundingClientRect().top + scrollY + i * step + 1, behavior: 'instant' });
+    const seq = document.querySelector('.seq'), box = seq.querySelector('.seq-pin') || seq;
+    const frames = seq.querySelectorAll('.seq-frame');
+    if (seq.classList.contains('is-pinned')) scrollTo({ top: box.getBoundingClientRect().top + scrollY + (i ? (i - 1) * innerHeight + innerHeight * 0.85 : 0), behavior: 'instant' });
     else frames[i].scrollIntoView({ behavior: motionOk ? 'smooth' : 'instant' });
   }
 

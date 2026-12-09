@@ -21,16 +21,21 @@ Motion is a spectrum: **none → subtle → expressive → cinematic**. AI motio
    - never AOS
 
 ## Signature moments (optional)
-Dependency-free recipes in [references/moments.md](references/moments.md), each owning ONE section:
-- `horizontal-rail`: the section pins and its row scrolls sideways (a restaurant menu, products, work). On phones it's a native swipe strip.
-- `pinned-image-sequence`: full-screen photos that change every `--scrolls-per-image` (default 3) wheel notches, with a slow crossfade, caption and counter (travel, real estate, portfolios).
+Dependency-free recipes in [references/moments.md](references/moments.md), each owning ONE section. See them all running in `moments-lab/index.html` (repo root).
+- `layered-rise`: an image rises from below and lands on two offset colour blocks that arrive a beat earlier (portfolios, studios, story sections). No pinning.
+- `pinned-image-sequence` (photo stack): full-screen photos pinned; each new one wipes up over the last, tied continuously to the scroll, with caption, counter and progress line (travel, real estate, photographers).
+- `counter-columns`: a three-column image wall whose middle column drifts against the outer ones. No pinning.
+- `scrubbed-statement`: one big sentence pinned while its words light up as you scroll (manifesto / point of view).
+- `hover-preview-index`: a big typographic list; hovering a row floats its image beside the pointer.
 - `zoom-through-hero`: a framed hero photo grows to full-bleed as you scroll.
 - `stacked-sticky-sections`: steps or features slide over each other like cards (pure CSS).
+- `horizontal-rail`: the section pins and its row scrolls sideways. Narrow on purpose (menus, small product rows); never the default.
 
 They're optional:
 - Calm or minimal brands, and `subtle` or `none` motion, get **none** unless the user asks for one by name.
-- `expressive` gets at most 1, and `cinematic` at most 2.
-- If a moment pins a section, no other section is pinned.
+- `expressive` gets up to 2 and `cinematic` up to 3, each on a different section.
+- **At most ONE moment per page pins the screen.** Two pinned sections make the scroll feel hijacked.
+- Never put a moment on a section whose content can't carry it (3 weak photos, a slogan instead of a real statement).
 
 ## Rules (measured)
 - **One easing per page.** Exits are faster than entrances.

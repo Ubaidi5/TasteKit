@@ -1,0 +1,94 @@
+// The creative director. Users shouldn't have to brainstorm a design: from one line
+// ("a site for my bakery in Lahore") TasteKit decides audience, goal, page type, feel,
+// motion and direction from its niche research, seeded per brand so two bakeries differ.
+// Anything the user did say always wins; every decision comes with its reason.
+import { DIRECTIONS, getDirection } from "../data/directions.js";
+import { detectNiche } from "./library.js";
+import { recommend } from "./recommend.js";
+import { rng, seedFrom } from "./seed.js";
+import { vibeWordsIn } from "./taste.js";
+// Researched defaults per niche: where a visitor's trust comes from (calm vs show), and what the page must make them do.
+// Motion goes one step past the niche's "typical" level only where awards-level sites in the niche do (portfolios, travel, food, fashion).
+const CALLS = {
+    "coffee-cafe": { vibes: ["warm, crafted, playful", "calm, minimal, warm", "bold, retro, friendly"], motion: "expressive", goal: "Visit the café or order beans online", pageType: "Landing page" },
+    restaurant: { vibes: ["warm, bold, playful", "moody, cinematic, elegant", "earthy, heritage, warm"], motion: "expressive", goal: "Book a table or see the menu", pageType: "Landing page" },
+    "hotel-travel": { vibes: ["adventurous, cinematic, calm", "calm, luxurious, editorial", "warm, earthy, story"], motion: "cinematic", goal: "Check dates and book", pageType: "Full marketing site" },
+    wedding: { vibes: ["warm, timeless, elegant", "editorial, calm, romantic", "playful, handmade, warm"], motion: "expressive", goal: "Send an enquiry with the wedding date", pageType: "Landing page" },
+    "event-conference": { vibes: ["bold, energetic, futuristic", "editorial, confident, bold", "playful, loud, retro"], motion: "expressive", goal: "Buy a ticket", pageType: "Event / launch page" },
+    "fashion-ecommerce": { vibes: ["editorial, minimal, confident", "bold, raw, gen-z", "calm, luxurious, timeless"], motion: "expressive", goal: "Shop the collection", pageType: "E-commerce / product page" },
+    "beauty-skincare": { vibes: ["calm, clean, premium", "playful, soft, friendly", "earthy, natural, warm"], motion: "subtle", goal: "Add a product to bag", pageType: "E-commerce / product page" },
+    jewelry: { vibes: ["calm, luxurious, timeless", "moody, cinematic, elegant", "editorial, minimal, modern"], motion: "expressive", goal: "Shop or book a consultation", pageType: "E-commerce / product page" },
+    "furniture-home": { vibes: ["calm, crafted, editorial", "warm, earthy, minimal", "modern, precise, calm"], motion: "expressive", goal: "Shop the pieces", pageType: "E-commerce / product page" },
+    "kids-toys": { vibes: ["playful, warm, friendly", "handmade, cute, bold", "calm, soft, natural"], motion: "expressive", goal: "Shop by age", pageType: "E-commerce / product page" },
+    saas: { vibes: ["confident, clean, precise", "friendly, modern, bold", "calm, technical, minimal"], motion: "expressive", goal: "Start a free trial", pageType: "Landing page" },
+    "ai-product": { vibes: ["precise, minimal, confident", "futuristic, calm, technical", "editorial, serious, clean"], motion: "expressive", goal: "Try it now", pageType: "Landing page" },
+    "developer-tool": { vibes: ["technical, precise, minimal", "bold, raw, technical", "retro, technical, playful"], motion: "subtle", goal: "Install it or get an API key", pageType: "Landing page" },
+    fintech: { vibes: ["trustworthy, calm, modern", "confident, precise, clean", "friendly, bold, modern"], motion: "subtle", goal: "Open an account", pageType: "Landing page" },
+    automotive: { vibes: ["cinematic, bold, precise", "calm, luxurious, modern", "sporty, energetic, bold"], motion: "cinematic", goal: "Book a test drive", pageType: "Landing page" },
+    "health-clinic": { vibes: ["calm, warm, trustworthy", "clean, friendly, modern", "soft, calm, natural"], motion: "subtle", goal: "Book an appointment", pageType: "Landing page" },
+    "fitness-gym": { vibes: ["bold, energetic, raw", "confident, sporty, modern", "calm, minimal, premium"], motion: "expressive", goal: "Claim a free first class", pageType: "Landing page" },
+    "real-estate": { vibes: ["calm, luxurious, editorial", "modern, precise, confident", "warm, local, friendly"], motion: "expressive", goal: "Book a viewing", pageType: "Full marketing site" },
+    "law-consulting": { vibes: ["serious, calm, precise", "editorial, confident, timeless", "modern, clean, trustworthy"], motion: "subtle", goal: "Book a free consultation", pageType: "Landing page" },
+    nonprofit: { vibes: ["human, warm, editorial", "bold, urgent, confident", "handmade, warm, playful"], motion: "subtle", goal: "Donate", pageType: "Landing page" },
+    edtech: { vibes: ["friendly, playful, clear", "confident, modern, warm", "editorial, calm, clean"], motion: "expressive", goal: "Start learning free", pageType: "Landing page" },
+    "architecture-studio": { vibes: ["minimal, precise, calm", "editorial, confident, modern", "warm, crafted, calm"], motion: "expressive", goal: "Send a project enquiry", pageType: "Portfolio" },
+    "photographer-portfolio": { vibes: ["cinematic, moody, editorial", "calm, minimal, timeless", "bold, editorial, confident"], motion: "cinematic", goal: "Book a shoot", pageType: "Portfolio" },
+    "designer-portfolio": { vibes: ["editorial, confident, creative", "playful, bold, quirky", "minimal, precise, calm"], motion: "cinematic", goal: "Be impressed by the work (portfolio)", pageType: "Portfolio" },
+    "creative-agency": { vibes: ["bold, confident, playful", "editorial, cinematic, confident", "quirky, loud, artsy"], motion: "cinematic", goal: "Start a project conversation", pageType: "Full marketing site" },
+    "music-artist": { vibes: ["moody, cinematic, bold", "playful, retro, loud", "raw, gritty, energetic"], motion: "cinematic", goal: "Stream the new release", pageType: "Landing page" },
+};
+const FALLBACK = { vibes: ["confident, clean, warm", "bold, modern, playful", "calm, editorial, precise"], motion: "expressive", goal: "Get in touch", pageType: "Landing page" };
+const firstSentence = (s = "") => (s.match(/^[^.!?]+[.!?]?/)?.[0] ?? s).trim();
+const MOTION_WORDS = /\b(?:no (?:animation|motion)s?|static|subtle|expressive|cinematic|wow|scroll[- ]?(?:driven|story|telling)|immersive|lots of animation|animated)\b/i;
+const THEME_WORDS = /\b(?:dark|light)(?: mode| theme)?\b/i;
+/**
+ * Decide the whole brief from one request. `given` fields (what the user actually said) are kept verbatim.
+ * `variant` re-rolls the feel and the direction for the same brand.
+ */
+export function decide(request, given = {}, variant = 0) {
+    const text = [request, given.product, given.audience].filter(Boolean).join(" ");
+    const niche = detectNiche(text);
+    const call = (niche && CALLS[niche.id]) || FALLBACK;
+    const rand = rng(seedFrom("decide", (given.product ?? request).toLowerCase().slice(0, 80), variant));
+    const decisions = [];
+    const keep = (field, mine, why) => {
+        const g = given[field];
+        if (typeof g === "string" && g.trim() && !/^you decide$/i.test(g.trim())) {
+            decisions.push({ field, value: g, why: "you said so", given: true });
+            return g;
+        }
+        decisions.push({ field, value: mine, why, given: false });
+        return mine;
+    };
+    const product = given.product?.trim() || request.trim();
+    const said = vibeWordsIn(request);
+    const vibeChoice = said.length >= 2 ? said.slice(0, 3).join(", ") : call.vibes[Math.floor(rand() * call.vibes.length)];
+    const vibe = keep("vibe", vibeChoice, said.length >= 2 ? "the words you used" : niche ? `one of the feels that work for ${niche.name.toLowerCase()} sites, chosen for this brand (re-roll for another)` : "a feel that suits most small brands");
+    const audience = keep("audience", niche ? firstSentence(niche.audienceExpectations) : "People hearing about this for the first time, on a phone", niche ? "from the niche research" : "a safe default");
+    const goal = keep("goal", call.goal, niche ? `what converts in this niche: ${firstSentence(niche.conversion?.[0] ?? "")}` : "the simplest next step");
+    const pageType = keep("pageType", call.pageType, "fits what this kind of business needs");
+    const asksMotion = request.match(MOTION_WORDS)?.[0];
+    const motion = keep("motion", asksMotion ?? call.motion, asksMotion ? "the words you used" : call.motion === "subtle" ? "trust comes from calm here; one signature moment is still allowed if you ask" : call.motion === "cinematic" ? "award-level sites in this niche tell the story with scroll; you get signature moments" : "noticeable motion with 1–2 signature moments, never on every section");
+    const theme = keep("theme", request.match(THEME_WORDS)?.[0] ?? "you decide", "the direction's own default");
+    const style = keep("style", "none", "most brands read best without a visual effect");
+    const brief = { ...given, product, vibe, audience, goal, pageType, motion, theme, style };
+    const { picks } = recommend(brief);
+    // The top pick usually; the runner-up for some brands (and on re-roll) so a niche doesn't always get one look.
+    const top = picks.slice(0, 2);
+    const chosen = top.length > 1 && (variant % 2 === 1 || (variant === 0 && rand() < 0.35)) ? top[1] : top[0];
+    const direction = getDirection(chosen.id) ?? DIRECTIONS[0];
+    const alternative = getDirection(top.find((p) => p.id !== chosen.id)?.id ?? "") ?? undefined;
+    decisions.push({ field: "direction", value: `${direction.name} (${direction.id})`, why: chosen.why.join("; ") || "best overall fit", given: false });
+    return { brief, niche, direction, alternative, decisions };
+}
+export function formatDecisions(d) {
+    const rows = d.decisions.map((x) => `| ${x.field} | ${x.value.replace(/\|/g, "/")} | ${x.given ? "**yours**" : x.why.replace(/\|/g, "/")} |`).join("\n");
+    return `## What TasteKit decided
+${d.niche ? `Niche: **${d.niche.name}** (research playbook applied).` : "No niche matched: generic defaults, so the real content matters more than usual."}
+
+| Layer | Decision | Why |
+|---|---|---|
+${rows}
+
+Don't ask the user to confirm these before building: build, then show the page and this table. They can change any line in one sentence ("darker", "less motion", "more playful") or ask for another take (\`variant: 1, 2…\`).${d.alternative ? ` The runner-up direction is **${d.alternative.name}** (\`${d.alternative.id}\`).` : ""}`;
+}

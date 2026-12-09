@@ -14,7 +14,8 @@ You are building UI that must NOT look AI-generated. The usual AI output is the 
 
 | Layer | MCP tool | Engine command | Layer skill |
 |---|---|---|---|
-| Interview | `start_design_brief` | — (see Interview below) | — |
+| **Decide everything (default)** | `decide_design` | `decide "<the user's request>" [--brand … --content …]` | — |
+| Interview (only if the user wants to steer) | `start_design_brief` | — | — |
 | Niche research | `get_niche_playbook` | `niche "<product>"` | `tastekit-niches` |
 | Direction | `recommend_directions` | `directions --product … --vibe …` | — |
 | Typography | `get_typography` | `typography --product … --vibe …` | `tastekit-typography` |
@@ -28,20 +29,21 @@ You are building UI that must NOT look AI-generated. The usual AI output is the 
 | Audit | `audit_ui` | `audit file.html --fonts "Display,Body"` | — |
 
 ## Flow
-1. **Interview.** Never invent answers. Use 2 short rounds, in the user's language, with multiple-choice UI where available.
-   - Round 1: product, audience, goal, page type, vibe (3 words).
-   - Round 2: references (loved/hated), theme, motion level, visual style (glass, bento, neubrutalism… or none), brand assets (colours, logo, fonts), real content, stack.
-   - Skip anything the request already answers. If the user says "you decide", decide deliberately and say what you chose.
-2. **Read the niche playbook** for the product. It tells you what visitors expect, the must-have sections, the clichés to avoid, and what converts. Use it while writing copy and choosing sections.
-3. **Recommend 2–3 directions + a wildcard.** Show each one's name, tagline, why it fits, and the fonts and colour mood chosen for THIS brand. Let the user pick, or mix. If it lists optional visual styles, mention them; "none" is a fine answer.
-4. **Get the full spec** for the chosen direction (`get_design_spec` / `engine spec`). It composes the design DNA: fonts, palette tokens (light/dark, contrast-checked), one non-generic pattern per section, a signature headline treatment, motion recipes, niche voice and clichés. **Build strictly from it.**
-   - The spec names its motion and WebGL recipes but leaves their code out to stay under the tool output limit. Make the one `get_motion_recipes` call it lists (engine: `recipes <ids>`) before you build, and use that code as-is.
-   - If the user dislikes a layer, re-roll only that layer: `variant: 1, 2…`, or call that layer's tool or skill directly and swap it in.
-   - Brand assets always win: pass brand colours and fonts in `brand`.
-5. **Build.** Real content, or specific realistic placeholders marked `[REPLACE]`. Follow the spec's **Imagery** plan: the image budget (not a photo in every section), hot-linked free photos with `data-replace` labels, one treatment and one frame, and the graphic-language motif. Use semantic HTML, visible focus states, alt text, and a `prefers-reduced-motion` fallback.
-   - Never put a visible `[REPLACE: …]` in display type (headlines, prices, names): it wrecks the design. Write a believable placeholder there and mark it with an HTML comment `<!-- [REPLACE] … -->`. Visible `[REPLACE]` is fine only in small text such as an address or hours.
-6. **Lint.** Run the audit (a lint for known AI-slop patterns) with the spec's fonts and fix every error and warning. A clean lint is NOT proof the page looks designed: always check the page yourself at 375px, 768px, 1024px and 1440px (open it in the browser if you can). Nothing scrolls sideways, tap targets are 44px+, the primary CTA is reachable on mobile.
-7. **Tell the user** which direction, fonts, colour mood and hero pattern you used, what's still `[REPLACE]`, and what you'd tweak next.
+TasteKit is the creative director. The user describes the business in a line; TasteKit makes the design decisions from its research. Don't make the user brainstorm.
+
+1. **Decide.** Call `decide_design` (engine: `decide "<request>"`) with the user's request verbatim, plus anything they already gave you (brand colours, logo, fonts, real content, stack, a feel or motion they named). It returns a decision table (audience, goal, page type, feel, motion, theme, style, direction, each with its reason) followed by the full build spec.
+   - Don't interview. Ask ONE short question only if you truly can't tell what the product is. If the user has real content (copy, photos, menu, prices), ask them to paste it: real content beats every design decision.
+   - Use the interview flow (`start_design_brief` → `recommend_directions` → `get_design_spec`) only when the user says they want to choose ("ask me first", "show me options").
+2. **Read the niche playbook** the spec references while writing copy and choosing sections.
+3. **Build strictly from the spec.**
+   - Fetch the motion recipes it names with ONE `get_motion_recipes` call (engine: `recipes <ids>`) and use that code as-is.
+   - **Signature moments** are the memorable part of the page: build each on the section the spec names, with the real content they need (3+ strong photos for a photo stack, a real point-of-view sentence for a scrubbed statement). Everything around them stays calm. Never more than one section that pins the screen.
+   - Brand assets always win.
+   - Real content, or specific realistic placeholders. Follow the spec's **Imagery** plan: the image budget, hot-linked free photos with `data-replace` labels, one treatment, one frame, the graphic-language motif. Semantic HTML, visible focus states, alt text, `prefers-reduced-motion` fallback.
+   - Never put a visible `[REPLACE: …]` in display type (headlines, prices, names). Write a believable placeholder and mark it with `<!-- [REPLACE] … -->`. Visible `[REPLACE]` is fine only in small text.
+4. **Lint and look.** Run the audit with the spec's fonts and fix every error and warning. Then check the page yourself at 375px, 768px, 1024px and 1440px: nothing scrolls sideways (`document.documentElement.scrollWidth === clientWidth`), tap targets are 44px+, the primary CTA is reachable on mobile, every pinned section releases the scroll when it ends.
+5. **Preview.** Put each site in its own top-level folder with an `index.html` (e.g. `my-bakery/index.html`). The repo's GitHub Pages workflow publishes every such folder and a gallery page, so it gets a shareable preview URL on push.
+6. **Show and steer.** Show the page and TasteKit's decision table. The user changes anything in plain words ("calmer", "darker", "less motion", "more playful"): pass that into the matching brief field and call `decide_design` again, or pass `variant: 1, 2…` for a whole new take.
 
 Shape, control sizes, elevation, the size curve and the responsive plan are calibrated on 82 real sites: see `tastekit-layout/references/components-and-responsive.md`. Build with the spec's radius roles (`--radius-button/input/card/image`), control heights and section spacing; don't invent new values.
 
