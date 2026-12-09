@@ -25,8 +25,8 @@ import { clashCount, expandVibe, textTraits } from "../dist/lib/taste.js";
 import { lineHeightFor, pickUiSystem, shapeFromText, trackingFor } from "../dist/lib/ui-system.js";
 import { mobileHeadingCss, minPx } from "../dist/lib/systems.js";
 import { rng } from "../dist/lib/seed.js";
-import { HEROES, HERO_FAMILIES } from "../dist/data/heroes.js";
-import { askedHero, heroBlock, heroCatalog, pickHero } from "../dist/lib/hero.js";
+import { HEROES, HERO_FAMILIES, HERO_PHONE_RULES, HERO_PHONE_SUMMARY, PHONE_LAYOUTS, getHero } from "../dist/data/heroes.js";
+import { askedHero, heroBlock, heroCatalog, phoneBlock, pickHero } from "../dist/lib/hero.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -801,6 +801,44 @@ t("audit: line-level emphasis and two-tone names pass, one styled word still fai
   assert.ok(!rules('<h1>NOOR <b class="gold">HEIGHTS</b></h1>').includes("accent-word-headline"));
   assert.ok(!rules('<h1>Every face <span style="display:block">holds a story</span></h1>').includes("accent-word-headline"));
   assert.ok(rules('<h2>Grown <span class="serif-italic">slow</span></h2>').includes("accent-word-headline"));
+});
+
+t("heroes: every recipe has a full phone plan, written into the spec", () => {
+  const layouts = Object.keys(PHONE_LAYOUTS);
+  for (const h of HEROES) {
+    const m = h.mobile;
+    assert.ok(m && typeof m === "object", `${h.id}: mobile is a plan, not a line`);
+    assert.ok(layouts.includes(m.layout), `${h.id}: unknown phone layout ${m.layout}`);
+    assert.ok(["content", "100svh"].includes(m.height), `${h.id}: height`);
+    assert.ok(m.order.length >= 3, `${h.id}: phone order too short`);
+    assert.ok(/clamp\(|vw/.test(m.headline.size), `${h.id}: phone headline size must be fluid`);
+    assert.ok(m.headline.maxLines >= 1 && m.headline.maxLines <= 5, `${h.id}: maxLines`);
+    for (const k of ["visual", "cta", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 20, `${h.id}: phone ${k}`);
+    assert.ok(Array.isArray(m.keep) && Array.isArray(m.drop), `${h.id}: keep/drop`);
+    if (m.height === "100svh") assert.equal(m.layout, "text-on-photo", `${h.id}: only photo heroes fill the screen`);
+  }
+  assert.ok(new Set(HEROES.map((h) => h.mobile.layout)).size >= 4, "phone layouts vary");
+  const block = phoneBlock(getHero("photo-annotation-pin"));
+  assert.match(block, /Hero on phones \(375px\) — text-on-photo/);
+  assert.match(block, /100svh/);
+  assert.match(block, /375×667/);
+  assert.match(block, /at most 2 lines/);
+  assert.ok(block.includes(HERO_PHONE_SUMMARY), "phone rules travel with the hero");
+  assert.ok(HERO_PHONE_RULES.length >= 8);
+  assert.match(heroCatalog("photo-annotation-pin"), /### Hero on phones/);
+});
+t("audit: phone breakers — no viewport meta, 100vh heroes, fixed display sizes", () => {
+  assert.ok(rules("<html><head><title>x</title></head><body><main><h1>a</h1></main></body></html>").includes("no-viewport-meta"));
+  assert.ok(!rules('<html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><main></main></body></html>').includes("no-viewport-meta"));
+  assert.ok(rules("<style>.hero{height:100vh}</style><h1>a</h1>").includes("full-height-vh"));
+  assert.ok(rules('<section class="h-screen"><h1>a</h1></section>').includes("full-height-vh"));
+  assert.ok(!rules("<style>.hero{height:100vh;height:100svh}</style><h1>a</h1>").includes("full-height-vh"));
+  assert.ok(!rules('<section class="min-h-svh"><h1>a</h1></section>').includes("full-height-vh"));
+  assert.ok(rules("<style>h1{font-size:120px;line-height:1}</style><h1>a</h1>").includes("fixed-display-size"));
+  assert.ok(!rules("<style>h1{font-size:clamp(3rem,12vw,7.5rem)}</style><h1>a</h1>").includes("fixed-display-size"));
+  assert.ok(!rules("<style>h1{font-size:120px}@media (max-width:767px){h1{font-size:48px}}</style><h1>a</h1>").includes("fixed-display-size"));
+  assert.ok(rules('<h1 class="text-8xl">a</h1>').includes("fixed-display-size"));
+  assert.ok(!rules('<h1 class="text-5xl md:text-8xl">a</h1>').includes("fixed-display-size"));
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);

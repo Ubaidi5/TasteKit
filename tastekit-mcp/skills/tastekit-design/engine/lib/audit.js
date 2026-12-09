@@ -302,6 +302,19 @@ export function audit(rawCode, directionId, fonts) {
         add({ rule: "no-focus", severity: "warning", message: "Focus outline removed with no focus-visible replacement.", fix: "Add a :focus-visible style using --accent." });
     if (/<html|<body/i.test(code) && !/<main\b/.test(code))
         add({ rule: "no-main", severity: "info", message: "No <main> landmark.", fix: "Wrap the page content in <main>." });
+    // Phones. These are the three ways a hero most often breaks on a 375px screen.
+    if (/<head\b/i.test(code) && !/<meta[^>]+name\s*=\s*["']?viewport/i.test(code))
+        add({ rule: "no-viewport-meta", severity: "error", message: "No viewport meta tag: phones render the page at 980px wide and shrink it, so every size and breakpoint is wrong.", fix: 'Add <meta name="viewport" content="width=device-width, initial-scale=1"> to <head>.' });
+    const fullVh = count(code, /(?:^|[\s;{:])(?:min-)?height\s*:\s*100vh\b|(?<![\w:-])(?:min-)?h-screen\b/g);
+    if (fullVh && !/\b\d+(?:svh|dvh)\b|(?<![\w-])(?:min-)?h-(?:svh|dvh)\b/.test(code))
+        add({ rule: "full-height-vh", severity: "warning", message: `${fullVh} element(s) sized to 100vh. On phones 100vh is taller than the visible screen while the browser bar shows, so the bottom of the hero (often its button) is cut off.`, fix: "Use 100svh (Tailwind min-h-svh), keeping 100vh only as a fallback line before it." });
+    const h1Rules = cssRules.filter((r) => /(?:^|[\s,>])(?:h1|\.display|\.hero[\w-]*title)\b/.test(r.sel) && /font-size\s*:/.test(r.body));
+    const fluid = (v) => /clamp\(|vw|vmin|cqi|min\(|max\(/.test(v);
+    const fixedBig = h1Rules.filter((r) => { const v = r.body.match(/font-size\s*:\s*([^;]+)/)[1]; return !fluid(v) && (pxOf(v) ?? 0) >= 64; });
+    const relieved = h1Rules.some((r) => { const v = r.body.match(/font-size\s*:\s*([^;]+)/)[1]; return fluid(v) || ((pxOf(v) ?? 99) < 64); });
+    const twFixed = tags(code, "h1").filter((t) => /(?<![\w:-])text-(?:[6-9]xl|\[(?:6[4-9]|[7-9]\d|1\d\d)px\])/.test(t) && !/\b(?:sm|md|lg|xl|2xl):text-/.test(t)).length;
+    if ((fixedBig.length && !relieved) || twFixed)
+        add({ rule: "fixed-display-size", severity: "warning", message: `The display headline has a fixed size of 64px or more${fixedBig.length ? ` (${fixedBig[0].body.match(/font-size\s*:\s*([^;]+)/)[1].trim()})` : ""} with no smaller phone size. At 375px it runs off the screen or breaks mid-word.`, fix: "Use the hero recipe's phone size: a clamp() whose middle value is in vw, or a smaller size under 768px (text-5xl md:text-8xl)." });
     return { issues };
 }
 const LINT_NOTE = "This is a lint for known AI-slop patterns, not a quality score: a clean result does NOT mean the page looks designed. Still look at it yourself at 375px and 1440px.";

@@ -74,6 +74,17 @@ Light headline on one side, one abstract form (gradient sphere, glass column, 3D
 - **Light headline beside glass art** (`abstract-glass-column`) — Thin headline with an italic second line on the left over a pale page; on the right, one abstract form (gradient sphere behind vertical glass columns); a button with a hard shadow and a trust score under it. _Assets:_ none. _Best for:_ ai-product, creative-agency, law-consulting, fintech, saas.
 - **Grain orb on dark** (`abstract-noise-orb`) — Dark page; a soft grainy colour orb slightly off-centre; headline over its edge in paper; small mono meta lines in two corners. _Assets:_ none. _Best for:_ ai-product, developer-tool, music-artist, creative-agency.
 
+# Every hero on phones
+- First screen: on a 375×667 phone the h1 and the primary action are both visible without scrolling, under a 56–64px header.
+- Height: content height by default. Full-screen photo heroes use min-height: 100svh, never 100vh (100vh is taller than the visible screen once the browser bar shows, so the bottom of the hero and its button get cut off).
+- Flow, not absolute: below 768px every text block and button is in normal flow (grid or flex). Absolute positioning is only for decorative layers and a cut-out over a wordmark.
+- Type: statement headlines use the recipe's phone size (at least 3× the body size) and never more than its line count; wordmarks are sized so the longest word fits the screen width. No word breaks, nothing scrolls sideways (scrollWidth equals clientWidth at 320px).
+- Images get their own portrait crop (art direction with <picture> or a phone object-position) that keeps the focal point and any pinned detail in frame.
+- At most two satellites stay on the first screen; the rest move under the hero or drop. Hover-only details (hotspots, hover reveals) become taps.
+- Swipe rows use scroll-snap, show 15–20% of the next card, and scroll only themselves (overscroll-behavior-x: contain), never the page.
+- Actions: the primary button is 48px or taller and full width (or two buttons at half width each); a secondary action can be a text link with a 44px tap area.
+- Motion: parallax and scroll-linked depth are off below 768px; load reveals stay under 600ms.
+
 # Full recipes
 
 ## Hero — Name behind the person (`wordmark-subject-front`)
@@ -98,10 +109,19 @@ The person's or brand's name runs edge to edge at 18–22vw; the cut-out subject
 - **Image:** focal point: Subject's face in the top third, centred; body covers 30–40% of the wordmark's middle letters. Text safe zone: Corners stay free for the small objects. Without the asset: No cut-out: put the subject in a tall 3:4 photo card centred in front of the wordmark, square corners, no shadow.
 - **Around the headline:** short quote in caps with attribution; outlined or hatched number (shirt number, year founded); video thumbnail with a play button; next-event widget (date, opponents or venue, label chip).
 - **Action:** No big button: the widget and the video are the actions; social icons in the header.
-- **Phone (375px):** Wordmark splits onto two lines at 26vw (first name, last name) above the subject; corner objects stack under the image as a two-column row.
 - **Motion:** On load the wordmark slides up from a mask line, then the subject rises 40px into place; on scroll the subject moves 8% faster than the type (subtle depth). Reduced motion: everything static in its final place.
 - **Accessibility:** The h1 is the full name in text (aria-label if letters are hidden); the cut-out has empty alt if decorative, or the person's name.
 - **Don't use when:** The name is long (over 14 letters) or not known yet: covered letters then make it unreadable. Needs a real cut-out.
+
+### Hero on phones (375px) — keep-overlap, content height
+- **Order:** 1) wordmark on two lines (first name / last name), sized so the longer name fits the width 2) cut-out subject in front of line 2, its head covering the lower half of that line 3) next-event widget, full width 4) quote in caps (3 lines max) 5) video thumbnail
+- **Headline:** clamp(4rem, 23vw, 7rem) per line, at most 2 lines.
+- **Visual:** Cut-out from the waist up, 80vw wide and about 330px tall; it covers the lower half of line 2 only, line 1 stays clear.
+- **Keeps:** next-event widget; quote. **Drops:** hatched number (becomes a small mono label beside the name); video thumbnail moves under the quote.
+- **Action:** The next-event widget sits right under the subject as a full-width dark card with a 48px button, starting above the 667px fold.
+- **Tablet:** Keeps the desktop poster with the wordmark at 19vw; the four corner objects become a two-column row under the subject.
+- **Watch for:** At 19vw a nine-letter name runs off a 375px screen: split it into two lines, size each to the width, and never let the subject cover line 1.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -129,10 +149,19 @@ NOOR HEIGHTS   <- second word in brand colour
 - **Image:** focal point: Top of the building overlaps the lower half of the second word. Text safe zone: Left 30% and right 25% below the wordmark stay clear for copy and chips. Without the asset: No cut-out: use a photo with a plain sky and mask the sky with a CSS mask-image gradient, or set the photo below the wordmark without overlap.
 - **Around the headline:** pill chips for amenities or features (icon chip + 2–3 text chips); underlined text link (Explore); button with a separate arrow disc.
 - **Action:** One dark pill button with an arrow disc in the brand colour.
-- **Phone (375px):** Wordmark on two lines, the building below it overlapping only the second line; chips become a horizontal row.
 - **Motion:** The building rises 60px as the hero enters; the swoosh draws in with a clip-path. Reduced motion: everything static in its final place.
 - **Accessibility:** h1 contains the brand name as text; chips are a list, not buttons, unless they filter.
 - **Don't use when:** Brand name is a single long word; the building photo has a busy background and no cut-out can be made.
+
+### Hero on phones (375px) — keep-overlap, content height
+- **Order:** 1) eyebrow line 2) wordmark on two lines (first word ink, second word brand colour) 3) building rising into the lower half of line 2 4) tagline (2 lines) 5) button with arrow disc 6) chip row
+- **Headline:** clamp(3.25rem, 19vw, 6rem) per line, at most 2 lines.
+- **Visual:** Building in an arch-topped frame 78vw wide and about 240px tall, overlapping only the lower half of the second word.
+- **Keeps:** button with arrow disc; amenity chips as one row. **Drops:** swoosh shrinks to a soft band behind the building; Explore link moves into the menu.
+- **Action:** Pill button right under the tagline, above the fold, with the arrow disc kept.
+- **Tablet:** Wordmark on one line at 15vw; tagline left and chips right under the building, as on desktop.
+- **Watch for:** One line at 15vw is about 56px on a phone, too small for a wordmark: two lines at 19vw keep the two tones as two whole words.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -160,10 +189,19 @@ SUMMER
 - **Image:** focal point: Subject's centre of mass between the two lines. Text safe zone: Bottom 12% for the meta row. Without the asset: No cut-out: replace the subject with a product render or a single object photographed on the field colour.
 - **Around the headline:** meta row: three small labels on a hairline (place, date, category); round sticker badge rotated 8°.
 - **Action:** Text link with arrow in the meta row.
-- **Phone (375px):** Same sandwich at 22vw; the meta row wraps to two lines.
 - **Motion:** Line 1 and line 2 slide in from opposite sides; the subject fades up between them. Reduced motion: everything static in its final place.
 - **Accessibility:** Use z-index layering, not text images; the h1 reads both lines in order.
 - **Don't use when:** Calm or trust-led brands (clinics, law); a long name.
+
+### Hero on phones (375px) — keep-overlap, content height
+- **Order:** 1) line 1 of the wordmark, left-aligned 2) cut-out subject 3) line 2 (outline), right-aligned, in front of the subject 4) full-width button 5) meta row as a 2 × 2 grid 6) sticker at 96px on the subject's shoulder
+- **Headline:** clamp(4rem, 25vw, 7rem) per line, at most 2 lines.
+- **Visual:** Cut-out 72vw wide, 3:4, centred; each wordmark line overlaps it by 15–20%.
+- **Keeps:** sticker (96px); meta row as 2 × 2.
+- **Action:** The meta row's link becomes a full-width 48px button under line 2, above the meta grid and above the fold.
+- **Tablet:** Same sandwich at 20vw; meta row stays one line.
+- **Watch for:** An outline line with a hairline stroke disappears on a phone: keep it at 20vw or more with a 2px stroke.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -192,10 +230,19 @@ ART   [ portrait ]
 - **Image:** focal point: Face slightly right of centre, eyes at 40% height. Text safe zone: Top-left and bottom-right quadrants for the word blocks. Without the asset: No cut-out: use the artwork as a framed rectangle and let words overlap its edges only.
 - **Around the headline:** ticket-stub card with perforation and a tiny image; opening hours in small caps with a dash; short paragraph set right-aligned in the serif; engraved crest or line illustration.
 - **Action:** The ticket stub is the button (Buy ticket).
-- **Phone (375px):** Words stack above and below the portrait at 18vw; the translucent line stays across it; ticket card full width.
 - **Motion:** Each word block reveals from a mask in reading order; the translucent line fades last. Reduced motion: everything static in its final place.
 - **Accessibility:** The whole phrase is one h1 in reading order (visual order may differ; use spans with display:block, not reordered DOM).
 - **Don't use when:** Product or SaaS pages that must explain something in the first line.
+
+### Hero on phones (375px) — keep-overlap, content height
+- **Order:** 1) word block 1 (two words) above the portrait 2) portrait, with the translucent line across its lower third 3) script phrase overlapping the last word 4) last word under the portrait 5) ticket stub as a full-width button
+- **Headline:** clamp(3.5rem, 18vw, 5.5rem), at most 4 lines.
+- **Visual:** Portrait 82vw wide and about 290px tall, face in its top half, edges masked into the page.
+- **Keeps:** translucent line; script phrase; ticket stub. **Drops:** right-aligned paragraph moves under the hero; opening hours move under the ticket; crest.
+- **Action:** The ticket stub becomes a full-width dark button with its tiny image on the right, above the fold.
+- **Tablet:** Words keep their poster places around the portrait; ticket stub bottom-left at 200px wide.
+- **Watch for:** A translucent line over a busy photo vanishes at phone size: raise it to 75% opacity and lay it across the plainest part of the photo.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -223,10 +270,19 @@ Condensed caps fill a 12-column grid in three rows of different lengths; the sub
 - **Image:** focal point: Any; the photo is cropped to the cell. Text safe zone: The cell must be at least 3 columns × 1 row. Without the asset: A colour block in the accent with a number in it.
 - **Around the headline:** grid captions in mono (coordinates, year, index); scroll cue as a vertical line.
 - **Action:** Inline link in the last caption.
-- **Phone (375px):** Rows at 20vw, photo becomes full width between row 2 and 3.
 - **Motion:** Grid lines draw first (scaleX), then rows rise, then the photo un-clips. Reduced motion: everything static in its final place.
 - **Accessibility:** Grid lines are decorative (aria-hidden).
 - **Don't use when:** Warm, soft consumer brands.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) coordinates caption (mono) 2) row 1 3) row 2, indented one column 4) photo, full bleed 5) row 3 in outline 6) caption with the link
+- **Headline:** clamp(3.5rem, 19vw, 6rem), at most 4 lines.
+- **Visual:** Photo edge to edge at 3:2 between row 2 and row 3; the grid drops to 4 columns.
+- **Keeps:** one mono caption under the photo. **Drops:** vertical scroll cue; extra grid captions.
+- **Action:** The inline link becomes a 48px text button with an arrow under row 3, above the fold.
+- **Tablet:** Rows at 16vw on an 8-column grid; the photo spans 5 columns in the gap between rows 2 and 3.
+- **Watch for:** Condensed caps at 19vw still overflow on a long word: test the longest word at 320px and let rows break into more lines, never mid-word.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -255,10 +311,19 @@ line of copy
 - **Image:** focal point: Subject's face at the same height as the headline's first line; one paw/hand/edge reaching towards the text. Text safe zone: Left 45%. Without the asset: No cut-out: a photo with a plain background inside the blob shape used as a clip-path.
 - **Around the headline:** 2–3 brand motifs scattered on the shape's edge; one soft button with an arrow.
 - **Action:** One pill button with arrow, tinted.
-- **Phone (375px):** Subject on top (shape behind it, 70vw), headline under it; motifs dropped.
 - **Motion:** The shape morphs slightly on load (path tween); the subject lifts 24px. Reduced motion: everything static in its final place.
 - **Accessibility:** Motifs aria-hidden; contrast of button text on the tint at 4.5:1.
 - **Don't use when:** Serious B2B, finance, law.
+
+### Hero on phones (375px) — visual-first, content height
+- **Order:** 1) subject on its shape 2) headline (3 short lines) 3) one sentence of copy 4) button
+- **Headline:** clamp(2.5rem, 11vw, 3.2rem), at most 3 lines.
+- **Visual:** Shape 74vw behind the subject, subject breaking its top edge by 10%; the whole visual stays under 34svh.
+- **Keeps:** one button. **Drops:** scattered brand motifs; second sentence of the copy.
+- **Action:** Full-width tinted button under the copy, above the fold.
+- **Tablet:** Split stays, 55/45, shape at 44vw.
+- **Watch for:** Putting the picture first pushes the button off the first screen: cap the visual at 34svh.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -286,10 +351,19 @@ line               |photo|
 - **Image:** focal point: Head breaks the arch top by 10–15%. Text safe zone: Left 45%. Without the asset: Arch photo only, no break-out.
 - **Around the headline:** caption under the arch in small caps; a single stat or award line.
 - **Action:** Underlined text link plus one small button.
-- **Phone (375px):** Arch 80vw centred, headline below.
 - **Motion:** Arch scales from 0.96 with a clip reveal; break-out part follows 100ms later. Reduced motion: everything static in its final place.
 - **Accessibility:** Alt text describes the person once (not twice for the two layers).
 - **Don't use when:** Loud, energetic brands.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) headline with its italic second line 2) one sentence of copy 3) button + text link 4) arch with the head breaking its top 5) caption under the arch
+- **Headline:** clamp(2.6rem, 12vw, 3.4rem), at most 3 lines.
+- **Visual:** Arch 82vw wide at 5:6, starting about halfway down the first screen so its top (and the head breaking it) shows above the fold.
+- **Keeps:** button; text link; caption. **Drops:** award line moves under the arch.
+- **Action:** Solid button with the text link beside it, both above the fold.
+- **Tablet:** Split 55/45 with the arch at 40vw.
+- **Watch for:** An arch 80vw wide is about 400px tall; on top it pushes the headline off the first screen, so it goes under the copy.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -317,10 +391,19 @@ Centred headline; three cut-out subjects (biggest in the middle) lean over the t
 - **Image:** focal point: Each subject's hands/paws exactly on the band's top edge. Text safe zone: Band panels need 40% of their area free for text. Without the asset: No cut-outs: square photo cards half-overlapping the band edge.
 - **Around the headline:** stat with avatar stack (98K+ happy customers); rating with a star (4.6 based on reviews); product card with price and round arrow; video card (watch reviews).
 - **Action:** Accent pill button in the middle (dark) panel.
-- **Phone (375px):** One subject only, band panels stack vertically with the button panel first.
 - **Motion:** Subjects pop up from behind the band (translateY 30% → 0) one after another. Reduced motion: everything static in its final place.
 - **Accessibility:** Stats are text, not images; floating cards are links with clear names.
 - **Don't use when:** Fewer than three good cut-outs; premium/quiet brands.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) headline, centred 2) one subject peeking over the band 3) band panel with the line and button 4) the two stats as a two-column row
+- **Headline:** clamp(2.6rem, 12vw, 3.4rem), at most 3 lines.
+- **Visual:** The middle subject only, 62vw wide and about 190px tall, its lower edge tucked behind the band's top.
+- **Keeps:** button panel; both stats. **Drops:** side subjects; product card and video card (they move to the next section).
+- **Action:** The dark button panel comes first in the band, with a full-width 52px button, above the fold.
+- **Tablet:** Two subjects over a two-panel band; the button panel spans the full width under them.
+- **Watch for:** Three cut-outs at phone size read as three blobs: keep one.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -347,10 +430,19 @@ A headline on top, and a row of product cut-outs rising from behind a wide count
 - **Image:** focal point: Products' bases hidden behind the counter top. Text safe zone: Top 35% for the headline. Without the asset: Packshots on white with mix-blend-mode: multiply on a light counter.
 - **Around the headline:** names + prices on the counter edge; small 'new' sticker on one product.
 - **Action:** One button on the counter.
-- **Phone (375px):** Two products, counter becomes a list.
 - **Motion:** Products rise in sequence, 80ms apart. Reduced motion: everything static in its final place.
 - **Accessibility:** Each product name/price is a link.
 - **Don't use when:** Services with no physical product.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) headline with its muted second line 2) two products rising behind the counter 3) counter: button, then two names with prices
+- **Headline:** clamp(2.6rem, 11vw, 3.2rem), at most 3 lines.
+- **Visual:** Two products, 42vw each, arch-topped, bases hidden behind the counter top.
+- **Keeps:** 'new' sticker; one button. **Drops:** the other two products (they move to the swipe row below the hero).
+- **Action:** Full-width button at the top of the counter, above the fold.
+- **Tablet:** Three products and a three-column counter.
+- **Watch for:** Four products at 25vw each are too thin to read as products; two at 42vw do.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -379,10 +471,19 @@ Care for a Perfect Smile
 - **Image:** focal point: Object centred on the vertical axis, slightly above middle. Text safe zone: Left 40% and right 25% column. Without the asset: Product photo on a matching colour background.
 - **Around the headline:** intro paragraph (3–4 lines) top-left; people cards with name labels and Next; meta strip: award + year, city + live clock, one capability line; dot-separated nav items.
 - **Action:** Outlined rectangular button in the header (Health check / Book).
-- **Phone (375px):** Object first, headline under it, people cards as a swipe row, meta strip in two columns.
 - **Motion:** Object floats (6px, 6s loop, paused for reduced motion); the live clock ticks. Reduced motion: everything static in its final place.
 - **Accessibility:** Clock has aria-live off; light headline weight needs size ≥ 56px for contrast comfort.
 - **Don't use when:** No render or object photo; playful kids brands.
+
+### Hero on phones (375px) — visual-first, content height
+- **Order:** 1) object on the brand field 2) headline (3 short lines) 3) button 4) intro sentence 5) people cards as a swipe row 6) meta strip as 2 × 2
+- **Headline:** clamp(2.8rem, 13vw, 3.6rem), at most 4 lines.
+- **Visual:** Object centred at about 44vw on the field gradient; the band stays under 32svh.
+- **Keeps:** people cards (swipe row, next card peeking); meta strip. **Drops:** dot nav (goes into the menu); vertical hairline (the horizontal one stays).
+- **Action:** The header's outlined button moves into the hero as a full-width 52px button under the headline.
+- **Tablet:** Object and headline side by side; people cards and meta strip in one row under them.
+- **Watch for:** On desktop the action lives in the header; on phones the header collapses to a menu, so the hero must carry the button itself.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -409,10 +510,19 @@ Built to last a decade          No. 04
 - **Image:** focal point: Object centred. Text safe zone: A ring around the object for labels. Without the asset: Line drawing of the object.
 - **Around the headline:** 4–5 spec labels with leader lines; index number; material swatch row.
 - **Action:** Small button bottom-left.
-- **Phone (375px):** Labels become a list under the object.
 - **Motion:** Leader lines draw from the object outwards. Reduced motion: everything static in its final place.
 - **Accessibility:** Labels are real text in a list order.
 - **Don't use when:** Services; brands with no single hero object.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) index number (small) 2) headline with its muted second line 3) object with two labels on leader lines 4) swatches + Add button 5) the other labels as a numbered list
+- **Headline:** clamp(1.9rem, 8vw, 2.4rem), at most 4 lines.
+- **Visual:** Object 64vw, centred; two of the labels stay on it with short leader lines, one each side.
+- **Keeps:** two labels on the object; swatch row; Add button.
+- **Action:** Swatches and a full-width Add button straight under the object, above the fold.
+- **Tablet:** Object at 46vw with four labels around it; the fifth goes under.
+- **Watch for:** Five leader lines at 375px cross each other and the object: keep two on it and list the rest.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -441,10 +551,19 @@ Proportion (italic)          side note
 - **Image:** focal point: Face right of centre; the detail under the label at 50–60% width. Text safe zone: Bottom-left 40% × 35% dark and quiet. Without the asset: Any calm portrait; put the label on a product or a hand.
 - **Around the headline:** pinned label card (category + name); side note in small text, right; centred serif wordmark in the header.
 - **Action:** Solid pill (Book consultation) + arrow text link.
-- **Phone (375px):** Photo 4:5, headline below on dark paper, label stays pinned on the photo.
 - **Motion:** Label frame draws its border, then the crop scales from 1.1 inside it. Reduced motion: everything static in its final place.
 - **Accessibility:** Text over a photo gets a local scrim (a 30–40% gradient behind the text only) and must reach 4.5:1 for body, 3:1 for display.
 - **Don't use when:** Brands with no strong single photo; busy, bright photos (text won't hold).
+
+### Hero on phones (375px) — text-on-photo, fills the screen (min-height: 100svh)
+- **Order:** 1) photo, cropped portrait, filling the first screen 2) pinned label on the detail 3) headline in the bottom shadow 4) button + text link
+- **Headline:** clamp(3rem, 14vw, 4rem), at most 2 lines.
+- **Visual:** Portrait crop of the same photo (its own object-position) with the face and the pinned detail in the top 55%; a scrim covers the bottom 55%.
+- **Keeps:** pinned label card (132px); button; text link. **Drops:** side note moves under the hero; centred wordmark becomes the header logo.
+- **Action:** Full-width light pill at the bottom of the photo, inside the first screen.
+- **Tablet:** As desktop, label card at 150px.
+- **Watch for:** Cropping a landscape photo to portrait can cut the pinned detail out: crop around the detail, not the centre.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -472,10 +591,19 @@ one slow week
 - **Image:** focal point: Three points of interest spread across the frame. Text safe zone: Top 35% (sky, ceiling, wall). Without the asset: Any landscape/interior with clear zones.
 - **Around the headline:** numbered dots; caption index list; location + time line.
 - **Action:** Button under the headline.
-- **Phone (375px):** Dots stay, index becomes a strip under the photo.
 - **Motion:** Dots pulse once when the index row is hovered/focused. Reduced motion: everything static in its final place.
 - **Accessibility:** Dots are buttons tied to the index items (aria-describedby).
 - **Don't use when:** Photos without distinct points of interest.
+
+### Hero on phones (375px) — text-on-photo, content height
+- **Order:** 1) photo with the headline and button over its sky 2) the three numbered dots 3) the caption index as a list under the photo
+- **Headline:** clamp(2.8rem, 12vw, 3.4rem), at most 3 lines.
+- **Visual:** Portrait crop about 375 × 580 that still holds all three points of interest; dots at 36px.
+- **Keeps:** numbered dots; button. **Drops:** location line joins the index.
+- **Action:** Button under the headline, still on the sky, above the fold.
+- **Tablet:** As desktop with the index at 340px wide.
+- **Watch for:** Points spread across a wide landscape fall out of a portrait crop: move the dots with the crop, or pick a photo whose points sit in its middle third.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -503,10 +631,19 @@ Daily Power  [ model ]  750K+
 - **Image:** focal point: Model and product centred; hands near the product. Text safe zone: Top-left 35% and right 20% clear. Without the asset: Product flat-lay photo.
 - **Around the headline:** 3 product cards (image, price, name, size, small button); avatar stack + big customer number; heart/cart/account icons in the header.
 - **Action:** Each card's small button; one 'Add to cart' pill in the proof cluster.
-- **Phone (375px):** Photo 4:5, cards become a swipe row under it.
 - **Motion:** Cards rise in sequence; photo has a slow 1.04 → 1 zoom. Reduced motion: everything static in its final place.
 - **Accessibility:** Cards are real product links; prices as text.
 - **Don't use when:** Fewer than three real products; services.
+
+### Hero on phones (375px) — photo-then-text, content height
+- **Order:** 1) rounded photo with the headline and a button on it 2) product cards as a swipe row under the photo 3) proof as one line (avatars + number)
+- **Headline:** clamp(2.4rem, 11vw, 3rem), at most 3 lines.
+- **Visual:** Photo inset 16px at 4:5, shorter if needed so the first card's top shows above the fold.
+- **Keeps:** product cards (swipe row, next card peeking); one pill on the photo. **Drops:** header icons except the bag; proof cluster's own button.
+- **Action:** A pill on the photo's lower-left ('Shop new in'), above the fold; each card keeps its small Add button.
+- **Tablet:** Photo full width with three cards overlapping its lower edge, as on desktop.
+- **Watch for:** Cards overlapping the photo's lower edge cover the model's hands on a narrow crop: below 768px the cards sit under the photo, not on it.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -533,10 +670,19 @@ Autumn edit                | [Shop]   ]
 - **Image:** focal point: Outfit/room items spread. Text safe zone: Right 28% for the shelf. Without the asset: Grid of product photos.
 - **Around the headline:** 3–4 hotspots; shelf list with thumbs and prices; season label.
 - **Action:** Shop the look button in the shelf.
-- **Phone (375px):** Shelf becomes a bottom sheet strip.
 - **Motion:** Hotspot ripple on hover; the matching shelf row highlights. Reduced motion: everything static in its final place.
 - **Accessibility:** Hotspots are buttons labelled with the item name.
 - **Don't use when:** Single-product brands.
+
+### Hero on phones (375px) — text-on-photo, fills the screen (min-height: 100svh)
+- **Order:** 1) campaign photo with hotspots 2) season label + headline over the bottom scrim 3) bottom sheet: three thumbs, total, button
+- **Headline:** clamp(2.8rem, 13vw, 3.6rem), at most 2 lines.
+- **Visual:** Portrait crop filling the screen above a 76px sheet; hotspots grow to 44px tap targets.
+- **Keeps:** hotspots; season label; the look as a bottom sheet. **Drops:** shelf list (opens from the sheet).
+- **Action:** A bottom sheet pinned to the first screen (three thumbs, total, 'Shop the look'); a tap opens the full list.
+- **Tablet:** Shelf at 320px on the right, as on desktop.
+- **Watch for:** Hover links between hotspots and the shelf do nothing on touch: a tap on a hotspot opens its item in the sheet.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -564,10 +710,19 @@ Strada V4 Veloce                 Rs 9.8m
 - **Image:** focal point: Product centred, wheels/base on the ellipse. Text safe zone: Top band for name/price. Without the asset: Studio photo on seamless grey.
 - **Around the headline:** siblings at the edges (carousel); 6 spec tiles with icons; accessory upsell card with price; colour swatch picker.
 - **Action:** Order pill in header + Buy now in the accessory card.
-- **Phone (375px):** Product full width, siblings hidden, spec tiles 2 × 3 grid, colour picker row.
 - **Motion:** Carousel slides with the siblings scaling up as they reach the centre. Reduced motion: everything static in its final place.
 - **Accessibility:** Carousel controls labelled; swatches are radio buttons.
 - **Don't use when:** No studio renders/photos of several models.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) product name (brand word in the accent) 2) price under it at 60% size 3) product on its floor ellipse with a dot pager 4) colour swatches 5) button 6) spec tiles as a 2 × 3 grid
+- **Headline:** clamp(2.2rem, 10vw, 2.8rem), at most 2 lines.
+- **Visual:** Product about 56vw on the floor ellipse, under 260px tall; siblings hidden, a dot pager shows there are more.
+- **Keeps:** swatches; spec tiles; button. **Drops:** sibling products at the edges; arrows (replaced by swipe + dots); accessory card moves below the hero.
+- **Action:** Full-width Order button under the swatches, above the fold.
+- **Tablet:** Name and price on one row; product with its siblings; spec bar wraps to two rows.
+- **Watch for:** Name and price at the same size side by side do not fit a phone: the price drops under the name at 60%.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -594,10 +749,19 @@ The product centred on a turntable shadow; three huge numbers (range, weight, pr
 - **Image:** focal point: Product centred. Text safe zone: Corners. Without the asset: Photo on seamless.
 - **Around the headline:** 3 numbers with labels; colour dots.
 - **Action:** Reserve button bottom-centre.
-- **Phone (375px):** Numbers stack under the product.
 - **Motion:** Product rotates 15° with scroll (or swaps frames). Reduced motion: everything static in its final place.
 - **Accessibility:** Numbers have unit labels as text.
 - **Don't use when:** Products without numbers that matter.
+
+### Hero on phones (375px) — visual-first, content height
+- **Order:** 1) product on its turntable shadow 2) the lead number as the h1 3) the other two numbers in a two-column row 4) one line naming the product 5) button
+- **Headline:** clamp(3.2rem, 16vw, 4.4rem), at most 1 line.
+- **Visual:** Product 62vw, centred, under 30svh with its shadow.
+- **Keeps:** all three numbers; button. **Drops:** colour dots move under the button.
+- **Action:** Full-width Reserve button under the product line, above the fold.
+- **Tablet:** Numbers in the corners at 6vw, as on desktop.
+- **Watch for:** Three numbers in three corners collide with the product on a narrow screen: stack them and let the first one lead.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -625,10 +789,19 @@ discussions             [face]    [face]
 - **Image:** focal point: Faces looking towards the centre screen. Text safe zone: Left 45%. Without the asset: Avatars as initials on tinted squares.
 - **Around the headline:** 3 trust ticks (free trial, no card, cancel anytime); rating badge (G2/Capterra-style, real numbers only); promo strip + logo row under the hero.
 - **Action:** Gradient primary + outlined secondary.
-- **Phone (375px):** Screen first with two fragments, people tiles dropped, then the headline.
 - **Motion:** Transcript text types in; the waveform animates; fragments float 4px. Reduced motion: everything static in its final place.
 - **Accessibility:** Fake UI is aria-hidden with one sentence describing what it shows.
 - **Don't use when:** No real product UI; physical-product brands.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) headline (gradient first line) 2) two lines of copy 3) primary button + secondary as a text link 4) trust ticks in one line 5) phone screen with two fragments
+- **Headline:** clamp(2.5rem, 11vw, 3.2rem), at most 4 lines.
+- **Visual:** Phone screen about 62vw with two fragments (one bubble, the rating badge) overlapping its edges; it starts above the fold as a cue to scroll.
+- **Keeps:** primary button; trust ticks; bubble; rating badge. **Drops:** people tiles; promo strip and logo row move below the hero.
+- **Action:** Full-width gradient button with the secondary action as a text link beside or under it, above the fold.
+- **Tablet:** Stays split; people tiles drop to two.
+- **Watch for:** Six floating pieces around a phone at 375px cover the screen's own text: keep two and give them 12px of air from the screen.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -656,10 +829,19 @@ B2B business            [  open box  ]
 - **Image:** focal point: Object slightly right of centre. Text safe zone: Left half. Without the asset: Flat illustration of the object.
 - **Around the headline:** announcement chip (New + label + chevron); UI cards with real labels; logo row with a caption.
 - **Action:** Accent primary + quiet secondary.
-- **Phone (375px):** Object scaled to 80vw under the headline.
 - **Motion:** Cards float out of the object on load. Reduced motion: everything static in its final place.
 - **Accessibility:** Cards aria-hidden; describe in one sentence.
 - **Don't use when:** Consumer brands that sell feelings.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) announcement chip 2) headline 3) two lines of copy 4) button + text link 5) isometric object with two UI cards and the badge
+- **Headline:** clamp(2.5rem, 11vw, 3.2rem), at most 3 lines.
+- **Visual:** Object about 64vw under the copy, with two UI cards and the badge; 24px from both screen edges.
+- **Keeps:** chip; two UI cards; badge; button. **Drops:** third UI card; logo row shrinks to three logos below the hero.
+- **Action:** Full-width accent button with the quiet action as a text link, above the fold.
+- **Tablet:** Stays split with the object at 40vw.
+- **Watch for:** A 3D object sized in vw blurs and clips at the screen edge: give it a fixed size per breakpoint.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -687,10 +869,19 @@ A central glossy mark with thin lines branching to icon tiles and real faces sit
 - **Image:** focal point: Faces small, near the edges. Text safe zone: Lower half for text. Without the asset: Initials tiles instead of faces.
 - **Around the headline:** icon tiles; face tiles; pill nav with sign-in + demo.
 - **Action:** One accent button (Request a demo).
-- **Phone (375px):** Diagram simplified to the centre mark + 4 nodes.
 - **Motion:** Lines draw from the centre outward, then tiles pop in. Reduced motion: everything static in its final place.
 - **Accessibility:** Diagram aria-hidden, described in the copy.
 - **Don't use when:** Products that are not about connecting things.
+
+### Hero on phones (375px) — visual-first, content height
+- **Order:** 1) diagram: hub with four nodes 2) headline, centred 3) one sentence 4) button
+- **Headline:** clamp(2.6rem, 12vw, 3.4rem), at most 3 lines.
+- **Visual:** Hub at 92px with four nodes (two icons, two faces) on short lines; the whole diagram about 210px tall.
+- **Keeps:** button. **Drops:** extra nodes; pill nav (menu).
+- **Action:** Full-width accent button under the sentence, above the fold.
+- **Tablet:** Hub with six nodes and the headline still centred under it.
+- **Watch for:** Shrinking a twelve-node diagram to 375px turns it into dots: redraw it with four nodes.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -717,10 +908,19 @@ One continuous line runs left to right through the headline, passing through 4 s
 - **Image:** focal point: —. Text safe zone: —. Without the asset: —.
 - **Around the headline:** 4 nodes with labels; small legend.
 - **Action:** Button at the end of the line.
-- **Phone (375px):** Line turns vertical on the left.
 - **Motion:** Dash offset animates along the line; nodes light up in sequence. Reduced motion: everything static in its final place.
 - **Accessibility:** Steps as an ordered list for screen readers.
 - **Don't use when:** Brands with no process to show.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) headline with its muted second line 2) one sentence 3) the line turned vertical, with the four nodes as a list 4) button at the end of the line
+- **Headline:** clamp(2.6rem, 12vw, 3.4rem), at most 3 lines.
+- **Visual:** A dashed line 24px from the left edge runs down through four nodes (dot + label), ending in the button.
+- **Keeps:** all four nodes. **Drops:** legend.
+- **Action:** The button closes the vertical line, full width, above the fold.
+- **Tablet:** Horizontal line with the four nodes, as on desktop.
+- **Watch for:** A horizontal line of four nodes at 375px leaves 70px per label: turn it vertical.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -748,10 +948,19 @@ Centred headline and one button over a warm gradient glow; below, an inset glass
 - **Image:** focal point: —. Text safe zone: —. Without the asset: —.
 - **Around the headline:** 4 stat cards: bars, waveform, ticks, line; change indicators with arrows.
 - **Action:** One glowing pill button.
-- **Phone (375px):** Shelf becomes a 2 × 2 grid; charts simplified.
 - **Motion:** Numbers count up once; charts draw in. Reduced motion: everything static in its final place.
 - **Accessibility:** Stats are text; charts aria-hidden.
 - **Don't use when:** No real numbers (never invent stats).
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) headline 2) one sentence 3) button 4) stat shelf as a 2 × 2 grid
+- **Headline:** clamp(2.4rem, 10.5vw, 3rem), at most 3 lines.
+- **Visual:** Shelf as a 2 × 2 grid of cards about 160px wide; each keeps its number and one simplified chart.
+- **Keeps:** all four stat cards. **Drops:** second sentence of the copy; change indicators shrink to an arrow.
+- **Action:** Full-width glowing button under the sentence; the first row of cards peeks under it above the fold.
+- **Tablet:** Shelf as four cards in one row at 22vw.
+- **Watch for:** Four mini-charts at phone width blur into noise: one chart per card, five marks at most.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -778,10 +987,19 @@ We are pioneers in quiet software.   [Talk to us]
 - **Image:** focal point: —. Text safe zone: —. Without the asset: —.
 - **Around the headline:** number row; logo strip.
 - **Action:** Button beside the headline.
-- **Phone (375px):** Numbers in a 2 × 2 grid.
 - **Motion:** Count-up on view. Reduced motion: everything static in its final place.
 - **Accessibility:** Numbers read with units.
 - **Don't use when:** Brands without verifiable numbers.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) headline (the argument) 2) button 3) hairline 4) numbers as a 2 × 2 grid
+- **Headline:** clamp(2rem, 9vw, 2.6rem), at most 5 lines.
+- **Visual:** No image: numbers at about 17vw in a 2 × 2 grid, labels on two lines.
+- **Keeps:** all four numbers. **Drops:** logo strip moves below the hero.
+- **Action:** The button moves from beside the headline to under it, full width, above the fold.
+- **Tablet:** Numbers in one row of four at 9vw.
+- **Watch for:** Four 130px numbers need 1100px in a row: at phone width use 2 × 2 and size them so '412+' fits half the screen.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -809,10 +1027,19 @@ care with intelligence
 - **Image:** focal point: Faces/objects centred in each tile. Text safe zone: Tile bottoms for marks. Without the asset: Gradient tiles with the same treatment.
 - **Around the headline:** eyebrow with a dot; superscript counts in the nav (Doctors 298); tile marks.
 - **Action:** Accent pill + quiet pill + round arrow buttons.
-- **Phone (375px):** Strip becomes a swipe row with 70% tiles.
 - **Motion:** Tiles slide in with stagger; treatment animates (blur → sharp) on hover. Reduced motion: everything static in its final place.
 - **Accessibility:** Treatment never on text; tiles have alt.
 - **Don't use when:** Warm/handmade brands; fewer than four good images.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) eyebrow 2) headline 3) side paragraph (2 lines) 4) two pills side by side 5) tiles as a swipe row
+- **Headline:** clamp(2.5rem, 11vw, 3.2rem), at most 3 lines.
+- **Visual:** Tiles at 70vw × 320px in a swipe row with scroll-snap; the next tile peeks by 20%; the treatment stays.
+- **Keeps:** eyebrow; both pills; tile marks. **Drops:** round arrow button; counts in the nav.
+- **Action:** Two pills side by side at 50% width each, above the fold.
+- **Tablet:** Three tiles visible, the fourth bleeds off the edge.
+- **Watch for:** Backdrop blur on four tiles is heavy on mid-range Android: blur one tile and use a static ribbed overlay on the rest.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -839,10 +1066,19 @@ Weddings, quietly kept
 - **Image:** focal point: Varied. Text safe zone: Caption row. Without the asset: Fewer, wider photos.
 - **Around the headline:** numbered captions; date range.
 - **Action:** Link at the strip end.
-- **Phone (375px):** Strip scrolls horizontally with snap.
 - **Motion:** Strip drifts 40px on scroll (no pin). Reduced motion: everything static in its final place.
 - **Accessibility:** Captions as figcaption.
 - **Don't use when:** Weak photos.
+
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) headline with its muted second line 2) date and place line 3) text button 4) filmstrip as a swipe row
+- **Headline:** clamp(2.8rem, 13vw, 3.6rem), at most 3 lines.
+- **Visual:** Strip about 260px tall; photos keep their different widths, snap to each photo's start, and bleed off the right edge.
+- **Keeps:** numbered captions.
+- **Action:** The link at the end of the strip moves under the date line as a 48px text button, so the action is on the first screen.
+- **Tablet:** Strip at 300px tall, as on desktop.
+- **Watch for:** A sideways strip without snap feels broken on touch; add scroll-snap and overscroll-behavior-x: contain so the page never moves sideways.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -871,10 +1107,19 @@ A soft sky or texture fills the top; a centred condensed serif headline sits in 
 - **Image:** focal point: Clouds top-right, calm centre. Text safe zone: Centre 60%. Without the asset: A soft gradient with paper grain.
 - **Around the headline:** icon toggle above; 4 feature chips; logo row.
 - **Action:** Ink button with an accent arrow square.
-- **Phone (375px):** Same, chips wrap 2 × 2.
 - **Motion:** Clouds drift 2% horizontally (reduced: static). Reduced motion: everything static in its final place.
 - **Accessibility:** Text over a photo gets a local scrim (a 30–40% gradient behind the text only) and must reach 4.5:1 for body, 3:1 for display.
 - **Don't use when:** Loud brands.
+
+### Hero on phones (375px) — text-on-photo, content height
+- **Order:** 1) small toggle 2) headline, centred 3) one sentence 4) button 5) feature chips as 2 × 2 6) three logos
+- **Headline:** clamp(2.6rem, 12vw, 3.4rem), at most 4 lines.
+- **Visual:** Sky cropped taller than wide around its calmest part, fading out at about 60% of the first screen.
+- **Keeps:** toggle; chips; button. **Drops:** logo row shrinks to three logos.
+- **Action:** Ink button with its accent arrow square, centred, above the fold.
+- **Tablet:** As desktop; chips stay in one row.
+- **Watch for:** A centred four-line serif headline turns ragged: set text-wrap: balance on it.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -902,10 +1147,19 @@ by the river (italic)
 - **Image:** focal point: Light source upper-middle. Text safe zone: Bottom 35%. Without the asset: Interior photo.
 - **Around the headline:** booking bar (date, guests, button); location line.
 - **Action:** Bar button.
-- **Phone (375px):** Bar becomes a full-width sticky button.
 - **Motion:** Slow 1.06 → 1 zoom on load. Reduced motion: everything static in its final place.
 - **Accessibility:** Text over a photo gets a local scrim (a 30–40% gradient behind the text only) and must reach 4.5:1 for body, 3:1 for display.
 - **Don't use when:** Daytime brands.
+
+### Hero on phones (375px) — text-on-photo, fills the screen (min-height: 100svh)
+- **Order:** 1) evening photo filling the screen 2) location line 3) headline, low 4) sticky 'Reserve a table' button
+- **Headline:** clamp(2.4rem, 11vw, 3rem), at most 3 lines.
+- **Visual:** Portrait crop keeping the light source in the upper half; scrim over the bottom 50%.
+- **Keeps:** location line. **Drops:** booking bar fields (date, guests, time open in a sheet from the button).
+- **Action:** One full-width 'Reserve a table' button stuck to the bottom of the screen (with the safe-area inset) until the footer.
+- **Tablet:** Booking bar with its three fields, as on desktop.
+- **Watch for:** A three-field booking bar is unusable at 375px: one button opens the fields in a sheet.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -933,10 +1187,19 @@ copy
 - **Image:** focal point: Sphere centre at 60% width. Text safe zone: Left 45%. Without the asset: Pure CSS art.
 - **Around the headline:** avatar trio + trust score; logo row.
 - **Action:** Solid button with offset shadow.
-- **Phone (375px):** Art becomes a 40vh band above the headline.
 - **Motion:** Sphere drifts with the pointer (6px). Reduced motion: everything static in its final place.
 - **Accessibility:** Art aria-hidden.
 - **Don't use when:** Brands with strong real photos (use them).
+
+### Hero on phones (375px) — visual-first, content height
+- **Order:** 1) art as a band 2) headline with its italic second line 3) copy (2 lines) 4) button 5) trust score
+- **Headline:** clamp(2.6rem, 12.5vw, 4rem), at most 2 lines.
+- **Visual:** Art as a full-width band about 30svh tall with four glass columns over the sphere.
+- **Keeps:** button with its offset shadow; trust score. **Drops:** logo row shrinks to three logos below the hero; four of the eight glass columns.
+- **Action:** Full-width button with the offset shadow, above the fold.
+- **Tablet:** Split stays with the art at 40vw.
+- **Watch for:** Backdrop-filter columns over a big gradient are expensive on phones: four columns, no animation.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
@@ -964,10 +1227,19 @@ themselves.           scroll
 - **Image:** focal point: —. Text safe zone: —. Without the asset: —.
 - **Around the headline:** corner meta in mono; scroll cue.
 - **Action:** Text link with arrow.
-- **Phone (375px):** Orb above the headline.
 - **Motion:** Orb breathes (scale 1 → 1.03, 8s). Reduced motion: everything static in its final place.
 - **Accessibility:** Check contrast where text crosses the orb.
 - **Don't use when:** Light, warm brands.
+
+### Hero on phones (375px) — keep-overlap, content height
+- **Order:** 1) mono meta line 2) orb, partly off the right edge 3) headline over the orb's lower edge 4) link with arrow
+- **Headline:** clamp(2.8rem, 13vw, 3.6rem), at most 3 lines.
+- **Visual:** Orb about 110vw wide, pushed half off the right edge; the headline overlaps its lower third.
+- **Keeps:** one mono meta line. **Drops:** second corner meta; scroll cue.
+- **Action:** The text link becomes a 48px row with an arrow under the headline, above the fold.
+- **Tablet:** As desktop with the orb at 70vw.
+- **Watch for:** A blurred orb with a noise overlay repaints on every scroll frame on phones: draw it as a plain radial gradient with no blur filter.
+- **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 

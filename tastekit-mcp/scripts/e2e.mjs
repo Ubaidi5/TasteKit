@@ -25,7 +25,7 @@ const SLOP = `<html><body><div class="bg-gradient-to-r from-purple-600 to-indigo
 <button class="bg-indigo-600 transition-all hover:scale-105">Get started</button><img src="https://via.placeholder.com/300"></div>
 <style>body{font-family: Inter, sans-serif}</style></body></html>`;
 
-const GOOD = `<html><head><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet">
+const GOOD = `<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet">
 <style>:root{--bg:#08090A;--text:#EDEDEF;--accent:#22C55E;--font-display:"Geist"} body{background:var(--bg);color:var(--text);font-family:"Geist",sans-serif}
 .btn{transition:transform .2s} @media (prefers-reduced-motion: reduce){*{transition:none!important}}</style></head>
 <body><main><h1>Deploy a model to an H100 in 41 seconds.</h1><pre><code>gpu deploy ./model --gpu h100</code></pre>

@@ -1,7 +1,7 @@
 // Picks the page's hero from the hero catalog: a full recipe (composition, depth order, subject, a type
 // treatment tuned to the subject, the small objects around the headline, stage, mobile, motion), plus two
 // alternatives from other families so the user can switch in one word.
-import { HERO_FAMILIES, HEROES, familyOf, getHero } from "../data/heroes.js";
+import { HERO_FAMILIES, HERO_PHONE_SUMMARY, HEROES, familyOf, getHero } from "../data/heroes.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
@@ -93,6 +93,19 @@ const ASSET_NOTE = {
     render: "A product render or studio photo on a plain background (mix-blend-mode: multiply on a light stage works for white backgrounds).",
     ui: "Real interface fragments from the product (screens, cards, numbers); invented numbers are marked [REPLACE].",
 };
+/** The hero rebuilt for phones: its own order, sizes, crop and action, plus the rules every hero follows. */
+export function phoneBlock(h) {
+    const m = h.mobile;
+    return `### Hero on phones (375px) — ${m.layout}, ${m.height === "100svh" ? "fills the screen (min-height: 100svh)" : "content height"}
+- **Order:** ${m.order.map((o, i) => `${i + 1}) ${o}`).join(" ")}
+- **Headline:** ${m.headline.size}, at most ${m.headline.maxLines} line${m.headline.maxLines > 1 ? "s" : ""}.
+- **Visual:** ${m.visual}
+- **Keeps:** ${m.keep.length ? m.keep.join("; ") : "headline, visual and action only"}.${m.drop.length ? ` **Drops:** ${m.drop.join("; ")}.` : ""}
+- **Action:** ${m.cta}
+- **Tablet:** ${m.tablet}
+- **Watch for:** ${m.watch}
+- **All heroes:** ${HERO_PHONE_SUMMARY}`;
+}
 export function heroBlock(hd) {
     const h = hd.recipe;
     const f = familyOf(h);
@@ -116,10 +129,11 @@ ${h.wireframe}
 - **Image:** focal point: ${h.image.focal}. Text safe zone: ${h.image.safeZone}. Without the asset: ${h.image.fallback}.
 - **Around the headline:** ${h.satellites.join("; ")}.
 - **Action:** ${h.cta}
-- **Phone (375px):** ${h.mobile}
 - **Motion:** ${h.motion} Reduced motion: everything static in its final place.
 - **Accessibility:** ${h.a11y}
 - **Don't use when:** ${h.avoidWhen}
+
+${phoneBlock(h)}
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 

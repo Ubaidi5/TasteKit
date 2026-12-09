@@ -5,7 +5,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FONTS_HREF, SHELL_CSS, SHELL_JS, bar, esc, foot } from "../../scripts/shell.mjs";
-import { HEROES, HERO_FAMILIES } from "../dist/data/heroes.js";
+import { HEROES, HERO_FAMILIES, HERO_PHONE_RULES, PHONE_LAYOUTS } from "../dist/data/heroes.js";
+import { PHONE_CSS, PHONES } from "./hero-phone-renders.mjs";
 import { BASE_CSS, LAB_FONTS, RENDERS } from "./hero-renders.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -22,6 +23,15 @@ const DEPTH = {
   "floating-layers": ["Floating layers", "Cards, numbers and interface pieces float over a base, each casting its own small shadow."],
 };
 const ASSETS = { photo: "Photo", cutout: "Cut-out", render: "Render", ui: "Interface", none: "No image" };
+const PHONE_NAME = { "keep-overlap": "Keeps the overlap", "visual-first": "Picture first", "text-first": "Words first", "text-on-photo": "Words on the photo", "photo-then-text": "Photo, then the shop" };
+const LAYOUTS = Object.keys(PHONE_LAYOUTS).filter((l) => HEROES.some((h) => h.mobile.layout === l));
+const phoneFig = (l) => ({
+  "keep-overlap": `<b class="pf-w" style="top:16%">NAME</b><b class="pf-w" style="top:31%">HERE</b><span class="pf-fig" style="top:30%"></span><i class="pf-btn"></i>`,
+  "visual-first": `<span class="pf-img" style="top:12%;height:30%"></span><i class="pf-l" style="top:50%;width:70%"></i><i class="pf-l" style="top:57%;width:50%"></i><i class="pf-btn"></i>`,
+  "text-first": `<i class="pf-l" style="top:14%;width:72%"></i><i class="pf-l" style="top:21%;width:54%"></i><i class="pf-btn" style="top:34%"></i><span class="pf-img" style="top:52%;height:48%;border-radius:30px 30px 0 0"></span>`,
+  "text-on-photo": `<span class="pf-img" style="inset:0"></span><i class="pf-l pf-on" style="top:60%;width:66%"></i><i class="pf-l pf-on" style="top:67%;width:48%"></i><i class="pf-btn pf-onb"></i>`,
+  "photo-then-text": `<span class="pf-img" style="top:10%;height:50%;left:8%;right:8%;border-radius:8px"></span><i class="pf-card" style="left:8%"></i><i class="pf-card" style="left:50%"></i><i class="pf-card" style="left:92%"></i>`,
+})[l];
 
 const depthFig = (d) => ({
   "type-only": `<b class="df-t" style="left:12%;top:22%;font-size:64px">Aa</b><i class="df-l" style="left:12%;top:72%;width:44%"></i>`,
@@ -42,16 +52,20 @@ const card = (h) => {
   n += 1;
   const r = RENDERS[h.id]?.();
   if (r) renders.push(r.css);
+  const p = PHONES[h.id]?.();
+  if (p) renders.push(p.css);
+  const m = h.mobile;
   const row = (k, v) => (v ? `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>` : "");
   return `<article class="hl-card" id="${h.id}" data-depth="${h.depth}" data-assets="${h.assets}" data-niches="${esc(h.bestFor.join(" "))}">
       <div class="hl-shot rv-clip" data-shot>${r ? r.html : `<div class="stage"></div>`}</div>
+      <div class="hl-pshot" data-pshot>${p ? p.html : ""}</div>
       <div class="hl-meta">
         <div class="hl-row mono"><span>R${pad(n)}</span><button class="hl-copy" type="button" data-copy='hero: "${h.id}"' aria-label="Copy hero id ${h.id}">${h.id}<span aria-hidden="true">⧉</span></button></div>
         <h3 class="hl-name">${esc(h.name)}</h3>
         <p class="hl-sum">${esc(h.summary)}</p>
-        <ul class="hl-tags mono" aria-label="Traits"><li>${esc(DEPTH[h.depth][0])}</li><li>${esc(ASSETS[h.assets])}</li><li>${esc(nice(h.composition))}</li><li>${h.images ? `${h.images} image${h.images > 1 ? "s" : ""}` : "no photos"}</li></ul>
+        <ul class="hl-tags mono" aria-label="Traits"><li>${esc(DEPTH[h.depth][0])}</li><li>${esc(ASSETS[h.assets])}</li><li>${esc(nice(h.composition))}</li><li>${h.images ? `${h.images} image${h.images > 1 ? "s" : ""}` : "no photos"}</li><li class="hl-tphone">Phone · ${esc(PHONE_NAME[m.layout])}</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ${h.bestFor.map((b) => esc(nice(b))).join(", ")}</p>
-        <div class="hl-actions"><button class="hl-btn" type="button" data-open="${h.id}">View large <span aria-hidden="true">↗</span></button>
+        <div class="hl-actions"><button class="hl-btn" type="button" data-open="${h.id}">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
             ${row("Layers", `<ol>${h.layers.map((l) => `<li>${esc(l)}</li>`).join("")}</ol><small>back to front</small>`)}
@@ -62,7 +76,13 @@ const card = (h) => {
             ${row("Image", `${esc(h.image.focal)}. ${esc(h.image.safeZone)}.<br><em>No asset?</em> ${esc(h.image.fallback)}`)}
             ${row("Around it", `<ul>${h.satellites.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`)}
             ${row("Action", esc(h.cta))}
-            ${row("Phone", esc(h.mobile))}
+            ${row("Phone", `<b>${esc(PHONE_NAME[m.layout])}.</b> ${esc(PHONE_LAYOUTS[m.layout])}<ol>${m.order.map((o) => `<li>${esc(o)}</li>`).join("")}</ol><small>top to bottom at 375px</small>`)}
+            ${row("Phone type", `<span class="mono">${esc(m.headline.size)} · max ${m.headline.maxLines} line${m.headline.maxLines > 1 ? "s" : ""} · ${m.height === "100svh" ? "fills the screen (100svh)" : "content height"}</span>`)}
+            ${row("Phone image", esc(m.visual))}
+            ${row("Phone action", esc(m.cta))}
+            ${row("Drops", m.drop.length ? esc(m.drop.join("; ")) : "Nothing; it all fits.")}
+            ${row("Tablet", esc(m.tablet))}
+            ${row("Watch for", esc(m.watch))}
             ${row("Motion", esc(h.motion))}
             ${row("Access", esc(h.a11y))}
             ${row("Avoid when", esc(h.avoidWhen))}
@@ -139,6 +159,35 @@ ${SHELL_CSS}
 @media (max-width: 860px) { .hl-depths-head .mono, .hl-depths-head h2 { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .hl-dlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+.hl-phones { padding: 0 var(--gutter) clamp(72px, 10vw, 140px); }
+.hl-plist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-left: 1px solid var(--rule); }
+.hl-plist li { padding: 0 18px; border-right: 1px solid var(--rule); }
+.pf { position: relative; width: 92px; height: 164px; margin: 0 0 18px; border-radius: 16px; background: var(--paper-2); box-shadow: 0 0 0 4px var(--paper-3); overflow: hidden; }
+.pf > * { position: absolute; display: block; }
+.pf-w { left: 10%; font: 800 21px/1 Archivo; letter-spacing: -.03em; color: var(--accent); }
+.pf-fig { left: 33%; width: 34%; height: 36%; border-radius: 14px 14px 4px 4px; background: var(--ink); box-shadow: 0 0 0 2px var(--paper-2); }
+.pf-img { left: 0; right: 0; background: linear-gradient(150deg, #c07a4f, #5a3a2b); }
+.pf-l { left: 10%; height: 6px; border-radius: 3px; background: var(--ink); opacity: .7; }
+.pf-on { background: var(--paper); opacity: 1; }
+.pf-btn { left: 10%; right: 10%; bottom: 8%; height: 14px; border-radius: 7px; background: var(--accent); }
+.pf-onb { background: var(--paper); }
+.pf-card { top: 66%; width: 36%; height: 26%; border-radius: 6px; background: var(--paper); box-shadow: 0 6px 12px -8px rgba(21, 19, 15, .5); }
+.hl-plist h3 { font: 500 15px/1.25 var(--sans); margin: 0 0 6px; display: flex; justify-content: space-between; gap: 8px; }
+.hl-plist h3 span { color: var(--muted); font: 500 11px/1.4 var(--mono); }
+.hl-plist p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.hl-prules { margin-top: 40px; border-top: 1px solid var(--rule); }
+.hl-prules summary { cursor: pointer; list-style: none; padding: 16px 0; font-size: 15px; font-weight: 500; display: flex; gap: 12px; align-items: center; }
+.hl-prules summary::-webkit-details-marker { display: none; }
+.hl-prules summary::before { content: "+"; font: 400 18px/1 var(--mono); width: 14px; transition: transform .4s var(--ease); }
+.hl-prules[open] summary::before { transform: rotate(45deg); }
+.hl-prules summary:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
+.hl-prules ol { margin: 0; padding: 0 0 8px; list-style: none; counter-reset: r; columns: 2; column-gap: 48px; }
+.hl-prules li { break-inside: avoid; counter-increment: r; display: grid; grid-template-columns: 36px minmax(0, 1fr); padding: 12px 0; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--ink-2); }
+.hl-prules li::before { content: counter(r, decimal-leading-zero); font: 500 11px/1.9 var(--mono); color: var(--muted); }
+@media (max-width: 1100px) { .hl-plist { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 36px; } }
+@media (max-width: 860px) { .hl-prules ol { columns: 1; } }
+@media (max-width: 560px) { .hl-plist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 .hl-filter { position: sticky; top: 72px; z-index: 40; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 14px var(--gutter); background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(14px); border-block: 1px solid var(--rule); }
 .hl-fg { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .hl-fg > .mono { color: var(--muted); margin-right: 6px; }
@@ -163,6 +212,10 @@ ${SHELL_CSS}
 .hl-card[hidden] { display: none; }
 .hl-card:only-child, .hl-grid .hl-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: end; }
 .hl-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: var(--paper-2); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -44px rgba(21, 19, 15, .5); }
+.hl-pshot { display: none; position: relative; aspect-ratio: 375 / 667; max-width: 420px; overflow: hidden; border-radius: 22px; background: var(--paper-2); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -44px rgba(21, 19, 15, .5); }
+.hl-pshot .ph { position: absolute; left: 0; top: 0; }
+@media (max-width: 600px) { .hl-shot { display: none; } .hl-pshot { display: block; } }
+.hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
 .hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
@@ -204,11 +257,22 @@ ${SHELL_CSS}
 .hl-dhead { display: flex; justify-content: space-between; align-items: center; padding: 16px var(--gutter); border-bottom: 1px solid var(--night-rule); }
 .hl-dhead b { font: 400 26px/1 var(--serif); font-weight: 400; } .hl-dhead .mono { color: var(--night-muted); margin-left: 14px; }
 .hl-close { all: unset; cursor: pointer; padding: 10px 0 10px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
-.hl-dbody { display: grid; place-items: center; padding: 20px; min-height: 0; }
+.hl-dbody { display: flex; gap: 40px; align-items: center; justify-content: center; padding: 20px; min-height: 0; }
+.hl-dshot { flex: none; }
+.hl-dpw { position: relative; flex: none; display: flex; gap: 14px; align-items: flex-start; }
+.hl-dphone { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: 26px; background: #000; box-shadow: 0 0 0 7px #2b2926, 0 40px 80px -30px rgba(0, 0, 0, .8); }
+.hl-dphone::-webkit-scrollbar { display: none; }
+.hl-fold { position: relative; flex: none; width: 116px; padding: 7px 0 0 16px; border-top: 1px dashed var(--night-muted); color: var(--night-muted); font-size: 10px; line-height: 1.5; }
+.hl-dview { display: none; gap: 4px; }
+.hl-dview button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
+.hl-dview button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.hl-dialog[data-view="desk"] .hl-dpw, .hl-dialog[data-view="phone"] .hl-dshot { display: none; }
+@media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
 
 ${BASE_CSS}
+${PHONE_CSS}
 ${renders.join("\n")}
 </style>
 </head>
@@ -219,7 +283,7 @@ ${bar("heroes", "..")}
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Lab 01 · Hero Lab</span><span>${HEROES.length} recipes · ${HERO_FAMILIES.length} families · ${DEPTHS.length} depth orders</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[HEROES.length] ?? HEROES.length} ways</span><em>to open a page.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">Each hero is a recipe, not a picture: which layer sits in front, how big the type runs and where its baseline falls, what the image must leave free, and the small objects that surround the headline. TasteKit picks one for every brief; you can also ask for one by name.</p>
+    <p class="hl-side rv" style="--d:.15s">Each hero is a recipe, not a picture: which layer sits in front, how big the type runs and where its baseline falls, what the image must leave free, the small objects that surround the headline, and how it is rebuilt for a phone. TasteKit picks one for every brief; you can also ask for one by name.</p>
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-depth-title">
@@ -227,6 +291,14 @@ ${bar("heroes", "..")}
     <ul class="hl-dlist">
       ${DEPTHS.map((d, i) => `<li class="rv" style="--d:${(i * 0.06).toFixed(2)}s"><button type="button" data-depth-pick="${d}" aria-pressed="false"><div class="df" aria-hidden="true">${depthFig(d)}</div><h3>${DEPTH[d][0]}<span>${pad(HEROES.filter((h) => h.depth === d).length)}</span></h3><p>${DEPTH[d][1]}</p></button></li>`).join("\n      ")}
     </ul>
+  </section>
+
+  <section class="hl-phones" aria-labelledby="hl-phone-title">
+    <div class="hl-depths-head rv"><p class="mono">On a phone</p><h2 id="hl-phone-title">Rebuilt for 375px, <em>not shrunk to fit.</em></h2></div>
+    <ul class="hl-plist">
+      ${LAYOUTS.map((l, i) => `<li class="rv" style="--d:${(i * 0.06).toFixed(2)}s"><div class="pf" aria-hidden="true">${phoneFig(l)}</div><h3>${PHONE_NAME[l]}<span>${pad(HEROES.filter((h) => h.mobile.layout === l).length)}</span></h3><p>${esc(PHONE_LAYOUTS[l])}</p></li>`).join("\n      ")}
+    </ul>
+    <details class="hl-prules rv"><summary>${HERO_PHONE_RULES.length} rules every hero keeps on a phone</summary><ol>${HERO_PHONE_RULES.map((r) => `<li>${esc(r)}</li>`).join("")}</ol></details>
   </section>
 
   <div class="hl-filter" role="group" aria-label="Filter recipes">
@@ -256,8 +328,8 @@ node engine/cli.js heroes dental</code></div>
 </main>
 
 <dialog class="hl-dialog" id="hl-dialog" aria-labelledby="hl-dname">
-  <div class="hl-dhead"><span><b id="hl-dname"></b><span class="mono" id="hl-did"></span></span><button class="hl-close" type="button" data-close>Close <span aria-hidden="true">✕</span></button></div>
-  <div class="hl-dbody"><div class="hl-dshot" id="hl-dshot"></div></div>
+  <div class="hl-dhead"><span><b id="hl-dname"></b><span class="mono" id="hl-did"></span></span><span class="hl-dview" role="group" aria-label="Show"><button type="button" data-view="desk" aria-pressed="false">Desktop</button><button type="button" data-view="phone" aria-pressed="true">Phone</button></span><button class="hl-close" type="button" data-close>Close <span aria-hidden="true">✕</span></button></div>
+  <div class="hl-dbody"><div class="hl-dshot" id="hl-dshot"></div><div class="hl-dpw"><div class="hl-dphone" id="hl-dphone" tabindex="0" aria-label="Phone view, scrolls"></div><span class="hl-fold mono" id="hl-fold">375 × 667<br>end of the first screen</span></div></div>
 </dialog>
 
 ${foot("..")}
@@ -269,6 +341,11 @@ ${SHELL_JS}
   const shots = document.querySelectorAll('[data-shot]');
   const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
   shots.forEach((b) => { fit(b); ro.observe(b); });
+  // Phone renders (shown in the cards on narrow screens) are 375px wide; zoom keeps their layout honest.
+  const fitP = (box) => { const s = box.querySelector('.ph'); if (s && box.clientWidth) { s.style.zoom = box.clientWidth / 375; s.style.minHeight = '667px'; } };
+  const pshots = document.querySelectorAll('[data-pshot]');
+  const rp = new ResizeObserver((es) => es.forEach((e) => fitP(e.target)));
+  pshots.forEach((b) => { fitP(b); rp.observe(b); });
 
   // Filters.
   const state = { depth: '', assets: '', niche: '' };
@@ -284,7 +361,7 @@ ${SHELL_JS}
     count.textContent = shown;
     document.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', String(state[b.dataset.f] === b.dataset.v)));
     document.querySelectorAll('[data-depth-pick]').forEach((b) => b.setAttribute('aria-pressed', String(state.depth === b.dataset.depthPick)));
-    shots.forEach(fit);
+    shots.forEach(fit); pshots.forEach(fitP);
   };
   document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { state[b.dataset.f] = b.dataset.v; apply(); }));
   document.getElementById('hl-niche').addEventListener('change', (e) => { state.niche = e.target.value; apply(); });
@@ -299,20 +376,35 @@ ${SHELL_JS}
   }));
 
   // Large view.
-  const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot');
-  const size = () => { const k = Math.min((innerWidth - 40) / 1440, (innerHeight - 110) / 900); dshot.style.width = 1440 * k + 'px'; dshot.style.height = 900 * k + 'px'; const s = dshot.querySelector('.stage'); if (s) s.style.transform = 'scale(' + k + ')'; };
+  const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
+  let pick = 'phone';
+  const size = () => {
+    const narrow = innerWidth < 900, view = narrow ? pick : 'both', H = innerHeight - 110;
+    dlg.dataset.view = view;
+    const pk = view === 'phone' ? Math.min(1, H / 760, (innerWidth - 40) / 375) : Math.min(1, H / 760);
+    const room = innerWidth - 40 - (view === 'both' ? 375 * pk + 40 + 130 : 0);
+    const k = Math.min(room / 1440, H / 900);
+    dshot.style.width = 1440 * k + 'px'; dshot.style.height = 900 * k + 'px';
+    const s = dshot.querySelector('.stage'); if (s) s.style.transform = 'scale(' + k + ')';
+    dphone.style.width = 375 * pk + 'px'; dphone.style.height = 760 * pk + 'px';
+    const p = dphone.querySelector('.ph'); if (p) { p.style.zoom = pk; p.style.minHeight = '760px'; }
+    fold.style.top = 667 * pk + 'px';
+    document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === pick)));
+  };
+  document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { pick = b.dataset.view; size(); }));
   let opener = null;
   document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => {
     const c = document.getElementById(b.dataset.open);
     opener = b;
     dshot.innerHTML = c.querySelector('[data-shot]').innerHTML;
+    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0;
     document.getElementById('hl-dname').textContent = c.querySelector('.hl-name').textContent;
     document.getElementById('hl-did').textContent = b.dataset.open;
     dlg.showModal(); size();
   }));
   addEventListener('resize', () => dlg.open && size());
   dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]') || e.target.classList.contains('hl-dbody')) dlg.close(); });
-  dlg.addEventListener('close', () => { dshot.innerHTML = ''; opener && opener.focus(); });
+  dlg.addEventListener('close', () => { dshot.innerHTML = ''; dphone.innerHTML = ''; opener && opener.focus(); });
 })();
 </script>
 </body>
