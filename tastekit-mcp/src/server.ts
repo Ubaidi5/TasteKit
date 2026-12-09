@@ -288,7 +288,7 @@ export function createServer(): McpServer {
     {
       title: "Get motion recipes",
       description:
-        "Get copy-paste animation recipes (vanilla CSS/JS, reduced-motion safe), including the signature scroll moments (horizontal-rail, pinned-image-sequence, zoom-through-hero, stacked-sticky-sections). Call with no ids to list all, or with ids for the code.",
+        "Get copy-paste animation recipes (vanilla CSS/JS, reduced-motion safe), including the signature moments (layered-rise, pinned-image-sequence, counter-columns, scrubbed-statement, hover-preview-index, zoom-through-hero, stacked-sticky-sections, horizontal-rail). Call with no ids to list all, or with ids for the code.",
       inputSchema: { ids: z.array(z.string()).optional().describe("Recipe ids, e.g. ['line-reveal-headline','marquee']") },
     },
     async ({ ids }) => {

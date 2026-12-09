@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasteKit · Moments Lab</title>
+<meta name="description" content="Every TasteKit signature scroll moment on one page, using the exact recipe code.">
+<style>
+:root { --bg: #f4f1ea; --surface: #e9e3d6; --text: #1d1b17; --muted: #6b655a; --border: #d3ccbd; --accent: #d9542b; --primary-200: #c9d6cf;
+  --neutral-50: #f7f5f0; --neutral-950: #141310; --ease: cubic-bezier(.22, 1, .36, 1); --radius-image: 4px; color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 ui-sans-serif, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { line-height: 1.05; letter-spacing: -.02em; margin: 0 0 .5em; font-weight: 600; }
+img { max-width: 100%; }
+a { color: inherit; }
+.lab { font: 12px/1.4 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 1rem; }
+.top { padding: 14vh 6vw 8vh; max-width: 70rem; }
+.top h1 { font-size: clamp(2.6rem, 8vw, 7rem); }
+.toc { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; list-style: none; }
+.lab-head { padding: 16vh 6vw 6vh; max-width: 52rem; border-top: 1px solid var(--border); }
+.lab-head h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+.spacer { height: 40vh; }
+footer { padding: 10vh 6vw; color: var(--muted); border-top: 1px solid var(--border); }
+/* ---- horizontal-rail ---- */
+.rail { --rail-gap: clamp(16px, 2vw, 32px); position: relative; }
+.rail-pin { padding-block: clamp(48px, 8vh, 96px); }
+.rail-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0 6vw 2rem; }
+.rail-count { font-variant-numeric: tabular-nums; color: var(--muted); }
+.rail-track { display: flex; gap: var(--rail-gap); margin: 0; padding: 0 6vw; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 6vw; /* snap to the gutter, not the screen edge */ overscroll-behavior-x: contain; scrollbar-width: none; }
+.rail-track::-webkit-scrollbar { display: none; }
+.rail-item { flex: 0 0 min(78vw, 420px); scroll-snap-align: start; }
+/* Pinned mode: JS adds .is-pinned (desktop + motion allowed) and sets the section height. */
+.rail.is-pinned .rail-pin { box-sizing: border-box; position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.rail.is-pinned .rail-track { overflow: visible; scroll-snap-type: none; width: max-content; will-change: transform; }
+/* ---- pinned-image-sequence ---- */
+.seq { position: relative; }
+.seq-frame { margin: 0 0 4vh; }
+.seq-frame img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.seq-frame figcaption { padding: 12px 6vw 0; }
+.seq-n { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: .5em; }
+.seq-count, .seq-bar { display: none; }
+/* Pinned mode: JS adds .is-pinned (motion allowed), sets the section height and, per frame, --in (0→1 wiped in) and --out (0→1 covered by the next). */
+.seq.is-pinned .seq-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--neutral-950); }
+.seq.is-pinned .seq-frame { --in: 0; --out: 0; position: absolute; inset: 0; margin: 0; overflow: hidden;
+  clip-path: inset(calc((1 - var(--in)) * 100%) 0 0 0); transform: translateY(calc(var(--out) * -6vh)); }
+.seq.is-pinned .seq-frame:first-of-type { --in: 1; }
+.seq.is-pinned .seq-frame img { height: 100%; aspect-ratio: auto; transform: scale(calc(1.14 - .14 * var(--in))); }
+.seq.is-pinned .seq-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, color-mix(in oklch, var(--neutral-950) 62%, transparent), transparent 45%);
+  box-shadow: inset 0 0 0 100vmax color-mix(in oklch, var(--neutral-950) calc(var(--out) * 45%), transparent); }
+.seq.is-pinned .seq-frame figcaption { position: absolute; left: 6vw; right: 30vw; bottom: 7vh; z-index: 1; padding: 0; color: var(--neutral-50);
+  opacity: calc((var(--in) - .55) * 3 - var(--out) * 4); transform: translateY(calc((1 - var(--in)) * 3vh)); }
+.seq.is-pinned .seq-n { color: inherit; opacity: .7; }
+.seq.is-pinned .seq-count { display: block; position: absolute; right: 6vw; bottom: 7vh; z-index: 2; margin: 0; color: var(--neutral-50); font-variant-numeric: tabular-nums; }
+.seq.is-pinned .seq-bar { display: block; position: absolute; left: 6vw; right: 6vw; bottom: 4vh; z-index: 2; height: 1px; background: color-mix(in oklch, var(--neutral-50) 25%, transparent); }
+.seq.is-pinned .seq-bar span { display: block; height: 100%; background: var(--neutral-50); transform-origin: left; transform: scaleX(var(--seq-done, 0)); }
+/* ---- zoom-through-hero ---- */
+.zoom { --p: 0; --zoom-inset-y: 16%; --zoom-inset-x: 20%; height: 200vh; height: 200svh; }
+.zoom-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; }
+.zoom-copy { grid-area: 1 / 1; z-index: 0; padding: clamp(24px, 6vh, 64px) 6vw 0; opacity: calc(1 - var(--p) * 1.6); transform: translateY(calc(var(--p) * -4vh)); }
+.zoom-copy h1 { margin: 0; }
+.zoom-frame { grid-area: 1 / 1; z-index: 1; overflow: hidden;
+  clip-path: inset(calc(var(--zoom-inset-y) * (1 - var(--p)) + 14vh * (1 - var(--p))) calc(var(--zoom-inset-x) * (1 - var(--p))) calc(var(--zoom-inset-y) * (1 - var(--p)) * .4) round calc(12px * (1 - var(--p)))); }
+.zoom-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(calc(1.15 - .15 * var(--p))); }
+@media (max-width: 700px) { .zoom { --zoom-inset-x: 6%; --zoom-inset-y: 10%; } }
+@media (prefers-reduced-motion: reduce) {
+  .zoom { height: auto; }
+  .zoom-stage { position: static; height: auto; display: block; }
+  .zoom-copy { opacity: 1; transform: none; padding-bottom: 4vh; }
+  .zoom-frame { clip-path: none; height: 70vh; }
+  .zoom-frame img { transform: none; }
+}
+/* ---- stacked-sticky-sections ---- */
+.stack-panel { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: grid; align-items: center;
+  background: var(--bg); border-top: 1px solid var(--border);
+  box-shadow: 0 -24px 48px -28px color-mix(in oklch, var(--neutral-950) 30%, transparent); }
+.stack-panel:nth-child(even) { background: var(--surface); }
+.stack-inner { padding: clamp(32px, 8vh, 96px) 6vw; }
+.stack-panel.is-tall { position: relative; }
+@media (prefers-reduced-motion: reduce) { .stack-panel { position: relative; box-shadow: none; } }
+/* ---- layered-rise ---- */
+.rise { --p: 1; --rise-dist: 45vh; --rise-a: var(--primary-200, var(--surface)); --rise-b: var(--accent);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center;
+  padding: clamp(64px, 14vh, 160px) 6vw; overflow: clip; }
+.rise--flip .rise-copy { order: 2; }
+.rise-stage { position: relative; aspect-ratio: 4 / 5; max-height: 80vh; justify-self: center; width: min(100%, 560px); }
+.rise-block { position: absolute; border-radius: var(--radius-image, 0); will-change: transform; }
+.rise-block--a { inset: 14% 22% -9% -9%; background: var(--rise-a); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .45), 0); }
+.rise-block--b { inset: -7% -7% 42% 46%; background: var(--rise-b); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .75), 0); }
+.rise-media { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: var(--radius-image, 0);
+  transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist)), 0); clip-path: inset(calc((1 - var(--p)) * 35%) 0 0 0 round var(--radius-image, 0)); }
+.rise-media img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(calc(1.25 - .25 * var(--p))); }
+@media (max-width: 800px) {
+  .rise { grid-template-columns: 1fr; --rise-dist: 22vh; }
+  .rise--flip .rise-copy { order: 0; }
+  .rise-stage { width: 82%; }
+}
+/* ---- counter-columns ---- */
+.drift { --p: .5; --drift: 14vh; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px);
+  padding: calc(var(--drift) + 4vh) 6vw; overflow: clip; align-items: start; }
+.drift-col { display: grid; gap: inherit; will-change: transform; transform: translate3d(0, calc((var(--p) - .5) * var(--drift) * 2), 0); }
+.drift-col--up { margin-top: calc(var(--drift) * -.6); transform: translate3d(0, calc((var(--p) - .5) * var(--drift) * -3), 0); }
+.drift figure { margin: 0; overflow: hidden; border-radius: var(--radius-image, 0); }
+.drift img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) {
+  .drift { grid-template-columns: repeat(2, minmax(0, 1fr)); --drift: 7vh; }
+  .drift-col:nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .drift-col, .drift-col--up { transform: none; margin-top: 0; } }
+/* ---- scrubbed-statement ---- */
+.scrub { --p: 1; --scrub-dim: .16; height: 240vh; height: 240svh; position: relative; }
+.scrub-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-content: center; gap: 2rem; padding: 0 6vw; }
+.scrub-label { margin: 0; color: var(--muted); }
+.scrub-text { margin: 0; max-width: 22ch; font-size: clamp(2rem, 5.4vw, 5.5rem); line-height: 1.05; }
+.scrub-text .w { opacity: clamp(var(--scrub-dim), calc(var(--p) * var(--n) - var(--i)), 1); }
+@media (prefers-reduced-motion: reduce) {
+  .scrub { height: auto; }
+  .scrub-stage { position: static; height: auto; padding-block: 16vh; }
+  .scrub-text .w { opacity: 1; }
+}
+/* ---- hover-preview-index ---- */
+.index { --float-w: 22vw; position: relative; padding: clamp(64px, 12vh, 140px) 6vw; }
+.index-list { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--border); }
+.index-row a { display: grid; grid-template-columns: 3.5rem 1fr auto 64px; gap: 1rem; align-items: center; padding: clamp(14px, 2.4vh, 28px) 0;
+  border-bottom: 1px solid var(--border); color: inherit; text-decoration: none; transition: opacity .4s var(--ease, cubic-bezier(.22, 1, .36, 1)); }
+.index-n, .index-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-name { font-size: clamp(1.6rem, 4vw, 3.6rem); line-height: 1.05; }
+.index-thumb { width: 64px; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-image, 0); }
+.index-float { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .index-row a { grid-template-columns: 3.5rem 1fr auto; }
+  .index-thumb { display: none; }
+  .index-list:hover .index-row a { opacity: .32; }
+  .index-list:hover .index-row a:hover, .index-row a:focus-visible { opacity: 1; }
+  .index-float { display: block; position: fixed; left: 0; top: 0; z-index: 5; margin: 0; width: var(--float-w); aspect-ratio: 4 / 5; pointer-events: none;
+    overflow: hidden; border-radius: var(--radius-image, 0); clip-path: inset(100% 0 0 0); transition: clip-path .55s var(--ease, cubic-bezier(.22, 1, .36, 1)); }
+  .index-float.is-on { clip-path: inset(0 0 0 0); }
+  .index-float img { width: 100%; height: 100%; object-fit: cover; display: block; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="top">
+  <p class="lab">TasteKit · generated from src/data/moments.ts</p>
+  <h1>Moments Lab</h1>
+  <p>Every signature moment TasteKit can give a page, running the exact recipe code it hands to the AI. Scroll slowly, then fast, then back up. Try a phone width and reduced motion too.</p>
+  <ul class="toc"><li><a href="#horizontal-rail">Horizontal rail</a></li><li><a href="#pinned-image-sequence">Pinned photo stack</a></li><li><a href="#zoom-through-hero">Zoom-through hero</a></li><li><a href="#stacked-sticky-sections">Stacked sticky sections</a></li><li><a href="#layered-rise">Layered rise</a></li><li><a href="#counter-columns">Counter-scrolling columns</a></li><li><a href="#scrubbed-statement">Scrubbed statement</a></li><li><a href="#hover-preview-index">Index with floating preview</a></li></ul>
+</section>
+<header class="lab-head" id="horizontal-rail"><p class="lab">Pins the screen · from expressive</p><h2>Horizontal rail</h2><p>The section pins to the screen and its row of items scrolls sideways as the visitor keeps scrolling down, with a live counter. One vertical pixel moves the row one pixel, so it never feels hijacked.</p></header>
+<section class="rail" aria-labelledby="rail-title">
+  <div class="rail-pin">
+    <header class="rail-head"><h2 id="rail-title">The menu</h2><p class="rail-count" aria-hidden="true"><span class="rail-now">01</span> / 06</p></header>
+    <ul class="rail-track"><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(20%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(60%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(200%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(20%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2001%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 1</strong> · Rs 450</p></li><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(50%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(90%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(230%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(50%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2002%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 2</strong> · Rs 570</p></li><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(80%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(120%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(260%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(80%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2003%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 3</strong> · Rs 690</p></li><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(110%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(150%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(290%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(110%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2004%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 4</strong> · Rs 810</p></li><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(140%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(180%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(320%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(140%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2005%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 5</strong> · Rs 930</p></li><li class="rail-item"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'600'%20viewBox%3D'0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(170%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(210%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'210'%20r%3D'176'%20fill%3D'hsl(350%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'372'%20width%3D'400'%20height%3D'180'%20fill%3D'hsl(170%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'72'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Edish%2006%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" style="width:100%;display:block"><p><strong>Dish 6</strong> · Rs 1050</p></li></ul>
+  </div>
+</section>
+<div class="spacer"></div>
+<header class="lab-head" id="pinned-image-sequence"><p class="lab">Pins the screen · from expressive</p><h2>Pinned photo stack</h2><p>Full-screen photos held in place while the visitor scrolls. Each new photo wipes up from the bottom over the previous one, which sinks back slightly, so the page is always visibly moving: no dead scroll, no sudden swaps. A caption, a counter and a thin progress line keep the visitor oriented. It feels like turning the pages of a photo book.</p></header>
+<section class="seq" aria-label="Photo stack" style="--seq-pace: 1">
+  <div class="seq-stage">
+    <figure class="seq-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%20viewBox%3D'0%200%20600%20400'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(200%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(240%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'140'%20r%3D'132'%20fill%3D'hsl(20%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'248'%20width%3D'300'%20height%3D'120'%20fill%3D'hsl(200%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'48'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3Ephoto%2001%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder photo 1"><figcaption><span class="seq-n">01</span>Hunza — apricot trees above the river at 6 am.</figcaption></figure>
+    <figure class="seq-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%20viewBox%3D'0%200%20600%20400'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(30%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(70%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'140'%20r%3D'132'%20fill%3D'hsl(210%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'248'%20width%3D'300'%20height%3D'120'%20fill%3D'hsl(30%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'48'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3Ephoto%2002%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder photo 2"><figcaption><span class="seq-n">02</span>Hunza — apricot trees above the river at 7 am.</figcaption></figure>
+    <figure class="seq-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%20viewBox%3D'0%200%20600%20400'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(260%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(300%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'140'%20r%3D'132'%20fill%3D'hsl(80%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'248'%20width%3D'300'%20height%3D'120'%20fill%3D'hsl(260%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'48'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3Ephoto%2003%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder photo 3"><figcaption><span class="seq-n">03</span>Hunza — apricot trees above the river at 8 am.</figcaption></figure>
+    <figure class="seq-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%20viewBox%3D'0%200%20600%20400'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(120%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(160%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'140'%20r%3D'132'%20fill%3D'hsl(300%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'248'%20width%3D'300'%20height%3D'120'%20fill%3D'hsl(120%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'48'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3Ephoto%2004%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder photo 4"><figcaption><span class="seq-n">04</span>Hunza — apricot trees above the river at 9 am.</figcaption></figure>
+    <figure class="seq-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'400'%20viewBox%3D'0%200%20600%20400'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(340%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(20%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'140'%20r%3D'132'%20fill%3D'hsl(160%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'248'%20width%3D'300'%20height%3D'120'%20fill%3D'hsl(340%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'48'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3Ephoto%2005%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder photo 5"><figcaption><span class="seq-n">05</span>Hunza — apricot trees above the river at 10 am.</figcaption></figure>
+    <p class="seq-count" aria-hidden="true"><span class="seq-now">01</span> / 05</p>
+    <div class="seq-bar" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+<div class="spacer"></div>
+<header class="lab-head" id="zoom-through-hero"><p class="lab">Pins the screen · from expressive</p><h2>Zoom-through hero</h2><p>The hero image starts as a framed picture under the headline and grows to full-bleed as the visitor scrolls, while the headline steps back. A strong first moment for places, spaces and objects.</p></header>
+<section class="zoom" aria-labelledby="zoom-title">
+  <div class="zoom-stage">
+    <div class="zoom-copy"><h1 id="zoom-title" style="font-size:clamp(2.5rem,7vw,6rem);max-width:14ch">Zoom-through hero</h1></div>
+    <div class="zoom-frame"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'3200'%20height%3D'1800'%20viewBox%3D'0%200%203200%201800'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(190%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(230%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'2240'%20cy%3D'630'%20r%3D'704'%20fill%3D'hsl(10%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'256'%20y%3D'1116'%20width%3D'1600'%20height%3D'540'%20fill%3D'hsl(190%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'256'%20y%3D'216'%20font-family%3D'monospace'%20font-size%3D'160'%20fill%3D'white'%20opacity%3D'.8'%3Ehero%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder hero"></div>
+  </div>
+</section>
+<div class="spacer"></div>
+<header class="lab-head" id="stacked-sticky-sections"><p class="lab">No pinning · from expressive</p><h2>Stacked sticky sections</h2><p>Each step or feature is a full-screen panel that slides up over the previous one like a deck of cards. Pure CSS (position: sticky), so it is light and never fights the scroll.</p></header>
+<div class="stack">
+  <section class="stack-panel" aria-labelledby="s0"><div class="stack-inner"><p class="lab">01</p><h2 id="s0" style="font-size:clamp(2rem,6vw,5rem)">Brief</h2><p>Each panel slides over the last one like a card.</p></div></section>
+  <section class="stack-panel" aria-labelledby="s1"><div class="stack-inner"><p class="lab">02</p><h2 id="s1" style="font-size:clamp(2rem,6vw,5rem)">Sketch</h2><p>Each panel slides over the last one like a card.</p></div></section>
+  <section class="stack-panel" aria-labelledby="s2"><div class="stack-inner"><p class="lab">03</p><h2 id="s2" style="font-size:clamp(2rem,6vw,5rem)">Build</h2><p>Each panel slides over the last one like a card.</p></div></section>
+  <section class="stack-panel" aria-labelledby="s3"><div class="stack-inner"><p class="lab">04</p><h2 id="s3" style="font-size:clamp(2rem,6vw,5rem)">Ship</h2><p>Each panel slides over the last one like a card.</p></div></section>
+</div>
+<div class="spacer"></div>
+<header class="lab-head" id="layered-rise"><p class="lab">No pinning · from expressive</p><h2>Layered rise</h2><p>A large image rises from below the fold into place while two offset colour blocks behind it rise at different speeds and settle a beat earlier, so the picture lands on a stack of shapes with real depth. Scrubbed to the scroll (it plays backwards if you scroll up), no pinning. The portfolio-site effect people remember.</p></header>
+<section class="rise" aria-labelledby="rise-title">
+  <div class="rise-copy"><p class="lab">Case study · 2026</p><h2 id="rise-title" style="font-size:clamp(2rem,5vw,4.5rem)">Layered rise</h2><p>The photo rises from below and lands on two colour blocks that arrive a beat earlier. Scroll back up and it plays in reverse.</p></div>
+  <div class="rise-stage"><span class="rise-block rise-block--a" aria-hidden="true"></span><span class="rise-block rise-block--b" aria-hidden="true"></span><figure class="rise-media"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(15%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(55%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(195%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(15%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Eproject%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder project photo"></figure></div>
+</section>
+<section class="rise rise--flip" aria-labelledby="rise-title-2">
+  <div class="rise-copy"><p class="lab">Flipped</p><h2 id="rise-title-2" style="font-size:clamp(2rem,5vw,4.5rem)">Second rise, mirrored</h2><p>Use <code>.rise--flip</code> when two sit on one page.</p></div>
+  <div class="rise-stage"><span class="rise-block rise-block--a" aria-hidden="true"></span><span class="rise-block rise-block--b" aria-hidden="true"></span><figure class="rise-media"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(280%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(320%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(100%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(280%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3Eproject%202%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Placeholder project photo"></figure></div>
+</section>
+<div class="spacer"></div>
+<header class="lab-head" id="counter-columns"><p class="lab">No pinning · from expressive</p><h2>Counter-scrolling columns</h2><p>A three-column image wall where the middle column drifts up while the outer ones drift down as the visitor scrolls past, so the grid feels alive and slightly tilted in time. No pinning; the page scrolls normally.</p></header>
+<section class="drift" aria-label="Counter-scrolling gallery">
+  <div class="drift-col"><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(10%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(50%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(190%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(10%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'200'%20viewBox%3D'0%200%20200%20200'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(60%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(100%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'140'%20cy%3D'70'%20r%3D'44'%20fill%3D'hsl(240%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'16'%20y%3D'124'%20width%3D'100'%20height%3D'60'%20fill%3D'hsl(60%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'16'%20y%3D'24'%20font-family%3D'monospace'%20font-size%3D'10'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'800'%20viewBox%3D'0%200%20600%20800'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(110%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(150%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'280'%20r%3D'132'%20fill%3D'hsl(290%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'496'%20width%3D'300'%20height%3D'240'%20fill%3D'hsl(110%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'96'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(160%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(200%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(340%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(160%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure></div>
+  <div class="drift-col drift-col--up"><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'200'%20viewBox%3D'0%200%20200%20200'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(210%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(250%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'140'%20cy%3D'70'%20r%3D'44'%20fill%3D'hsl(30%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'16'%20y%3D'124'%20width%3D'100'%20height%3D'60'%20fill%3D'hsl(210%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'16'%20y%3D'24'%20font-family%3D'monospace'%20font-size%3D'10'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'800'%20viewBox%3D'0%200%20600%20800'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(260%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(300%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'280'%20r%3D'132'%20fill%3D'hsl(80%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'496'%20width%3D'300'%20height%3D'240'%20fill%3D'hsl(260%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'96'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(310%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(350%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(130%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(310%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'200'%20viewBox%3D'0%200%20200%20200'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(350%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(30%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'140'%20cy%3D'70'%20r%3D'44'%20fill%3D'hsl(170%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'16'%20y%3D'124'%20width%3D'100'%20height%3D'60'%20fill%3D'hsl(350%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'16'%20y%3D'24'%20font-family%3D'monospace'%20font-size%3D'10'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure></div>
+  <div class="drift-col"><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'800'%20viewBox%3D'0%200%20600%20800'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(90%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(130%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'280'%20r%3D'132'%20fill%3D'hsl(270%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'496'%20width%3D'300'%20height%3D'240'%20fill%3D'hsl(90%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'96'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(140%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(180%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(320%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(140%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'200'%20viewBox%3D'0%200%20200%20200'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(240%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(280%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'140'%20cy%3D'70'%20r%3D'44'%20fill%3D'hsl(60%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'16'%20y%3D'124'%20width%3D'100'%20height%3D'60'%20fill%3D'hsl(240%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'16'%20y%3D'24'%20font-family%3D'monospace'%20font-size%3D'10'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure><figure><img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'800'%20viewBox%3D'0%200%20600%20800'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(300%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(340%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'420'%20cy%3D'280'%20r%3D'132'%20fill%3D'hsl(120%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'48'%20y%3D'496'%20width%3D'300'%20height%3D'240'%20fill%3D'hsl(300%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'48'%20y%3D'96'%20font-family%3D'monospace'%20font-size%3D'30'%20fill%3D'white'%20opacity%3D'.8'%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></figure></div>
+</section>
+<div class="spacer"></div>
+<header class="lab-head" id="scrubbed-statement"><p class="lab">Pins the screen · from expressive</p><h2>Scrubbed statement</h2><p>One big statement sentence holds on screen while its words light up one by one as the visitor scrolls, like reading along. It turns the brand's point of view into the moment of the page. Words never move, only their opacity changes, so it stays readable.</p></header>
+<section class="scrub" aria-labelledby="scrub-label">
+  <div class="scrub-stage"><p class="scrub-label" id="scrub-label">What we believe</p>
+  <p class="scrub-text">We design small, slow websites for people who make things by hand, and we only take four projects a year so each one gets our full attention.</p></div>
+</section>
+<div class="spacer"></div>
+<header class="lab-head" id="hover-preview-index"><p class="lab">No pinning · from subtle</p><h2>Index with floating preview</h2><p>A big typographic list (projects, dishes, rooms, services). Hovering a row floats its image next to the pointer with a soft follow and a clip reveal, and the other rows dim. On touch screens each row shows a small inline thumbnail instead.</p></header>
+<section class="index" aria-labelledby="index-title">
+  <h2 id="index-title" style="font-size:clamp(2rem,5vw,4rem)">Selected work</h2>
+  <ol class="index-list">
+    <li class="index-row"><a href="#index-title"><span class="index-n">01</span><span class="index-name">Kaarvan</span><span class="index-meta">Identity · 2021</span><img class="index-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(30%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(70%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(210%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(30%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3EKaarvan%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></a></li>
+    <li class="index-row"><a href="#index-title"><span class="index-n">02</span><span class="index-name">Dera 71</span><span class="index-meta">Identity · 2022</span><img class="index-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(90%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(130%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(270%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(90%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3EDera%2071%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></a></li>
+    <li class="index-row"><a href="#index-title"><span class="index-n">03</span><span class="index-name">Muskaan</span><span class="index-meta">Identity · 2023</span><img class="index-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(150%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(190%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(330%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(150%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3EMuskaan%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></a></li>
+    <li class="index-row"><a href="#index-title"><span class="index-n">04</span><span class="index-name">Jugaad Lab</span><span class="index-meta">Identity · 2024</span><img class="index-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(210%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(250%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(30%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(210%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3EJugaad%20Lab%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></a></li>
+    <li class="index-row"><a href="#index-title"><span class="index-n">05</span><span class="index-name">Safar</span><span class="index-meta">Identity · 2025</span><img class="index-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'800'%20height%3D'1000'%20viewBox%3D'0%200%20800%201000'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'hsl(270%2045%25%2062%25)'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'hsl(310%2040%25%2024%25)'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'350'%20r%3D'176'%20fill%3D'hsl(90%2060%25%2080%25%20%2F%20.35)'%2F%3E%3Crect%20x%3D'64'%20y%3D'620'%20width%3D'400'%20height%3D'300'%20fill%3D'hsl(270%2030%25%2012%25%20%2F%20.35)'%2F%3E%3Ctext%20x%3D'64'%20y%3D'120'%20font-family%3D'monospace'%20font-size%3D'40'%20fill%3D'white'%20opacity%3D'.8'%3ESafar%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></a></li>
+  </ol>
+  <figure class="index-float" aria-hidden="true"><img alt=""></figure>
+</section>
+<div class="spacer"></div>
+</main>
+<footer>Built by scripts/build-moments-lab.mjs. Regenerate after changing a moment.</footer>
+<script>
+/* horizontal-rail */
+(() => {
+  const rail = document.querySelector('.rail');
+  if (!rail) return;
+  const pin = rail.querySelector('.rail-pin'), track = rail.querySelector('.rail-track');
+  const now = rail.querySelector('.rail-now'), n = track.children.length;
+  const mq = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+  let dist = 0, ticking = false;
+  const update = () => {
+    ticking = false;
+    if (!rail.classList.contains('is-pinned')) return;
+    const p = dist ? Math.min(1, Math.max(0, -rail.getBoundingClientRect().top / dist)) : 0;
+    track.style.transform = 'translate3d(' + (-p * dist) + 'px,0,0)';
+    if (now) now.textContent = String(Math.round(p * (n - 1)) + 1).padStart(2, '0');
+  };
+  const measure = () => {
+    const pinned = rail.classList.contains('is-pinned');
+    dist = pinned ? Math.max(0, track.scrollWidth - pin.clientWidth) : 0;
+    rail.style.height = pinned ? 'calc(100svh + ' + dist + 'px)' : '';
+    update();
+  };
+  const set = () => {
+    rail.classList.toggle('is-pinned', mq.matches);
+    if (!mq.matches) track.style.transform = '';
+    measure();
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  mq.addEventListener('change', set);
+  // Keyboard: tabbing to an off-screen item scrolls the page to it.
+  track.addEventListener('focusin', (e) => {
+    const item = e.target.closest('.rail-item');
+    if (!item || !rail.classList.contains('is-pinned')) return;
+    const x = Math.min(dist, Math.max(0, item.offsetLeft - innerWidth * 0.06));
+    scrollTo({ top: rail.getBoundingClientRect().top + scrollY + x, behavior: 'instant' });
+  });
+  set();
+})();
+</script>
+<script>
+/* pinned-image-sequence */
+(() => {
+  const seq = document.querySelector('.seq');
+  if (!seq) return;
+  const frames = [...seq.querySelectorAll('.seq-frame')], now = seq.querySelector('.seq-now');
+  const mq = matchMedia('(prefers-reduced-motion: no-preference)');
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  let step = innerHeight, tail = 0, shown = -1, ticking = false;
+  const update = () => {
+    ticking = false;
+    if (!seq.classList.contains('is-pinned')) return;
+    const y = -seq.getBoundingClientRect().top;
+    // Frame k wipes in during the first 80% of its step; the last 20% is a short hold. Always tied to scroll, so it never feels stuck.
+    const ins = frames.map((f, k) => (k === 0 ? 1 : clamp((y - (k - 1) * step) / (step * 0.8))));
+    frames.forEach((f, k) => {
+      f.style.setProperty('--in', ins[k].toFixed(4));
+      f.style.setProperty('--out', (ins[k + 1] || 0).toFixed(4));
+    });
+    seq.style.setProperty('--seq-done', clamp(y / (step * (frames.length - 1) + tail)).toFixed(4));
+    const cur = ins.reduce((a, v, k) => (v > 0.5 ? k : a), 0);
+    if (cur !== shown && now) { shown = cur; now.textContent = String(cur + 1).padStart(2, '0'); }
+  };
+  const measure = () => {
+    step = (parseFloat(getComputedStyle(seq).getPropertyValue('--seq-pace')) || 1) * innerHeight;
+    tail = step * 0.4; // the last photo holds briefly before the page moves on
+    seq.style.height = seq.classList.contains('is-pinned') ? (innerHeight + step * (frames.length - 1) + tail) + 'px' : '';
+    update();
+  };
+  const set = () => {
+    seq.classList.toggle('is-pinned', mq.matches);
+    if (!mq.matches) frames.forEach((f) => { f.style.removeProperty('--in'); f.style.removeProperty('--out'); });
+    measure();
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', measure);
+  mq.addEventListener('change', set);
+  set();
+})();
+</script>
+<script>
+/* zoom-through-hero */
+(() => {
+  const z = document.querySelector('.zoom');
+  if (!z || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = z.getBoundingClientRect(), run = r.height - innerHeight;
+    z.style.setProperty('--p', run > 0 ? Math.min(1, Math.max(0, -r.top / run)).toFixed(4) : '1');
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>
+/* stacked-sticky-sections */
+(() => {
+  // Panels taller than the screen would hide their own bottom under the next panel: let them scroll normally.
+  const panels = document.querySelectorAll('.stack-panel');
+  const check = () => panels.forEach((p) => p.classList.toggle('is-tall', p.scrollHeight > innerHeight + 2));
+  addEventListener('resize', check);
+  addEventListener('load', check);
+  check();
+})();
+</script>
+<script>
+/* layered-rise */
+(() => {
+  const els = document.querySelectorAll('.rise');
+  if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ease = (t) => t * t * (3 - 2 * t); // smoothstep: the travel happens while the stage is on screen
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    els.forEach((el) => {
+      const r = el.querySelector('.rise-stage').getBoundingClientRect();
+      // 0 when the stage's top is at the bottom of the screen, 1 when it reaches 12% from the top.
+      const t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.88)));
+      el.style.setProperty('--p', ease(t).toFixed(4));
+    });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>
+/* counter-columns */
+(() => {
+  const els = document.querySelectorAll('.drift');
+  if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      // 0 when the section enters at the bottom, 1 when it leaves at the top.
+      el.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))).toFixed(4));
+    });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>
+/* scrubbed-statement */
+(() => {
+  const el = document.querySelector('.scrub');
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const text = el.querySelector('.scrub-text');
+  // Wrap each word (whitespace is kept, so wrapping and screen readers are unaffected).
+  const words = text.textContent.trim().split(/\s+/);
+  text.innerHTML = words.map((w, i) => '<span class="w" style="--i:' + i + '">' + w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]) + '</span>').join(' ');
+  text.style.setProperty('--n', words.length);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = el.getBoundingClientRect(), run = r.height - innerHeight;
+    // Finish lighting at 85% of the pinned run, so the full sentence holds for a moment.
+    el.style.setProperty('--p', run > 0 ? Math.min(1, Math.max(0, -r.top / (run * 0.85))).toFixed(4) : '1');
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>
+/* hover-preview-index */
+(() => {
+  const idx = document.querySelector('.index');
+  if (!idx || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const float = idx.querySelector('.index-float'), img = float.querySelector('img');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let x = 0, y = 0, fx = 0, fy = 0, raf = 0;
+  const loop = () => {
+    fx += (x - fx) * (still ? 1 : 0.14); fy += (y - fy) * (still ? 1 : 0.14);
+    float.style.transform = 'translate3d(' + fx + 'px,' + fy + 'px,0)';
+    raf = Math.abs(x - fx) + Math.abs(y - fy) > 0.5 ? requestAnimationFrame(loop) : 0;
+  };
+  const place = (e) => {
+    const w = float.offsetWidth, h = float.offsetHeight;
+    x = Math.min(innerWidth - w - 16, e.clientX + 24); y = Math.min(innerHeight - h - 16, Math.max(16, e.clientY - h / 2));
+    if (!raf) raf = requestAnimationFrame(loop);
+  };
+  idx.querySelectorAll('.index-row a').forEach((a) => {
+    const src = a.querySelector('.index-thumb')?.getAttribute('src');
+    a.addEventListener('pointerenter', (e) => { if (src) img.src = src; if (!float.classList.contains('is-on')) { fx = e.clientX + 24; fy = e.clientY; } float.classList.add('is-on'); place(e); });
+    a.addEventListener('pointermove', place);
+  });
+  idx.querySelector('.index-list').addEventListener('pointerleave', () => float.classList.remove('is-on'));
+})();
+</script>
+</body>
+</html>

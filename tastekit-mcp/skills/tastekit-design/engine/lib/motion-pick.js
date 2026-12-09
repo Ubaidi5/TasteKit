@@ -14,8 +14,9 @@ const RANK = { subtle: 1, expressive: 2, cinematic: 3 };
 /** GSAP patterns that pin a section; dropped when a signature moment already pins one. */
 const PINNING = new Set(["pinned-steps", "horizontal-scroll-section", "sticky-cards-stack"]);
 /**
- * Pick 0–2 signature moments. Optional by design: subtle/none briefs get none unless they ask
- * for one by name; expressive gets at most 1, cinematic at most 2. Each needs a free section slot.
+ * Pick the page's signature moments. Optional by design: subtle/none briefs get none unless they ask
+ * for one by name; expressive gets up to 2, cinematic up to 3. Each owns one free section, and at most
+ * ONE moment per page pins the screen (two pinned sections make the scroll feel hijacked).
  */
 export function pickMoments(opts) {
     if (opts.level === "none")
@@ -26,17 +27,21 @@ export function pickMoments(opts) {
     const slotFor = (m) => m.slots.find((s) => !taken.has(s) && opts.sections.some((x) => x.slot === s));
     const scored = MOMENTS.map((m) => {
         const asked = m.asks.test(opts.briefText);
-        const score = (asked ? 10 : 0) +
-            (opts.nicheId && m.bestFor.includes(opts.nicheId) ? 3 : 0) +
-            2 * m.personality.filter((p) => vibe.has(p)).length;
-        return { m, asked, score };
-    }).filter((x) => x.asked || (RANK[x.m.minLevel] <= lvl && x.score >= 4));
-    const max = lvl >= 3 ? 2 : lvl === 2 ? 1 : 0;
+        const nicheFit = !!opts.nicheId && m.bestFor.includes(opts.nicheId);
+        const vibeFit = m.personality.filter((p) => vibe.has(p)).length;
+        // Unasked moments need the niche AND the vibe to point at them, so one moment doesn't land on every site.
+        const score = (asked ? 10 : 0) + (nicheFit ? 3 : 0) + 2 * vibeFit;
+        return { m, asked, score, fits: nicheFit && vibeFit >= 1 };
+    }).filter((x) => x.asked || (RANK[x.m.minLevel] <= lvl && x.fits && x.score >= 5));
+    const max = lvl >= 3 ? 3 : lvl === 2 ? 2 : 0;
     const out = [];
-    // Asked-for moments first (always, up to 2), then seeded picks up to the level's budget.
+    const pinned = () => out.some((x) => x.moment.pins);
+    // Asked-for moments first (always, up to 2, still only one that pins), then seeded picks up to the level's budget.
     for (const x of scored.filter((y) => y.asked)) {
         if (out.length >= 2)
             break;
+        if (x.m.pins && pinned())
+            continue;
         // Asked for but no matching section on this page: add one for it.
         const slot = slotFor(x.m) ?? (x.m.slots[0] === "hero" ? undefined : `${x.m.slots[0]} (new section — add it)`);
         if (!slot)
@@ -46,7 +51,7 @@ export function pickMoments(opts) {
     }
     let pool = scored.filter((y) => !y.asked);
     while (out.length < max && pool.length) {
-        const pick = pickWeighted(pool.filter((y) => slotFor(y.m)).map((y) => ({ item: y, score: y.score })), opts.rand, 3, 2);
+        const pick = pickWeighted(pool.filter((y) => slotFor(y.m) && !(y.m.pins && pinned())).map((y) => ({ item: y, score: y.score })), opts.rand, 4, 2);
         if (!pick)
             break;
         const slot = slotFor(pick.m);
@@ -87,7 +92,9 @@ export function pickMotion(opts) {
     const avoidHits = (p) => Math.min(2, [...new Set(tokenize(p.avoidWhen.toLowerCase()).map((w) => w.replace(/s$/, "")))].filter((w) => w.length > 3 && vibeTags.has(w)).length);
     const global = /\b(?:global|worldwide|international|countries|abroad|cross-border|shipping|logistics|remittances?|airlines?|export)\b/i.test(opts.briefText ?? "");
     const outOfScope = (p) => /local business/i.test(p.avoidWhen) && !global;
-    const allowed = (p) => RANK[p.level] <= lvl && p.group !== "webgl" && (p.id !== "smooth-scroll-lenis" || opts.level === "cinematic");
+    // Sideways scrolling only when the user asks for it: as a default it landed on half the sites and felt hijacked.
+    const askedSideways = !!MOMENTS.find((m) => m.id === "horizontal-rail")?.asks.test(opts.askText ?? opts.briefText ?? "");
+    const allowed = (p) => RANK[p.level] <= lvl && p.group !== "webgl" && (p.id !== "smooth-scroll-lenis" || opts.level === "cinematic") && (p.id !== "horizontal-scroll-section" || askedSideways);
     const score = (p) => -3 * avoidHits(p) +
         groupFit(groups, p.personality) * 2 + overlap(p.personality, system.personality) + (opts.nicheId && p.bestFor.includes(opts.nicheId) ? 2 : 0) + overlap(p.personality, dirWords) * 0.5;
     // The system's patterns, minus niche-specific ones that don't fit this brand.

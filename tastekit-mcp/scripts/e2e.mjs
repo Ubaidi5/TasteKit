@@ -107,7 +107,7 @@ async function exercise(client, label) {
   assert.match(recs2, /Optional visual style\n- \*\*None\*\*/, "quiet brand gets None first");
 
   const moment = await call("get_motion_recipes", { ids: ["pinned-image-sequence"] });
-  assert.match(moment, /--scrolls-per-image/);
+  assert.match(moment, /--seq-pace/);
   const catalog = await call("get_motion_recipes");
   assert.match(catalog, /signature moments/);
   const recipes = await call("get_motion_recipes", { ids: ["marquee"] });

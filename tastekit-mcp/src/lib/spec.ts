@@ -295,6 +295,18 @@ export function motionCatalog(): string {
   ].join("\n\n");
 }
 
+/** A moment without its code (2nd+ moments of a page, to keep the spec under the MCP output limit). */
+export function momentSummary(m: Moment, where: { slot: string; patternName?: string; asked?: boolean }): string {
+  return [
+    `#### ${m.name} (\`${m.id}\`) → the **${where.slot}** section${where.patternName ? ` (built with the *${where.patternName}* pattern)` : ""}`,
+    where.asked ? "The user asked for this." : "",
+    m.what,
+    `Code: fetch \`${m.id}\` with \`get_motion_recipes\` (listed in the fetch line below).`,
+    `Mobile: ${m.mobile}`,
+    `Don't use for: ${m.avoidWhen}`,
+  ].filter(Boolean).join("\n");
+}
+
 /** A signature moment recipe, optionally bound to a section of this page. */
 export function momentBlock(m: Moment, where?: { slot: string; patternName?: string; asked?: boolean }): string {
   return [
@@ -370,7 +382,7 @@ ${m.system.seenOn.length ? `Seen on: ${m.system.seenOn.join(", ")}.` : ""}
 ${m.moments.length ? `### Signature moments (${m.moments.length}) — build these, they are what visitors remember
 Each one owns exactly the section named. Everything else on the page stays calm around it.
 
-${m.moments.map((x) => momentBlock(x.moment, { slot: x.slot, patternName: x.pattern?.name, asked: x.asked })).join("\n\n")}
+${m.moments.map((x, i) => (i === 0 ? momentBlock(x.moment, { slot: x.slot, patternName: x.pattern?.name, asked: x.asked }) : momentSummary(x.moment, { slot: x.slot, patternName: x.pattern?.name, asked: x.asked }))).join("\n\n")}
 
 ` : ""}Use exactly these patterns (${m.patterns.length}):
 ${m.patterns.map(patternSummary).join("\n")}
@@ -382,7 +394,7 @@ ${(() => {
 })()}
 ${m.webgl ? `\n### ${level === "cinematic" ? "WebGL signature — build it in the hero (or one full-bleed band)" : "Optional WebGL signature — use once, in the hero or one band"}\n${patternSummary(m.webgl)}${m.webgl.fallback ? `\n  Fallback: ${m.webgl.fallback}` : ""}${M.webglRules.length ? `\nWebGL rules:\n${M.webglRules.slice(0, 6).map((r) => `- ${r}`).join("\n")}` : ""}` : ""}
 
-${m.patterns.length || m.webgl ? fetchLine([...m.patterns.map((p) => p.id), ...(m.webgl ? [m.webgl.id] : [])]) + "\n" : ""}
+${m.patterns.length || m.webgl || m.moments.length > 1 ? fetchLine([...m.patterns.map((p) => p.id), ...(m.webgl ? [m.webgl.id] : []), ...m.moments.slice(1).map((x) => x.moment.id)]) + "\n" : ""}
 Motion never-do (habits that read as AI-generated):
 ${M.aiSlop.slice(0, 8).map((x) => `- ${x}`).join("\n")}`;
 }
