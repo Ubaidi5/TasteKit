@@ -22,5 +22,6 @@ The AI-default page is always the same stack: centered hero → logo strip → 3
 
 ## Files
 - [references/heroes.md](references/heroes.md): the hero catalog. Full hero recipes in 14 families (depth order, subject, type tuned to the image, objects around the headline, mobile, motion). The spec picks one; switch with `hero: "<id>"`.
+- [references/footers.md](references/footers.md): the footer catalog. 16 footer recipes in 8 families (closing band, stage, link groups, bottom row, a phone plan with accordions and tap sizes). The spec picks one and names it in its **Footer** block; read the full recipe here before building; switch with `footer: "<id>"`.
 - [references/grids-and-rhythm.md](references/grids-and-rhythm.md): grid systems and page rhythms.
 - `references/sections/<section>.md`: every pattern for that section, with wireframe, description, personality, niches and the sites where it was seen.

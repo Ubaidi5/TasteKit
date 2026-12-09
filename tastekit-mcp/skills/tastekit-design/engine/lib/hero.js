@@ -80,7 +80,6 @@ export function heroAsPattern(h) {
         id: h.id,
         name: `${h.name} (${familyOf(h).name})`,
         description: `${h.summary} Full recipe in the **Hero** block below.`,
-        wireframe: h.wireframe,
         personality: h.personality,
         bestFor: h.bestFor,
         images: h.images,

@@ -11,6 +11,7 @@
 //   tastekit spec      --direction id --product "..." --vibe "..." [--audience --goal --pageType --theme --motion --brand --content --stack --variant]
 //   tastekit recipes   [id id ...]
 //   tastekit audit     <file...> [--direction id] [--fonts "A,B"]
+import { footerCatalog } from "./lib/footer.js";
 import { heroCatalog } from "./lib/hero.js";
 import { readFileSync } from "node:fs";
 import { DIRECTIONS, getDirection } from "./data/directions.js";
@@ -67,6 +68,7 @@ const brief = () => ({
     content: flags.content,
     stack: flags.stack,
     hero: flags.hero,
+    footer: flags.footer,
 });
 switch (cmd) {
     case "niche": {
@@ -168,6 +170,11 @@ switch (cmd) {
     case "imagery": {
         const dna = composeDNA(brief(), flags.direction ? getDirection(flags.direction) : undefined, variant);
         out(imageryBlock(dna.imagery));
+        break;
+    }
+    case "footers":
+    case "footer": {
+        out(footerCatalog(pos.join(" ") || undefined));
         break;
     }
     case "heroes":

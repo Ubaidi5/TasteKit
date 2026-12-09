@@ -13,6 +13,7 @@ import { detectNiche, getNiche, library, nicheOf } from "./lib/library.js";
 import { nichePlaybook, typographyReport, layoutReport, paletteReport } from "./lib/reports.js";
 import { imageryBlock } from "./lib/imagery.js";
 import { copyBlock } from "./lib/copy.js";
+import { footerCatalog } from "./lib/footer.js";
 import { heroCatalog } from "./lib/hero.js";
 import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
 
@@ -25,7 +26,7 @@ Whenever the user asks you to design or build a UI (page, site, landing page, po
 3. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself at phone and desktop widths. A clean lint is not proof of good design.
 4. Show the result with TasteKit's decision table; the user steers in plain words ("calmer", "darker", "more playful") or asks for another take (variant).
 Use start_design_brief + recommend_directions + get_design_spec only when the user explicitly wants to choose the direction themselves.
-Focused tools when you only need one layer: get_hero_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
+Focused tools when you only need one layer: get_hero_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
 Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -229,6 +230,17 @@ export function createServer(): McpServer {
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'photo-annotation-pin'), family id (e.g. 'peek-band') or niche id (e.g. 'restaurant')") },
     },
     async ({ id }) => text(heroCatalog(id)),
+  );
+
+  server.registerTool(
+    "get_footer_catalog",
+    {
+      title: "Get footer catalog",
+      description:
+        "The footer catalog: complete footer recipes (the closing band above it, the stage it sits on, link groups, the parts around them, the bottom row, a phone plan with its own order, accordions and tap sizes, motion, accessibility) in 8 families, studied from real footers. No args: list all. `id`: one recipe in full, with its wireframe. A family id or a niche id filters the list. decide_design already picks one; use this to read the full recipe or when the user wants to switch footers (then pass `footer` to decide_design / get_design_spec).",
+      inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'scene-photo-sky'), family id (e.g. 'quiet-line') or niche id (e.g. 'restaurant')") },
+    },
+    async ({ id }) => text(footerCatalog(id)),
   );
 
   server.registerTool(

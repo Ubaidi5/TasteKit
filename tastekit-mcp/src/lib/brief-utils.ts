@@ -18,6 +18,8 @@ export interface Brief {
   niche?: string;
   /** a hero recipe or family from the hero catalog (id or name) */
   hero?: string;
+  /** a footer recipe or family from the footer catalog (id or name) */
+  footer?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";
