@@ -33,7 +33,7 @@ const GOOD = `<html><head><meta name="viewport" content="width=device-width, ini
 
 async function exercise(client, label) {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_copy_guide", "get_design_spec", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_niche_playbook", "get_typography", "get_visual_style", "list_directions", "recommend_directions", "start_design_brief"]);
+  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_copy_guide", "get_design_spec", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_niche_playbook", "get_typography", "get_visual_style", "list_directions", "recommend_directions", "start_design_brief"]);
   const prompts = (await client.listPrompts()).prompts.map((p) => p.name);
   assert.ok(prompts.includes("design"));
 
@@ -46,6 +46,10 @@ async function exercise(client, label) {
   const decided = await call("decide_design", { request: "website for my bakery in Lahore" });
   assert.match(decided, /## What TasteKit decided/);
   assert.match(decided, /## Hero — /, "decide_design carries the hero block");
+  assert.match(decided, /## Footer — /, "decide_design carries the footer block");
+  const footers = await call("get_footer_catalog", { id: "visit-map-hours" });
+  assert.match(footers, /## Footer — /);
+  assert.match(footers, /Every footer on phones:/);
   const heroes = await call("get_hero_catalog", { id: "coffee-cafe" });
   assert.match(heroes, /hero: "|`[a-z]+-[a-z-]+`/);
   assert.match(decided, /\| direction \|/);
@@ -135,7 +139,7 @@ async function exercise(client, label) {
   const badDir = await client.callTool({ name: "get_design_spec", arguments: { directionId: "nope", product: "x", vibe: "y" } });
   assert.ok(badDir.isError);
 
-  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
+  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, footers, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
   return spec;
 }
 

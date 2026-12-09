@@ -15,6 +15,8 @@ const { MOTION, REDUCED_MOTION_BASE, REVEAL_OBSERVER } = await import(pathToFile
 const lib = library();
 const { heroCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/hero.js")).href);
 const { HEROES, HERO_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/heroes.js")).href);
+const { footerCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/footer.js")).href);
+const { FOOTERS, FOOTER_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/footers.js")).href);
 const write = (rel, text) => {
   const p = join(SK, rel);
   mkdirSync(dirname(p), { recursive: true });
@@ -319,6 +321,12 @@ console.error(`skills built: ${readdirSync(SK).map((d) => `${d} (${count(d)} md)
   let md = banner + heroCatalog() + "\n\n# Every hero on phones\n" + HERO_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
   for (const h of HEROES) md += "\n" + heroCatalog(h.id).replace(/^- \*\*Every hero on phones:\*\*.*\n/m, "") + "\n";
   write("tastekit-layout/references/heroes.md", md);
+}
+// ---------- footer catalog ----------
+{
+  let md = banner + footerCatalog() + "\n\n# Every footer on phones\n" + FOOTER_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
+  for (const f of FOOTERS) md += "\n" + footerCatalog(f.id).replace(/^- \*\*Every footer on phones:\*\*.*\n?/m, "") + "\n";
+  write("tastekit-layout/references/footers.md", md);
 }
 
 

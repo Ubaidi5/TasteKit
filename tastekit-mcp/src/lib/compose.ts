@@ -3,6 +3,7 @@
 // seeded variation, so every brand gets its own combination.
 
 import { MOMENTS } from "../data/moments.js";
+import { closesThePage, footerAsPattern, pickFooter, type FooterDNA } from "./footer.js";
 import { heroAsPattern, pickHero, type HeroDNA } from "./hero.js";
 import { pickUiSystem, type UiSystem } from "./ui-system.js";
 import { type Direction, type Palette } from "../data/directions.js";
@@ -49,6 +50,8 @@ export interface DesignDNA {
   ui: UiSystem;
   /** the hero recipe from the hero catalog */
   hero: HeroDNA;
+  /** the footer recipe from the footer catalog */
+  footer: FooterDNA;
   layout: {
     grid?: { id: string; name: string; description: string };
     rhythm?: { id: string; name: string; description: string };
@@ -480,6 +483,17 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const heroSection = { slot: "hero", pattern: heroAsPattern(hero.recipe), mustHave: heroAt >= 0 ? layout.sections[heroAt].mustHave : [] };
   if (heroAt >= 0) layout.sections[heroAt] = heroSection;
   else layout.sections.splice(layout.sections[0]?.slot === "nav" ? 1 : 0, 0, heroSection);
+  // The footer comes from the footer catalog too. When its closing band is the page's last ask, the separate
+  // closing CTA section goes: two calls to action stacked at the bottom read as one too many.
+  const footer = pickFooter({ brief, nicheId: niche?.id, directionWords: primary, hero: hero.recipe, rand: rng(seedFrom(seed, "footer")) });
+  const footerSection = { slot: "footer", pattern: footerAsPattern(footer.recipe), mustHave: layout.sections.find((s) => s.slot === "footer")?.mustHave ?? [] };
+  const footAt = layout.sections.findIndex((s) => s.slot === "footer");
+  if (footAt >= 0) layout.sections[footAt] = footerSection;
+  else layout.sections.push(footerSection);
+  if (closesThePage(footer.recipe) && layout.sections.some((s) => s.slot === "cta")) {
+    layout.sections = layout.sections.filter((s) => s.slot !== "cta");
+    footer.replacesCta = true;
+  }
   const motion = pickMotion({
     vibe: brief.vibe, direction, nicheId: niche?.id, level: motionLevel(brief), rand,
     briefText: [brief.product, brief.audience, brief.goal].filter(Boolean).join(" "),
@@ -490,7 +504,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
   const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
   const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, layout };
+  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, layout };
 }
 
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */

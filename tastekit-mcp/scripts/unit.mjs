@@ -27,6 +27,8 @@ import { mobileHeadingCss, minPx } from "../dist/lib/systems.js";
 import { rng } from "../dist/lib/seed.js";
 import { HEROES, HERO_FAMILIES, HERO_PHONE_RULES, HERO_PHONE_SUMMARY, PHONE_LAYOUTS, getHero } from "../dist/data/heroes.js";
 import { askedHero, heroBlock, heroCatalog, phoneBlock, pickHero } from "../dist/lib/hero.js";
+import { FOOTERS, FOOTER_FAMILIES, FOOTER_PHONE_LAYOUTS, FOOTER_PHONE_RULES, FOOTER_PHONE_SUMMARY, getFooter } from "../dist/data/footers.js";
+import { askedFooter, closesThePage, footerBlock, footerCatalog, pickFooter } from "../dist/lib/footer.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -627,7 +629,8 @@ t("spec: recipe code is fetched on demand so the spec fits the MCP output limit"
       for (const id of [...fetch[1].matchAll(/"([^"]+)"/g)].map((x) => x[1])) assert.doesNotMatch(motionRecipeDoc(id), /Unknown recipe/, `${id} can't be fetched`);
     }
   }
-  assert.ok(max < 56000, `largest spec ${max} chars (${at})`);
+  // 58k chars ≈ 22k tokens: room for the Hero and Footer blocks, still ~3k tokens under the 25k cap.
+  assert.ok(max < 58000, `largest spec ${max} chars (${at})`);
 });
 
 // ---------- calibration (research/design-md study set) ----------
@@ -839,6 +842,56 @@ t("audit: phone breakers — no viewport meta, 100vh heroes, fixed display sizes
   assert.ok(!rules("<style>h1{font-size:120px}@media (max-width:767px){h1{font-size:48px}}</style><h1>a</h1>").includes("fixed-display-size"));
   assert.ok(rules('<h1 class="text-8xl">a</h1>').includes("fixed-display-size"));
   assert.ok(!rules('<h1 class="text-5xl md:text-8xl">a</h1>').includes("fixed-display-size"));
+});
+
+t("footers: catalog is complete and every recipe has a full phone plan", () => {
+  const ids = new Set();
+  const layouts = Object.keys(FOOTER_PHONE_LAYOUTS);
+  for (const f of FOOTERS) {
+    assert.ok(!ids.has(f.id), `duplicate footer ${f.id}`); ids.add(f.id);
+    assert.ok(FOOTER_FAMILIES.some((x) => x.id === f.family), `${f.id}: unknown family`);
+    assert.ok(f.layers.length >= 2 && f.bestFor.length && f.wireframe && f.closingBand && f.links && f.legal && f.a11y, `${f.id}: missing fields`);
+    for (const nid of f.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${f.id}: unknown niche ${nid}`);
+    const m = f.mobile;
+    assert.ok(layouts.includes(m.layout), `${f.id}: unknown phone layout ${m.layout}`);
+    assert.ok(m.order.length >= 3, `${f.id}: phone order too short`);
+    for (const k of ["links", "visual", "tap", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 20, `${f.id}: phone ${k}`);
+    assert.ok(Array.isArray(m.keep) && Array.isArray(m.drop), `${f.id}: keep/drop`);
+  }
+  assert.ok(FOOTER_FAMILIES.every((x) => FOOTERS.some((f) => f.family === x.id)), "every family has a recipe");
+  assert.ok(new Set(FOOTERS.map((f) => f.mobile.layout)).size >= 4, "phone layouts vary");
+  assert.ok(FOOTER_PHONE_RULES.length >= 8);
+});
+t("footers: asked by id or family, picked with variety, written into the spec, and replace the CTA band", () => {
+  assert.equal(askedFooter("use footer visit-map-hours")?.id, "visit-map-hours");
+  assert.equal(askedFooter("quiet-line")?.family, "quiet-line");
+  assert.equal(pickFooter({ brief: { product: "a café", footer: "app-fan-screens" }, nicheId: "coffee-cafe", rand: rng(1) }).recipe.id, "app-fan-screens");
+  const picked = new Set();
+  for (let i = 0; i < 12; i++) {
+    const fd = pickFooter({ brief: { product: "a café in Lahore", vibe: "warm" }, nicheId: "coffee-cafe", rand: rng(i + 1) });
+    picked.add(fd.recipe.id);
+    assert.equal(fd.alternatives.length, 2);
+    assert.ok(fd.alternatives.every((a) => a.family !== fd.recipe.family), "alternatives come from other families");
+    assert.notEqual(fd.recipe.closing, "app", "no app footer without an app");
+  }
+  assert.ok(picked.size >= 3, `only ${picked.size} footers over 12 seeds`);
+  const appPicks = [1, 2, 3, 4, 5, 6].map((i) => pickFooter({ brief: { product: "travel agency with a booking app on iOS and Android" }, nicheId: "hotel-travel", rand: rng(i) }).recipe.closing);
+  assert.ok(appPicks.filter((c) => c === "app").length >= 3, `an app brief mostly gets the app footer: ${appPicks}`);
+  for (let i = 0; i < 6; i++) {
+    const d = decide(`website for a SaaS invoicing tool, take ${i}`);
+    const dna = composeDNA({ ...d.brief, variant: i }, d.direction);
+    const spec = buildSpec(d.direction, d.brief, dna);
+    assert.match(spec, /## Footer — /);
+    assert.ok(spec.includes(`\`${dna.footer.recipe.id}\``));
+    assert.ok(dna.layout.sections.some((x) => x.slot === "footer"), "footer section kept");
+    if (dna.footer.replacesCta) assert.ok(!dna.layout.sections.some((x) => x.slot === "cta"), "CTA band removed when the footer closes the page");
+    if (closesThePage(dna.footer.recipe) && dna.footer.replacesCta) assert.match(footerBlock(dna.footer), /CTA/);
+  }
+  const doc = footerCatalog("visit-map-hours");
+  assert.match(doc, /Every footer on phones:/);
+  assert.ok(doc.includes(getFooter("visit-map-hours").wireframe.split("\n")[0]), "full recipe carries the wireframe");
+  assert.match(footerCatalog("restaurant"), /visit-/);
+  assert.ok(footerBlock(pickFooter({ brief: { product: "bakery" }, nicheId: "bakery", rand: rng(2) })).includes(FOOTER_PHONE_SUMMARY), "phone summary travels with the footer");
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);
