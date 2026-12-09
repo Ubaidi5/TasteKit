@@ -225,7 +225,7 @@ export function createServer(): McpServer {
     {
       title: "Get hero catalog",
       description:
-        "The hero catalog: complete hero recipes (composition, what sits in front of what, subject, a type treatment tuned to it, the small objects around the headline, colour rule, mobile, motion, accessibility) in 14 families, studied from award-style heroes. No args: list all. `id`: one recipe in full. A family id or a niche id filters the list. decide_design already picks one; use this when the user wants to see or switch heroes (then pass `hero` to decide_design / get_design_spec).",
+        "The hero catalog: complete hero recipes (composition, what sits in front of what, subject, a type treatment tuned to it, the small objects around the headline, colour rule, a phone plan with its own order, sizes, crop and first-screen action, motion, accessibility) in 14 families, studied from award-style heroes. No args: list all. `id`: one recipe in full. A family id or a niche id filters the list. decide_design already picks one; use this when the user wants to see or switch heroes (then pass `hero` to decide_design / get_design_spec).",
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'photo-annotation-pin'), family id (e.g. 'peek-band') or niche id (e.g. 'restaurant')") },
     },
     async ({ id }) => text(heroCatalog(id)),

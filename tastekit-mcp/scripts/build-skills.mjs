@@ -14,7 +14,7 @@ const { MOTION, REDUCED_MOTION_BASE, REVEAL_OBSERVER } = await import(pathToFile
 
 const lib = library();
 const { heroCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/hero.js")).href);
-const { HEROES } = await import(pathToFileURL(join(ROOT, "dist/data/heroes.js")).href);
+const { HEROES, HERO_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/heroes.js")).href);
 const write = (rel, text) => {
   const p = join(SK, rel);
   mkdirSync(dirname(p), { recursive: true });
@@ -316,8 +316,8 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (
 const count = (d) => walk(join(SK, d)).filter((f) => f.endsWith(".md")).length;
 console.error(`skills built: ${readdirSync(SK).map((d) => `${d} (${count(d)} md)`).join(", ")}`);// ---------- hero catalog ----------
 {
-  let md = banner + heroCatalog() + "\n\n# Full recipes\n";
-  for (const h of HEROES) md += "\n" + heroCatalog(h.id).replace(/^## /m, "## ") + "\n";
+  let md = banner + heroCatalog() + "\n\n# Every hero on phones\n" + HERO_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
+  for (const h of HEROES) md += "\n" + heroCatalog(h.id).replace(/^- \*\*Every hero on phones:\*\*.*\n/m, "") + "\n";
   write("tastekit-layout/references/heroes.md", md);
 }
 
