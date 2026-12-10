@@ -18,6 +18,7 @@ export const briefShape = {
   testimonials: z.string().optional().describe("Optional testimonials section from the testimonials catalog: a recipe id (e.g. card-deck), a family id (e.g. wall) or its name. Leave empty to let TasteKit pick."),
   process: z.string().optional().describe("Optional how-it-works (process, steps) section from the process catalog: a recipe id (e.g. day-schedule), a family id (e.g. time) or its name. Leave empty to let TasteKit pick."),
   pricing: z.string().optional().describe("Optional pricing section (plans, packages, price list, membership, tickets, fees) from the pricing catalog: a recipe id (e.g. price-matrix), a family id (e.g. calculator) or its name. Leave empty to let TasteKit pick."),
+  stats: z.string().optional().describe("Optional stats section (numbers, key figures, impact, metrics, track record) from the stats catalog: a recipe id (e.g. ruled-row), a family id (e.g. charts) or its name. Leave empty to let TasteKit pick; the page only gets one when the brief has real numbers or the niche calls for them."),
   style: z.string().optional().describe("Optional visual style the user asked for (glassmorphism, liquid glass, aurora, bento grid, neubrutalism, claymorphism, neumorphism, skeuomorphism, flat, material, minimal) or 'none' / 'you decide'"),
 };
 

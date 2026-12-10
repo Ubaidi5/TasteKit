@@ -8,6 +8,7 @@ import { featuresAsPattern, pickFeatures, type FeaturesDNA } from "./features.js
 import { pickTestimonials, testimonialsAsPattern, type TestimonialsDNA } from "./testimonials.js";
 import { pickProcess, processAsPattern, type ProcessDNA } from "./process.js";
 import { pickPricing, pricingAsPattern, type PricingDNA } from "./pricing.js";
+import { STATS_ASK, briefFigures, pickStats, statsAsPattern, type StatsDNA } from "./stats.js";
 import { heroAsPattern, pickHero, type HeroDNA } from "./hero.js";
 import { pickUiSystem, type UiSystem } from "./ui-system.js";
 import { type Direction, type Palette } from "../data/directions.js";
@@ -64,6 +65,8 @@ export interface DesignDNA {
   process?: ProcessDNA;
   /** the pricing recipe from the pricing catalog (when the page has a pricing section) */
   pricing?: PricingDNA;
+  /** the stats recipe from the stats catalog (when the page has a stats section) */
+  stats?: StatsDNA;
   layout: {
     grid?: { id: string; name: string; description: string };
     rhythm?: { id: string; name: string; description: string };
@@ -402,8 +405,24 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
       order = [...order.slice(0, at), "pricing", ...order.slice(at)];
     }
   }
+  // A stats section only when there are numbers worth showing: the brief states figures (years, patients, homes,
+  // uptime, money raised) or asks for them, and the niche's usual order has none. A niche that usually has one
+  // (a clinic's stats bar) loses it when the brief is a new business with no figures yet.
+  const statsText = [brief?.product, brief?.goal, brief?.content, brief?.pageType, brief?.stats].filter(Boolean).join(" ");
+  const figures = briefFigures(statsText).filter((f) => !/^(?:[1-9]|1[0-2])\s?(?:days?|hours?|minutes?)$/.test(f));
+  const statsDrop: Array<{ slot: string; why: string }> = [];
+  if (!slots && !order.includes("stats") && (figures.length >= 2 || figures.some((f) => /%|rs|pkr|\$|£|€|since|founded|establish|est\.|\d{3}|million|billion|bn|crore|lakh|years?|decades?/.test(f)) || STATS_ASK.test(statsText) || !!brief?.stats)) {
+    const story = order.indexOf("story"), hero = order.indexOf("hero");
+    const at = story > 0 ? story + 1 : hero >= 0 ? hero + 1 : 1;
+    order = [...order.slice(0, at), "stats", ...order.slice(at)];
+  }
+  if (!slots && order.includes("stats") && !figures.length && !STATS_ASK.test(statsText) && !brief?.stats && /\b(?:new|just (?:opened|opening|launched|launching)|launch(?:ing)?|pre-?launch|coming soon|opening soon|first (?:year|clinic|shop|branch))\b/i.test(statsText)) {
+    order = order.filter((x) => x !== "stats");
+    statsDrop.push({ slot: "stats", why: "a new business has no track record to count yet; add it back when there are real figures (patients seen, homes sold, years open)" });
+  }
   const offer = slots ? { order, leftOut: [] } : dropUnofferedSections(order, niche?.id, brief);
   order = offer.order;
+  offer.leftOut.push(...statsDrop);
 
   // Patterns made for one kind of business inside a broad niche only compete when the brief is that business.
   const what = `${brief?.product ?? ""} ${brief?.content ?? ""}`;
@@ -584,11 +603,20 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
     layout.sections[priceAt] = { ...layout.sections[priceAt], pattern };
     for (const m of motion?.moments ?? []) if (m.slot === "pricing") m.pattern = pattern;
   }
+  // The stats section comes from the stats catalog when the page has one (the brief has numbers, or the niche
+  // calls for them).
+  const statsAt = layout.sections.findIndex((s) => s.slot === "stats");
+  const stats = statsAt >= 0 ? pickStats({ brief, nicheId: niche?.id, directionWords: primary, still, hero: hero.recipe, testimonials: testimonials?.recipe, rand: rng(seedFrom(seed, "stats")) }) : undefined;
+  if (stats) {
+    const pattern = statsAsPattern(stats.recipe);
+    layout.sections[statsAt] = { ...layout.sections[statsAt], pattern };
+    for (const m of motion?.moments ?? []) if (m.slot === "stats") m.pattern = pattern;
+  }
   const style = styleRequest(brief).picked ?? null;
   const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
   const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
   const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, layout };
+  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, layout };
 }
 
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */

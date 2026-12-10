@@ -82,6 +82,7 @@ function slotCount(slot: string, p: SectionPattern | undefined, nicheId?: string
     case "features": return mentions ? 2 : 0;
     case "process": return p?.images !== undefined ? Math.min(p.images, 4) : mentions ? 1 : 0;
     case "pricing": return p?.images !== undefined ? Math.min(p.images, 3) : 0;
+    case "stats": return p?.images !== undefined ? Math.min(p.images, 3) : 0;
     case "contact-booking": return ["restaurant", "coffee-cafe", "hotel-travel", "real-estate", "wedding", "fitness-gym", "health-clinic"].includes(nicheId ?? "") ? 1 : 0;
     default: return 0;
   }

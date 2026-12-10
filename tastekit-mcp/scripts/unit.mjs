@@ -37,6 +37,8 @@ import { PROCESS_RECIPES, PROCESS_FAMILIES, PROCESS_PHONE_LAYOUTS, PROCESS_PHONE
 import { askedProcess, pickProcess, processBlock, processCatalog } from "../dist/lib/process.js";
 import { PRICING_RECIPES, PRICING_FAMILIES, PRICING_PHONE_LAYOUTS, PRICING_PHONE_RULES, getPricing } from "../dist/data/pricing.js";
 import { askedPricing, pickPricing, pricingBlock, pricingCatalog } from "../dist/lib/pricing.js";
+import { STATS_RECIPES, STATS_FAMILIES, STATS_PHONE_LAYOUTS, STATS_PHONE_RULES, STATS_HONESTY_RULES, getStats } from "../dist/data/stats.js";
+import { askedStats, briefFigures, pickStats, statsBlock, statsCatalog } from "../dist/lib/stats.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -629,7 +631,7 @@ t("layout: a café gets shop and subscription sections only when the brief sells
 t("spec: recipe code is fetched on demand so the spec fits the MCP output limit", () => {
   // One café spec was 65.8k chars and broke the 25k-token tool limit (~2.6 chars/token for this mix).
   let max = 0, at = "";
-  for (const d of DIRECTIONS) for (const product of ["GoofyJin — organic coffee shop", "Noor Studio — architecture studio", "Ledgerly — B2B accounting SaaS", "Kaarkhana — branding agency with fixed project prices"]) {
+  for (const d of DIRECTIONS) for (const product of ["GoofyJin — organic coffee shop", "Noor Studio — architecture studio", "Ledgerly — B2B accounting SaaS", "Kaarkhana — branding agency with fixed project prices", "Shifa Dental — dental clinic in Lahore, 12,000 patients since 2009"]) {
     const b = { product, vibe: "premium, bold, cinematic", motion: "cinematic", theme: "both" };
     const s = buildSpec(d, b, composeDNA(b, d));
     if (s.length > max) { max = s.length; at = `${d.id} / ${product}`; }
@@ -1171,6 +1173,86 @@ t("pricing: asked by id or family, shaped by how the brief charges, in the spec"
   const blk = pricingBlock(pickPricing({ brief: { product: "gym" }, nicheId: "fitness-gym", rand: rng(2) }));
   assert.match(blk, /\*\*Phone \(/, "the phone plan travels with the block");
   assert.ok(blk.length < 1300, `the spec block stays compact (${blk.length})`);
+});
+
+t("stats: catalog is complete, every recipe has a full phone plan and an honesty note, and every niche has a choice", () => {
+  const ids = new Set();
+  const layouts = Object.keys(STATS_PHONE_LAYOUTS);
+  assert.ok(STATS_RECIPES.length >= 20 && STATS_RECIPES.length <= 24, `20–24 recipes (${STATS_RECIPES.length})`);
+  assert.ok(STATS_FAMILIES.length >= 7 && STATS_FAMILIES.length <= 8, `7–8 families (${STATS_FAMILIES.length})`);
+  for (const r of STATS_RECIPES) {
+    assert.ok(!ids.has(r.id), `duplicate stats recipe ${r.id}`); ids.add(r.id);
+    assert.ok(STATS_FAMILIES.some((x) => x.id === r.family), `${r.id}: unknown family`);
+    assert.ok(r.layers.length >= 2 && r.bestFor.length && r.wireframe && r.head && r.figure && r.grid && r.a11y && r.studiedFrom && r.needs.includes("numbers"), `${r.id}: missing fields`);
+    assert.ok(r.honesty && r.honesty.length > 30, `${r.id}: says what it owes to stay honest`);
+    assert.ok(r.holds[0] >= 1 && r.holds[1] >= r.holds[0], `${r.id}: holds range`);
+    for (const nid of r.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${r.id}: unknown niche ${nid}`);
+    const m = r.mobile;
+    assert.ok(layouts.includes(m.layout), `${r.id}: unknown phone layout ${m.layout}`);
+    assert.ok(m.order.length >= 2, `${r.id}: phone order too short`);
+    for (const k of ["items", "visual", "tap", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 10, `${r.id}: phone ${k}`);
+    if (r.interaction === "hover") assert.ok(/always|tap|link/i.test(m.tap + m.drop.join(" ")), `${r.id}: hover has a touch answer on phones`);
+    // Builders copy the example copy: no filler stats or slop in the wireframes.
+    assert.ok(!/10K\+|happy (?:customers|clients)|24\/7|lorem|seamless|unlock|\$XX/i.test(r.wireframe), `${r.id}: slop in the wireframe`);
+    assert.ok(/\d/.test(r.wireframe), `${r.id}: the wireframe shows real numbers`);
+  }
+  assert.ok(STATS_FAMILIES.every((x) => STATS_RECIPES.some((r) => r.family === x.id)), "every family has a recipe");
+  assert.ok(new Set(STATS_RECIPES.map((r) => r.mobile.layout)).size >= 5, "phone layouts vary");
+  assert.ok(new Set(STATS_RECIPES.map((r) => r.show)).size >= 6, "carriers vary");
+  assert.ok(STATS_PHONE_RULES.length >= 8 && STATS_HONESTY_RULES.length >= 5);
+  for (const nid of library().niches.map((x) => x.id)) assert.ok(STATS_RECIPES.filter((r) => r.bestFor.includes(nid)).length >= 2, `niche ${nid} has fewer than 2 stats recipes`);
+});
+t("stats: only when there are numbers; picked by what the number is; asked by id or family; in the spec", () => {
+  assert.equal(askedStats("stats: ruled-row please")?.id, "ruled-row");
+  assert.equal(askedStats("use the charts family")?.family, "charts");
+  assert.equal(askedStats("the status board")?.id, "live-status");
+  assert.deepEqual(briefFigures("12,000 patients since 2009, 99.9% uptime").length, 3);
+  assert.equal(pickStats({ brief: { product: "a clinic", stats: "map-counts" }, nicheId: "health-clinic", rand: rng(1) }).recipe.id, "map-counts");
+  const many = (brief, nicheId) => [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickStats({ brief, nicheId, rand: rng(i) }));
+  for (const sd of many({ product: "a dental clinic in Lahore, 12,000 patients since 2009", vibe: "calm" }, "health-clinic")) {
+    assert.equal(sd.alternatives.length, 2);
+    assert.ok(sd.alternatives.every((a) => a.family !== sd.recipe.family), "alternatives come from other families");
+    assert.ok(!["goal-progress", "benchmark-bars", "live-status", "ticking-total", "where-it-goes", "spec-strip"].includes(sd.recipe.id), `nothing off-model for a clinic (${sd.recipe.id})`);
+  }
+  const ids = (brief, nicheId) => many(brief, nicheId).map((x) => x.recipe.id);
+  const goal = ids({ product: "a girls' school charity raising Rs 3 million for a library" }, "nonprofit");
+  assert.ok(goal.filter((x) => x === "goal-progress").length >= 5, `a fundraising goal gets a progress bar: ${goal}`);
+  const dev = ids({ product: "a hosted database with 99.99% uptime and 4 ms p99 latency" }, "developer-tool");
+  assert.ok(dev.every((x) => ["live-status", "benchmark-bars", "head-beside-grid", "before-after-pairs", "logo-results"].includes(x)), `a dev tool gets live or benchmark numbers: ${dev}`);
+  const ev = ids({ product: "an EV dealer, the MG4 with 435 km range" }, "automotive");
+  assert.ok(ev.filter((x) => x === "spec-strip").length >= 5, `specs get a spec strip: ${ev}`);
+  const fund = ids({ product: "an investing app, Rs 14 bn assets under management, audited returns" }, "fintech");
+  assert.ok(fund.every((x) => ["statement-rows", "annotated-growth", "head-beside-grid", "switch-sets", "one-giant-figure"].includes(x)), `AUM gets a statement or a growth line: ${fund}`);
+  assert.ok(!many({ product: "a beauty salon with 3 branches" }, "beauty-skincare").some((x) => ["goal-progress", "live-status", "benchmark-bars"].includes(x.recipe.id)), "no fundraising bar or status board for a salon");
+  // A hero that already shows numbers doesn't get a stats bar docked under it.
+  const hero = { id: "product-turntable-numbers", family: "x", summary: "three huge numbers" };
+  assert.ok(![1, 2, 3, 4, 5, 6, 7, 8].some((i) => pickStats({ brief: { product: "a car dealer in DHA, 27 years, 1,140 cars sold" }, nicheId: "automotive", hero, rand: rng(i) }).recipe.id === "hero-docked-bar"), "no docked bar under a hero with numbers");
+  // The section comes with numbers, not by default.
+  const slots = (q) => { const d = decide(q); const dna = composeDNA(d.brief, d.direction); return { dna, d, sec: dna.layout.sections.find((x) => x.slot === "stats") }; };
+  for (const q of ["a dental clinic in Lahore, 12,000 patients since 2009", "a law firm in Karachi since 1994 with 2,300 cases", "a gym in Lahore with 1,900 members and 64 classes a week", "an EV dealer, the MG4 with 435 km range", "a girls' school charity in Lahore, 1.2 million meals served since 2011"]) {
+    const { dna, d, sec } = slots(q);
+    assert.ok(sec, `${q}: has a stats section`);
+    assert.equal(sec.pattern.id, dna.stats.recipe.id, "the stats slot uses the catalog recipe");
+    assert.match(buildSpec(d.direction, d.brief, dna), /## Stats — /);
+  }
+  for (const q of ["a coffee shop in Lahore", "a wedding photographer in Lahore", "an accounting SaaS for small shops", "a gym in Lahore with membership plans"]) {
+    const { dna, d, sec } = slots(q);
+    assert.ok(!sec && !dna.stats, `${q}: no numbers, no stats section`);
+    assert.doesNotMatch(buildSpec(d.direction, d.brief, dna), /## Stats — /);
+  }
+  const fresh = slots("a new dental clinic opening soon in Karachi");
+  assert.ok(!fresh.sec && fresh.dna.layout.leftOut.some((x) => x.slot === "stats"), "a new clinic loses the niche's stats bar, and says why");
+  assert.ok(slots("a beauty salon, show our stats").sec, "a brief that asks for numbers gets the section");
+  const doc = statsCatalog("ruled-row");
+  assert.match(doc, /Every stats section on phones:/);
+  assert.match(doc, /Every stats section stays honest:/);
+  assert.ok(doc.includes(getStats("ruled-row").wireframe.split("\n")[2]), "full recipe carries the wireframe");
+  assert.match(statsCatalog("nonprofit"), /goal-progress/);
+  assert.match(statsCatalog(), /## Honest numbers, every recipe/);
+  const blk = statsBlock(pickStats({ brief: { product: "clinic, 12,000 patients" }, nicheId: "health-clinic", rand: rng(2) }));
+  assert.match(blk, /\*\*Phone \(/, "the phone plan travels with the block");
+  assert.match(blk, /\*\*Honest:\*\*/, "the honesty note travels with the block");
+  assert.ok(blk.length < 1400, `the spec block stays compact (${blk.length})`);
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);

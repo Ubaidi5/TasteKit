@@ -11,6 +11,7 @@ import { featuresBlock } from "./features.js";
 import { testimonialsBlock } from "./testimonials.js";
 import { processBlock } from "./process.js";
 import { pricingBlock } from "./pricing.js";
+import { statsBlock } from "./stats.js";
 import { heroBlock } from "./hero.js";
 import { copyBlock } from "./copy.js";
 import { MOMENTS } from "../data/moments.js";
@@ -211,7 +212,7 @@ ${dna?.style ? styleBlock(dna.style, dna.color, theme) + "\n" : ""}
 ${list(d.layout)}
 
 ${dna ? heroBlock(dna.hero) + "\n\n" : ""}${layoutBlock(structure, dna)}
-${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna?.pricing ? "\n" + pricingBlock(dna.pricing) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + "\n" : ""}
+${dna?.stats ? "\n" + statsBlock(dna.stats) + "\n" : ""}${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna?.pricing ? "\n" + pricingBlock(dna.pricing) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + "\n" : ""}
 
 ${uiResponsiveBlock(ui)}
 
