@@ -60,7 +60,7 @@ function slotCount(slot, p, nicheId) {
         case "pricing": return p?.images !== undefined ? Math.min(p.images, 3) : 0;
         case "stats": return p?.images !== undefined ? Math.min(p.images, 3) : 0;
         case "faq": return p?.images !== undefined ? Math.min(p.images, 4) : 0;
-        case "contact-booking": return ["restaurant", "coffee-cafe", "hotel-travel", "real-estate", "wedding", "fitness-gym", "health-clinic"].includes(nicheId ?? "") ? 1 : 0;
+        case "contact-booking": return p?.images !== undefined ? Math.min(p.images, 3) : ["restaurant", "coffee-cafe", "hotel-travel", "real-estate", "wedding", "fitness-gym", "health-clinic"].includes(nicheId ?? "") ? 1 : 0;
         default: return 0;
     }
 }

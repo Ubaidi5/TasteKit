@@ -38,6 +38,8 @@ export interface Brief {
   team?: string;
   /** a work (portfolio, gallery, case studies, listings, collection, dishes, before and after) recipe or family from the work catalog (id or name) */
   work?: string;
+  /** a contact (contact us, book, reserve, enquire, visit us, RSVP, donate) recipe or family from the contact catalog (id or name) */
+  contact?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";

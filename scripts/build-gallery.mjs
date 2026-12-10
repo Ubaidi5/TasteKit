@@ -10,7 +10,7 @@ import { FONTS_HREF, SHELL_CSS, SHELL_JS, bar, esc, foot } from "./shell.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, process.argv[2] ?? "_site");
 const SKIP = new Set(["tastekit-mcp", "research", "docs", "scripts", "node_modules", "_site", ".github", ".git", ".claude"]);
-const LABS = { "nav-lab": 1, "hero-lab": 2, "stats-lab": 3, "gallery-lab": 4, "features-lab": 5, "how-it-works-lab": 6, "team-lab": 7, "pricing-lab": 8, "testimonials-lab": 9, "faq-lab": 10, "footer-lab": 11, "moments-lab": 12 };
+const LABS = { "nav-lab": 1, "hero-lab": 2, "stats-lab": 3, "gallery-lab": 4, "features-lab": 5, "how-it-works-lab": 6, "team-lab": 7, "pricing-lab": 8, "testimonials-lab": 9, "faq-lab": 10, "contact-lab": 11, "footer-lab": 12, "moments-lab": 13 };
 
 const meta = (html, re) => (html.match(re)?.[1] ?? "").replace(/\s+/g, " ").trim();
 const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
@@ -65,7 +65,7 @@ for (const s of sites) cpSync(join(ROOT, s.dir), join(OUT, s.dir), { recursive: 
 writeFileSync(join(OUT, ".nojekyll"), "");
 
 // Counts for the intro, read from the engine when it is built.
-let heroCount = 0, familyCount = 0, momentCount = 0, footerCount = 0, footerFamilyCount = 0, featureCount = 0, featureFamilyCount = 0, testiCount = 0, testiFamilyCount = 0, procCount = 0, procFamilyCount = 0, priceCount = 0, priceFamilyCount = 0, statCount = 0, statFamilyCount = 0, faqCount = 0, faqFamilyCount = 0, navCount = 0, navFamilyCount = 0, teamCount = 0, teamFamilyCount = 0, workCount = 0, workFamilyCount = 0;
+let heroCount = 0, familyCount = 0, momentCount = 0, footerCount = 0, footerFamilyCount = 0, featureCount = 0, featureFamilyCount = 0, testiCount = 0, testiFamilyCount = 0, procCount = 0, procFamilyCount = 0, priceCount = 0, priceFamilyCount = 0, statCount = 0, statFamilyCount = 0, faqCount = 0, faqFamilyCount = 0, navCount = 0, navFamilyCount = 0, teamCount = 0, teamFamilyCount = 0, workCount = 0, workFamilyCount = 0, contactCount = 0, contactFamilyCount = 0;
 try {
   const h = await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/heroes.js")).href);
   heroCount = h.HEROES.length; familyCount = h.HERO_FAMILIES.length;
@@ -84,6 +84,8 @@ try {
   statCount = sc.STATS_RECIPES.length; statFamilyCount = sc.STATS_FAMILIES.length;
   const fq = await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/faq.js")).href);
   faqCount = fq.FAQ_RECIPES.length; faqFamilyCount = fq.FAQ_FAMILIES.length;
+  const ct = await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/contact.js")).href);
+  contactCount = ct.CONTACT_RECIPES.length; contactFamilyCount = ct.CONTACT_FAMILIES.length;
   const nv = await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/nav.js")).href);
   navCount = nv.NAV_RECIPES.length; navFamilyCount = nv.NAV_FAMILIES.length;
   const tm = await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/team.js")).href);
@@ -126,6 +128,7 @@ const LAB_COPY = {
   "pricing-lab": () => ["Pricing Lab", `${priceCount || "Every"} pricing recipes in ${priceFamilyCount || 7} families, on desktop and on a phone: the unit as the headline, a slider or a quote, a price list like a menu, a size grid, packages you can picture, one price set large, passes and tickets, each rebuilt for a thumb.`],
   "testimonials-lab": () => ["Testimonials Lab", `${testiCount || "Every"} testimonials recipes in ${testiFamilyCount || 8} families, on desktop and on a phone: one quote set huge, walls of many, results, faces and videos, letters and scores with their source, each rebuilt for a thumb.`],
   "faq-lab": () => ["FAQ Lab", `${faqCount || "Every"} FAQ recipes in ${faqFamilyCount || 8} families, on desktop and on a phone: a ruled accordion, answers left open, topics, search first, answers from a named person, doubts under the prices, a checklist for the visit and a policy table, each with a disclosure that works for keyboard and screen readers and rebuilt for a thumb.`],
+  "contact-lab": () => ["Contact Lab", `${contactCount || "Every"} contact and booking recipes in ${contactFamilyCount || 8} families, on desktop and on a phone: honest forms, WhatsApp first, slot pickers, reservations, listing enquiries, branch finders, RSVPs and donations, using only the channels the business has.`],
   "footer-lab": () => ["Footer Lab", `${footerCount || "Every"} footer recipes in ${footerFamilyCount || 8} families, on desktop and on a phone: what the page asks for last, how the links are grouped, and how it all rebuilds for a thumb.`],
   "moments-lab": () => ["Moments Lab", `${momentCount || "Every"} signature scroll moments, running on the exact code the engine hands to the builder: the photo stack, the layered rise, counter-scrolling columns and more.`],
 };
@@ -148,7 +151,7 @@ writeFileSync(join(OUT, "index.html"), `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TasteKit · Index of work</title>
-<meta name="description" content="Every site designed with TasteKit, live, with its real fonts and colours, plus the Nav Lab, Hero Lab, Stats Lab, Gallery Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Footer Lab and Moments Lab.">
+<meta name="description" content="Every site designed with TasteKit, live, with its real fonts and colours, plus the Nav Lab, Hero Lab, Stats Lab, Gallery Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Contact Lab, Footer Lab and Moments Lab.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS_HREF}">
 ${allFontLinks.map((h) => `<link rel="stylesheet" href="${esc(h)}" media="print" onload="this.media='all'">`).join("\n")}
@@ -248,7 +251,7 @@ ${bar("work")}
   </section>
 ${labs.length ? `
   <section class="labs" aria-labelledby="labs-title">
-    <div class="sec-head"><p class="mono rv">Laboratory</p><h2 id="labs-title" class="rv">The parts, <em>taken apart.</em></h2><p class="rv">Twelve working rooms where every header and its phone menu, every hero, every stats section, every work and gallery section, every features section, every how-it-works section, every team section, every pricing section, every testimonials section, every FAQ, every footer and every scroll moment can be seen on its own before it goes into a site.</p></div>
+    <div class="sec-head"><p class="mono rv">Laboratory</p><h2 id="labs-title" class="rv">The parts, <em>taken apart.</em></h2><p class="rv">Thirteen working rooms where every header and its phone menu, every hero, every stats section, every work and gallery section, every features section, every how-it-works section, every team section, every pricing section, every testimonials section, every FAQ, every contact and booking section, every footer and every scroll moment can be seen on its own before it goes into a site.</p></div>
     ${labs.map(labCard).join("\n    ")}
   </section>` : ""}
 
