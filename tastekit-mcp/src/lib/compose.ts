@@ -6,6 +6,7 @@ import { MOMENTS } from "../data/moments.js";
 import { closesThePage, footerAsPattern, pickFooter, type FooterDNA } from "./footer.js";
 import { featuresAsPattern, pickFeatures, type FeaturesDNA } from "./features.js";
 import { pickTestimonials, testimonialsAsPattern, type TestimonialsDNA } from "./testimonials.js";
+import { pickProcess, processAsPattern, type ProcessDNA } from "./process.js";
 import { heroAsPattern, pickHero, type HeroDNA } from "./hero.js";
 import { pickUiSystem, type UiSystem } from "./ui-system.js";
 import { type Direction, type Palette } from "../data/directions.js";
@@ -58,6 +59,8 @@ export interface DesignDNA {
   features?: FeaturesDNA;
   /** the testimonials recipe from the testimonials catalog (when the page has a testimonials section) */
   testimonials?: TestimonialsDNA;
+  /** the how-it-works recipe from the process catalog (when the page has a process section) */
+  process?: ProcessDNA;
   layout: {
     grid?: { id: string; name: string; description: string };
     rhythm?: { id: string; name: string; description: string };
@@ -89,6 +92,9 @@ const SECTION_ALIASES: Array<[RegExp, string]> = [
   [/\b(?:story|about|mission|philosoph\w*|origin|values|statement|sustainab\w*|sourcing|approach|manifesto|journal|news|blog|writing|recognition|stories|insights?|thought leadership|area guides?)\b/, "story"],
   [/\b(?:cta|sign ?up|newsletter|closing|join|email capture|waitlist|mailing list)\b/, "cta"],
 ];
+
+/** Niches where saying yes starts something with steps the visitor wants to see before they commit. */
+const PROCESS_NICHES = new Set(["health-clinic", "fintech", "real-estate", "law-consulting", "architecture-studio", "creative-agency", "developer-tool", "event-conference", "fitness-gym"]);
 
 export function sectionSlot(label: string): string | undefined {
   const l = label.toLowerCase();
@@ -374,6 +380,16 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
       order = [...order.slice(0, at), "testimonials", ...order.slice(at)];
     }
   }
+  // A how-it-works section where saying yes starts something with steps (a treatment, an application, a
+  // project, a custom order), or when the brief asks for one.
+  if (!slots && !order.includes("process")) {
+    const asked = [brief?.product, brief?.goal, brief?.content, brief?.pageType, brief?.process].filter(Boolean).join(" ");
+    if ((niche && PROCESS_NICHES.has(niche.id)) || /\b(?:how (?:it|this|we) works?|our process|the process|step[- ]by[- ]step|\d (?:easy |simple )?steps|what happens (?:next|after))\b/i.test(asked) || !!brief?.process) {
+      const after = order.indexOf("features");
+      const at = after > 0 ? after + 1 : (["testimonials", "faq", "pricing", "cta", "contact-booking", "footer"].map((x) => order.indexOf(x)).find((i) => i > 0) ?? order.length);
+      order = [...order.slice(0, at), "process", ...order.slice(at)];
+    }
+  }
   const offer = slots ? { order, leftOut: [] } : dropUnofferedSections(order, niche?.id, brief);
   order = offer.order;
 
@@ -538,11 +554,21 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
     layout.sections[testAt] = { ...layout.sections[testAt], pattern };
     for (const m of motion?.moments ?? []) if (m.slot === "testimonials") m.pattern = pattern;
   }
+  // The how-it-works section comes from the process catalog when the page has one; it may pin only when nothing
+  // else on the page does.
+  const procAt = layout.sections.findIndex((s) => s.slot === "process");
+  const procNoPin = !!(features?.recipe.pins || motion?.moments.some((m) => m.moment.pins || m.slot === "process"));
+  const process = procAt >= 0 ? pickProcess({ brief, nicheId: niche?.id, directionWords: primary, still, noPin: procNoPin, features: features?.recipe, rand: rng(seedFrom(seed, "process")) }) : undefined;
+  if (process) {
+    const pattern = processAsPattern(process.recipe);
+    layout.sections[procAt] = { ...layout.sections[procAt], pattern };
+    for (const m of motion?.moments ?? []) if (m.slot === "process") m.pattern = pattern;
+  }
   const style = styleRequest(brief).picked ?? null;
   const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
   const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
   const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, layout };
+  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, layout };
 }
 
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */
