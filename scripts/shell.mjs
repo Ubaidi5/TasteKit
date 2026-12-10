@@ -1,4 +1,4 @@
-// Shared chrome for the TasteKit preview pages (gallery, Nav Lab, Hero Lab, Stats Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Footer Lab, Moments Lab): one type system, one palette,
+// Shared chrome for the TasteKit preview pages (gallery, Nav Lab, Hero Lab, Stats Lab, Gallery Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Footer Lab, Moments Lab): one type system, one palette,
 // one top bar and one footer, so the pages read as one carefully made site.
 
 export const FONTS_HREF = "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
@@ -42,12 +42,13 @@ button { font: inherit; color: inherit; }
 .bar-end { justify-self: end; display: flex; gap: 22px; align-items: center; color: var(--muted); }
 .bar-end a { color: var(--ink); font-size: 14px; font-weight: 500; padding-block: 12px; }
 .clock { min-width: 11ch; text-align: right; }
-@media (max-width: 1760px) { .clock { display: none; } }
+@media (max-width: 2160px) { .clock { display: none; } }
 @media (max-width: 1880px) {
   .bar { grid-template-columns: 1fr auto; }
   .nav { gap: 0 clamp(12px, 1.3vw, 22px); grid-column: 1 / -1; order: 3; flex-wrap: wrap; }
 }
-@media (max-width: 1440px) { .nav { column-gap: clamp(10px, .9vw, 14px); } .nav a { font-size: 13px; } }
+@media (max-width: 1560px) { .nav { column-gap: clamp(10px, .9vw, 14px); } .nav a { font-size: 13px; } }
+@media (max-width: 1360px) { .nav { column-gap: 9px; } .nav a { font-size: 12.5px; gap: 5px; } }
 @media (max-width: 900px) {
   .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
 }
@@ -79,14 +80,15 @@ export const bar = (active, base = ".") => `<header class="bar" id="bar">
     <a class="u"${active === "nav" ? ' aria-current="page"' : ""} href="${base}/nav-lab/index.html"><span>02</span>Nav Lab</a>
     <a class="u"${active === "heroes" ? ' aria-current="page"' : ""} href="${base}/hero-lab/index.html"><span>03</span>Hero Lab</a>
     <a class="u"${active === "stats" ? ' aria-current="page"' : ""} href="${base}/stats-lab/index.html"><span>04</span>Stats Lab</a>
-    <a class="u"${active === "features" ? ' aria-current="page"' : ""} href="${base}/features-lab/index.html"><span>05</span>Features Lab</a>
-    <a class="u"${active === "process" ? ' aria-current="page"' : ""} href="${base}/how-it-works-lab/index.html"><span>06</span>How It Works Lab</a>
-    <a class="u"${active === "team" ? ' aria-current="page"' : ""} href="${base}/team-lab/index.html"><span>07</span>Team Lab</a>
-    <a class="u"${active === "pricing" ? ' aria-current="page"' : ""} href="${base}/pricing-lab/index.html"><span>08</span>Pricing Lab</a>
-    <a class="u"${active === "testimonials" ? ' aria-current="page"' : ""} href="${base}/testimonials-lab/index.html"><span>09</span>Testimonials Lab</a>
-    <a class="u"${active === "faq" ? ' aria-current="page"' : ""} href="${base}/faq-lab/index.html"><span>10</span>FAQ Lab</a>
-    <a class="u"${active === "footers" ? ' aria-current="page"' : ""} href="${base}/footer-lab/index.html"><span>11</span>Footer Lab</a>
-    <a class="u"${active === "moments" ? ' aria-current="page"' : ""} href="${base}/moments-lab/index.html"><span>12</span>Moments Lab</a>
+    <a class="u"${active === "gallery" ? ' aria-current="page"' : ""} href="${base}/gallery-lab/index.html"><span>05</span>Gallery Lab</a>
+    <a class="u"${active === "features" ? ' aria-current="page"' : ""} href="${base}/features-lab/index.html"><span>06</span>Features Lab</a>
+    <a class="u"${active === "process" ? ' aria-current="page"' : ""} href="${base}/how-it-works-lab/index.html"><span>07</span>How It Works Lab</a>
+    <a class="u"${active === "team" ? ' aria-current="page"' : ""} href="${base}/team-lab/index.html"><span>08</span>Team Lab</a>
+    <a class="u"${active === "pricing" ? ' aria-current="page"' : ""} href="${base}/pricing-lab/index.html"><span>09</span>Pricing Lab</a>
+    <a class="u"${active === "testimonials" ? ' aria-current="page"' : ""} href="${base}/testimonials-lab/index.html"><span>10</span>Testimonials Lab</a>
+    <a class="u"${active === "faq" ? ' aria-current="page"' : ""} href="${base}/faq-lab/index.html"><span>11</span>FAQ Lab</a>
+    <a class="u"${active === "footers" ? ' aria-current="page"' : ""} href="${base}/footer-lab/index.html"><span>12</span>Footer Lab</a>
+    <a class="u"${active === "moments" ? ' aria-current="page"' : ""} href="${base}/moments-lab/index.html"><span>13</span>Moments Lab</a>
   </nav>
   <div class="bar-end"><span class="mono clock" data-clock aria-label="Local time in Lahore">LHR --:--:--</span><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a></div>
 </header>`;
@@ -95,7 +97,7 @@ export const foot = (base = ".") => `<footer class="foot">
   <div class="foot-top">
     <p class="foot-lede">One line of brief in, <em>a designed site out.</em></p>
     <div class="foot-cols">
-      <div><p class="mono">Explore</p><a class="u" href="${base}/index.html#work">All work</a><a class="u" href="${base}/nav-lab/index.html">Nav Lab</a><a class="u" href="${base}/hero-lab/index.html">Hero Lab</a><a class="u" href="${base}/stats-lab/index.html">Stats Lab</a><a class="u" href="${base}/features-lab/index.html">Features Lab</a><a class="u" href="${base}/how-it-works-lab/index.html">How It Works Lab</a><a class="u" href="${base}/team-lab/index.html">Team Lab</a><a class="u" href="${base}/pricing-lab/index.html">Pricing Lab</a><a class="u" href="${base}/testimonials-lab/index.html">Testimonials Lab</a><a class="u" href="${base}/faq-lab/index.html">FAQ Lab</a><a class="u" href="${base}/footer-lab/index.html">Footer Lab</a><a class="u" href="${base}/moments-lab/index.html">Moments Lab</a></div>
+      <div><p class="mono">Explore</p><a class="u" href="${base}/index.html#work">All work</a><a class="u" href="${base}/nav-lab/index.html">Nav Lab</a><a class="u" href="${base}/hero-lab/index.html">Hero Lab</a><a class="u" href="${base}/stats-lab/index.html">Stats Lab</a><a class="u" href="${base}/gallery-lab/index.html">Gallery Lab</a><a class="u" href="${base}/features-lab/index.html">Features Lab</a><a class="u" href="${base}/how-it-works-lab/index.html">How It Works Lab</a><a class="u" href="${base}/team-lab/index.html">Team Lab</a><a class="u" href="${base}/pricing-lab/index.html">Pricing Lab</a><a class="u" href="${base}/testimonials-lab/index.html">Testimonials Lab</a><a class="u" href="${base}/faq-lab/index.html">FAQ Lab</a><a class="u" href="${base}/footer-lab/index.html">Footer Lab</a><a class="u" href="${base}/moments-lab/index.html">Moments Lab</a></div>
       <div><p class="mono">Built from</p><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a><span style="display:block;padding-block:7px;color:var(--night-muted);font-size:15px">26 niche studies, 82 measured sites, 30 templates</span></div>
     </div>
   </div>

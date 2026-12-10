@@ -20,6 +20,7 @@ import { pricingCatalog } from "./lib/pricing.js";
 import { statsCatalog } from "./lib/stats.js";
 import { faqCatalog } from "./lib/faq.js";
 import { teamCatalog } from "./lib/team.js";
+import { workCatalog } from "./lib/work.js";
 import { navCatalog } from "./lib/nav.js";
 import { heroCatalog } from "./lib/hero.js";
 import { readFileSync } from "node:fs";
@@ -88,6 +89,7 @@ const brief = (): Brief => ({
   faq: flags.faq,
   nav: flags.nav,
   team: flags.team,
+  work: flags.work,
 });
 
 switch (cmd) {
@@ -217,6 +219,12 @@ switch (cmd) {
   case "faqs":
   case "questions": {
     out(faqCatalog(pos.join(" ") || undefined));
+    break;
+  }
+  case "work":
+  case "gallery":
+  case "portfolio": {
+    out(workCatalog(pos.join(" ") || undefined));
     break;
   }
   case "team":

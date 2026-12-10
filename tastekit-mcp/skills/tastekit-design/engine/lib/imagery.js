@@ -47,9 +47,9 @@ function slotCount(slot, p, nicheId) {
         return 0;
     switch (slot) {
         case "hero": return p?.images ?? heroCount(p);
-        case "gallery": return 6;
-        case "work-index": return mentions ? 5 : 0;
-        case "product-grid": return 6;
+        case "gallery": return p?.images !== undefined ? Math.min(p.images, 8) : 6;
+        case "work-index": return p?.images !== undefined ? Math.min(p.images, 9) : mentions ? 5 : 0;
+        case "product-grid": return p?.images !== undefined ? Math.min(p.images, 8) : 6;
         case "product-detail": return 3;
         case "case-study": return 2;
         case "story": return 1;

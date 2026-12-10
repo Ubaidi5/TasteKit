@@ -36,6 +36,8 @@ export interface Brief {
   nav?: string;
   /** a team (about, meet the team) recipe or family from the team catalog (id or name) */
   team?: string;
+  /** a work (portfolio, gallery, case studies, listings, collection, dishes, before and after) recipe or family from the work catalog (id or name) */
+  work?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";

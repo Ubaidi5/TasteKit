@@ -45,6 +45,8 @@ import { NAV_RECIPES, NAV_FAMILIES, NAV_PHONE_MENUS, NAV_PHONE_RULES, NAV_A11Y_R
 import { askedNav, briefPageCount, heroIsPhoto, navBlock, navCatalog, pickNav } from "../dist/lib/nav.js";
 import { TEAM_RECIPES, TEAM_FAMILIES, TEAM_PHONE_LAYOUTS, TEAM_PHONE_RULES, TEAM_HONESTY_RULES, getTeam } from "../dist/data/team.js";
 import { TEAM_ASK, TEAM_NAMED, TEAM_SIGNAL, askedTeam, pickTeam, teamAsPattern, teamBlock, teamCatalog, teamContext, teamSize } from "../dist/lib/team.js";
+import { WORK_RECIPES, WORK_FAMILIES, WORK_PHONE_LAYOUTS, WORK_PHONE_RULES, WORK_HONESTY_RULES, getWork } from "../dist/data/work.js";
+import { WORK_ASK, WORK_NO, askedWork, pickWork, workAsPattern, workBlock, workCatalog, workContext, workCount, workKind } from "../dist/lib/work.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -1576,6 +1578,113 @@ t("team: the full recipe and the spec block carry the honesty rules and the phon
     assert.match(blk, /\*\*Phone \(/, `${r.id}: the phone plan travels with the block`);
     assert.match(blk, /never stock or AI faces/, `${r.id}: the honesty rule travels with the block`);
     assert.match(blk, /get_team_catalog/);
+    assert.ok(blk.length < 900, `${r.id}: the spec block stays compact (${blk.length})`);
+  }
+});
+
+t("work: catalog is complete, every recipe has a full phone plan with no hover-only items and no sideways page, and every niche has a choice", () => {
+  const ids = new Set();
+  const layouts = Object.keys(WORK_PHONE_LAYOUTS);
+  assert.ok(WORK_RECIPES.length >= 20 && WORK_RECIPES.length <= 24, `20–24 recipes (${WORK_RECIPES.length})`);
+  assert.ok(WORK_FAMILIES.length >= 7 && WORK_FAMILIES.length <= 8, `7–8 families (${WORK_FAMILIES.length})`);
+  for (const r of WORK_RECIPES) {
+    assert.ok(!ids.has(r.id), `duplicate work recipe ${r.id}`); ids.add(r.id);
+    assert.ok(WORK_FAMILIES.some((x) => x.id === r.family), `${r.id}: unknown family`);
+    assert.ok(r.layers.length >= 2 && r.bestFor.length && r.kinds.length && r.wireframe && r.head && r.item && r.grid && r.a11y && r.honesty && r.studiedFrom && r.needs.includes("items"), `${r.id}: missing fields`);
+    if (r.needs.includes("photos") || r.needs.includes("video")) assert.ok(r.images > 0, `${r.id}: needs real photos, so the imagery plan sources them`);
+    if (!r.images) assert.ok(!r.needs.includes("photos"), `${r.id}: no pictures, needs none`);
+    assert.ok(r.holds[0] >= 1 && r.holds[1] >= r.holds[0], `${r.id}: holds range`);
+    if (r.kinds.includes("beforeAfter")) assert.ok(r.kinds.length > 1 ? /permission|consent/i.test(r.honesty) : r.needs.includes("consent") && /consent/i.test(r.honesty), `${r.id}: before and after carries consent`);
+    if (r.kinds.every((k) => k === "products" || k === "listings")) assert.ok(r.needs.includes("prices"), `${r.id}: things to buy carry real prices`);
+    for (const nid of r.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${r.id}: unknown niche ${nid}`);
+    const m = r.mobile;
+    assert.ok(layouts.includes(m.layout), `${r.id}: unknown phone layout ${m.layout}`);
+    assert.ok(m.order.length >= 2, `${r.id}: phone order too short`);
+    for (const k of ["items", "visual", "tap", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 10, `${r.id}: phone ${k}`);
+    const px = [...m.tap.matchAll(/(\d+)px/g)].map((x) => +x[1]);
+    assert.ok(px.length && px.every((v) => v >= 44), `${r.id}: phone taps name 44px+ targets (${m.tap})`);
+    // Nothing is only reachable by hover, and nothing scrolls the page sideways.
+    assert.doesNotMatch(`${r.a11y} ${r.motion} ${m.items} ${m.tap}`, /only on hover|hover to (?:open|reveal|see)/i, `${r.id}: never hover-only`);
+    if (r.interaction === "preview") assert.match(`${m.items} ${m.visual}`, /thumbnail/i, `${r.id}: the hover preview becomes a thumbnail on phones`);
+    if (r.show === "strip") assert.ok(["snap-row", "one-col"].includes(m.layout), `${r.id}: a strip becomes a contained row or turns vertical on phones`);
+    if (m.layout === "snap-row") assert.match(`${m.items} ${m.watch} ${m.tap} ${WORK_PHONE_LAYOUTS[m.layout]}`, /contained|inside itself|never the page/i, `${r.id}: a swipe row is contained on phones`);
+    if (["filter", "open", "drag", "play", "shop"].includes(r.interaction)) assert.match(r.a11y, /button|dialog|link|range|tab|input|focus/i, `${r.id}: what it opens is a real control`);
+    // Builders copy the example copy: no placeholder work or slop in the wireframes.
+    assert.ok(!/lorem|acme|john doe|jane (?:doe|smith)|seamless|cutting[- ]edge|\$XX|project (?:one|two|1|2)\b/i.test(`${r.wireframe} ${r.item}`), `${r.id}: slop in the wireframe`);
+  }
+  assert.ok(WORK_FAMILIES.every((x) => WORK_RECIPES.some((r) => r.family === x.id)), "every family has a recipe");
+  for (const fam of WORK_FAMILIES) assert.ok(WORK_RECIPES.filter((r) => r.family === fam.id).every((r) => r.mobile.order.length && WORK_PHONE_LAYOUTS[r.mobile.layout]), `${fam.id}: every recipe carries a phone plan`);
+  assert.ok(new Set(WORK_RECIPES.map((r) => r.mobile.layout)).size >= 7, "phone layouts vary");
+  assert.ok(new Set(WORK_RECIPES.map((r) => r.show)).size >= 7, "carriers vary");
+  for (const k of ["cases", "photos", "products", "listings", "dishes", "beforeAfter", "videos"]) assert.ok(WORK_RECIPES.filter((r) => r.kinds.includes(k)).length >= 2, `kind ${k} has a choice`);
+  assert.ok(WORK_PHONE_RULES.length >= 8 && WORK_HONESTY_RULES.length >= 6);
+  assert.ok(WORK_PHONE_RULES.some((x) => /Hover previews/.test(x)) && WORK_PHONE_RULES.some((x) => /chips/.test(x)) && WORK_PHONE_RULES.some((x) => /two columns/.test(x)) && WORK_PHONE_RULES.some((x) => /No sideways page scroll/.test(x)) && WORK_PHONE_RULES.some((x) => /lazy/.test(x)), "phone rules: thumbnails, chips, two columns, contained strips, lazy images");
+  assert.ok(WORK_HONESTY_RULES.some((x) => /stock photos/.test(x)) && WORK_HONESTY_RULES.some((x) => /written consent/.test(x)) && WORK_HONESTY_RULES.some((x) => /permission/.test(x)) && WORK_HONESTY_RULES.some((x) => /alt text/.test(x)), "honesty rules: real work, consent, permission, alt text");
+  for (const nid of library().niches.map((x) => x.id)) assert.ok(WORK_RECIPES.filter((r) => r.bestFor.includes(nid)).length >= 2, `niche ${nid} has fewer than 2 work recipes`);
+});
+t("work: picked by what the business has to show; before and after only when asked; asked by id or family; in the spec", () => {
+  assert.equal(askedWork("work: archive-table please")?.id, "archive-table");
+  assert.equal(askedWork("use the listings family")?.family, "listings");
+  assert.equal(askedWork("a masonry wall of photographs of the venue")?.id, "masonry-gallery");
+  assert.equal(workCount("an architecture studio, 40 projects since 2004"), 40);
+  assert.equal(workKind("a real estate agency, homes for sale", "real-estate"), "listings");
+  assert.equal(workKind("a skin clinic with before and after results", "health-clinic"), "beforeAfter");
+  assert.equal(workKind("a nihari restaurant, signature dishes", "restaurant"), "dishes");
+  assert.equal(workKind("a coffee shop in Lahore", "coffee-cafe", "gallery"), "photos", "a café's gallery is photos, not a shop");
+  assert.ok(WORK_ASK.test("add a portfolio") && WORK_ASK.test("before and after photos") && WORK_ASK.test("homes for sale") && !WORK_ASK.test("a coffee shop in Lahore"));
+  assert.ok(WORK_NO.test("no portfolio yet") && WORK_NO.test("skip the gallery") && !WORK_NO.test("our portfolio"));
+  assert.equal(pickWork({ brief: { product: "a studio", work: "drawing-sheet" }, nicheId: "architecture-studio", rand: rng(1) }).recipe.id, "drawing-sheet");
+  const many = (brief, nicheId, slot) => [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickWork({ brief, nicheId, slot, rand: rng(i) }));
+  const ids = (brief, nicheId, slot) => many(brief, nicheId, slot).map((x) => x.recipe.id);
+  const kindsOk = (brief, nicheId, slot) => many(brief, nicheId, slot).every((w) => w.recipe.kinds.includes(w.kind) && w.alternatives.length === 2 && w.alternatives.every((a) => a.family !== w.recipe.family));
+  for (const [brief, nid, slot] of [[{ product: "an architecture studio in Lahore" }, "architecture-studio", "work-index"], [{ product: "a real estate agency, homes for sale" }, "real-estate", "product-grid"], [{ product: "an online clothing store, lawn collection" }, "fashion-ecommerce", "product-grid"], [{ product: "a wedding photographer" }, "wedding", "work-index"], [{ product: "a restaurant, menu photos by course" }, "restaurant", "gallery"]]) assert.ok(kindsOk(brief, nid, slot), `${brief.product}: the recipe shows what the business has, alternatives from other families`);
+  // Before and after never comes uninvited, and always with the consent rule.
+  for (const [brief, nid] of [[{ product: "a dental clinic in Lahore, gallery of the clinic" }, "health-clinic"], [{ product: "a salon in Lahore, gallery" }, "beauty-salon"], [{ product: "a home decor store" }, "furniture-home"]]) assert.ok(!ids(brief, nid).some((x) => getWork(x).kinds.includes("beforeAfter")), `${brief.product}: no before and after unless asked`);
+  const ba = many({ product: "a dental clinic, before and after smile makeovers" }, "health-clinic", "gallery");
+  assert.ok(ba.every((w) => w.recipe.family === "proof"), `before and after gets the proof family: ${ba.map((w) => w.recipe.id)}`);
+  assert.match(workBlock(ba[0]), /consent/);
+  for (const kind of ["products", "listings", "dishes"]) assert.match(workBlock({ ...ba[0], recipe: WORK_RECIPES.find((r) => r.kinds.includes(kind)), kind }), /real,? (?:price|products, prices)|real prices/, `${kind}: the block asks for real prices`);
+  // What it is, how much, and the niche.
+  assert.ok(ids({ product: "a real estate agency, homes for sale" }, "real-estate", "product-grid").filter((x) => x === "property-listings").length >= 6, "homes for sale get listings");
+  assert.ok(ids({ product: "a wedding photographer in Lahore" }, "wedding", "work-index").every((x) => ["grids", "sideways"].includes(getWork(x).family)), "a wedding photographer shows photographs to browse");
+  assert.ok(ids({ product: "a film production studio, showreel and films" }, "creative-agency", "work-index").filter((x) => x === "reel-grid").length >= 5, "films get the reel grid");
+  assert.ok(ids({ product: "a charity building schools, map of projects across 12 districts" }, "edtech", "work-index").filter((x) => x === "project-map").length >= 5, "a map of projects gets the map");
+  assert.ok(ids({ product: "a nihari restaurant, signature dishes" }, "restaurant", "gallery").every((x) => getWork(x).family === "table"), "a restaurant shows its dishes");
+  const saas = many({ product: "an accounting SaaS with customer stories" }, "saas", "work-index");
+  assert.ok(saas.every((w) => !w.photos) && saas.every((w) => workAsPattern(w).images === 0), "no stock photos sourced for a SaaS's cases");
+  // The section comes with work to show, not by default; and replaces the library pattern.
+  const slots = (q) => { const d = decide(q); const dna = composeDNA(d.brief, d.direction); return { dna, d, sec: dna.layout.sections.find((x) => dna.work && x.pattern.id === dna.work.recipe.id) }; };
+  for (const q of ["an architecture studio in Lahore, 40 projects since 2004", "a real estate agency in DHA Lahore, homes for sale", "a wedding photographer in Lahore", "a skin clinic with before and after results", "an accounting SaaS with customer stories", "a nihari restaurant in Lahore, signature dishes"]) {
+    const { dna, d, sec } = slots(q);
+    assert.ok(sec && dna.work, `${q}: has a work section`);
+    assert.match(sec.pattern.description, /\*\*Work\*\* block/, "the work slot uses the catalog recipe");
+    assert.match(buildSpec(d.direction, d.brief, dna), /## Work — /);
+  }
+  for (const q of ["a dental clinic in Lahore", "an accounting SaaS"]) {
+    const { dna, d } = slots(q);
+    assert.ok(!dna.work && !dna.layout.sections.some((x) => ["work-index", "gallery", "product-grid"].includes(x.slot)), `${q}: nothing to show, no work section`);
+    assert.doesNotMatch(buildSpec(d.direction, d.brief, dna), /## Work — /);
+  }
+  const no = slots("an architecture studio in Lahore, no portfolio yet");
+  assert.ok(!no.dna.work && no.dna.layout.leftOut.some((x) => x.slot === "work-index"), "a brief that says no portfolio loses the niche's one, and says why");
+  assert.ok(workContext({ product: "a law firm, notable matters" }, { nicheId: "law-consulting" }).photos === false, "no stock photos for a law firm's matters");
+});
+t("work: the full recipe and the spec block carry the honesty rules and the phone plan, compactly", () => {
+  const doc = workCatalog("before-after-slider");
+  assert.match(doc, /Every work section on phones:/);
+  assert.match(doc, /Every work section stays honest and works for everyone:/);
+  assert.match(doc, /written consent/);
+  assert.ok(doc.includes(getWork("before-after-slider").wireframe.split("\n")[2]), "full recipe carries the wireframe");
+  assert.match(workCatalog("listings"), /property-listings/);
+  assert.match(workCatalog("restaurant"), /dish-gallery/);
+  assert.match(workCatalog("beforeAfter"), /results-pairs/);
+  assert.match(workCatalog(), /## The real work, honestly shown/);
+  for (const r of WORK_RECIPES) for (const photos of [true, false]) {
+    const blk = workBlock({ recipe: r, asked: false, why: ["made for this kind of business"], alternatives: WORK_RECIPES.filter((x) => x.family !== r.family).slice(0, 2), kind: r.kinds[0], photos });
+    assert.match(blk, /\*\*Phone \(/, `${r.id}: the phone plan travels with the block`);
+    assert.match(blk, /\*\*Honest:\*\*/, `${r.id}: the honesty rule travels with the block`);
+    assert.match(blk, /never sideways page scroll/);
+    assert.match(blk, /get_work_catalog/);
     assert.ok(blk.length < 900, `${r.id}: the spec block stays compact (${blk.length})`);
   }
 });
