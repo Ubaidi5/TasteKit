@@ -272,7 +272,8 @@ ${u.elevation.directionNote ? `- Direction notes: ${u.elevation.directionNote}` 
 ${u.notes.map((n) => `- ${n}`).join("\n")}`;
 }
 
-export function uiResponsiveBlock(u: UiSystem): string {
+/** With a Nav block in the spec, its nav line moves there (the Nav block carries the header's phone plan). */
+export function uiResponsiveBlock(u: UiSystem, navBlock = false): string {
   return `## Responsive
-${u.responsive.map((r) => `- ${r}`).join("\n")}`;
+${u.responsive.filter((r) => !navBlock || !/^Nav collapses/.test(r)).map((r) => `- ${r}`).join("\n")}`;
 }

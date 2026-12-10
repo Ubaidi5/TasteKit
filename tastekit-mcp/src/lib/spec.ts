@@ -15,6 +15,7 @@ import { processBlock } from "./process.js";
 import { pricingBlock } from "./pricing.js";
 import { statsBlock } from "./stats.js";
 import { faqBlock } from "./faq.js";
+import { navBlock } from "./nav.js";
 import { heroBlock } from "./hero.js";
 import { copyBlock } from "./copy.js";
 import { MOMENTS, type Moment } from "../data/moments.js";
@@ -228,10 +229,10 @@ ${dna?.style ? styleBlock(dna.style, dna.color, theme) + "\n" : ""}
 ## Layout
 ${list(d.layout)}
 
-${dna ? heroBlock(dna.hero) + "\n\n" : ""}${layoutBlock(structure, dna)}
+${dna ? navBlock(dna.nav) + "\n\n" + heroBlock(dna.hero) + "\n\n" : ""}${layoutBlock(structure, dna)}
 ${dna?.stats ? "\n" + statsBlock(dna.stats) + "\n" : ""}${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna?.pricing ? "\n" + pricingBlock(dna.pricing) + "\n" : ""}${dna?.faq ? "\n" + faqBlock(dna.faq) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + "\n" : ""}
 
-${uiResponsiveBlock(ui)}
+${uiResponsiveBlock(ui, !!dna?.nav)}
 
 ## Components
 ${list(d.components)}
@@ -358,19 +359,20 @@ export function patternBlock(p: MotionPattern): string {
     p.perf ? `Performance: ${p.perf}` : "",
     p.reducedMotion ? `Reduced motion: ${p.reducedMotion}` : "",
     p.avoidWhen ? `Don't use for: ${p.avoidWhen}` : "",
+    p.group === "webgl" && library().motion.webglRules.length ? `WebGL rules:\n${library().motion.webglRules.slice(0, 6).map((r) => `- ${r}`).join("\n")}` : "",
   ].filter(Boolean).join("\n");
 }
 
 /**
  * A recipe without its code: the spec names it and its limits, and the code comes from get_motion_recipes.
  * Full code for every recipe pushed get_design_spec past the MCP output limit (65k chars for one café page).
+ * Its "Don't use for" note comes with the code too (the picker already kept the pattern away from those cases).
  */
 export function patternSummary(p: MotionPattern): string {
   const params = Object.entries(p.params ?? {}).filter(([, v]) => v !== "" && v != null).map(([k, v]) => `${k} ${typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ");
   return [
     `- **${p.name}** (\`${p.id}\`, ${p.level}${p.library !== "none" ? `, ${p.library}` : ""})${params ? ` · measured: ${params}` : ""}`,
     p.reducedMotion ? `  Reduced motion: ${p.reducedMotion}` : "",
-    p.avoidWhen ? `  Don't use for: ${p.avoidWhen}` : "",
   ].filter(Boolean).join("\n");
 }
 
@@ -402,7 +404,7 @@ Each one owns exactly the section named. Everything else on the page stays calm 
 
 ${m.moments.map((x, i) => momentSummary(x.moment, { slot: x.slot, patternName: x.pattern?.name, asked: x.asked }, i === 0)).join("\n\n")}
 
-` : ""}Use exactly these patterns (${m.patterns.length}):
+` : ""}Use exactly these patterns (${m.patterns.length}; each one's "don't use for" comes with its code):
 ${m.patterns.map(patternSummary).join("\n")}
 ${(() => {
   // The direction's own signature (e.g. a terminal typewriter for dev tools), if it isn't a generic reveal.
@@ -410,7 +412,7 @@ ${(() => {
   const sig = directionSignature(m, directionRecipes);
   return sig ? `\n#### Direction signature: ${sig.name} (\`${sig.id}\`, ${sig.level})\n${sig.use}\nCode: fetch \`${sig.id}\` with \`get_motion_recipes\` (listed in the fetch line below).` : "";
 })()}
-${m.webgl ? `\n### ${level === "cinematic" ? "WebGL signature — build it in the hero (or one full-bleed band)" : "Optional WebGL signature — use once, in the hero or one band"}\n${patternSummary(m.webgl)}${m.webgl.fallback ? `\n  Fallback: ${m.webgl.fallback}` : ""}${M.webglRules.length ? `\nWebGL rules:\n${M.webglRules.slice(0, 6).map((r) => `- ${r}`).join("\n")}` : ""}` : ""}
+${m.webgl ? `\n### ${level === "cinematic" ? "WebGL signature — build it in the hero (or one full-bleed band)" : "Optional WebGL signature — use once, in the hero or one band"}\n${patternSummary(m.webgl)}${m.webgl.fallback ? `\n  Fallback: ${m.webgl.fallback}` : ""}${M.webglRules.length ? `\nWebGL rules (one effect per viewport, the canvas never the LCP, text stays real DOM, one static frame for reduced motion) and the pattern's "don't use for" come with its code from \`get_motion_recipes\`.` : ""}` : ""}
 
 ${(() => {
   const sig = directionSignature(m, directionRecipes);

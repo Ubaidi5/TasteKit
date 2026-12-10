@@ -11,6 +11,7 @@ import { pickPricing, pricingAsPattern, type PricingDNA } from "./pricing.js";
 import { STATS_ASK, briefFigures, pickStats, statsAsPattern, type StatsDNA } from "./stats.js";
 import { FAQ_ASK, FAQ_NO, FAQ_SIGNAL, faqAsPattern, pickFaq, type FaqDNA } from "./faq.js";
 import { heroAsPattern, pickHero, type HeroDNA } from "./hero.js";
+import { navAsPattern, pickNav, type NavDNA } from "./nav.js";
 import { pickUiSystem, type UiSystem } from "./ui-system.js";
 import { type Direction, type Palette } from "../data/directions.js";
 import { type Brief, motionLevel, tokenize } from "./brief-utils.js";
@@ -70,6 +71,8 @@ export interface DesignDNA {
   stats?: StatsDNA;
   /** the FAQ recipe from the FAQ catalog (when the page has an FAQ section) */
   faq?: FaqDNA;
+  /** the header and its phone menu from the nav catalog (every page has one) */
+  nav: NavDNA;
   layout: {
     grid?: { id: string; name: string; description: string };
     rhythm?: { id: string; name: string; description: string };
@@ -565,6 +568,13 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const heroSection = { slot: "hero", pattern: heroAsPattern(hero.recipe), mustHave: heroAt >= 0 ? layout.sections[heroAt].mustHave : [] };
   if (heroAt >= 0) layout.sections[heroAt] = heroSection;
   else layout.sections.splice(layout.sections[0]?.slot === "nav" ? 1 : 0, 0, heroSection);
+  // The header comes from the nav catalog (every page has one), paired with a phone menu and read against the hero
+  // it sits on; on its own seed so other layers don't shift.
+  const nav = pickNav({ brief, nicheId: niche?.id, directionWords: primary, hero: hero.recipe, rand: rng(seedFrom(seed, "nav")) });
+  const navAt = layout.sections.findIndex((s) => s.slot === "nav");
+  const navSection = { slot: "nav", pattern: navAsPattern(nav.recipe), mustHave: navAt >= 0 ? layout.sections[navAt].mustHave : [] };
+  if (navAt >= 0) layout.sections[navAt] = navSection;
+  else layout.sections.unshift(navSection);
   // The footer comes from the footer catalog too. When its closing band is the page's last ask, the separate
   // closing CTA section goes: two calls to action stacked at the bottom read as one too many.
   const footer = pickFooter({ brief, nicheId: niche?.id, directionWords: primary, hero: hero.recipe, rand: rng(seedFrom(seed, "footer")) });
@@ -643,7 +653,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
   const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
   const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, layout };
+  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, nav, layout };
 }
 
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */

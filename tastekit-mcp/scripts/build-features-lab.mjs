@@ -151,7 +151,7 @@ ${renders.join("\n")}
 ${bar("features", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 03 · Features Lab</span><span>${FEATURES.length} recipes · ${FEATURE_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
+    <p class="hl-k mono rv"><span>Lab 04 · Features Lab</span><span>${FEATURES.length} recipes · ${FEATURE_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[FEATURES.length] ?? FEATURES.length} ways</span><em>to show what you get.</em></h1>
     <p class="hl-side rv" style="--d:.15s">A features section is not three icon cards. Each recipe here was studied from about 500 Dribbble shots and real sites: what proves each feature (a crop of the product, a photo, a number, a drawing), how the list is laid out, what moves, and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.</p>
   </section>

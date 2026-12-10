@@ -164,7 +164,7 @@ ${renders.join("\n")}
 ${bar("faq", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 07 · FAQ Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
+    <p class="hl-k mono rv"><span>Lab 08 · FAQ Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} ways</span><em>to answer before they ask.</em></h1>
     <p class="hl-side rv" style="--d:.15s">An FAQ is not a centred 'Frequently Asked Questions' over eight grey boxes of invented questions. Each recipe here was studied from 663 Dribbble shots (about 170 looked at closely) and shaped by how people look for the answer: a short list right under the prices, topics, search, a person who answers, a policy table, a checklist for the visit, a yes/no check of who qualifies. Each names what it needs from the client, how its disclosure works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px. TasteKit only adds the section when there are real questions (a regulated niche, a costly purchase, doubts about the price, a visit with logistics), and picks one; you can also ask for one by name.</p>
   </section>
