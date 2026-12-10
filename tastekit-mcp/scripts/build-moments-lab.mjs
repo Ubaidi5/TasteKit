@@ -145,7 +145,7 @@ ${MOMENTS.map((m) => `/* ---- ${m.id} ---- */\n${m.css}`).join("\n")}
 ${bar("moments", "..")}
 <main>
   <section class="ml-intro" aria-labelledby="ml-title">
-    <p class="ml-k mono rv"><span>Lab 04 · Moments Lab</span><span>${MOMENTS.length} moments · ${pinned} pin the screen</span></p>
+    <p class="ml-k mono rv"><span>Lab 05 · Moments Lab</span><span>${MOMENTS.length} moments · ${pinned} pin the screen</span></p>
     <h1 id="ml-title" class="rv"><span>${WORDS[MOMENTS.length] ?? MOMENTS.length} moments</span><em>worth scrolling for.</em></h1>
     <p class="ml-side rv" style="--d:.15s">The memorable part of a page, running on the exact code TasteKit hands to the builder. Scroll slowly, then fast, then back up. Try a phone width and reduced motion too.</p>
   </section>

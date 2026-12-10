@@ -19,6 +19,8 @@ const { footerCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/footer
 const { FOOTERS, FOOTER_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/footers.js")).href);
 const { featuresCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/features.js")).href);
 const { FEATURES, FEATURE_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/features.js")).href);
+const { testimonialsCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/testimonials.js")).href);
+const { TESTIMONIALS, TESTIMONIAL_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/testimonials.js")).href);
 const write = (rel, text) => {
   const p = join(SK, rel);
   mkdirSync(dirname(p), { recursive: true });
@@ -335,6 +337,12 @@ console.error(`skills built: ${readdirSync(SK).map((d) => `${d} (${count(d)} md)
   let md = banner + featuresCatalog() + "\n\n# Every features section on phones\n" + FEATURE_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
   for (const f of FEATURES) md += "\n" + featuresCatalog(f.id).replace(/^- \*\*Every features section on phones:\*\*.*\n?/m, "") + "\n";
   write("tastekit-layout/references/features.md", md);
+}
+// ---------- testimonials catalog ----------
+{
+  let md = banner + testimonialsCatalog() + "\n\n# Every testimonials section on phones\n" + TESTIMONIAL_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
+  for (const t of TESTIMONIALS) md += "\n" + testimonialsCatalog(t.id).replace(/^- \*\*Every testimonials section on phones:\*\*.*\n?/m, "") + "\n";
+  write("tastekit-layout/references/testimonials.md", md);
 }
 
 

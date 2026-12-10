@@ -22,6 +22,8 @@ export interface Brief {
   footer?: string;
   /** a features recipe or family from the features catalog (id or name) */
   features?: string;
+  /** a testimonials recipe or family from the testimonials catalog (id or name) */
+  testimonials?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";

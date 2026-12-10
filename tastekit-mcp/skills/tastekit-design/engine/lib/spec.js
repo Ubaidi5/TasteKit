@@ -8,6 +8,7 @@ import { styleBlock } from "./styles.js";
 import { imageryBlock } from "./imagery.js";
 import { footerBlock } from "./footer.js";
 import { featuresBlock } from "./features.js";
+import { testimonialsBlock } from "./testimonials.js";
 import { heroBlock } from "./hero.js";
 import { copyBlock } from "./copy.js";
 import { MOMENTS } from "../data/moments.js";
@@ -208,7 +209,7 @@ ${dna?.style ? styleBlock(dna.style, dna.color, theme) + "\n" : ""}
 ${list(d.layout)}
 
 ${dna ? heroBlock(dna.hero) + "\n\n" : ""}${layoutBlock(structure, dna)}
-${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + "\n" : ""}
+${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + "\n" : ""}
 
 ${uiResponsiveBlock(ui)}
 

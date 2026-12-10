@@ -14,6 +14,7 @@ export const briefShape = {
     hero: z.string().optional().describe("Optional hero from the hero catalog: a recipe id (e.g. photo-annotation-pin), a family id (e.g. peek-band) or its name. Leave empty to let TasteKit pick."),
     footer: z.string().optional().describe("Optional footer from the footer catalog: a recipe id (e.g. scene-photo-sky), a family id (e.g. quiet-line) or its name. Leave empty to let TasteKit pick."),
     features: z.string().optional().describe("Optional features section from the features catalog: a recipe id (e.g. index-preview), a family id (e.g. bento) or its name. Leave empty to let TasteKit pick."),
+    testimonials: z.string().optional().describe("Optional testimonials section from the testimonials catalog: a recipe id (e.g. card-deck), a family id (e.g. wall) or its name. Leave empty to let TasteKit pick."),
     style: z.string().optional().describe("Optional visual style the user asked for (glassmorphism, liquid glass, aurora, bento grid, neubrutalism, claymorphism, neumorphism, skeuomorphism, flat, material, minimal) or 'none' / 'you decide'"),
 };
 export const BriefSchema = z.object(briefShape);

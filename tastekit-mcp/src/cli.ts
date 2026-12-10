@@ -14,6 +14,7 @@
 
 import { footerCatalog } from "./lib/footer.js";
 import { featuresCatalog } from "./lib/features.js";
+import { testimonialsCatalog } from "./lib/testimonials.js";
 import { heroCatalog } from "./lib/hero.js";
 import { readFileSync } from "node:fs";
 import { DIRECTIONS, getDirection } from "./data/directions.js";
@@ -74,6 +75,7 @@ const brief = (): Brief => ({
   hero: flags.hero,
   footer: flags.footer,
   features: flags.features,
+  testimonials: flags.testimonials,
 });
 
 switch (cmd) {
@@ -173,6 +175,12 @@ switch (cmd) {
   case "features":
   case "feature": {
     out(featuresCatalog(pos.join(" ") || undefined));
+    break;
+  }
+  case "testimonials":
+  case "testimonial":
+  case "reviews": {
+    out(testimonialsCatalog(pos.join(" ") || undefined));
     break;
   }
   case "footers":
