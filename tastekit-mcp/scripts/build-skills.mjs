@@ -23,6 +23,8 @@ const { testimonialsCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/
 const { TESTIMONIALS, TESTIMONIAL_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/testimonials.js")).href);
 const { processCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/process.js")).href);
 const { PROCESS_RECIPES, PROCESS_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/process.js")).href);
+const { pricingCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/pricing.js")).href);
+const { PRICING_RECIPES, PRICING_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/pricing.js")).href);
 const write = (rel, text) => {
   const p = join(SK, rel);
   mkdirSync(dirname(p), { recursive: true });
@@ -351,6 +353,12 @@ console.error(`skills built: ${readdirSync(SK).map((d) => `${d} (${count(d)} md)
   let md = banner + processCatalog() + "\n\n# Every how-it-works section on phones\n" + PROCESS_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
   for (const p of PROCESS_RECIPES) md += "\n" + processCatalog(p.id).replace(/^- \*\*Every how-it-works section on phones:\*\*.*\n?/m, "") + "\n";
   write("tastekit-layout/references/process.md", md);
+}
+// ---------- pricing catalog ----------
+{
+  let md = banner + pricingCatalog() + "\n\n# Every pricing section on phones\n" + PRICING_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
+  for (const p of PRICING_RECIPES) md += "\n" + pricingCatalog(p.id).replace(/^- \*\*Every pricing section on phones:\*\*.*\n?/m, "") + "\n";
+  write("tastekit-layout/references/pricing.md", md);
 }
 
 

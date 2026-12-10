@@ -1,4 +1,4 @@
-// Shared chrome for the TasteKit preview pages (gallery, Hero Lab, Features Lab, How It Works Lab, Testimonials Lab, Footer Lab, Moments Lab): one type system, one palette,
+// Shared chrome for the TasteKit preview pages (gallery, Hero Lab, Features Lab, How It Works Lab, Pricing Lab, Testimonials Lab, Footer Lab, Moments Lab): one type system, one palette,
 // one top bar and one footer, so the pages read as one carefully made site.
 
 export const FONTS_HREF = "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
@@ -75,9 +75,10 @@ export const bar = (active, base = ".") => `<header class="bar" id="bar">
     <a class="u"${active === "heroes" ? ' aria-current="page"' : ""} href="${base}/hero-lab/index.html"><span>02</span>Hero Lab</a>
     <a class="u"${active === "features" ? ' aria-current="page"' : ""} href="${base}/features-lab/index.html"><span>03</span>Features Lab</a>
     <a class="u"${active === "process" ? ' aria-current="page"' : ""} href="${base}/how-it-works-lab/index.html"><span>04</span>How It Works Lab</a>
-    <a class="u"${active === "testimonials" ? ' aria-current="page"' : ""} href="${base}/testimonials-lab/index.html"><span>05</span>Testimonials Lab</a>
-    <a class="u"${active === "footers" ? ' aria-current="page"' : ""} href="${base}/footer-lab/index.html"><span>06</span>Footer Lab</a>
-    <a class="u"${active === "moments" ? ' aria-current="page"' : ""} href="${base}/moments-lab/index.html"><span>07</span>Moments Lab</a>
+    <a class="u"${active === "pricing" ? ' aria-current="page"' : ""} href="${base}/pricing-lab/index.html"><span>05</span>Pricing Lab</a>
+    <a class="u"${active === "testimonials" ? ' aria-current="page"' : ""} href="${base}/testimonials-lab/index.html"><span>06</span>Testimonials Lab</a>
+    <a class="u"${active === "footers" ? ' aria-current="page"' : ""} href="${base}/footer-lab/index.html"><span>07</span>Footer Lab</a>
+    <a class="u"${active === "moments" ? ' aria-current="page"' : ""} href="${base}/moments-lab/index.html"><span>08</span>Moments Lab</a>
   </nav>
   <div class="bar-end"><span class="mono clock" data-clock aria-label="Local time in Lahore">LHR --:--:--</span><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a></div>
 </header>`;
@@ -86,7 +87,7 @@ export const foot = (base = ".") => `<footer class="foot">
   <div class="foot-top">
     <p class="foot-lede">One line of brief in, <em>a designed site out.</em></p>
     <div class="foot-cols">
-      <div><p class="mono">Explore</p><a class="u" href="${base}/index.html#work">All work</a><a class="u" href="${base}/hero-lab/index.html">Hero Lab</a><a class="u" href="${base}/features-lab/index.html">Features Lab</a><a class="u" href="${base}/how-it-works-lab/index.html">How It Works Lab</a><a class="u" href="${base}/testimonials-lab/index.html">Testimonials Lab</a><a class="u" href="${base}/footer-lab/index.html">Footer Lab</a><a class="u" href="${base}/moments-lab/index.html">Moments Lab</a></div>
+      <div><p class="mono">Explore</p><a class="u" href="${base}/index.html#work">All work</a><a class="u" href="${base}/hero-lab/index.html">Hero Lab</a><a class="u" href="${base}/features-lab/index.html">Features Lab</a><a class="u" href="${base}/how-it-works-lab/index.html">How It Works Lab</a><a class="u" href="${base}/pricing-lab/index.html">Pricing Lab</a><a class="u" href="${base}/testimonials-lab/index.html">Testimonials Lab</a><a class="u" href="${base}/footer-lab/index.html">Footer Lab</a><a class="u" href="${base}/moments-lab/index.html">Moments Lab</a></div>
       <div><p class="mono">Built from</p><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a><span style="display:block;padding-block:7px;color:var(--night-muted);font-size:15px">26 niche studies, 82 measured sites, 30 templates</span></div>
     </div>
   </div>

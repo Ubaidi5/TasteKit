@@ -35,6 +35,8 @@ import { TESTIMONIALS, TESTIMONIAL_FAMILIES, TESTIMONIAL_PHONE_LAYOUTS, TESTIMON
 import { askedTestimonials, pickTestimonials, testimonialsBlock, testimonialsCatalog } from "../dist/lib/testimonials.js";
 import { PROCESS_RECIPES, PROCESS_FAMILIES, PROCESS_PHONE_LAYOUTS, PROCESS_PHONE_RULES, PROCESS_PHONE_SUMMARY, getProcess } from "../dist/data/process.js";
 import { askedProcess, pickProcess, processBlock, processCatalog } from "../dist/lib/process.js";
+import { PRICING_RECIPES, PRICING_FAMILIES, PRICING_PHONE_LAYOUTS, PRICING_PHONE_RULES, getPricing } from "../dist/data/pricing.js";
+import { askedPricing, pickPricing, pricingBlock, pricingCatalog } from "../dist/lib/pricing.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -514,13 +516,15 @@ t("decide: one line in, full brief out; the user's words always win; brands vary
   const v1 = decide("website for Chai Khana, a coffee shop", {}, 1), v0 = decide("website for Chai Khana, a coffee shop", {}, 0);
   assert.ok(v1.brief.vibe !== v0.brief.vibe || v1.direction.id !== v0.direction.id, "a variant is another take");
 });
-t("moments: spec names the section and prints the recipe", () => {
+t("moments: spec names the section and the fetch line brings the code", () => {
   const d = getDirection("warm-organic");
   const b = { product: "Daal Roti — desi restaurant with a big menu", vibe: "warm, bold, playful", motion: "expressive — menu should scroll horizontally" };
   const spec = buildSpec(d, b, composeDNA(b, d));
   assert.match(spec, /### Signature moments \([12]\)/);
   assert.match(spec, /Horizontal rail \(`horizontal-rail`\) → the \*\*menu-list\*\* section/);
-  assert.match(spec, /class="rail-track"/);
+  // The code is fetched like every other recipe (inline code pushed specs toward the MCP output limit).
+  assert.match(spec, /call `get_motion_recipes` with `ids: \[[^\]]*"horizontal-rail"/);
+  assert.match(motionRecipeDoc("horizontal-rail"), /class="rail-track"/);
 });
 
 t("imagery: budgeted, image-free sections, niche-safe treatments, portfolio shows only the work", () => {
@@ -625,7 +629,7 @@ t("layout: a café gets shop and subscription sections only when the brief sells
 t("spec: recipe code is fetched on demand so the spec fits the MCP output limit", () => {
   // One café spec was 65.8k chars and broke the 25k-token tool limit (~2.6 chars/token for this mix).
   let max = 0, at = "";
-  for (const d of DIRECTIONS) for (const product of ["GoofyJin — organic coffee shop", "Noor Studio — architecture studio", "Ledgerly — B2B accounting SaaS"]) {
+  for (const d of DIRECTIONS) for (const product of ["GoofyJin — organic coffee shop", "Noor Studio — architecture studio", "Ledgerly — B2B accounting SaaS", "Kaarkhana — branding agency with fixed project prices"]) {
     const b = { product, vibe: "premium, bold, cinematic", motion: "cinematic", theme: "both" };
     const s = buildSpec(d, b, composeDNA(b, d));
     if (s.length > max) { max = s.length; at = `${d.id} / ${product}`; }
@@ -635,8 +639,9 @@ t("spec: recipe code is fetched on demand so the spec fits the MCP output limit"
       for (const id of [...fetch[1].matchAll(/"([^"]+)"/g)].map((x) => x[1])) assert.doesNotMatch(motionRecipeDoc(id), /Unknown recipe/, `${id} can't be fetched`);
     }
   }
-  // 60k chars ≈ 23k tokens: room for the Hero, Features, How it works, Testimonials and Footer blocks, still ~2k
-  // tokens under the 25k cap. Section blocks stay compact (the full recipe is one catalog call away).
+  // 60k chars ≈ 23k tokens: room for the Hero, Features, How it works, Testimonials, Pricing and Footer blocks,
+  // still ~2k tokens under the 25k cap. Section blocks stay compact (the full recipe is one catalog call away), and
+  // moment and signature code is fetched with get_motion_recipes like every other recipe.
   assert.ok(max < 60000, `largest spec ${max} chars (${at})`);
 });
 
@@ -1097,6 +1102,73 @@ t("process: asked by id or family, needs the brand can meet, one pin per page, i
   assert.ok(doc.includes(getProcess("day-schedule").wireframe.split("\n")[1]), "full recipe carries the wireframe");
   assert.match(processCatalog("developer-tool"), /terminal-run/);
   const blk = processBlock(pickProcess({ brief: { product: "gym" }, nicheId: "fitness-gym", rand: rng(2) }));
+  assert.match(blk, /\*\*Phone \(/, "the phone plan travels with the block");
+  assert.ok(blk.length < 1300, `the spec block stays compact (${blk.length})`);
+});
+
+t("pricing: catalog is complete, every recipe has a full phone plan, and every niche has a choice", () => {
+  const ids = new Set();
+  const layouts = Object.keys(PRICING_PHONE_LAYOUTS);
+  for (const r of PRICING_RECIPES) {
+    assert.ok(!ids.has(r.id), `duplicate pricing recipe ${r.id}`); ids.add(r.id);
+    assert.ok(PRICING_FAMILIES.some((x) => x.id === r.family), `${r.id}: unknown family`);
+    assert.ok(r.layers.length >= 2 && r.bestFor.length && r.wireframe && r.head && r.plan && r.grid && r.a11y && r.studiedFrom && r.needs.length, `${r.id}: missing fields`);
+    assert.ok(r.holds[0] >= 1 && r.holds[1] >= r.holds[0], `${r.id}: holds range`);
+    for (const nid of r.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${r.id}: unknown niche ${nid}`);
+    const m = r.mobile;
+    assert.ok(layouts.includes(m.layout), `${r.id}: unknown phone layout ${m.layout}`);
+    assert.ok(m.order.length >= 2, `${r.id}: phone order too short`);
+    for (const k of ["items", "visual", "tap", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 10, `${r.id}: phone ${k}`);
+    if (r.interaction === "slider") assert.ok(/−\/\+|buttons|segmented|chips/i.test(m.tap), `${r.id}: a slider has a thumb-friendly answer on phones`);
+    // Builders copy the example copy: no placeholder prices or slop in the wireframes.
+    assert.ok(!/\$XX|\$99\b|lorem|seamless|unlock|most popular/i.test(r.wireframe), `${r.id}: slop in the wireframe`);
+    assert.ok(/\d/.test(r.wireframe), `${r.id}: the wireframe shows real numbers`);
+  }
+  assert.ok(PRICING_FAMILIES.every((x) => PRICING_RECIPES.some((r) => r.family === x.id)), "every family has a recipe");
+  assert.ok(new Set(PRICING_RECIPES.map((r) => r.mobile.layout)).size >= 5, "phone layouts vary");
+  assert.ok(new Set(PRICING_RECIPES.map((r) => r.show)).size >= 6, "carriers vary");
+  assert.ok(PRICING_PHONE_RULES.length >= 8);
+  for (const nid of library().niches.map((x) => x.id)) assert.ok(PRICING_RECIPES.filter((r) => r.bestFor.includes(nid)).length >= 2, `niche ${nid} has fewer than 2 pricing recipes`);
+});
+t("pricing: asked by id or family, shaped by how the brief charges, in the spec", () => {
+  assert.equal(askedPricing("pricing: price-matrix please")?.id, "price-matrix");
+  assert.equal(askedPricing("use the calculator family")?.family, "calculator");
+  assert.equal(askedPricing("the size grid")?.id, "price-matrix");
+  assert.equal(pickPricing({ brief: { product: "a gym", pricing: "pass-ladder" }, nicheId: "fitness-gym", rand: rng(1) }).recipe.id, "pass-ladder");
+  const many = (brief, nicheId) => [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickPricing({ brief, nicheId, rand: rng(i) }));
+  for (const pd of many({ product: "a dental clinic in Lahore", vibe: "calm" }, "health-clinic")) {
+    assert.equal(pd.alternatives.length, 2);
+    assert.ok(pd.alternatives.every((a) => a.family !== pd.recipe.family), "alternatives come from other families");
+    assert.ok(!["donation-amounts", "ticket-windows", "fee-versus-bars", "bill-preview"].includes(pd.recipe.id), `nothing off-model for a clinic (${pd.recipe.id})`);
+  }
+  assert.ok(new Set(many({ product: "an invoicing SaaS for freelancers", vibe: "clear, modern" }, "saas").map((x) => x.recipe.id)).size >= 3, "a SaaS gets variety");
+  const gym = many({ product: "a gym in Lahore with three membership plans" }, "fitness-gym").map((x) => x.recipe);
+  assert.ok(gym.every((r) => r.holds[0] <= 3 && r.holds[1] >= 3), `three plans means a recipe that holds three: ${gym.map((r) => r.id)}`);
+  const one = many({ product: "an AI writing app with one plan" }, "ai-product").map((x) => x.recipe.id);
+  assert.ok(one.filter((x) => ["billing-cards", "one-price"].includes(x)).length >= 4, `one plan mostly gets a one-plan recipe: ${one}`);
+  const cars = many({ product: "a car detailing studio in Karachi" }, "automotive").map((x) => x.recipe.id);
+  assert.ok(cars.filter((x) => x === "price-matrix" || x === "service-menu").length >= 5, `detailing gets a size grid or a list: ${cars}`);
+  const tix = many({ product: "a design conference in Lahore, early bird tickets" }, "event-conference").map((x) => x.recipe.id);
+  assert.ok(tix.filter((x) => x === "ticket-windows").length >= 5, `early-bird tickets get ticket windows: ${tix}`);
+  assert.ok(many({ product: "a girls' school charity, donate monthly" }, "nonprofit").every((x) => x.recipe.id === "donation-amounts" || x.recipe.family !== "passes" || x.recipe.id !== "ticket-windows"));
+  assert.ok(!many({ product: "a beauty salon" }, "beauty-skincare").some((x) => x.recipe.id === "donation-amounts"), "no donation picker for a salon");
+  for (const q of ["a gym in Lahore with membership plans", "an accounting SaaS for small shops", "a branding agency with fixed project prices", "a wedding photographer in Lahore"]) {
+    const d = decide(q);
+    const dna = composeDNA(d.brief, d.direction);
+    const sec = dna.layout.sections.find((x) => x.slot === "pricing");
+    assert.ok(sec, `${q}: has a pricing section`);
+    assert.equal(sec.pattern.id, dna.pricing.recipe.id, "the pricing slot uses the catalog recipe");
+    assert.match(buildSpec(d.direction, d.brief, dna), /## Pricing — /);
+  }
+  const cafe = { product: "GoofyJin — coffee shop in Lahore", vibe: "warm, playful" };
+  assert.ok(!composeDNA(cafe, getDirection("warm-organic")).layout.sections.some((x) => x.slot === "pricing"), "a café without a club or subscription gets no pricing section");
+  const firm = { product: "Haider & Co — law firm in Karachi with fixed fees", vibe: "serious, calm" };
+  assert.ok(composeDNA(firm, getDirection("swiss-editorial")).layout.sections.some((x) => x.slot === "pricing"), "a brief that names its fees gets a pricing section");
+  const doc = pricingCatalog("price-matrix");
+  assert.match(doc, /Every pricing section on phones:/);
+  assert.ok(doc.includes(getPricing("price-matrix").wireframe.split("\n")[1]), "full recipe carries the wireframe");
+  assert.match(pricingCatalog("nonprofit"), /donation-amounts/);
+  const blk = pricingBlock(pickPricing({ brief: { product: "gym" }, nicheId: "fitness-gym", rand: rng(2) }));
   assert.match(blk, /\*\*Phone \(/, "the phone plan travels with the block");
   assert.ok(blk.length < 1300, `the spec block stays compact (${blk.length})`);
 });

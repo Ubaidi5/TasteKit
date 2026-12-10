@@ -12,6 +12,7 @@ import { footerBlock } from "./footer.js";
 import { featuresBlock } from "./features.js";
 import { testimonialsBlock } from "./testimonials.js";
 import { processBlock } from "./process.js";
+import { pricingBlock } from "./pricing.js";
 import { heroBlock } from "./hero.js";
 import { copyBlock } from "./copy.js";
 import { MOMENTS, type Moment } from "../data/moments.js";
@@ -226,7 +227,7 @@ ${dna?.style ? styleBlock(dna.style, dna.color, theme) + "\n" : ""}
 ${list(d.layout)}
 
 ${dna ? heroBlock(dna.hero) + "\n\n" : ""}${layoutBlock(structure, dna)}
-${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + "\n" : ""}
+${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna?.pricing ? "\n" + pricingBlock(dna.pricing) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + "\n" : ""}
 
 ${uiResponsiveBlock(ui)}
 
@@ -301,14 +302,17 @@ export function motionCatalog(): string {
   ].join("\n\n");
 }
 
-/** A moment without its code (2nd+ moments of a page, to keep the spec under the MCP output limit). */
-export function momentSummary(m: Moment, where: { slot: string; patternName?: string; asked?: boolean }): string {
+/** A moment without its code (the code is one get_motion_recipes call away, to keep the spec under the MCP
+ * output limit). The page's main moment also keeps its knobs and reduced-motion plan. */
+export function momentSummary(m: Moment, where: { slot: string; patternName?: string; asked?: boolean }, main = false): string {
   return [
     `#### ${m.name} (\`${m.id}\`) → the **${where.slot}** section${where.patternName ? ` (built with the *${where.patternName}* pattern)` : ""}`,
     where.asked ? "The user asked for this." : "",
     m.what,
     `Code: fetch \`${m.id}\` with \`get_motion_recipes\` (listed in the fetch line below).`,
+    main ? `Knobs: ${m.knobs.join(" · ")}` : "",
     `Mobile: ${m.mobile}`,
+    main ? `Reduced motion: ${m.reducedMotion}` : "",
     `Don't use for: ${m.avoidWhen}`,
   ].filter(Boolean).join("\n");
 }
@@ -372,6 +376,12 @@ function fetchLine(ids: string[]): string {
   return `**Get the code before you build:** call \`get_motion_recipes\` with \`ids: [${ids.map((i) => `"${i}"`).join(", ")}]\` (engine: \`recipes ${ids.join(" ")}\`). Use it as-is; tune only the knobs it names.`;
 }
 
+/** The direction's own signature (e.g. a terminal typewriter for dev tools), if it isn't a generic reveal. A WebGL
+ * signature already owns the hero; don't stack the direction's cinematic hero on top. */
+function directionSignature(m: NonNullable<DesignDNA["motion"]>, directionRecipes: MotionRecipe[]): MotionRecipe | undefined {
+  return directionRecipes.find((r) => !(m.webgl && r.level === "cinematic") && !/fade-up|stagger|underline|smooth-scroll/.test(r.id) && !m.patterns.some((p) => p.id === r.id));
+}
+
 function motionBlock(m: NonNullable<DesignDNA["motion"]>, level: string, directionRecipes: MotionRecipe[] = []): string {
   const M = library().motion;
   const meas = M.measured as { durations?: { by_trigger?: Record<string, { median: number; p25: number; p75: number }> } };
@@ -388,19 +398,23 @@ ${m.system.seenOn.length ? `Seen on: ${m.system.seenOn.join(", ")}.` : ""}
 ${m.moments.length ? `### Signature moments (${m.moments.length}) — build these, they are what visitors remember
 Each one owns exactly the section named. Everything else on the page stays calm around it.
 
-${m.moments.map((x, i) => (i === 0 ? momentBlock(x.moment, { slot: x.slot, patternName: x.pattern?.name, asked: x.asked }) : momentSummary(x.moment, { slot: x.slot, patternName: x.pattern?.name, asked: x.asked }))).join("\n\n")}
+${m.moments.map((x, i) => momentSummary(x.moment, { slot: x.slot, patternName: x.pattern?.name, asked: x.asked }, i === 0)).join("\n\n")}
 
 ` : ""}Use exactly these patterns (${m.patterns.length}):
 ${m.patterns.map(patternSummary).join("\n")}
 ${(() => {
   // The direction's own signature (e.g. a terminal typewriter for dev tools), if it isn't a generic reveal.
   // A WebGL signature already owns the hero; don't stack the direction's cinematic hero on top.
-  const sig = directionRecipes.find((r) => !(m.webgl && r.level === "cinematic") && !/fade-up|stagger|underline|smooth-scroll/.test(r.id) && !m.patterns.some((p) => p.id === r.id));
-  return sig ? `\n#### Direction signature: ${sig.name} (\`${sig.id}\`, ${sig.level})\n${sig.use}\n${sig.html ? "\`\`\`html\n" + sig.html + "\n\`\`\`\n" : ""}\`\`\`css\n${sig.css}\n\`\`\`${sig.js ? "\n\`\`\`js\n" + sig.js + "\n\`\`\`" : ""}` : "";
+  const sig = directionSignature(m, directionRecipes);
+  return sig ? `\n#### Direction signature: ${sig.name} (\`${sig.id}\`, ${sig.level})\n${sig.use}\nCode: fetch \`${sig.id}\` with \`get_motion_recipes\` (listed in the fetch line below).` : "";
 })()}
 ${m.webgl ? `\n### ${level === "cinematic" ? "WebGL signature — build it in the hero (or one full-bleed band)" : "Optional WebGL signature — use once, in the hero or one band"}\n${patternSummary(m.webgl)}${m.webgl.fallback ? `\n  Fallback: ${m.webgl.fallback}` : ""}${M.webglRules.length ? `\nWebGL rules:\n${M.webglRules.slice(0, 6).map((r) => `- ${r}`).join("\n")}` : ""}` : ""}
 
-${m.patterns.length || m.webgl || m.moments.length > 1 ? fetchLine([...m.patterns.map((p) => p.id), ...(m.webgl ? [m.webgl.id] : []), ...m.moments.slice(1).map((x) => x.moment.id)]) + "\n" : ""}
+${(() => {
+  const sig = directionSignature(m, directionRecipes);
+  const ids = [...m.moments.map((x) => x.moment.id), ...m.patterns.map((p) => p.id), ...(m.webgl ? [m.webgl.id] : []), ...(sig ? [sig.id] : [])];
+  return ids.length ? fetchLine(ids) + "\n" : "";
+})()}
 Motion never-do (habits that read as AI-generated):
 ${M.aiSlop.slice(0, 8).map((x) => `- ${x}`).join("\n")}`;
 }

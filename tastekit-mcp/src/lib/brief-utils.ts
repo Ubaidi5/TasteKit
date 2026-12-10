@@ -26,6 +26,8 @@ export interface Brief {
   testimonials?: string;
   /** a how-it-works recipe or family from the process catalog (id or name) */
   process?: string;
+  /** a pricing recipe or family from the pricing catalog (id or name) */
+  pricing?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";

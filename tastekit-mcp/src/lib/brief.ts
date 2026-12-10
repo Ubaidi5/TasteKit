@@ -17,6 +17,7 @@ export const briefShape = {
   features: z.string().optional().describe("Optional features section from the features catalog: a recipe id (e.g. index-preview), a family id (e.g. bento) or its name. Leave empty to let TasteKit pick."),
   testimonials: z.string().optional().describe("Optional testimonials section from the testimonials catalog: a recipe id (e.g. card-deck), a family id (e.g. wall) or its name. Leave empty to let TasteKit pick."),
   process: z.string().optional().describe("Optional how-it-works (process, steps) section from the process catalog: a recipe id (e.g. day-schedule), a family id (e.g. time) or its name. Leave empty to let TasteKit pick."),
+  pricing: z.string().optional().describe("Optional pricing section (plans, packages, price list, membership, tickets, fees) from the pricing catalog: a recipe id (e.g. price-matrix), a family id (e.g. calculator) or its name. Leave empty to let TasteKit pick."),
   style: z.string().optional().describe("Optional visual style the user asked for (glassmorphism, liquid glass, aurora, bento grid, neubrutalism, claymorphism, neumorphism, skeuomorphism, flat, material, minimal) or 'none' / 'you decide'"),
 };
 
