@@ -33,6 +33,8 @@ import { FEATURES, FEATURE_FAMILIES, FEATURE_PHONE_LAYOUTS, FEATURE_PHONE_RULES,
 import { askedFeatures, featuresBlock, featuresCatalog, pickFeatures } from "../dist/lib/features.js";
 import { TESTIMONIALS, TESTIMONIAL_FAMILIES, TESTIMONIAL_PHONE_LAYOUTS, TESTIMONIAL_PHONE_RULES, TESTIMONIAL_PHONE_SUMMARY, getTestimonial } from "../dist/data/testimonials.js";
 import { askedTestimonials, pickTestimonials, testimonialsBlock, testimonialsCatalog } from "../dist/lib/testimonials.js";
+import { PROCESS_RECIPES, PROCESS_FAMILIES, PROCESS_PHONE_LAYOUTS, PROCESS_PHONE_RULES, PROCESS_PHONE_SUMMARY, getProcess } from "../dist/data/process.js";
+import { askedProcess, pickProcess, processBlock, processCatalog } from "../dist/lib/process.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -633,8 +635,9 @@ t("spec: recipe code is fetched on demand so the spec fits the MCP output limit"
       for (const id of [...fetch[1].matchAll(/"([^"]+)"/g)].map((x) => x[1])) assert.doesNotMatch(motionRecipeDoc(id), /Unknown recipe/, `${id} can't be fetched`);
     }
   }
-  // 58k chars ≈ 22k tokens: room for the Hero and Footer blocks, still ~3k tokens under the 25k cap.
-  assert.ok(max < 58000, `largest spec ${max} chars (${at})`);
+  // 60k chars ≈ 23k tokens: room for the Hero, Features, How it works, Testimonials and Footer blocks, still ~2k
+  // tokens under the 25k cap. Section blocks stay compact (the full recipe is one catalog call away).
+  assert.ok(max < 60000, `largest spec ${max} chars (${at})`);
 });
 
 // ---------- calibration (research/design-md study set) ----------
@@ -1025,6 +1028,77 @@ t("testimonials: asked by id or family, needs the brand can meet, varied, in the
   assert.ok(doc.includes(getTestimonial("card-deck").wireframe.split("\n")[1]), "full recipe carries the wireframe");
   assert.match(testimonialsCatalog("hotel-travel"), /stay-reviews/);
   assert.ok(testimonialsBlock(pickTestimonials({ brief: { product: "gym" }, nicheId: "fitness-gym", rand: rng(2) })).includes(TESTIMONIAL_PHONE_SUMMARY), "phone summary travels with the block");
+});
+
+t("process: catalog is complete, every recipe has a full phone plan, and every niche has a choice", () => {
+  const ids = new Set();
+  const layouts = Object.keys(PROCESS_PHONE_LAYOUTS);
+  for (const r of PROCESS_RECIPES) {
+    assert.ok(!ids.has(r.id), `duplicate process recipe ${r.id}`); ids.add(r.id);
+    assert.ok(PROCESS_FAMILIES.some((x) => x.id === r.family), `${r.id}: unknown family`);
+    assert.ok(r.layers.length >= 2 && r.bestFor.length && r.wireframe && r.head && r.step && r.grid && r.a11y && r.studiedFrom && r.needs.length, `${r.id}: missing fields`);
+    assert.ok(r.steps[0] >= 3 && r.steps[1] >= r.steps[0], `${r.id}: step range`);
+    for (const nid of r.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${r.id}: unknown niche ${nid}`);
+    const m = r.mobile;
+    assert.ok(layouts.includes(m.layout), `${r.id}: unknown phone layout ${m.layout}`);
+    assert.ok(m.order.length >= 2, `${r.id}: phone order too short`);
+    for (const k of ["items", "visual", "tap", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 10, `${r.id}: phone ${k}`);
+    if (r.pins) assert.ok(m.drop.some((d) => /sticky|pin/.test(d)), `${r.id}: nothing pins on phones`);
+    if (r.interaction === "switch") assert.ok(["one-at-a-time", "swipe-row", "accordion", "stack"].includes(m.layout), `${r.id}: a switcher has a phone answer`);
+    // Builders copy the example copy: no generic steps in the wireframes.
+    assert.ok(!/sign up\s*[\/·→-]+\s*customi[sz]e|discover\s*\/\s*design\s*\/\s*deliver|lorem|seamless/i.test(r.wireframe), `${r.id}: slop in the wireframe`);
+  }
+  assert.ok(PROCESS_FAMILIES.every((x) => PROCESS_RECIPES.some((r) => r.family === x.id)), "every family has a recipe");
+  assert.ok(new Set(PROCESS_RECIPES.map((r) => r.mobile.layout)).size >= 5, "phone layouts vary");
+  assert.ok(new Set(PROCESS_RECIPES.map((r) => r.visual)).size >= 6, "carriers vary");
+  assert.ok(PROCESS_RECIPES.filter((r) => r.pins).length <= 2, "few recipes pin");
+  assert.ok(PROCESS_PHONE_RULES.length >= 8);
+  for (const nid of library().niches.map((x) => x.id)) assert.ok(PROCESS_RECIPES.filter((r) => r.bestFor.includes(nid)).length >= 2, `niche ${nid} has fewer than 2 process recipes`);
+});
+t("process: asked by id or family, needs the brand can meet, one pin per page, in the spec", () => {
+  assert.equal(askedProcess("process: day-schedule please")?.id, "day-schedule");
+  assert.equal(askedProcess("use the status family")?.family, "status");
+  assert.equal(askedProcess("the step table")?.id, "step-table");
+  assert.equal(pickProcess({ brief: { product: "a clinic", process: "week-gantt" }, nicheId: "health-clinic", rand: rng(1) }).recipe.id, "week-gantt");
+  const picked = new Set();
+  for (let i = 0; i < 12; i++) {
+    const pd = pickProcess({ brief: { product: "a dental clinic in Lahore", vibe: "calm" }, nicheId: "health-clinic", rand: rng(i + 1) });
+    picked.add(pd.recipe.id);
+    assert.equal(pd.alternatives.length, 2);
+    assert.ok(pd.alternatives.every((a) => a.family !== pd.recipe.family), "alternatives come from other families");
+    assert.ok(!pd.recipe.needs.includes("code") && !pd.recipe.needs.includes("ui"), `no terminal or screen recipe for a dental clinic (${pd.recipe.id})`);
+  }
+  assert.ok(picked.size >= 3, `only ${picked.size} process recipes over 12 seeds`);
+  const devs = [1, 2, 3, 4, 5, 6].map((i) => pickProcess({ brief: { product: "a CLI for deploying Docker apps" }, nicheId: "developer-tool", rand: rng(i) }).recipe.id);
+  assert.ok(devs.filter((x) => x === "terminal-run").length >= 2, `a CLI often gets the terminal: ${devs}`);
+  const days = [1, 2, 3, 4, 5, 6].map((i) => pickProcess({ brief: { product: "garage floor coating", content: "we finish in one day" }, nicheId: "furniture-home", rand: rng(i) }).recipe.id);
+  assert.ok(days.includes("day-schedule"), `a one-day job can get the day schedule: ${days}`);
+  const cafes = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickProcess({ brief: { product: "a coffee shop" }, nicheId: "coffee-cafe", rand: rng(i) }).recipe.id);
+  assert.ok(!cafes.includes("terminal-run") && !cafes.includes("day-schedule"), `no terminal or day schedule for a café: ${cafes}`);
+  for (let i = 0; i < 8; i++) assert.ok(!pickProcess({ brief: { product: "an invoicing SaaS" }, nicheId: "saas", noPin: true, rand: rng(i) }).recipe.pins, "noPin keeps pinned recipes out");
+  let withProc = 0;
+  for (const q of ["a dental clinic in Lahore", "a CLI tool for deploying Docker apps", "a law firm in Karachi", "a skincare brand, show how it works in 3 steps"]) {
+    const d = decide(q);
+    const dna = composeDNA(d.brief, d.direction);
+    const spec = buildSpec(d.direction, d.brief, dna);
+    const sec = dna.layout.sections.find((x) => x.slot === "process");
+    if (!sec) continue;
+    withProc++;
+    assert.match(spec, /## How it works — /);
+    assert.equal(sec.pattern.id, dna.process.recipe.id, "the process slot uses the catalog recipe");
+    const pins = [dna.features?.recipe.pins, dna.process.recipe.pins, ...(dna.motion?.moments ?? []).map((m) => m.moment.pins)].filter(Boolean).length;
+    assert.ok(pins <= 1, `${q}: only one section pins (${pins})`);
+  }
+  assert.equal(withProc, 4, "these four briefs all carry a how-it-works section");
+  const cafe = decide("a coffee shop in Lahore");
+  assert.ok(!composeDNA(cafe.brief, cafe.direction).layout.sections.some((x) => x.slot === "process"), "a café doesn't get a process section unasked");
+  const doc = processCatalog("day-schedule");
+  assert.match(doc, /Every how-it-works section on phones:/);
+  assert.ok(doc.includes(getProcess("day-schedule").wireframe.split("\n")[1]), "full recipe carries the wireframe");
+  assert.match(processCatalog("developer-tool"), /terminal-run/);
+  const blk = processBlock(pickProcess({ brief: { product: "gym" }, nicheId: "fitness-gym", rand: rng(2) }));
+  assert.match(blk, /\*\*Phone \(/, "the phone plan travels with the block");
+  assert.ok(blk.length < 1300, `the spec block stays compact (${blk.length})`);
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);

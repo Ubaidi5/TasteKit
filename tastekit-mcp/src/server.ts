@@ -16,6 +16,7 @@ import { copyBlock } from "./lib/copy.js";
 import { footerCatalog } from "./lib/footer.js";
 import { featuresCatalog } from "./lib/features.js";
 import { testimonialsCatalog } from "./lib/testimonials.js";
+import { processCatalog } from "./lib/process.js";
 import { heroCatalog } from "./lib/hero.js";
 import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
 
@@ -28,7 +29,7 @@ Whenever the user asks you to design or build a UI (page, site, landing page, po
 3. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself at phone and desktop widths. A clean lint is not proof of good design.
 4. Show the result with TasteKit's decision table; the user steers in plain words ("calmer", "darker", "more playful") or asks for another take (variant).
 Use start_design_brief + recommend_directions + get_design_spec only when the user explicitly wants to choose the direction themselves.
-Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
+Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
 Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -254,6 +255,17 @@ export function createServer(): McpServer {
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'card-deck'), family id (e.g. 'wall') or niche id (e.g. 'hotel-travel')") },
     },
     async ({ id }) => text(testimonialsCatalog(id)),
+  );
+
+  server.registerTool(
+    "get_process_catalog",
+    {
+      title: "Get how-it-works catalog",
+      description:
+        "The how-it-works (process, steps, our approach, schedule) catalog: complete recipes for the section that tells a visitor what happens after they say yes: what carries each step (the number set large, a line to follow, the product at that step, the clock or the calendar, a flowchart or a drawing with tags, photos, a tracker or checklist), how the steps are arranged, what moves, what it needs from the client, a phone plan with rails, swipe rows and tap sizes, motion, accessibility. 23 recipes in 7 families, studied from 813 Dribbble shots. No args: list all. `id`: one recipe in full, with its wireframe. A family id or a niche id filters the list. decide_design already picks one when the page has the section; use this to read the full recipe or when the user wants another (then pass `process` to decide_design / get_design_spec).",
+      inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'day-schedule'), family id (e.g. 'time') or niche id (e.g. 'health-clinic')") },
+    },
+    async ({ id }) => text(processCatalog(id)),
   );
 
   server.registerTool(

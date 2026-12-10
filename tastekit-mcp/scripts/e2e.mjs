@@ -33,7 +33,7 @@ const GOOD = `<html><head><meta name="viewport" content="width=device-width, ini
 
 async function exercise(client, label) {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_copy_guide", "get_design_spec", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_niche_playbook", "get_testimonials_catalog", "get_typography", "get_visual_style", "list_directions", "recommend_directions", "start_design_brief"]);
+  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_copy_guide", "get_design_spec", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_niche_playbook", "get_process_catalog", "get_testimonials_catalog", "get_typography", "get_visual_style", "list_directions", "recommend_directions", "start_design_brief"]);
   const prompts = (await client.listPrompts()).prompts.map((p) => p.name);
   assert.ok(prompts.includes("design"));
 
@@ -57,6 +57,11 @@ async function exercise(client, label) {
   const testi = await call("get_testimonials_catalog", { id: "stay-reviews" });
   assert.match(testi, /## Testimonials — Reviews with the stay/);
   assert.match(testi, /Every testimonials section on phones:/);
+  const clinic = await call("decide_design", { request: "a dental clinic in Lahore" });
+  assert.match(clinic, /## How it works — /, "decide_design carries the how-it-works block");
+  const proc = await call("get_process_catalog", { id: "day-schedule" });
+  assert.match(proc, /## How it works — The day, hour by hour/);
+  assert.match(proc, /Every how-it-works section on phones:/);
   const footers = await call("get_footer_catalog", { id: "visit-map-hours" });
   assert.match(footers, /## Footer — /);
   assert.match(footers, /Every footer on phones:/);
@@ -149,7 +154,7 @@ async function exercise(client, label) {
   const badDir = await client.callTool({ name: "get_design_spec", arguments: { directionId: "nope", product: "x", vibe: "y" } });
   assert.ok(badDir.isError);
 
-  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, features, testimonials, footers, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
+  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, features, testimonials, process, footers, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
   return spec;
 }
 
