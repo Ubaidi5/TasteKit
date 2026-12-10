@@ -4,6 +4,7 @@
 import { MOMENTS } from "../data/moments.js";
 import { closesThePage, footerAsPattern, pickFooter } from "./footer.js";
 import { featuresAsPattern, pickFeatures } from "./features.js";
+import { pickTestimonials, testimonialsAsPattern } from "./testimonials.js";
 import { heroAsPattern, pickHero } from "./hero.js";
 import { pickUiSystem } from "./ui-system.js";
 import { motionLevel, tokenize } from "./brief-utils.js";
@@ -304,6 +305,16 @@ export function pickLayout(words, niche, rand, slots, primary, brief) {
             order = [...order.slice(0, at), ...new Set(must), ...order.slice(at)];
         }
     }
+    // Customers speak in their own section when the niche's research calls for reviews, outcomes or named stories
+    // (hotel "press/reviews", nonprofit "stories with named people") or the brief asks for testimonials.
+    if (!slots && !order.includes("testimonials")) {
+        const said = [...(niche?.sections.typicalOrder ?? []), ...(niche?.sections.mustHave ?? [])].join(" | ");
+        const asked = [brief?.product, brief?.goal, brief?.content, brief?.pageType, brief?.testimonials].filter(Boolean).join(" ");
+        if (/\b(?:reviews?|testimonials?|outcomes?|ratings|stories with named)\b/i.test(said) || /\b(?:testimonials?|reviews?|kind words|client quotes)\b/i.test(asked)) {
+            const at = ["faq", "pricing", "cta", "contact-booking", "footer"].map((x) => order.indexOf(x)).find((i) => i > 0) ?? order.length;
+            order = [...order.slice(0, at), "testimonials", ...order.slice(at)];
+        }
+    }
     const offer = slots ? { order, leftOut: [] } : dropUnofferedSections(order, niche?.id, brief);
     order = offer.order;
     // Patterns made for one kind of business inside a broad niche only compete when the brief is that business.
@@ -462,11 +473,21 @@ export function composeDNA(brief, direction, variant = 0) {
             if (m.slot === "features")
                 m.pattern = pattern;
     }
+    // The testimonials section comes from the testimonials catalog when the page has one.
+    const testAt = layout.sections.findIndex((s) => s.slot === "testimonials");
+    const testimonials = testAt >= 0 ? pickTestimonials({ brief, nicheId: niche?.id, directionWords: primary, still, footer: footer.recipe, features: features?.recipe, rand: rng(seedFrom(seed, "testimonials")) }) : undefined;
+    if (testimonials) {
+        const pattern = testimonialsAsPattern(testimonials.recipe);
+        layout.sections[testAt] = { ...layout.sections[testAt], pattern };
+        for (const m of motion?.moments ?? [])
+            if (m.slot === "testimonials")
+                m.pattern = pattern;
+    }
     const style = styleRequest(brief).picked ?? null;
     const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
     const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
     const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, layout };
+    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, layout };
 }
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */
 function applyColorSystem(p, cs) {

@@ -31,6 +31,8 @@ import { FOOTERS, FOOTER_FAMILIES, FOOTER_PHONE_LAYOUTS, FOOTER_PHONE_RULES, FOO
 import { askedFooter, closesThePage, footerBlock, footerCatalog, pickFooter } from "../dist/lib/footer.js";
 import { FEATURES, FEATURE_FAMILIES, FEATURE_PHONE_LAYOUTS, FEATURE_PHONE_RULES, FEATURE_PHONE_SUMMARY, getFeature } from "../dist/data/features.js";
 import { askedFeatures, featuresBlock, featuresCatalog, pickFeatures } from "../dist/lib/features.js";
+import { TESTIMONIALS, TESTIMONIAL_FAMILIES, TESTIMONIAL_PHONE_LAYOUTS, TESTIMONIAL_PHONE_RULES, TESTIMONIAL_PHONE_SUMMARY, getTestimonial } from "../dist/data/testimonials.js";
+import { askedTestimonials, pickTestimonials, testimonialsBlock, testimonialsCatalog } from "../dist/lib/testimonials.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -958,6 +960,71 @@ t("features: asked by id or family, carriers that exist, one pinned section, in 
   assert.ok(doc.includes(getFeature("index-preview").wireframe.split("\n")[1]), "full recipe carries the wireframe");
   assert.match(featuresCatalog("hotel-travel"), /amenity-ledger/);
   assert.ok(featuresBlock(pickFeatures({ brief: { product: "gym" }, nicheId: "fitness-gym", rand: rng(2) })).includes(FEATURE_PHONE_SUMMARY), "phone summary travels with the block");
+});
+
+t("testimonials: catalog is complete, every recipe has a full phone plan, and every niche has a choice", () => {
+  const ids = new Set();
+  const layouts = Object.keys(TESTIMONIAL_PHONE_LAYOUTS);
+  for (const r of TESTIMONIALS) {
+    assert.ok(!ids.has(r.id), `duplicate testimonials recipe ${r.id}`); ids.add(r.id);
+    assert.ok(TESTIMONIAL_FAMILIES.some((x) => x.id === r.family), `${r.id}: unknown family`);
+    assert.ok(r.layers.length >= 2 && r.bestFor.length && r.wireframe && r.head && r.quote && r.grid && r.a11y && r.studiedFrom && r.needs.length, `${r.id}: missing fields`);
+    assert.ok(r.quotes[0] >= 1 && r.quotes[1] >= r.quotes[0], `${r.id}: quote range`);
+    for (const nid of r.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${r.id}: unknown niche ${nid}`);
+    const m = r.mobile;
+    assert.ok(layouts.includes(m.layout), `${r.id}: unknown phone layout ${m.layout}`);
+    assert.ok(m.order.length >= 2, `${r.id}: phone order too short`);
+    for (const k of ["items", "visual", "tap", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 10, `${r.id}: phone ${k}`);
+    if (r.interaction === "drift") assert.ok(m.drop.some((d) => /drift/.test(d)), `${r.id}: drifting rows stop on phones`);
+    if (r.interaction === "hover") assert.notEqual(m.layout, "stack", `${r.id}: hover has a phone answer`);
+    if (r.interaction === "switch") assert.ok(["one-at-a-time", "swipe-row"].includes(m.layout), `${r.id}: a picker becomes one-at-a-time or a swipe row`);
+    // The example copy is copied by builders: no stock lines in the wireframes.
+    assert.ok(!/what our clients say|don't just take|amazing|highly recommend|lorem/i.test(r.wireframe), `${r.id}: slop in the wireframe`);
+  }
+  assert.ok(TESTIMONIAL_FAMILIES.every((x) => TESTIMONIALS.some((r) => r.family === x.id)), "every family has a recipe");
+  assert.ok(new Set(TESTIMONIALS.map((r) => r.mobile.layout)).size >= 5, "phone layouts vary");
+  assert.ok(new Set(TESTIMONIALS.map((r) => r.voice)).size >= 6, "voices vary");
+  assert.ok(TESTIMONIAL_PHONE_RULES.length >= 8);
+  for (const nid of library().niches.map((x) => x.id)) assert.ok(TESTIMONIALS.filter((r) => r.bestFor.includes(nid)).length >= 2, `niche ${nid} has fewer than 2 testimonials recipes`);
+});
+t("testimonials: asked by id or family, needs the brand can meet, varied, in the spec", () => {
+  assert.equal(askedTestimonials("testimonials: card-deck please")?.id, "card-deck");
+  assert.equal(askedTestimonials("use the ratings family")?.family, "ratings");
+  assert.equal(askedTestimonials("the giant quote")?.id, "giant-quote");
+  assert.equal(pickTestimonials({ brief: { product: "a clinic", testimonials: "video-wall" }, nicheId: "health-clinic", rand: rng(1) }).recipe.id, "video-wall");
+  const picked = new Set();
+  for (let i = 0; i < 12; i++) {
+    const td = pickTestimonials({ brief: { product: "a wedding photographer in Lahore", vibe: "warm" }, nicheId: "wedding", rand: rng(i + 1) });
+    picked.add(td.recipe.id);
+    assert.equal(td.alternatives.length, 2);
+    assert.ok(td.alternatives.every((a) => a.family !== td.recipe.family), "alternatives come from other families");
+    assert.ok(!td.recipe.needs.includes("video") && !td.recipe.needs.includes("logos"), `no video or logo recipe for a wedding photographer without them (${td.recipe.id})`);
+  }
+  assert.ok(picked.size >= 3, `only ${picked.size} testimonials recipes over 12 seeds`);
+  const shops = [1, 2, 3, 4, 5, 6].map((i) => pickTestimonials({ brief: { product: "an online store for handmade chairs" }, nicheId: "furniture-home", rand: rng(i) }).recipe.id);
+  assert.ok(shops.filter((x) => x === "rating-summary").length >= 2, `a furniture shop often gets the rating summary: ${shops}`);
+  const vids = [1, 2, 3, 4, 5, 6].map((i) => pickTestimonials({ brief: { product: "a SaaS for teachers", content: "we have 12 video testimonials from schools" }, nicheId: "saas", rand: rng(i) }).recipe.id);
+  assert.ok(vids.includes("video-wall"), `video testimonials can win when there are videos: ${vids}`);
+  const noVid = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickTestimonials({ brief: { product: "an edtech app with video lessons" }, nicheId: "edtech", rand: rng(i) }).recipe.id);
+  assert.ok(!noVid.includes("video-wall"), "video lessons are not video testimonials");
+  // a footer that already closes on a quote pushes the one-big-voice recipes back
+  let withTesti = 0;
+  for (const q of ["wedding photographer in Lahore", "boutique hotel in Hunza", "invoicing SaaS for freelancers", "skincare brand selling serums"]) {
+    const d = decide(q);
+    const dna = composeDNA(d.brief, d.direction);
+    const spec = buildSpec(d.direction, d.brief, dna);
+    const sec = dna.layout.sections.find((x) => x.slot === "testimonials");
+    if (!sec) continue;
+    withTesti++;
+    assert.match(spec, /## Testimonials — /);
+    assert.equal(sec.pattern.id, dna.testimonials.recipe.id, "the testimonials slot uses the catalog recipe");
+  }
+  assert.equal(withTesti, 4, "these four briefs all carry a testimonials section");
+  const doc = testimonialsCatalog("card-deck");
+  assert.match(doc, /Every testimonials section on phones:/);
+  assert.ok(doc.includes(getTestimonial("card-deck").wireframe.split("\n")[1]), "full recipe carries the wireframe");
+  assert.match(testimonialsCatalog("hotel-travel"), /stay-reviews/);
+  assert.ok(testimonialsBlock(pickTestimonials({ brief: { product: "gym" }, nicheId: "fitness-gym", rand: rng(2) })).includes(TESTIMONIAL_PHONE_SUMMARY), "phone summary travels with the block");
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);
