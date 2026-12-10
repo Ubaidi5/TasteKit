@@ -13,6 +13,7 @@
 //   tastekit audit     <file...> [--direction id] [--fonts "A,B"]
 
 import { footerCatalog } from "./lib/footer.js";
+import { featuresCatalog } from "./lib/features.js";
 import { heroCatalog } from "./lib/hero.js";
 import { readFileSync } from "node:fs";
 import { DIRECTIONS, getDirection } from "./data/directions.js";
@@ -72,6 +73,7 @@ const brief = (): Brief => ({
   stack: flags.stack,
   hero: flags.hero,
   footer: flags.footer,
+  features: flags.features,
 });
 
 switch (cmd) {
@@ -166,6 +168,11 @@ switch (cmd) {
   case "imagery": {
     const dna = composeDNA(brief(), flags.direction ? getDirection(flags.direction) : undefined, variant);
     out(imageryBlock(dna.imagery));
+    break;
+  }
+  case "features":
+  case "feature": {
+    out(featuresCatalog(pos.join(" ") || undefined));
     break;
   }
   case "footers":

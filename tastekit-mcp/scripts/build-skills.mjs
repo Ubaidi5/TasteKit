@@ -17,6 +17,8 @@ const { heroCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/hero.js"
 const { HEROES, HERO_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/heroes.js")).href);
 const { footerCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/footer.js")).href);
 const { FOOTERS, FOOTER_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/footers.js")).href);
+const { featuresCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/features.js")).href);
+const { FEATURES, FEATURE_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/features.js")).href);
 const write = (rel, text) => {
   const p = join(SK, rel);
   mkdirSync(dirname(p), { recursive: true });
@@ -327,6 +329,12 @@ console.error(`skills built: ${readdirSync(SK).map((d) => `${d} (${count(d)} md)
   let md = banner + footerCatalog() + "\n\n# Every footer on phones\n" + FOOTER_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
   for (const f of FOOTERS) md += "\n" + footerCatalog(f.id).replace(/^- \*\*Every footer on phones:\*\*.*\n?/m, "") + "\n";
   write("tastekit-layout/references/footers.md", md);
+}
+// ---------- features catalog ----------
+{
+  let md = banner + featuresCatalog() + "\n\n# Every features section on phones\n" + FEATURE_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
+  for (const f of FEATURES) md += "\n" + featuresCatalog(f.id).replace(/^- \*\*Every features section on phones:\*\*.*\n?/m, "") + "\n";
+  write("tastekit-layout/references/features.md", md);
 }
 
 

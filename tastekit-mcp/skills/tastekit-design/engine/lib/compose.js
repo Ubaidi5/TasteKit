@@ -3,6 +3,7 @@
 // seeded variation, so every brand gets its own combination.
 import { MOMENTS } from "../data/moments.js";
 import { closesThePage, footerAsPattern, pickFooter } from "./footer.js";
+import { featuresAsPattern, pickFeatures } from "./features.js";
 import { heroAsPattern, pickHero } from "./hero.js";
 import { pickUiSystem } from "./ui-system.js";
 import { motionLevel, tokenize } from "./brief-utils.js";
@@ -438,17 +439,34 @@ export function composeDNA(brief, direction, variant = 0) {
         layout.sections = layout.sections.filter((s) => s.slot !== "cta");
         footer.replacesCta = true;
     }
+    // The features section comes from the features catalog when the page has one (features, services, amenities).
+    const featAt = layout.sections.findIndex((s) => s.slot === "features");
+    const still = motionLevel(brief) === "none";
+    const featRand = () => rng(seedFrom(seed, "features"));
+    let features = featAt >= 0 ? pickFeatures({ brief, nicheId: niche?.id, directionWords: primary, hero: hero.recipe, still, rand: featRand() }) : undefined;
+    if (features)
+        layout.sections[featAt] = { ...layout.sections[featAt], pattern: featuresAsPattern(features.recipe) };
     const motion = pickMotion({
         vibe: brief.vibe, direction, nicheId: niche?.id, level: motionLevel(brief), rand,
         briefText: [brief.product, brief.audience, brief.goal].filter(Boolean).join(" "),
         askText: [brief.product, brief.goal, brief.vibe, brief.references, brief.motion, brief.pageType, brief.style].filter(Boolean).join(" . "),
         sections: layout.sections,
     });
+    // Only one section sticks to the screen: a features recipe that pins gives way to a pinned scroll moment, or to
+    // any moment that runs on the features section itself.
+    if (features?.recipe.pins && motion?.moments.some((m) => m.moment.pins || m.slot === "features")) {
+        features = pickFeatures({ brief, nicheId: niche?.id, directionWords: primary, hero: hero.recipe, still, noPin: true, rand: featRand() });
+        const pattern = featuresAsPattern(features.recipe);
+        layout.sections[featAt] = { ...layout.sections[featAt], pattern };
+        for (const m of motion.moments)
+            if (m.slot === "features")
+                m.pattern = pattern;
+    }
     const style = styleRequest(brief).picked ?? null;
     const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
     const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
     const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, layout };
+    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, layout };
 }
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */
 function applyColorSystem(p, cs) {

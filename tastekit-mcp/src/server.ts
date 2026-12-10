@@ -14,6 +14,7 @@ import { nichePlaybook, typographyReport, layoutReport, paletteReport } from "./
 import { imageryBlock } from "./lib/imagery.js";
 import { copyBlock } from "./lib/copy.js";
 import { footerCatalog } from "./lib/footer.js";
+import { featuresCatalog } from "./lib/features.js";
 import { heroCatalog } from "./lib/hero.js";
 import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
 
@@ -26,7 +27,7 @@ Whenever the user asks you to design or build a UI (page, site, landing page, po
 3. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself at phone and desktop widths. A clean lint is not proof of good design.
 4. Show the result with TasteKit's decision table; the user steers in plain words ("calmer", "darker", "more playful") or asks for another take (variant).
 Use start_design_brief + recommend_directions + get_design_spec only when the user explicitly wants to choose the direction themselves.
-Focused tools when you only need one layer: get_hero_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
+Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
 Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -230,6 +231,17 @@ export function createServer(): McpServer {
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'photo-annotation-pin'), family id (e.g. 'peek-band') or niche id (e.g. 'restaurant')") },
     },
     async ({ id }) => text(heroCatalog(id)),
+  );
+
+  server.registerTool(
+    "get_features_catalog",
+    {
+      title: "Get features catalog",
+      description:
+        "The features catalog: complete recipes for the section that says what you get (product features, services, amenities): what carries each feature (a crop of the product, a photo, a number, type, the object itself), how the items are arranged, what switches or scrolls, a phone plan with its own order, accordions, swipe rows and tap sizes, motion, accessibility. 20 recipes in 7 families, studied from 30 Dribbble shots. No args: list all. `id`: one recipe in full, with its wireframe. A family id or a niche id filters the list. decide_design already picks one; use this to read the full recipe or when the user wants another (then pass `features` to decide_design / get_design_spec).",
+      inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'index-preview'), family id (e.g. 'bento') or niche id (e.g. 'health-clinic')") },
+    },
+    async ({ id }) => text(featuresCatalog(id)),
   );
 
   server.registerTool(

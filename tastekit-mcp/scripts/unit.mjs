@@ -29,6 +29,8 @@ import { HEROES, HERO_FAMILIES, HERO_PHONE_RULES, HERO_PHONE_SUMMARY, PHONE_LAYO
 import { askedHero, heroBlock, heroCatalog, phoneBlock, pickHero } from "../dist/lib/hero.js";
 import { FOOTERS, FOOTER_FAMILIES, FOOTER_PHONE_LAYOUTS, FOOTER_PHONE_RULES, FOOTER_PHONE_SUMMARY, getFooter } from "../dist/data/footers.js";
 import { askedFooter, closesThePage, footerBlock, footerCatalog, pickFooter } from "../dist/lib/footer.js";
+import { FEATURES, FEATURE_FAMILIES, FEATURE_PHONE_LAYOUTS, FEATURE_PHONE_RULES, FEATURE_PHONE_SUMMARY, getFeature } from "../dist/data/features.js";
+import { askedFeatures, featuresBlock, featuresCatalog, pickFeatures } from "../dist/lib/features.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -892,6 +894,70 @@ t("footers: asked by id or family, picked with variety, written into the spec, a
   assert.ok(doc.includes(getFooter("visit-map-hours").wireframe.split("\n")[0]), "full recipe carries the wireframe");
   assert.match(footerCatalog("restaurant"), /visit-/);
   assert.ok(footerBlock(pickFooter({ brief: { product: "bakery" }, nicheId: "bakery", rand: rng(2) })).includes(FOOTER_PHONE_SUMMARY), "phone summary travels with the footer");
+});
+
+t("features: catalog is complete, every recipe has a full phone plan, and every niche has a choice", () => {
+  const ids = new Set();
+  const layouts = Object.keys(FEATURE_PHONE_LAYOUTS);
+  for (const f of FEATURES) {
+    assert.ok(!ids.has(f.id), `duplicate features recipe ${f.id}`); ids.add(f.id);
+    assert.ok(FEATURE_FAMILIES.some((x) => x.id === f.family), `${f.id}: unknown family`);
+    assert.ok(f.layers.length >= 2 && f.bestFor.length && f.wireframe && f.head && f.item && f.grid && f.a11y && f.studiedFrom, `${f.id}: missing fields`);
+    assert.ok(f.items[0] >= 2 && f.items[1] >= f.items[0], `${f.id}: item range`);
+    assert.equal(f.pins, f.interaction === "scroll", `${f.id}: only scroll stories pin`);
+    for (const nid of f.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${f.id}: unknown niche ${nid}`);
+    const m = f.mobile;
+    assert.ok(layouts.includes(m.layout), `${f.id}: unknown phone layout ${m.layout}`);
+    assert.ok(m.order.length >= 2, `${f.id}: phone order too short`);
+    for (const k of ["items", "visual", "tap", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 10, `${f.id}: phone ${k}`);
+    if (f.pins) assert.equal(m.layout === "unpinned" || m.layout === "swipe-row", true, `${f.id}: a pinned recipe is unpinned on phones`);
+    if (f.interaction === "hover") assert.ok(m.layout !== "stack" || /hover|photo/i.test(m.items + m.drop.join(" ")), `${f.id}: hover has a phone answer`);
+  }
+  assert.ok(FEATURE_FAMILIES.every((x) => FEATURES.some((f) => f.family === x.id)), "every family has a recipe");
+  assert.ok(new Set(FEATURES.map((f) => f.mobile.layout)).size >= 5, "phone layouts vary");
+  assert.ok(FEATURE_PHONE_RULES.length >= 8);
+  for (const nid of library().niches.map((x) => x.id)) assert.ok(FEATURES.filter((f) => f.bestFor.includes(nid)).length >= 2, `niche ${nid} has fewer than 2 features recipes`);
+});
+t("features: asked by id or family, carriers that exist, one pinned section, in the spec", () => {
+  assert.equal(askedFeatures("features: index-preview please")?.id, "index-preview");
+  assert.equal(askedFeatures("use the numbered family")?.family, "numbered");
+  assert.equal(askedFeatures("proof bars")?.id, "proof-bars");
+  assert.equal(pickFeatures({ brief: { product: "a clinic", features: "bento-photo-mosaic" }, nicheId: "health-clinic", rand: rng(1) }).recipe.id, "bento-photo-mosaic");
+  // noPin keeps sticky recipes out even when asked
+  const np = pickFeatures({ brief: { product: "a studio", features: "card-shuffle" }, nicheId: "creative-agency", noPin: true, rand: rng(1) });
+  assert.ok(!np.recipe.pins && /pins a section/.test(np.why[0]));
+  const picked = new Set();
+  for (let i = 0; i < 12; i++) {
+    const fd = pickFeatures({ brief: { product: "a dental clinic in Karachi", vibe: "calm" }, nicheId: "health-clinic", rand: rng(i + 1) });
+    picked.add(fd.recipe.id);
+    assert.equal(fd.alternatives.length, 2);
+    assert.ok(fd.alternatives.every((a) => a.family !== fd.recipe.family), "alternatives come from other families");
+    assert.notEqual(fd.recipe.assets, "ui", "no UI crops for a clinic with no product screen");
+  }
+  assert.ok(picked.size >= 3, `only ${picked.size} features recipes over 12 seeds`);
+  const objects = [1, 2, 3, 4, 5, 6].map((i) => pickFeatures({ brief: { product: "an automatic watch brand" }, nicheId: "jewelry", rand: rng(i) }).recipe.id);
+  assert.ok(objects.filter((x) => x === "product-spec-sheet").length >= 2, `a watch brand often gets the spec sheet: ${objects}`);
+  const noApp = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickFeatures({ brief: { product: "an invoicing SaaS for freelancers" }, nicheId: "saas", rand: rng(i) }).recipe.id);
+  assert.ok(!noApp.includes("sticky-device-steps"), "no sticky phone without a phone app");
+  let withFeatures = 0;
+  for (let i = 0; i < 6; i++) {
+    const d = decide(`website for a SaaS invoicing tool, take ${i}`);
+    const dna = composeDNA({ ...d.brief, variant: i }, d.direction);
+    const spec = buildSpec(d.direction, d.brief, dna);
+    const sec = dna.layout.sections.find((x) => x.slot === "features");
+    if (!sec) continue;
+    withFeatures++;
+    assert.match(spec, /## Features — /);
+    assert.equal(sec.pattern.id, dna.features.recipe.id, "the features slot uses the catalog recipe");
+    const pinned = (dna.motion?.moments ?? []).filter((m) => m.moment.pins).length + (dna.features.recipe.pins ? 1 : 0);
+    assert.ok(pinned <= 1, `at most one pinned section (${pinned})`);
+  }
+  assert.ok(withFeatures >= 3, "SaaS pages carry a features section");
+  const doc = featuresCatalog("index-preview");
+  assert.match(doc, /Every features section on phones:/);
+  assert.ok(doc.includes(getFeature("index-preview").wireframe.split("\n")[1]), "full recipe carries the wireframe");
+  assert.match(featuresCatalog("hotel-travel"), /amenity-ledger/);
+  assert.ok(featuresBlock(pickFeatures({ brief: { product: "gym" }, nicheId: "fitness-gym", rand: rng(2) })).includes(FEATURE_PHONE_SUMMARY), "phone summary travels with the block");
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);

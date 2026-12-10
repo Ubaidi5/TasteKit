@@ -20,6 +20,8 @@ export interface Brief {
   hero?: string;
   /** a footer recipe or family from the footer catalog (id or name) */
   footer?: string;
+  /** a features recipe or family from the features catalog (id or name) */
+  features?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";
