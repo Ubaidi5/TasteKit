@@ -8,6 +8,7 @@ import { pickTestimonials, testimonialsAsPattern } from "./testimonials.js";
 import { pickProcess, processAsPattern } from "./process.js";
 import { pickPricing, pricingAsPattern } from "./pricing.js";
 import { STATS_ASK, briefFigures, pickStats, statsAsPattern } from "./stats.js";
+import { FAQ_ASK, FAQ_NO, FAQ_SIGNAL, faqAsPattern, pickFaq } from "./faq.js";
 import { heroAsPattern, pickHero } from "./hero.js";
 import { pickUiSystem } from "./ui-system.js";
 import { motionLevel, tokenize } from "./brief-utils.js";
@@ -42,6 +43,8 @@ const SECTION_ALIASES = [
     [/\b(?:story|about|mission|philosoph\w*|origin|values|statement|sustainab\w*|sourcing|approach|manifesto|journal|news|blog|writing|recognition|stories|insights?|thought leadership|area guides?)\b/, "story"],
     [/\b(?:cta|sign ?up|newsletter|closing|join|email capture|waitlist|mailing list)\b/, "cta"],
 ];
+/** Regulated niches whose research has no FAQ but whose visitors always ask the same things first (fees, confidentiality, what happens if we lose). */
+const FAQ_NICHES = new Set(["law-consulting"]);
 /** Niches where saying yes starts something with steps the visitor wants to see before they commit. */
 const PROCESS_NICHES = new Set(["health-clinic", "fintech", "real-estate", "law-consulting", "architecture-studio", "creative-agency", "developer-tool", "event-conference", "fitness-gym"]);
 export function sectionSlot(label) {
@@ -354,6 +357,20 @@ export function pickLayout(words, niche, rand, slots, primary, brief) {
         order = order.filter((x) => x !== "stats");
         statsDrop.push({ slot: "stats", why: "a new business has no track record to count yet; add it back when there are real figures (patients seen, homes sold, years open)" });
     }
+    // An FAQ only when there are real questions to answer: the niche's research calls for one (a clinic, an event,
+    // a store's returns), the brief asks for one, or the brief carries what only an FAQ answers well (insurance,
+    // refunds, eligibility, what to bring, doubts about a trial). It sits right under the prices when there are any.
+    // A brief that says no FAQ loses the niche's default one, and says why.
+    const faqText = [brief?.product, brief?.goal, brief?.content, brief?.pageType, brief?.faq].filter(Boolean).join(" ");
+    if (!slots && FAQ_NO.test(faqText) && order.includes("faq")) {
+        order = order.filter((x) => x !== "faq");
+        statsDrop.push({ slot: "faq", why: "the brief asks for no FAQ; put the one or two answers that block a booking next to the button instead" });
+    }
+    else if (!slots && !order.includes("faq") && !FAQ_NO.test(faqText) && ((niche && FAQ_NICHES.has(niche.id)) || FAQ_ASK.test(faqText) || FAQ_SIGNAL.test(faqText) || !!brief?.faq)) {
+        const price = order.indexOf("pricing");
+        const at = price > 0 ? price + 1 : (["cta", "contact-booking", "footer"].map((x) => order.indexOf(x)).find((i) => i > 0) ?? order.length);
+        order = [...order.slice(0, at), "faq", ...order.slice(at)];
+    }
     const offer = slots ? { order, leftOut: [] } : dropUnofferedSections(order, niche?.id, brief);
     order = offer.order;
     offer.leftOut.push(...statsDrop);
@@ -556,11 +573,21 @@ export function composeDNA(brief, direction, variant = 0) {
             if (m.slot === "stats")
                 m.pattern = pattern;
     }
+    // The FAQ comes from the FAQ catalog when the page has one.
+    const faqAt = layout.sections.findIndex((s) => s.slot === "faq");
+    const faq = faqAt >= 0 ? pickFaq({ brief, nicheId: niche?.id, directionWords: primary, pricing: layout.sections.some((s) => s.slot === "pricing"), rand: rng(seedFrom(seed, "faq")) }) : undefined;
+    if (faq) {
+        const pattern = faqAsPattern(faq.recipe);
+        layout.sections[faqAt] = { ...layout.sections[faqAt], pattern };
+        for (const m of motion?.moments ?? [])
+            if (m.slot === "faq")
+                m.pattern = pattern;
+    }
     const style = styleRequest(brief).picked ?? null;
     const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
     const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
     const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, layout };
+    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, layout };
 }
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */
 function applyColorSystem(p, cs) {

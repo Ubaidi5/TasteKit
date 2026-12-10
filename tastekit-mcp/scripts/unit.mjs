@@ -39,6 +39,8 @@ import { PRICING_RECIPES, PRICING_FAMILIES, PRICING_PHONE_LAYOUTS, PRICING_PHONE
 import { askedPricing, pickPricing, pricingBlock, pricingCatalog } from "../dist/lib/pricing.js";
 import { STATS_RECIPES, STATS_FAMILIES, STATS_PHONE_LAYOUTS, STATS_PHONE_RULES, STATS_HONESTY_RULES, getStats } from "../dist/data/stats.js";
 import { askedStats, briefFigures, pickStats, statsBlock, statsCatalog } from "../dist/lib/stats.js";
+import { FAQ_RECIPES, FAQ_FAMILIES, FAQ_PHONE_LAYOUTS, FAQ_PHONE_RULES, FAQ_WRITING_RULES, getFaq } from "../dist/data/faq.js";
+import { FAQ_ASK, FAQ_SIGNAL, askedFaq, faqBlock, faqCatalog, pickFaq } from "../dist/lib/faq.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -1253,6 +1255,103 @@ t("stats: only when there are numbers; picked by what the number is; asked by id
   assert.match(blk, /\*\*Phone \(/, "the phone plan travels with the block");
   assert.match(blk, /\*\*Honest:\*\*/, "the honesty note travels with the block");
   assert.ok(blk.length < 1400, `the spec block stays compact (${blk.length})`);
+});
+
+t("faq: catalog is complete, every recipe has a full phone plan and an accessible disclosure, and every niche has a choice", () => {
+  const ids = new Set();
+  const layouts = Object.keys(FAQ_PHONE_LAYOUTS);
+  assert.ok(FAQ_RECIPES.length >= 20 && FAQ_RECIPES.length <= 24, `20–24 recipes (${FAQ_RECIPES.length})`);
+  assert.ok(FAQ_FAMILIES.length >= 7 && FAQ_FAMILIES.length <= 8, `7–8 families (${FAQ_FAMILIES.length})`);
+  for (const r of FAQ_RECIPES) {
+    assert.ok(!ids.has(r.id), `duplicate FAQ recipe ${r.id}`); ids.add(r.id);
+    assert.ok(FAQ_FAMILIES.some((x) => x.id === r.family), `${r.id}: unknown family`);
+    assert.ok(r.layers.length >= 2 && r.bestFor.length && r.wireframe && r.head && r.item && r.grid && r.a11y && r.answers && r.studiedFrom && r.needs.includes("questions"), `${r.id}: missing fields`);
+    assert.ok(r.holds[0] >= 1 && r.holds[1] >= r.holds[0], `${r.id}: holds range`);
+    for (const nid of r.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${r.id}: unknown niche ${nid}`);
+    const m = r.mobile;
+    assert.ok(layouts.includes(m.layout), `${r.id}: unknown phone layout ${m.layout}`);
+    assert.ok(m.order.length >= 2, `${r.id}: phone order too short`);
+    for (const k of ["items", "visual", "tap", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 10, `${r.id}: phone ${k}`);
+    // Tap targets on phones are named in pixels, and at least 44.
+    const px = [...m.tap.matchAll(/(\d+)px(?! gaps?)/g)].map((x) => +x[1]);
+    assert.ok(px.length && px.every((v) => v >= 44), `${r.id}: phone taps name 44px+ targets (${m.tap})`);
+    // Disclosure widgets are buttons the keyboard can reach, never hover-only.
+    if (["toggle", "switch"].includes(r.interaction)) assert.match(r.a11y, /button|details|tablist|radio/i, `${r.id}: the disclosure is a real control`);
+    assert.doesNotMatch(`${r.a11y} ${r.motion}`, /opens? on hover|hover to (?:open|reveal)/i, `${r.id}: never hover-only`);
+    // Builders copy the example copy: no filler questions or slop in the wireframes.
+    assert.ok(!/lorem|what makes (?:us|you) different|why choose us|great question|seamless|unlock|\$XX/i.test(r.wireframe), `${r.id}: slop in the wireframe`);
+    assert.match(r.wireframe, /\?|"[A-Z]/, `${r.id}: the wireframe shows real questions (or the beliefs behind them)`);
+  }
+  assert.ok(FAQ_FAMILIES.every((x) => FAQ_RECIPES.some((r) => r.family === x.id)), "every family has a recipe");
+  for (const fam of FAQ_FAMILIES) assert.ok(FAQ_RECIPES.filter((r) => r.family === fam.id).every((r) => r.mobile.order.length && FAQ_PHONE_LAYOUTS[r.mobile.layout]), `${fam.id}: every recipe carries a phone plan`);
+  assert.ok(new Set(FAQ_RECIPES.map((r) => r.mobile.layout)).size >= 6, "phone layouts vary");
+  assert.ok(new Set(FAQ_RECIPES.map((r) => r.show)).size >= 6, "carriers vary");
+  assert.ok(FAQ_PHONE_RULES.length >= 8 && FAQ_WRITING_RULES.length >= 5);
+  assert.ok(FAQ_PHONE_RULES.some((x) => /56px/.test(x)) && FAQ_PHONE_RULES.some((x) => /sideways/.test(x)), "phone rules: big rows, no sideways scroll");
+  assert.ok(FAQ_WRITING_RULES.some((x) => /aria-expanded/.test(x)) && FAQ_WRITING_RULES.some((x) => /FAQPage/.test(x)) && FAQ_WRITING_RULES.some((x) => /earns its place/.test(x)), "writing rules: widget, structured data, when it earns its place");
+  for (const nid of library().niches.map((x) => x.id)) assert.ok(FAQ_RECIPES.filter((r) => r.bestFor.includes(nid)).length >= 2, `niche ${nid} has fewer than 2 FAQ recipes`);
+});
+t("faq: only when there are real questions; picked by what the questions are; asked by id or family; in the spec", () => {
+  assert.equal(askedFaq("faq: policy-table please")?.id, "policy-table");
+  assert.equal(askedFaq("use the topics family")?.family, "topics");
+  assert.equal(askedFaq("questions as a chat")?.id, "chat-bubbles");
+  assert.ok(FAQ_ASK.test("add an FAQ") && FAQ_SIGNAL.test("we take Jubilee insurance") && FAQ_SIGNAL.test("free trial, cancel any time") && !FAQ_SIGNAL.test("a coffee shop in Lahore"));
+  assert.equal(pickFaq({ brief: { product: "a clinic", faq: "eligibility-check" }, nicheId: "health-clinic", rand: rng(1) }).recipe.id, "eligibility-check");
+  const many = (brief, nicheId, pricing) => [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickFaq({ brief, nicheId, pricing, rand: rng(i) }));
+  for (const fd of many({ product: "a dental clinic in Lahore", vibe: "calm" }, "health-clinic")) {
+    assert.equal(fd.alternatives.length, 2);
+    assert.ok(fd.alternatives.every((a) => a.family !== fd.recipe.family), "alternatives come from other families");
+    assert.ok(!["ask-assistant", "buyer-questions", "sidebar-topics", "search-hero", "topic-cards"].includes(fd.recipe.id), `nothing off-model for a clinic (${fd.recipe.id})`);
+  }
+  const ids = (brief, nicheId, pricing) => many(brief, nicheId, pricing).map((x) => x.recipe.id);
+  const saas = ids({ product: "an accounting SaaS for small shops, free trial, cancel any time" }, "saas", true);
+  assert.ok(saas.filter((x) => x === "pricing-objections").length >= 3, `doubts about a trial sit under the prices: ${saas}`);
+  const loan = ids({ product: "a personal loan app, check if you qualify" }, "fintech");
+  assert.ok(loan.filter((x) => x === "eligibility-check").length >= 5, `eligibility gets a check: ${loan}`);
+  const ins = ids({ product: "a dental clinic, we take Jubilee and State Life insurance, cancellation fee" }, "health-clinic");
+  assert.ok(ins.some((x) => x === "policy-table"), `insurance and fees get a policy table: ${ins}`);
+  const store = ids({ product: "an online clothing store, shipping, returns, sizes, payment" }, "fashion-ecommerce");
+  assert.ok(store.every((x) => ["topic-tabs", "sidebar-topics", "topic-cards", "search-hero"].includes(x)), `a store's many questions get topics or search: ${store}`);
+  const gym = ids({ product: "a gym in Lahore for first-timers, what to bring, parking" }, "fitness-gym");
+  assert.ok(gym.filter((x) => x === "before-you-visit").length >= 4, `visit logistics get a before-you-come list: ${gym}`);
+  const ai = ids({ product: "an AI writing assistant that answers support questions" }, "ai-product");
+  assert.ok(ai.includes("ask-assistant"), `an AI product can ask its own FAQ: ${ai}`);
+  assert.ok(!ids({ product: "a dental clinic in Lahore" }, "health-clinic").includes("ask-assistant"), "no generated answers for health advice");
+  assert.ok(!ids({ product: "a wedding photographer" }, "wedding").some((x) => ["sidebar-topics", "search-hero", "topic-cards"].includes(x)), "no help-centre shapes for six questions");
+  // The section comes with real questions, not by default.
+  const slots = (q) => { const d = decide(q); const dna = composeDNA(d.brief, d.direction); return { dna, d, order: dna.layout.sections.map((x) => x.slot), sec: dna.layout.sections.find((x) => x.slot === "faq") }; };
+  for (const q of ["a dental clinic in Lahore", "a law firm in Karachi", "a tech conference in Lahore with tickets", "an accounting SaaS with a free trial, cancel any time", "an online clothing store with returns and shipping", "a coffee shop in Lahore, add an FAQ"]) {
+    const { dna, d, sec } = slots(q);
+    assert.ok(sec, `${q}: has an FAQ`);
+    assert.equal(sec.pattern.id, dna.faq.recipe.id, "the FAQ slot uses the catalog recipe");
+    assert.match(buildSpec(d.direction, d.brief, dna), /## FAQ — /);
+  }
+  for (const q of ["a coffee shop in Lahore", "a wedding photographer in Lahore", "a portfolio for a product designer", "an architecture studio in Lahore"]) {
+    const { dna, d, sec } = slots(q);
+    assert.ok(!sec && !dna.faq, `${q}: no real questions, no FAQ`);
+    assert.doesNotMatch(buildSpec(d.direction, d.brief, dna), /## FAQ — /);
+  }
+  const no = slots("a dental clinic in Lahore, no FAQ please");
+  assert.ok(!no.sec && no.dna.layout.leftOut.some((x) => x.slot === "faq"), "a brief that says no FAQ loses the niche's one, and says why");
+  const trial = slots("an accounting SaaS with plans and a free trial, cancel any time");
+  assert.equal(trial.order[trial.order.indexOf("pricing") + 1], "faq", "doubts about the price sit right under it");
+});
+t("faq: the full recipe and the spec block carry the disclosure rules and the phone plan, compactly", () => {
+  const doc = faqCatalog("ruled-accordion");
+  assert.match(doc, /Every FAQ on phones:/);
+  assert.match(doc, /Every FAQ earns its place and works for everyone:/);
+  assert.match(doc, /aria-expanded/);
+  assert.ok(doc.includes(getFaq("ruled-accordion").wireframe.split("\n")[2]), "full recipe carries the wireframe");
+  assert.match(faqCatalog("health-clinic"), /policy-table/);
+  assert.match(faqCatalog("topics"), /topic-tabs/);
+  assert.match(faqCatalog(), /## When an FAQ earns its place, and how it works/);
+  for (const r of FAQ_RECIPES) {
+    const blk = faqBlock({ recipe: r, asked: false, why: ["made for this kind of business", "matches the feel (calm, clear, editorial)"], alternatives: FAQ_RECIPES.filter((x) => x.family !== r.family).slice(0, 2) });
+    assert.match(blk, /\*\*Phone \(/, `${r.id}: the phone plan travels with the block`);
+    assert.match(blk, /aria-expanded/, `${r.id}: the widget rule travels with the block`);
+    assert.match(blk, /FAQPage/, `${r.id}: the structured-data rule travels with the block`);
+    assert.ok(blk.length < 1300, `${r.id}: the spec block stays compact (${blk.length})`);
+  }
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);

@@ -19,6 +19,7 @@ import { testimonialsCatalog } from "./lib/testimonials.js";
 import { processCatalog } from "./lib/process.js";
 import { pricingCatalog } from "./lib/pricing.js";
 import { statsCatalog } from "./lib/stats.js";
+import { faqCatalog } from "./lib/faq.js";
 import { heroCatalog } from "./lib/hero.js";
 import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
 
@@ -31,7 +32,7 @@ Whenever the user asks you to design or build a UI (page, site, landing page, po
 3. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself at phone and desktop widths. A clean lint is not proof of good design.
 4. Show the result with TasteKit's decision table; the user steers in plain words ("calmer", "darker", "more playful") or asks for another take (variant).
 Use start_design_brief + recommend_directions + get_design_spec only when the user explicitly wants to choose the direction themselves.
-Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
+Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_faq_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
 Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -290,6 +291,17 @@ export function createServer(): McpServer {
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'ruled-row'), family id (e.g. 'charts') or niche id (e.g. 'nonprofit')") },
     },
     async ({ id }) => text(statsCatalog(id)),
+  );
+
+  server.registerTool(
+    "get_faq_catalog",
+    {
+      title: "Get FAQ catalog",
+      description:
+        "The FAQ (frequently asked questions, questions and answers, help, before you book, objections) catalog: complete recipes for the section that answers the doubts a visitor has right before they act, and only when there are real questions (a complex or costly purchase, a regulated niche, doubts about the price, a visit with logistics): what carries the questions (a ruled accordion beside a held head, numbered questions, two columns of short questions, questions beside a photo of the place, every answer left open, questions in the margin, a list driving one answer panel, topic tabs, a sticky topic sidebar, topic cards, search with suggested questions, an ask box that answers from the FAQ with sources, a chat thread, answers signed by the expert with a review date, buyers' questions answered by the seller, a short list beside the person to call, doubts right under the prices, myths against facts, right for you if / not for you if, logistics by the moment, questions on photos, a policy table with the short answer in its own column, a yes/no eligibility check), how they are arranged, how the disclosure works for keyboard and screen readers (button + aria-expanded, never hover), the FAQPage structured-data rule, what it needs from the client, a phone plan, motion. 23 recipes in 8 families, studied from 663 Dribbble shots. No args: list all. `id`: one recipe in full, with its wireframe. A family id or a niche id filters the list. decide_design already picks one when the page has the section; use this to read the full recipe or when the user wants another (then pass `faq` to decide_design / get_design_spec).",
+      inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'policy-table'), family id (e.g. 'topics') or niche id (e.g. 'health-clinic')") },
+    },
+    async ({ id }) => text(faqCatalog(id)),
   );
 
   server.registerTool(
