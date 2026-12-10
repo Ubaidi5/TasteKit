@@ -11,6 +11,7 @@ import { STATS_ASK, briefFigures, pickStats, statsAsPattern } from "./stats.js";
 import { FAQ_ASK, FAQ_NO, FAQ_SIGNAL, faqAsPattern, pickFaq } from "./faq.js";
 import { heroAsPattern, pickHero } from "./hero.js";
 import { navAsPattern, pickNav } from "./nav.js";
+import { TEAM_ASK, TEAM_NAMED, TEAM_NO, TEAM_SIGNAL, pickTeam, teamAsPattern } from "./team.js";
 import { pickUiSystem } from "./ui-system.js";
 import { motionLevel, tokenize } from "./brief-utils.js";
 import { buildPalette, resolveRoles, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch } from "./color.js";
@@ -372,6 +373,20 @@ export function pickLayout(words, niche, rand, slots, primary, brief) {
         const at = price > 0 ? price + 1 : (["cta", "contact-booking", "footer"].map((x) => order.indexOf(x)).find((i) => i > 0) ?? order.length);
         order = [...order.slice(0, at), "faq", ...order.slice(at)];
     }
+    // A team section when the niche's research has one (a clinic's care team, a gym's instructors, a law firm's
+    // people), the brief asks for one (about us, meet the team, founder, advisors, careers), or the brief names the
+    // people behind it (Dr Ayesha, Chef Usman, a family business since 1962). It sits after how it works (or the
+    // features), before the proof and the prices. A brief that says no team section loses the niche's one.
+    const teamText = [brief?.product, brief?.goal, brief?.content, brief?.pageType, brief?.team].filter(Boolean).join(" ");
+    if (!slots && TEAM_NO.test(teamText) && order.includes("team")) {
+        order = order.filter((x) => x !== "team");
+        statsDrop.push({ slot: "team", why: "the brief asks for no team section; name the person the visitor deals with beside the contact button instead" });
+    }
+    else if (!slots && !order.includes("team") && !TEAM_NO.test(teamText) && (TEAM_ASK.test(teamText) || TEAM_SIGNAL.test(teamText) || TEAM_NAMED.test(teamText) || !!brief?.team)) {
+        const after = ["process", "features", "story"].map((x) => order.indexOf(x)).find((i) => i > 0);
+        const at = after !== undefined ? after + 1 : (["testimonials", "pricing", "faq", "cta", "contact-booking", "footer"].map((x) => order.indexOf(x)).find((i) => i > 0) ?? order.length);
+        order = [...order.slice(0, at), "team", ...order.slice(at)];
+    }
     const offer = slots ? { order, leftOut: [] } : dropUnofferedSections(order, niche?.id, brief);
     order = offer.order;
     offer.leftOut.push(...statsDrop);
@@ -593,11 +608,21 @@ export function composeDNA(brief, direction, variant = 0) {
             if (m.slot === "faq")
                 m.pattern = pattern;
     }
+    // The team comes from the team catalog when the page has one; with no real photos of the people it uses no faces.
+    const teamAt = layout.sections.findIndex((s) => s.slot === "team");
+    const team = teamAt >= 0 ? pickTeam({ brief, nicheId: niche?.id, directionWords: primary, rand: rng(seedFrom(seed, "team")) }) : undefined;
+    if (team) {
+        const pattern = teamAsPattern(team);
+        layout.sections[teamAt] = { ...layout.sections[teamAt], pattern };
+        for (const m of motion?.moments ?? [])
+            if (m.slot === "team")
+                m.pattern = pattern;
+    }
     const style = styleRequest(brief).picked ?? null;
     const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
     const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
     const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, nav, layout };
+    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, nav, layout };
 }
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */
 function applyColorSystem(p, cs) {

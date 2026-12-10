@@ -20,6 +20,7 @@ import { processCatalog } from "./lib/process.js";
 import { pricingCatalog } from "./lib/pricing.js";
 import { statsCatalog } from "./lib/stats.js";
 import { faqCatalog } from "./lib/faq.js";
+import { teamCatalog } from "./lib/team.js";
 import { navCatalog } from "./lib/nav.js";
 import { heroCatalog } from "./lib/hero.js";
 import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
@@ -33,7 +34,7 @@ Whenever the user asks you to design or build a UI (page, site, landing page, po
 3. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself at phone and desktop widths. A clean lint is not proof of good design.
 4. Show the result with TasteKit's decision table; the user steers in plain words ("calmer", "darker", "more playful") or asks for another take (variant).
 Use start_design_brief + recommend_directions + get_design_spec only when the user explicitly wants to choose the direction themselves.
-Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_faq_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
+Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_team_catalog, get_faq_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
 Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -292,6 +293,17 @@ export function createServer(): McpServer {
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'ruled-row'), family id (e.g. 'charts') or niche id (e.g. 'nonprofit')") },
     },
     async ({ id }) => text(statsCatalog(id)),
+  );
+
+  server.registerTool(
+    "get_team_catalog",
+    {
+      title: "Get team catalog",
+      description:
+        "The team (about, meet the team, our people, our doctors, the partners, the chef, founder, our story, advisors and investors, careers) catalog: complete recipes for the section that says who is behind the business: a portrait grid whose bios open in a sheet, an offset wall of portraits, a list of names that shows each face on focus, one person at a time in a spotlight, a line-up of speakers by billing, doctor cards with registration numbers, specialities and booking, law partner profiles with bar enrolment, a directory with filters, the team grouped by role, a letter from the founder with a signature, one group photo with every name, two partners and a shared note, the chef and the kitchen, the team at work as a collage, meet your trainer, a timeline of the years and the people who shaped them, values then the people, a roster set like credits, initials in monograms, portraits drawn in one hand, advisors and investors, board and staff grouped, we're hiring. Each names what carries the people, how each person is shown, whether it needs real photos (no photos, no faces: never stock or AI-generated faces), the credentials it needs from the client (real ones only), a phone plan (two across at most, bios in a bottom sheet, swipe rows, 44px targets), motion and accessibility. 23 recipes in 7 families, studied from 836 Dribbble shots. No args: list all. `id`: one recipe in full, with its wireframe. A family id or a niche id filters the list. decide_design already picks one when the page has the section; use this to read the full recipe or when the user wants another (then pass `team` to decide_design / get_design_spec).",
+      inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'clinician-cards'), family id (e.g. 'founder') or niche id (e.g. 'law-consulting')") },
+    },
+    async ({ id }) => text(teamCatalog(id)),
   );
 
   server.registerTool(
