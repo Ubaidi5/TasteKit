@@ -4,18 +4,25 @@ Changes merged to `main`, by pull request (titles as merged; newest first within
 
 ## Engine and spec
 
+- **#38** Engine fixes, round five: score and case-study sections are redrawn when the brief has no reviews or cases (`redrawWhen`). One rule per thing: scores are a labelled placeholder, never a number, including in heroes. A footer with no email leads with the main action and shows a plain-text `[REPLACE]` email. The accent goes to the main button. Stats are left out under a hero that already has a number row. Team and imagery wording now fits the niche. Wikimedia Commons is suggested for named places. Fewer lint false positives. 17 of 172 snapshot entries changed, all intended.
+- **#36** Niche routing: words that say who or where ("home", "kids", "classes") no longer outweigh what is sold. "Home delivery restaurant" → restaurant; "kids coding bootcamp" → edtech; 22 misroutes fixed across a 64-brief probe. The index moment fits at 320px.
+- **#34** Engine fixes, round three: portrait team recipes need staff photos; `map-counts` needs named places. Content the brief lacks is labelled as a sample. Each of these now beats what a recipe asks for: the accent budget, a 0px radius, opaque sections, and a single hero surface. `changelog-on-homepage` gets a full recipe. CLI help lists every catalog command.
 - **#32** Spec and bundle headroom: largest spec 59.6k → 54.8k chars, playground engine.js 157 → 119 KB gzip, no decision changed. Detail that comes with a fetch the spec already names (motion never-do list, copy tells with fixes, typography principles) moves behind that tool call; every decision is checked byte-identical against a baseline snapshot.
 - **#30** Engine fixes, round two: recipes obey their own rules, AA text on every shade, honest image budgets, one owner per size, niche-true footers and nav, fewer lint false positives.
 - **#28** Engine fixes from the showcase builds: niche detection (product signals win; forced niche via the brief's `niche` field and CLI `--niche`), palette per brief, motion intent words ("scroll animation", "parallax"… raise motion to expressive), stated prices parsed into a pricing section, structured recipe exclusions (`excludeWhen`) enforced in every picker, niche-aware wording, spec consistency checks (`specConflicts`), fewer audit false positives.
 
 ## Showcase
 
+- **#39** Showcase: six sites refreshed to the round-five engine.
+- **#37** Showcase: six sites refreshed to the round-three engine, with samples labelled and stock photos marked as stand-ins.
 - **#31** Showcase: six sites refreshed to the round-two engine.
 - **#29** Showcase: five sites rebuilt on the fixed engine.
 - **#27** Showcase: six sites built from one-line briefs, with engine spec and notes (`attarhouse/`, `smashbros/`, `zameen-dha/`, `qanoon/`, `hisaab-ai/`, `parhai/`, each with `tastekit-spec.md` and `NOTES.md`).
 
 ## Site and playground
 
+- **#35** Site QA sweep: every page checked at six widths. Fixes: the lab footer's copy button, anchors hidden under the sticky filter, card previews hidden from screen readers, overflow at 320px, 44px tap targets, and lazy-loaded demo images. Report in `docs/qa/site-qa-2026-12.md`.
+- **#33** Docs refresh: the READMEs list all 28 tools, the CLI commands, brief fields, labs and showcase sites; this changelog added.
 - **#26** Backgrounds: 24 surfaces that recolour from the palette + Backgrounds Lab (`get_background_catalog`, brief field `background`).
 - **#25** Motion Stories: 21 scroll-driven product stories + Motion Stories Lab (`get_story_catalog`, brief field `story`).
 - **#24** Brief Playground: type a brief, see the engine's page plan live in the browser (`playground/`).
