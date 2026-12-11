@@ -2,12 +2,12 @@
 
 **Brief:** Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing"` (variant 0)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing"` (variant 0, engine built from main b54f3ec)
 
 ---
 
 ## What TasteKit decided
-Niche: **Real estate (agencies, developments, listings)** (research playbook applied).
+Niche: **Real estate (agencies, developments, listings)** (research playbook applied; wrong? pass `niche` with the right id).
 
 | Layer | Decision | Why |
 |---|---|---|
@@ -87,88 +87,88 @@ If the user dislikes the fonts, offer these alternatives: Bonny + Author · Bric
 ```css
 :root {
   /* Brand colours: change these and every shade + token follows. */
-  --primary: #291F18;
-  --secondary: #58554E;
-  --neutral-tint: #937C5C;
+  --primary: #074C3D;
+  --secondary: #5E571A;
+  --neutral-tint: #6E8872;
   /* Shades (fallback values; derived live below where supported) */
-  --primary-50: #F8F6F5;
-  --primary-100: #F1EEEC;
-  --primary-200: #E3DDD9;
-  --primary-300: #CEC5BF;
-  --primary-400: #B4A8A0;
-  --primary-500: #998C84;
-  --primary-600: #7E7269;
-  --primary-700: #635851;
-  --primary-800: #4C433D;
-  --primary-900: #362F2A;
-  --primary-950: #291F18;
-  --secondary-50: #F7F7F6;
-  --secondary-100: #EFEEEC;
-  --secondary-200: #DFDEDA;
-  --secondary-300: #C9C7C2;
-  --secondary-400: #ADAAA4;
-  --secondary-500: #928F87;
-  --secondary-600: #77746D;
-  --secondary-700: #58554E;
-  --secondary-800: #47453F;
-  --secondary-900: #32302C;
-  --secondary-950: #1C1A17;
-  --neutral-50: #FDF9F5;
-  --neutral-100: #F7F1EA;
-  --neutral-200: #E2DBD2;
-  --neutral-300: #CEC6BC;
-  --neutral-400: #A8A095;
-  --neutral-500: #81796E;
-  --neutral-600: #655C50;
-  --neutral-700: #4C4438;
-  --neutral-800: #312A20;
-  --neutral-900: #1C160F;
-  --neutral-950: #0F0A06;
+  --primary-50: #F2F9F6;
+  --primary-100: #E5F2ED;
+  --primary-200: #CCE5DC;
+  --primary-300: #AAD1C4;
+  --primary-400: #83B8A7;
+  --primary-500: #619D8B;
+  --primary-600: #468271;
+  --primary-700: #306657;
+  --primary-800: #074C3D;
+  --primary-900: #12382E;
+  --primary-950: #042019;
+  --secondary-50: #F8F7F0;
+  --secondary-100: #F0EFE2;
+  --secondary-200: #E2DFC6;
+  --secondary-300: #CDC9A2;
+  --secondary-400: #B3AD79;
+  --secondary-500: #989156;
+  --secondary-600: #7D763B;
+  --secondary-700: #5E571A;
+  --secondary-800: #4C4619;
+  --secondary-900: #36310C;
+  --secondary-950: #1F1B01;
+  --neutral-50: #F7FBF8;
+  --neutral-100: #EEF4EF;
+  --neutral-200: #D7DFD8;
+  --neutral-300: #C1CAC3;
+  --neutral-400: #9BA49D;
+  --neutral-500: #747D75;
+  --neutral-600: #576158;
+  --neutral-700: #3E4840;
+  --neutral-800: #262E27;
+  --neutral-900: #131914;
+  --neutral-950: #080D09;
   /* Semantic tokens: always style with these or with the shades, never raw hex */
   --bg: var(--neutral-100);
   --surface: var(--neutral-50);
   --text: var(--neutral-900);
   --muted: var(--neutral-600);
   --border: var(--neutral-200);
-  --accent: var(--primary-950);
+  --accent: var(--primary-800);
   --accent-text: #FFFFFF;
-  --highlight: var(--primary-950);
+  --highlight: var(--secondary-700);
 }
 @supports (color: oklch(from red l c h)) {
   :root {
-    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.014) h);
-    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.029) h);
-    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.062) h);
-    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.111) h);
-    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.179) h);
-    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.157) h);
-    --primary-600: oklch(from var(--primary) 0.56 min(calc(c * 1), 0.136) h);
-    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.114) h);
-    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.094) h);
-    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.075) h);
-    --primary-950: var(--primary);
-    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.028) h);
-    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.057) h);
-    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.117) h);
-    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.169) h);
-    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.151) h);
-    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.132) h);
-    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.114) h);
+    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.034) h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.072) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.155) h);
+    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.159) h);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.141) h);
+    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.124) h);
+    --primary-600: oklch(from var(--primary) 0.56 min(calc(c * 1), 0.107) h);
+    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.09) h);
+    --primary-800: var(--primary);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.059) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.042) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.068) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.131) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.188) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.174) h);
+    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.155) h);
+    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.136) h);
+    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.117) h);
     --secondary-700: var(--secondary);
-    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.079) h);
-    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.063) h);
-    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.044) h);
-    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.0072 h);
-    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0117 h);
-    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.0144 h);
-    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.0162 h);
-    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.018 h);
-    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.0198 h);
-    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.0216 h);
-    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.0216 h);
-    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.0198 h);
-    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.0162 h);
-    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0135 h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.081) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.065) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.046) h);
+    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.006 h);
+    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0097 h);
+    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.012 h);
+    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.0135 h);
+    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.015 h);
+    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.0165 h);
+    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.018 h);
+    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.018 h);
+    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.0165 h);
+    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.0135 h);
+    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0112 h);
   }
 }
 :root {
@@ -220,7 +220,7 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphas
 ```
 
 ### Shades
-- Two brand colours, each with 11 shades: --primary = #291F18 (sits on primary-950); --secondary = #58554E (sits on secondary-700). Greys come from `--neutral-*`.
+- Two brand colours, each with 11 shades: --primary = #074C3D (sits on primary-800); --secondary = #5E571A (sits on secondary-700). Greys come from `--neutral-*`.
 - Use shades by step: `--primary-500`, `--primary-100` for a tinted panel, `--neutral-200` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.
 - To re-theme, change only `--primary` / `--secondary`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.
 - Never add colours outside these scales.
@@ -259,36 +259,36 @@ Full recipe: `get_nav_catalog({ id: "category-rail" })`. Others: `transparent-so
 Family: **Atmospheric centred serif**: A calm photo or sky as the stage, a centred high-contrast serif headline, and small feature chips under the button.
 Why: made for this kind of business; matches the feel (moody, cinematic, luxurious); the display face is a serif, which this hero is set in.
 
-A full-bleed evening photo (lights on in windows, a lit table) with the headline small and low, like a film title, and one booking bar along the bottom.
+A full-bleed evening photo (lights on in the windows) with the headline small and low, like a film title, and one search bar along the bottom.
 
 ```
 [       evening photo        ]
 Dinner after dark,
-by the river (italic)
-[date][guests][Check ->]
+by the river (muted)
+[buy/rent][area][budget][Search ->]
 ```
 
 - **Composition:** full-bleed · **Depth:** text-over-image · **Subject:** full-bleed-photo
-- **Layers, back to front:** 1) full-bleed photo 2) bottom scrim 3) headline low-left 4) booking bar
+- **Layers, back to front:** 1) full-bleed photo 2) bottom scrim 3) headline low-left 4) search bar
 - **Assets:** One strong real photo (hot-link a free one per the Imagery plan if the user has none).
 - **Headline type:** serif, light · clamp(2.6rem, 5vw, 4.5rem) · line-height 1.05 · tracking -0.01em. Bottom-left above the bar. Fonts stay the spec's: this sets size, leading and placement for the hero h1 only.
-- **Emphasis:** Second line in italic. Line-level only: never one word inside a sentence.
+- **Emphasis:** Second line in muted ink, upright (no italic: Libre Caslon Display has no italic). Line-level only: never one word inside a sentence.
 - **Colour:** Paper text; bar in paper at 94% with ink text.
 - **Image:** focal point: Light source upper-middle. Text safe zone: Bottom 35%. Without the asset: Interior photo.
-- **Around the headline:** booking bar (date, guests, button); location line.
+- **Around the headline:** search bar (buy or rent, area, type, budget, then the button); location line.
 - **Action:** Bar button.
 - **Motion:** Slow 1.06 → 1 zoom on load. Reduced motion: everything static in its final place.
 - **Accessibility:** Text over a photo gets a local scrim (a 30–40% gradient behind the text only) and must reach 4.5:1 for body, 3:1 for display.
 - **Don't use when:** Daytime brands.
 
 ### Hero on phones (375px) — text-on-photo, fills the screen (min-height: 100svh)
-- **Order:** 1) evening photo filling the screen 2) location line 3) headline, low 4) sticky 'Reserve a table' button
+- **Order:** 1) evening photo filling the screen 2) location line 3) headline, low 4) sticky 'Book a viewing' button
 - **Headline:** clamp(2.4rem, 11vw, 3rem), at most 3 lines.
 - **Visual:** Portrait crop keeping the light source in the upper half; scrim over the bottom 50%.
-- **Keeps:** location line. **Drops:** booking bar fields (date, guests, time open in a sheet from the button).
-- **Action:** One full-width 'Reserve a table' button stuck to the bottom of the screen (with the safe-area inset) until the footer.
-- **Tablet:** Booking bar with its three fields, as on desktop.
-- **Watch for:** A three-field booking bar is unusable at 375px: one button opens the fields in a sheet.
+- **Keeps:** location line. **Drops:** search bar fields (buy or rent, area, budget open in a sheet from the button).
+- **Action:** One full-width 'Book a viewing' button stuck to the bottom of the screen (with the safe-area inset) until the footer.
+- **Tablet:** Search bar with its fields, as on desktop.
+- **Watch for:** A four-field search bar is unusable at 375px: one button opens the fields in a sheet.
 - **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
@@ -297,13 +297,13 @@ Other heroes that fit (switch with `hero: "<id>"`): **Two-tone wordmark behind t
 
 ## Page composition (full marketing site, Real estate (agencies, developments, listings))
 - Grid: **Single 640px column** — Everything in one centred column; images break out to 960.
-- Rhythm: **Compact utility** — Everything within 2 viewports: info first, no filler.
+- Rhythm: **Numbered chapters** — Every section opens with a numbered marker (01, ( 05 ), [02.01]) and the nav lists the same chapters; each chapter repeats one module so readers learn it.
 
 1. **nav — A row of categories under the bar (Big menus for big sites)** (`category-rail`)
    Built from the **Nav** block (above the hero).
    **Must include for this niche:** search (location, price, beds, type)
 2. **hero — Dusk photo, quiet headline (Atmospheric centred serif)** (`atmosphere-dusk-full`)
-   A full-bleed evening photo (lights on in windows, a lit table) with the headline small and low, like a film title, and one booking bar along the bottom. Full recipe in the **Hero** block below.
+   A full-bleed evening photo (lights on in the windows) with the headline small and low, like a film title, and one search bar along the bottom. Full recipe in the **Hero** block below.
    **Must include for this niche:** search (location, price, beds, type)
 3. **product-grid — Listing cards with the facts (Things to buy or rent)** (`property-listings`)
    Built from the **Work** block below.
@@ -311,7 +311,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Two-tone wordmark behind t
    Built from the **Features** block below.
 5. **process — A photo for every step (Photos and drawings)** (`photo-columns`)
    Built from the **How it works** block below.
-6. **stats — A line of years (Numbers over time)** (`milestone-line`)
+6. **stats — A statement of figures (Numbers said plainly)** (`statement-rows`)
    Built from the **Stats** block below.
 7. **story — Heritage block with thumbnail row** (`story-heritage-block-thumb-row`)
    Large photo (cols 1-7, 4:3) with 'Since 19xx' heading and paragraph (cols 9-12); beneath, a row of six equal archival thumbnails 160px with 8px gaps. 375px: photo full width, thumbs in a horizontal scroller.
@@ -321,16 +321,16 @@ Other heroes that fit (switch with `hero: "<id>"`): **Two-tone wordmark behind t
    [ large sepia photo ]   paragraph
    [t][t][t][t][t][t]
    ```
-8. **team — The years, and who shaped them (The story behind it)** (`company-timeline`)
+8. **team — Directory with filters (Credentials first)** (`specialist-directory`)
    Built from the **Team** block below.
-9. **pricing — Pass ladder (Passes, tickets and amounts)** (`pass-ladder`)
+9. **pricing — Tiers you can see (Packages you can picture)** (`object-tiers`)
    Built from the **Pricing** block below.
    **Must include for this niche:** featured listings with price, beds/baths, area, status badge
 10. **proof — Accreditation badges in footer zone** (`proof-accreditation-badges`)
-   Four monochrome badges 64px high in one row above legal text, each linking to its rating page; only real ones. 375px: 2x2 wrap.
+   Four monochrome badges 64px high in one row above legal text, each linking to its own page; only real ones that apply to this business in its own country (a bar enrolment, a medical council or charity registration, a regulator licence, a real rating). Never borrowed US charity seals. 375px: 2x2 wrap.
    **Must include for this niche:** trust: years in business, awards, regulation membership (e.g. client money protection)
    ```
-   [Candid][Charity Navigator][BBB][Charity Watch]
+   [Registration no.][Regulator][Rating body][Membership]
    ```
 11. **contact-booking — WhatsApp first (Chat first)** (`whatsapp-first`)
    Built from the **Contact** block below.
@@ -341,11 +341,11 @@ Other heroes that fit (switch with `hero: "<id>"`): **Two-tone wordmark behind t
 Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one). Leave out sections the brand has no real content for.
 **Anti-template:** Each page needs its own layout idea; do not reuse the same section stack on every page.
 
-## Stats — A line of years (`milestone-line`, Numbers over time)
-Why: made for this kind of business; matches the feel (established, warm, editorial); the numbers are a history. A horizontal timeline of 5–8 years, each with one number and a short line ('2009 · 1 clinic, 3 chairs'), so the count reads as a history rather than a boast.
-- **Each figure:** Year 13px mono above the rule; number 40–48px under it; one line of 6–10 words. **Honest:** Real years and real counts; don't skip the bad years if the line implies steady growth. Unit and period on every figure; no '10K+' habit. **Needs:** the real figures, each with unit, period and source; the years and a count for each; none to give, drop the section.
-- **Phone (swipe-row):** 1) head 2) the years as a swipe row along the rule 3) count ('3 / 7') 4) the latest year highlighted first. Eight years on 335px leave 40px each; swipe them, don't shrink them.
-Full recipe: `get_stats_catalog({ id: "milestone-line" })`. Others: `statement-rows`, `ruled-row`.
+## Stats — A statement of figures (`statement-rows`, Numbers said plainly)
+Why: made for this kind of business. Figures as the rows of an annual statement: label on the left, the number on the right, a hairline under each, the period and source in a narrow column between.
+- **Each figure:** Label 18–20px left; period and source 13px mono in the middle; number 28–40px right-aligned, tabular, with unit. **Honest:** Name the auditor or regulator and the date at the top; negative or flat years are shown too. Unit and period on every figure; no '10K+' habit. **Needs:** the real figures, each with unit, period and source; none to give, drop the section.
+- **Phone (rows):** 1) head 2) the rows (label left, number right) 3) the source under each label 4) the closing line. Right-aligned numbers with different units misalign; set units in a fixed-width cell.
+Full recipe: `get_stats_catalog({ id: "statement-rows" })`. Others: `ruled-row`, `stacked-beside-photo`.
 
 ## Work — Listing cards with the facts (`property-listings`, Things to buy or rent)
 Why: made for this kind of business. Homes, plots or cars as cards with the photo, price, status and the facts people filter by (beds, baths, area or year, mileage), over a filter bar; the card is the listing, not a teaser.
@@ -365,17 +365,17 @@ Why: made for this kind of business; matches the feel (warm, human, documentary)
 - **Phone (swipe-row):** 1) head 2) photo cards as a swipe row 3) count. Four tall photos stacked are 2,400px of pictures before the action; swipe instead.
 Full recipe and phone rules: `get_process_catalog({ id: "photo-columns" })`. Others: `status-tracker`, `serif-steps-photo`.
 
-## Team — The years, and who shaped them (`company-timeline`, The story behind it)
-Why: made for this kind of business; matches the feel (established, warm, classic). A horizontal timeline of the business's real years: each year with what happened, a photo where one exists, and the person who made it happen; reads like a family album for a family business.
-- **Honest:** real names, roles, credentials; never stock or AI faces. No photos given: initials or words, not faces. **Needs:** the real years and what happened in each.
-- **Phone (rail):** head → a vertical rail with each year as an entry → the current year last, with the people now.
-Full recipe: `get_team_catalog({ id: "company-timeline" })`. Others: `initials-monograms`, `portrait-grid-sheet`.
+## Team — Directory with filters (`specialist-directory`, Credentials first)
+Why: made for this kind of business. A searchable, filterable directory of everyone: chips for speciality and location, a search field, and compact rows or cards with face, name, speciality, credential and the one action; built for 12 to 200 people.
+- **Honest:** real names, roles, credentials; never stock or AI faces. No photos given: initials or words, not faces. **Needs:** the full staff list; each person's speciality.
+- **Phone (chips-list):** head and count → search field 52px → sticky chips (speciality, location) → result rows → 'Show more'.
+Full recipe: `get_team_catalog({ id: "specialist-directory" })`. Others: `initials-monograms`, `portrait-grid-sheet`.
 
-## Pricing — Pass ladder (`pass-ladder`, Passes, tickets and amounts)
-Why: matches the feel (clear, friendly, honest). Passes from one class to unlimited, each showing its price and its cost per class falling as you go up, so the better deal reads as numbers instead of a “Save 20%” badge.
-- **Each price:** Pass name ('5-class pass'), the price at 44–56px, the per-class price ('Rs 2,100 a class'), validity ('use within 6 weeks'), a button ('Buy the 5-class pass'). Real numbers with currency and period; say what's included and what isn't; at most one pick, with the reason; the button names the plan. **Needs:** the real prices, with currency, period and what's included.
-- **Phone (stack):** 1) head 2) the passes as rows (name, price, per-class price on one line) 3) validity under each 4) the buttons. Without the ladder the falling cost needs to stay visible as numbers side by side.
-Full recipe and phone rules: `get_pricing_catalog({ id: "pass-ladder" })`. Others: `fee-schedule`, `starting-at`.
+## Pricing — Tiers you can see (`object-tiers`, Packages you can picture)
+Why: matches the feel (playful, warm, friendly). Each tier is drawn as an object that grows (a small bag, a bigger bag, a crate; a sapling, a tree; a silver ring, a gold one), with its name and price under the drawing.
+- **Each price:** Drawing (120–220px tall, growing), name, price per delivery and per month, 3–4 lines ('250 g, every two weeks'), a button. Real numbers with currency and period; say what's included and what isn't; at most one pick, with the reason; the button names the plan. **Needs:** the real prices, with currency, period and what's included; drawings in one consistent line style.
+- **Phone (swipe-row):** 1) head 2) the tiers as a swipe row (drawing on top of each card), the pick first 3) count. When stacked the growth disappears; a swipe row keeps them side by side.
+Full recipe and phone rules: `get_pricing_catalog({ id: "object-tiers" })`. Others: `fee-schedule`, `starting-at`.
 
 ## Contact — WhatsApp first (`whatsapp-first`, Chat first)
 Why: made for this kind of business. One big 'Chat on WhatsApp' button with the message already written, the number written out, who replies and when, a QR code for desktop and calling as the second way.
@@ -439,17 +439,19 @@ Motion never-do (habits that read as AI-generated):
 - Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
-## Imagery — 6 images (budget 8–11) + 6 index tiles (one per real item), outside the budget
+## Imagery — 11 images (budget 8–11) + 6 index tiles (one per real item), outside the budget
 Measured on real homepages — hotels and restaurants: hero photo/video, places, 2–3 experiences; trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
 | hero | 1 | Bright, wide-angle, straightened architectural interiors, ideally twilight exteriors for hero | `estate bright wide-angle straightened architectural` | 16:9 on desktop, 4:5 crop on phones |
 | product-grid | 6 | Bright, wide-angle, straightened architectural interiors, ideally twilight exteriors for hero (one per real item: these are index tiles, not decoration) | `estate bright wide-angle straightened architectural` | 4:5, product centred, same background on every item |
+| features | 4 | Developments: rendered CGI with real site photography clearly labelled | `estate developments rendered cgi site` | 4:3 real product or place moments, not stock concepts |
 | process | 4 | Bright, wide-angle, straightened architectural interiors, ideally twilight exteriors for hero | `estate bright wide-angle straightened architectural` | 4:3 |
 | story | 1 | Bright, wide-angle, straightened architectural interiors, ideally twilight exteriors for hero | `estate bright wide-angle straightened architectural` | 3:2 |
+| footer | 1 | Bright, wide-angle, straightened architectural interiors, ideally twilight exteriors for hero | `estate bright wide-angle straightened architectural` | wide (21:9 on desktop, 4:5 crop on phones), calm area where the text sits |
 
-No photos in: features, stats, team, pricing, proof, contact-booking. Carry those with type, colour and the graphic language below.
+No photos in: stats, team, pricing, proof, contact-booking. Carry those with type, colour and the graphic language below.
 
 ### Treatment — Warm grade · Frame — Arch
 A gentle shared grade (slightly warmer, a touch less saturated, lifted blacks) so photos from different sources sit together like one shoot. Tall images with a full round top (a doorway). Hospitality, wedding, wellness, luxury.
@@ -483,7 +485,9 @@ A loose marker stroke under a whole phrase, or a hand-drawn arrow pointing at th
 ```css
 .scribble { position: relative; display: inline-block; }
 .scribble svg { position: absolute; left: -2%; bottom: -.35em; width: 104%; height: .5em; overflow: visible; }
-.scribble path { fill: none; stroke: var(--primary-500); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke;
+/* No vector-effect: non-scaling-stroke here. With it, Chromium measures the dash in screen pixels and ignores
+   pathLength="1", so the line only drew about 60% of the way. */
+.scribble path { fill: none; stroke: var(--primary-500); stroke-width: 3; stroke-linecap: round;
   stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s .3s var(--ease, ease-out) forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .scribble path { animation: none; stroke-dashoffset: 0; } }
