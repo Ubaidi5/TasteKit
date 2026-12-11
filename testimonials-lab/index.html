@@ -49,9 +49,13 @@ button { font: inherit; color: inherit; }
 .bar-end a { color: var(--ink); font-size: 14px; font-weight: 500; padding-block: 12px; }
 .clock { min-width: 11ch; text-align: right; }
 @media (max-width: 1760px) { .clock { display: none; } }
-@media (max-width: 1660px) {
+@media (max-width: 1880px) {
   .bar { grid-template-columns: 1fr auto; }
-  .nav { gap: clamp(12px, 1.3vw, 22px); grid-column: 1 / -1; order: 3; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .nav { gap: 0 clamp(12px, 1.3vw, 22px); grid-column: 1 / -1; order: 3; flex-wrap: wrap; }
+}
+@media (max-width: 1440px) { .nav { column-gap: clamp(10px, .9vw, 14px); } .nav a { font-size: 13px; } }
+@media (max-width: 900px) {
+  .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
 }
 
 /* reveal */
@@ -684,17 +688,18 @@ button { font: inherit; color: inherit; }
     <a class="u" href="../stats-lab/index.html"><span>04</span>Stats Lab</a>
     <a class="u" href="../features-lab/index.html"><span>05</span>Features Lab</a>
     <a class="u" href="../how-it-works-lab/index.html"><span>06</span>How It Works Lab</a>
-    <a class="u" href="../pricing-lab/index.html"><span>07</span>Pricing Lab</a>
-    <a class="u" aria-current="page" href="../testimonials-lab/index.html"><span>08</span>Testimonials Lab</a>
-    <a class="u" href="../faq-lab/index.html"><span>09</span>FAQ Lab</a>
-    <a class="u" href="../footer-lab/index.html"><span>10</span>Footer Lab</a>
-    <a class="u" href="../moments-lab/index.html"><span>11</span>Moments Lab</a>
+    <a class="u" href="../team-lab/index.html"><span>07</span>Team Lab</a>
+    <a class="u" href="../pricing-lab/index.html"><span>08</span>Pricing Lab</a>
+    <a class="u" aria-current="page" href="../testimonials-lab/index.html"><span>09</span>Testimonials Lab</a>
+    <a class="u" href="../faq-lab/index.html"><span>10</span>FAQ Lab</a>
+    <a class="u" href="../footer-lab/index.html"><span>11</span>Footer Lab</a>
+    <a class="u" href="../moments-lab/index.html"><span>12</span>Moments Lab</a>
   </nav>
   <div class="bar-end"><span class="mono clock" data-clock aria-label="Local time in Lahore">LHR --:--:--</span><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a></div>
 </header>
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 07 · Testimonials Lab</span><span>23 recipes · 8 families · 5 phone plans</span></p>
+    <p class="hl-k mono rv"><span>Lab 08 · Testimonials Lab</span><span>23 recipes · 8 families · 5 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to let customers speak.</em></h1>
     <p class="hl-side rv" style="--d:.15s">A testimonials section is not three white cards with five gold stars. Each recipe here was studied from 808 Dribbble shots (about 360 looked at closely): what makes each voice believable (one quote set huge, a wall of many, a measured result, faces and videos, the letter or message it came on, a score with its source), what it needs from the client, and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.</p>
   </section>
@@ -2030,7 +2035,7 @@ node engine/cli.js   testimonials card-deck</code></div>
   <div class="foot-top">
     <p class="foot-lede">One line of brief in, <em>a designed site out.</em></p>
     <div class="foot-cols">
-      <div><p class="mono">Explore</p><a class="u" href="../index.html#work">All work</a><a class="u" href="../nav-lab/index.html">Nav Lab</a><a class="u" href="../hero-lab/index.html">Hero Lab</a><a class="u" href="../stats-lab/index.html">Stats Lab</a><a class="u" href="../features-lab/index.html">Features Lab</a><a class="u" href="../how-it-works-lab/index.html">How It Works Lab</a><a class="u" href="../pricing-lab/index.html">Pricing Lab</a><a class="u" href="../testimonials-lab/index.html">Testimonials Lab</a><a class="u" href="../faq-lab/index.html">FAQ Lab</a><a class="u" href="../footer-lab/index.html">Footer Lab</a><a class="u" href="../moments-lab/index.html">Moments Lab</a></div>
+      <div><p class="mono">Explore</p><a class="u" href="../index.html#work">All work</a><a class="u" href="../nav-lab/index.html">Nav Lab</a><a class="u" href="../hero-lab/index.html">Hero Lab</a><a class="u" href="../stats-lab/index.html">Stats Lab</a><a class="u" href="../features-lab/index.html">Features Lab</a><a class="u" href="../how-it-works-lab/index.html">How It Works Lab</a><a class="u" href="../team-lab/index.html">Team Lab</a><a class="u" href="../pricing-lab/index.html">Pricing Lab</a><a class="u" href="../testimonials-lab/index.html">Testimonials Lab</a><a class="u" href="../faq-lab/index.html">FAQ Lab</a><a class="u" href="../footer-lab/index.html">Footer Lab</a><a class="u" href="../moments-lab/index.html">Moments Lab</a></div>
       <div><p class="mono">Built from</p><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a><span style="display:block;padding-block:7px;color:var(--night-muted);font-size:15px">26 niche studies, 82 measured sites, 30 templates</span></div>
     </div>
   </div>

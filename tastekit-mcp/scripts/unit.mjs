@@ -43,6 +43,8 @@ import { FAQ_RECIPES, FAQ_FAMILIES, FAQ_PHONE_LAYOUTS, FAQ_PHONE_RULES, FAQ_WRIT
 import { FAQ_ASK, FAQ_SIGNAL, askedFaq, faqBlock, faqCatalog, pickFaq } from "../dist/lib/faq.js";
 import { NAV_RECIPES, NAV_FAMILIES, NAV_PHONE_MENUS, NAV_PHONE_RULES, NAV_A11Y_RULES, getNav } from "../dist/data/nav.js";
 import { askedNav, briefPageCount, heroIsPhoto, navBlock, navCatalog, pickNav } from "../dist/lib/nav.js";
+import { TEAM_RECIPES, TEAM_FAMILIES, TEAM_PHONE_LAYOUTS, TEAM_PHONE_RULES, TEAM_HONESTY_RULES, getTeam } from "../dist/data/team.js";
+import { TEAM_ASK, TEAM_NAMED, TEAM_SIGNAL, askedTeam, pickTeam, teamAsPattern, teamBlock, teamCatalog, teamContext, teamSize } from "../dist/lib/team.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -1461,6 +1463,120 @@ t("nav: the full recipe and the spec block carry the accessibility rules and the
     assert.match(blk, /\*\*Phone \(/, `${r.id}: the phone menu travels with the block`);
     for (const re of [/skip link/, /aria-expanded/, /aria-current/, /Esc/, /never hover-only/, /44px/]) assert.match(blk, re, `${r.id}: ${re} travels with the block`);
     assert.ok(blk.length < 1900, `${r.id}: the spec block stays compact (${blk.length})`);
+  }
+});
+
+t("team: catalog is complete, every recipe has a full phone plan and says whether it needs faces, and every niche has a choice", () => {
+  const ids = new Set();
+  const layouts = Object.keys(TEAM_PHONE_LAYOUTS);
+  assert.ok(TEAM_RECIPES.length >= 20 && TEAM_RECIPES.length <= 24, `20–24 recipes (${TEAM_RECIPES.length})`);
+  assert.ok(TEAM_FAMILIES.length >= 7 && TEAM_FAMILIES.length <= 8, `7–8 families (${TEAM_FAMILIES.length})`);
+  for (const r of TEAM_RECIPES) {
+    assert.ok(!ids.has(r.id), `duplicate team recipe ${r.id}`); ids.add(r.id);
+    assert.ok(TEAM_FAMILIES.some((x) => x.id === r.family), `${r.id}: unknown family`);
+    assert.ok(r.layers.length >= 2 && r.bestFor.length && r.wireframe && r.head && r.item && r.grid && r.a11y && r.people && r.studiedFrom && r.needs.includes("people"), `${r.id}: missing fields`);
+    assert.ok(["needs", "optional", "none"].includes(r.photo), `${r.id}: photo rule`);
+    assert.equal(r.photo === "needs", r.needs.some((n) => ["photos", "groupPhoto", "candids"].includes(n)), `${r.id}: needs real photos exactly when it says so`);
+    if (r.photo === "none") assert.equal(r.images, 0, `${r.id}: no faces, no images`);
+    assert.ok(r.holds[0] >= 1 && r.holds[1] >= r.holds[0], `${r.id}: holds range`);
+    for (const nid of r.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${r.id}: unknown niche ${nid}`);
+    const m = r.mobile;
+    assert.ok(layouts.includes(m.layout), `${r.id}: unknown phone layout ${m.layout}`);
+    assert.ok(m.order.length >= 2, `${r.id}: phone order too short`);
+    for (const k of ["people", "visual", "tap", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 10, `${r.id}: phone ${k}`);
+    const px = [...m.tap.matchAll(/(\d+)px/g)].map((x) => +x[1]);
+    assert.ok(px.every((v) => v >= 44), `${r.id}: phone taps name 44px+ targets (${m.tap})`);
+    assert.ok(px.length || /nothing to tap/i.test(m.tap), `${r.id}: phone taps are sized or there is nothing to tap`);
+    // Bios never hide behind hover.
+    assert.doesNotMatch(`${r.a11y} ${r.motion}`, /only on hover|hover to (?:open|reveal)|flip on hover/i, `${r.id}: never hover-only`);
+    if (["open", "switch", "reveal"].includes(r.interaction)) assert.match(r.a11y, /button|dialog|tablist|focus|link/i, `${r.id}: what opens a person is a real control`);
+    // Builders copy the example copy: no placeholder people or slop in the wireframes.
+    assert.ok(!/lorem|john doe|jane (?:doe|smith)|ninja|rockstar|guru|passionate team|seamless|\$XX/i.test(`${r.wireframe} ${r.item}`), `${r.id}: slop in the wireframe`);
+  }
+  assert.ok(TEAM_FAMILIES.every((x) => TEAM_RECIPES.some((r) => r.family === x.id)), "every family has a recipe");
+  for (const fam of TEAM_FAMILIES) assert.ok(TEAM_RECIPES.filter((r) => r.family === fam.id).every((r) => r.mobile.order.length && TEAM_PHONE_LAYOUTS[r.mobile.layout]), `${fam.id}: every recipe carries a phone plan`);
+  assert.ok(new Set(TEAM_RECIPES.map((r) => r.mobile.layout)).size >= 6, "phone layouts vary");
+  assert.ok(new Set(TEAM_RECIPES.map((r) => r.show)).size >= 6, "carriers vary");
+  assert.ok(TEAM_RECIPES.filter((r) => r.photo !== "needs").length >= 10, "plenty of recipes work without photos");
+  assert.ok(TEAM_PHONE_RULES.length >= 8 && TEAM_HONESTY_RULES.length >= 5);
+  assert.ok(TEAM_PHONE_RULES.some((x) => /two portraits/i.test(x)) && TEAM_PHONE_RULES.some((x) => /bottom sheet/.test(x)) && TEAM_PHONE_RULES.some((x) => /sideways/.test(x)), "phone rules: two across, bios in a sheet, no sideways scroll");
+  assert.ok(TEAM_HONESTY_RULES.some((x) => /stock photos/.test(x)) && TEAM_HONESTY_RULES.some((x) => /Credentials/.test(x)) && TEAM_HONESTY_RULES.some((x) => /hover/.test(x)), "honesty rules: real faces, real credentials, no hover-only bios");
+  for (const nid of library().niches.map((x) => x.id)) assert.ok(TEAM_RECIPES.filter((r) => r.bestFor.includes(nid)).length >= 2, `niche ${nid} has fewer than 2 team recipes`);
+});
+t("team: picked by who is behind it and what photos exist; never faces without photos; asked by id or family; in the spec", () => {
+  assert.equal(askedTeam("team: credits-roster please")?.id, "credits-roster");
+  assert.equal(askedTeam("use the founder family")?.family, "founder");
+  assert.equal(askedTeam("a roster set like credits")?.id, "credits-roster");
+  assert.equal(teamSize("a team of 14 in Lahore"), 14);
+  assert.equal(teamSize("6 doctors and 3 hygienists"), 6);
+  assert.ok(TEAM_ASK.test("add a meet the team section") && TEAM_SIGNAL.test("a family-run jeweller, third generation") && TEAM_NAMED.test("Dr Ayesha Malik runs it") && !TEAM_ASK.test("a coffee shop in Lahore"));
+  assert.equal(pickTeam({ brief: { product: "a clinic", team: "board-directory" }, nicheId: "health-clinic", rand: rng(1) }).recipe.id, "board-directory");
+  const many = (brief, nicheId) => [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickTeam({ brief, nicheId, rand: rng(i) }));
+  const ids = (brief, nicheId) => many(brief, nicheId).map((x) => x.recipe.id);
+  // No photos in the brief: never a recipe built on faces, and the block says so.
+  for (const [brief, nid] of [[{ product: "a dental clinic in Lahore" }, "health-clinic"], [{ product: "a branding agency in Karachi" }, "creative-agency"], [{ product: "an accounting SaaS" }, "saas"], [{ product: "a gym in Lahore" }, "fitness-gym"], [{ product: "a restaurant in Lahore" }, "restaurant"]]) {
+    for (const td of many(brief, nid)) {
+      assert.equal(td.photos, false);
+      assert.notEqual(td.recipe.photo, "needs", `${brief.product}: no photos, no faces (${td.recipe.id})`);
+      assert.equal(td.alternatives.length, 2);
+      assert.ok(td.alternatives.every((a) => a.family !== td.recipe.family), "alternatives come from other families");
+      assert.equal(teamAsPattern(td).images, 0, "no stock faces sourced for the team");
+      assert.match(teamBlock(td), /No photos given/);
+    }
+  }
+  assert.ok(teamContext({ product: "a clinic, we have headshots of all doctors" }, {}).photos && !teamContext({ product: "a clinic, no photos of the doctors yet, we have headshots later" }, {}).photos, "photos read from the brief, a 'no photos' wins");
+  // Licensed professionals get their credentials carried.
+  const clinic = ids({ product: "a dental clinic in Lahore, 4 dentists, all PMDC registered, book with your dentist" }, "health-clinic");
+  assert.ok(clinic.filter((x) => x === "clinician-cards").length >= 4, `doctors with registration and booking get doctor cards: ${clinic}`);
+  const law = ids({ product: "a law firm in Karachi, three partners, advocates of the High Court" }, "law-consulting");
+  assert.ok(law.filter((x) => x === "partner-profiles").length >= 4, `law partners get partner profiles: ${law}`);
+  const hosp = ids({ product: "a hospital in Lahore with 46 specialists, find a doctor" }, "health-clinic");
+  assert.ok(hosp.filter((x) => x === "specialist-directory").length >= 5, `a big staff gets a directory: ${hosp}`);
+  // Who is behind it.
+  const solo = ids({ product: "a candle shop, I started it in my kitchen in 2019, founder's note" }, "furniture-home");
+  assert.ok(solo.filter((x) => x === "founder-letter").length >= 5, `one founder writes a letter: ${solo}`);
+  const fam = ids({ product: "a family-run jeweller in Anarkali since 1962, three generations" }, "jewelry");
+  assert.ok(fam.filter((x) => x === "company-timeline").length >= 5, `a family business tells its years: ${fam}`);
+  const chef = ids({ product: "a nihari restaurant, Chef Usman, photos of the kitchen at work" }, "restaurant");
+  assert.ok(chef.filter((x) => x === "kitchen-story").length >= 4, `a chef with kitchen photos gets the kitchen story: ${chef}`);
+  const gym = ids({ product: "a gym in Lahore, 6 certified trainers, photos of trainers in action, book a class" }, "fitness-gym");
+  assert.ok(gym.filter((x) => x === "trainer-cards").length >= 4, `trainers with action photos get trainer cards: ${gym}`);
+  const duo = ids({ product: "Ali & Sana Photography, a husband-and-wife wedding duo, a portrait of us together" }, "wedding");
+  assert.ok(duo.filter((x) => x === "duo-portrait-note").length >= 4, `two partners get the duo portrait: ${duo}`);
+  const fund = ids({ product: "a payments startup, backed by two funds and four angel investors, advisors" }, "fintech");
+  assert.ok(fund.includes("backers-row"), `real backers get their row: ${fund}`);
+  assert.ok(!ids({ product: "an accounting SaaS" }, "saas").some((x) => ["backers-row", "careers-teaser"].includes(x)), "no invented backers or open roles");
+  // The section comes with real people, not by default; and replaces the library pattern.
+  const slots = (q) => { const d = decide(q); const dna = composeDNA(d.brief, d.direction); return { dna, d, sec: dna.layout.sections.find((x) => x.slot === "team") }; };
+  for (const q of ["a dental clinic in Lahore", "a gym in Lahore", "a law firm in Karachi", "a coffee shop in Lahore, meet the team", "a jeweller in Lahore, family-run since 1962", "an accounting SaaS, about us with the founders"]) {
+    const { dna, d, sec } = slots(q);
+    assert.ok(sec, `${q}: has a team section`);
+    assert.equal(sec.pattern.id, dna.team.recipe.id, "the team slot uses the catalog recipe");
+    assert.match(buildSpec(d.direction, d.brief, dna), /## Team — /);
+  }
+  for (const q of ["a coffee shop in Lahore", "an online clothing store", "an accounting SaaS"]) {
+    const { dna, d, sec } = slots(q);
+    assert.ok(!sec && !dna.team, `${q}: no people named, no team section`);
+    assert.doesNotMatch(buildSpec(d.direction, d.brief, dna), /## Team — /);
+  }
+  const no = slots("a dental clinic in Lahore, no team section");
+  assert.ok(!no.sec && no.dna.layout.leftOut.some((x) => x.slot === "team"), "a brief that says no team section loses the niche's one, and says why");
+});
+t("team: the full recipe and the spec block carry the honesty rules and the phone plan, compactly", () => {
+  const doc = teamCatalog("clinician-cards");
+  assert.match(doc, /Every team section on phones:/);
+  assert.match(doc, /Every team section stays honest and works for everyone:/);
+  assert.match(doc, /PMDC/);
+  assert.ok(doc.includes(getTeam("clinician-cards").wireframe.split("\n")[2]), "full recipe carries the wireframe");
+  assert.match(teamCatalog("law-consulting"), /partner-profiles/);
+  assert.match(teamCatalog("words"), /initials-monograms/);
+  assert.match(teamCatalog(), /## Real people, honestly shown/);
+  for (const r of TEAM_RECIPES) for (const photos of [true, false]) {
+    const blk = teamBlock({ recipe: r, asked: false, why: ["made for this kind of business", "the credentials are the reason to trust them"], alternatives: TEAM_RECIPES.filter((x) => x.family !== r.family).slice(0, 2), photos, who: "unknown" });
+    assert.match(blk, /\*\*Phone \(/, `${r.id}: the phone plan travels with the block`);
+    assert.match(blk, /never stock or AI faces/, `${r.id}: the honesty rule travels with the block`);
+    assert.match(blk, /get_team_catalog/);
+    assert.ok(blk.length < 900, `${r.id}: the spec block stays compact (${blk.length})`);
   }
 });
 

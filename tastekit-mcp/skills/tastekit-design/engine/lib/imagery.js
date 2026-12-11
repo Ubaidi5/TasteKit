@@ -54,7 +54,7 @@ function slotCount(slot, p, nicheId) {
         case "case-study": return 2;
         case "story": return 1;
         case "menu-list": return mentions ? 3 : 0;
-        case "team": return mentions ? 3 : 0;
+        case "team": return p?.images !== undefined ? Math.min(p.images, 4) : mentions ? 3 : 0;
         case "features": return mentions ? 2 : 0;
         case "process": return p?.images !== undefined ? Math.min(p.images, 4) : mentions ? 1 : 0;
         case "pricing": return p?.images !== undefined ? Math.min(p.images, 3) : 0;
