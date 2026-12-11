@@ -2,16 +2,14 @@
 // plus an index page that presents them all live, with each site's real fonts and colours.
 //   node scripts/build-gallery.mjs [outDir=_site]
 // Adding a new site = adding a folder with an index.html. Nothing else to register.
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { FONTS_HREF, SHELL_CSS, SHELL_JS, bar, esc, foot } from "./shell.mjs";
+import { LABS, PLAYGROUND, siteDirs } from "./sites.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, process.argv[2] ?? "_site");
-const SKIP = new Set(["tastekit-mcp", "research", "docs", "scripts", "node_modules", "_site", ".github", ".git", ".claude"]);
-const LABS = { "nav-lab": 1, "hero-lab": 2, "motion-stories-lab": 3, "backgrounds-lab": 4, "stats-lab": 5, "gallery-lab": 6, "features-lab": 7, "how-it-works-lab": 8, "team-lab": 9, "pricing-lab": 10, "testimonials-lab": 11, "faq-lab": 12, "contact-lab": 13, "footer-lab": 14, "moments-lab": 15 };
-
 const meta = (html, re) => (html.match(re)?.[1] ?? "").replace(/\s+/g, " ").trim();
 const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
 
@@ -43,8 +41,7 @@ function paletteOf(html) {
   return seen.slice(0, 6);
 }
 
-const sites = readdirSync(ROOT)
-  .filter((d) => !d.startsWith(".") && !SKIP.has(d) && statSync(join(ROOT, d)).isDirectory() && existsSync(join(ROOT, d, "index.html")))
+const sites = siteDirs(ROOT)
   .map((d) => {
     const html = readFileSync(join(ROOT, d, "index.html"), "utf8");
     const title = meta(html, /<title>([^<]*)<\/title>/i) || d;
@@ -54,10 +51,8 @@ const sites = readdirSync(ROOT)
       older: readdirSync(join(ROOT, d)).filter((f) => /^index-.*\.html$/.test(f)).sort(),
       fonts: fontsOf(html), links: fontLinks(html), palette: paletteOf(html), lab: LABS[d] ?? 0,
     };
-  })
-  .sort((a, b) => a.dir.localeCompare(b.dir));
+  });
 // The Brief Playground is a page of the site, not a piece of work: it gets its own band, under the intro.
-const PLAYGROUND = "playground";
 const work = sites.filter((s) => !s.lab && s.dir !== PLAYGROUND);
 const playground = sites.some((s) => s.dir === PLAYGROUND);
 const { EXAMPLES } = playground ? await import(pathToFileURL(join(ROOT, "tastekit-mcp/scripts/playground-page.mjs")).href) : { EXAMPLES: [] };
@@ -66,6 +61,9 @@ const labs = sites.filter((s) => s.lab).sort((a, b) => a.lab - b.lab);
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const s of sites) cpSync(join(ROOT, s.dir), join(OUT, s.dir), { recursive: true });
+// Still previews of the site cards, taken by scripts/build-previews.mjs.
+const PREVIEWS = join(ROOT, "previews");
+if (existsSync(PREVIEWS)) cpSync(PREVIEWS, join(OUT, "previews"), { recursive: true });
 writeFileSync(join(OUT, ".nojekyll"), "");
 
 // Counts for the intro, read from the engine when it is built.
@@ -106,9 +104,13 @@ const nicheCount = existsSync(join(ROOT, "tastekit-mcp/library/niches")) ? readd
 const pad = (n) => String(n).padStart(2, "0");
 const allFontLinks = [...new Set(work.flatMap((s) => s.links))];
 
+// A site with a still preview (previews/<dir>.jpg) shows it; anything else (a lab, a new site) runs live in a lazy iframe.
+const shot = (s) => existsSync(join(PREVIEWS, `${s.dir}.jpg`))
+  ? `<img src="previews/${s.dir}.jpg" width="1440" height="3200" loading="lazy" decoding="async" alt="">`
+  : `<iframe data-src="${s.dir}/index.html" title="${esc(s.name)}, live preview" scrolling="no" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>`;
 const frame = (s, cls = "") => `<a class="frame rv-clip ${cls}" href="${s.dir}/index.html" aria-label="Open ${esc(s.name)}">
       <span class="frame-bar mono"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">tastekit / ${esc(s.dir)}</span><span class="frame-go" aria-hidden="true">Open ↗</span></span>
-      <span class="shot"><iframe data-src="${s.dir}/index.html" title="${esc(s.name)}, live preview" scrolling="no" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe></span>
+      <span class="shot">${shot(s)}</span>
     </a>`;
 
 const card = (s, i) => `<li class="work${i % 3 === 0 ? " work--wide" : ""}">
@@ -197,6 +199,7 @@ ${SHELL_CSS}
 .frame-go { justify-self: end; color: var(--ink); opacity: 0; transform: translateX(-6px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
 .frame:hover .frame-go, .frame:focus-visible .frame-go { opacity: 1; transform: none; }
 .shot { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); }
+.shot img { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none; background: #fff; }
 .shot iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 3200px; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
 .frame--night { background: var(--night-2); box-shadow: 0 0 0 1px var(--night-rule), 0 40px 80px -40px rgba(0, 0, 0, .8); }
 .frame--night .frame-bar { background: var(--night-2); border-color: var(--night-rule); color: var(--night-muted); }
@@ -306,19 +309,21 @@ ${work.map(card).join("\n")}
 ${foot(".", "work")}
 <script>
 ${SHELL_JS}
-// Live previews: load when near, fit the 1440px page to its frame, travel down the page on hover.
+// Previews: a still image of the 1440px page fitted to the frame, or a live iframe loaded when near and scaled to fit.
+// On hover, either one travels down the page.
 (() => {
   const shots = [...document.querySelectorAll('.shot')];
   const H = 3200;
-  const fit = (s) => { const f = s.querySelector('iframe'); s._k = s.clientWidth / 1440; f.style.transform = 'scale(' + s._k + ')'; };
+  const base = (s) => (s.firstElementChild.tagName === 'IFRAME' ? 'scale(' + s._k + ')' : '');
+  const fit = (s) => { s._k = s.clientWidth / 1440; s.firstElementChild.style.transform = base(s); };
   const load = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const f = e.target.querySelector('iframe'); if (!f.src) f.src = f.dataset.src; load.unobserve(e.target); }), { rootMargin: '700px 0px' });
-  shots.forEach((s) => { fit(s); load.observe(s); });
+  shots.forEach((s) => { fit(s); if (s.querySelector('iframe')) load.observe(s); });
   addEventListener('resize', () => shots.forEach(fit));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.frame').forEach((a) => {
-    const s = a.querySelector('.shot'), f = s.querySelector('iframe');
-    a.addEventListener('mouseenter', () => { if (still.matches) return; const travel = H * s._k - s.clientHeight; f.style.transition = 'transform 9s cubic-bezier(.45,0,.3,1)'; f.style.transform = 'translate3d(0,' + (-travel) + 'px,0) scale(' + s._k + ')'; });
-    a.addEventListener('mouseleave', () => { f.style.transition = 'transform 1s cubic-bezier(.22,1,.36,1)'; f.style.transform = 'scale(' + s._k + ')'; });
+    const s = a.querySelector('.shot'), m = s.firstElementChild;
+    a.addEventListener('mouseenter', () => { if (still.matches) return; const travel = H * s._k - s.clientHeight; m.style.transition = 'transform 9s cubic-bezier(.45,0,.3,1)'; m.style.transform = 'translate3d(0,' + (-travel) + 'px,0) ' + base(s); });
+    a.addEventListener('mouseleave', () => { m.style.transition = 'transform 1s cubic-bezier(.22,1,.36,1)'; m.style.transform = base(s); });
   });
 })();
 </script>

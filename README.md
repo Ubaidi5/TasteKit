@@ -296,6 +296,8 @@ npm run build                      # compile, regenerate skills/, labs and the p
 npm test                           # build, unit tests, MCP end-to-end (stdio and HTTP)
 ```
 
+The gallery (`node scripts/build-gallery.mjs`, run by the Pages workflow) shows each site card as a still from `previews/<dir>.jpg`, and a live iframe for a site that has none yet. After a site changes, re-run `node scripts/build-previews.mjs` (or `--only <dir>`; needs Playwright and Python, runs locally, not in CI) and commit the new image.
+
 The raw research lives in `research/` and the generated design data in `tastekit-mcp/library/`. Issues and pull requests are welcome, especially new niches and directions.
 
 ## License
