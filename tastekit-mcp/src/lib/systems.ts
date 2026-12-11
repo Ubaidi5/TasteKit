@@ -3,6 +3,7 @@
 // designer's system instead of the model's habit ("4-6 words + one italic serif word").
 
 import { library, type ColorSystem, type EmphasisDevice, type Font, type LabelSystem, type TypeSystem } from "./library.js";
+import { patternExcluded, type BriefFacts } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 import { lineHeightFor, trackingFor } from "./ui-system.js";
@@ -90,6 +91,8 @@ export function pickSystems(opts: {
   heavy: boolean;
   /** direction asks for huge / edge-to-edge type */
   big?: boolean;
+  /** the brief's facts: an emphasis device whose own rule holds (a photo chip between words on a serious brand) is out */
+  facts?: BriefFacts;
   rand: () => number;
 }): PickedSystems | null {
   const S = library().systems;
@@ -133,7 +136,7 @@ export function pickSystems(opts: {
   const natural = NATURAL_EMPHASIS[type.id] ?? [];
   const emphasis = pickWeighted(
     S.emphasisDevices
-      .filter((e) => e.id !== "whole-line-face-swap" || twoFamilies)
+      .filter((e) => (e.id !== "whole-line-face-swap" || twoFamilies) && !(opts.facts && patternExcluded(e.id, opts.facts)))
       .map((e) => ({ item: e, score: (natural.includes(e.id) ? 4 : 0) + groupFit(groups, e.personality) * 1.5 + overlap(e.personality, opts.directionWords) * 0.8 })),
     opts.rand,
     3,

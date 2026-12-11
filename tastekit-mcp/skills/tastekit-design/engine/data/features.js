@@ -626,6 +626,7 @@ export const FEATURES = [
         bestFor: ["health-clinic", "nonprofit", "edtech", "law-consulting", "fitness-gym"],
         personality: ["trustworthy", "calm", "precise", "clean", "confident"],
         avoidWhen: "The numbers are not real and sourced; invented percentages are worse than none.",
+        excludeWhen: ["no-percentages"],
         studiedFrom: "A mental-health service's outcome bars (98% / 88% / 71%) with a report link.",
     },
     {

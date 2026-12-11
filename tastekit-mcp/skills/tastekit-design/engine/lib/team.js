@@ -4,6 +4,7 @@
 // partners, a family, a small crew, credentialed professionals, a big staff), whether real photos of them exist,
 // and the niche; it never offers a recipe built on faces when the brief has no photos.
 import { TEAM_FAMILIES, TEAM_HONESTY_RULES, TEAM_PHONE_LAYOUTS, TEAM_PHONE_RULES, TEAM_RECIPES, getTeam, teamFamilyOf } from "../data/team.js";
+import { briefFacts, enforceExclusions, teamSize } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
@@ -35,11 +36,7 @@ const TRAINER_WORDS = /\b(?:trainers?|coaches|instructors?|pt sessions?|personal
 const SPEAKER_WORDS = /\b(?:speakers?|line-?up|headliners?|talks?|panel(?:ists)?|keynotes?|artists? (?:playing|performing))\b/i;
 const BOARD_WORDS = /\b(?:board of (?:trustees|directors)|trustees|governance|board members|annual report)\b/i;
 const DARK_WORDS = /\b(?:dark|night|moody|black)\b/i;
-/** How many people the brief says there are ("a team of 14", "40 staff", "6 doctors"), if it says. */
-export function teamSize(text) {
-    const m = text.match(/\b(\d{1,3})\s*(?:people|staff|employees|doctors|dentists|lawyers|partners|chefs|trainers|coaches|instructors|consultants|agents|architects|designers|engineers|specialists|members of staff|team members|person team|-person team)\b/i) ?? text.match(/\bteam of (\d{1,3})\b/i);
-    return m ? +m[1] : undefined;
-}
+export { teamSize };
 /** Words in the brief that point straight at one recipe. */
 const HINTS = {
     "portrait-grid-sheet": /\b(?:team grid|grid of (?:the )?team|headshots? of everyone)\b/i,
@@ -228,7 +225,7 @@ export function teamContext(b, opts) {
 export function pickTeam(opts) {
     const b = opts.brief;
     const ctx = teamContext(b, opts);
-    const scored = TEAM_RECIPES.map((p) => ({ p, ...scoreTeam(p, ctx) })).map((x) => (opts.exclude?.(x.p) ? { ...x, score: -Infinity } : x));
+    const scored = enforceExclusions(TEAM_RECIPES.map((p) => ({ p, ...scoreTeam(p, ctx) })).map((x) => (opts.exclude?.(x.p) ? { ...x, score: -Infinity } : x)), (x) => x.p.excludeWhen, briefFacts(b, opts.nicheId));
     const asked = b.team ? askedTeam(b.team) : undefined;
     const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.p, score: x.score })), opts.rand, 5, 2);
     const ranked = scored.filter((x) => x.score > -Infinity && x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);

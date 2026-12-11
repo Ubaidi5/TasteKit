@@ -18,6 +18,8 @@
 //  - Section heads are about 4 words, or one full sentence when the section argues a point. Not "What our
 //    clients say" or "Don't just take our word for it".
 
+import type { ExcludeRule } from "../lib/exclusions.js";
+
 export type TestimonialVoice = "type" | "face" | "result" | "photo" | "video" | "rating" | "object";
 export type TestimonialInteraction = "static" | "switch" | "hover" | "drift" | "play";
 export type TestimonialStage = "light" | "dark" | "brand" | "photo";
@@ -112,6 +114,8 @@ export interface TestimonialRecipe {
   bestFor: string[];
   personality: string[];
   avoidWhen: string;
+  /** the checkable part of avoidWhen: rules the picker enforces from the brief (see lib/exclusions.ts) */
+  excludeWhen?: ExcludeRule[];
   studiedFrom: string;
 }
 
@@ -253,6 +257,7 @@ export const TESTIMONIALS: TestimonialRecipe[] = [
     bestFor: ["health-clinic", "law-consulting", "edtech", "fitness-gym", "wedding", "photographer-portfolio", "real-estate", "creative-agency"],
     personality: ["calm", "trustworthy", "warm", "editorial", "personal"],
     avoidWhen: "There are no real portraits; a row of stock faces is worse than no faces.",
+    excludeWhen: ["no-faces"],
     studiedFrom: "A one-quote section with a row of name tabs under it picking the speaker; a portrait between two quotes signed by hand; a dark serif quote beside a portrait.",
   },
 
@@ -562,6 +567,7 @@ export const TESTIMONIALS: TestimonialRecipe[] = [
     bestFor: ["edtech", "saas", "health-clinic", "beauty-skincare", "event-conference", "kids-toys", "hotel-travel"],
     personality: ["friendly", "warm", "clean", "personal", "calm"],
     avoidWhen: "There are fewer than 5 real portraits, or the avatars would be stock photos.",
+    excludeWhen: ["no-faces"],
     studiedFrom: "A row of faces in tinted circles with one selected under a big quote; an avatar row as a selector over a centred quote on a gradient.",
   },
   {
@@ -605,6 +611,7 @@ export const TESTIMONIALS: TestimonialRecipe[] = [
     bestFor: ["saas", "ai-product", "developer-tool", "fintech", "creative-agency", "law-consulting"],
     personality: ["confident", "corporate", "modern", "precise", "bold"],
     avoidWhen: "The customers are individuals, not companies; logos of people don't exist.",
+    excludeWhen: ["consumer-audience"],
     studiedFrom: "Company-logo tabs switching a portrait and a brand-colour quote panel; persona tabs (customer, partner, rider) switching quote cards.",
   },
   {
@@ -694,6 +701,7 @@ export const TESTIMONIALS: TestimonialRecipe[] = [
     bestFor: ["wedding", "fitness-gym", "health-clinic", "hotel-travel", "restaurant", "nonprofit", "real-estate", "edtech"],
     personality: ["warm", "personal", "honest", "calm", "human"],
     avoidWhen: "The portraits are stock or wildly different in style; four mismatched photos look like a template.",
+    excludeWhen: ["no-faces"],
     studiedFrom: "Portrait cards with handwritten signature names; tall portrait photos with a quote under each; a row alternating portrait photos and yellow quote cards.",
   },
   {
@@ -1040,6 +1048,7 @@ export const TESTIMONIALS: TestimonialRecipe[] = [
     bestFor: ["saas", "ai-product", "developer-tool", "event-conference", "edtech", "nonprofit"],
     personality: ["modern", "lively", "community", "bold", "friendly"],
     avoidWhen: "There are fewer than 8 real faces, or the page has no motion budget.",
+    excludeWhen: ["no-faces"],
     studiedFrom: "An orbit of avatars around a speaker with the quote to the side; a constellation of avatars joined by lines; avatars orbiting beside an italic serif head.",
   },
 

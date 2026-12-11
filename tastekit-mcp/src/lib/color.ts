@@ -243,7 +243,7 @@ export function resolveRoles(scales: Scales, roles: RoleMap): Palette {
  * --primary, `brandHexes[1]` --secondary. Neutrals are tinted toward the brand hue so the page
  * feels of one piece (pure #FFF/#000 greys read as template). Every text pair reaches WCAG AA.
  */
-export function buildPalette(mood: ColorMood, brandHexes: string[] = []): PaletteResult {
+export function buildPalette(mood: ColorMood, brandHexes: string[] = [], opts: { secondaryHue?: number } = {}): PaletteResult {
   const notes: string[] = [];
   let accent = mood.accent;
   let m = mood;
@@ -258,7 +258,9 @@ export function buildPalette(mood: ColorMood, brandHexes: string[] = []): Palett
   const sameHighlight = !brandHexes[1] && !m.highlightShift;
   const secondaryHex =
     brandHexes[1]?.toUpperCase() ??
-    (m.highlightShift
+    (opts.secondaryHue !== undefined
+      ? oklchToHex({ l: Math.min(0.75, Math.max(0.5, accent.l)), c: Math.max(0.1, Math.min(0.16, accent.c * 0.9)), h: opts.secondaryHue })
+      : m.highlightShift
       ? oklchToHex({ l: Math.min(0.75, Math.max(0.45, accent.l)), c: Math.max(0.08, accent.c * 0.9), h: (accent.h + m.highlightShift + 360) % 360 })
       : oklchToHex({ l: Math.min(0.75, Math.max(0.45, accent.l)), c: accent.c * 0.6, h: (accent.h + 30) % 360 }));
 
@@ -286,7 +288,19 @@ export function buildPalette(mood: ColorMood, brandHexes: string[] = []): Palett
     notes.push(`In light mode --accent uses ${laccent} (darker than --primary) for contrast; dark mode uses a lighter step.`);
   }
   const ltextHex = N.steps[900];
-  const lAccentText = textOn(hx(laccent), ltextHex);
+  let lAccentText = textOn(hx(laccent), ltextHex);
+  // Body text on the accent must pass 4.5:1. A mid-tone brand colour where neither white nor the ink does (a pop red
+  // at L≈0.6) moves --accent to the nearest darker shade where white passes; --primary stays the brand colour for
+  // blocks and display-size type.
+  if (contrast(lAccentText, hx(laccent)) < 4.5 && laccent.startsWith("primary-")) {
+    const at = STEPS.indexOf(Number(laccent.split("-")[1]) as Step);
+    const step = STEPS.slice(at + 1).find((s) => contrast("#FFFFFF", P.steps[s]) >= 4.5);
+    if (step) {
+      notes.push(`--accent uses primary-${step} (not ${laccent}): no text colour reaches 4.5:1 on ${hx(laccent)}, white does on primary-${step}. Keep ${laccent} for blocks and display-size type only.`);
+      laccent = `primary-${step}`;
+      lAccentText = "#FFFFFF";
+    }
+  }
   const light: RoleMap = {
     bg: "neutral-100",
     surface: "neutral-50",
@@ -364,10 +378,36 @@ export function colorCss(r: PaletteResult, theme: "light" | "dark" | "both" = "l
     .join("\n");
 }
 
+/**
+ * Which text colour each brand shade takes when a section, chip or button is filled with it: the ink (--text) when
+ * it reaches 4.5:1, else white, else the shade is for blocks and display-size type only. Section colour chapters and
+ * coloured bands read this instead of guessing (dark text on a pop red is about 3.5–4.7:1, white on it fails).
+ */
+export function textOnShades(r: PaletteResult, scale: "primary" | "secondary"): Array<{ steps: Step[]; text: "--text" | "white" | "large only"; ratio: number }> {
+  const ink = r.light.text;
+  const out: Array<{ steps: Step[]; text: "--text" | "white" | "large only"; ratio: number }> = [];
+  for (const st of STEPS) {
+    const fill = r.scales[scale].steps[st];
+    const ci = contrast(ink, fill), cw = contrast("#FFFFFF", fill);
+    const text = ci >= 4.5 && ci >= cw ? "--text" : cw >= 4.5 ? "white" : ci >= 4.5 ? "--text" : "large only";
+    const ratio = text === "--text" ? ci : text === "white" ? cw : Math.max(ci, cw);
+    const last = out[out.length - 1];
+    if (last && last.text === text) { last.steps.push(st); last.ratio = Math.min(last.ratio, ratio); }
+    else out.push({ steps: [st], text, ratio });
+  }
+  return out;
+}
+
+function textOnLine(r: PaletteResult, scale: "primary" | "secondary"): string {
+  const rng = (s: Step[]) => (s.length > 1 ? `${s[0]}–${s[s.length - 1]}` : `${s[0]}`);
+  return textOnShades(r, scale).map((g) => `${rng(g.steps)} → ${g.text === "large only" ? `large type only (best ${(Math.floor(g.ratio * 10) / 10).toFixed(1)}:1)` : `${g.text} (≥${(Math.floor(g.ratio * 10) / 10).toFixed(1)}:1)`}`).join("; ");
+}
+
 /** Short guide to the shade system, shared by the spec and the palette report. */
 export function shadeGuide(r: PaletteResult): string {
   const a = (n: "primary" | "secondary") => `--${n} = ${r.scales[n].source} (sits on ${n}-${r.scales[n].anchor})`;
   return [
+    `- **Text on a filled shade** (bands, chips, buttons; body text needs 4.5:1): primary ${textOnLine(r, "primary")}. Secondary ${textOnLine(r, "secondary")}.`,
     `- Two brand colours, each with 11 shades: ${a("primary")}; ${a("secondary")}. Greys come from \`--neutral-*\`${r.scales.neutral.source === "var(--primary)" ? ", tinted by --primary" : ""}.`,
     `- Use shades by step: \`--primary-500\`, \`--primary-100\` for a tinted panel, \`--neutral-200\` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.`,
     `- To re-theme, change only \`--primary\` / \`--secondary\`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.`,

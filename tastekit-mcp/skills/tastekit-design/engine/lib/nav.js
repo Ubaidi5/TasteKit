@@ -4,6 +4,7 @@
 // hours, language, donate), and two alternatives from other families.
 import { NAV_A11Y_RULES, NAV_FAMILIES, NAV_PHONE_MENUS, NAV_PHONE_RULES, NAV_RECIPES, getNav, navFamilyOf } from "../data/nav.js";
 import { briefFacts, enforceExclusions } from "./exclusions.js";
+import { pageAction } from "./wording.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
@@ -13,6 +14,7 @@ const ACTION_WORDS = /\b(?:book(?:ing)?s?|reserv\w*|donat\w*|sign ?up|free trial
 // "book a call" is a booked video or phone call, not a number to dial: only "call us" / "call now" count.
 const PHONE_WORDS = /\b(?:phone|call (?:us|now)|give us a call|whatsapp|hotline|helpline|tel)\b|\+\d{2}[\d\s-]{6,}|\b0\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4}\b/i;
 const HOURS_WORDS = /\b(?:opening hours|hours|open (?:daily|every|from|till|until|late|now)|mon(?:day)?\s*(?:–|-|to)\s*(?:fri|sat|sun)\w*|\d{1,2}\s?(?:am|pm)\s*(?:–|-|to)\s*\d{1,2}\s?(?:am|pm))\b/i;
+const SELLS_WORDS = /\b(?:order|shop|store|buy|cart|checkout|delivery|deliver(?:s|ed)?|ships?)\b/i;
 const BOOK_WORDS = /\b(?:book(?:ing)?s?|appointments?|reserv\w*|tables?|classes|consultations?|viewings?|test drives?|check availability|slots?)\b/i;
 const CART_WORDS = /\b(?:online (?:store|shop)|e-?commerce|sell(?:s|ing)? online|shop online|cart|checkout|add to (?:bag|cart)|order online|delivery across|ships? (?:to|across|worldwide))\b/i;
 const CATALOG_WORDS = /\b(?:categor\w+|collections?|catalogue|catalog|departments?|range of|men|women|kids|listings?|inventory|stock|properties|projects for sale|models)\b/i;
@@ -188,7 +190,9 @@ export function navContext(b, opts) {
         cta: ACTION_WORDS.test(text),
         phone: PHONE_WORDS.test(text),
         hours: HOURS_WORDS.test(text),
-        booking: BOOK_WORDS.test(text),
+        // Booking is read from what the person wrote, not the niche playbook folded into
+        // content ("start a trial or book a demo" is research, not this brief).
+        booking: BOOK_WORDS.test([b.product, b.goal, b.nav].filter(Boolean).join(" ")),
         cart: CART_WORDS.test(text),
         search: SEARCH_WORDS.test(text),
         catalog: CATALOG_WORDS.test(text),
@@ -208,7 +212,9 @@ export function navContext(b, opts) {
             cta: said.cta || !is("designer-portfolio", "photographer-portfolio"),
             phone: said.phone || is("health-clinic", "law-consulting", "restaurant", "real-estate", "automotive", "hotel-travel"),
             hours: said.hours || is("restaurant", "coffee-cafe", "health-clinic", "fitness-gym"),
-            booking: said.booking || is("health-clinic", "restaurant", "fitness-gym", "hotel-travel", "law-consulting", "beauty-skincare", "wedding"),
+            // A niche that books implies a Book button, unless the brief sells things (an attar shop
+            // under beauty-skincare orders; it never books).
+            booking: said.booking || (is("health-clinic", "restaurant", "fitness-gym", "hotel-travel", "law-consulting", "beauty-skincare", "wedding") && !SELLS_WORDS.test([b.product, b.goal].filter(Boolean).join(" "))),
             cart: said.cart || is(...STORE_NICHES),
             search: said.search || is("real-estate", "automotive", "fashion-ecommerce", "furniture-home", "developer-tool"),
             catalog: said.catalog || is("fashion-ecommerce", "furniture-home", "kids-toys", "real-estate", "automotive"),
@@ -231,12 +237,16 @@ export function navExtras(b, ctx) {
         x.push("the bag with a count badge, opening a cart drawer");
     if (ctx.has.search && (ctx.said?.search || ctx.has.catalog || ctx.has.docs))
         x.push(ctx.has.docs ? "docs search (⌘K / Ctrl K)" : "search");
-    if (ctx.has.phone && ctx.has.booking)
-        x.push("the phone number as a tel: link and a Book button");
-    else if (ctx.has.phone)
+    const act = pageAction(ctx.nicheId, b);
+    const book = /^(?:book|reserve)\b/i.test(act) ? `a '${act}' button` : "a Book button";
+    // The niche implies a phone line, but only a number the brief gives goes in the bar.
+    const tel = ctx.has.phone && (ctx.said?.phone ?? true);
+    if (tel && ctx.has.booking)
+        x.push(`the phone number as a tel: link and ${book}`);
+    else if (tel)
         x.push("the phone number as a tel: link");
     else if (ctx.has.booking)
-        x.push("a Book button");
+        x.push(book + (ctx.has.phone ? " (a tel: link joins it once the client gives a number)" : ""));
     if (ctx.has.hours && (ctx.said?.hours || ["restaurant", "coffee-cafe"].includes(ctx.nicheId ?? "")))
         x.push("today's hours in words ('Open until 11pm')");
     if (DONATE_WORDS.test(text) || ctx.nicheId === "nonprofit")

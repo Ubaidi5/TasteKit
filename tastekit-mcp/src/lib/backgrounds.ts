@@ -130,6 +130,8 @@ export interface BackgroundContext {
   momentSlots?: string[];
   /** the direction bans gradients: no gradient or glow surface */
   bansGradients?: boolean;
+  /** the direction's id: a surface whose own `wrong` names it (a tonal wash on a print direction) is not offered */
+  directionId?: string;
   rand: () => number;
 }
 
@@ -156,6 +158,7 @@ function eligible(r: BackgroundRecipe, o: BackgroundContext): boolean {
   if (r.offer === "ask") return false;
   if (o.nicheId && r.avoidNiches.includes(o.nicheId)) return false;
   if (o.bansGradients && /gradient|aurora|glow|rays|silk/i.test(`${r.id} ${r.name}`)) return false;
+  if (o.directionId && r.wrongDirections?.includes(o.directionId)) return false;
   if (r.needsHue && o.inkOnly) return false;
   if (r.surface === "light" && o.theme === "dark") return false;
   if (r.offer === "default") return true;
@@ -223,7 +226,7 @@ export function pickBackground(o: BackgroundContext): BackgroundDNA | undefined 
   }
   if (!recipe) {
     const pool = scored.filter((x) => eligible(x.r, o));
-    recipe = pickWeighted(pool.map((x) => ({ item: x.r, score: x.score })), o.rand, 4, 2) ?? getBackground("tonal-wash")!;
+    recipe = pickWeighted(pool.map((x) => ({ item: x.r, score: x.score })), o.rand, 4, 2) ?? getBackground(o.directionId && getBackground("tonal-wash")!.wrongDirections?.includes(o.directionId) ? "paper-grain" : "tonal-wash")!;
     const w = scored.find((x) => x.r === recipe)!.why;
     why.push(...(w.length ? w : [recipe.offer === "default" ? "a quiet surface most pages read best on" : "a strong general fit"]));
     if (recipe.offer === "default" && !w.length) why.push("quiet first: most brands read best on a surface you barely notice");

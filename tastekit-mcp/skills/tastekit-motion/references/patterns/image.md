@@ -42,7 +42,9 @@ Seen on: Heatherwick Studio: hero video yPercent 30 and intro yPercent 35, ease 
 <figure class="px"><img src="facade.jpg" alt="Concrete facade at dusk" width="1600" height="2000"></figure>
 ```
 ```css
-.px{margin:0;overflow:clip;aspect-ratio:4/5}
+/* --px-ratio sets the frame (default 4/5). A frame that fills a band (a footer quote band, a full-width strip) adds .px--fill: no ratio, it takes the band's size. */
+.px{margin:0;overflow:clip;aspect-ratio:var(--px-ratio,4/5)}
+.px--fill{position:absolute;inset:0;aspect-ratio:auto}
 .px img{display:block;width:100%;height:100%;object-fit:cover}
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

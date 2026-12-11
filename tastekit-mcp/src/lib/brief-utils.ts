@@ -90,3 +90,26 @@ export function statedPrices(text: string): string[] {
   if (trial) out.push(trial);
   return [...new Set(out)];
 }
+
+/** Figures a brief can state: years in business, counts with their unit, money, percentages. */
+export const FIGURE_WORDS = /(?:\b(?:since|founded in|established in|est\.?) (?:18|19|20)\d\d\b|(?:rs\.?|pkr|usd|\$|£|€)\s?\d[\d,.]*\s?(?:k|m|bn|million|billion|crore|lakh)?|\b\d[\d,.]*\s?(?:\+\s?)?(?:%|percent|k\b|m\b|bn\b|million|billion|crore|lakh|years?|yrs|decades?|clients?|customers?|patients?|members?|students?|graduates?|homes?|houses|properties|projects?|buildings?|offices?|branches|clinics?|locations?|stores?|shops?|outlets?|cities|countries|meals?|children|kids|girls|boys|families|trees|users?|downloads?|installs?|reviews?|ratings?|cases?|classes|lessons|courses|sessions|weddings?|couples?|events?|attendees|speakers?|cars?|vehicles?|rides?|orders?|transactions?|transfers?|ms\b|minutes?|hours?|days?|awards?|doctors?|teachers?|coaches|volunteers?|donors?|tonnes?|tons?|litres?|km\b))/gi;
+
+/** How many figures the brief states ("12,000 patients since 2009" is two). */
+export function briefFigures(text: string): string[] {
+  return [...new Set((text.match(FIGURE_WORDS) ?? []).map((x) => x.trim().toLowerCase()))];
+}
+
+/** Figures that are a track record: no prices ("Rs 1,500 a month" is a price, not a stat) and no short durations
+ *  ("2 days", "30 minutes"), unless the money was raised, saved or paid out. */
+export function trackRecord(text: string): string[] {
+  const prices = /\b(?:raised|donated|saved|disbursed|funded|paid out|turnover|revenue|gmv)\b/i.test(text) ? [] : statedPrices(text).map((p) => p.toLowerCase());
+  return briefFigures(text).filter((f) => !/^(?:[1-9]|1[0-2])\s?(?:days?|hours?|minutes?)$/.test(f) && !prices.some((p) => p.startsWith(f.replace(/[,.\s]+$/, ""))));
+}
+
+/** Who the page is for: businesses/teams (B2B) or individual people (consumer). */
+export function audienceType(brief?: Brief): "b2b" | "consumer" | "unknown" {
+  const t = [brief?.audience, brief?.product, brief?.goal].filter(Boolean).join(" ").toLowerCase();
+  if (/\b(?:b2b|teams?|companies|company|enterprises?|businesses|startups?|developers?|engineers?|agencies|hr|finance teams?|ops|procurement|sales teams?|smbs?|founders)\b/.test(t)) return "b2b";
+  if (/\b(?:people|aged|\d{2}\s*[-–]\s*\d{2}|young|students?|women|men|parents|families|kids|couples|gen ?z|millennials|locals|customers|members|fans|shoppers|first[- ]time|beginners|individuals)\b/.test(t)) return "consumer";
+  return "unknown";
+}

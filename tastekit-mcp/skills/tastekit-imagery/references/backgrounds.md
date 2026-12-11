@@ -330,9 +330,10 @@ The page colour lit from above: a breath of the accent at the top fading into a 
 
 ### Code
 ```html
-<section class="bg bg-tonal-wash">
-  <div class="bg-content">…</div>
-</section>
+<body class="bg bg--page bg-tonal-wash">
+  <div class="bg-art" aria-hidden="true"></div>
+  <!-- the page -->
+</body>
 ```
 ```css
 /* base, once per site */
@@ -345,10 +346,13 @@ The page colour lit from above: a breath of the accent at the top fading into a 
 .bg.is-paused * { animation-play-state: paused !important; }
 .bg-content { position: relative; }
 /* tonal-wash */
-.bg-tonal-wash { background:
+/* Painted on the .bg-art layer, never on <body> itself: a body gradient is propagated to the canvas and repeats
+   every screen with a seam. On the page the layer is fixed (.bg--page > .bg-art), so the light stays put.
+   Hero only: <section class="bg bg-tonal-wash"> with the same .bg-art inside. */
+.bg-tonal-wash > .bg-art { background:
   radial-gradient(120% 70% at 50% -10%, color-mix(in oklch, var(--accent) 12%, var(--bg)), transparent 70%),
   linear-gradient(to bottom, var(--bg) 40%, color-mix(in oklch, var(--text) 4%, var(--bg))); }
-@media (max-width: 600px) { .bg-tonal-wash { background:
+@media (max-width: 600px) { .bg-tonal-wash > .bg-art { background:
   radial-gradient(160% 55% at 50% -5%, color-mix(in oklch, var(--accent) 12%, var(--bg)), transparent 70%),
   linear-gradient(to bottom, var(--bg) 40%, color-mix(in oklch, var(--text) 4%, var(--bg))); } }
 ```

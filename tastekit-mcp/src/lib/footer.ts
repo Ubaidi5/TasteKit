@@ -102,7 +102,9 @@ export function footerAsPattern(f: FooterRecipe): SectionPattern & { images: num
     personality: f.personality,
     bestFor: f.bestFor,
     images: f.images,
-    photoCarried: !!f.excludeWhen?.includes("no-photos"),
+    // A footer built over a photo (a quote band, a scene) needs it: the imagery plan lists it with the others.
+    photoCarried: !!f.excludeWhen?.includes("no-photos") || f.images > 0,
+    shot: f.images > 0 ? "a calm, wide photo of the place or its surroundings (the band the footer's text sits on)" : undefined,
   };
 }
 

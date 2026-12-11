@@ -17,7 +17,7 @@ Big serif or condensed words are arranged around one subject like a poster: some
 ## Cut-out on a shape (`cutout-stage`, side-by-side)
 A cut-out subject sits on one soft brand-coloured shape and breaks out of it; the headline owns the other half.
 - **Cut-out on a soft blob** (`cutout-on-blob`) — Headline and one line of copy on the left; on the right, a cut-out subject on one large organic shape in a pale brand tint, with the subject breaking out of the shape's edge. _Assets:_ cutout. _Best for:_ kids-toys, coffee-cafe, beauty-skincare, restaurant, nonprofit, edtech.
-- **Subject through an arch** (`cutout-arch-window`) — A tall arch shape holds a photo; the subject's head and shoulders break above the arch line; headline on the left in a serif, a tiny caption under the arch. _Assets:_ cutout. _Best for:_ beauty-skincare, health-clinic, wedding, jewelry, fitness-gym.
+- **Subject through an arch** (`cutout-arch-window`) — A tall arch shape holds a photo; the top of the subject (a person's head and shoulders, or a product's neck, cap or stopper) breaks above the arch line; headline on the left in a serif, a tiny caption under the arch. _Assets:_ cutout. _Best for:_ beauty-skincare, health-clinic, wedding, jewelry, fitness-gym.
 
 ## Peek over the band (`peek-band`, subject-over-type)
 Subjects lean over the top edge of a colour band that carries the proof numbers, as if looking over a counter.
@@ -333,7 +333,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Subject between stacked li
 Family: **Cut-out on a shape**: A cut-out subject sits on one soft brand-coloured shape and breaks out of it; the headline owns the other half.
 You asked for this hero.
 
-A tall arch shape holds a photo; the subject's head and shoulders break above the arch line; headline on the left in a serif, a tiny caption under the arch.
+A tall arch shape holds a photo; the top of the subject (a person's head and shoulders, or a product's neck, cap or stopper) breaks above the arch line; headline on the left in a serif, a tiny caption under the arch.
 
 ```
 Calm skin,          _____
@@ -348,17 +348,17 @@ line               |photo|
 - **Headline type:** soft serif (regular, optical size large) · clamp(3rem, 6.5vw, 6rem) · line-height 1.02 · tracking -0.01em. Left, top-aligned with the arch top. Fonts stay the spec's: this sets size, leading and placement for the hero h1 only.
 - **Emphasis:** Second line in italic, on its own line. Line-level only: never one word inside a sentence.
 - **Colour:** Arch background sampled from the photo's darkest neutral; type in ink.
-- **Image:** focal point: Head breaks the arch top by 10–15%. Text safe zone: Left 45%. Without the asset: Arch photo only, no break-out.
+- **Image:** focal point: The subject's top (head, or a bottle's neck) breaks the arch top by 10–15%. Text safe zone: Left 45%. Without the asset: Arch photo only, no break-out.
 - **Around the headline:** caption under the arch in small caps; a single stat or award line.
 - **Action:** Underlined text link plus one small button.
 - **Motion:** Arch scales from 0.96 with a clip reveal; break-out part follows 100ms later. Reduced motion: everything static in its final place.
-- **Accessibility:** Alt text describes the person once (not twice for the two layers).
+- **Accessibility:** Alt text describes the subject (person or product) once, not twice for the two layers.
 - **Don't use when:** Loud, energetic brands.
 
 ### Hero on phones (375px) — text-first, content height
-- **Order:** 1) headline with its italic second line 2) one sentence of copy 3) button + text link 4) arch with the head breaking its top 5) caption under the arch
+- **Order:** 1) headline with its italic second line 2) one sentence of copy 3) button + text link 4) arch with the subject breaking its top 5) caption under the arch
 - **Headline:** clamp(2.6rem, 12vw, 3.4rem), at most 3 lines.
-- **Visual:** Arch 82vw wide at 5:6, starting about halfway down the first screen so its top (and the head breaking it) shows above the fold.
+- **Visual:** Arch 82vw wide at 5:6, starting about halfway down the first screen so its top (and the subject breaking it) shows above the fold.
 - **Keeps:** button; text link; caption. **Drops:** award line moves under the arch.
 - **Action:** Solid button with the text link beside it, both above the fold.
 - **Tablet:** Split 55/45 with the arch at 40vw.

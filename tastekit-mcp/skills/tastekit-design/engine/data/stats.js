@@ -579,6 +579,7 @@ Audited by KPMG Taseer Hadi, June 2026 · full accounts →`,
         bestFor: ["nonprofit", "fintech", "edtech", "law-consulting", "furniture-home"],
         personality: ["honest", "trustworthy", "clear", "calm", "structured"],
         avoidWhen: "There's no audited split, or the money isn't the visitor's question.",
+        excludeWhen: ["no-spending-split"],
         studiedFrom: "Charity pages with a single stacked bar of where donations go; fee breakdowns that split a price into its parts.",
     },
     {

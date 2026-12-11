@@ -5,7 +5,7 @@
 import type { HeroRecipe } from "../data/heroes.js";
 import type { TestimonialRecipe } from "../data/testimonials.js";
 import { STATS_FAMILIES, STATS_HONESTY_RULES, STATS_PHONE_LAYOUTS, STATS_PHONE_RULES, STATS_RECIPES, getStats, statsFamilyOf, type StatsNeed, type StatsRecipe } from "../data/stats.js";
-import { type Brief } from "./brief-utils.js";
+import { briefFigures, type Brief } from "./brief-utils.js";
 import { briefFacts, enforceExclusions } from "./exclusions.js";
 import type { SectionPattern } from "./library.js";
 import { pickWeighted } from "./seed.js";
@@ -22,7 +22,7 @@ export interface StatsDNA {
 const lc = (xs: string[]) => xs.map((x) => x.toLowerCase());
 
 /** A figure in the brief: "12,000 patients", "since 1998", "99.95% uptime", "Rs 4 bn", "40 years". */
-export const FIGURE_WORDS = /(?:\b(?:since|founded in|established in|est\.?) (?:18|19|20)\d\d\b|(?:rs\.?|pkr|usd|\$|£|€)\s?\d[\d,.]*\s?(?:k|m|bn|million|billion|crore|lakh)?|\b\d[\d,.]*\s?(?:\+\s?)?(?:%|percent|k\b|m\b|bn\b|million|billion|crore|lakh|years?|yrs|decades?|clients?|customers?|patients?|members?|students?|graduates?|homes?|houses|properties|projects?|buildings?|offices?|branches|clinics?|locations?|stores?|shops?|outlets?|cities|countries|meals?|children|kids|girls|boys|families|trees|users?|downloads?|installs?|reviews?|ratings?|cases?|classes|lessons|courses|sessions|weddings?|couples?|events?|attendees|speakers?|cars?|vehicles?|rides?|orders?|transactions?|transfers?|ms\b|minutes?|hours?|days?|awards?|doctors?|teachers?|coaches|volunteers?|donors?|tonnes?|tons?|litres?|km\b))/gi;
+export { FIGURE_WORDS } from "./brief-utils.js";
 /** Words that say the brief wants numbers shown, even before it gives them. */
 export const STATS_ASK = /\b(?:stats?|results for (?:clients|customers)|client results|statistics|numbers|key (?:figures|facts|numbers|metrics)|by the numbers|in numbers|impact (?:numbers|report|figures)|track record|metrics|milestones|our results|results in numbers|uptime|p99|assets under management|aum|funds? raised|money raised)\b/i;
 
@@ -83,10 +83,7 @@ export function askedStats(text: string): StatsRecipe | undefined {
   return fam ? STATS_RECIPES.find((r) => r.family === fam.id) : undefined;
 }
 
-/** How many figures the brief states ("12,000 patients since 2009" is two). */
-export function briefFigures(text: string): string[] {
-  return [...new Set((text.match(FIGURE_WORDS) ?? []).map((x) => x.trim().toLowerCase()))];
-}
+export { briefFigures } from "./brief-utils.js";
 
 export interface StatsContext {
   nicheId?: string;

@@ -741,6 +741,7 @@ export const FOOTERS: FooterRecipe[] = [
     bestFor: ["architecture-studio", "designer-portfolio", "creative-agency", "photographer-portfolio", "law-consulting"],
     personality: ["editorial", "minimal", "calm", "literary", "quiet"],
     avoidWhen: "It's a one-page site with no next page.",
+    excludeWhen: ["one-page"],
     studiedFrom: "The next-page footer in the layout library.",
   },
   {
@@ -825,6 +826,7 @@ export const FOOTERS: FooterRecipe[] = [
     bestFor: ["fashion-ecommerce", "furniture-home", "jewelry", "beauty-skincare", "fintech", "event-conference"],
     personality: ["clean", "trustworthy", "neutral", "corporate", "precise"],
     avoidWhen: "The site has fewer than 15 pages; a directory then is padding.",
+    excludeWhen: ["few-pages"],
     studiedFrom: "The newsletter-directory footer in the layout library and large e-commerce sites.",
   },
 ];

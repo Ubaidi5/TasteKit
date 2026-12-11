@@ -2,12 +2,13 @@
 // (what carries the numbers, how they are arranged, what moves, what it needs from the client, the honesty it owes,
 // a phone plan), plus two alternatives from other families.
 import { STATS_FAMILIES, STATS_HONESTY_RULES, STATS_PHONE_LAYOUTS, STATS_PHONE_RULES, STATS_RECIPES, getStats, statsFamilyOf } from "../data/stats.js";
+import { briefFigures } from "./brief-utils.js";
 import { briefFacts, enforceExclusions } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
 /** A figure in the brief: "12,000 patients", "since 1998", "99.95% uptime", "Rs 4 bn", "40 years". */
-export const FIGURE_WORDS = /(?:\b(?:since|founded in|established in|est\.?) (?:18|19|20)\d\d\b|(?:rs\.?|pkr|usd|\$|£|€)\s?\d[\d,.]*\s?(?:k|m|bn|million|billion|crore|lakh)?|\b\d[\d,.]*\s?(?:\+\s?)?(?:%|percent|k\b|m\b|bn\b|million|billion|crore|lakh|years?|yrs|decades?|clients?|customers?|patients?|members?|students?|graduates?|homes?|houses|properties|projects?|buildings?|offices?|branches|clinics?|locations?|stores?|shops?|outlets?|cities|countries|meals?|children|kids|girls|boys|families|trees|users?|downloads?|installs?|reviews?|ratings?|cases?|classes|lessons|courses|sessions|weddings?|couples?|events?|attendees|speakers?|cars?|vehicles?|rides?|orders?|transactions?|transfers?|ms\b|minutes?|hours?|days?|awards?|doctors?|teachers?|coaches|volunteers?|donors?|tonnes?|tons?|litres?|km\b))/gi;
+export { FIGURE_WORDS } from "./brief-utils.js";
 /** Words that say the brief wants numbers shown, even before it gives them. */
 export const STATS_ASK = /\b(?:stats?|results for (?:clients|customers)|client results|statistics|numbers|key (?:figures|facts|numbers|metrics)|by the numbers|in numbers|impact (?:numbers|report|figures)|track record|metrics|milestones|our results|results in numbers|uptime|p99|assets under management|aum|funds? raised|money raised)\b/i;
 const PHOTO_NICHES = new Set(["hotel-travel", "restaurant", "wedding", "photographer-portfolio", "fitness-gym", "beauty-skincare", "event-conference", "real-estate", "architecture-studio", "edtech", "music-artist", "health-clinic", "jewelry", "furniture-home", "automotive", "coffee-cafe", "nonprofit"]);
@@ -66,10 +67,7 @@ export function askedStats(text) {
     const fam = STATS_FAMILIES.find((f) => new RegExp(`\\b${f.id}\\b`).test(t) || t.includes(f.name.toLowerCase()));
     return fam ? STATS_RECIPES.find((r) => r.family === fam.id) : undefined;
 }
-/** How many figures the brief states ("12,000 patients since 2009" is two). */
-export function briefFigures(text) {
-    return [...new Set((text.match(FIGURE_WORDS) ?? []).map((x) => x.trim().toLowerCase()))];
-}
+export { briefFigures } from "./brief-utils.js";
 /** How much each need is worth when present and costs when missing (a fundraising bar for a dentist is far worse than a missing photo). */
 const NEED_COST = {
     numbers: [0, 0],

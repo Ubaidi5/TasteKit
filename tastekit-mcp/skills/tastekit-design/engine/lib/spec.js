@@ -20,7 +20,7 @@ import { storyBlock } from "./stories.js";
 import { backgroundBlock } from "./backgrounds.js";
 import { navBlock } from "./nav.js";
 import { heroBlock } from "./hero.js";
-import { localSeals, localize, nicheCautions } from "./wording.js";
+import { localFooter, localSeals, localize, nicheCautions } from "./wording.js";
 import { bansLine, directionBans } from "./consistency.js";
 import { copyBlock } from "./copy.js";
 import { MOMENTS } from "../data/moments.js";
@@ -230,7 +230,7 @@ ${brief.references ? `- **References:** ${brief.references}` : ""}
 ${brief.brand ? `- **Brand (overrides defaults):** ${brief.brand}` : ""}
 
 ## Typography
-${typographyBlock(d, ty, tailwind)}
+${typographyBlock(d, ty, tailwind, dna)}
 - Size curve (median of real sites, for every size you set, including the mobile size of each headline): ${[24, 32, 40, 56, 72, 96, 128].map((px) => `${px}px → ${lineHeightFor(px)} / ${trackingFor(px) === 0 ? "0" : trackingFor(px) + "em"}`).join(" · ")} (line-height / tracking). Body: 16–18px at 1.5.
 
 ## Tokens
@@ -249,10 +249,10 @@ ${uiShapeBlock(ui)}
 
 ${dna?.style ? styleBlock(dna.style, dna.color, theme) + "\n" : ""}
 ## Layout
-${list(d.layout)}
+${list(d.layout)}${accentBudgetLine(d)}
 
 ${dna ? localize(navBlock(dna.nav) + "\n\n" + uprightHero(heroBlock(dna.hero) + bansLine(bans, heroBlock(dna.hero)), noItalic) + "\n\n" + layoutBlock(structure, dna), dna.niche?.id, brief) : layoutBlock(structure, dna)}
-${dna?.story ? "\n" + storyBlock(dna.story) + "\n" : ""}${dna?.stats ? "\n" + statsBlock(dna.stats) + "\n" : ""}${dna?.work ? "\n" + workBlock(dna.work) + "\n" : ""}${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna?.team ? "\n" + teamBlock(dna.team) + "\n" : ""}${dna?.pricing ? "\n" + pricingBlock(dna.pricing) + "\n" : ""}${dna?.faq ? "\n" + faqBlock(dna.faq) + "\n" : ""}${dna?.contact ? "\n" + contactBlock(dna.contact) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + bansLine(bans, footerBlock(dna.footer)) + "\n" : ""}
+${dna?.story ? "\n" + storyBlock(dna.story) + "\n" : ""}${dna?.stats ? "\n" + statsBlock(dna.stats) + "\n" : ""}${dna?.work ? "\n" + workBlock(dna.work) + "\n" : ""}${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna?.team ? "\n" + teamBlock(dna.team) + "\n" : ""}${dna?.pricing ? "\n" + pricingBlock(dna.pricing) + "\n" : ""}${dna?.faq ? "\n" + faqBlock(dna.faq) + "\n" : ""}${dna?.contact ? "\n" + contactBlock(dna.contact) + "\n" : ""}${dna ? "\n" + localFooter(footerBlock(dna.footer), dna.niche?.id, brief) + bansLine(bans, footerBlock(dna.footer)) + "\n" : ""}
 
 ${uiResponsiveBlock(ui, !!dna?.nav)}
 
@@ -279,7 +279,31 @@ ${list(ANTI_SLOP_RULES)}
 3. Tell the user which direction you used and what you'd tweak next.
 `.replace(/\n{3,}/g, "\n\n");
 }
-function typographyBlock(d, ty, tailwind) {
+/** Sections too tall or too interactive to stick (forms, grids, lists, accordions, directories). */
+const TALL_SLOTS = /^(?:nav|hero|footer|contact|contact-booking|product-grid|menu|pricing|faq|team|work|case-study|features|process|testimonials|donate|signup|listings)$/;
+/** A sticky stack only works on sections that fit one screen and hold nothing to tab to: name them. */
+function stickyStackLine(slots) {
+    const ok = slots.filter((x) => !TALL_SLOTS.test(x));
+    return ok.length
+        ? ` Stick only sections that fit one screen and hold nothing focusable: here ${ok.map((x) => `**${x}**`).join(", ")}; every other section scrolls normally (forms, grids, lists and accordions never stick, or their bottoms hide). Desktop (≥1024px) only, none under reduced motion.`
+        : " No section on this page fits one screen without a form, grid or list, so apply it nowhere and let the page scroll normally.";
+}
+/** A direction that caps the accent ("max 3 places") outranks recipes that each ask for it. */
+function accentBudgetLine(d) {
+    const rule = d.layout.find((l) => /\baccent\b[^.]*\b(?:max|at most|exactly)\s+(\w+)\s+places\b/i.test(l));
+    if (!rule)
+        return "";
+    const n = rule.match(/\b(?:max|at most|exactly)\s+(\w+)\s+places\b/i)[1];
+    return `\n- **Accent budget (${n} places) beats the recipes:** recipes below that each ask for the accent (a nav button, units, rings, arrows, underlines) share these ${n}. Spend them on the main action first, then the one or two things the page is about; everything else uses ink or a primary shade.`;
+}
+/** The weights the links load: anything a direction, recipe or system names outside them snaps to the nearest. */
+function loadedLine(loaded) {
+    const fams = Object.entries(loaded ?? {}).filter(([, w]) => w.length);
+    if (!fams.length)
+        return "";
+    return `\n- **Weights loaded:** ${fams.map(([f, w]) => `${f} ${w.join("/")}`).join(" · ")}. Any other weight named below means the nearest of these (no faux bold).`;
+}
+function typographyBlock(d, ty, tailwind, dna) {
     const list = (xs) => xs.map((x) => `- ${x}`).join("\n");
     if (!ty) {
         return `- Display: **${d.fonts.display}** · Body: **${d.fonts.body}**${d.fonts.mono ? ` · Mono: **${d.fonts.mono}**` : ""}
@@ -288,16 +312,17 @@ ${list(d.fonts.rules)}`;
     }
     const st = ty.pairing.setting ?? {};
     const fmt = (f, role) => `**${f.family}** (${role}; ${f.classification}, ${f.source}${f.license ? `, ${f.license}` : ""}) — ${f.notes ?? ""}`;
-    const principles = library().typeRules.principles.slice(0, 6);
+    // The scale is already chosen above ("Type scale: …"), so the rule for choosing one is left out.
+    const principles = library().typeRules.principles.slice(0, 6).filter((p) => !/^Type-scale ratio follows personality/i.test(p));
     return `${ty.fromBrand ? "Using your brand fonts.\n" : ""}- Display: ${fmt(ty.display, "headlines")}
 - Body: ${fmt(ty.body, "text & UI")}${ty.accent ? `\n- Accent: ${fmt(ty.accent, "labels / numerals")}` : ""}${ty.mono && ty.mono !== ty.accent ? `\n- Mono: ${fmt(ty.mono, "code / data / labels")}` : ""}
 - Why this pair: ${ty.pairing.contrast}
 - Setting: display weight ${st.displayWeight ?? 400}, tracking ${st.displayTracking ?? "-0.01em"}, case ${st.displayCase ?? "none"} · body ${st.bodySize ?? "17px"} / ${st.bodyLineHeight ?? 1.6}${st.labelStyle ? ` · labels: ${st.labelStyle}` : ""}
 - Type scale: ${ty.scale.id} (ratio ${ty.scale.ratio}) — ${ty.scale.use}
 - Load:
-${ty.cssLinks.map((l) => "  `" + l + "`").join("\n")}${tailwind ? "\n  (Next.js: prefer `next/font/google` / `next/font/local` with the same families)" : ""}
+${ty.cssLinks.map((l) => "  `" + l + "`").join("\n")}${tailwind ? "\n  (Next.js: prefer `next/font/google` / `next/font/local` with the same families)" : ""}${loadedLine(ty.loaded)}
 
-${ty.system ? systemBlock(ty.system) : `Headline treatments to use (pick one as the page's signature, use it max 2–3 times):
+${ty.system ? systemBlock(ty.system, dna) : `Headline treatments to use (pick one as the page's signature, use it max 2–3 times):
 ${ty.treatments.map((t) => `- **${t.name}** — ${t.description}`).join("\n")}
 `}
 Typography rules:
@@ -436,15 +461,26 @@ ${(() => {
 Motion never-do (habits that read as AI-generated):
 ${M.aiSlop.slice(0, 8).map((x) => `- ${x}`).join("\n")}`;
 }
-function systemBlock(p) {
+/** Footers whose brand block is itself a giant name (the type system's footer wordmark fits them). */
+const GIANT_FOOTER = /\bwordmark\b|cropped name|brand name[^.]*full width|name[^.]*(?:huge|giant)/i;
+function systemBlock(p, dna) {
     const t = p.type;
+    const footer = dna?.footer?.recipe;
+    // One owner per size: the hero recipe sizes the hero h1, the footer recipe its own brand block.
+    const footerOwnsSize = !!footer && t.rules.some((r) => /footer wordmark/i.test(r)) && !GIANT_FOOTER.test(`${footer.summary} ${footer.brand}`);
+    const rules = t.rules.filter((r) => !(footerOwnsSize && /footer wordmark/i.test(r)));
+    const heroSize = dna?.hero?.recipe.type.size;
+    const owners = [
+        heroSize ? `hero h1 → the Hero block's size (${heroSize})` : "",
+        footerOwnsSize ? `footer → \`${footer.id}\` sizes its own brand block (no giant footer repeat)` : "",
+    ].filter(Boolean);
     return `### Type system — ${t.name}
 Measured from real templates: ${t.from.join(", ")}. Its exact CSS is in the Tokens block below — use it as-is.
 - h1: ${p.h1Size}, weight ${p.h1Weight}, line-height ${t.h1.lineHeight}, tracking ${p.h1Tracking}${p.h1Case === "upper" ? ", UPPERCASE" : ""}
 - h2: ${p.h2Size}, weight ${p.h2Weight}, tracking ${p.h2Tracking}${p.h2Case === "upper" ? ", UPPERCASE" : ""} · body ${t.body.size} / ${t.body.lineHeight}, weight ${p.bodyWeight}
 - Scale: ${t.scale}
 - **Headline copy:** ${t.headlineCopy}
-${t.rules.map((r) => `- ${r}`).join("\n")}
+${rules.map((r) => `- ${r}`).join("\n")}${owners.length ? `\n- **Size owners:** ${owners.join("; ")}; every other heading → this system.` : ""}
 
 ### Section labels — ${p.label.name}
 ${p.label.css}. (Instead of letter-spaced tiny-caps eyebrows.)
@@ -470,7 +506,7 @@ ${structure.sections.map((s, i) => `${i + 1}. ${s}`).join("\n")}
         .join("\n");
     return `## Page composition (${structure.key}${dna.niche ? `, ${dna.niche.name}` : ""})
 ${L.grid ? `- Grid: **${L.grid.name}** — ${L.grid.description}` : ""}
-${L.rhythm ? `- Rhythm: **${L.rhythm.name}** — ${L.rhythm.description}` : ""}
+${L.rhythm ? `- Rhythm: **${L.rhythm.name}** — ${L.rhythm.description}${L.rhythm.id === "rhythm-sticky-stack" ? stickyStackLine(L.sections.map((x) => x.slot)) : ""}` : ""}
 
 ${secs}
 ${L.leftOut?.length ? `\nLeft out: ${L.leftOut.map((l) => `**${l.slot}** (${l.why})`).join("; ")}.\n` : ""}

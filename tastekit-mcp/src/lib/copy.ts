@@ -34,9 +34,38 @@ const segments = (h: string) => h.split(/(?<=[.!?])\s+/).map((x) => x.trim()).fi
 
 /** Disclaimers the law asks for ("General information, not legal advice", "software, not a tax adviser") are not a
  *  rhetorical ", not X": take them out before looking for one. */
-const disclaimersOut = (s: string) => s.replace(/,?\s*(?:and\s+)?not (?:legal|financial|medical|tax|investment|professional) advice\b|,?\s*not an? (?:law firm|tax advis[eo]r|financial advis[eo]r|lawyer|doctor|substitute for [^.,;]{1,30}|cpa firm|regulated [^.,;]{1,20})\b/gi, " ");
+const disclaimersOut = (s: string) => s.replace(/,?\s*(?:and\s+)?not (?:legal|financial|medical|tax|investment|professional) advice\b|,?\s*not an? (?:law firm|tax advis[eo]r|financial advis[eo]r|lawyer|doctor|substitute for [^.,;]{1,30}|cpa firm|regulated [^.,;]{1,20})\b|,\s*not to scale\b/gi, " ");
 
-type Detector = { id: string; test: (heads: string[], body: string[], all: string) => string | undefined };
+type Detector = { id: string; test: (heads: string[], body: string[], all: string, ctx: { unanswered: string[] }) => string | undefined };
+
+const NOT_X = /[^.]{0,30},\s+not\s+(?:your\s+|the\s+|a\s+)?\w+/gi;
+
+/** How many ", not X" antitheses the visible copy has (the copy rules allow one per page). */
+export function notXCount(code: string): number {
+  // The same line repeated (a marquee's duplicate track) is one.
+  return new Set((disclaimersOut([...headlines(code), ...bodySentences(code)].join(" . ")).match(NOT_X) ?? []).map((x) => x.match(/\w+,\s+not\s+.*$/i)?.[0].toLowerCase() ?? x)).size;
+}
+
+/**
+ * Question heads that are NOT answered right there. A question is fine as a head when the answer is the next thing
+ * on the page: an FAQ entry (a <summary>, a <dt>, an accordion button, a FAQPage JSON-LD question) or a head whose
+ * next paragraph opens with the answer ("Yes.", "No,", "Rs 250…", "About two weeks").
+ */
+export function unansweredQuestions(code: string): string[] {
+  const clean = code.replace(/<style[\s\S]*?<\/style>/gi, " ");
+  const ld = [...code.matchAll(/"@type"\s*:\s*"Question"\s*,\s*"name"\s*:\s*"([^"]+)"/g)].map((m) => decode(m[1]).trim());
+  const out: string[] = [];
+  const heads = [...clean.replace(/<script[\s\S]*?<\/script>/gi, " ").matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>(?=([\s\S]{0,600}))/gi)].slice(1);
+  for (const m of heads) {
+    const h = strip(m[2]);
+    if (!/\?$/.test(h)) continue;
+    if (/aria-expanded|aria-controls|<summary\b/i.test(m[2]) || ld.some((q) => q === h || h.endsWith(q))) continue;
+    const next = strip(m[3].replace(/^\s*(?:<\/?(?:div|section|header|span|button)\b[^>]*>\s*)*/i, "").match(/^<(?:p|dd|div)\b[^>]*>([\s\S]*?)<\/(?:p|dd|div)>/i)?.[1] ?? "");
+    if (/^(?:yes|no|not|only|usually|always|never|about|around|up to|from|it|we|you|most|every|each|rs\.?|pkr|\$|£|€|\d)\b/i.test(next) && next.split(/\s+/).length >= 4) continue;
+    out.push(h);
+  }
+  return out;
+}
 
 const DETECTORS: Detector[] = [
   { id: "for-people-who", test: (_h, _b, all) => all.match(/[^.]{0,40}\b(?:for )?people who\b[^.]{0,30}/i)?.[0] },
@@ -60,13 +89,13 @@ const DETECTORS: Detector[] = [
       return p[0] === q[0] || p.some((t, i) => i > 0 && t.length <= 4 && q[i] === t) || (!!suffix(p[0]) && suffix(p[0]) === suffix(q[0]));
     }),
   },
-  { id: "not-x-antithesis", test: (_h, _b, all) => disclaimersOut(all).match(/[^.]{0,30},\s+not\s+(?:your\s+|the\s+|a\s+)?\w+/i)?.[0] ?? all.match(/\bnot (?:just|only|merely) [^.]{1,40}?(?:,|—|\bbut\b)/i)?.[0] },
+  { id: "not-x-antithesis", test: (_h, _b, all) => disclaimersOut(all).match(new RegExp(NOT_X.source, "i"))?.[0] ?? all.match(/\bnot (?:just|only|merely) [^.]{1,40}?(?:,|—|\bbut\b)/i)?.[0] },
   { id: "fragment-stack-headline", test: (h) => h.find((x) => { const s = segments(x); return s.length >= 2 && s.every((p) => /[.!?]$/.test(p) && words(p).length <= 4); }) },
   { id: "two-word-comma-headline", test: (h) => h.find((x) => /^\p{L}+,\s\p{L}+\.?$/u.test(x)) },
   { id: "cute-self-aware-closer", test: (_h, _b, all) => all.match(/\b(?:enough scrolling|still here\?|made it (?:this far|to the bottom)|you scrolled|bottom of the page)\b/i)?.[0] },
   { id: "future-self-aphorism", test: (_h, _b, all) => all.match(/\b(?:your future self|thank (?:you|us) later|you won'?t miss it)\b/i)?.[0] },
   { id: "your-x-your-y-your-z", test: (_h, _b, all) => all.match(/\byour \w+, your \w+,? (?:and|or) your \w+/i)?.[0] },
-  { id: "rhetorical-question-headline", test: (h) => h.slice(1).find((x) => /\?$/.test(x)) },
+  { id: "rhetorical-question-headline", test: (_h, _b, _all, ctx) => ctx.unanswered[0] },
 ];
 
 export interface CopyFinding { id: string; name: string; evidence: string; fix: string }
@@ -80,11 +109,12 @@ export function detectCopyTells(code: string): { score: number; findings: CopyFi
   const heads = headlines(code);
   const body = bodySentences(code);
   const all = [...heads, ...body].join(" . ");
+  const ctx = { unanswered: unansweredQuestions(code) };
   const used = new Set(lib.composite.tells.length ? lib.composite.tells : DETECTORS.map((d) => d.id));
   const findings: CopyFinding[] = [];
   for (const d of DETECTORS) {
     if (!used.has(d.id)) continue;
-    const ev = d.test(heads, body, all);
+    const ev = d.test(heads, body, all, ctx);
     if (!ev) continue;
     const t = lib.tells.find((x) => x.id === d.id);
     findings.push({ id: d.id, name: t?.name ?? d.id, evidence: ev.trim().slice(0, 70), fix: t?.fix ?? "" });
@@ -94,14 +124,21 @@ export function detectCopyTells(code: string): { score: number; findings: CopyFi
 
 /** Page-level shape stats (for reports): section-head length, full-sentence share. */
 export function copyStats(code: string) {
-  const heads = headlines(code).slice(1);
+  const clean = code.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ");
+  // Section heads: the h2s when the page has enough of them (h3s are then group labels inside a section: a menu's
+  // "Sides", a directory's "Donor care"), else every h2/h3. Visually hidden heads and heads inside the nav or a menu
+  // dialog are not section heads.
+  const vis = (tag: string) => !/\b(?:vh|sr-only|visually-hidden)\b/.test(tag);
+  const body = clean.replace(/<nav\b[\s\S]*?<\/nav>|<dialog\b[\s\S]*?<\/dialog>/gi, " ");
+  const h2s = [...body.matchAll(/<h2\b([^>]*)>[\s\S]*?<\/h2>/gi)].filter((m) => vis(m[1]));
+  const levels = h2s.length >= 3 ? "2" : "23";
+  const heads = h2s.length >= 3 ? h2s.map((m) => strip(m[0])) : headlines(code).slice(1);
   const lens = heads.map((h) => words(h).length);
   const median = lens.length ? [...lens].sort((a, b) => a - b)[Math.floor(lens.length / 2)] : 0;
   const sentences = heads.filter((h) => words(h).length >= 5 && /[.!?]$/.test(h)).length;
   // A short label with a one-sentence subhead right under it is the type systems' "1–3 word head, argument in the
   // subhead" (giant wordmark heads, plain-noun labels): the argument is there, one line down.
-  const clean = code.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ");
-  const subheaded = [...clean.matchAll(/<h([23])\b[^>]*>[\s\S]*?<\/h\1>\s*(?:<[^>]+>\s*){0,3}<p\b[^>]*>([\s\S]*?)<\/p>/gi)].filter((m) => words(strip(m[2])).length >= 8).length;
+  const subheaded = [...body.matchAll(new RegExp(`<h([${levels}])\\b([^>]*)>[\\s\\S]*?<\\/h\\1>\\s*(?:<[^>]+>\\s*){0,3}<p\\b[^>]*>([\\s\\S]*?)<\\/p>`, "gi"))].filter((m) => vis(m[2]) && words(strip(m[3])).length >= 8).length;
   return { heads: heads.length, medianWords: median, sentenceShare: heads.length ? sentences / heads.length : 0, subheadShare: heads.length ? Math.min(1, subheaded / heads.length) : 0 };
 }
 

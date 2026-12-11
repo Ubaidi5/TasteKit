@@ -71,6 +71,8 @@ export interface SectionPattern {
   images?: number;
   /** the recipe is carried by its photos (a mosaic, a photo per step): the imagery plan never strips them */
   photoCarried?: boolean;
+  /** what the section's photos show, in the recipe's own terms (a hero's cut-out subjects), for the imagery plan */
+  shot?: string;
 }
 
 export interface LayoutLibrary {

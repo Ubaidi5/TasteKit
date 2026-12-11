@@ -21,6 +21,8 @@
 //  - The bio says what the person does for the visitor, in one or two sentences, not a list of adjectives.
 //  - Whatever opens a bio is a real button that works with the keyboard; nothing is hidden behind hover only.
 
+import type { ExcludeRule } from "../lib/exclusions.js";
+
 export type TeamShow = "portraits" | "list" | "cards" | "photo" | "letter" | "story" | "type" | "logos";
 export type TeamInteraction = "static" | "open" | "reveal" | "switch" | "filter" | "swipe" | "book";
 export type TeamStage = "light" | "dark" | "brand" | "photo";
@@ -134,6 +136,8 @@ export interface TeamRecipe {
   bestFor: string[];
   personality: string[];
   avoidWhen: string;
+  /** the checkable part of avoidWhen: rules the picker enforces from the brief (see lib/exclusions.ts) */
+  excludeWhen?: ExcludeRule[];
   studiedFrom: string;
 }
 
@@ -502,6 +506,7 @@ Talha · Maryam · Usman · Rabia · Saad · Nimra · and 14 more`,
     bestFor: ["health-clinic", "real-estate", "law-consulting", "automotive", "edtech"],
     personality: ["clear", "structured", "practical", "trustworthy", "neutral"],
     avoidWhen: "Fewer than about 12 people; filters over six people are theatre.",
+    excludeWhen: ["small-team"],
     studiedFrom: "Hospital 'find a doctor' pages, estate agency agent directories and law firm people search with chips, counts and compact rows.",
   },
   {

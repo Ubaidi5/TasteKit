@@ -2,6 +2,7 @@
 // (research/webflow). Each brand gets one of each, seeded, so headlines follow a real
 // designer's system instead of the model's habit ("4-6 words + one italic serif word").
 import { library } from "./library.js";
+import { patternExcluded } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 import { lineHeightFor, trackingFor } from "./ui-system.js";
@@ -83,7 +84,7 @@ export function pickSystems(opts) {
         .map((l) => ({ item: l, score: groupFit(groups, l.personality) * 2 + overlap(l.personality, opts.directionWords) + overlap(l.personality, type.personality) * 0.8 })), opts.rand, 4, 4);
     const natural = NATURAL_EMPHASIS[type.id] ?? [];
     const emphasis = pickWeighted(S.emphasisDevices
-        .filter((e) => e.id !== "whole-line-face-swap" || twoFamilies)
+        .filter((e) => (e.id !== "whole-line-face-swap" || twoFamilies) && !(opts.facts && patternExcluded(e.id, opts.facts)))
         .map((e) => ({ item: e, score: (natural.includes(e.id) ? 4 : 0) + groupFit(groups, e.personality) * 1.5 + overlap(e.personality, opts.directionWords) * 0.8 })), opts.rand, 3, 4);
     let h1 = type.h1.weight;
     if (opts.light)

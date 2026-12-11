@@ -5,7 +5,7 @@
 // recipe whose rule holds is out of the running (unless the user asked for it by name).
 
 import { PRODUCT_NICHES, PRODUCT_SHAPE } from "./library-core.js";
-import { type Brief } from "./brief-utils.js";
+import { audienceType, trackRecord, type Brief } from "./brief-utils.js";
 
 export type ExcludeRule =
   /** needs a booking system with live slots (a WhatsApp request is not one) */
@@ -21,7 +21,27 @@ export type ExcludeRule =
   /** needs two or more offices or cities */
   | "single-location"
   /** needs a phone line people should call */
-  | "no-phone";
+  | "no-phone"
+  /** a booking card with times: wrong when bookings are a WhatsApp request and there is no live system */
+  | "booked-on-whatsapp"
+  /** built on real figures (a stat shelf, a number band): wrong when the brief states none */
+  | "no-figures"
+  /** built on sourced percentages: wrong when the brief gives none */
+  | "no-percentages"
+  /** an audited split of where the money goes */
+  | "no-spending-split"
+  /** built on real faces (an orbit of portraits, a portrait row): wrong when the brief has no photos of the people */
+  | "no-faces"
+  /** a directory with filters: wrong for a small or family team (it needs about 12 people or more) */
+  | "small-team"
+  /** company logos and case studies: wrong when the customers are individual people */
+  | "consumer-audience"
+  /** a texture or effect that costs small-text legibility: wrong on a text-heavy, serious brand */
+  | "serious-reading"
+  /** a footer directory of links: wrong for a site of fewer than about 15 pages */
+  | "few-pages"
+  /** points to the next page: wrong for a one-page site */
+  | "one-page";
 
 export const EXCLUDE_WHY: Record<ExcludeRule, string> = {
   "no-live-availability": "the brief has no live availability to check",
@@ -31,6 +51,16 @@ export const EXCLUDE_WHY: Record<ExcludeRule, string> = {
   "no-photos": "this page will have no real photos to carry it",
   "single-location": "the business is in one place",
   "no-phone": "the brief gives no phone number",
+  "booked-on-whatsapp": "bookings are a WhatsApp request, with no live booking system",
+  "no-figures": "the brief states no real figures (never invent stats)",
+  "no-percentages": "the brief gives no sourced percentages",
+  "no-spending-split": "the brief has no audited split of the spending",
+  "no-faces": "the brief has no real photos of the people (a stock face is worse than none)",
+  "small-team": "the team is small (a directory needs about 12 people or more)",
+  "consumer-audience": "the customers are individual people, not companies with logos",
+  "serious-reading": "the brand is serious and text-heavy (it would cost small-text legibility)",
+  "few-pages": "the site has fewer than about 15 pages",
+  "one-page": "it is a one-page site",
 };
 
 export interface BriefFacts {
@@ -41,7 +71,54 @@ export interface BriefFacts {
   photos: boolean;
   locations: number;
   phone: boolean;
+  /** the business answers (and takes bookings) on WhatsApp */
+  whatsapp: boolean;
+  /** track-record figures the brief states (counts, years, money raised; prices excluded) */
+  figures: number;
+  /** percentages the brief states */
+  percentages: number;
+  /** the brief has a split of where the money goes (audited accounts, "of every rupee") */
+  spendingSplit: boolean;
+  /** the brief says real photos of the people exist (customers, patients, the team) */
+  faces: boolean;
+  /** people on the team, when the brief says ("four partners", "a team of 14") */
+  teamSize?: number;
+  /** the brief points at a big staff (a directory, branches, 12+ people) */
+  manyPeople: boolean;
+  /** the customers are individual people (consumers, freelancers, donors), not companies */
+  individuals: boolean;
+  /** a serious, text-heavy brand (law, finance, health, software) or a serious feel */
+  serious: boolean;
+  /** pages the site has: what the brief says, else one for a landing page and many for a shop */
+  pages: number;
 }
+
+/** How many people the brief says there are ("a team of 14", "40 staff", "four partners"), if it says. */
+const NUM_WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+export function teamSize(text: string): number | undefined {
+  const m = text.match(/\b(\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s*(?:people|staff|employees|doctors|dentists|lawyers|partners|chefs|trainers|coaches|instructors|consultants|agents|architects|designers|engineers|specialists|members of staff|team members|person team|-person team)\b/i) ?? text.match(/\bteam of (\d{1,3}|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/i);
+  if (!m) return undefined;
+  return /^\d+$/.test(m[1]) ? +m[1] : NUM_WORDS[m[1].toLowerCase()];
+}
+const MANY_PEOPLE = /\b(?:directory|find a (?:doctor|lawyer|agent|specialist)|hospitals?|branches|offices in|across \d+ (?:cities|offices|branches))\b/i;
+const FACES = /\b(?:photos? of (?:the |our )?(?:team|staff|doctors?|people|founders?|chefs?|trainers?|partners|us|customers|clients|guests|students|patients|donors|families|members)|(?:team|staff|customer|client|guest|member) photos?|group photo|headshots?|portraits?|photoshoot|photo ?shoot|video testimonials?)\b/i;
+const NO_FACES = /\b(?:no (?:team |staff |real )?(?:photos?|headshots?|portraits?|pictures|faces)|without (?:photos?|headshots?|faces)|faceless)\b/i;
+const SPLIT = /\b(?:where (?:the|your) (?:money|donations?|gift) goes|(?:of )?every (?:rupee|dollar|pound|euro)|overheads?|spending (?:split|breakdown)|cost breakdown|audited (?:accounts|split|spending)|\d+\s?% (?:(?:goes|go|went) )?(?:to|on|into) (?:programmes|programs|schools|the field|running costs|admin))\b/i;
+const INDIVIDUALS = /\b(?:freelancers?|individuals|self-employed|creators|solo (?:workers|founders)|households?|homeowners|parents|students|patients|donors|diners|shoppers|families)\b/i;
+const SHOP_NICHES = new Set(["fashion-ecommerce", "beauty-skincare", "jewelry", "furniture-home", "kids-toys"]);
+/** Pages the site has: "pages: home, menu, about" or "a 5-page site" when the brief says; a one-page site; else a
+ *  shop with a catalogue has many and everything else is the one landing page TasteKit builds. */
+function pageCount(text: string, nicheId?: string): number {
+  const list = text.match(/\bpages?\s*[:—-]\s*([^.\n;]+)/i);
+  if (list) { const n = list[1].split(/,|\/|\band\b|·/).map((x) => x.trim()).filter(Boolean).length; if (n >= 2) return n; }
+  const num = text.match(/\b(\d{1,3})\s*(?:-|\s)?pages?\b/i);
+  if (num) return +num[1];
+  if (/\b(?:one[- ]page|single[- ]page|landing page)\b/i.test(text)) return 1;
+  return (nicheId && SHOP_NICHES.has(nicheId)) || /\b(?:online (?:store|shop)|e-?commerce|catalogue|catalog|blog|docs|documentation|multi-?page|full (?:web)?site)\b/i.test(text) ? 20 : 1;
+}
+const SERIOUS_NICHES = new Set(["law-consulting", "fintech", "health-clinic", "saas", "ai-product", "developer-tool"]);
+const SERIOUS_FEEL = /\b(?:serious|clinical|corporate|institutional|trustworthy|sober|formal|authoritative|legal)\b/i;
+const PLAYFUL_FEEL = /\b(?:playful|fun|goofy|loud|quirky|cheeky|cinematic|moody)\b/i;
 
 /** Niches whose page has no photos to lean on unless the client has them: software shows its own screens (the
  *  imagery plan budgets it almost no photos), and a cause's people are never stock (a stock photo of other children
@@ -60,6 +137,8 @@ export function briefFacts(b: Brief, nicheId?: string): BriefFacts {
   const text = [b.product, b.goal, b.content, b.references, b.pageType].filter(Boolean).join(" ");
   const years = new Set((text.match(/\b(?:19|20)\d{2}\b/g) ?? []).map(Number));
   const product = !!nicheId && PRODUCT_NICHES.has(nicheId) && PRODUCT_SHAPE.test(text);
+  const size = teamSize([text, b.team].filter(Boolean).join(" "));
+  const aud = audienceType(b);
   return {
     liveAvailability: LIVE.test(text),
     datedPoints: years.size,
@@ -68,6 +147,16 @@ export function briefFacts(b: Brief, nicheId?: string): BriefFacts {
     photos: PHOTO_WORDS.test(text) || !nicheId || !NO_STOCK.has(nicheId),
     locations: MANY_PLACES.test(text) ? 2 : 1,
     phone: PHONE.test(text),
+    whatsapp: /\bwhats ?app\b/i.test(text),
+    figures: trackRecord([b.product, b.goal, b.content, b.stats].filter(Boolean).join(" ")).length,
+    percentages: (text.match(/\b\d[\d.]*\s?(?:%|percent)/gi) ?? []).length,
+    spendingSplit: SPLIT.test(text),
+    faces: FACES.test(text) && !NO_FACES.test(text),
+    teamSize: size,
+    manyPeople: MANY_PEOPLE.test(text) || (size ?? 0) >= 12,
+    individuals: aud !== "b2b" && (aud === "consumer" || INDIVIDUALS.test([b.product, b.audience].filter(Boolean).join(" "))),
+    pages: pageCount(text, nicheId),
+    serious: (!!nicheId && SERIOUS_NICHES.has(nicheId) && !PLAYFUL_FEEL.test(b.vibe ?? "")) || SERIOUS_FEEL.test(b.vibe ?? ""),
   };
 }
 
@@ -81,6 +170,16 @@ export function excludedBy(rules: ExcludeRule[] | undefined, f: BriefFacts): Exc
     : r === "no-photos" ? !f.photos
     : r === "single-location" ? f.locations < 2
     : r === "no-phone" ? !f.phone
+    : r === "booked-on-whatsapp" ? f.whatsapp && !f.liveAvailability
+    : r === "no-figures" ? f.figures === 0
+    : r === "no-percentages" ? f.percentages === 0
+    : r === "no-spending-split" ? !f.spendingSplit
+    : r === "no-faces" ? !f.faces
+    : r === "small-team" ? !f.manyPeople
+    : r === "consumer-audience" ? f.individuals
+    : r === "serious-reading" ? f.serious
+    : r === "few-pages" ? f.pages < 15
+    : r === "one-page" ? f.pages <= 1
     : false);
 }
 
@@ -89,4 +188,25 @@ export function enforceExclusions<T extends { score: number }>(scored: T[], rule
   const kept = scored.map((x) => (excludedBy(rulesOf(x), f) ? { ...x, score: -Infinity } : x));
   // Never leave a picker with nothing: if every recipe is ruled out, the scores stand.
   return kept.some((x) => x.score > -Infinity) ? kept : scored;
+}
+
+/**
+ * Rules for recipes that live outside the catalogs (layout patterns from the research library, motion patterns, the
+ * type system's emphasis devices): the same structured "don't use when", keyed by id, read by the same facts.
+ */
+export const PATTERN_EXCLUDE: Record<string, ExcludeRule[]> = {
+  // layout patterns
+  "proof-customer-story-links": ["consumer-audience"],
+  "proof-stat-row-four": ["no-figures"],
+  "proof-partner-count-logo-grid": ["no-figures"],
+  "proof-customer-metric-list": ["no-figures"],
+  // motion patterns
+  "film-grain-static": ["serious-reading"],
+  // emphasis devices (type system)
+  "inline-image": ["serious-reading"],
+};
+
+/** The rule that keeps one of those ids off this page, if any. */
+export function patternExcluded(id: string, f: BriefFacts): ExcludeRule | undefined {
+  return excludedBy(PATTERN_EXCLUDE[id], f);
 }

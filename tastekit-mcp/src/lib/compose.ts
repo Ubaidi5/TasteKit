@@ -8,7 +8,7 @@ import { featuresAsPattern, pickFeatures, type FeaturesDNA } from "./features.js
 import { pickTestimonials, testimonialsAsPattern, type TestimonialsDNA } from "./testimonials.js";
 import { pickProcess, processAsPattern, type ProcessDNA } from "./process.js";
 import { pickPricing, pricingAsPattern, type PricingDNA } from "./pricing.js";
-import { STATS_ASK, briefFigures, pickStats, statsAsPattern, type StatsDNA } from "./stats.js";
+import { STATS_ASK, pickStats, statsAsPattern, type StatsDNA } from "./stats.js";
 import { FAQ_ASK, FAQ_NO, FAQ_SIGNAL, faqAsPattern, pickFaq, type FaqDNA } from "./faq.js";
 import { heroAsPattern, pickHero, type HeroDNA } from "./hero.js";
 import { heroIsPhoto, navAsPattern, pickNav, type NavDNA } from "./nav.js";
@@ -18,9 +18,10 @@ import { pickStory, storyAsPattern, storySkipReason, type StoryDNA } from "./sto
 import { WEBGL_SURFACE, pickBackground, type BackgroundDNA } from "./backgrounds.js";
 import { TEAM_ASK, TEAM_NAMED, TEAM_NO, TEAM_SIGNAL, pickTeam, teamAsPattern, type TeamDNA } from "./team.js";
 import { pickUiSystem, type UiSystem } from "./ui-system.js";
-import { HISTORY_IDS, directionBans } from "./consistency.js";
-import { type Direction, type Palette } from "../data/directions.js";
-import { type Brief, motionLevel, statedPrices, themeChoice, tokenize } from "./brief-utils.js";
+import { DIRECTION_GRID, HISTORY_IDS, directionBans } from "./consistency.js";
+import { briefFacts, patternExcluded } from "./exclusions.js";
+import { getDirection, type Direction, type Palette } from "../data/directions.js";
+import { type Brief, audienceType, motionLevel, statedPrices, themeChoice, tokenize, trackRecord } from "./brief-utils.js";
 import { buildPalette, contrast, resolveRoles, type RoleMap, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch, type ColorMood, type PaletteResult } from "./color.js";
 import { pickColorSystem, pickSystems, type PickedSystems } from "./systems.js";
 import { pickMotion, type MotionDNA } from "./motion-pick.js";
@@ -43,6 +44,8 @@ export interface DesignDNA {
     /** mono face for code/labels when the direction uses one (loaded with the others) */
     mono?: Font;
     cssLinks: string[];
+    /** the weights the font links load, per family (what the page may use; anything else snaps to the nearest) */
+    loaded: Record<string, number[]>;
     treatments: TypeTreatment[];
     /** headline/label/emphasis system measured from real templates */
     system: PickedSystems | null;
@@ -116,7 +119,7 @@ const SECTION_ALIASES: Array<[RegExp, string]> = [
   [/\b(?:features?|benefits?|capabilit\w*|what we do|what it does|services?|disciplines|programs?|use cases?|integrations?|amenities|security|demo|try-it|why attend|real app ui|outcomes?|dining|experiences|ways to (?:help|get involved)|coverage)\b/, "features"],
   [/\b(?:products?|shop|collections?|catalog(?:ue)?|best[- ]?sellers?|featured coffees|tiles|categor\w*|gifts?|order online|online order|bestsellers|rooms|listings|discography|latest release|releases|merch|store teaser)\b/, "product-grid"],
   [/\b(?:galler\w*|lookbook|instagram|photos?|lightbox|viewer|highlights|editorial strip|video)\b/, "gallery"],
-  [/\b(?:team|people|founders?|staff|doctors?|chefs?|speakers?|line-?up|artists?|instructors?|faculty|agents)\b/, "team"],
+  [/\b(?:team|people|founders?|staff|doctors?|chefs?|speakers?|line-?up|artists?|instructors?|faculty|agents|lawyers?|advisors?|advocates?|attorneys?|solicitors?)\b/, "team"],
   [/\b(?:stats?|numbers|impact|metrics?|key[- ]specs?|spec strip)\b/, "stats"],
   [/\b(?:story|about|mission|philosoph\w*|origin|values|statement|sustainab\w*|sourcing|approach|manifesto|journal|news|blog|writing|recognition|stories|insights?|thought leadership|area guides?)\b/, "story"],
   [/\b(?:cta|sign ?up|newsletter|closing|join|email capture|waitlist|mailing list)\b/, "cta"],
@@ -127,6 +130,18 @@ const FAQ_NICHES = new Set(["law-consulting"]);
 
 /** Niches where saying yes starts something with steps the visitor wants to see before they commit. */
 const PROCESS_NICHES = new Set(["health-clinic", "fintech", "real-estate", "law-consulting", "architecture-studio", "creative-agency", "developer-tool", "event-conference", "fitness-gym"]);
+
+/** The slot a niche's must-have item belongs to: the alias that appears FIRST in it wins ("Featured listings with
+ *  price, beds/baths" is the listings, not pricing; "named lawyers with credentials and photos" is the team). */
+export function mustHaveSlot(label: string): string | undefined {
+  const l = label.toLowerCase();
+  let best: { slot: string; at: number } | undefined;
+  for (const [re, slot] of SECTION_ALIASES) {
+    const m = re.exec(l);
+    if (m && (!best || m.index < best.at)) best = { slot, at: m.index };
+  }
+  return best?.slot;
+}
 
 export function sectionSlot(label: string): string | undefined {
   const l = label.toLowerCase();
@@ -289,6 +304,7 @@ export function pickTypography(brief: Brief, words: string[], niche: Niche | und
     light: lightDirection,
     heavy: heavyDirection,
     big: !!direction && /enormous|edge-to-edge|\bhuge\b|giant|\d+vw/i.test(direction.fonts.rules.join(" ")),
+    facts: briefFacts(brief, niche?.id),
     rand,
   });
   const displayWeight = system?.h1Weight ?? snapped;
@@ -316,18 +332,29 @@ export function pickTypography(brief: Brief, words: string[], niche: Niche | und
   const wantRatio = energetic ? 1.5 : calm ? 1.25 : 1.333;
   const scale = [...scales].sort((a, b) => Math.abs(a.ratio - wantRatio) - Math.abs(b.ratio - wantRatio))[0];
 
+  const families = [display, body, ...(accent ? [accent] : []), ...(mono ? [mono] : [])].filter((f, i, a) => a.findIndex((x) => x.family === f.family) === i);
+  const wanted: Record<string, number[]> =
+    display.family === body.family
+      ? { [display.family]: [system?.bodyWeight ?? 400, 400, 500, displayWeight, system?.h2Weight ?? 500] }
+      : { [display.family]: [displayWeight, system?.h2Weight ?? (displayWeight >= 600 ? 400 : 300)], [body.family]: [system?.bodyWeight ?? 400, 400, 500, 600], ...(accent ? { [accent.family]: [400, 500] } : {}), ...(mono ? { [mono.family]: [400, 500] } : {}) };
+  // The label style names its own face and weight ("Gabarito 13px uppercase 0.06em 700"): load that weight too.
+  const label = pairing.setting?.labelStyle ?? "";
+  for (const f of families) {
+    for (const part of label.split(/;\s*/)) {
+      if (!part.startsWith(f.family)) continue;
+      const w = Number(part.match(/\b([1-9]00)\b(?![\w%])/)?.[1] ?? 0);
+      if (w) wanted[f.family] = [...(wanted[f.family] ?? [400]), w];
+    }
+  }
+  const loaded = Object.fromEntries(families.map((f) => [f.family, neededWeights(f, wanted[f.family] ?? [400, 500, 700])]));
   return {
     pairing,
     display,
     body,
     accent,
     mono,
-    cssLinks: fontCss(
-      [display, body, ...(accent ? [accent] : []), ...(mono ? [mono] : [])].filter((f, i, a) => a.findIndex((x) => x.family === f.family) === i),
-      display.family === body.family
-        ? { [display.family]: [...new Set([system?.bodyWeight ?? 400, 400, 500, displayWeight, system?.h2Weight ?? 500])] }
-        : { [display.family]: [...new Set([displayWeight, system?.h2Weight ?? (displayWeight >= 600 ? 400 : 300)])], [body.family]: [...new Set([system?.bodyWeight ?? 400, 400, 500, 600])], ...(accent ? { [accent.family]: [400, 500] } : {}), ...(mono ? { [mono.family]: [400, 500] } : {}) },
-    ),
+    cssLinks: fontCss(families, wanted),
+    loaded,
     treatments,
     system,
     scale,
@@ -360,6 +387,9 @@ const DIRECTION_COLOUR: Record<string, { strategy: Partial<Record<ColorMood["str
 
 /** Moods a direction can never wear: an ink-only mood on a direction that IS colour, a loud block on quiet luxury. */
 export function moodFitsDirection(m: ColorMood, directionId?: string): boolean {
+  // A primary hue the direction's never-do list names ("Corporate blue", "Cold blues and greys").
+  const bans = directionId ? directionBans(getDirection(directionId)) : undefined;
+  if (bans && m.accent.c >= 0.06 && bans.hues.some(([lo, hi]) => m.accent.h >= lo && m.accent.h <= hi)) return false;
   const d = directionId ? DIRECTION_COLOUR[directionId] : undefined;
   if (!d) return true;
   if ((d.strategy[m.strategy] ?? 0) <= -4) return false;
@@ -404,13 +434,7 @@ export function brandMood(m: ColorMood, rand: () => number): ColorMood {
   return { ...m, accent: { l: Math.min(0.92, Math.max(0.2, m.accent.l + dl)), c: +(m.accent.c * kc).toFixed(4), h: (m.accent.h + dh + 360) % 360 }, highlightShift: m.highlightShift ? m.highlightShift + Math.round((rand() * 2 - 1) * 10) : 0 };
 }
 
-/** Who the page is for: businesses/teams (B2B) or individual people (consumer). */
-export function audienceType(brief?: Brief): "b2b" | "consumer" | "unknown" {
-  const t = [brief?.audience, brief?.product, brief?.goal].filter(Boolean).join(" ").toLowerCase();
-  if (/\b(?:b2b|teams?|companies|company|enterprises?|businesses|startups?|developers?|engineers?|agencies|hr|finance teams?|ops|procurement|sales teams?|smbs?|founders)\b/.test(t)) return "b2b";
-  if (/\b(?:people|aged|\d{2}\s*[-–]\s*\d{2}|young|students?|women|men|parents|families|kids|couples|gen ?z|millennials|locals|customers|members|fans|shoppers|first[- ]time|beginners|individuals)\b/.test(t)) return "consumer";
-  return "unknown";
-}
+export { audienceType };
 
 const B2B_PATTERN = /\b(?:teams?|enterprise|b2b|company logos?|logo quotes?|offices|sales|procurement|seats|organi[sz]ations|customer logos)\b/i;
 
@@ -447,6 +471,7 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
   const groups = vibeGroups(brief?.vibe);
   const vibeTags = expandVibe(brief?.vibe);
   const aud = audienceType(brief);
+  const facts = brief ? briefFacts(brief, niche?.id) : undefined;
   let order =
     slots ??
     (niche?.sections.typicalOrder?.length
@@ -498,8 +523,7 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
   const statsText = [brief?.product, brief?.goal, brief?.content, brief?.pageType, brief?.stats].filter(Boolean).join(" ");
   // A price is not a track record: "Rs 1,500 a month" asks for a pricing section, not a stats band (money raised,
   // saved or paid out still counts).
-  const prices = /\b(?:raised|donated|saved|disbursed|funded|paid out|turnover|revenue|gmv)\b/i.test(statsText) ? [] : statedPrices(statsText).map((p) => p.toLowerCase());
-  const figures = briefFigures(statsText).filter((f) => !/^(?:[1-9]|1[0-2])\s?(?:days?|hours?|minutes?)$/.test(f) && !prices.some((p) => p.startsWith(f.replace(/[,.\s]+$/, ""))));
+  const figures = trackRecord(statsText);
   const statsDrop: Array<{ slot: string; why: string }> = [];
   if (!slots && !order.includes("stats") && (figures.length >= 2 || figures.some((f) => /%|rs|pkr|\$|£|€|since|founded|establish|est\.|\d{3}|million|billion|bn|crore|lakh|years?|decades?/.test(f)) || STATS_ASK.test(statsText) || !!brief?.stats)) {
     const story = order.indexOf("story"), hero = order.indexOf("hero");
@@ -601,7 +625,8 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
 
   const sections = order
     .map((slot) => {
-      const lib_ = (lib.sections[slot] ?? []).filter((p) => !p.generic && scoped(p));
+      // A pattern whose own rule holds for this brief (company story links for a page sold to individuals) is out.
+      const lib_ = (lib.sections[slot] ?? []).filter((p) => !p.generic && scoped(p) && !(facts && patternExcluded(p.id, facts)));
       const scoreOf = (p: SectionPattern) => {
         const traits = [...p.personality, ...textTraits(p.description)];
         let sc = overlap(p.personality, primary ?? words) * 2 + overlap(p.personality, words) * 0.5 + (p.seenOn?.length ? 0.5 : 0);
@@ -635,17 +660,21 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
 
   const top = primary ?? words;
   const gScore = (personality: string[]) => (personality.includes("generic") ? -99 : overlap(personality, top) * 3 + overlap(personality, words));
-  const grid = pickWeighted(lib.grids.map((g) => ({ item: g, score: gScore(g.personality) })), rand, 3, 1.5);
+  // A one-column grid can't hold a long page of grids (listings, directories, tiers): only short pages get one.
+  const narrow = (g: { id: string; description: string }) => /single[- ]column|one centred column/i.test(`${g.id} ${g.description}`);
+  const grid = pickWeighted(lib.grids.filter((g) => order.length < 7 || !narrow(g)).map((g) => ({ item: g, score: gScore(g.personality) })), rand, 3, 1.5);
   // Sideways page rhythms only when the brief asks for sideways scrolling (as a default it felt hijacked).
   const sideways = !!MOMENTS.find((m) => m.id === "horizontal-rail")?.asks.test([brief?.product, brief?.vibe, brief?.references, brief?.motion, brief?.content].filter(Boolean).join(" "));
   const rhythm = pickWeighted(lib.pageRhythms.filter((r) => sideways || !/\b(?:sideways|horizontal)\b/i.test(`${r.name} ${r.description}`)).map((r) => ({ item: r, score: gScore(r.personality) })), rand, 3, 1.5);
   // Attach the niche's must-have items to the section they belong to (a store's nav must have search + bag).
   const withMust = sections.map((x) => ({
     ...x,
-    mustHave: (niche?.sections.mustHave ?? []).filter((m) => sectionSlot(m) === x.slot || (x.slot === "nav" && /announcement|promo bar|search|bag|cart icon/i.test(m))),
+    mustHave: (niche?.sections.mustHave ?? []).filter((m) => mustHaveSlot(m) === x.slot || (x.slot === "nav" && /announcement|promo bar|search|bag|cart icon/i.test(m))),
   }));
   return { grid, rhythm, sections: withMust, leftOut: offer.leftOut };
 }
+
+/** A direction layout line that sets the page's grid itself. */
 
 export function briefWords(brief: Brief, direction?: Direction, niche?: Niche): string[] {
   const dirLayout = direction ? tokenize([...direction.layout, direction.tagline].join(" ")).filter((w) => w.length > 4) : [];
@@ -692,9 +721,13 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const mood = brandMood(pickMood(words, niche, rand, direction, brief.product), rng(seedFrom(seed, "tint")));
   const hexes = brandHexes(brief);
   const colorSystem = pickColorSystem({ vibe: brief.vibe, directionWords: direction ? direction.keywords : [], words, nicheId: niche?.id, hasBrandColour: hexes.length > 0, rand });
-  const color = inkBorders(applyColorSystem(buildPalette(mood, hexes), colorSystem), direction);
+  const color = inkBorders(applyColorSystem(buildPalette(mood, hexes, { secondaryHue: hexes[1] ? undefined : secondaryHueFor(mood, directionBans(direction).hues, niche?.id) }), colorSystem), direction);
   const primary = [...tokenize(brief.vibe ?? ""), ...(direction ? direction.keywords : [])];
   const layout = pickLayout(words, niche, rand, undefined, primary, brief);
+  // One grid rule per page: a direction that draws its own grid (Swiss labels in columns 1–3, a newspaper's columns,
+  // a bento, a terminal's sidebar) keeps it, instead of a second library grid that disagrees with it.
+  const ownGrid = direction?.layout.find((l) => DIRECTION_GRID.test(l));
+  if (ownGrid) layout.grid = { id: "grid-direction", name: `${direction!.name}'s own grid`, description: `${ownGrid.replace(/\.$/, "")}. The page's one grid rule: every section snaps to it (prose still capped at about 65ch).`, personality: [] };
   // The hero comes from the hero catalog (a full recipe), on its own seed so other layers don't shift it.
   // What the direction forbids (gradients, soft glass) keeps recipes whose look is exactly that out of the running.
   const bans = directionBans(direction);
@@ -742,7 +775,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
     if (skip) (layout.leftOut ??= []).push({ slot: "motion-story", why: skip });
   }
   const motion = pickMotion({
-    vibe: brief.vibe, direction, nicheId: niche?.id, level: motionLevel(brief), rand,
+    vibe: brief.vibe, direction, nicheId: niche?.id, level: motionLevel(brief), rand, facts: briefFacts(brief, niche?.id),
     briefText: [brief.product, brief.audience, brief.goal].filter(Boolean).join(" "),
     askText,
     sections: layout.sections,
@@ -751,7 +784,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   });
   // Only one section sticks to the screen: a features recipe that pins gives way to a pinned scroll moment, or to
   // any moment that runs on the features section itself.
-  if (features?.recipe.pins && (story?.pins || motion?.moments.some((m) => m.moment.pins || m.slot === "features"))) {
+  if (features?.recipe.pins && (story?.pins || motion?.moments.some((m) => m.moment.pins || m.moment.sticks || m.slot === "features"))) {
     features = pickFeatures({ brief, nicheId: niche?.id, directionWords: primary, hero: hero.recipe, still, noPin: true, rand: featRand() });
     const pattern = featuresAsPattern(features.recipe);
     const fa = layout.sections.findIndex((s) => s.slot === "features");
@@ -769,7 +802,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   // The how-it-works section comes from the process catalog when the page has one; it may pin only when nothing
   // else on the page does.
   const procAt = layout.sections.findIndex((s) => s.slot === "process");
-  const procNoPin = !!(features?.recipe.pins || story?.pins || motion?.moments.some((m) => m.moment.pins || m.slot === "process"));
+  const procNoPin = !!(features?.recipe.pins || story?.pins || motion?.moments.some((m) => m.moment.pins || m.moment.sticks || m.slot === "process"));
   const process = procAt >= 0 ? pickProcess({ brief, nicheId: niche?.id, directionWords: primary, still, noPin: procNoPin, features: features?.recipe, rand: rng(seedFrom(seed, "process")) }) : undefined;
   if (process) {
     const pattern = processAsPattern(process.recipe);
@@ -833,7 +866,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   }
   // The page rhythm can't contradict the page it ended up with: no "sections stick and overlap" when a section already
   // pins, no "everything within 2 viewports" on a page of eight or more sections.
-  const pins = !!(features?.recipe.pins || story?.pins || process?.recipe.pins || motion?.moments.some((m) => m.moment.pins));
+  const pins = !!(features?.recipe.pins || story?.pins || process?.recipe.pins || motion?.moments.some((m) => m.moment.pins || m.moment.sticks));
   const rhythmClash = (r?: { id: string }) => !!r && ((pins && r.id === "rhythm-sticky-stack") || (layout.sections.length >= 8 && r.id === "rhythm-compact-utility"));
   if (rhythmClash(layout.rhythm)) {
     const pool = library().layout.pageRhythms.filter((r) => !rhythmClash(r) && !/sticky|horizontal|uniform|compact/i.test(r.id));
@@ -841,7 +874,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
     layout.rhythm = pool[Math.floor(rr() * pool.length)] ?? layout.rhythm;
   }
   const style = styleRequest(brief).picked ?? null;
-  const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
+  const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, patterns: motion?.patterns.map((p) => p.id), colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
   const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
   const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
   // The surface under the sections: the background the brief names, else the asked style's surface, else the texture
@@ -854,7 +887,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
     brief, nicheId: niche?.id, directionWords: primary, level: motionLevel(brief),
     theme: themeChoice(brief, direction?.defaultTheme ?? "light"),
     inkOnly: colorSystem?.accentMode === "ink" || rgbToOklch(hexToRgb(color.scales.primary.source)).c < 0.04,
-    styleId: style?.style.id, motifId: imagery.motifs.primary.id, heroPhoto: heroIsPhoto(hero.recipe), bansGradients: bans.gradients,
+    styleId: style?.style.id, motifId: imagery.motifs.primary.id, heroPhoto: heroIsPhoto(hero.recipe), bansGradients: bans.gradients, directionId: direction?.id,
     heroBusy: (!!motion?.webgl && !surface) || heroMoment, webgl: !!motion?.webgl && !surface, webglSurface: surface,
     slots: layout.sections.map((s) => s.slot), momentSlots: (motion?.moments ?? []).map((m) => m.slot),
     rand: rng(seedFrom(seed, "background")),
@@ -862,6 +895,26 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   // A WebGL surface shader from the motion layer gives way to the living background (one living surface per page).
   if (motion?.webgl && surface && background?.recipe.kind === "living") motion.webgl = undefined;
   return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, work, contact, story, background, nav, layout };
+}
+
+const FOOD_NICHES = new Set(["restaurant", "coffee-cafe"]);
+const hueDist = (a: number, b: number) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
+
+/**
+ * The secondary hue, when the mood's own would break a rule: a hue the direction's never-do list bans (a pop cyan
+ * under "Corporate blue"), or a cold hue on a food brand whose drawn food needs its natural colours (a bun, cheese,
+ * pickles: warm yellow and green, never blue). Undefined keeps the mood's secondary.
+ */
+export function secondaryHueFor(m: ColorMood, bans: Array<[number, number]>, nicheId?: string): number | undefined {
+  if (m.accent.c < 0.03) return undefined;
+  const h = m.accent.h;
+  const def = m.highlightShift ? (h + m.highlightShift + 360) % 360 : (h + 30) % 360;
+  const banned = (x: number) => bans.some(([lo, hi]) => x >= lo && x <= hi);
+  const food = !!nicheId && FOOD_NICHES.has(nicheId);
+  const cold = (x: number) => x >= 180 && x <= 300;
+  if (!banned(def) && !(food && cold(def))) return undefined;
+  const candidates = food ? [92, 135, 60, 25] : [(h - (m.highlightShift || 30) + 360) % 360, (h + 120) % 360, (h + 240) % 360, (h + 60) % 360, (h + 300) % 360];
+  return candidates.find((x) => !banned(x) && !(food && cold(x)) && hueDist(x, h) >= 40) ?? candidates.find((x) => !banned(x));
 }
 
 /**
