@@ -2,7 +2,7 @@
 
 **Brief:** "Parhai Foundation, a nonprofit running 38 girls' schools in rural Sindh since 2011, 6,400 students enrolled, donate monthly or give zakat"
 
-**Command (variant 0, engine main b54f3ec):**
+**Command (variant 0, engine round two, main ceaa9d2):**
 
 ```
 node tastekit-mcp/dist/cli.js decide "Parhai Foundation, a nonprofit running 38 girls' schools in rural Sindh since 2011, 6,400 students enrolled, donate monthly or give zakat"
@@ -60,7 +60,8 @@ Build ONLY from this spec. When something isn't covered, decide in the spirit of
 - Setting: display weight 600, tracking -0.05em, case none · body 16px / 1.45 · labels: Schibsted Grotesk 12px uppercase 0.08em 700
 - Type scale: perfect-fifth (ratio 1.5) — Bold brand, food & beverage, fitness, creative agency
 - Load:
-  `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,600;1,600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">`
+  `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,600;0,700;1,600;1,700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">`
+- **Weights loaded:** Schibsted Grotesk 600/700 · Newsreader 400/500/600 · Martian Mono 400/500. Any other weight named below means the nearest of these (no faux bold).
 
 ### Type system — Giant wordmark, then a hard drop
 Measured from real templates: Gazette, Lumark, Jordon, Sweet Spot, Poster. Its exact CSS is in the Tokens block below — use it as-is.
@@ -69,8 +70,8 @@ Measured from real templates: Gazette, Lumark, Jordon, Sweet Spot, Poster. Its e
 - Scale: Two sizes only for display: the giant hero word(s) and a modest section size. No mid-size slogans anywhere.
 - **Headline copy:** Hero = the brand/product name or a 1-2 word label (may break across 2 lines, optional ® or index number). Section heads = 1-3 words, a plain noun ('Menu', 'Visit').
 - Let the hero word touch or bleed past the container edge.
-- Repeat the giant size once more only as a footer wordmark.
 - Body copy stays small and calm next to it.
+- **Size owners:** hero h1 → the Hero block's size (clamp(3rem, 7vw, 6.5rem)); footer → `quiet-email-headline` sizes its own brand block (no giant footer repeat); every other heading → this system.
 
 ### Section labels — No label — plain noun heading
 drop eyebrows entirely; the section heading is one plain noun ('Menu', 'Latest'). (Instead of letter-spaced tiny-caps eyebrows.)
@@ -84,7 +85,6 @@ Typography rules:
 - Never ship a page whose ONLY families are from the overused list. At least the display face must have overuse 'low' (or 'medium' with a configured variable axis).
 - Use at most 2 families plus 1 optional mono/label accent. A single superfamily (e.g. IBM Plex, Red Hat, Mona/Hubot, Bespoke, EB Garamond) counts as one.
 - Contrast must be on at least two axes between display and body: classification (serif vs sans), width (condensed/extended vs normal), weight (≥300 units apart) or case. Two similar geometric sans faces together is a failure.
-- Type-scale ratio follows personality: calm/editorial/luxury 1.25–1.333; product/SaaS UI 1.2; bold/poster/agency 1.5–1.618 or a 'jump' scale where H1 is ≥4× body. Do not use equal-step scales where H1 is barely bigger than H2.
 - Display sizes use fluid clamp() and come from the spec's Type system (measured from real templates): either one giant moment (12–18vw wordmark) with modest headings everywhere else, or a strict small modular scale. Never every heading at big-slogan size.
 - Tracking scales inversely with size: body 0; 32–64px −0.01 to −0.02em; 64px+ −0.02 to −0.04em (grotesks), −0.01em max for high-contrast serifs (hairlines crowd).
 - Direction's type attitude (applied to THESE fonts): Headlines in the display font 900, very tight (-0.045em), huge.
@@ -229,6 +229,7 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphas
 ```
 
 ### Shades
+- **Text on a filled shade** (bands, chips, buttons; body text needs 4.5:1): primary 50–500 → --text (≥4.9:1); 600–950 → white (≥4.8:1). Secondary 50–500 → --text (≥5.2:1); 600–950 → white (≥4.5:1).
 - Two brand colours, each with 11 shades: --primary = #DE1D46 (sits on primary-600); --secondary = #B75E2A (sits on secondary-600). Greys come from `--neutral-*`.
 - Use shades by step: `--primary-500`, `--primary-100` for a tinted panel, `--neutral-200` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.
 - To re-theme, change only `--primary` / `--secondary`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.
@@ -254,6 +255,7 @@ Accent share of the page: **5-10%** (measured on Homvix, Techio, Dwellis, Hairfl
 - Black/white section inversion as the main rhythm device.
 - The accent colour appears in max 3 places on the whole page.
 - Big numbered statements instead of feature cards.
+- **Accent budget (3 places) beats the recipes:** recipes below that each ask for the accent (a nav button, units, rings, arrows, underlines) share these 3. Spend them on the main action first, then the one or two things the page is about; everything else uses ink or a primary shade.
 
 ## Nav — Logo left, links right, one button (`ruled-classic`, One bar, done right)
 Why: made for this kind of business. The classic bar with the slop taken out: the wordmark left, four or five links and one solid button right, a hairline under it, the current page underlined, and the button still there on phones next to the word Menu.
@@ -304,23 +306,23 @@ Other heroes that fit (switch with `hero: "<id>"`): **Faces over the proof band*
 
 ## Page composition (landing page, Nonprofit / charity / NGO / foundation / cause)
 - Grid: **7/5 asymmetry** — Two blocks always 7+5 cols, swapped each section; never 6/6.
-- Rhythm: **Sticky stack** — Sections stick and overlap like cards.
+- Rhythm: **Sticky stack** — Sections stick and overlap like cards. Stick only sections that fit one screen and hold nothing focusable: here **stats**, **story**, **proof**, **cta**; every other section scrolls normally (forms, grids, lists and accordions never stick, or their bottoms hide). Desktop (≥1024px) only, none under reduced motion.
 
 1. **nav — Logo left, links right, one button (One bar, done right)** (`ruled-classic`)
    Built from the **Nav** block (above the hero).
 2. **hero — Claim with a ruled number row (Claim with a proof shelf)** (`claim-big-numbers-rule`)
    Headline left-aligned at the top; under a long hairline, three or four huge numbers with superscript units and two-line labels do the convincing. Full recipe in the **Hero** block below.
-3. **testimonials — Avatar orbit (Notes and orbits)** (`avatar-orbit`)
+3. **testimonials — Case story panel (Results first)** (`case-story-panel`)
    Built from the **Testimonials** block below.
 4. **pricing — What each amount does (Passes, tickets and amounts)** (`donation-amounts`)
    Built from the **Pricing** block below.
    **Must include for this niche:** donate button always visible (header); preset donation amounts with monthly toggle
-5. **stats — Where every rupee goes (Charts as proof)** (`where-it-goes`)
+5. **stats — A map of where (Numbers on pictures)** (`map-counts`)
    Built from the **Stats** block below.
    **Must include for this niche:** impact numbers (with unit and year)
 6. **story — Quote broken into stacked short lines** (`story-stacked-quote-lines`)
    Founder quote broken into 5-7 short lines at 6vw, left aligned in cols 2-9, attribution 14px mono; no card, no avatar. 375px: 9vw, full width.
-   **Must include for this niche:** mission statement in one sentence
+   **Must include for this niche:** mission statement in one sentence; stories with named people
    ```
    "Short line
    another short line
@@ -334,12 +336,11 @@ Other heroes that fit (switch with `hero: "<id>"`): **Faces over the proof band*
    [logo][logo][logo][logo][logo]
    + text list duplicate
    ```
-8. **features — Proof bars (Numbers carry it)** (`proof-bars`)
+8. **features — Colour blocks (Bento of real things)** (`bento-colour-blocks`)
    Built from the **Features** block below.
    **Must include for this niche:** ways to get involved (volunteer, fundraise, partner)
 9. **team — Team grouped by role (Credentials first)** (`care-team-by-role`)
    Built from the **Team** block below.
-   **Must include for this niche:** stories with named people
 10. **cta — Same single button repeated** (`cta-repeated-single-button`)
    One high-contrast button repeated at 3-4 points in the page, same label every time, never a secondary. 375px: full width.
    **Must include for this niche:** newsletter signup
@@ -352,23 +353,23 @@ Other heroes that fit (switch with `hero: "<id>"`): **Faces over the proof band*
 Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one). Leave out sections the brand has no real content for.
 **Anti-template:** Do NOT default to a grid of 3 or 6 identical icon+title+text feature cards. Show features as product moments.
 
-## Stats — Where every rupee goes (`where-it-goes`, Charts as proof)
-Why: made for this kind of business; people want to know where the money goes. One full-width stacked bar (or a ring) shows how a whole is split, each part labelled directly with its share and what it pays for, and the total written above it.
-- **Each figure:** Segment share at 32–40px under its part of the bar; the label in 15px; the amount in mono 13px. **Honest:** Segments add up to 100% of a named total; name the auditor and the year; don't hide fundraising costs in 'other'. Unit and period on every figure; no '10K+' habit. **Needs:** the real figures, each with unit, period and source; an audited split of the whole; none to give, drop the section.
-- **Phone (chart-first):** 1) head 2) the bar (kept 100% wide, 40px tall) 3) the parts as rows: swatch, label, share 4) auditor line. Small segments get unreadable labels; the list carries them on phones.
-Full recipe: `get_stats_catalog({ id: "where-it-goes" })`. Others: `one-giant-figure`, `map-counts`.
+## Stats — A map of where (`map-counts`, Numbers on pictures)
+Why: made for this kind of business; matches the feel (confident, established, technical). A dot map of the country or city with a pin for each place and its count, the total set large beside the map, and the places as a list for anyone who'd rather read.
+- **Each figure:** Pin: a 10px dot with a ring; city name 14px and count in mono beside it; the total at 72–96px. **Honest:** Only open places; 'coming soon' places are drawn hollow and labelled so. Unit and period on every figure; no '10K+' habit. **Needs:** the real figures, each with unit, period and source; every place with its count; none to give, drop the section.
+- **Phone (stack):** 1) total 2) the map at 4:3 3) the places as rows: city, count, link. Pins on a 335px map are 6px apart; never rely on tapping pins.
+Full recipe: `get_stats_catalog({ id: "map-counts" })`. Others: `one-giant-figure`, `head-beside-grid`.
 
-## Features — Proof bars (`proof-bars`, Numbers carry it)
-Why: made for this kind of business; matches the feel (trustworthy, calm, precise). Three horizontal bars of different lengths, each holding a claim on the left and a big percentage on the right, with a caps headline and a link to the full report under them.
-- **Each feature:** One bar: claim in 2 lines at 14px on the left, the number at 56–64px on the right, inside the bar. **Holds** 3–4. 
-- **Phone (stack):** 1) headline 2) the bars 3) paragraph 4) report link. All: nothing pins or depends on hover; the head and first feature on the first screen; 6+ items swipe (84% cards, scroll-snap, a count) or show 4 + 'Show all'; 48px tab/accordion rows with the visual under the open one; crop UI to the proof, 12px+ inside; numbers fit 320px; photos get a phone crop; bento spans reset to full width.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "proof-bars" })`. Others: `bento-colour-blocks`, `service-index-rows`.
+## Features — Colour blocks (`bento-colour-blocks`, Bento of real things)
+Why: made for this kind of business; matches the feel (playful, friendly, warm). Five or six tiles in different soft colours, each with a bold title, one line and a drawing or cut-out that breaks the tile's edge, set inside one rounded panel.
+- **Each feature:** Bold title (2 lines max) top-left, one line under it, the drawing bottom-right; one tile may hold a small real UI chip instead of a drawing. **Holds** 4–6. **Assets:** Drawings in one style (inline SVG or commissioned), never mixed stock clip-art.
+- **Phone (stack):** 1) head 2) the tiles in their reading order, tall ones first. All: nothing pins or depends on hover; the head and first feature on the first screen; 6+ items swipe (84% cards, scroll-snap, a count) or show 4 + 'Show all'; 48px tab/accordion rows with the visual under the open one; crop UI to the proof, 12px+ inside; numbers fit 320px; photos get a phone crop; bento spans reset to full width.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "bento-colour-blocks" })`. Others: `service-index-rows`, `big-numeral-tiles`.
 
-## Testimonials — Avatar orbit (`avatar-orbit`, Notes and orbits)
-Why: made for this kind of business; matches the feel (modern, lively, community). The brand's mark in the centre with customers' faces orbiting it on two or three thin rings; hovering or focusing a face shows its quote in a card beside the orbit, and one quote shows by default.
-- **Each testimonial:** Card: a 2–3 line quote at 18px, name, role and company; the matching avatar gets a ring. **Holds** 5–12, short quotes. **Needs:** real portraits (or initials, never stock faces); real quotes with names.
-- **Phone (one-at-a-time):** 1) head 2) the orbit, 280px, static 3) the avatars repeated as a swipe row of tabs under it 4) the quote card. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "avatar-orbit" })`. Others: `case-story-panel`, `photo-strip-quote`.
+## Testimonials — Case story panel (`case-story-panel`, Results first)
+Why: made for this kind of business; matches the feel (confident, precise, trustworthy); your customers can point to a measured result. One wide panel tells a single customer's story: their photo on one side, and on the other the logo, the result as the headline, three facts, a quote and a link to the full story; logos above it switch to the next customer.
+- **Each testimonial:** Logo (24px tall), the result written as a headline at 32–40px ('Daftar cut month-end from 9 days to 2'), three facts in a row (industry, team size, time with us), a 2–3 line quote with the name, then 'Read the story →'. **Holds** 1–4, medium quotes. **Needs:** measured results the customer approved; photos of the customer where it happened; the customers' logos, with permission; real quotes with names.
+- **Phone (one-at-a-time):** 1) head 2) the logo tabs as a swipe row 3) the photo, 16:10 4) the headline result 5) the 3 facts, stacked 6) the quote and name 7) the link. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "case-story-panel" })`. Others: `photo-strip-quote`, `framed-letter`.
 
 ## Team — Team grouped by role (`care-team-by-role`, Credentials first)
 Why: made for this kind of business; the credentials are the reason to trust them. Staff grouped as the visitor meets them (Dentists, Hygienists, Front desk), each group a labelled row of small faces with name and one credential line.
@@ -389,6 +390,7 @@ Why: matches the feel (minimal, confident, editorial). The footer is one huge li
 - **Colour:** Text colour on the page colour; the underline in the accent.
 - **Phone (one-column):** 1) label 2) the email, broken at the @ onto two lines 3) availability 4) socials as 44px rows 5) copyright row. The whole email is one mailto: link; on phones it breaks after the @ (a <wbr> or two spans) so it never overflows. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
 Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "quiet-email-headline" })`. Others: `name-cropped-baseline`, `statement-glow-panel`.
+- **For this brief:** No email in the brief: use the client's real address (ask for it); never invent one. Social links only for accounts the client names (none in the brief): leave them out or ask.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -434,15 +436,14 @@ Motion never-do (habits that read as AI-generated):
 - Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
-## Imagery — 2 images (budget 4–9)
+## Imagery — 1 image (budget 4–9)
 Measured on real homepages — care: real, named people; outcomes, steps and the CTA stay image-free; trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
 | pricing | 1 | Dignified portraits of named people at eye level, looking at camera, in their own context (not pity framing) | `nonprofit dignified portraits named people` | 4:3, one per package, same light |
-| story | 1 | Dignified portraits of named people at eye level, looking at camera, in their own context (not pity framing) | `nonprofit dignified portraits named people` | 3:2 |
 
-No photos in: hero, testimonials, stats, proof, features, team, cta. Carry those with type, colour and the graphic language below.
+No photos in: hero, testimonials, stats, story, proof, features, team, cta. Carry those with type, colour and the graphic language below.
 
 ### Treatment — Black & white, colour on hover · Frame — Hard rectangle
 Photos are grayscale at rest and regain colour on hover/focus. Lets type and the single accent lead; suits portraits, architecture, studios. Square corners, edge to edge where possible. Editorial, architectural, swiss.
@@ -494,10 +495,10 @@ Flat cards with a 2px dark outline (no shadow, small radius) and small coloured 
 document.querySelectorAll('.ph > img').forEach((img) => img.addEventListener('error', () => { img.parentElement.classList.add('is-empty'); img.remove(); }, { once: true }));
 ```
 
-## Background — Tonal wash (`tonal-wash`, Quiet gradients)
+## Background — Paper grain (`paper-grain`, Paper & print)
 Whole page (under every section); static. Why: real sites in this niche use this surface.
-- **Text:** --text, no scrim, 4.5:1. **Phone:** the light pool gets wider and shorter so it still sits over the headline on a tall.
-Code: `get_background_catalog({ id: "tonal-wash" })`. Or: `paper-grain`, `contour-lines`.
+- **Text:** --text, no scrim, 4.5:1. **Phone:** the same grain at 7%.
+Code: `get_background_catalog({ id: "paper-grain" })`. Or: `contour-lines`, `sky-time`.
 
 Direction notes on imagery:
 - High-contrast black and white photos, or none.

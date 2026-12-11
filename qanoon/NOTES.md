@@ -1,10 +1,65 @@
 # qanoon: build notes and engine feedback
 
 Brief: "Qanoon & Co, a law firm in Islamabad for family, property and corporate law, four partners, free first consultation, book a call"
-Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, engine built from main b54f3ec). Full answer: `tastekit-spec.md`.
-Rebuilt on the new engine from the first build. The section stack is the same as before except the footer. The new spec changed the palette, the footer, one motion pattern, and the cautions for having no phone number and for lawyer advertising. Everything else was kept and re-checked.
+Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, engine round two, main ceaa9d2). Full answer: `tastekit-spec.md`.
+Round two was a targeted refresh, not a rebuild: only what the new answer changed was touched. Direction, fonts, palette, section order and every other recipe are the same as the round-one build below.
 
-## Old vs new engine
+## Round two changes
+
+| What changed in the spec | What changed on the site |
+|---|---|
+| Motion: `film-grain-static` dropped (4 patterns → 3) | Grain overlay `<div>` and its CSS removed. Deviation 3 of round one (grain at .05) is gone with it. |
+| Footer `visit-quote-band` → `quiet-email-headline` ("The email is the headline"), with "No email in the brief: use the client's real address; never invent one. Social links only for accounts the client names" | Photo band, quote, dark four-column footer and the quote fade-in JS removed. New light footer on the page colour: label "10 Write to a partner" in the label columns, an availability line pointing to the free call, then the address as one mailto: link in Host Grotesk at `clamp(2.6rem, 8vw, 9.5rem)` (the largest text on the page, 115px at 1440, above the 7vw chapter heads), with an underline that draws left to right in 300ms on hover/focus (static under reduced motion). The address is `hello@qanoon.example`, a reserved `.example` domain that can't receive mail, with a visible "Placeholder address" tag under it and a [REPLACE] comment. On phones it breaks after the @ into two lines that fill the width (checked at 320). No social links (none given). Disclaimer kept; one mono row: map link, copyright, credit, Privacy. |
+| Imagery 3 → 7 (budget 1–7): case-study 3 ("one photo per case"), story 4 ("a small grid of photos of the work itself per chapter") | Cases already had one photo per case (3). 06 Notes went from one wide photo to a 4-photo grid (one 2×2 tile, two small, one wide; 2 columns on phones). 3 new verified photos (below). The footer band photo is gone, so the total is exactly 7. |
+| Size owners: "hero h1 → the Hero block's size (clamp(2.8rem, 6vw, 5.5rem))" | Hero h1 moved from `clamp(2.8rem, 5vw, 4.9rem)` to the hero's own `clamp(2.8rem, 6vw, 5.5rem)`, line-height 1.0. |
+| Grid: "12-col, text cols 3-10" → "Swiss Editorial's own grid: labels cols 1-3, content from col 4" | Nothing to change: the page already followed the direction's grid. Round-one deviation 1 is resolved by the engine. |
+| Emphasis: "Small image between words" → "Second line in muted ink" | Nothing to change: the hero's second line was already muted. Round-one deviation ("small image emphasis not used") resolved. |
+| "This brief adds": tel: link + Book button → "Book a call button (a tel: link joins it once the client gives a number)" | Nothing to change: the page already had no phone. |
+| Weights loaded line; text-on-shade rule; type-scale line removed | Checked: page loads Host Grotesk 400, Sentient 400/500, Geist Mono 400/500; buttons are ink with light text, the only filled primary shades (100 on the placeholder tag, 6% wash in the steps table) carry --text/primary-900. No change. |
+| Others lists (hero/features/testimonials alternates) | Not used. |
+
+## Deviations (and why), after round two
+1. **Footer label sits in the label columns, the email spans all 12.** The recipe wants the email at 8–11vw and the page's grid starts content at column 4; at 9 columns the email could not be the largest text on the page. The email bleeds from column 1 on purpose; the label "10 Write to a partner" keeps the chapter numbering.
+2. **Footer underline in the page's highlight (--primary #256056), not `--accent`.** This palette's accent is the ink, the same colour as the email, so an ink underline would not read as a separate line.
+3. **No full-width 48px button in the footer on phones** ("All footers: closing line + one full-width 48px button"). For this footer the email link is the action; the phone already has the fixed "Book" dock, and the availability line links to the booking form.
+4. **Phone hero h1 stays `clamp(2.6rem, 9vw, 3.4rem)` (41.6px at 375), not the phone plan's `clamp(2.6rem, 12vw, 3.4rem)`.** The headline is already 4 lines at 41.6px; 12vw would make it 5–6, further from "at most 3 lines".
+5. **Images: exactly 7** (3 cases + 4 notes), every one `t-mono`, hard-edged, lazy, with `data-replace`. The case photos still appear twice (sticky desktop column + inline on phones), as in round one.
+6. **Carried over from round one, still true:** the hero flow line runs under the headline, not through it; the hero h1 is weight 400 (the direction's rule) not the recipe's 500; steps read "Step 1…"; the CTA is repeated and there is a phone dock because the header hides; P/S/R set as rows; "Read story" links go to the booking section.
+
+## Remaining engine issues (round two)
+- **`quiet-email-headline` is picked for a brief with no email.** Same class of bug as round one's `visit-quote-band` (built around a phone the brief doesn't have): the engine knows (it prints "No email in the brief… never invent one") but still picks a footer whose whole idea is the email. With neither phone nor email, a footer built around the booking action (or `quiet-next-page`) would be honest without placeholders.
+- **The universal phone footer rule ("closing line + one full-width 48px button") contradicts `quiet-email-headline`**, whose one action is the email link itself.
+- **Imagery note still says "software: mostly product UI, at most 3 real photos (usually one customer story)"** for a law firm. The niche text in the imagery plan is the SaaS one.
+- **Imagery went from "trimmed because the brand reads quiet" to 7 photos**, the most on the page in either round, because the story recipe now asks for a 4-photo grid. For a serious, quiet law brief, 4 photos of "the work itself" mostly means stock desks and bookshelves until the firm sends its own; a photo-free chapter end would suit the brief better.
+- **Phone hero rule "at most 3 lines" at 12vw** can't hold for a two-clause headline; the engine has no check that the h1 copy fits its own phone size.
+- **The niche "must include" still says "named lawyers/advisors with credentials and photos"** (now attached to the team section); the team recipe itself says initials when there are no photos. Unchanged from round one.
+- Fixed by the engine since round one: the two grid rules now agree; the "small image between words" emphasis is gone; `film-grain-static` is no longer picked for a law firm; the case-study photo count now matches `sticky-media-swap`; the FAQ question is no longer flagged by the audit.
+
+## Audit (round two)
+`node tastekit-mcp/dist/cli.js audit qanoon/index.html --fonts "Host Grotesk,Sentient,Geist Mono" --direction swiss-editorial`: no findings (0 errors, 0 warnings, 0 notes).
+
+QA with Playwright: no sideways scroll at 320, 375 and 1440 (scrollWidth = clientWidth); no console or page errors; every tap target at 375 is at least 44px tall; drawer (Enter opens, focus inside, Esc closes, focus back), partner profile sheet, FAQ aria-expanded, archive chips and search, and booking ("Pick a time first", invalid field focus, confirmation) all still work; reduced motion: no `motion-ok` class, footer underline has no transition. Footer checked at 320, 375, 768 and 1440 by element screenshots (full-page shots over 16,384px come out blank in Chromium).
+
+## Photos (Unsplash, hot-linked, each checked HTTP 200 and by eye)
+| Where | ID | Shows |
+|---|---|---|
+| 04 Cases, case 1 (inheritance) | `photo-1450101499163-c8848c66ca85` | Hand signing a document with a pen |
+| 04 Cases, case 2 (property) | `photo-1517048676732-d65bc937f952` | People at a wooden meeting table, hands and notes |
+| 04 Cases, case 3 (corporate) | `photo-1497215728101-856f4ea42174` | Bright office with plants and a laptop on a long table |
+| 06 Notes, large tile (new) | `photo-1423592707957-3b212afa6733` | Bound books stacked on a desk, an open notebook and a pen |
+| 06 Notes, small tile (new) | `photo-1554224155-6726b3ff858f` | Hands sorting printed forms, a phone calculator and a pen (the forms are unreadable at this size and in mono) |
+| 06 Notes, small tile (new) | `photo-1507842217343-583bb7270b66` | Floor-to-ceiling shelves of old bound volumes |
+| 06 Notes, wide tile | `photo-1462826303086-329426d1aef5` | Empty conference room with a long table and a glass wall |
+
+Removed in round two: the footer band photo `photo-1441974231531-c6227db76b6e` (forest path). Rejected while picking: gavels and Lady Justice statues (gavels aren't used in Pakistani courts and both read as stock), a columned courthouse and a domed government building (would misrepresent a place). Every image figure has `data-replace`; all are below the fold and lazy-loaded.
+
+---
+
+# Round one notes (kept for history)
+
+Superseded in round two: everything below about the `visit-quote-band` footer (photo band, quote, dark columns, booking button as the big contact item), `film-grain-static`, the hero h1 size and the single Notes photo. The cautions (no phone, advertising rules, placeholder enrolments) still apply as written.
+
+## Round one: old vs new engine (b54f3ec)
 
 | | Old engine | New engine (b54f3ec) |
 |---|---|---|
@@ -55,56 +110,6 @@ Unchanged picks:
   - The footer keeps "General information, not legal advice. Past results do not guarantee future outcomes." and adds a line saying advocates' advertising is governed by the Bar Councils' canons of professional conduct.
 - **Placeholders:** enrolment numbers stay 0000 (Bar Council, IHC Bar, Supreme Court and FBR NTN), are not links, and have a line above them saying so. Partners are shown as initials. The office address is "Office 0, Block 0, F-7 Markaz" with [REPLACE].
 
-## Deviations (and why)
-1. **Grid: labels in columns 1 to 3, content from column 4.** The new page composition says "12-col, text cols 3-10; copy in cols 3-8". The direction's layout rules say "section labels in columns 1-3, content starts at column 4". These two rules conflict. I kept the direction's rule, which the first build was tuned to; the prose is still capped at about 34em, so it reads like cols 4 to 9.
-2. **The footer contact slot is the booking button, not "phone and email in large type".** The brief has neither, and the engine's own caution says never to invent them.
-3. **Film grain at opacity .05, not the measured .12.** The recipe's own "Don't use for" says to avoid it over small text, and this page is mostly 15 to 17px serif text in a law niche. Opacity is the recipe's named knob. Engine feedback: the engine picked a pattern whose own rule warns against this niche ("clinical/tech/fintech"-adjacent, a lot of small text).
-4. **Footer "Follow us" became "On this page".** The brief gives no social accounts, and inventing handles would mislead. The bottom row has Privacy (linked to the booking form's privacy note) but no Terms, because there is no terms page.
-5. **Images: 5, not 3.**
-   - The cases need one photo per case for `sticky-media-swap` (3).
-   - Notes has 1.
-   - The footer recipe requires a photo band that the imagery plan doesn't budget for (1).
-   - That is 5 in total, which is still inside the 1 to 5 budget. All are black and white (`t-mono`), with hard rectangles.
-6. **Carried over from the first build, still true on the new engine:**
-   - The hero flow line runs under the headline, not through it.
-   - The hero h1 is weight 400, not the recipe's 500, as the direction rule says.
-   - The step labels read "Step 1…".
-   - Because the header hides on scroll, the CTA is repeated and there is a phone dock.
-   - The findings are unequal and the P/S/R lines are set as rows.
-   - "Small image between words" emphasis is not used; it would read as playful for a law firm.
-   - The "Read story" links go to the booking section.
-
 ## Bugs fixed in this rebuild
 - **The tonal wash repeated every viewport height.** It was painted directly on `<body>`, and the propagated canvas background tiled, which left a visible seam about 900px down. It now sits on a fixed `body::before` layer, as the recipe's `.bg--page > .bg-art { position: fixed }` implies. Engine feedback: the recipe's sample (`<section class="bg bg-tonal-wash">`) shows only section use. Add the page-level form to the code block.
 
-## Remaining engine issues
-- **Two grid rules on one page.** The page-composition grid ("text cols 3-10") and the direction layout ("labels 1-3, content from col 4") disagree.
-- **`film-grain-static` is picked for a law firm** although its own "Don't use for" warns against small text.
-- **`visit-quote-band` assumes a phone, an email and social accounts.** Its main feature is "phone and email at 22–24px as the biggest text in the footer". The engine knows there is no phone (it prints the caution) but still picks a footer built around one. Its photo band is also missing from the imagery plan, which says "No photos in … cta, contact-booking" and budgets only case and story photos.
-- **The imagery count (2 case photos) doesn't match the `sticky-media-swap` pick**, which needs one photo per case.
-- **Emphasis "small image between words"** is still offered to a serious, calm law brief.
-- **The niche "must include" still says "named lawyers/advisors with credentials and photos"** and attaches it to the archive table. The team recipe itself says initials when there are no photos.
-- **Audit note:** an FAQ question ("Is the first consultation really free?") is flagged as a rhetorical question headline. It is a real FAQ entry with the answer directly under it.
-
-## Audit
-`node tastekit-mcp/dist/cli.js audit qanoon/index.html --fonts "Host Grotesk,Sentient,Geist Mono" --direction swiss-editorial` gives 0 errors, 0 warnings and 1 note (the FAQ question above).
-
-QA, with Playwright:
-- No horizontal scroll at 375 or 1440, and no JS errors.
-- Drawer: it opens, focus moves inside, Esc closes it and focus returns to Menu.
-- The profile sheet opens on the right partner.
-- Booking with no time selected says "Pick a time first".
-- Reduced motion: no motion-ok class and the quote is fully visible.
-- The footer was checked by its own element screenshot, because full-page shots over 16,384px come out blank in Chromium.
-- Checks from the first build (archive chips and search, accordion aria-expanded, 44px targets) were kept intact; the markup and JS for those sections are unchanged.
-
-## Photos (Unsplash, hot-linked, each checked HTTP 200 and by eye)
-| Where | ID | Shows |
-|---|---|---|
-| 04 Cases, case 1 (inheritance) | `photo-1450101499163-c8848c66ca85` | Hand signing a document with a pen |
-| 04 Cases, case 2 (property) | `photo-1517048676732-d65bc937f952` | People at a wooden meeting table, hands and notes |
-| 04 Cases, case 3 (corporate) | `photo-1497215728101-856f4ea42174` | Bright office with plants and a laptop on a long table |
-| 06 Notes | `photo-1462826303086-329426d1aef5` | Empty conference room with a long table and a glass wall |
-| Footer quote band (new) | `photo-1441974231531-c6227db76b6e` | Tall trees in a forest, a path in soft light (stands in for the Margalla Hills) |
-
-Every image figure has `data-replace`. The case photos appear twice: once in the sticky desktop column and once inline for phones. The footer band image is decorative (`alt=""`), with the quote as the content. All images are below the fold and lazy-loaded.
