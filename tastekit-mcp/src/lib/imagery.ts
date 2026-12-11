@@ -37,7 +37,8 @@ export interface ImageryDNA {
  */
 export const BUDGETS: Record<string, { min: number; max: number; niches: string[]; note: string }> = {
   shop: { min: 6, max: 12, niches: ["coffee-cafe", "fashion-ecommerce", "beauty-skincare", "furniture-home", "kids-toys", "jewelry", "automotive"], note: "shops: hero, 3–6 category tiles, one product grid, one story image" },
-  software: { min: 1, max: 6, niches: ["saas", "developer-tool", "ai-product", "fintech", "law-consulting"], note: "software: mostly product UI, at most 3 real photos (usually one customer story)" },
+  software: { min: 1, max: 6, niches: ["saas", "developer-tool", "ai-product", "fintech"], note: "software: mostly product UI, at most 3 real photos (usually one customer story)" },
+  professional: { min: 1, max: 6, niches: ["law-consulting"], note: "law and advisory firms: mostly type, at most 3 real photos (the people, the office, the city)" },
   hospitality: { min: 8, max: 15, niches: ["hotel-travel", "restaurant", "real-estate", "event-conference"], note: "hotels and restaurants: hero photo/video, places, 2–3 experiences" },
   portfolio: { min: 0, max: 3, niches: ["architecture-studio", "creative-agency", "photographer-portfolio", "music-artist", "designer-portfolio"], note: "portfolios: the work itself is the imagery (index tiles); no decorative or stock photos" },
   care: { min: 4, max: 12, niches: ["health-clinic", "fitness-gym", "nonprofit", "wedding", "edtech"], note: "care: real, named people; outcomes, steps and the CTA stay image-free" },
@@ -45,14 +46,16 @@ export const BUDGETS: Record<string, { min: number; max: number; niches: string[
 /** Index tiles: one image per real item (product, project). Not counted in the editorial budget. */
 const TILE_SLOTS = new Set(["product-grid", "work-index"]);
 
-const QUIET = ["minimal", "calm", "quiet", "editorial", "serious", "precise", "swiss", "monochrome"];
+export const QUIET = ["minimal", "calm", "quiet", "editorial", "serious", "precise", "swiss", "monochrome"];
 
-export function budgetFor(nicheId: string | undefined, vibe: string[]): ImageryDNA["budget"] {
+export function budgetFor(nicheId: string | undefined, vibe: string[], briefVibe?: string[]): ImageryDNA["budget"] {
   const group = Object.entries(BUDGETS).find(([, g]) => nicheId && g.niches.includes(nicheId));
   const b = group ? { ...group[1] } : { min: 3, max: 8, note: "" };
   const quiet = vibe.some((v) => QUIET.includes(v));
   if (quiet) b.max = Math.max(b.min, Math.round(b.max * 0.75));
-  return { min: b.min, max: b.max, why: `Measured on real homepages — ${group ? group[1].note : "3–8 editorial images"}${quiet ? "; trimmed because the brand reads quiet" : ""}. Strong pages leave 30–50% of sections with no photo` };
+  // Say where the quiet comes from: a bold brief on a calm direction is trimmed for the direction, not its feel.
+  const whose = !briefVibe?.length || briefVibe.some((v) => QUIET.includes(v)) ? "the brand reads quiet" : "the direction's look is quiet";
+  return { min: b.min, max: b.max, why: `Measured on real homepages — ${group ? group[1].note : "3–8 editorial images"}${quiet ? `; trimmed because ${whose}` : ""}. Strong pages leave 30–50% of sections with no photo` };
 }
 
 const HERO_NONE = /\b(?:no image|type[- ]only|oversized[- ]type|terminal|dashboard|ui card|product ui|mockup|canvas|marquee|manifesto|statement|waitlist|heading plus a single)\b/i;
@@ -89,6 +92,10 @@ function slotCount(slot: string, p: SectionPattern | undefined, nicheId?: string
     default: return 0;
   }
 }
+
+/** Software sells a screen: its render hero shows the product's own UI, drawn, never a studio photo. */
+export const UI_NICHES = new Set(["saas", "developer-tool", "ai-product", "fintech"]);
+export const UI_HERO_SHOT = "the product's own object, drawn: its real UI on an SVG or CSS 3D shape in the palette, or a device frame with real screens (not a studio photo)";
 
 /** Which slots lose images first when the page is over budget. */
 const PRIORITY = ["hero", "product-grid", "gallery", "work-index", "product-detail", "case-study", "story", "menu-list", "features", "team", "process", "contact-booking"];
@@ -212,7 +219,9 @@ export function planShots(opts: {
     // No decorative photos on portfolios; a recipe carried by photos is fed the studio's own work instead.
     if (portfolio && !isTile(slot) && slot !== "hero" && !moment && !carried(pattern)) count = 0;
     if (!count) { noImage.push(slot); continue; }
-    const subject = portfolio && carried(pattern) && slot !== "hero" && !isTile(slot) ? "the studio's own project photos (real work, never stock)" : pattern.shot ?? needsOf(slot, pattern)?.shot ?? subjectFor(slot, opts.niche);
+    const subject = portfolio && carried(pattern) && slot !== "hero" && !isTile(slot) ? "the studio's own project photos (real work, never stock)"
+      : slot === "hero" && UI_NICHES.has(opts.niche?.id ?? "") && /product renders? or studio shots?/.test(pattern.shot ?? "") ? UI_HERO_SHOT
+      : pattern.shot ?? needsOf(slot, pattern)?.shot ?? subjectFor(slot, opts.niche);
     shots.push({ slot, count, subject, query: queryOf(subject, nicheWord), aspect: moment === "pinned-image-sequence" ? "3:2, shown full-screen (pick photos with a clear subject away from the bottom-left caption area)" : ASPECT[slot] ?? "3:2" });
   }
   // Over budget: trim the lowest-priority sections first (down to 0, then they join noImage).
@@ -279,7 +288,7 @@ export function pickImagery(opts: {
   rand: () => number;
 }): ImageryDNA {
   const vibe = new Set([...expandVibe(opts.vibe), ...opts.words].map((w) => w.toLowerCase()));
-  const { shots, noImage, budget } = planShots({ sections: opts.sections, niche: opts.niche, budget: budgetFor(opts.niche?.id, [...vibe]), moments: opts.moments, patterns: opts.patterns });
+  const { shots, noImage, budget } = planShots({ sections: opts.sections, niche: opts.niche, budget: budgetFor(opts.niche?.id, [...vibe], expandVibe(opts.vibe).map((w) => w.toLowerCase())), moments: opts.moments, patterns: opts.patterns });
   const nicheId = opts.niche?.id ?? "";
 
   const treatment = pickWeighted(
@@ -334,13 +343,17 @@ export const SOURCING = [
   "Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.",
 ];
 
-/** A shot that only this business's own photos can show (its premises, its work, its people, its area). */
-export const OWN_PLACE_SHOT = /\b(?:the place|interiors?|exteriors?|the work|of the area|where it happened|the venue|the studio|the kitchen|the clinic|the team|named people|its surroundings)\b/i;
+/** A shot that only this business's own photos can show (its premises, its work, its people, its area, its stock). */
+export const OWN_PLACE_SHOT = /\b(?:the place|interiors?|exteriors?|the work|of the area|where it happened|the venue|the studio|the kitchen|the clinic|the team|named people|its surroundings|products?|packshots?|dish(?:es)?|listings?|developments?|projects?|cases?|items?|rooms?|portraits?)\b/i;
+/** Slots that show this business's own work, people or stock whatever the shot says. */
+const OWN_SLOTS = new Set(["product-grid", "work-index", "case-study", "team", "gallery", "menu-list", "product-detail"]);
+/** The rows of the plan only the client's own photos can fill. */
+export const ownShotRows = (im: ImageryDNA) => im.shots.filter((s) => s.subject !== UI_HERO_SHOT && (OWN_SLOTS.has(s.slot) || OWN_PLACE_SHOT.test(s.subject))).map((s) => s.slot);
 
-/** No photos from the client: rows that ask for this business's own place, work or people get honest stand-ins. */
+/** No photos from the client: every row that shows this business's own place, work, people or stock gets honest stand-ins. */
 export function standInLine(im: ImageryDNA): string {
-  const rows = im.shots.filter((s) => s.of !== "tile" && OWN_PLACE_SHOT.test(s.subject)).map((s) => s.slot);
-  return rows.length ? `- **No photos from the client (none in the brief):** free photos can't show THIS business. In ${rows.join(", ")}, use honest stand-ins (the product or its material, the city, the street, captioned without claiming to be theirs) or the placeholder frame with its \`data-replace\` label, or fewer photos; never a stock interior, team or project passed off as theirs.` : "";
+  const rows = ownShotRows(im);
+  return rows.length ? `- **No photos from the client (none in the brief):** free photos can't show THIS business. In ${rows.join(", ")}, use honest stand-ins (the material, the city, the street, captioned as stand-ins; items and cases labelled "Sample"; a named city, area or landmark: Wikimedia Commons, with author and licence credited) or the placeholder frame with its \`data-replace\` label, or the row's own fallback; never a stock interior, team, project or item passed off as theirs.` : "";
 }
 
 /** `surface`: the background recipe id when the primary motif became the page's background (its CSS lives there). */
@@ -353,7 +366,7 @@ export function imageryBlock(im: ImageryDNA, sourcesNote = "", surface?: string,
   const editorial = sum((s) => !s.of || s.of === "recipe"), tiles = sum((s) => s.of === "tile"), moment = sum((s) => s.of === "moment");
   const over = editorial > im.budget.max ? `; ${editorial - im.budget.max} over the budget because the chosen recipes are carried by photos (or pick photo-free recipes)` : "";
   const need = im.shots.filter((s) => s.of === "recipe");
-  const needLine = need.length ? `\nThe chosen recipes need ${need.reduce((n, s) => n + s.count, 0)} of these (${need.map((s) => `${s.slot} ${s.count}`).join(", ")}): count them in, never trim them.` : "";
+  const needLine = need.length ? `\nThe chosen recipes are built on ${need.reduce((n, s) => n + s.count, 0)} of these (${need.map((s) => `${s.slot} ${s.count}`).join(", ")}): plan for all of them, or give a whole row its own fallback (drawn thumbs, the hero's "Without the asset" plan, the placeholder frame); never half a row.` : "";
   const tileNote = (tiles ? ` + ${tiles} index tile${tiles === 1 ? "" : "s"} (one per real item)` : "") + (moment ? ` + ${moment} for the signature moments` : "") + (tiles || moment ? ", outside the budget" : "");
   return `## Imagery — ${editorial} image${editorial === 1 ? "" : "s"} (budget ${im.budget.min}–${im.budget.max}${over})${tileNote}
 ${im.budget.why}. More is not better: an image in every card is the AI-template look.${needLine}

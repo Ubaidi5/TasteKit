@@ -5,7 +5,7 @@
 ## Heritage block with thumbnail row (`story-heritage-block-thumb-row`)
 ```
 Since 1961
-[ large sepia photo ]   paragraph
+[ large photo ]   paragraph
 [t][t][t][t][t][t]
 ```
 Large photo (cols 1-7, 4:3) with 'Since 19xx' heading and paragraph (cols 9-12); beneath, a row of six equal archival thumbnails 160px with 8px gaps. 375px: photo full width, thumbs in a horizontal scroller.

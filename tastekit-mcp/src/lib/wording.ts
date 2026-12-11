@@ -63,6 +63,25 @@ export function localize(text: string, nicheId: string | undefined, brief: Brief
   return t;
 }
 
+/** The groups a team-by-role section shows, and the credential it asks for, per niche (the recipe was studied on clinics). */
+const TEAM_ROLES: Record<string, [string, string]> = {
+  "real-estate": ["Sales by area, Rentals, Files and transfers", "the real agency registration and dealer licences, where they exist"],
+  "law-consulting": ["Partners, Associates, Clerks", "the real bar enrolments and qualifications"],
+  nonprofit: ["Teachers, Field staff, Donor care", "the real roles and qualifications"],
+  "fitness-gym": ["Trainers, Coaches, Front desk", "the real certifications"],
+  edtech: ["Teachers, Mentors, Support", "the real qualifications"],
+  restaurant: ["Kitchen, Floor, Front of house", "each person's role and years in the trade"],
+  "coffee-cafe": ["Roasters, Baristas, Front of house", "each person's role and years in the trade"],
+};
+
+/** A team recipe written from a clinic (dentists, registration numbers, 'Book an appointment') speaks this niche. */
+export function localTeam(text: string, nicheId: string | undefined, brief: Brief): string {
+  if (nicheId === "health-clinic") return text;
+  const [roles, cred] = TEAM_ROLES[nicheId ?? ""] ?? ["the groups the visitor meets", "the real qualifications (registration numbers only where the profession has them)"];
+  const t = text.replace(/\(Dentists, Hygienists, Front desk\)/g, `(${roles})`).replace(/\bthe real qualifications and registration numbers\b/g, cred);
+  return /`care-team-by-role`/.test(t) ? t.replace(/(\*\*Phone \([^)]*\):\*\* [^\n]*?)\.(?=\n)/, `$1 → a 48px '${pageAction(nicheId, brief)}' button after the last group.`) : t;
+}
+
 /** Cautions the niche's rules or a missing detail call for, as spec lines. */
 export function nicheCautions(nicheId: string | undefined, brief: Brief): string[] {
   const t = [brief.product, brief.content, brief.goal].filter(Boolean).join(" ");
@@ -92,6 +111,10 @@ const PHONE_IN = /(?:\+?\d[\d\s-]{8,}\d)|\b(?:call us|call now|phone|tel(?:ephon
 const EMAIL_IN = /\b[\w.+-]+@[\w-]+\.\w|\be-?mail\b/i;
 const SOCIAL_IN = /\b(?:instagram|insta|facebook|tiktok|youtube|linkedin|twitter|x\.com|threads|pinterest|social)\b|@\w{3,}/i;
 const REVIEWS_IN = /\b(?:reviews?|rated|ratings?|stars?|★|google rating|tripadvisor|trustpilot)\b/i;
+/** The email a footer shows when the brief gives none: plain text, never a mailto: link to an address that isn't real. */
+export const EMAIL_PLACEHOLDER = "`[REPLACE] hello@your-domain` (plain text with `data-replace`, not a mailto: link until the client gives the real address)";
+/** A footer that shows an email as contact (not a newsletter's email field). */
+export const showsEmail = (t: string) => /\be-?mail\b/i.test(t.replace(/\be-?mail (?:field|input|signup|sign-up)\b|\bemail(?= field)/gi, " "));
 /** Footer groups for a scene footer when the business is not a travel company. */
 const FOOTER_GROUPS: Record<string, string> = {
   "real-estate": "About, Buy, Rent, Contact",
@@ -130,8 +153,26 @@ export function localFooter(text: string, nicheId: string | undefined, brief: Br
       .replace(/Phone and email as tel:\/mailto: links/g, email ? "The action as a button and the email as a mailto: link" : "The action as a button");
     if (t !== before) notes.push("No phone in the brief: the big contact slot carries the main action; never invent a number.");
   }
-  if (!EMAIL_IN.test(said) && /\bThe email address itself\b/.test(t)) notes.push(`No email in the brief, and this footer's headline IS the email: set a placeholder at the same size (\`[REPLACE] hello@your-domain\`, with \`data-replace\`) until the client gives the real address, never a made-up address that looks real; the phone's full-width button is '${pageAction(nicheId, brief)}'.`);
-  else if (!EMAIL_IN.test(said) && /\bthe contact email\b/i.test(t)) notes.push("No email in the brief: use the client's real address (ask for it); never invent one.");
-  if (!SOCIAL_IN.test(said) && /\bsocial\b|Follow us/i.test(t)) notes.push("Social links only for accounts the client names (none in the brief): leave them out or ask.");
+  if (!EMAIL_IN.test(said)) {
+    const action = pageAction(nicheId, brief);
+    // A footer whose headline IS the email: with no email the biggest line would be a placeholder, so the headline
+    // becomes the main action and the email waits in the small row.
+    if (/\bThe email address itself\b/.test(t)) {
+      t = t
+        .replace(/\bThe email address itself\b/g, `The main action ('${action}') in the email's place and size`)
+        .replace(/\bthe contact email in the display face\b/g, "the main action in the display face")
+        .replace(/\bthe email, broken at the @ onto two lines\b/g, "the action, one link")
+        .replace(/The whole email is one mailto: link; on phones it breaks after the @ \([^)]*\) so it never overflows\./g, "The action line is one link that wraps between words, never overflowing.");
+      notes.push(`No email in the brief, so the headline is the main action, not a placeholder: '${action}' at the email's size, one link (the phone's full-width button is '${action}' too); the email waits in the small row as ${EMAIL_PLACEHOLDER}.`);
+    } else if (showsEmail(t)) notes.push(`No email in the brief: wherever this footer shows the email, set ${EMAIL_PLACEHOLDER}; never invent one.`);
+  }
+  if (!SOCIAL_IN.test(said)) {
+    const before = t;
+    t = t
+      .replace(/\b(?:\d(?:–\d)?|three|four) (?:small |round |round outline )?social (?:icons|links)(?: as words)?(?: in soft tinted squares)?|\b(?:round )?social (?:icons|links)(?: as words)?|\bsocials?(?: as words)?\b/gi, "own channels")
+      .replace(/\bFollow us\b/g, "Reach us")
+      .replace(/\bExplore, Social\b/g, "Explore, Contact");
+    if (t !== before) notes.push("No social accounts in the brief: 'own channels' are the ones it names (WhatsApp, phone, email) or nothing; never icons for accounts that may not exist.");
+  }
   return notes.length ? `${t}\n- **For this brief:** ${notes.join(" ")}` : t;
 }

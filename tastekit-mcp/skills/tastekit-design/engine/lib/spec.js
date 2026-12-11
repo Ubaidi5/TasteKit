@@ -5,7 +5,7 @@ import { library } from "./library.js";
 import { systemCss } from "./systems.js";
 import { colorCss, shadeGuide, STEPS } from "./color.js";
 import { styleBlock } from "./styles.js";
-import { imageryBlock, standInLine } from "./imagery.js";
+import { UI_NICHES, imageryBlock, standInLine } from "./imagery.js";
 import { footerBlock } from "./footer.js";
 import { featuresBlock } from "./features.js";
 import { testimonialsBlock } from "./testimonials.js";
@@ -20,9 +20,9 @@ import { storyBlock } from "./stories.js";
 import { backgroundBlock } from "./backgrounds.js";
 import { navBlock } from "./nav.js";
 import { heroBlock } from "./hero.js";
-import { localFooter, localSeals, localize, nicheCautions } from "./wording.js";
-import { accentAskers, accentBudget, bansLine, directionBans, heroSurfaceLayer, opaqueSections, ROUNDED, sharpUi } from "./consistency.js";
-import { briefFacts } from "./exclusions.js";
+import { localFooter, localSeals, localTeam, localize, nicheCautions } from "./wording.js";
+import { accentAskers, accentBudget, bansLine, componentLines, directionBans, FAR_SHADE, focusableSlots, heroProofLine, heroSurfaceLayer, opaqueSections, ROUNDED, sharpUi } from "./consistency.js";
+import { NO_SCORE, briefFacts } from "./exclusions.js";
 import { copyBlock } from "./copy.js";
 import { MOMENTS } from "../data/moments.js";
 import { lineHeightFor, pickUiSystem, trackingFor, uiCssVars, uiResponsiveBlock, uiShapeBlock, uiTheme } from "./ui-system.js";
@@ -117,6 +117,10 @@ export function uprightHero(block, reason) {
         .replace(/\bitalic second line\b/gi, "muted second line")
         .replace(/\(italic\)/g, "(muted)")
         .replace(/\bin italic\b/gi, "in muted ink");
+}
+/** Software's render hero is its own UI, drawn on the page's stage (a studio photo with multiply needs a light one). */
+function uiHero(block, nicheId) {
+    return UI_NICHES.has(nicheId ?? "") ? block.replace(/A product render or studio photo on a plain background \(mix-blend-mode: multiply on a light stage works for white backgrounds\)\./, "The product's own object, drawn: its real UI on an SVG or CSS 3D shape in the palette, on this page's own stage (not a studio photo).") : block;
 }
 /** The price the brief states, and where it goes: it is content, never dropped. */
 function statedPriceLine(brief, dna) {
@@ -218,10 +222,10 @@ Use \`motion-reduce:\` variants (or the global reduced-motion block) on every an
     // The section recipes, built first: the page-level lines above them (accent budget, radius, surface) read them.
     const facts = dna ? briefFacts(brief, dna.niche?.id) : undefined;
     const surface = dna?.background && (dna.background.slot === "hero" || dna.background.slot === "page") ? heroSurfaceLayer(dna.hero.recipe.layers) : undefined;
-    const heroText = dna ? uprightHero(heroBlock(dna.hero) + bansLine(bans, heroBlock(dna.hero)), noItalic) + (surface ? `\n- **One surface:** layer 1 (${surface}) gives way to the page's \`${dna.background.recipe.id}\` background; never a second texture or grid over it.` : "") : "";
-    const sectionText = dna ? [dna.story && storyBlock(dna.story), dna.stats && statsBlock(dna.stats), dna.work && workBlock(dna.work), dna.features && featuresBlock(dna.features), dna.process && processBlock(dna.process), dna.testimonials && testimonialsBlock(dna.testimonials, facts), dna.team && teamBlock(dna.team), dna.pricing && pricingBlock(dna.pricing), dna.faq && faqBlock(dna.faq), dna.contact && contactBlock(dna.contact)].filter(Boolean).map((b) => `\n${b}\n`).join("") : "";
+    const heroText = dna ? uprightHero(uiHero(heroBlock(dna.hero), dna.niche?.id) + bansLine(bans, heroBlock(dna.hero)), noItalic) + (surface ? `\n- **One surface:** layer 1 (${surface}) gives way to the page's \`${dna.background.recipe.id}\` background; never a second texture or grid over it.` : "") + heroProofLine(dna.hero.recipe, facts) : "";
+    const sectionText = dna ? [dna.story && storyBlock(dna.story), dna.stats && statsBlock(dna.stats), dna.work && workBlock(dna.work), dna.features && featuresBlock(dna.features), dna.process && processBlock(dna.process), dna.testimonials && testimonialsBlock(dna.testimonials, facts), dna.team && localTeam(teamBlock(dna.team), dna.niche?.id, brief), dna.pricing && pricingBlock(dna.pricing), dna.faq && faqBlock(dna.faq), dna.contact && contactBlock(dna.contact)].filter(Boolean).map((b) => `\n${b}\n`).join("") : "";
     const footerText = dna ? localFooter(footerBlock(dna.footer), dna.niche?.id, brief) + bansLine(bans, footerBlock(dna.footer)) : "";
-    const pageText = dna ? localize(navBlock(dna.nav) + "\n\n" + heroText + "\n\n" + layoutBlock(structure, dna, facts), dna.niche?.id, brief) : layoutBlock(structure, dna);
+    const pageText = dna ? localize(navBlock(dna.nav) + "\n\n" + heroText + "\n\n" + layoutBlock(structure, dna, facts, brief), dna.niche?.id, brief) : layoutBlock(structure, dna);
     const asks = accentAskers(`\n${pageText}\n${sectionText}\n${footerText}`);
     const sharp = !!dna && sharpUi(dna) && ROUNDED.test(`${pageText}${sectionText}${footerText}${dna.imagery.motifs.primary.css}${dna.imagery.motifs.accent?.css ?? ""}`);
     const opaque = dna?.background?.slot === "page" ? opaqueSections(d, dna) : "";
@@ -273,12 +277,12 @@ ${sectionText}${dna ? "\n" + footerText + "\n" : ""}
 ${uiResponsiveBlock(ui, !!dna?.nav)}
 
 ## Components
-${list(d.components)}
+${list(componentLines(d, dna, asks))}
 
 ## Motion — ${level}
 ${level === "none" ? "No animation beyond 150ms colour/opacity hover transitions." : dna?.motion ? motionBlock(dna.motion, level, recipes) : `Personality: ${d.motion.personality}\nEasing: \`${d.motion.easing}\` · Durations: ${d.motion.durations}\n${recipeBlocks}`}
 
-${dna ? square(imageryBlock(dna.imagery, standIn, dna.background?.from === "motif" ? dna.background.recipe.id : undefined, false)) + (dna.background ? `\n\n${backgroundBlock(dna.background, opaque)}` : "") + `\n\nDirection notes on imagery:\n${list(d.imagery)}` : `## Imagery\n${list(d.imagery)}`}
+${dna ? square(ownStamp(imageryBlock(dna.imagery, standIn, dna.background?.from === "motif" ? dna.background.recipe.id : undefined, false), brief)) + (dna.background ? `\n\n${backgroundBlock(dna.background, opaque)}` : "") + `\n\nDirection notes on imagery:\n${list(d.imagery)}` : `## Imagery\n${list(d.imagery)}`}
 
 ${dna ? copyBlock(dna.copy, { niche: dna.niche, headlineRule: ty?.system?.type.headlineCopy, content: brief.content, fetch: COPY_FETCH }) + `\n\nDirection notes on copy:\n${list(d.copy)}` : `## Copy\n${list(d.copy)}\n${brief.content ? `\nUse the user's real content:\n> ${brief.content.slice(0, 2000)}` : "\nNo content was provided: write specific, believable copy for THIS product and mark anything invented with [REPLACE]."}`}
 
@@ -300,8 +304,8 @@ const COPY_FETCH = "`get_copy_guide` with this brief's `product` and `vibe` (eng
 /** Sections too tall or too interactive to stick (forms, grids, lists, accordions, directories). */
 const TALL_SLOTS = /^(?:nav|hero|footer|contact|contact-booking|product-grid|menu|pricing|faq|team|work|case-study|features|process|testimonials|donate|signup|listings)$/;
 /** A sticky stack only works on sections that fit one screen and hold nothing to tab to: name them. */
-function stickyStackLine(slots) {
-    const ok = slots.filter((x) => !TALL_SLOTS.test(x));
+function stickyStackLine(slots, focusable = new Set()) {
+    const ok = slots.filter((x) => !TALL_SLOTS.test(x) && !focusable.has(x));
     return ok.length
         ? ` Stick only sections that fit one screen and hold nothing focusable: here ${ok.map((x) => `**${x}**`).join(", ")}; every other section scrolls normally (forms, grids, lists and accordions never stick, or their bottoms hide). Desktop (≥1024px) only, none under reduced motion.`
         : " No section on this page fits one screen without a form, grid or list, so apply it nowhere and let the page scroll normally.";
@@ -314,9 +318,9 @@ function accentBudgetLine(d, dna, asks) {
         return "";
     if (b.why === "direction") {
         const n = d.layout.find((l) => /\baccent\b[^.]*\bplaces\b/i.test(l)).match(/\b(?:max|at most|exactly)\s+(\w+)\s+places\b/i)[1];
-        return `\n- **Accent budget (${n} places) beats the recipes:** recipes below that each ask for the accent (a nav button, units, rings, arrows, underlines) share these ${n}. Spend them on the main action first, then the one or two things the page is about; everything else uses ink or a primary shade.`;
+        return `\n- **Accent budget (${n} places) beats the recipes:** recipes below that each ask for the accent (a nav button, units, rings, arrows, underlines) share these ${n}. Spend them on the main action first, then the one or two things the page is about; everything else (the full recipes too) uses ink or ${FAR_SHADE}.`;
     }
-    return asks.length > b.n ? `\n- **Accent budget (one job) beats the recipes:** ${asks.join(", ")} each ask for the accent; it does one job here, the main action's button. Every other accent they name (units, rings, links, underlines, glows) uses ink or a primary shade.` : "";
+    return asks.length > b.n ? `\n- **Accent budget (one job) beats the recipes:** ${asks.join(", ")} each ask for the accent; it does one job here, the main action's button. Every other accent they name (units, rings, links, underlines, glows) uses ink or ${FAR_SHADE}.` : "";
 }
 /** The weights the links load: anything a direction, recipe or system names outside them snaps to the nearest. */
 function loadedLine(loaded) {
@@ -529,7 +533,24 @@ ${library().typeRules.treatments.length ? `\nOptional extra signature (once at m
 }
 /** A layout pattern that prints a review score, count or sources. */
 const SCORE_PATTERN = /\b(?:aggregate rating|review count|rating with|star rating|score at \d)/i;
-function layoutBlock(structure, dna, facts) {
+/** The year the brief says the business started ("since 2006", "founded in 1998"), if it says. */
+const briefYear = (brief) => [brief?.product, brief?.content, brief?.goal].filter(Boolean).join(" ").match(/\b(?:since|est\.?|established|founded(?: in)?)\s+((?:19|20)\d\d)\b/i)?.[1];
+/** The stamp motif's sample text ("Roasted in Lahore • Since 2013") becomes this brand's name and its own fact. */
+function ownStamp(text, brief) {
+    const name = (brief.product ?? "").split(/[,—–:|]/)[0].trim();
+    const fact = briefYear(brief) ? `Since ${briefYear(brief)}` : "[REPLACE] one real fact";
+    const line = `${name.length && name.length <= 24 ? name : "[REPLACE] Name"} • ${fact} •`;
+    return text.replace(/aria-label="Roasted in Lahore since 2013"/g, `aria-label="${line.replace(/ •/g, ",").replace(/,$/, "")}"`).replace(/Roasted in Lahore • Since 2013 •/g, line);
+}
+/** A heritage pattern's "Since 19xx" is the brief's own year (or a placeholder), never an invented one. */
+function sinceYear(p, brief) {
+    if (!/Since 19(?:xx|\d\d)\b/.test(`${p.description}\n${p.wireframe ?? ""}`))
+        return p;
+    const y = briefYear(brief);
+    const year = y ?? "[year]";
+    return { ...p, description: p.description.replace(/'Since 19xx'/g, y ? `'Since ${y}' (the brief's year)` : "'Since [year]' (ask for the year; never invent one)"), wireframe: p.wireframe?.replace(/\bSince 19(?:xx|\d\d)\b/g, `Since ${year}`) };
+}
+function layoutBlock(structure, dna, facts, brief) {
     if (!dna || !dna.layout.sections.length) {
         return `## Page structure (${structure.key})
 ${structure.sections.map((s, i) => `${i + 1}. ${s}`).join("\n")}
@@ -540,15 +561,15 @@ ${structure.sections.map((s, i) => `${i + 1}. ${s}`).join("\n")}
     // A niche's own pattern whose full recipe (wireframe, phone plan) lives in the layout catalog prints from there.
     const full = (slot, p) => (p.wireframe ? p : library().layout.sections[slot]?.find((x) => x.id === p.id)) ?? p;
     const secs = L.sections
-        .map((s) => ({ ...s, pattern: full(s.slot, s.pattern) }))
-        .map((s, i) => `${i + 1}. **${s.slot} — ${s.pattern.name}** (\`${s.pattern.id}\`)\n   ${s.pattern.id === dna.hero?.recipe.id ? "Full recipe in the **Hero** block below." : s.pattern.description}${s.mustHave?.length ? `\n   **Must include for this niche:** ${s.mustHave.join("; ")}` : ""}${facts && !facts.reviews && SCORE_PATTERN.test(`${s.pattern.name} ${s.pattern.description}`) ? "\n   **No reviews in the brief:** the score, count and sources are a labelled sample (`data-replace`) until the real ones are given; never a rating shown as real." : ""}${s.pattern.wireframe ? `\n   \`\`\`\n${s.pattern.wireframe
+        .map((s) => ({ ...s, pattern: sinceYear(full(s.slot, s.pattern), brief) }))
+        .map((s, i) => `${i + 1}. **${s.slot} — ${s.pattern.name}** (\`${s.pattern.id}\`)\n   ${s.pattern.id === dna.hero?.recipe.id ? "Full recipe in the **Hero** block below." : s.pattern.description}${s.mustHave?.length ? `\n   **Must include for this niche:** ${s.mustHave.join("; ")}` : ""}${facts && !facts.reviews && SCORE_PATTERN.test(`${s.pattern.name} ${s.pattern.description}`) ? `\n   **No reviews in the brief:** the score, count and sources are ${NO_SCORE}, until the real ones are given.` : ""}${facts && !facts.releases && s.pattern.id === "changelog-on-homepage" ? "\n   **Sample content:** the brief names no releases: write four dated sample rows, each with a visible \"Sample\" label and `data-replace`, until the client gives four real ones from the last three months; with none, swap the section for the features it would list." : ""}${s.pattern.wireframe ? `\n   \`\`\`\n${s.pattern.wireframe
         .split("\n")
         .map((l) => "   " + l)
         .join("\n")}\n   \`\`\`` : ""}`)
         .join("\n");
     return `## Page composition (${structure.key}${dna.niche ? `, ${dna.niche.name}` : ""})
 ${L.grid ? `- Grid: **${L.grid.name}** — ${L.grid.description}` : ""}
-${L.rhythm ? `- Rhythm: **${L.rhythm.name}** — ${L.rhythm.description}${L.rhythm.id === "rhythm-sticky-stack" ? stickyStackLine(L.sections.map((x) => x.slot)) : ""}` : ""}
+${L.rhythm ? `- Rhythm: **${L.rhythm.name}** — ${L.rhythm.description}${L.rhythm.id === "rhythm-sticky-stack" ? stickyStackLine(L.sections.map((x) => x.slot), focusableSlots(dna)) : ""}` : ""}
 
 ${secs}
 ${L.leftOut?.length ? `\nLeft out: ${L.leftOut.map((l) => `**${l.slot}** (${l.why})`).join("; ")}.\n` : ""}

@@ -7,13 +7,15 @@ Editorial images per homepage; product/project index tiles are counted separatel
 | Group | Editorial images | Niches |
 |---|---|---|
 | shop | 6–12 | coffee-cafe, fashion-ecommerce, beauty-skincare, furniture-home, kids-toys, jewelry, automotive |
-| software | 1–6 | saas, developer-tool, ai-product, fintech, law-consulting |
+| software | 1–6 | saas, developer-tool, ai-product, fintech |
+| professional | 1–6 | law-consulting |
 | hospitality | 8–15 | hotel-travel, restaurant, real-estate, event-conference |
 | portfolio | 0–3 | architecture-studio, creative-agency, photographer-portfolio, music-artist, designer-portfolio |
 | care | 4–12 | health-clinic, fitness-gym, nonprofit, wedding, edtech |
 
 - shops: hero, 3–6 category tiles, one product grid, one story image
 - software: mostly product UI, at most 3 real photos (usually one customer story)
+- law and advisory firms: mostly type, at most 3 real photos (the people, the office, the city)
 - hotels and restaurants: hero photo/video, places, 2–3 experiences
 - portfolios: the work itself is the imagery (index tiles); no decorative or stock photos
 - care: real, named people; outcomes, steps and the CTA stay image-free

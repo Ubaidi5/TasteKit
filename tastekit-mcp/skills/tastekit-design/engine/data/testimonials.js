@@ -398,6 +398,7 @@ export const TESTIMONIALS = [
         personality: ["confident", "precise", "trustworthy", "editorial", "corporate"],
         avoidWhen: "There is no written case study to link to, or only one customer who agreed to be named.",
         studiedFrom: "A customer-story header with photo, facts table and key takeaways; a single case card titled with its result (doubles efficiency, 50%, 2x); company-logo tabs over a portrait and brand-colour quote.",
+        redrawWhen: ["no-case-studies"],
     },
     {
         id: "before-after-readouts",
@@ -1006,6 +1007,7 @@ export const TESTIMONIALS = [
         personality: ["honest", "practical", "clean", "trustworthy", "precise"],
         avoidWhen: "There's no real review source to cite, or fewer than 20 reviews: a score of 5.0 from 6 people reads as fake.",
         studiedFrom: "A product page's rating summary with star-distribution bars over a review list; app-store-style reviews with titles; reviews with star rows and dates.",
+        redrawWhen: ["no-reviews"],
     },
     {
         id: "stay-reviews",
@@ -1048,6 +1050,7 @@ export const TESTIMONIALS = [
         personality: ["warm", "honest", "practical", "calm", "trustworthy"],
         avoidWhen: "There's no booking or review platform to cite, or guests' photos can't be used.",
         studiedFrom: "A travel review card with the traveller's avatar, trip dates and group size; a house photo card with the owner's quote on it; review cards under bold diagonal stripes.",
+        redrawWhen: ["no-reviews"],
     },
 ];
 export const getTestimonial = (id) => TESTIMONIALS.find((t) => t.id === id);

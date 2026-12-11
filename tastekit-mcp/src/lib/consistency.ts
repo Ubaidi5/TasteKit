@@ -4,8 +4,12 @@
 
 import { type Direction } from "../data/directions.js";
 import { contrast, hexToRgb, rgbToOklch } from "./color.js";
-import { briefFacts, excludedBy, patternExcluded, type ExcludeRule } from "./exclusions.js";
-import { OWN_PLACE_SHOT, PER_ITEM, RECIPE_IMAGES } from "./imagery.js";
+import { NO_SCORE, briefFacts, excludedBy, patternExcluded, type BriefFacts, type ExcludeRule } from "./exclusions.js";
+import type { HeroRecipe } from "../data/heroes.js";
+import { PER_ITEM, QUIET, RECIPE_IMAGES, UI_NICHES, ownShotRows } from "./imagery.js";
+import { expandVibe } from "./taste.js";
+import { heroShowsNumbers } from "./stats.js";
+import { showsEmail } from "./wording.js";
 import { statedPrices, type Brief } from "./brief-utils.js";
 import type { DesignDNA } from "./compose.js";
 
@@ -89,6 +93,42 @@ export function accentBudget(d: Direction, dna?: DesignDNA): { n: number; why: "
   }
   if (dna?.colorSystem?.id === "one-job-accent") return { n: 1, why: "one-job" };
   return undefined;
+}
+
+/** What the accent's other askers use instead: a shade far enough from the accent that it never reads as a second one. */
+export const FAR_SHADE = "a primary step far from the accent (100–200 or 800–900), never a near step that reads as the accent";
+
+/** A direction's button line that gives the main action a colour other than the accent. */
+const INK_BUTTON = /^(?:Primary button is the inverse of the background|Buttons are solid black)/;
+
+/** The direction's component lines, with its button line deferring to an accent budget the spec prints (the budget
+ *  spends the accent on the main action's button first). */
+export function componentLines(d: Direction, dna: DesignDNA | undefined, asks: string[]): string[] {
+  const b = dna ? accentBudget(d, dna) : undefined;
+  if (!b || (b.why === "one-job" && asks.length <= b.n)) return d.components;
+  return d.components.map((c) => !INK_BUTTON.test(c) ? c : c
+    .replace(/^Primary button is the inverse of the background \([^)]*\),?/, "Primary button (the main action) is the accent, its one job under the Accent budget;")
+    .replace(/^(Buttons are solid black rectangles[^.]*)\./, "$1; the main action's button is the one in the accent (Accent budget)."));
+}
+
+/** Sections whose chosen recipe holds something to tab to (footnote links, a button, a form): they never stick. */
+export function focusableSlots(dna: DesignDNA): Set<string> {
+  const out = new Set<string>();
+  const FOCUS = /\b(?:links?|buttons?|forms?|inputs?|accordions?|tabs)\b/i;
+  if (dna.stats && FOCUS.test(`${dna.stats.recipe.mobile.tap} ${dna.stats.recipe.a11y}`)) out.add("stats");
+  for (const s of dna.layout.sections) if (s.slot !== "stats" && FOCUS.test(s.pattern.description ?? "")) out.add(s.slot);
+  return out;
+}
+
+const HERO_RATING = /\b(?:ratings?|reviews?|trust score|stars?)\b/i;
+const HERO_COUNT = /\b(?:happy customers|customer number|stat with|proof numbers|a single stat)\b/i;
+/** A hero that prints a rating or a customer count the brief doesn't give: the same placeholder rule as the reviews. */
+export function heroProofLine(h: HeroRecipe, f: BriefFacts): string {
+  const t = `${h.summary} ${h.satellites.join("; ")}`;
+  const rating = !f.reviews && HERO_RATING.test(t), count = f.figures === 0 && HERO_COUNT.test(t);
+  if (!rating && !count) return "";
+  const what = [rating ? "the rating" : "", count ? "any count" : ""].filter(Boolean).join(" and ");
+  return `\n- **Proof numbers:** the brief gives no ${rating && count ? "reviews or figures" : rating ? "reviews" : "figures"}: ${what} the hero prints is ${rating ? NO_SCORE : NO_SCORE.replace("'Rating to come'", "'Count to come'")}, or one real fact from the brief instead.`;
 }
 
 /** Why this page's sections are opaque (so a fixed page layer behind them never shows), or "". */
@@ -235,7 +275,8 @@ export function specConflicts(d: Direction, brief: Brief, dna: DesignDNA, spec: 
   const t = dna.testimonials?.recipe;
   if (t && (!facts.quotes || (t.needs.includes("ratings") && !facts.reviews) || (t.needs.includes("results") && !facts.cases)) && !/\*\*Sample content:\*\*/.test(testi)) add("sample", `${t.id} is built on quotes, scores or results the brief doesn't give, and the spec never says to label them as samples`);
   if (/The email address itself/.test(dna.footer.recipe.closingBand) && !facts.email && !/\[REPLACE\] hello@/.test(footerBlockText)) add("footer", `${dna.footer.recipe.id}'s headline is an email the brief doesn't give, with no placeholder`);
-  if (!facts.ownPhotos && dna.imagery.shots.some((x) => x.of !== "tile" && OWN_PLACE_SHOT.test(x.subject)) && !/\*\*No photos from the client/.test(spec)) add("imagery", "the plan asks for photos of this business's own place, work or people, which the brief doesn't have");
+  const standIn = spec.match(/\*\*No photos from the client[^\n]*/)?.[0] ?? "";
+  if (!facts.ownPhotos && ownShotRows(dna.imagery).length && !standIn) add("imagery", "the plan asks for photos of this business's own place, work or people, which the brief doesn't have");
   for (const x of dna.imagery.shots) if (/all photos or all drawn/i.test(x.subject) && /\ba row without one\b/i.test(x.subject)) add("imagery", `${x.slot}: ${x.count} photos under an all-or-none rule that lets rows go without one`);
   const budget = accentBudget(d, dna);
   const asks = accentAskers(spec);
@@ -243,6 +284,38 @@ export function specConflicts(d: Direction, brief: Brief, dna: DesignDNA, spec: 
   if (dna.background?.slot === "page" && opaqueSections(d, dna) && !/\*\*Opaque sections\*\*/.test(block("Background — "))) add("background", `${dna.background.recipe.id} is a fixed layer behind sections that are opaque (${opaqueSections(d, dna)})`);
   if (dna.background && ["hero", "page"].includes(dna.background.slot) && heroSurfaceLayer(dna.hero.recipe.layers) && !/\*\*One surface:\*\*/.test(hero)) add("background", `the hero draws its own surface (${heroSurfaceLayer(dna.hero.recipe.layers)}) under the ${dna.background.recipe.id} background`);
   if (sharpUi(dna) && ROUNDED.test(spec.slice(spec.indexOf("\n## Layout"), spec.indexOf("\n## Never do"))) && !/\*\*0px wins over the recipes:\*\*/.test(spec)) add("radius", `${d.id} is 0px but a recipe or motif still rounds something`);
+  // Round five: honest picks and one rule per thing, wherever a recipe would print another.
+  if (dna.testimonials && !dna.testimonials.asked) { const why = excludedBy(dna.testimonials.recipe.redrawWhen, facts); if (why) add("exclusion", `testimonials ${dna.testimonials.recipe.id} is built on what the brief lacks (${why})`); }
+  if (dna.stats && !dna.stats.asked && heroShowsNumbers(dna.hero.recipe) && facts.figures <= 4) add("stats", `${dna.stats.recipe.id} repeats the figures of the hero's number row (${dna.hero.recipe.id})`);
+  const footNote = footerBlockText.replace(/\n- \*\*For this brief:\*\*[^\n]*/, "");
+  if (!facts.email && /\bThe email address itself\b/.test(footNote)) add("footer", `${dna.footer.recipe.id}'s headline is an email placeholder, the biggest text on the page`);
+  if (!facts.email && showsEmail(footNote) && !/\[REPLACE\] hello@your-domain[^\n]*not a mailto: link/.test(footerBlockText)) add("footer", `${dna.footer.recipe.id} shows an email the brief doesn't give, with no plain-text placeholder`);
+  if (!/\b(?:instagram|insta|facebook|tiktok|youtube|linkedin|twitter|x\.com|threads|pinterest|social)\b|@\w{3,}/i.test(said) && /\bsocial (?:icons|links)\b|\bsocials\b|\bFollow us\b/i.test(footNote)) add("footer", "the footer asks for social icons the brief never names");
+  const sampleN = testi.match(/write (\d+) believable samples/)?.[1];
+  const phoneShows = testi.match(/\b(\d+) (?:\w+ )?(?:reviews|quotes|testimonials)\b[^\n]*Show more/)?.[1];
+  if (sampleN && phoneShows && +phoneShows >= +sampleN && !/'Show more' waits/.test(testi)) add("sample", `${sampleN} samples, then a phone plan that shows ${phoneShows} and 'Show more'`);
+  if (/score, count and sources? (?:is|are) a labelled sample/.test(spec)) add("sample", "a score rule that lets a sample number stand in (the rule is a placeholder, never a number)");
+  if (heroProofLine(dna.hero.recipe, facts) && !/\*\*Proof numbers:\*\*/.test(hero)) add("sample", `${dna.hero.recipe.id} prints a rating or a count the brief doesn't give, with no placeholder rule`);
+  if (!facts.releases && dna.layout.sections.some((x) => x.pattern.id === "changelog-on-homepage") && !/changelog-on-homepage[^\n]*\n[^\n]*\n\s*\*\*Sample content:\*\*|\*\*Sample content:\*\* the brief names no releases/.test(spec)) add("sample", "a changelog with no releases in the brief and no sample rule");
+  const imagerySec = block("Imagery — ");
+  if (/never trim them/.test(imagerySec) && /draw every thumb|Without the asset|or fewer photos/.test(spec)) add("imagery", "the plan says never trim the photos while a row offers a fallback or fewer photos");
+  if (standIn) {
+    const missing = ownShotRows(dna.imagery).filter((r) => !standIn.includes(r));
+    if (missing.length) add("imagery", `the stand-in line misses ${missing.join(", ")}`);
+    if (!/Wikimedia Commons/.test(standIn)) add("imagery", "the stand-in line names no source for real photos of a named place");
+  }
+  if (/never fake sepia/.test(spec) && /\bsepia photo\b/.test(spec)) add("imagery", "a sepia photo in a wireframe while the plan says never fake sepia");
+  const said_ = [brief.product, brief.content, brief.goal].filter(Boolean).join(" ");
+  for (const m of spec.matchAll(/\bSince (19xx|(?:19|20)\d\d)\b/gi)) if (!said_.includes(m[1])) add("copy", `'Since ${m[1]}' is not a year the brief gives`);
+  if (dna.niche && !UI_NICHES.has(dna.niche.id) && /software: mostly product UI/.test(imagerySec)) add("imagery", `the software image note on a ${dna.niche.id} page`);
+  if (dna.niche && UI_NICHES.has(dna.niche.id) && /\bhero \| \d+ \| [^|]*studio shot/.test(imagerySec)) add("imagery", "a studio photo for a software hero (it shows its own UI, drawn)");
+  if (/trimmed because the brand reads quiet/.test(imagerySec) && brief.vibe && !expandVibe(brief.vibe).some((v) => QUIET.includes(v.toLowerCase()))) add("imagery", "'the brand reads quiet' for a brief that asks for a loud one");
+  if (dna.niche?.id !== "health-clinic" && /\b(?:Dentists|Hygienists|registration numbers|Book an appointment)\b/.test(block("Team — "))) add("team", "clinic wording in another niche's team section");
+  const stuck = spec.match(/Stick only sections[^:]*: here ([^;]+);/)?.[1] ?? "";
+  for (const x of focusableSlots(dna)) if (new RegExp(`\\*\\*${x}\\*\\*`).test(stuck)) add("rhythm", `the sticky stack sticks ${x}, which holds links or a button`);
+  const components = block("Components");
+  if (/\*\*Accent budget/.test(spec) && components.split("\n").some((l) => INK_BUTTON.test(l.replace(/^- /, "")) && !/Accent budget/.test(l))) add("accent", "the components line gives the main button a colour the accent budget gives the accent");
+  if (/\*\*Accent budget[^\n]*ink or a primary shade\./.test(spec)) add("accent", "the accent budget lets any primary shade (even a near one) stand in for the accent");
   if (statedPrices([brief.product, brief.content].filter(Boolean).join(" ")).length && (!/\*\*Stated price:\*\*/.test(spec) || !dna.layout.sections.some((s) => s.slot === "pricing" || s.slot === "menu-list" || s.slot === "product-grid"))) add("price", "the brief states a price the page has no place for");
   return out;
 }

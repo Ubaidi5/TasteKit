@@ -7,7 +7,7 @@ import { featuresAsPattern, pickFeatures } from "./features.js";
 import { pickTestimonials, testimonialsAsPattern } from "./testimonials.js";
 import { pickProcess, processAsPattern } from "./process.js";
 import { pickPricing, pricingAsPattern } from "./pricing.js";
-import { STATS_ASK, pickStats, statsAsPattern } from "./stats.js";
+import { STATS_ASK, heroShowsNumbers, pickStats, statsAsPattern } from "./stats.js";
 import { FAQ_ASK, FAQ_NO, FAQ_SIGNAL, faqAsPattern, pickFaq } from "./faq.js";
 import { heroAsPattern, pickHero } from "./hero.js";
 import { heroIsPhoto, navAsPattern, pickNav } from "./nav.js";
@@ -354,13 +354,17 @@ export function pickMood(words, niche, rand, direction, product = "") {
  * The brand's own take on its mood: the accent turns a few degrees and its chroma and lightness move a little,
  * seeded by the brand, so two brands that land on one mood still get two palettes. Ink-only moods stay ink.
  */
-export function brandMood(m, rand) {
+export function brandMood(m, rand, bans = []) {
     if (m.accent.c < 0.03)
         return m;
     const dh = Math.round((rand() * 2 - 1) * 14);
     const kc = 0.88 + rand() * 0.24;
     const dl = (rand() * 2 - 1) * 0.035;
-    return { ...m, accent: { l: Math.min(0.92, Math.max(0.2, m.accent.l + dl)), c: +(m.accent.c * kc).toFixed(4), h: (m.accent.h + dh + 360) % 360 }, highlightShift: m.highlightShift ? m.highlightShift + Math.round((rand() * 2 - 1) * 10) : 0 };
+    // The nudge never carries an allowed hue into one the direction bans (a teal nudged into "corporate blue"): it
+    // turns the other way, or stays put.
+    const banned = (x) => bans.some(([lo, hi]) => x >= lo && x <= hi);
+    const h = [m.accent.h + dh, m.accent.h - dh, m.accent.h].map((x) => (x + 360) % 360).find((x) => !banned(x)) ?? m.accent.h;
+    return { ...m, accent: { l: Math.min(0.92, Math.max(0.2, m.accent.l + dl)), c: +(m.accent.c * kc).toFixed(4), h }, highlightShift: m.highlightShift ? m.highlightShift + Math.round((rand() * 2 - 1) * 10) : 0 };
 }
 export { audienceType };
 const B2B_PATTERN = /\b(?:teams?|enterprise|b2b|company logos?|logo quotes?|offices|sales|procurement|seats|organi[sz]ations|customer logos)\b/i;
@@ -641,7 +645,7 @@ export function composeDNA(brief, direction, variant = 0) {
             shown.add(prev);
     }
     const typography = pickTypography(brief, words, niche, rand, direction, shown);
-    const mood = brandMood(pickMood(words, niche, rand, direction, brief.product), rng(seedFrom(seed, "tint")));
+    const mood = brandMood(pickMood(words, niche, rand, direction, brief.product), rng(seedFrom(seed, "tint")), directionBans(direction).hues);
     const hexes = brandHexes(brief);
     const colorSystem = pickColorSystem({ vibe: brief.vibe, directionWords: direction ? direction.keywords : [], words, nicheId: niche?.id, hasBrandColour: hexes.length > 0, rand });
     const color = inkBorders(applyColorSystem(buildPalette(mood, hexes, { secondaryHue: hexes[1] ? undefined : secondaryHueFor(mood, directionBans(direction).hues, niche?.id) }), colorSystem), direction);
@@ -663,6 +667,12 @@ export function composeDNA(brief, direction, variant = 0) {
         layout.sections[heroAt] = heroSection;
     else
         layout.sections.splice(layout.sections[0]?.slot === "nav" ? 1 : 0, 0, heroSection);
+    // A hero that sets the brief's figures as its own number row leaves nothing for a stats section but the same
+    // numbers again (38 schools, 6,400 students, since 2011, twice): with four figures or fewer, the stats section goes.
+    if (!brief.stats && heroShowsNumbers(hero.recipe) && briefFacts(brief, niche?.id).figures <= 4 && layout.sections.some((s) => s.slot === "stats")) {
+        layout.sections = layout.sections.filter((s) => s.slot !== "stats");
+        (layout.leftOut ??= []).push({ slot: "stats", why: `the hero's number row (\`${hero.recipe.id}\`) already shows the brief's figures; a stats section would say them twice. Add it back with figures the hero doesn't show` });
+    }
     // The header comes from the nav catalog (every page has one), paired with a phone menu and read against the hero
     // it sits on; on its own seed so other layers don't shift.
     const nav = pickNav({ brief, nicheId: niche?.id, directionWords: primary, hero: hero.recipe, rand: rng(seedFrom(seed, "nav")) });

@@ -33,8 +33,9 @@ const words = (s: string) => s.replace(/[^\p{L}\p{N}'’\s-]/gu, " ").split(/\s+
 const segments = (h: string) => h.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
 
 /** Disclaimers the law asks for ("General information, not legal advice", "software, not a tax adviser") are not a
- *  rhetorical ", not X": take them out before looking for one. */
-const disclaimersOut = (s: string) => s.replace(/,?\s*(?:and\s+)?not (?:legal|financial|medical|tax|investment|professional) advice\b|,?\s*not an? (?:law firm|tax advis[eo]r|financial advis[eo]r|lawyer|doctor|substitute for [^.,;]{1,30}|cpa firm|regulated [^.,;]{1,20})\b|,\s*not to scale\b/gi, " ");
+ *  rhetorical ", not X": take them out before looking for one. Nor is an honest label on a stand-in or a sample
+ *  ("Stand-in photo, not our office", "Sample review, not a real customer"). */
+const disclaimersOut = (s: string) => s.replace(/\b(?:stand-?in|stock|sample|illustrative|example|placeholder)\b[^.,;]{0,30},?\s*not\s+[^.;]{1,40}/gi, " ").replace(/,?\s*(?:and\s+)?not (?:legal|financial|medical|tax|investment|professional) advice\b|,?\s*not an? (?:law firm|tax advis[eo]r|financial advis[eo]r|lawyer|doctor|substitute for [^.,;]{1,30}|cpa firm|regulated [^.,;]{1,20})\b|,\s*not to scale\b/gi, " ");
 
 type Detector = { id: string; test: (heads: string[], body: string[], all: string, ctx: { unanswered: string[] }) => string | undefined };
 

@@ -1,7 +1,7 @@
 // Picks the page's testimonials section from the testimonials catalog: a full recipe (what makes each voice
 // believable, how the quotes are arranged, what switches, a phone plan), plus two alternatives from other families.
 import { TESTIMONIAL_FAMILIES, TESTIMONIAL_PHONE_LAYOUTS, TESTIMONIAL_PHONE_RULES, TESTIMONIAL_PHONE_SUMMARY, TESTIMONIALS, getTestimonial, testimonialFamilyOf } from "../data/testimonials.js";
-import { briefFacts, enforceExclusions } from "./exclusions.js";
+import { NO_SCORE, briefFacts, enforceExclusions, redrawn } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
@@ -74,7 +74,7 @@ export function scoreTestimonials(t, o) {
         const [bonus, cost] = NEED_COST[n];
         if (o.has[n]) {
             s += bonus;
-            if (NEED_WHY[n] && bonus >= 1)
+            if (NEED_WHY[n] && bonus >= 1 && o.said?.[n] !== false)
                 why.push(NEED_WHY[n]);
         }
         else
@@ -111,6 +111,7 @@ export function testimonialContext(b, opts) {
             photos: (n ? PLACE_NICHES.has(n) : false) || /\bphotos?\b/i.test(text),
             ratings: (n ? RATING_NICHES.has(n) : false) || RATING_WORDS.test(text),
         },
+        said: { ratings: RATING_WORDS.test(text) },
         dark: b.theme ? DARK_WORDS.test(b.theme) : undefined,
         shop: (n ? SHOP_NICHES.has(n) : false) && SHOP_WORDS.test(text) || /\b(?:online (?:store|shop)|e-?commerce)\b/i.test(text),
     };
@@ -118,9 +119,12 @@ export function testimonialContext(b, opts) {
 export function pickTestimonials(opts) {
     const b = opts.brief;
     const ctx = testimonialContext(b, opts);
-    const scored = enforceExclusions(TESTIMONIALS.map((t) => ({ t, ...scoreTestimonials(t, ctx) })), (x) => x.t.excludeWhen, briefFacts(b, opts.nicheId));
+    const facts = briefFacts(b, opts.nicheId);
+    const scored = enforceExclusions(TESTIMONIALS.map((t) => ({ t, ...scoreTestimonials(t, ctx) })), (x) => x.t.excludeWhen, facts);
     const asked = b.testimonials ? askedTestimonials(b.testimonials) : undefined;
-    const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.t, score: x.score })), opts.rand, 5, 2);
+    const pool = scored.map((x) => ({ item: x.t, score: x.score }));
+    const draw = (items) => pickWeighted(items, opts.rand, 5, 2);
+    const chosen = asked ?? redrawn(draw(pool), pool, (t) => t.redrawWhen, facts, draw);
     const ranked = scored.filter((x) => x.score > -Infinity && x.t.family !== chosen.family).sort((a, b2) => b2.score - a.score);
     const alternatives = [];
     for (const x of ranked) {
@@ -171,10 +175,15 @@ ${TESTIMONIAL_PHONE_LAYOUTS[m.layout]}
  * built with placeholders that say they are samples, never with invented customers, scores or results shown as real.
  */
 export function sampleLine(t, f) {
+    const n = t.quotes[0] >= 9 ? t.quotes[0] : Math.min(t.quotes[1], Math.max(t.quotes[0], 3));
+    // A phone plan that shows N and then 'Show more' has nothing more to show when N samples are all there is.
+    const order = t.mobile.order.join(" ");
+    const shown = Number(order.match(/\b(\d+) (?:\w+ )?(?:reviews|quotes|testimonials)\b/)?.[1] ?? 0);
+    const more = /show more/i.test(order) && shown >= n ? `; on phones all ${n} show and 'Show more' waits for real ones` : "";
     const parts = [
-        !f.quotes ? (t.quotes[0] >= 9 ? `no quotes: a wall of samples is still samples, so write the wall's minimum (${t.quotes[0]} short ones) and put no count in the head until real ones exist` : `no quotes: write ${Math.min(t.quotes[1], Math.max(t.quotes[0], 3))} believable samples`) : "",
-        t.needs.includes("ratings") && !f.reviews ? "no review score: the score, count and source are a labelled placeholder ('Rating to come'), never a number" : "",
-        t.needs.includes("results") && !f.cases ? "no case studies: each result and fact is a labelled sample and the 'Read the story' link waits for a written story" : "",
+        !f.quotes ? (t.quotes[0] >= 9 ? `no quotes: a wall of samples is still samples, so write the wall's minimum (${n} short ones) and put no count in the head until real ones exist` : `no quotes: write ${n} believable samples${more}`) : "",
+        t.needs.includes("ratings") && !f.reviews ? `no review score: the score, count and source are ${NO_SCORE}` : "",
+        t.needs.includes("results") && !f.cases ? `no case studies: each result and fact is a labelled sample${/Read the story/.test(t.quote) ? " and the 'Read the story' link waits for a written story" : ""}` : "",
     ].filter(Boolean);
     return parts.length ? `\n- **Sample content:** ${parts.join("; ")}. Each one carries a visible "Sample" label and \`data-replace\`; never present a sample as a real customer.` : "";
 }

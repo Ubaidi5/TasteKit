@@ -190,8 +190,8 @@ export function audit(rawCode, directionId, fonts) {
     // --- Layout ---
     const classAttrs = code.match(/\bclass(?:Name)?\s*=\s*(?:"[^"]*"|'[^']*'|\{`[^`]*`\})/g) ?? [];
     // Three equal columns are only the AI tell when they hold feature/service cards. Photo walls (counter-scrolling
-    // columns, galleries), pricing collections the spec prescribes, stats rows and footers are not that.
-    const NOT_CARDS = /drift|gallery|photo|image|img|masonry|price|pricing|plan|tier|collection|package|stats?\b|stat-|metric|nums?\b|numbers|figures?\b|kpis?\b|counts?\b|facts?\b|docs?\b|documents?|files?\b|reports?\b|accounts\b|footer|credits?|logo|calendar|month|slots?\b|times?\b|hours|days?\b|dates?\b|week|schedule|\bdl\b|\bdt\b|\bdd\b|definition|quick|actions?\b|toolbar|dock/i;
+    // columns, galleries), pricing collections the spec prescribes, stats rows, footnote lists and footers are not that.
+    const NOT_CARDS = /drift|gallery|photo|image|img|masonry|price|pricing|plan|tier|collection|package|stats?\b|stat-|metric|nums?\b|numbers|figures?\b|kpis?\b|counts?\b|facts?\b|docs?\b|documents?|files?\b|reports?\b|accounts\b|footer|credits?|logo|calendar|month|slots?\b|times?\b|hours|days?\b|dates?\b|week|schedule|\bdl\b|\bdt\b|\bdd\b|definition|quick|actions?\b|toolbar|dock|notes?\b|footnotes?|refs?\b|references|sources?\b|citations?/i;
     // One grid counts once: the same selector set again inside a media query (or repeated for a breakpoint) is the
     // same grid, not a second card row.
     const cssThree = new Set([...code.matchAll(/([^{}]{0,200})\{[^{}]*grid-template-columns\s*:\s*repeat\(\s*3\s*,/g)].map((m) => m[1].replace(/@media[^{]*$/, "").trim()).filter((sel) => !NOT_CARDS.test(sel))).size;

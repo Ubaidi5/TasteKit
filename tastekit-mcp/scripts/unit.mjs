@@ -39,7 +39,7 @@ import { askedProcess, pickProcess, processBlock, processCatalog } from "../dist
 import { PRICING_RECIPES, PRICING_FAMILIES, PRICING_PHONE_LAYOUTS, PRICING_PHONE_RULES, getPricing } from "../dist/data/pricing.js";
 import { askedPricing, pickPricing, pricingBlock, pricingCatalog } from "../dist/lib/pricing.js";
 import { STATS_RECIPES, STATS_FAMILIES, STATS_PHONE_LAYOUTS, STATS_PHONE_RULES, STATS_HONESTY_RULES, getStats } from "../dist/data/stats.js";
-import { askedStats, briefFigures, pickStats, statsBlock, statsCatalog } from "../dist/lib/stats.js";
+import { askedStats, briefFigures, heroShowsNumbers, pickStats, statsBlock, statsCatalog } from "../dist/lib/stats.js";
 import { FAQ_RECIPES, FAQ_FAMILIES, FAQ_PHONE_LAYOUTS, FAQ_PHONE_RULES, FAQ_WRITING_RULES, getFaq } from "../dist/data/faq.js";
 import { FAQ_ASK, FAQ_SIGNAL, askedFaq, faqBlock, faqCatalog, pickFaq } from "../dist/lib/faq.js";
 import { NAV_RECIPES, NAV_FAMILIES, NAV_PHONE_MENUS, NAV_PHONE_RULES, NAV_A11Y_RULES, getNav } from "../dist/data/nav.js";
@@ -58,10 +58,10 @@ import { nicheScores, resolveNiche } from "../dist/lib/library.js";
 import { focusedDNA } from "../dist/lib/decide.js";
 import { moodFitsDirection } from "../dist/lib/compose.js";
 import { statedPrices } from "../dist/lib/brief-utils.js";
-import { EXCLUDE_WHY, PATTERN_EXCLUDE, briefFacts, excludedBy, patternExcluded } from "../dist/lib/exclusions.js";
-import { localFooter, localSeals, localize, nicheCautions, pageAction } from "../dist/lib/wording.js";
-import { HISTORY_IDS, ROUNDED, accentAskers, accentBudget, bannedHue, decorativeGradient, directionBans, frosted, heroSurfaceLayer, opaqueSections, sharpUi, specConflicts } from "../dist/lib/consistency.js";
-import { PER_ITEM, RECIPE_IMAGES, planShots, standInLine } from "../dist/lib/imagery.js";
+import { EXCLUDE_WHY, PATTERN_EXCLUDE, briefFacts, excludedBy, patternExcluded, redrawn } from "../dist/lib/exclusions.js";
+import { localFooter, localSeals, localTeam, localize, nicheCautions, pageAction, showsEmail } from "../dist/lib/wording.js";
+import { HISTORY_IDS, ROUNDED, accentAskers, accentBudget, bannedHue, componentLines, decorativeGradient, directionBans, focusableSlots, frosted, heroProofLine, heroSurfaceLayer, opaqueSections, sharpUi, specConflicts } from "../dist/lib/consistency.js";
+import { PER_ITEM, RECIPE_IMAGES, ownShotRows, planShots, standInLine } from "../dist/lib/imagery.js";
 import { textOnShades } from "../dist/lib/color.js";
 import { BriefSchema } from "../dist/lib/brief.js";
 import { navContext, navExtras } from "../dist/lib/nav.js";
@@ -1039,8 +1039,10 @@ t("testimonials: asked by id or family, needs the brand can meet, varied, in the
     assert.ok(!td.recipe.needs.includes("video") && !td.recipe.needs.includes("logos"), `no video or logo recipe for a wedding photographer without them (${td.recipe.id})`);
   }
   assert.ok(picked.size >= 3, `only ${picked.size} testimonials recipes over 12 seeds`);
-  const shops = [1, 2, 3, 4, 5, 6].map((i) => pickTestimonials({ brief: { product: "an online store for handmade chairs" }, nicheId: "furniture-home", rand: rng(i) }).recipe.id);
-  assert.ok(shops.filter((x) => x === "rating-summary").length >= 2, `a furniture shop often gets the rating summary: ${shops}`);
+  const shops = [1, 2, 3, 4, 5, 6].map((i) => pickTestimonials({ brief: { product: "an online store for handmade chairs, 4.8 from 900 reviews" }, nicheId: "furniture-home", rand: rng(i) }).recipe.id);
+  assert.ok(shops.filter((x) => x === "rating-summary").length >= 2, `a furniture shop with reviews often gets the rating summary: ${shops}`);
+  const noScore = [1, 2, 3, 4, 5, 6].map((i) => pickTestimonials({ brief: { product: "an online store for handmade chairs" }, nicheId: "furniture-home", rand: rng(i) }).recipe.family);
+  assert.ok(!noScore.includes("ratings"), `no score in the brief: no section built around one (${noScore})`);
   const vids = [1, 2, 3, 4, 5, 6].map((i) => pickTestimonials({ brief: { product: "a SaaS for teachers", content: "we have 12 video testimonials from schools" }, nicheId: "saas", rand: rng(i) }).recipe.id);
   assert.ok(vids.includes("video-wall"), `video testimonials can win when there are videos: ${vids}`);
   const noVid = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickTestimonials({ brief: { product: "an edtech app with video lessons" }, nicheId: "edtech", rand: rng(i) }).recipe.id);
@@ -1259,6 +1261,8 @@ t("stats: only when there are numbers; picked by what the number is; asked by id
   const slots = (q) => { const d = decide(q); const dna = composeDNA(d.brief, d.direction); return { dna, d, sec: dna.layout.sections.find((x) => x.slot === "stats") }; };
   for (const q of ["a dental clinic in Lahore, 12,000 patients since 2009", "a law firm in Karachi since 1994 with 2,300 cases", "a gym in Lahore with 1,900 members and 64 classes a week", "an EV dealer, the MG4 with 435 km range", "a girls' school charity in Lahore, 1.2 million meals served since 2011"]) {
     const { dna, d, sec } = slots(q);
+    // ... unless the hero's own number row already shows them (then the section is left out, saying why)
+    if (!sec && heroShowsNumbers(dna.hero.recipe)) { assert.match(dna.layout.leftOut.find((l) => l.slot === "stats")?.why ?? "", /number row/, q); continue; }
     assert.ok(sec, `${q}: has a stats section`);
     assert.equal(sec.pattern.id, dna.stats.recipe.id, "the stats slot uses the catalog recipe");
     assert.match(buildSpec(d.direction, d.brief, dna), /## Stats — /);
@@ -2501,7 +2505,7 @@ t("round two, imagery: the budget is the sum of what the chosen recipes need, co
   const q = SHOW.qanoon.dna;
   if (q.motion?.patterns.some((p) => p.id === "sticky-media-swap") && q.layout.sections.some((s) => s.slot === "case-study")) assert.ok(q.imagery.shots.find((s) => s.slot === "case-study").count >= 3, "one photo per case");
   for (const k of Object.keys(SHOWCASE)) assert.doesNotMatch(SHOW[k].spec, /over the budget/, `${k}: the plan never breaks its own budget`);
-  assert.match(SHOW.attarhouse.spec, /The chosen recipes need \d+ of these/);
+  assert.match(SHOW.attarhouse.spec, /The chosen recipes are built on \d+ of these/);
 });
 
 t("round two, layout & type: one wide grid, one owner per heading size, every used weight loaded, the accent budget and sticky stacks", () => {
@@ -2552,7 +2556,8 @@ t("round two, niche copy: footers, pricing, nav and hero wording fit this brief"
   assert.doesNotMatch(qf, /[Pp]hone and email (?:in large type|at \d)/);
   assert.match(qf, /the main action \('Book a call'\)/);
   assert.match(qf, /never invent a number/);
-  assert.match(qf, /Social links only for accounts the client names/);
+  assert.match(qf, /No social accounts in the brief: 'own channels'/);
+  assert.doesNotMatch(qf, /Follow us\b|social links as words/, "the recipe's social row is rewritten, not just overruled");
   assert.match(localFooter(quote, "health-clinic", { product: "dental clinic, call 042 111 222 333" }), /phone and email in large type/, "a brief with a phone keeps it");
   // object-tiers is no longer subscription-only
   const tiers = getPricing("object-tiers");
@@ -2691,7 +2696,7 @@ t("round three, honest content: samples are labelled, the email headline is a pl
   if (SHOW["hisaab-ai"].dna.testimonials?.recipe.id === "drifting-rows") assert.match(block("hisaab-ai", "Testimonials — "), /no count in the head until real ones exist/);
   const real = testimonialsBlock(SHOW.attarhouse.dna.testimonials, briefFacts({ product: "attar shop, 4.9 on Google from 320 reviews, testimonials from customers" }, "beauty-skincare"));
   assert.doesNotMatch(real, /Sample content/, "real reviews in the brief: no sample line");
-  if (SHOW.smashbros.dna.layout.sections.some((s) => s.pattern.id === "proof-guest-rating-breakdown")) assert.match(SHOW.smashbros.spec, /\*\*No reviews in the brief:\*\* the score, count and sources are a labelled sample/);
+  if (SHOW.smashbros.dna.layout.sections.some((s) => s.pattern.id === "proof-guest-rating-breakdown")) assert.match(SHOW.smashbros.spec, /\*\*No reviews in the brief:\*\* the score, count and sources are a labelled placeholder \('Rating to come', with `data-replace`\), never a number/);
   // 4. a footer whose headline is the email, for a brief with no email: a placeholder at the same size, and the phone button is the main action
   for (const k of ["qanoon", "parhai"]) if (SHOW[k].dna.footer.recipe.id === "quiet-email-headline") {
     assert.match(block(k, "Footer — "), /\[REPLACE\] hello@your-domain/, k);
@@ -2755,7 +2760,7 @@ t("round three, catalog and CLI: changelog-on-homepage has a full recipe, the he
   assert.ok(full && full.wireframe && /375px/.test(full.description) && /leave it out/.test(full.description) && full.personality.length, "a recipe like its neighbours");
   for (const k of ["id", "name", "wireframe", "description", "personality", "bestFor", "generic", "seenOn"]) assert.ok(k in full, k);
   const h = SHOW["hisaab-ai"];
-  if (h.dna.layout.sections.some((s) => s.pattern.id === "changelog-on-homepage")) assert.match(h.spec, /\(`changelog-on-homepage`\)\n {3}A short dated list[^\n]*375px[\s\S]{0,400}View all releases ->/);
+  if (h.dna.layout.sections.some((s) => s.pattern.id === "changelog-on-homepage")) assert.match(h.spec, /\(`changelog-on-homepage`\)\n {3}A short dated list[^\n]*375px[\s\S]{0,800}View all releases ->/);
   // it competes once: the niche's own pattern, never twice
   for (const v of [0, 1, 2]) { const d = decide("Invoicing SaaS with release notes every week, free trial", {}, v); const dna = composeDNA(d.brief, d.direction, v); assert.ok(dna.layout.sections.filter((s) => s.pattern.id === "changelog-on-homepage").length <= 1); }
   // 12. the CLI help lists every catalog command cli.ts accepts
@@ -2769,6 +2774,174 @@ t("round three, catalog and CLI: changelog-on-homepage has a full recipe, the he
   assert.doesNotMatch(niche, /list_niches/);
   assert.match(niche, /get_niche_playbook with no arguments/);
   assert.doesNotMatch(readFileSync(new URL("../skills/tastekit-design/engine/lib/brief.js", import.meta.url), "utf8"), /list_niches/, "the skill's engine copy is rebuilt");
+});
+
+// ---------- round five: the showcase refresh's open notes (picks without content, rules that disagree, niche words) ----------
+const r5has = (k, rule, x = {}) => specConflicts(SHOW[k].d.direction, SHOW[k].d.brief, x.dna ?? SHOW[k].dna, x.spec ?? SHOW[k].spec).some((c) => c.rule === rule);
+const r5block = (spec, head) => { const i = spec.indexOf(`\n## ${head}`); return i < 0 ? "" : spec.slice(i, spec.indexOf("\n## ", i + 4)); };
+
+t("round five, picks: no score → no score section, no case study → no case story, no repeat of the hero's numbers, no nudge into a banned hue", () => {
+  const pick = (b, v, given = {}) => { const d = decide(b, given, v); return { d, dna: composeDNA(d.brief, d.direction, v) }; };
+  for (const v of [0, 1, 2]) {
+    // 2. Attar House names no reviews: never a section built around a score, and the Why never claims one
+    const attar = pick(SHOWCASE.attarhouse, v).dna;
+    assert.notEqual(attar.testimonials?.recipe.family, "ratings", `v${v}: ${attar.testimonials?.recipe.id}`);
+    assert.ok(!attar.testimonials?.why.some((w) => /review score/.test(w)), `v${v}: the Why claims a score`);
+    // 3. Parhai has no written case studies: no case story panel
+    assert.notEqual(pick(SHOWCASE.parhai, v).dna.testimonials?.recipe.id, "case-story-panel", `v${v}`);
+    // 11. the hero's number row already shows the brief's three figures: no stats section saying them again
+    const parhai = pick(SHOWCASE.parhai, v).dna;
+    if (heroShowsNumbers(parhai.hero.recipe)) {
+      assert.ok(!parhai.stats && !parhai.layout.sections.some((s) => s.slot === "stats"), `v${v}: ${parhai.stats?.recipe.id} repeats the number row`);
+      assert.match(parhai.layout.leftOut.find((l) => l.slot === "stats").why, /already shows the brief's figures/);
+    }
+  }
+  // the recipes carry the rule as data; a brief that has the content (or asks by name) still gets them
+  for (const [id, rule] of [["rating-summary", "no-reviews"], ["stay-reviews", "no-reviews"], ["case-story-panel", "no-case-studies"]]) assert.deepEqual(getTestimonial(id).redrawWhen, [rule], id);
+  const withScore = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickTestimonials({ brief: { product: "attar shop in Lahore, order online, 4.9 on Google from 320 reviews" }, nicheId: "beauty-skincare", rand: rng(i) }));
+  assert.ok(withScore.some((x) => x.recipe.family === "ratings"), "a brief with a score can still get the score section");
+  assert.ok(withScore.filter((x) => x.recipe.family === "ratings").every((x) => x.why.some((w) => /review score/.test(w))), "and its Why may say so");
+  assert.equal(pickTestimonials({ brief: { product: "an NGO", testimonials: "case-story-panel" }, nicheId: "nonprofit", rand: rng(1) }).recipe.id, "case-story-panel", "asked by name still wins");
+  const cases = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickTestimonials({ brief: { product: "a consultancy for NGOs, with case studies for Akhuwat and TCF" }, nicheId: "nonprofit", rand: rng(i) }).recipe.id);
+  assert.ok(cases.includes("case-story-panel"), `case studies in the brief: the panel can win (${cases})`);
+  // a re-draw touches only the briefs that landed on the recipe: a brief that never did picks as before
+  assert.equal(redrawn("a", [{ item: "a", score: 1 }], () => undefined, briefFacts({ product: "x" }), () => "b"), "a");
+  // 11. a hero with a number row and no stats asked: the section goes; asked by name, it stays
+  assert.ok(pick(SHOWCASE.parhai, 0, { stats: "sentence-figures" }).dna.stats, "asked stats stay");
+  const p = SHOW.parhai;
+  assert.ok(specConflicts(p.d.direction, p.d.brief, { ...p.dna, stats: { asked: false, recipe: getStats("sentence-figures"), why: [], alternatives: [] } }, p.spec).some((c) => c.rule === "stats"), "a stats section under a number-row hero is a conflict");
+  // a testimonials recipe picked against its redraw rule is a conflict
+  const a = SHOW.attarhouse;
+  assert.ok(r5has("attarhouse", "exclusion", { dna: { ...a.dna, testimonials: { ...a.dna.testimonials, asked: false, recipe: getTestimonial("rating-summary") } } }), "rating-summary with no score");
+  // the hue nudge never lands in a hue the direction bans (GoofyJin on neo-brutalist was nudged into corporate blue)
+  const nb = getDirection("neo-brutalist");
+  const gj = composeDNA({ product: "GoofyJin — organic coffee shop", vibe: "premium, bold, cinematic", motion: "cinematic", theme: "both" }, nb);
+  assert.ok(!bannedHue(gj.color.scales.primary.source, directionBans(nb)), gj.color.scales.primary.source);
+});
+
+t("round five, one rule per thing: email and social footers, samples, scores, photo counts, stand-ins, years, buttons, niche words", () => {
+  // 1. the email-headline footer with no email: the headline is the main action, the email a plain-text placeholder
+  const q = SHOW.qanoon, qf = r5block(q.spec, "Footer — ");
+  if (q.dna.footer.recipe.id === "quiet-email-headline") {
+    assert.match(qf, /\*\*Closing band:\*\* The main action \('Book a call'\) in the email's place and size/);
+    assert.match(qf, /\[REPLACE\] hello@your-domain` \(plain text with `data-replace`, not a mailto: link until the client gives the real address\)/);
+    assert.doesNotMatch(qf.replace(/\n- \*\*For this brief:\*\*[^\n]*/, ""), /The email address itself|broken at the @/);
+    assert.ok(r5has("qanoon", "footer", { spec: q.spec.replace(/The main action \('Book a call'\) in the email's place and size/, "The email address itself") }), "an email placeholder as the biggest line is a conflict");
+  }
+  // 5. every footer that shows an email gets the same placeholder (Attar House: phone and email in large type)
+  const af = r5block(SHOW.attarhouse.spec, "Footer — ");
+  if (/email/.test(af)) {
+    assert.match(af, /No email in the brief: wherever this footer shows the email, set `\[REPLACE\] hello@your-domain`/);
+    assert.ok(r5has("attarhouse", "footer", { spec: SHOW.attarhouse.spec.replace(/No email in the brief: wherever this footer shows the email[^\n]*?never invent one\. ?/, "") }), "an email with no placeholder is a conflict");
+  }
+  assert.ok(showsEmail("Phone and email at 20px") && !showsEmail("an email field with a coloured button"));
+  // 12. social icons the brief never names are rewritten to its own channels
+  const zf = r5block(SHOW["zameen-dha"].spec, "Footer — ");
+  assert.doesNotMatch(zf, /social icons|Follow us/);
+  if (SHOW["zameen-dha"].dna.footer.recipe.id === "scene-photo-glass-bar") {
+    assert.match(zf, /copyright left, own channels right/);
+    assert.ok(r5has("zameen-dha", "footer", { spec: SHOW["zameen-dha"].spec.replace("copyright left, own channels right", "copyright left, social icons right") }), "social icons for no accounts is a conflict");
+  }
+  // 6. samples vs the phone plan's 'Show more' (rating-summary asked by name, no quotes)
+  const rs = showcaseRun("attarhouse", 0, { testimonials: "rating-summary" });
+  const rt = r5block(rs.spec, "Testimonials — ");
+  assert.match(rt, /write 4 believable samples; on phones all 4 show and 'Show more' waits for real ones/);
+  assert.match(rt, /no review score: the score, count and source are a labelled placeholder \('Rating to come', with `data-replace`\), never a number/);
+  assert.ok(specConflicts(rs.d.direction, rs.d.brief, rs.dna, rs.spec.replace("; on phones all 4 show and 'Show more' waits for real ones", "")).some((c) => c.rule === "sample"), "4 samples then 'Show more' is a conflict");
+  // 7. one score rule everywhere: the layout's proof line and the hero's band say what the testimonials say
+  const sm = SHOW.smashbros;
+  if (sm.dna.layout.sections.some((s) => s.pattern.id === "proof-guest-rating-breakdown")) {
+    assert.match(sm.spec, /\*\*No reviews in the brief:\*\* the score, count and sources are a labelled placeholder \('Rating to come', with `data-replace`\), never a number/);
+    assert.ok(r5has("smashbros", "sample", { spec: sm.spec.replace(/are a labelled placeholder \('Rating to come', with `data-replace`\), never a number, until the real ones are given\./, "are a labelled sample (`data-replace`) until the real ones are given.") }), "a sample score that may be a number is a conflict");
+  }
+  if (sm.dna.hero.recipe.id === "peek-over-stat-band") {
+    assert.match(r5block(sm.spec, "Hero — "), /\*\*Proof numbers:\*\* the brief gives no reviews or figures: the rating and any count the hero prints is a labelled placeholder/);
+    assert.ok(r5has("smashbros", "sample", { spec: sm.spec.replace(/\n- \*\*Proof numbers:\*\*[^\n]*/, "") }), "a hero rating with no rule is a conflict");
+  }
+  assert.equal(heroProofLine(getHero("peek-over-stat-band"), briefFacts({ product: "burgers, 4.7 on Google from 900 reviews, 38,412 doubles sold" }, "restaurant")), "", "a brief with both needs no line");
+  // 4. a changelog with no releases in the brief: labelled sample rows
+  const h = SHOW["hisaab-ai"];
+  if (h.dna.layout.sections.some((s) => s.pattern.id === "changelog-on-homepage")) {
+    assert.match(h.spec, /\*\*Sample content:\*\* the brief names no releases: write four dated sample rows/);
+    assert.ok(r5has("hisaab-ai", "sample", { spec: h.spec.replace(/\n {3}\*\*Sample content:\*\* the brief names no releases[^\n]*/, "") }), "a changelog with no rule is a conflict");
+  }
+  assert.equal(briefFacts({ product: "invoicing app, release notes every Friday" }, "saas").releases, true);
+  // 8. the photo table never says "never trim" next to a row with its own fallback
+  assert.doesNotMatch(sm.spec, /never trim them/);
+  assert.match(sm.spec, /The chosen recipes are built on \d+ of these \([^)]*\): plan for all of them, or give a whole row its own fallback/);
+  assert.ok(r5has("smashbros", "imagery", { spec: sm.spec.replace(/: plan for all of them, or give a whole row its own fallback[^\n]*/, ": count them in, never trim them.") }), "never trim beside drawn thumbs is a conflict");
+  // 15–16. the stand-in line names every row of the client's own place, work, people or stock, and Commons for named places
+  const z = SHOW["zameen-dha"];
+  const zl = z.spec.match(/\*\*No photos from the client[^\n]*/)[0];
+  for (const r of ownShotRows(z.dna.imagery)) assert.ok(zl.includes(r), `stand-ins name ${r}`);
+  for (const r of ["product-grid", "features"]) if (z.dna.imagery.shots.some((s) => s.slot === r)) assert.ok(zl.includes(r), `listings and developments are the agency's own: ${r}`);
+  if (q.dna.imagery.shots.some((s) => s.slot === "case-study")) assert.match(q.spec, /\*\*No photos from the client[^\n]*\bcase-study\b/);
+  assert.match(zl, /Wikimedia Commons, with author and licence credited/);
+  assert.ok(r5has("zameen-dha", "imagery", { spec: z.spec.replace(zl, zl.replace(/\bproduct-grid, /, "")) }), "a stand-in line that skips the listings is a conflict");
+  assert.ok(r5has("zameen-dha", "imagery", { spec: z.spec.replace(zl, zl.replace(/Wikimedia Commons/, "a stock site")) }), "no Commons is a conflict");
+  // 10. no sepia in the wireframe, the brief's own year (or a placeholder), and the stamp says this brand
+  if (z.dna.layout.sections.some((s) => s.pattern.id === "story-heritage-block-thumb-row")) {
+    assert.match(z.spec, /'Since 2006' \(the brief's year\)/);
+    assert.doesNotMatch(z.spec, /sepia photo|Since 19xx|Since 1961/);
+    assert.ok(r5has("zameen-dha", "imagery", { spec: z.spec.replace("[ large photo ]", "[ large sepia photo ]") }), "a sepia wireframe is a conflict");
+    assert.ok(r5has("zameen-dha", "copy", { spec: z.spec.replace(/'Since 2006' \(the brief's year\)/, "'Since 19xx'") }), "Since 19xx is a conflict");
+  }
+  assert.doesNotMatch(SHOW.attarhouse.spec, />Roasted in Lahore|Since 2013/, "the stamp's sample text is the brand's own");
+  if (SHOW.attarhouse.dna.imagery.motifs.primary.id === "stamp-seal") assert.match(SHOW.attarhouse.spec, />Attar House • \[REPLACE\] one real fact •</);
+  assert.ok(r5has("attarhouse", "copy", { spec: SHOW.attarhouse.spec.replace(/\n## Imagery/, "\nRoasted in Lahore • Since 2013 •\n## Imagery") }), "a year the brief never gave is a conflict");
+  // 9. under an accent budget the main button is the accent, and the stand-in shade is far from it
+  const comp = r5block(h.spec, "Components");
+  if (/\*\*Accent budget/.test(h.spec)) {
+    assert.match(comp, /Primary button \(the main action\) is the accent, its one job under the Accent budget; secondary is ghost/);
+    assert.ok(r5has("hisaab-ai", "accent", { spec: h.spec.replace(/Primary button \(the main action\) is the accent, its one job under the Accent budget;/, "Primary button is the inverse of the background (white on black),") }), "an inverse primary under the budget is a conflict");
+    assert.match(h.spec, /uses ink or a primary step far from the accent \(100–200 or 800–900\)/);
+    assert.ok(r5has("hisaab-ai", "accent", { spec: h.spec.replace(/ink or a primary step far from the accent \(100–200 or 800–900\), never a near step that reads as the accent\./, "ink or a primary shade.") }), "any primary shade is a conflict");
+  }
+  assert.deepEqual(componentLines(getDirection("dev-noir"), undefined, []), getDirection("dev-noir").components, "no budget, no rewrite");
+  // 11. the sticky stack never sticks a section that holds links or a button
+  const p = SHOW.parhai, stuck = p.spec.match(/Stick only sections[^:]*: here ([^;]+);/)?.[1];
+  if (stuck) {
+    for (const x of focusableSlots(p.dna)) assert.doesNotMatch(stuck, new RegExp(`\\*\\*${x}\\*\\*`), x);
+    const f = [...focusableSlots(p.dna)].find((x) => p.dna.layout.sections.some((s) => s.slot === x && !/^(?:nav|hero|footer|pricing|team|features|testimonials)$/.test(x)));
+    if (f) assert.ok(r5has("parhai", "rhythm", { spec: p.spec.replace(`here ${stuck};`, `here ${stuck}, **${f}**;`) }), `sticking ${f} is a conflict`);
+  }
+  assert.ok(focusableSlots({ ...p.dna, stats: { recipe: getStats("sentence-figures") } }).has("stats"), "footnote links are focusable");
+  // 13. a team recipe studied on clinics speaks the agency's language
+  const zt = r5block(z.spec, "Team — ");
+  if (z.dna.team?.recipe.id === "care-team-by-role") {
+    assert.match(zt, /\(Sales by area, Rentals, Files and transfers\)/);
+    assert.match(zt, /a 48px 'Book a viewing' button after the last group/);
+    assert.doesNotMatch(zt, /Dentists|Hygienists|registration numbers|appointment/);
+    assert.ok(r5has("zameen-dha", "team", { spec: z.spec.replace("(Sales by area, Rentals, Files and transfers)", "(Dentists, Hygienists, Front desk)") }), "clinic roles in an agency is a conflict");
+  }
+  assert.match(localTeam("(Dentists, Hygienists, Front desk)", "health-clinic", {}), /Dentists/, "a clinic keeps its own");
+  // 14. the image notes fit the niche and the brief
+  assert.doesNotMatch(r5block(q.spec, "Imagery — "), /software: mostly product UI/);
+  assert.match(r5block(q.spec, "Imagery — "), /law and advisory firms: mostly type/);
+  assert.ok(r5has("qanoon", "imagery", { spec: q.spec.replace(/law and advisory firms: mostly type, at most 3 real photos \(the people, the office, the city\)/, "software: mostly product UI, at most 3 real photos (usually one customer story)") }), "the software note on a law firm is a conflict");
+  assert.deepEqual(BUDGETS.professional && [BUDGETS.professional.min, BUDGETS.professional.max], [BUDGETS.software.min, BUDGETS.software.max], "the same numbers: no decision moves");
+  const hi = r5block(h.spec, "Imagery — ");
+  if (h.dna.hero.recipe.assets === "render") {
+    assert.doesNotMatch(hi, /studio shot/);
+    assert.match(r5block(h.spec, "Hero — "), /The product's own object, drawn/);
+    assert.doesNotMatch(r5block(h.spec, "Hero — "), /mix-blend-mode: multiply/);
+    assert.ok(r5has("hisaab-ai", "imagery", { spec: h.spec.replace(/\| hero \| (\d+) \| [^|]*\|/, "| hero | $1 | one product render or studio shot on a plain background |") }), "a studio photo for an app hero is a conflict");
+  }
+  if (/trimmed because/.test(hi)) {
+    assert.match(hi, /trimmed because the direction's look is quiet/, "bold and futuristic is not a quiet brand");
+    assert.ok(r5has("hisaab-ai", "imagery", { spec: h.spec.replace("trimmed because the direction's look is quiet", "trimmed because the brand reads quiet") }), "'the brand reads quiet' for a bold brief is a conflict");
+  }
+});
+
+t("round five, lint: honest stand-in captions are not ', not X'; a footnote list is not three cards", () => {
+  for (const c of ["Stand-in photo, not one of our listings.", "Sample review, not a real customer yet.", "Stock photo, not our office in DHA."]) {
+    assert.equal(notXCount(`<figure><img src="a.jpg" alt="x"><figcaption>${c}</figcaption></figure>`), 0, c);
+    assert.ok(!detectCopyTells(`<main><p>${c}</p></main>`).findings.some((f) => f.id === "not-x-antithesis"), c);
+  }
+  assert.equal(notXCount(`<p>Smashed, not pressed.</p>`), 1, "a real antithesis still counts");
+  const r = (code) => audit(code).issues.map((i) => i.rule);
+  assert.ok(!r(`<style>.fnotes{display:grid;grid-template-columns:repeat(3,1fr)}.footnotes{grid-template-columns:repeat(3,1fr)}.sources{grid-template-columns:repeat(3,1fr)}</style>`).includes("three-card-grid"));
+  assert.ok(r(`<style>.features{grid-template-columns:repeat(3,1fr)}.benefits{grid-template-columns:repeat(3,1fr)}</style>`).includes("three-card-grid"), "feature cards still flagged");
 });
 
 // ---------- headroom: moving spec text behind fetch calls and trimming the bundle change no decision ----------
