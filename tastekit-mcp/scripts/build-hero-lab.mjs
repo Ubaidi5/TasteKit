@@ -187,7 +187,7 @@ node engine/cli.js heroes dental</code></div>
   <div class="hl-dbody"><div class="hl-dshot" id="hl-dshot"></div><div class="hl-dpw"><div class="hl-dphone" id="hl-dphone" tabindex="0" aria-label="Phone view, scrolls"></div><span class="hl-fold mono" id="hl-fold">375 × 667<br>end of the first screen</span></div></div>
 </dialog>
 
-${foot("..")}
+${foot("..", "heroes")}
 <script>
 ${SHELL_JS}
 (() => {

@@ -202,7 +202,7 @@ node engine/cli.js features switcher</code></div>
   <div class="hl-dbody"><div class="hl-dshot" id="hl-dshot"></div><div class="hl-dpw"><div class="hl-dphone" id="hl-dphone" tabindex="0" aria-label="Phone view, scrolls"></div><span class="hl-fold mono" id="hl-fold" style="border-top:0;padding-top:0">375px<br>scroll the phone;<br>rows swipe,<br>accordions open</span></div></div>
 </dialog>
 
-${foot("..")}
+${foot("..", "features")}
 <script>
 ${SHELL_JS}
 (() => {

@@ -224,7 +224,7 @@ node engine/cli.js \
   <div class="hl-dbody"><div class="hl-dshot" id="hl-dshot"></div><div class="hl-dpw"><div class="hl-dphone" id="hl-dphone" tabindex="0" aria-label="Phone view, scrolls"></div><span class="hl-fold mono" id="hl-fold" style="border-top:0;padding-top:0">375px<br>scroll the phone;<br>rows and<br>strips swipe</span></div></div>
 </dialog>
 
-${foot("..")}
+${foot("..", "gallery")}
 <script>
 ${SHELL_JS}
 (() => {

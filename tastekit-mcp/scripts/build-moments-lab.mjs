@@ -157,7 +157,7 @@ ${bar("moments", "..")}
   </nav>
 ${MOMENTS.map((m, i) => `${intro(m, i)}\n${demos[m.id]}\n<div class="spacer"></div>`).join("\n")}
 </main>
-${foot("..")}
+${foot("..", "moments")}
 <script>
 ${SHELL_JS}
 (() => {
