@@ -337,7 +337,7 @@ export const TESTIMONIALS = [
             tablet: "Two columns, the dark card spanning both on the first row.",
             watch: "A result without its label ('8×' alone) means nothing on a small card; keep the label on one line.",
         },
-        motion: "Each result counts up to its value once (700ms) as its card enters. Static under reduced motion.",
+        motion: "Each result eases up to its value once from ~80% of it (700ms, never from 0) as its card enters. Static under reduced motion.",
         a11y: "The result is real text with its label in the same element ('8× more qualified leads in 3 months'); cards are figures.",
         wireframe: ` Teams that stopped chasing invoices
 ┌──────────┐┌──────────┐┌▓▓▓▓▓▓▓▓▓▓┐

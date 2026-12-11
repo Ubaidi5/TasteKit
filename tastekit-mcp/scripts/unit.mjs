@@ -54,6 +54,14 @@ import { STORY_ASK, askedStory, pickStory, storyBlock, storyCatalog, storyObject
 import { BG_BASE, BG_FAMILIES, BG_PHONE_RULES, BG_PLACEMENTS, BG_RECIPES, BG_RULES, BG_RUNTIME, getBackground } from "../dist/data/backgrounds.js";
 import { BG_NO, MOTIF_SURFACE, WEBGL_SURFACE, askedBackground, backgroundBlock, backgroundCatalog, checkContrast, paletteVars, pickBackground, resolveColor } from "../dist/lib/backgrounds.js";
 import { WORK_ASK, WORK_NO, askedWork, pickWork, workAsPattern, workBlock, workCatalog, workContext, workCount, workKind } from "../dist/lib/work.js";
+import { nicheScores, resolveNiche } from "../dist/lib/library.js";
+import { focusedDNA } from "../dist/lib/decide.js";
+import { moodFitsDirection } from "../dist/lib/compose.js";
+import { statedPrices } from "../dist/lib/brief-utils.js";
+import { EXCLUDE_WHY, briefFacts, excludedBy } from "../dist/lib/exclusions.js";
+import { localSeals, localize, nicheCautions, pageAction } from "../dist/lib/wording.js";
+import { HISTORY_IDS, decorativeGradient, directionBans, frosted, specConflicts } from "../dist/lib/consistency.js";
+import { planShots } from "../dist/lib/imagery.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -2086,5 +2094,262 @@ t("backgrounds: the runtime pauses off screen and in a hidden tab, caps the pixe
     }
   });
 }
+
+
+// ---------- fixes from the six showcase builds (attarhouse, smashbros, zameen-dha, qanoon, hisaab-ai, parhai) ----------
+const SHOWCASE = {
+  attarhouse: "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation",
+  smashbros: "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation",
+  "zameen-dha": "Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing",
+  qanoon: "Qanoon & Co, a law firm in Islamabad for family, property and corporate law, four partners, free first consultation, book a call",
+  "hisaab-ai": "Hisaab AI, an AI bookkeeping app for Pakistani freelancers, reads bank SMS and invoices, files your tax summary, free trial then Rs 1,500 a month, bold and futuristic",
+  parhai: "Parhai Foundation, a nonprofit running 38 girls' schools in rural Sindh since 2011, 6,400 students enrolled, donate monthly or give zakat",
+};
+const showcaseRun = (k, v = 0, given = {}) => {
+  const d = decide(SHOWCASE[k], given, v);
+  const dna = composeDNA(d.brief, d.direction, v);
+  return { d, dna, spec: buildSpec(d.direction, d.brief, dna) };
+};
+const SHOW = Object.fromEntries(Object.keys(SHOWCASE).map((k) => [k, showcaseRun(k)]));
+
+t("niche: product signals outweigh the topic words service firms share (43-brief table)", () => {
+  const T = [
+    [SHOWCASE["hisaab-ai"], ["saas", "ai-product", "fintech"]], [SHOWCASE.attarhouse, "beauty-skincare"], [SHOWCASE.smashbros, "restaurant"],
+    [SHOWCASE["zameen-dha"], "real-estate"], [SHOWCASE.qanoon, "law-consulting"], [SHOWCASE.parhai, "nonprofit"],
+    ["Chartered accountants in Lahore", "law-consulting"], ["Malik & Co, chartered accountants in Lahore, tax returns and audit for SMEs", "law-consulting"],
+    ["Bookkeeping services for small businesses in Karachi", "law-consulting"], ["Tax consultant for freelancers, download our free filing checklist", "law-consulting"],
+    ["Family lawyer in Rawalpindi, book a consultation", "law-consulting"], ["Legal advice for overseas Pakistanis, sign up for our newsletter", "law-consulting"],
+    ["A bookkeeping app for freelancers", ["saas", "fintech"]], ["Invoicing software for agencies, 14-day free trial", "saas"],
+    ["Accounting SaaS for small shops, Rs 999 a month", "saas"], ["Tax filing app for salaried Pakistanis", ["saas", "fintech"]],
+    ["AI legal assistant that drafts contracts, free trial", ["ai-product", "saas"]], ["An AI-powered tax return tool, sign up free", ["ai-product", "saas"]],
+    ["Contract review platform for in-house legal teams, per month pricing", "saas"], ["Bachat — a savings app for young Pakistanis", "fintech"],
+    ["Budgeting app with a free trial", "fintech"], ["Workout app with personal training plans", "fitness-gym"], ["Language learning app for kids", "edtech"],
+    ["Design agency in Lahore for brands", "creative-agency"], ["Branding studio, download our portfolio", "creative-agency"],
+    ["Project management app for design agencies, free trial", "saas"], ["Architecture firm in Islamabad", "architecture-studio"],
+    ["Floor plan app for architects, Rs 2,000 a month", "saas"], ["Dental clinic in DHA Karachi, book an appointment", "health-clinic"],
+    ["Telehealth app for therapy sessions", "health-clinic"], ["Biryani delivery in Karachi", "restaurant"], ["Boutique hotel in Hunza", "hotel-travel"],
+    ["A chatbot for customer support, sign up free", "ai-product"], ["Open source database for developers", "developer-tool"],
+    ["Wedding planner in Lahore", "wedding"], ["Streetwear brand online store", "fashion-ecommerce"], ["Hand-thrown ceramics shop", "furniture-home"],
+    ["Charity running free clinics, donate monthly", "nonprofit"], ["Gold jewellery store in Anarkali", "jewelry"],
+    ["Personal trainer in Islamabad, free trial class", "fitness-gym"], ["HR software for startups", "saas"],
+    ["Recruitment agency for tech talent", "law-consulting"], ["Management consulting firm for family businesses", "law-consulting"],
+  ];
+  assert.ok(T.length >= 30);
+  for (const [b, want] of T) {
+    const got = detectNiche(b)?.id;
+    assert.ok(Array.isArray(want) ? want.includes(got) : got === want, `${b} → ${got} (want ${want}; ${JSON.stringify(nicheScores(b).slice(0, 3))})`);
+  }
+  assert.notEqual(SHOW["hisaab-ai"].d.niche?.id, "law-consulting", "the showcase bug: an AI bookkeeping app read as a law/accounting firm");
+});
+
+t("niche: a forced niche (brief field / --niche) wins, and an unknown one fails loudly", () => {
+  const d = decide(SHOWCASE["hisaab-ai"], { niche: "fintech" });
+  assert.equal(d.niche?.id, "fintech");
+  assert.equal(d.brief.niche, "fintech", "the forced niche is pinned in the brief");
+  assert.equal(decide("Chartered accountants in Lahore", { niche: "SaaS" }).niche?.id, "saas", "names resolve too");
+  assert.equal(resolveNiche("law-consulting")?.id, "law-consulting");
+  assert.equal(resolveNiche("you decide"), undefined);
+  const cli = (...args) => spawnSync("node", ["dist/cli.js", ...args], { encoding: "utf8" });
+  const ok = cli("decide", "Chartered accountants in Lahore", "--niche", "fintech");
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match(ok.stdout, /Niche: \*\*[^*]+\*\* \(yours;/);
+  const bad = cli("decide", "a site", "--niche", "zzqx-not-a-niche");
+  assert.notEqual(bad.status, 0);
+  assert.match(bad.stderr + bad.stdout, /Unknown niche[\s\S]*law-consulting/);
+  assert.match(decide("Chartered accountants in Lahore").niche && formatDecisionsText("Chartered accountants in Lahore"), /wrong\? pass `niche`/);
+});
+function formatDecisionsText(b) { return spawnSync("node", ["dist/cli.js", "decide", b], { encoding: "utf8" }).stdout.split("---")[0]; }
+
+t("palette: the six showcase briefs get six palettes that fit their directions, and the palette tool agrees with decide", () => {
+  for (const v of [0, 1, 2]) {
+    const runs = v ? Object.keys(SHOWCASE).map((k) => showcaseRun(k, v)) : Object.values(SHOW);
+    const ids = runs.map((r) => r.dna.color.mood.id);
+    const primaries = runs.map((r) => r.dna.color.light.primary ?? r.dna.color.scales.primary.source);
+    assert.equal(new Set(primaries).size, 6, `variant ${v}: six distinct primaries (${primaries})`);
+    // The default (variant 0) gives six different moods; a re-roll can land two briefs on one direction, and then on
+    // one mood family, still tinted per brand (the primaries above stay distinct).
+    assert.ok(new Set(ids).size >= (v ? 4 : 6), `variant ${v}: moods vary (${ids})`);
+    for (const r of runs) assert.ok(moodFitsDirection(r.dna.color.mood, r.d.direction.id), `${r.d.direction.id} can't wear ${r.dna.color.mood.id}`);
+  }
+  // direction constraints, over every mood
+  for (const m of MOODS) {
+    if (m.accent.c < 0.12) assert.ok(!moodFitsDirection(m, "neo-brutalist"), `neo-brutalist is loud, not ${m.id}`);
+    if (m.strategy !== "ink-only" && m.accent.c < 0.12) assert.ok(!moodFitsDirection(m, "monochrome-ink"), `monochrome-ink: ink or one hard accent, not ${m.id}`);
+  }
+  for (const k of ["hisaab-ai", "qanoon"]) {
+    const { d, dna } = SHOW[k];
+    assert.equal(focusedDNA({ ...d.brief, product: SHOWCASE[k] }).color.mood.id, dna.color.mood.id, `${k}: palette tool = decide`);
+    const cli = spawnSync("node", ["dist/cli.js", "palette", "--product", SHOWCASE[k]], { encoding: "utf8" }).stdout;
+    assert.match(cli, new RegExp("`" + dna.color.mood.id + "`"), `${k}: palette CLI names decide's mood`);
+  }
+  assert.ok(contrast(SHOW.parhai.dna.color.light.border, SHOW.parhai.dna.color.light.bg) >= 3, "an ink-outline direction keeps an ink --border");
+});
+
+t("motion intent: scroll animation / 3D / animated raise motion to expressive; negations and 3D printing don't", () => {
+  for (const b of ["perfume shop, scroll animation", "a site for my gym with 3D", "animated website for my bakery", "parallax portfolio", "law firm site with scroll effects"])
+    assert.match(decide(b).brief.motion, /^(?:expressive|cinematic)/, b);
+  assert.match(decide("perfume shop, scroll animation").brief.motion, /you asked for/);
+  for (const b of ["site for my dental clinic", "dental clinic, no animation please", "3D printing service in Lahore", "law firm, no scroll animation"])
+    assert.doesNotMatch(decide(b).brief.motion, /you asked for/, b);
+  assert.equal(decide("site for my dental clinic").brief.motion, "subtle");
+  assert.match(SHOW.attarhouse.d.brief.motion, /^expressive/, "attarhouse asked for scroll animation (was subtle)");
+  assert.equal(motionLevel({ product: "x", motion: "scroll animation" }), "expressive");
+  // a gentle story never comes with a pinned phone plan
+  for (const k of Object.keys(SHOWCASE)) for (const v of [0, 1, 2]) {
+    const { dna, spec } = v ? showcaseRun(k, v) : SHOW[k];
+    if (!dna.story?.gentle) continue;
+    const phone = spec.slice(spec.indexOf("## Motion story")).match(/\*\*Phone:\*\*[^\n]*/)?.[0] ?? "";
+    assert.doesNotMatch(phone.replace(/no pin[^.;]*/gi, ""), /\bpin(?:s|ned)?\b/i, `${k} v${v}: gentle story, pinned phone plan`);
+  }
+});
+
+t("stated price: parsed, placed, and given a pricing section (hisaab: one price)", () => {
+  assert.deepEqual(statedPrices("free trial then Rs 1,500 a month"), ["Rs 1,500 a month", "free trial"]);
+  assert.ok(statedPrices("$12 per month, 14-day trial").length === 2);
+  assert.deepEqual(statedPrices("38 schools since 2011, 6,400 students"), [], "counts and years are not prices");
+  const h = SHOW["hisaab-ai"];
+  assert.ok(h.dna.pricing, "a stated price gets a pricing section (was none)");
+  assert.equal(h.dna.pricing.recipe.id, "one-price", "one stated price → one-price");
+  assert.match(h.spec, /\*\*Stated price:\*\* [^\n]*show it in the Pricing section/);
+  assert.match(h.spec, /\*\*Stated price:\*\* [^\n]*Rs 1,500 a month/);
+  assert.doesNotMatch(SHOW.parhai.spec, /\*\*Stated price:\*\*/);
+  const food = decide("Smash Bros, smash burger joint, the double smash is Rs 1,450");
+  const fs = buildSpec(food.direction, food.brief, composeDNA(food.brief, food.direction, 0));
+  assert.match(fs, /\*\*Stated price:\*\* Rs 1,450/);
+});
+
+t("exclusions: a recipe is never picked against its own structured 'don't use when' rules", () => {
+  const f = (b, n) => briefFacts({ product: b }, n);
+  assert.equal(excludedBy(["no-live-availability"], f("burger joint, book a table", "restaurant")), "no-live-availability");
+  assert.equal(excludedBy(["no-live-availability"], f("burger joint, book online via our booking system", "restaurant")), undefined);
+  assert.equal(excludedBy(["few-dated-points"], f("since 2011", "nonprofit")), "few-dated-points");
+  assert.equal(excludedBy(["few-dated-points"], f("2019 2020 2021 2022 growth", "nonprofit")), undefined);
+  assert.equal(excludedBy(["online-only"], f(SHOWCASE["hisaab-ai"], "saas")), "online-only");
+  assert.equal(excludedBy(["not-sold-by-class"], f("real estate agency", "real-estate")), "not-sold-by-class");
+  assert.equal(excludedBy(["not-sold-by-class"], f("yoga studio, class passes", "fitness-gym")), undefined);
+  assert.equal(excludedBy(["no-photos"], f("law firm", "law-consulting")), "no-photos");
+  assert.equal(excludedBy(["no-photos"], f("law firm with our own photos of the team", "law-consulting")), undefined);
+  assert.equal(excludedBy(["single-location"], f("law firm in Islamabad", "law-consulting")), "single-location");
+  assert.equal(excludedBy(["single-location"], f("offices in Lahore and Karachi", "law-consulting")), undefined);
+  assert.equal(excludedBy(["no-phone"], f("book a call", "law-consulting")), "no-phone", "'book a call' is not a phone number");
+  assert.equal(excludedBy(["no-phone"], f("WhatsApp 0300 5550188", "real-estate")), undefined);
+  assert.ok(Object.keys(EXCLUDE_WHY).length === 7);
+  // the showcase picks the notes flagged
+  assert.notEqual(SHOW.smashbros.dna.contact?.recipe.id, "availability-bar");
+  assert.notEqual(SHOW.parhai.dna.stats?.recipe.id, "annotated-growth");
+  assert.notEqual(SHOW["hisaab-ai"].dna.footer.recipe.id, "visit-quote-band");
+  assert.notEqual(SHOW["zameen-dha"].dna.pricing?.recipe.id, "pass-ladder");
+  assert.notEqual(SHOW.qanoon.dna.footer.recipe.id, "quiet-clock-locations");
+  // the data: every recipe whose prose says it needs photos carries the structured rule (the bundle strips prose)
+  for (const r of FEATURES.filter((x) => /photo/i.test(x.carrier ?? ""))) assert.ok(r.excludeWhen?.includes("no-photos"), `features ${r.id}`);
+  for (const [id, rule, list] of [["availability-bar", "no-live-availability", CONTACT_RECIPES], ["annotated-growth", "few-dated-points", STATS_RECIPES], ["visit-quote-band", "online-only", FOOTERS],
+    ["quiet-clock-locations", "single-location", FOOTERS], ["pass-ladder", "not-sold-by-class", PRICING_RECIPES], ["utility-strip", "no-phone", NAV_RECIPES]])
+    assert.ok(list.find((x) => x.id === id)?.excludeWhen?.includes(rule), `${id} carries ${rule}`);
+  // and over many briefs no picker breaks its rules (an asked recipe excepted)
+  for (const b of [...Object.values(SHOWCASE), "SaaS for restaurant inventory", "yoga studio in Karachi", "architecture studio in Islamabad", "skincare brand, Rs 2,500 serum"]) for (const v of [0, 1, 2]) {
+    const d = decide(b, {}, v); const dna = composeDNA(d.brief, d.direction, v); const facts = briefFacts(d.brief, dna.niche?.id);
+    for (const x of [dna.features, dna.footer, dna.stats, dna.pricing, dna.faq, dna.process, dna.contact, dna.nav]) if (x && !x.asked) assert.equal(excludedBy(x.recipe.excludeWhen, facts), undefined, `${b} v${v}: ${x.recipe.id}`);
+  }
+});
+
+t("niche leakage: the page's own action, no US charity seals, law/phone cautions", () => {
+  const a = SHOW.attarhouse;
+  assert.equal(pageAction("beauty-skincare", a.d.brief), "Order on WhatsApp");
+  const navHero = a.spec.slice(a.spec.indexOf("## Navigation"), a.spec.indexOf("## Page composition"));
+  assert.doesNotMatch(navHero, /\bReserve\b|Reserve a table/, "attar house is not a restaurant");
+  assert.equal(localize("[date][guests][Check ->] booking bar", "real-estate", SHOW["zameen-dha"].d.brief), "[buy/rent][area][budget][Search ->] search bar");
+  assert.equal(localize("[date][guests][Check ->]", "hotel-travel", { product: "hotel" }), "[date][guests][Check ->]", "hotels keep their booking bar");
+  assert.equal(localize("a Reserve button", "beauty-skincare", { product: "order on WhatsApp" }), "an Order on WhatsApp button");
+  assert.match(localize("[Main action] after each section", "law-consulting", SHOW.qanoon.d.brief), /\[ Book a call \]/);
+  for (const k of Object.keys(SHOWCASE)) assert.doesNotMatch(SHOW[k].spec, /Charity Navigator|GuideStar|GIVE NOW|\[Main action\]/, k);
+  const law = nicheCautions("law-consulting", SHOW.qanoon.d.brief).join(" ");
+  assert.match(law, /bar councils/);
+  assert.match(law, /No phone number in the brief/, "qanoon gave no phone: never assume one");
+  assert.match(SHOW.qanoon.spec, /Past results do not guarantee future outcomes/);
+  assert.equal(nicheCautions("real-estate", SHOW["zameen-dha"].d.brief).some((c) => /No phone/.test(c)), false, "WhatsApp is a phone");
+  assert.match(nicheCautions("nonprofit", SHOW.parhai.d.brief).join(" "), /no US charity ratings/);
+  const us = decide("a US food bank nonprofit in Ohio, $25 feeds a family, donate");
+  assert.match(buildSpec(us.direction, us.brief, composeDNA(us.brief, us.direction, 0)), /Charity Navigator/, "a US charity keeps its US seals");
+});
+
+t("consistency: no generated spec contradicts itself (italic, gradients, count-ups, inversion, borders, history, images, story, price)", () => {
+  assert.ok(decorativeGradient("a soft aurora gradient behind the headline"));
+  assert.ok(frosted("frosted glass bar"));
+  assert.ok(directionBans(getDirection("neo-brutalist")).gradients);
+  const briefs = [...Object.values(SHOWCASE), "website for my bakery in Lahore", "site for my dental clinic in Karachi", "a bold, playful website for my gym",
+    "portfolio for a wedding photographer, moody and cinematic", "landing page for a developer tool that lints SQL, free tier then $12 a month", "AI note-taking app for students, 3D hero",
+    "boutique hotel in Hunza, book a room", "specialty coffee roaster, subscription $18 a month", "architecture studio in Islamabad, minimal", "yoga studio in Karachi, class passes",
+    "fashion label, new collection, shop the look", "a nonprofit animal shelter, adopt or donate", "SaaS for restaurant inventory, scroll animation, animated", "creative agency in Dubai, award-winning, parallax",
+    "luxury watch brand, quiet luxury", "kids' toy shop, playful and colourful", "real estate agency in Bahria Town, plots for sale", "crypto wallet, futuristic, webgl",
+    "skincare brand with vitamin C serum, Rs 2,500", "barbershop in Islamabad, book a cut", "music festival in Karachi, tickets from Rs 3,000", "craft brewery taproom, events every Friday",
+    "home cleaning service, book online, from Rs 2,000", "Chartered accountants in Lahore, tax returns and audit"];
+  assert.ok(briefs.length >= 30);
+  let max = 0;
+  for (const b of briefs) for (const v of [0, 1, 2]) {
+    const d = decide(b, {}, v); const dna = composeDNA(d.brief, d.direction, v); const spec = buildSpec(d.direction, d.brief, dna);
+    max = Math.max(max, spec.length);
+    assert.deepEqual(specConflicts(d.direction, d.brief, dna, spec), [], `${b} v${v} (${d.direction.id})`);
+    assert.ok(dna.layout.sections.filter((s) => HISTORY_IDS.has(s.pattern.id)).length <= 1, `${b} v${v}: one history section`);
+  }
+  assert.ok(max < 60000, `largest spec ${max} chars`);
+  // the checker itself catches what it should
+  const { d, dna, spec } = SHOW.parhai;
+  assert.ok(specConflicts(d.direction, d.brief, dna, spec + "\n- Numbers count up from 0 on scroll.").some((c) => c.rule === "count-up"));
+  assert.ok(specConflicts(d.direction, d.brief, { ...dna, color: { ...dna.color, light: { ...dna.color.light, border: "#EEEEEE" } } }, spec).some((c) => c.rule === "border"));
+});
+
+t("consistency: italic only on faces that have one; photo-carried recipes get photos, also on portfolios", () => {
+  const a = SHOW.attarhouse;
+  if (!a.dna.typography.display.italics) assert.match(a.spec, /\*\*Emphasis:\*\*[^\n]*upright \(no italic:/);
+  const shots = planShots({ sections: [{ slot: "hero", pattern: { id: "x", name: "x", description: "" } }, { slot: "features", pattern: { id: "index-preview", name: "i", description: "", photoCarried: true, images: 5 } }],
+    niche: library().niches.find((n) => n.id === "creative-agency"), budget: { min: 0, max: 2, why: "" } });
+  assert.ok(shots.shots.some((s) => s.slot === "features" && s.count >= 3 && /own project photos/.test(s.subject)), "a portfolio's photo-carried recipe is fed its own work");
+  const z = SHOW["zameen-dha"];
+  for (const s of z.dna.layout.sections.filter((x) => x.pattern.photoCarried)) assert.ok(z.dna.imagery.shots.some((x) => x.slot === s.slot), `zameen ${s.slot} has photos`);
+});
+
+t("audit false positives from the showcase sites", () => {
+  for (const css of [".times{display:grid;grid-template-columns:repeat(3,1fr)}", "dl.psr{display:grid;grid-template-columns:repeat(3,1fr)}", ".quick{display:grid;grid-template-columns:repeat(3,1fr)}"])
+    assert.ok(!rules(`<style>${css}${css.replace(/^[^{]+/, ".slots")}</style><h1>a</h1>`).includes("three-card-grid"), css);
+  const tells = (h) => detectCopyTells(`<h1>${h}</h1><p>x</p>`).findings.map((f) => f.id);
+  assert.ok(!tells("10 marla plot, sold in November").includes("mirrored-pair-headline"), "a captioned fact is not a slogan");
+  assert.ok(tells("Serious beans, goofy people.").includes("mirrored-pair-headline"), "the real tell still fires");
+  assert.ok(!detectCopyTells("<footer><p>General information, not legal advice.</p></footer>").findings.some((f) => f.id === "not-x-antithesis"), "the legal disclaimer is not a tell");
+  assert.ok(detectCopyTells("<p>Built for builders, not tourists.</p>").findings.some((f) => f.id === "not-x-antithesis"));
+  const heads = ["Plans", "Team", "Process", "Results", "Contact"].map((h) => `<h2>${h}</h2><p>Every month we file your return, reconcile the bank feed and send a summary.</p>`).join("");
+  assert.ok(!rules(`<h1>Hisaab</h1>${heads}`).includes("short-heads"), "short labels with full subheads are a type system, not a tell");
+  assert.ok(rules(`<h1>Hisaab</h1>${["Plans", "Team", "Process", "Results", "Contact"].map((h) => `<h2>${h}</h2><p>Hi.</p>`).join("")}`).includes("short-heads"));
+});
+
+t("hand-drawn-marks: no vector-effect (it breaks the stroke-dash draw in a scaled SVG)", () => {
+  const m = MOTIFS.find((x) => x.id === "hand-drawn-marks");
+  assert.ok(m);
+  assert.doesNotMatch(m.css.replace(/\/\*[\s\S]*?\*\//g, ""), /vector-effect/);
+  assert.doesNotMatch(m.html, /vector-effect/);
+  assert.match(m.html, /pathLength="1"/, "the draw relies on pathLength, which non-scaling-stroke breaks");
+});
+
+t("photo data: the classroom stand-in is captioned for what it shows; Basteleur warns names with 'AI'", () => {
+  for (const f of ["pricing-renders", "pricing-phone-renders", "contact-renders", "contact-phone-renders"]) {
+    const src = readFileSync(new URL(`./${f}.mjs`, import.meta.url), "utf8");
+    assert.doesNotMatch(src, /Girls in a classroom|hands raised|at one of the partner schools/, f);
+  }
+  const bast = library().fonts.find((x) => x.family === "Basteleur");
+  assert.ok(bast?.capsCaution && /AI/.test(bast.capsCaution));
+  for (const v of [0, 1, 2, 3, 4, 5]) {
+    const d = decide(SHOWCASE["hisaab-ai"], {}, v);
+    assert.notEqual(composeDNA(d.brief, d.direction, v).typography.display.family, "Basteleur", `v${v}`);
+  }
+});
+
+t("count-ups: every count-up line eases from ~80%, never from 0", () => {
+  for (const k of Object.keys(SHOWCASE)) for (const line of SHOW[k].spec.split("\n"))
+    if (!/^#/.test(line) && /count(?:s|-)? ?ups?\b|counts? up\b/i.test(line)) assert.match(line, /80%|never from 0/, `${k}: ${line.slice(0, 80)}`);
+  const doc = motionRecipeDoc("counter-up");
+  assert.match(doc, /end \* 0\.8/, "eases from 80% of the value");
+  assert.match(doc, /<span data-count="12480">12,480<\/span>/, "the real number is in the HTML (no JS, no motion: still true)");
+  assert.match(doc, /prefers-reduced-motion/);
+  assert.match(doc, /querySelectorAll\('\[data-count\]'\)/, "every stat, not just the first");
+});
 
 console.log(`✔ unit: ${n} regression groups passed`);

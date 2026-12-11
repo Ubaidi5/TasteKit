@@ -1,6 +1,7 @@
 // Picks the page's features section from the features catalog: a full recipe (what carries each feature, how
 // the items are arranged, what switches or scrolls, a phone plan), plus two alternatives from other families.
 import { FEATURE_FAMILIES, FEATURE_PHONE_LAYOUTS, FEATURE_PHONE_RULES, FEATURE_PHONE_SUMMARY, FEATURES, featureFamilyOf, getFeature } from "../data/features.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
@@ -105,11 +106,11 @@ export function featureContext(b, opts) {
 export function pickFeatures(opts) {
     const b = opts.brief;
     const ctx = featureContext(b, opts);
-    const scored = FEATURES.filter((f) => !(opts.noPin && f.pins)).map((f) => ({ f, ...scoreFeatures(f, ctx) }));
+    const scored = enforceExclusions(FEATURES.filter((f) => !(opts.noPin && f.pins)).map((f) => ({ f, ...scoreFeatures(f, ctx) })), (x) => x.f.excludeWhen, briefFacts(opts.brief, opts.nicheId));
     const askedRaw = b.features ? askedFeatures(b.features) : undefined;
     const asked = askedRaw && !(opts.noPin && askedRaw.pins) ? askedRaw : undefined;
     const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.f, score: x.score })), opts.rand, 5, 2);
-    const ranked = scored.filter((x) => x.f.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+    const ranked = scored.filter((x) => x.score > -Infinity && x.f.family !== chosen.family).sort((a, b2) => b2.score - a.score);
     const alternatives = [];
     for (const x of ranked) {
         if (alternatives.length >= 2)
@@ -131,6 +132,7 @@ export function featuresAsPattern(f) {
         personality: f.personality,
         bestFor: f.bestFor,
         images: f.images,
+        photoCarried: !!f.excludeWhen?.includes("no-photos"),
     };
 }
 const ASSET_NOTE = {

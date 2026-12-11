@@ -948,7 +948,7 @@ Centred headline and one button over a warm gradient glow; below, an inset glass
 - **Image:** focal point: —. Text safe zone: —. Without the asset: —.
 - **Around the headline:** 4 stat cards: bars, waveform, ticks, line; change indicators with arrows.
 - **Action:** One glowing pill button.
-- **Motion:** Numbers count up once; charts draw in. Reduced motion: everything static in its final place.
+- **Motion:** Numbers ease up once from ~80% of their value (never from 0); charts draw in. Reduced motion: everything static in its final place.
 - **Accessibility:** Stats are text; charts aria-hidden.
 - **Don't use when:** No real numbers (never invent stats).
 
@@ -987,7 +987,7 @@ We are pioneers in quiet software.   [Talk to us]
 - **Image:** focal point: —. Text safe zone: —. Without the asset: —.
 - **Around the headline:** number row; logo strip.
 - **Action:** Button beside the headline.
-- **Motion:** Count-up on view. Reduced motion: everything static in its final place.
+- **Motion:** Numbers ease up once on view from ~80% of their value (never from 0), or stay still. Reduced motion: everything static in its final place.
 - **Accessibility:** Numbers read with units.
 - **Don't use when:** Brands without verifiable numbers.
 

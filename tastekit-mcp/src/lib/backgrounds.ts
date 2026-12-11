@@ -128,6 +128,8 @@ export interface BackgroundContext {
   slots?: string[];
   /** slots that carry a scroll moment */
   momentSlots?: string[];
+  /** the direction bans gradients: no gradient or glow surface */
+  bansGradients?: boolean;
   rand: () => number;
 }
 
@@ -153,6 +155,7 @@ export function scoreBackground(r: BackgroundRecipe, o: BackgroundContext): { sc
 function eligible(r: BackgroundRecipe, o: BackgroundContext): boolean {
   if (r.offer === "ask") return false;
   if (o.nicheId && r.avoidNiches.includes(o.nicheId)) return false;
+  if (o.bansGradients && /gradient|aurora|glow|rays|silk/i.test(`${r.id} ${r.name}`)) return false;
   if (r.needsHue && o.inkOnly) return false;
   if (r.surface === "light" && o.theme === "dark") return false;
   if (r.offer === "default") return true;

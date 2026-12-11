@@ -217,7 +217,7 @@ export function storyBlock(s) {
     return `## Motion story — ${p.name} (\`${p.id}\`, ${storyFamilyOf(p).name})
 ${s.asked ? "You asked for it." : `Why: ${s.why[0]}.`} Right after the hero. ${how}
 - **Assets:** ${assetLine(p)}, planned not made (prompts in the recipe); no AI: real photos or CSS shapes. Text stays real text.
-- **Phone:** ${m.layout}, ${m.pin.split(/;|\.(?=\s|$)/)[0].replace(/^./, (c) => c.toLowerCase())}. **Reduced motion:** the composed still.
+- **Phone:** ${m.layout}, ${s.gentle || !p.pins ? "no pin either (gentle on every width)" : m.pin.split(/;|\.(?=\s|$)/)[0].replace(/^./, (c) => c.toLowerCase())}. **Reduced motion:** the composed still.
 Recipe, code, prompts: \`get_story_catalog({ id: "${p.id}" })\`. Others: ${s.alternatives.map((a) => `\`${a.id}\``).join(", ")}.`;
 }
 /** The phone plan, in full. */

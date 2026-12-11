@@ -79,6 +79,10 @@ const ASPECT = {
     features: "4:3 real product or place moments, not stock concepts",
     process: "4:3",
     "contact-booking": "3:2 of the actual place or entrance",
+    footer: "wide (21:9 on desktop, 4:5 crop on phones), calm area where the text sits",
+    stats: "3:2 of the place the numbers count",
+    faq: "4:5 of the place or the product in use",
+    pricing: "4:3, one per package, same light",
 };
 const SLOT_WORDS = {
     hero: /hero|full[- ]bleed|wide|landscape|atmos|interior|exterior|lifestyle|editorial|campaign/i,
@@ -91,6 +95,7 @@ const SLOT_WORDS = {
     "menu-list": /dish|food|plate|drink|coffee|cup|menu|close/i,
     team: /portrait|people|team|staff|founder|face/i,
     features: /in use|hands|real|product|people/i,
+    footer: /exterior|street|place|landscape|atmos|interior|room/i,
     process: /process|hands|making|steps?/i,
     "contact-booking": /exterior|street|entrance|place|room|space|interior/i,
 };
@@ -102,6 +107,8 @@ function subjectFor(slot, niche) {
     const re = SLOT_WORDS[slot];
     return (re && pool.find((x) => re.test(x))) ?? pool[0] ?? "the real product, place or people of this brand";
 }
+/** The section's recipe is carried by its photos (catalog recipes say so; a menu of photo rows does too). */
+const carried = (p) => !!p && (p.photoCarried ?? /^menu-.*photo/i.test(p.id));
 export function planShots(opts) {
     const nicheWord = opts.niche?.name.split(/[\/(]/)[0].trim().toLowerCase() ?? "";
     const shots = [];
@@ -109,11 +116,18 @@ export function planShots(opts) {
     const portfolio = BUDGETS.portfolio.niches.includes(opts.niche?.id ?? "");
     const isTile = (slot) => TILE_SLOTS.has(slot) || (portfolio && slot === "gallery");
     for (const { slot, pattern } of opts.sections) {
-        if (["nav", "footer"].includes(slot))
+        if (slot === "nav")
+            continue;
+        // A footer only gets photos when its recipe is carried by one (a scene, a quote band over a photo).
+        if (slot === "footer" && !carried(pattern))
             continue;
         const owner = opts.moments?.find((m) => m.slot === slot)?.moment;
         const moment = owner?.id;
         let count = slotCount(slot, pattern, opts.niche?.id);
+        // The chosen recipe is carried by photos (a mosaic, a photo per step, round photo rows): it gets them. A plan
+        // that said "no photos in features" next to a photo mosaic contradicted itself.
+        if (carried(pattern))
+            count = Math.max(count, Math.min(pattern.images || 3, 8));
         // A moment's section always gets the photos the moment needs (a counter-scrolling wall with no photos is nothing).
         if (owner?.minImages)
             count = Math.max(count, owner.id === "counter-columns" ? 9 : owner.minImages);
@@ -123,19 +137,22 @@ export function planShots(opts) {
             count = Math.max(count, 6);
         else if (moment === "zoom-through-hero")
             count = 1;
-        if (portfolio && !isTile(slot) && slot !== "hero" && !moment)
-            count = 0; // no decorative photos on portfolios
+        // No decorative photos on portfolios; a recipe carried by photos is fed the studio's own work instead.
+        if (portfolio && !isTile(slot) && slot !== "hero" && !moment && !carried(pattern))
+            count = 0;
         if (!count) {
             noImage.push(slot);
             continue;
         }
-        const subject = subjectFor(slot, opts.niche);
+        const subject = portfolio && carried(pattern) && slot !== "hero" && !isTile(slot) ? "the studio's own project photos (real work, never stock)" : subjectFor(slot, opts.niche);
         shots.push({ slot, count, subject, query: queryOf(subject, nicheWord), aspect: moment === "pinned-image-sequence" ? "3:2, shown full-screen (pick photos with a clear subject away from the bottom-left caption area)" : ASPECT[slot] ?? "3:2" });
     }
     // Over budget: trim the lowest-priority sections first (down to 0, then they join noImage).
     const rank = (s) => { const i = PRIORITY.indexOf(s); return i < 0 ? PRIORITY.length : i; };
-    const editorial = shots.filter((s) => !isTile(s.slot) && !opts.moments?.some((m) => m.slot === s.slot && m.moment.minImages >= 4));
-    let total = editorial.reduce((n, s) => n + s.count, 0);
+    const needs = (slot) => carried(opts.sections.find((x) => x.slot === slot)?.pattern);
+    const editorial = shots.filter((s) => !isTile(s.slot) && !needs(s.slot) && !opts.moments?.some((m) => m.slot === s.slot && m.moment.minImages >= 4));
+    // Photos a chosen recipe is carried by are never trimmed, but they use up the budget first.
+    let total = editorial.reduce((n, s) => n + s.count, 0) + shots.filter((s) => needs(s.slot)).reduce((n, s) => n + s.count, 0);
     for (const s of [...editorial].sort((a, b) => rank(b.slot) - rank(a.slot))) {
         if (total <= opts.budget.max)
             break;
@@ -151,7 +168,7 @@ export function planShots(opts) {
     for (const s of [...shots].sort((a, b) => rank(b.slot) - rank(a.slot))) {
         if (withImg() <= Math.floor(content * 0.7))
             break;
-        if (s.slot === "hero" || isTile(s.slot) || opts.moments?.some((m) => m.slot === s.slot))
+        if (s.slot === "hero" || isTile(s.slot) || needs(s.slot) || opts.moments?.some((m) => m.slot === s.slot))
             continue;
         s.count = 0;
     }
@@ -161,7 +178,8 @@ export function planShots(opts) {
     return {
         shots: shots.filter((s) => s.count).map((s) => isTile(s.slot) ? { ...s, of: "tile", subject: `${s.subject} (one per real item: these are index tiles, not decoration)` }
             : owned(s.slot) ? { ...s, of: "moment" }
-                : s),
+                : needs(s.slot) ? { ...s, of: "recipe" }
+                    : s),
         noImage,
     };
 }
@@ -212,9 +230,12 @@ export function imageryBlock(im, sourcesNote = "", surface, sourcesFull = true) 
     // Index tiles (one per real product/project) sit outside the editorial budget, so they are counted apart:
     // a single total ("15 images, budget 6–9") reads as a plan that breaks its own budget.
     const sum = (f) => im.shots.filter(f).reduce((n, s) => n + s.count, 0);
-    const editorial = sum((s) => !s.of), tiles = sum((s) => s.of === "tile"), moment = sum((s) => s.of === "moment");
+    // Photos a chosen recipe is carried by count as editorial, but are never trimmed to fit: past the budget, the plan
+    // says so instead of telling the builder "no photos in features" beside a photo mosaic.
+    const editorial = sum((s) => !s.of || s.of === "recipe"), tiles = sum((s) => s.of === "tile"), moment = sum((s) => s.of === "moment");
+    const over = editorial > im.budget.max ? `; ${editorial - im.budget.max} over the budget because the chosen recipes are carried by photos (or pick photo-free recipes)` : "";
     const tileNote = (tiles ? ` + ${tiles} index tile${tiles === 1 ? "" : "s"} (one per real item)` : "") + (moment ? ` + ${moment} for the signature moments` : "") + (tiles || moment ? ", outside the budget" : "");
-    return `## Imagery — ${editorial} image${editorial === 1 ? "" : "s"} (budget ${im.budget.min}–${im.budget.max})${tileNote}
+    return `## Imagery — ${editorial} image${editorial === 1 ? "" : "s"} (budget ${im.budget.min}–${im.budget.max}${over})${tileNote}
 ${im.budget.why}. More is not better: an image in every card is the AI-template look.
 
 | Section | Images | What the photo shows | Search query | Aspect |

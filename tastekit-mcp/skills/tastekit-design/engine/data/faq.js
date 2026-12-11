@@ -243,6 +243,7 @@ front desk → 042 3571 88  ─────────────────�
         bestFor: ["real-estate", "restaurant", "hotel-travel", "wedding", "furniture-home", "coffee-cafe", "beauty-skincare"],
         personality: ["warm", "elegant", "calm", "human", "editorial"],
         avoidWhen: "There's no real photo of the place; a stock photo beside the questions is decoration.",
+        excludeWhen: ["no-photos"],
         studiedFrom: "Real estate FAQs beside a house photo with a 'For sale' tag; restaurant and drinks FAQs beside a cut-out photo; contact chips sitting on the photo's corner.",
     },
     // ---------------- open ----------------
@@ -961,6 +962,7 @@ the coach.       stop, 4 min walk.  Mats provided.    or lose a credit.`,
         bestFor: ["fitness-gym", "event-conference", "health-clinic", "restaurant", "hotel-travel", "music-artist", "wedding", "coffee-cafe"],
         personality: ["friendly", "clear", "practical", "warm", "structured"],
         avoidWhen: "There's no place to come to (an online product).",
+        excludeWhen: ["online-only"],
         studiedFrom: "'Everything you need before your visit' booking pages, gym first-timer FAQs (what to wear, injuries), event 'know before you go' columns.",
     },
     {
@@ -1005,6 +1007,7 @@ the coach.       stop, 4 min walk.  Mats provided.    or lose a credit.`,
         bestFor: ["restaurant", "event-conference", "hotel-travel", "music-artist", "wedding", "coffee-cafe"],
         personality: ["dramatic", "warm", "bold", "editorial", "cinematic"],
         avoidWhen: "The answers need more than a line, or there are no real photos.",
+        excludeWhen: ["no-photos"],
         studiedFrom: "Restaurant FAQ phone screens with the question over a photo ('Do you accept large groups?'), event pages with know-before-you-go photo tiles.",
     },
     // ---------------- policy ----------------

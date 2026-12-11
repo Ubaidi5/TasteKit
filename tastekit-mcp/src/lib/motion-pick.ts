@@ -116,6 +116,8 @@ export function pickMotion(opts: {
   askText?: string;
   /** the page's motion story, if any (see pickMoments) */
   story?: { pins: boolean };
+  /** the brief's page type (a landing page never gets a reading-progress bar) */
+  pageType?: string;
 }): MotionDNA | null {
   const M = library().motion;
   if (opts.level === "none" || !M.systems.length) return null;
@@ -149,7 +151,11 @@ export function pickMotion(opts: {
   const outOfScope = (p: MotionPattern) => /local business/i.test(p.avoidWhen) && !global;
   // Sideways scrolling only when the user asks for it: as a default it landed on half the sites and felt hijacked.
   const askedSideways = !!MOMENTS.find((m) => m.id === "horizontal-rail")?.asks.test(opts.askText ?? opts.briefText ?? "");
-  const allowed = (p: MotionPattern) => RANK[p.level] <= lvl && p.group !== "webgl" && (p.id !== "smooth-scroll-lenis" || opts.level === "cinematic") && (p.id !== "horizontal-scroll-section" || askedSideways);
+  // A direction that bans gradients gets no drifting gradient; a landing page gets no reading-progress bar (its own
+  // recipe says it only means something on long reads).
+  const noGradient = !!opts.direction?.avoid.some((a) => /^gradients?\b/i.test(a.trim()));
+  const landing = /\blanding\b/i.test(opts.pageType ?? "");
+  const allowed = (p: MotionPattern) => !(noGradient && /gradient/i.test(`${p.id} ${p.name}`)) && !(landing && p.id === "scroll-progress-bar") && RANK[p.level] <= lvl && p.group !== "webgl" && (p.id !== "smooth-scroll-lenis" || opts.level === "cinematic") && (p.id !== "horizontal-scroll-section" || askedSideways);
   const score = (p: MotionPattern) =>
     -3 * avoidHits(p) +
     groupFit(groups, p.personality) * 2 + overlap(p.personality, system.personality) + (opts.nicheId && p.bestFor.includes(opts.nicheId) ? 2 : 0) + overlap(p.personality, dirWords) * 0.5;

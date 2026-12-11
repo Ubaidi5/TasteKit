@@ -23,6 +23,9 @@ export function bodySentences(code) {
 }
 const words = (s) => s.replace(/[^\p{L}\p{N}'’\s-]/gu, " ").split(/\s+/).filter(Boolean);
 const segments = (h) => h.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
+/** Disclaimers the law asks for ("General information, not legal advice", "software, not a tax adviser") are not a
+ *  rhetorical ", not X": take them out before looking for one. */
+const disclaimersOut = (s) => s.replace(/,?\s*(?:and\s+)?not (?:legal|financial|medical|tax|investment|professional) advice\b|,?\s*not an? (?:law firm|tax advis[eo]r|financial advis[eo]r|lawyer|doctor|substitute for [^.,;]{1,30}|cpa firm|regulated [^.,;]{1,20})\b/gi, " ");
 const DETECTORS = [
     { id: "for-people-who", test: (_h, _b, all) => all.match(/[^.]{0,40}\b(?:for )?people who\b[^.]{0,30}/i)?.[0] },
     { id: "before-you-heading", test: (h) => h.find((x) => /^(?:before you|first time|new here|still deciding|two ways in|pick your)\b/i.test(x)) },
@@ -33,11 +36,23 @@ const DETECTORS = [
             const parts = x.split(/[.,;]/).map((p) => p.trim()).filter(Boolean);
             if (parts.length !== 2)
                 return false;
-            const [a, b] = parts.map((p) => words(p).length);
-            return a === b && a >= 1 && a <= 4;
+            const ws = parts.map(words);
+            const [a, b] = ws.map((w) => w.length);
+            if (a !== b || a < 1 || a > 4)
+                return false;
+            // A fact with a number ("10 marla plot, sold in November") is a caption, not a slogan.
+            if (ws.some((w) => w.some((t) => /\d/.test(t))))
+                return false;
+            if (a <= 2)
+                return true;
+            // Three or four words a side only mirror when they echo: the same opening word ("Your X, your Y"), the same
+            // small word in the same place ("Built for X. Loved by Y" shares the shape), or the same ending on the verbs.
+            const [p, q] = ws.map((w) => w.map((t) => t.toLowerCase()));
+            const suffix = (t) => t.match(/(?:ed|er|ly|ing|est)$/)?.[0];
+            return p[0] === q[0] || p.some((t, i) => i > 0 && t.length <= 4 && q[i] === t) || (!!suffix(p[0]) && suffix(p[0]) === suffix(q[0]));
         }),
     },
-    { id: "not-x-antithesis", test: (_h, _b, all) => all.match(/[^.]{0,30},\s+not\s+(?:your\s+|the\s+|a\s+)?\w+/i)?.[0] ?? all.match(/\bnot (?:just|only|merely) [^.]{1,40}?(?:,|—|\bbut\b)/i)?.[0] },
+    { id: "not-x-antithesis", test: (_h, _b, all) => disclaimersOut(all).match(/[^.]{0,30},\s+not\s+(?:your\s+|the\s+|a\s+)?\w+/i)?.[0] ?? all.match(/\bnot (?:just|only|merely) [^.]{1,40}?(?:,|—|\bbut\b)/i)?.[0] },
     { id: "fragment-stack-headline", test: (h) => h.find((x) => { const s = segments(x); return s.length >= 2 && s.every((p) => /[.!?]$/.test(p) && words(p).length <= 4); }) },
     { id: "two-word-comma-headline", test: (h) => h.find((x) => /^\p{L}+,\s\p{L}+\.?$/u.test(x)) },
     { id: "cute-self-aware-closer", test: (_h, _b, all) => all.match(/\b(?:enough scrolling|still here\?|made it (?:this far|to the bottom)|you scrolled|bottom of the page)\b/i)?.[0] },
@@ -73,7 +88,11 @@ export function copyStats(code) {
     const lens = heads.map((h) => words(h).length);
     const median = lens.length ? [...lens].sort((a, b) => a - b)[Math.floor(lens.length / 2)] : 0;
     const sentences = heads.filter((h) => words(h).length >= 5 && /[.!?]$/.test(h)).length;
-    return { heads: heads.length, medianWords: median, sentenceShare: heads.length ? sentences / heads.length : 0 };
+    // A short label with a one-sentence subhead right under it is the type systems' "1–3 word head, argument in the
+    // subhead" (giant wordmark heads, plain-noun labels): the argument is there, one line down.
+    const clean = code.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ");
+    const subheaded = [...clean.matchAll(/<h([23])\b[^>]*>[\s\S]*?<\/h\1>\s*(?:<[^>]+>\s*){0,3}<p\b[^>]*>([\s\S]*?)<\/p>/gi)].filter((m) => words(strip(m[2])).length >= 8).length;
+    return { heads: heads.length, medianWords: median, sentenceShare: heads.length ? sentences / heads.length : 0, subheadShare: heads.length ? Math.min(1, subheaded / heads.length) : 0 };
 }
 export function pickCopy(brief, niche, rand) {
     const lib = library().copy;
