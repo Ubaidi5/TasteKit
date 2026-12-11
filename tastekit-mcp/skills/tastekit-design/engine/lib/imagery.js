@@ -296,7 +296,12 @@ ${im.budget.why}. More is not better: an image in every card is the AI-template 
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
-${im.shots.map((s) => `| ${s.slot} | ${s.count} | ${s.subject.replace(/\|/g, "/")} | \`${s.query}\` | ${s.aspect} |`).join("\n")}
+${im.shots.map((s, i) => {
+        // a subject or query the row above already gives is printed once (several sections often share one shot brief)
+        const prev = im.shots.slice(0, i);
+        const same = (k) => prev.find((p) => p[k] === s[k])?.slot;
+        return `| ${s.slot} | ${s.count} | ${same("subject") ? `as ${same("subject")}` : s.subject.replace(/\|/g, "/")} | ${same("query") ? `as ${same("query")}` : `\`${s.query}\``} | ${s.aspect} |`;
+    }).join("\n")}
 ${im.noImage.length ? `\nNo photos in: ${im.noImage.join(", ")}. Carry those with type, colour and the graphic language below.` : ""}
 
 ### Treatment — ${im.treatment.name} · Frame — ${im.frame.name}

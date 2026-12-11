@@ -17,6 +17,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { playgroundPage } from "./playground-page.mjs";
 import { BG_BASE, BG_DOC_SRC, BG_RUNTIME, DEMO_MEDIA, DEMO_PARTS } from "./bg-demo.mjs";
+import { PHONE_KEEP, STRIP } from "./playground-strip.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = join(HERE, "..");
@@ -24,8 +25,9 @@ const OUT = join(PKG, "../playground");
 mkdirSync(OUT, { recursive: true });
 
 // 1. The bundles. Every `lib/library.js` import becomes the browser one (no filesystem; seeded with fetched JSON).
-//    engine.js decides: the section catalogs ship without the prose only the spec prints (wireframes, layer notes,
-//    a11y notes, the phone plan's detail), which no picker reads; scripts/unit.mjs proves the plan is unchanged.
+//    engine.js decides: the data arrays ship without the fields only the spec prints (wireframes, layer notes, a11y
+//    notes, the phone plan's detail, the motion stories' staging and prompts, the directions' own fonts and prose),
+//    which no picker reads; scripts/unit.mjs tracks every read over many briefs and proves the plan is unchanged.
 //    spec.js prints the whole decide_design answer, so it keeps every word. The page loads it only when asked.
 const browserLibrary = join(PKG, "src/browser/library.ts");
 const swapLibrary = {
@@ -35,53 +37,41 @@ const swapLibrary = {
     b.onResolve({ filter: /^node:/ }, (args) => ({ errors: [{ text: `${args.path} reached the browser bundle from ${args.importer}` }] }));
   },
 };
-const PROSE = ["wireframe", "a11y", "studiedFrom", "layers", "colour", "avoidWhen", "head", "grid", "item", "plan", "step", "figure", "quote", "people", "honesty", "answers", "body", "states", "fields", "links", "closingBand", "legal", "brand", "extras", "image", "satellites", "cta", "bar", "linkStyle", "opens", "action"];
-const PHONE_KEEP = new Set(["layout", "order", "height", "menu", "bar"]);
-/** catalog file → the exported array whose recipes lose their prose (summary stays where a picker reads it) */
-const STRIP = {
-  "contact.ts": ["CONTACT_RECIPES", ["summary", "motion", "type"]], "faq.ts": ["FAQ_RECIPES", ["summary", "motion", "type"]],
-  "features.ts": ["FEATURES", ["summary", "motion", "type"]], "footers.ts": ["FOOTERS", ["summary", "motion", "type"]],
-  "heroes.ts": ["HEROES", ["motion"]], "nav.ts": ["NAV_RECIPES", ["summary", "motion", "type"]],
-  "pricing.ts": ["PRICING_RECIPES", ["summary", "motion", "type"]], "process.ts": ["PROCESS_RECIPES", ["summary", "motion", "type"]],
-  "stats.ts": ["STATS_RECIPES", ["summary", "motion", "type"]], "team.ts": ["TEAM_RECIPES", ["summary", "motion", "type"]],
-  "testimonials.ts": ["TESTIMONIALS", ["summary", "motion", "type"]], "work.ts": ["WORK_RECIPES", ["summary", "motion", "type"]],
-  "moments.ts": ["MOMENTS", ["html", "css", "js", "knobs", "reducedMotion", "mobile", "avoidWhen"]], "motifs.ts": ["MOTIFS", ["html", "css", "placeholderFill", "slop"]],
-  "motion.ts": ["MOTION", ["html", "css", "js", "notes"]],
-  "backgrounds.ts": ["BG_RECIPES", ["html", "css", "js", "checks", "contrast", "perf", "reduced", "donts", "seenOn", "fits", "wrong", "tokens", "summary", "cost"]],
-};
-// nav's top-level `bar` is prose; its phone plan's `bar` is the one line the page shows.
+// What each data array loses, and why no picker misses it: scripts/playground-strip.mjs.
 const ts = (await import("typescript")).default;
 const stripProse = {
   name: "strip-prose",
   setup(b) {
     b.onLoad({ filter: /[\\/]src[\\/]data[\\/][a-z-]+\.ts$/ }, (args) => {
       const file = args.path.split(/[\\/]/).pop();
-      const rule = STRIP[file];
-      if (!rule) return undefined;
-      const [arrayName, extra] = rule;
-      const drop = new Set([...(file === "moments.ts" || file === "motifs.ts" || file === "motion.ts" ? [] : PROSE), ...extra]);
+      const arrays = STRIP[file];
+      if (!arrays) return undefined;
       const src = ts.createSourceFile(file, readFileSync(args.path, "utf8"), ts.ScriptTarget.Latest, true);
       const name = (p) => (p.name && (ts.isIdentifier(p.name) || ts.isStringLiteral(p.name)) ? p.name.text : undefined);
-      const recipe = (ctx) => (node) => ts.visitEachChild(node, (p) => {
+      // one element (an object literal): drop the listed paths, recurse into objects a dropped path reaches into,
+      // and keep only PHONE_KEEP of a catalog recipe's phone plan
+      const prune = (ctx, rule, prefix) => (node) => ts.visitEachChild(node, (p) => {
         if (!ts.isPropertyAssignment(p) && !ts.isShorthandPropertyAssignment(p)) return p;
-        const k = name(p);
-        if (drop.has(k)) return undefined;
-        if (k === "mobile" && ts.isPropertyAssignment(p) && ts.isObjectLiteralExpression(p.initializer))
-          return ts.factory.updatePropertyAssignment(p, p.name, ts.visitEachChild(p.initializer, (q) => (PHONE_KEEP.has(name(q)) ? q : undefined), ctx));
+        const path = prefix + name(p);
+        if (rule.drop.includes(path)) return undefined;
+        if (!ts.isPropertyAssignment(p) || !ts.isObjectLiteralExpression(p.initializer)) return p;
+        if (rule.phone && path === "mobile") return ts.factory.updatePropertyAssignment(p, p.name, ts.visitEachChild(p.initializer, (q) => (PHONE_KEEP.includes(name(q)) ? q : undefined), ctx));
+        if (rule.drop.some((d) => d.startsWith(path + "."))) return ts.factory.updatePropertyAssignment(p, p.name, prune(ctx, rule, path + ".")(p.initializer));
         return p;
       }, ctx);
-      let hits = 0;
+      const hits = new Set();
       const out = ts.transform(src, [(ctx) => (root) => ts.visitEachChild(root, (st) => {
         if (!ts.isVariableStatement(st)) return st;
-        const decl = st.declarationList.declarations.find((d) => ts.isIdentifier(d.name) && d.name.text === arrayName);
+        const decl = st.declarationList.declarations.find((d) => ts.isIdentifier(d.name) && arrays[d.name.text]);
         if (!decl || !decl.initializer || !ts.isArrayLiteralExpression(decl.initializer)) return st;
-        hits++;
+        const rule = arrays[decl.name.text];
+        hits.add(decl.name.text);
         return ts.visitEachChild(st, (n) => ts.visitNode(n, function deep(x) {
-          if (x === decl.initializer) return ts.visitEachChild(x, (el) => (ts.isObjectLiteralExpression(el) ? recipe(ctx)(el) : el), ctx);
+          if (x === decl.initializer) return ts.visitEachChild(x, (el) => (ts.isObjectLiteralExpression(el) ? prune(ctx, rule, "")(el) : el), ctx);
           return ts.visitEachChild(x, deep, ctx);
         }), ctx);
       }, ctx)]);
-      if (hits !== 1) throw new Error(`strip-prose: ${arrayName} not found in ${file}`);
+      for (const a of Object.keys(arrays)) if (!hits.has(a)) throw new Error(`strip-prose: ${a} not found in ${file}`);
       return { contents: ts.createPrinter().printFile(out.transformed[0]), loader: "ts" };
     });
   },

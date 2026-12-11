@@ -5,7 +5,7 @@ import { DIRECTIONS, getDirection } from "./data/directions.js";
 import { briefShape, BriefSchema } from "./lib/brief.js";
 import { recommend } from "./lib/recommend.js";
 import { decide, focusedDNA, formatDecisions } from "./lib/decide.js";
-import { buildSpec, motionCatalog, motionRecipeDoc } from "./lib/spec.js";
+import { buildSpec, motionCatalog, motionRecipesDoc } from "./lib/spec.js";
 import { audit, formatAudit } from "./lib/audit.js";
 import { composeDNA, brandHexes, diverseDNAs, paletteSummary } from "./lib/compose.js";
 import { buildPalette, MOODS } from "./lib/color.js";
@@ -476,12 +476,12 @@ export function createServer(): McpServer {
     {
       title: "Get motion recipes",
       description:
-        "Get copy-paste animation recipes (vanilla CSS/JS, reduced-motion safe), including the signature moments (layered-rise, pinned-image-sequence, counter-columns, scrubbed-statement, hover-preview-index, zoom-through-hero, stacked-sticky-sections, horizontal-rail). Call with no ids to list all, or with ids for the code.",
+        "Get copy-paste animation recipes (vanilla CSS/JS, reduced-motion safe), including the signature moments (layered-rise, pinned-image-sequence, counter-columns, scrubbed-statement, hover-preview-index, zoom-through-hero, stacked-sticky-sections, horizontal-rail). Call with no ids to list all, or with ids for the code (and the motion never-do list the spec names).",
       inputSchema: { ids: z.array(z.string()).optional().describe("Recipe ids, e.g. ['line-reveal-headline','marquee']") },
     },
     async ({ ids }) => {
       if (!ids?.length) return text(motionCatalog());
-      return text(ids.map(motionRecipeDoc).join("\n\n"));
+      return text(motionRecipesDoc(ids));
     },
   );
 

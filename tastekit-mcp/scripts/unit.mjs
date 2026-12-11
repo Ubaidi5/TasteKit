@@ -8,13 +8,13 @@ import { brandHexes, composeDNA, sectionSlot } from "../dist/lib/compose.js";
 import { detectNiche, library } from "../dist/lib/library.js";
 import { motionLevel, themeChoice } from "../dist/lib/brief-utils.js";
 import { recommend } from "../dist/lib/recommend.js";
-import { buildSpec, motionRecipeDoc } from "../dist/lib/spec.js";
+import { buildSpec, motionRecipeDoc, motionRecipesDoc } from "../dist/lib/spec.js";
 import { MOTION } from "../dist/data/motion.js";
 import { MOMENTS } from "../dist/data/moments.js";
 import { decide } from "../dist/lib/decide.js";
 import { DIRECTIONS } from "../dist/data/directions.js";
 import { pickMoments } from "../dist/lib/motion-pick.js";
-import { detectCopyTells, notXCount, unansweredQuestions } from "../dist/lib/copy.js";
+import { copyBlock, detectCopyTells, notXCount, unansweredQuestions } from "../dist/lib/copy.js";
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { BUDGETS } from "../dist/lib/imagery.js";
@@ -64,6 +64,7 @@ import { HISTORY_IDS, bannedHue, decorativeGradient, directionBans, frosted, spe
 import { PER_ITEM, RECIPE_IMAGES, planShots } from "../dist/lib/imagery.js";
 import { textOnShades } from "../dist/lib/color.js";
 import { navContext, navExtras } from "../dist/lib/nav.js";
+import { typographyReport } from "../dist/lib/reports.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -2610,5 +2611,42 @@ t("round two, self-check: specConflicts finds nothing over 30+ briefs × 3 varia
   const pinned = { ...h.dna, motion: { ...h.dna.motion, moments: [...(h.dna.motion?.moments ?? []), { slot: "proof", moment: MOMENTS.find((m) => m.id === "stacked-sticky-sections") }, { slot: "story", moment: MOMENTS.find((m) => m.pins) }] } };
   assert.ok(specConflicts(h.d.direction, h.d.brief, pinned, h.spec).some((c) => c.rule === "pins"));
 });
+
+// ---------- headroom: moving spec text behind fetch calls and trimming the bundle change no decision ----------
+{
+  const { snapshot, savedSnapshot, SNAPSHOT_BRIEFS } = await import("./decision-snapshot.mjs");
+  t("headroom: decision table, plan and every recipe pick are byte-identical to the snapshot (34 briefs × 3 variants + 14 directions × 5 products)", () => {
+    const now = snapshot(), was = savedSnapshot();
+    assert.ok(SNAPSHOT_BRIEFS.length >= 30 && now.filter((x) => x.table).length >= 90);
+    assert.equal(now.length, was.length, "snapshot entries");
+    for (let i = 0; i < now.length; i++) assert.deepEqual(now[i], was[i], `${was[i].brief}${was[i].variant != null ? ` v${was[i].variant}` : ` (${was[i].direction})`}`);
+  });
+  t("headroom: no picker reads a field engine.js ships without (every field tracked over 63 briefs × 4 variants)", () => {
+    const r = spawnSync(process.execPath, [new URL("./playground-strip.mjs", import.meta.url).pathname, "--track"], { encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+    const { runs, read, dropped, hit } = JSON.parse(r.stdout);
+    assert.ok(runs >= 250 && read > 200 && dropped > 500, `${runs} runs, ${read} fields read, ${dropped} dropped`);
+    assert.deepEqual(hit, [], "dropped fields a picker reads");
+  });
+  t("headroom: what the spec names instead of printing is one call away (motion never-do, copy tells, type rules, moment and pattern detail)", () => {
+    const { d, dna, spec } = SHOW["hisaab-ai"];
+    const ids = JSON.parse(spec.match(/call `get_motion_recipes` with `ids: (\[[^\]]*\])`/)[1]);
+    const doc = motionRecipesDoc(ids);
+    for (const x of library().motion.aiSlop.slice(0, 8)) assert.ok(doc.includes(x), `get_motion_recipes carries: ${x.slice(0, 40)}`);
+    for (const m of dna.motion.moments) for (const k of ["mobile", "reducedMotion", "avoidWhen"]) assert.ok(doc.includes(m.moment[k]), `${m.moment.id}.${k} comes with its code`);
+    for (const p of dna.motion.patterns) if (p.reducedMotion) assert.ok(doc.includes(p.reducedMotion), `${p.id}: reduced motion comes with its code`);
+    assert.match(spec, /get_copy_guide` with this brief's `product` and `vibe`/);
+    const guide = copyBlock(dna.copy, { niche: dna.niche, headlineRule: dna.typography?.system?.type.headlineCopy });
+    const L = library().copy;
+    for (const tell of L.tells.filter((x) => L.composite.tells.includes(x.id))) {
+      assert.ok(spec.includes(tell.name), `the spec names ${tell.id}`);
+      assert.ok(guide.includes(tell.fix), `get_copy_guide gives ${tell.id}'s fix`);
+    }
+    assert.match(spec, /`get_typography` with this brief's `product`, `vibe` and `directionId: "[a-z-]+"` lists them/);
+    for (const p of library().typeRules.principles.slice(0, 6)) assert.ok(typographyReport(dna.typography, dna.niche).includes(p), `get_typography gives: ${p.slice(0, 40)}`);
+    assert.ok(spec.includes(`**Headline copy:** ${dna.typography.system.type.headlineCopy}`), "the headline rule is printed once, in the Type system");
+    assert.equal(spec.split(dna.typography.system.type.headlineCopy).length - 1, 1, "and not again in Copy");
+  });
+}
 
 console.log(`✔ unit: ${n} regression groups passed`);
