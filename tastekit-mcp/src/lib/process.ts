@@ -5,6 +5,7 @@
 import type { FeatureRecipe } from "../data/features.js";
 import { PROCESS_FAMILIES, PROCESS_PHONE_LAYOUTS, PROCESS_PHONE_RULES, PROCESS_RECIPES, getProcess, processFamilyOf, type ProcessNeed, type ProcessRecipe } from "../data/process.js";
 import { type Brief } from "./brief-utils.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import type { SectionPattern } from "./library.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
@@ -148,11 +149,11 @@ export function pickProcess(opts: { brief: Brief; nicheId?: string; directionWor
   const b = opts.brief;
   const ctx = processContext(b, opts);
   const pool = PROCESS_RECIPES.filter((p) => !(opts.noPin && p.pins));
-  const scored = pool.map((p) => ({ p, ...scoreProcess(p, ctx) }));
+  const scored = enforceExclusions(pool.map((p) => ({ p, ...scoreProcess(p, ctx) })), (x) => x.p.excludeWhen, briefFacts(opts.brief, opts.nicheId));
   const askedRaw = b.process ? askedProcess(b.process) : undefined;
   const asked = askedRaw && !(opts.noPin && askedRaw.pins) ? askedRaw : undefined;
   const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.p, score: x.score })), opts.rand, 5, 2)!;
-  const ranked = scored.filter((x) => x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+  const ranked = scored.filter((x) => x.score > -Infinity && x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
   const alternatives: ProcessRecipe[] = [];
   for (const x of ranked) {
     if (alternatives.length >= 2) break;
@@ -171,6 +172,7 @@ export function processAsPattern(p: ProcessRecipe): SectionPattern & { images: n
     personality: p.personality,
     bestFor: p.bestFor,
     images: p.images,
+    photoCarried: !!p.excludeWhen?.includes("no-photos"),
   };
 }
 

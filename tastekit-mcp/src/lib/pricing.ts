@@ -4,7 +4,8 @@
 import type { FeatureRecipe } from "../data/features.js";
 import type { ProcessRecipe } from "../data/process.js";
 import { PRICING_FAMILIES, PRICING_PHONE_LAYOUTS, PRICING_PHONE_RULES, PRICING_RECIPES, getPricing, pricingFamilyOf, type PricingNeed, type PricingRecipe } from "../data/pricing.js";
-import { type Brief } from "./brief-utils.js";
+import { statedPrices, type Brief } from "./brief-utils.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import type { SectionPattern } from "./library.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
@@ -168,6 +169,8 @@ export function pricingContext(b: Brief, opts: { nicheId?: string; directionWord
   const text = [b.product, b.goal, b.content, b.references, b.pageType, b.pricing].filter(Boolean).join(" ");
   const n = opts.nicheId;
   const inSet = (s: Set<string>) => (n ? s.has(n) : false);
+  // One stated money price ("free trial then Rs 1,500 a month") is one plan: one price set large, not three tiers.
+  const oneStated = statedPrices(text).filter((p) => /\d/.test(p)).length === 1 && !COUNT_WORDS.test(text);
   return {
     nicheId: n, vibe: b.vibe, directionWords: opts.directionWords, still: opts.still, features: opts.features, process: opts.process,
     has: {
@@ -183,7 +186,7 @@ export function pricingContext(b: Brief, opts: { nicheId?: string; directionWord
       rival: (n === "fintech" && /\b(?:send|transfer|remit\w*|fees?|rates?|exchange)\b/i.test(text)) || RIVAL_WORDS.test(text),
       donate: n === "nonprofit" || DONATE_WORDS.test(text),
       project: inSet(PROJECT_NICHES) || PROJECT_WORDS.test(text),
-      single: SINGLE_WORDS.test(text),
+      single: SINGLE_WORDS.test(text) || oneStated,
     },
     said: {
       prices: true,
@@ -198,7 +201,7 @@ export function pricingContext(b: Brief, opts: { nicheId?: string; directionWord
       rival: RIVAL_WORDS.test(text) || (n === "fintech" && /\b(?:send|transfer|remit\w*|fees?|rates?|exchange)\b/i.test(text)),
       donate: DONATE_WORDS.test(text) || n === "nonprofit",
       project: PROJECT_WORDS.test(text),
-      single: SINGLE_WORDS.test(text),
+      single: SINGLE_WORDS.test(text) || oneStated,
     },
     dark: b.theme ? DARK_WORDS.test(b.theme) : undefined,
     count: ((m) => (m ? NUM[m[1].toLowerCase()] : undefined))(text.match(COUNT_WORDS)),
@@ -210,10 +213,10 @@ export function pricingContext(b: Brief, opts: { nicheId?: string; directionWord
 export function pickPricing(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; still?: boolean; features?: FeatureRecipe; process?: ProcessRecipe; rand: () => number }): PricingDNA {
   const b = opts.brief;
   const ctx = pricingContext(b, opts);
-  const scored = PRICING_RECIPES.map((p) => ({ p, ...scorePricing(p, ctx) }));
+  const scored = enforceExclusions(PRICING_RECIPES.map((p) => ({ p, ...scorePricing(p, ctx) })), (x) => x.p.excludeWhen, briefFacts(opts.brief, opts.nicheId));
   const asked = b.pricing ? askedPricing(b.pricing) : undefined;
   const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.p, score: x.score })), opts.rand, 5, 2)!;
-  const ranked = scored.filter((x) => x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+  const ranked = scored.filter((x) => x.score > -Infinity && x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
   const alternatives: PricingRecipe[] = [];
   for (const x of ranked) {
     if (alternatives.length >= 2) break;
@@ -232,6 +235,7 @@ export function pricingAsPattern(p: PricingRecipe): SectionPattern & { images: n
     personality: p.personality,
     bestFor: p.bestFor,
     images: p.images,
+    photoCarried: !!p.excludeWhen?.includes("no-photos"),
   };
 }
 

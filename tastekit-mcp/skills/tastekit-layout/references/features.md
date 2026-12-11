@@ -81,7 +81,7 @@ A two-tone headline over a five-tile bento where every tile holds proof from the
 - **Arrangement (1440px):** 12 columns: one tall tile (4 cols × 2 rows) holding the product, then 4 tiles around it; one tile is wide (8 cols) for the chart. Gaps 16px.
 - **Type:** Headline 48–56px, tight; tile titles 18px semibold; the big number in the display face at 72px with the unit in the body size beside it.
 - **Colour:** Neutral tiles; the brand colour appears only inside the artifacts (a button, the chart line, the card) so the product brings the colour.
-- **Motion:** Tiles rise 16px and fade in, 60ms apart, once; the number counts up to its real value over 900ms. Static under reduced motion.
+- **Motion:** Tiles rise 16px and fade in, 60ms apart, once; the number eases up to its real value from ~80% of it over 900ms (never from 0). Static under reduced motion.
 - **Accessibility:** Artifacts are images of UI with alt text that states the claim ('Invoice paid in 4.2 days on average'); the number is real text.
 - **Don't use when:** There is no real product UI to crop, or the numbers would be invented: an empty bento of fake charts is the new icon grid.
 
@@ -573,7 +573,7 @@ Three horizontal bars of different lengths, each holding a claim on the left and
 - **Arrangement (1440px):** Bars full content width, 96px tall, 12px apart; the head row under them in two columns.
 - **Type:** Numbers in the body face's light weight at 64px; the headline in caps at 28px.
 - **Colour:** Bars in the brand colour, the track in its 10% tint; white text in the bars.
-- **Motion:** Bars grow from 0 to their length (600ms, ease-out) when they enter, the numbers count up with them; static under reduced motion.
+- **Motion:** Bars grow from 0 to their length (600ms, ease-out) when they enter, the numbers ease up with them from ~80% of their value (never from 0); static under reduced motion.
 - **Accessibility:** Each bar is a figure with its number and claim as text (or a <meter> with a label); the source of the numbers is linked.
 - **Don't use when:** The numbers are not real and sourced; invented percentages are worse than none.
 

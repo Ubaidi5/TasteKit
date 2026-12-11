@@ -3,13 +3,15 @@
 // client) plus the phone menu paired with it for this brief, the extras the brief calls for (bag, search, call,
 // hours, language, donate), and two alternatives from other families.
 import { NAV_A11Y_RULES, NAV_FAMILIES, NAV_PHONE_MENUS, NAV_PHONE_RULES, NAV_RECIPES, getNav, navFamilyOf } from "../data/nav.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
 const STORE_NICHES = new Set(["fashion-ecommerce", "beauty-skincare", "jewelry", "furniture-home", "kids-toys"]);
 const PHOTO_NICHES = new Set(["hotel-travel", "restaurant", "wedding", "real-estate", "coffee-cafe", "furniture-home", "event-conference", "music-artist", "beauty-skincare", "architecture-studio", "photographer-portfolio", "automotive", "fitness-gym"]);
 const ACTION_WORDS = /\b(?:book(?:ing)?s?|reserv\w*|donat\w*|sign ?up|free trial|start free|demo|order(?: online| now)?|tickets?|regist\w*|enquir\w*|apply|join|buy|subscribe|appointments?|consultations?|get a quote)\b/i;
-const PHONE_WORDS = /\b(?:phone|call(?: us)?|whatsapp|hotline|helpline|tel)\b|\+\d{2}[\d\s-]{6,}|\b0\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4}\b/i;
+// "book a call" is a booked video or phone call, not a number to dial: only "call us" / "call now" count.
+const PHONE_WORDS = /\b(?:phone|call (?:us|now)|give us a call|whatsapp|hotline|helpline|tel)\b|\+\d{2}[\d\s-]{6,}|\b0\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4}\b/i;
 const HOURS_WORDS = /\b(?:opening hours|hours|open (?:daily|every|from|till|until|late|now)|mon(?:day)?\s*(?:–|-|to)\s*(?:fri|sat|sun)\w*|\d{1,2}\s?(?:am|pm)\s*(?:–|-|to)\s*\d{1,2}\s?(?:am|pm))\b/i;
 const BOOK_WORDS = /\b(?:book(?:ing)?s?|appointments?|reserv\w*|tables?|classes|consultations?|viewings?|test drives?|check availability|slots?)\b/i;
 const CART_WORDS = /\b(?:online (?:store|shop)|e-?commerce|sell(?:s|ing)? online|shop online|cart|checkout|add to (?:bag|cart)|order online|delivery across|ships? (?:to|across|worldwide))\b/i;
@@ -266,10 +268,10 @@ export function pickPhoneMenu(p, ctx) {
 export function pickNav(opts) {
     const b = opts.brief;
     const ctx = navContext(b, opts);
-    const scored = NAV_RECIPES.map((p) => ({ p, ...scoreNav(p, ctx) }));
+    const scored = enforceExclusions(NAV_RECIPES.map((p) => ({ p, ...scoreNav(p, ctx) })), (x) => x.p.excludeWhen, briefFacts(opts.brief, opts.nicheId));
     const asked = b.nav ? askedNav(b.nav) : undefined;
     const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.p, score: x.score })), opts.rand, 4, 2);
-    const ranked = scored.filter((x) => x.p.family !== chosen.family && (x.p.onPhoto !== "needs" || ctx.photoHero)).sort((a, b2) => b2.score - a.score);
+    const ranked = scored.filter((x) => x.score > -Infinity && x.p.family !== chosen.family && (x.p.onPhoto !== "needs" || ctx.photoHero)).sort((a, b2) => b2.score - a.score);
     const alternatives = [];
     for (const x of ranked) {
         if (alternatives.length >= 2)

@@ -356,7 +356,7 @@ export const PHONES = {
 .z23 .am { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .z23 .am span { min-height: 72px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #d3c7b5; background: #fbf8f2; } .z23 .am b { display: block; font: 600 21px/1 "Instrument Sans"; } .z23 .am small { display: block; margin-top: 6px; font-size: 12px; line-height: 1.3; color: #6d6558; }
 .z23 .am .on { background: #23201b; border-color: #23201b; color: #f4efe6; } .z23 .am .on small { color: #d8cdbb; }
 .z23 .full { margin-top: 14px; height: 54px; border-radius: 14px; background: #c2410c; color: #fff; font-weight: 700; } .z23 .wh { margin-top: 10px; font-size: 12.5px; color: #6d6558; }`,
-    html: `<div class="ph z23"><div class="hd"><h2>Keep a girl in school this year</h2></div>${img("classroom", "bn", 750, "", "Girls in a classroom, hands raised")}
+    html: `<div class="ph z23"><div class="hd"><h2>Keep a girl in school this year</h2></div>${img("classroom", "bn", 750, "", "A teacher at the whiteboard and pupils at shared desks (stand-in photo)")}
   <div class="bd">${seg(["Once", "Monthly"], 1, "How often")}
   <div class="am" role="radiogroup" aria-label="Amount"><span><b class="tn">Rs 2,000</b><small>Books and a uniform</small></span><span class="on"><b class="tn">Rs 5,000</b><small>A month of school</small></span><span><b class="tn">Rs 12,000</b><small>A teacher's training</small></span><span><b>Any</b><small>Every rupee counts</small></span></div>
   <span class="full">Give Rs 5,000 monthly</span><p class="wh">92% goes straight to the schools. Audited yearly.</p></div></div>`,

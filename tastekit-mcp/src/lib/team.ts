@@ -246,13 +246,13 @@ export function teamContext(b: Brief, opts: { nicheId?: string; directionWords?:
 }
 
 /** Picks the team recipe. */
-export function pickTeam(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; rand: () => number }): TeamDNA {
+export function pickTeam(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; rand: () => number; exclude?: (p: TeamRecipe) => boolean }): TeamDNA {
   const b = opts.brief;
   const ctx = teamContext(b, opts);
-  const scored = TEAM_RECIPES.map((p) => ({ p, ...scoreTeam(p, ctx) }));
+  const scored = TEAM_RECIPES.map((p) => ({ p, ...scoreTeam(p, ctx) })).map((x) => (opts.exclude?.(x.p) ? { ...x, score: -Infinity } : x));
   const asked = b.team ? askedTeam(b.team) : undefined;
   const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.p, score: x.score })), opts.rand, 5, 2)!;
-  const ranked = scored.filter((x) => x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+  const ranked = scored.filter((x) => x.score > -Infinity && x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
   const alternatives: TeamRecipe[] = [];
   for (const x of ranked) {
     if (alternatives.length >= 2) break;

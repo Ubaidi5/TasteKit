@@ -21,6 +21,7 @@
 //    opens on hover, and keeps its answer in the HTML (so search, find-in-page and the FAQPage data can read it).
 //  - The list ends with a way to ask a person, with the channel and how fast they answer.
 
+import type { ExcludeRule } from "../lib/exclusions.js";
 export type FaqShow = "accordion" | "open" | "tabs" | "search" | "chat" | "cards" | "table" | "form";
 export type FaqInteraction = "toggle" | "static" | "switch" | "filter" | "type" | "check";
 export type FaqStage = "light" | "dark" | "brand" | "photo";
@@ -130,6 +131,8 @@ export interface FaqRecipe {
   bestFor: string[];
   personality: string[];
   avoidWhen: string;
+  /** the checkable part of avoidWhen: rules the picker enforces from the brief (see lib/exclusions.ts) */
+  excludeWhen?: ExcludeRule[];
   studiedFrom: string;
 }
 
@@ -323,6 +326,7 @@ front desk → 042 3571 88  ─────────────────�
     bestFor: ["real-estate", "restaurant", "hotel-travel", "wedding", "furniture-home", "coffee-cafe", "beauty-skincare"],
     personality: ["warm", "elegant", "calm", "human", "editorial"],
     avoidWhen: "There's no real photo of the place; a stock photo beside the questions is decoration.",
+    excludeWhen: ["no-photos"],
     studiedFrom: "Real estate FAQs beside a house photo with a 'For sale' tag; restaurant and drinks FAQs beside a cut-out photo; contact chips sitting on the photo's corner.",
   },
 
@@ -1047,6 +1051,7 @@ the coach.       stop, 4 min walk.  Mats provided.    or lose a credit.`,
     bestFor: ["fitness-gym", "event-conference", "health-clinic", "restaurant", "hotel-travel", "music-artist", "wedding", "coffee-cafe"],
     personality: ["friendly", "clear", "practical", "warm", "structured"],
     avoidWhen: "There's no place to come to (an online product).",
+    excludeWhen: ["online-only"],
     studiedFrom: "'Everything you need before your visit' booking pages, gym first-timer FAQs (what to wear, injuries), event 'know before you go' columns.",
   },
   {
@@ -1091,6 +1096,7 @@ the coach.       stop, 4 min walk.  Mats provided.    or lose a credit.`,
     bestFor: ["restaurant", "event-conference", "hotel-travel", "music-artist", "wedding", "coffee-cafe"],
     personality: ["dramatic", "warm", "bold", "editorial", "cinematic"],
     avoidWhen: "The answers need more than a line, or there are no real photos.",
+    excludeWhen: ["no-photos"],
     studiedFrom: "Restaurant FAQ phone screens with the question over a photo ('Do you accept large groups?'), event pages with know-before-you-go photo tiles.",
   },
 

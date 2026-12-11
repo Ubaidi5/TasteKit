@@ -4,6 +4,7 @@
 import { FEATURE_FAMILIES, FEATURE_PHONE_LAYOUTS, FEATURE_PHONE_RULES, FEATURE_PHONE_SUMMARY, FEATURES, featureFamilyOf, getFeature, type FeatureRecipe } from "../data/features.js";
 import type { HeroRecipe } from "../data/heroes.js";
 import { type Brief } from "./brief-utils.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import type { SectionPattern } from "./library.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
@@ -112,11 +113,11 @@ export function featureContext(b: Brief, opts: { nicheId?: string; directionWord
 export function pickFeatures(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; hero?: HeroRecipe; still?: boolean; noPin?: boolean; rand: () => number }): FeaturesDNA {
   const b = opts.brief;
   const ctx = featureContext(b, opts);
-  const scored = FEATURES.filter((f) => !(opts.noPin && f.pins)).map((f) => ({ f, ...scoreFeatures(f, ctx) }));
+  const scored = enforceExclusions(FEATURES.filter((f) => !(opts.noPin && f.pins)).map((f) => ({ f, ...scoreFeatures(f, ctx) })), (x) => x.f.excludeWhen, briefFacts(opts.brief, opts.nicheId));
   const askedRaw = b.features ? askedFeatures(b.features) : undefined;
   const asked = askedRaw && !(opts.noPin && askedRaw.pins) ? askedRaw : undefined;
   const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.f, score: x.score })), opts.rand, 5, 2)!;
-  const ranked = scored.filter((x) => x.f.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+  const ranked = scored.filter((x) => x.score > -Infinity && x.f.family !== chosen.family).sort((a, b2) => b2.score - a.score);
   const alternatives: FeatureRecipe[] = [];
   for (const x of ranked) {
     if (alternatives.length >= 2) break;
@@ -136,6 +137,7 @@ export function featuresAsPattern(f: FeatureRecipe): SectionPattern & { images: 
     personality: f.personality,
     bestFor: f.bestFor,
     images: f.images,
+    photoCarried: !!f.excludeWhen?.includes("no-photos"),
   };
 }
 

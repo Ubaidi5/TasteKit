@@ -1,6 +1,7 @@
 // Picks the page's footer from the footer catalog: a full recipe (closing band, stage, link groups, the parts
 // around them, bottom row, phone plan), plus two alternatives from other families.
 import { FOOTER_FAMILIES, FOOTER_PHONE_LAYOUTS, FOOTER_PHONE_RULES, FOOTER_PHONE_SUMMARY, FOOTERS, footerFamilyOf, getFooter } from "../data/footers.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
@@ -69,7 +70,7 @@ export function scoreFooter(f, opts) {
 export function pickFooter(opts) {
     const b = opts.brief;
     const text = [b.product, b.goal, b.content, b.references, b.pageType].filter(Boolean).join(" ");
-    const scored = FOOTERS.map((f) => ({
+    const scored = enforceExclusions(FOOTERS.map((f) => ({
         f,
         ...scoreFooter(f, {
             nicheId: opts.nicheId, vibe: b.vibe, directionWords: opts.directionWords, hero: opts.hero,
@@ -77,10 +78,10 @@ export function pickFooter(opts) {
             hasApp: APP_WORDS.test(text), hasPlace: PLACE_WORDS.test(text),
             dark: b.theme ? DARK_WORDS.test(b.theme) : undefined,
         }),
-    }));
+    })).map((x) => (opts.exclude?.(x.f) ? { ...x, score: -Infinity } : x)), (x) => x.f.excludeWhen, briefFacts(opts.brief, opts.nicheId));
     const asked = b.footer ? askedFooter(b.footer) : undefined;
     const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.f, score: x.score })), opts.rand, 5, 2);
-    const ranked = scored.filter((x) => x.f.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+    const ranked = scored.filter((x) => x.score > -Infinity && x.f.family !== chosen.family).sort((a, b2) => b2.score - a.score);
     const alternatives = [];
     for (const x of ranked) {
         if (alternatives.length >= 2)
@@ -102,6 +103,7 @@ export function footerAsPattern(f) {
         personality: f.personality,
         bestFor: f.bestFor,
         images: f.images,
+        photoCarried: !!f.excludeWhen?.includes("no-photos"),
     };
 }
 const ASSET_NOTE = {

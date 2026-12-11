@@ -405,6 +405,7 @@ Shifa Dental        Treatments ▾   Our dentists   Prices   Insurance        [ 
         bestFor: ["health-clinic", "law-consulting", "real-estate", "automotive", "fitness-gym", "edtech", "beauty-skincare", "hotel-travel"],
         personality: ["trustworthy", "clear", "calm", "practical", "friendly", "professional"],
         avoidWhen: "The business has no phone line people should call, or the strip would repeat what the hero already says.",
+        excludeWhen: ["no-phone"],
         studiedFrom: "Clinic, law-firm and dealership headers with a contact strip (phone, hours, address) above the main bar; Call and Book buttons in the phone bar.",
     },
     {

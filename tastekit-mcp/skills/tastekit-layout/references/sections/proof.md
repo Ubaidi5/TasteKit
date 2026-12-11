@@ -33,9 +33,9 @@ _Personality:_ bold, editorial · _Best for:_ creative-agency, event-conference,
 
 ## Accreditation badges in footer zone (`proof-accreditation-badges`)
 ```
-[Candid][Charity Navigator][BBB][Charity Watch]
+[Registration no.][Regulator][Rating body][Membership]
 ```
-Four monochrome badges 64px high in one row above legal text, each linking to its rating page; only real ones. 375px: 2x2 wrap.
+Four monochrome badges 64px high in one row above legal text, each linking to its own page; only real ones that apply to this business in its own country (a bar enrolment, a medical council or charity registration, a regulator licence, a real rating). Never borrowed US charity seals. 375px: 2x2 wrap.
 
 _Personality:_ practical, calm · _Best for:_ nonprofit, health-clinic, law-consulting, fintech, real-estate, automotive · _Seen on:_ charity: water
 

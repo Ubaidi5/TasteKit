@@ -274,14 +274,18 @@ document.querySelectorAll('.proj').forEach((a) => { a.onmouseenter = () => { img
     id: "counter-up",
     name: "Number count-up",
     level: "subtle",
-    use: "Stats and KPIs when they enter the viewport.",
-    html: `<span data-count="12480">0</span>`,
+    use: "Stats and KPIs when they enter the viewport. The real number is in the HTML; it eases up from ~80% of it, never from 0.",
+    html: `<span data-count="12480">12,480</span>`,
     css: `[data-count] { font-variant-numeric: tabular-nums; }`,
     js: `const fmt = new Intl.NumberFormat();
-new IntersectionObserver((es, o) => es.forEach((e) => { if (!e.isIntersecting) return; o.unobserve(e.target);
-  const end = +e.target.dataset.count, t0 = performance.now();
-  (function f(t){ const p = Math.min(1, (t - t0) / 1200); e.target.textContent = fmt.format(Math.round(end * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(f); })(t0);
-})).observe(document.querySelector('[data-count]'));`,
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target);
+    // Ease up from ~80% of the real value (never from 0): the number reads true even mid-animation.
+    const end = +e.target.dataset.count, from = end * 0.8, t0 = performance.now();
+    (function f(t){ const p = Math.min(1, (t - t0) / 900); e.target.textContent = fmt.format(Math.round(from + (end - from) * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(f); })(t0);
+  }), { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach((el) => io.observe(el));
+}`,
   },
   {
     id: "accordion",

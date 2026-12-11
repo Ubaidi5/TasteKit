@@ -112,6 +112,8 @@ export interface HeroRecipe {
   bestFor: string[];
   personality: string[];
   avoidWhen: string;
+  /** the recipe's look is a gradient or frosted glass (a direction that bans them never gets it) */
+  looks?: Array<"gradient" | "glass">;
   studiedFrom: string;
 }
 
@@ -611,6 +613,7 @@ export const HEROES: HeroRecipe[] = [
     bestFor: ["fashion-ecommerce", "furniture-home", "jewelry", "beauty-skincare"],
     personality: ["editorial", "fashion", "modern", "luxurious"],
     avoidWhen: "Single-product brands.",
+    looks: ["glass"],
     studiedFrom: "Shelf idea from the skincare study, made shoppable on the photo itself",
   },
 
@@ -708,6 +711,7 @@ export const HEROES: HeroRecipe[] = [
     bestFor: ["ai-product", "saas", "edtech", "fintech"],
     personality: ["modern", "friendly", "technical", "bold"],
     avoidWhen: "No real product UI; physical-product brands.",
+    looks: ["gradient"],
     studiedFrom: "AI meeting notes: phone transcript, video tiles, rating badge",
   },
   {
@@ -830,12 +834,13 @@ export const HEROES: HeroRecipe[] = [
       tablet: "Shelf as four cards in one row at 22vw.",
       watch: "Four mini-charts at phone width blur into noise: one chart per card, five marks at most.",
     },
-    motion: "Numbers count up once; charts draw in.",
+    motion: "Numbers ease up once from ~80% of their value (never from 0); charts draw in.",
     a11y: "Stats are text; charts aria-hidden.",
     wireframe: "    The support platform built\n          for B2B teams\n         [Book a demo]\n[127 ▮▮▮][4.2m ~~][98 |||][54% ∿]",
     bestFor: ["saas", "ai-product", "fintech", "developer-tool", "edtech"],
     personality: ["modern", "warm", "clean", "confident"],
     avoidWhen: "No real numbers (never invent stats).",
+    looks: ["gradient", "glass"],
     studiedFrom: "Support platform: orange glow, four metric cards with mini charts",
   },
   {
@@ -861,7 +866,7 @@ export const HEROES: HeroRecipe[] = [
       tablet: "Numbers in one row of four at 9vw.",
       watch: "Four 130px numbers need 1100px in a row: at phone width use 2 × 2 and size them so '412+' fits half the screen.",
     },
-    motion: "Count-up on view.",
+    motion: "Numbers ease up once on view from ~80% of their value (never from 0), or stay still.",
     a11y: "Numbers read with units.",
     wireframe: "We are pioneers in quiet software.   [Talk to us]\n——————————————————————————\n1M+      4.9/5     80%      99%",
     bestFor: ["saas", "law-consulting", "fintech", "creative-agency", "nonprofit"],
@@ -1028,6 +1033,7 @@ export const HEROES: HeroRecipe[] = [
     bestFor: ["ai-product", "creative-agency", "law-consulting", "fintech", "saas"],
     personality: ["futuristic", "premium", "minimal", "calm", "bold"],
     avoidWhen: "Brands with strong real photos (use them).",
+    looks: ["gradient", "glass"],
     studiedFrom: "AI consulting: orange sphere behind red glass columns",
   },
   {
@@ -1059,6 +1065,7 @@ export const HEROES: HeroRecipe[] = [
     bestFor: ["ai-product", "developer-tool", "music-artist", "creative-agency"],
     personality: ["futuristic", "moody", "technical", "cinematic"],
     avoidWhen: "Light, warm brands.",
+    looks: ["gradient"],
     studiedFrom: "Dark variant of the abstract split",
   },
 ];

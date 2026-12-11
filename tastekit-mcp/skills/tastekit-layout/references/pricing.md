@@ -768,7 +768,7 @@ Cancel any time after 3 months.
 - **Arrangement (1440px):** Price and line 7/12 left; inclusions 5/12 right in two columns; the button under the price.
 - **Type:** The price in the display face at 120–160px, tight tracking, tabular; inclusions 16px.
 - **Colour:** Brand colour page, ink type; no second accent.
-- **Motion:** The price counts up once from 0 on entry (600ms) unless reduced motion.
+- **Motion:** The price eases up once from ~80% of its value on entry (600ms, never from 0) unless reduced motion.
 - **Accessibility:** The price is in the h2 as text ('6,900 rupees a year'); inclusions are a list.
 - **Don't use when:** There are real tiers; hiding them behind one price frustrates buyers.
 

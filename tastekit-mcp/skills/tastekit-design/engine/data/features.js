@@ -75,7 +75,7 @@ export const FEATURES = [
             tablet: "Two columns: the tall product tile spans two rows on the left, the others stack on the right; the chart goes full width.",
             watch: "A 1440px dashboard shrunk to 343px leaves 6px text and a meaningless chart; crop or redraw each artifact for the phone.",
         },
-        motion: "Tiles rise 16px and fade in, 60ms apart, once; the number counts up to its real value over 900ms. Static under reduced motion.",
+        motion: "Tiles rise 16px and fade in, 60ms apart, once; the number eases up to its real value from ~80% of it over 900ms (never from 0). Static under reduced motion.",
         a11y: "Artifacts are images of UI with alt text that states the claim ('Invoice paid in 4.2 days on average'); the number is real text.",
         wireframe: ` Get paid in days, not weeks.
  Every invoice, payout and card in one place.
@@ -180,6 +180,7 @@ export const FEATURES = [
         bestFor: ["beauty-skincare", "furniture-home", "fashion-ecommerce", "coffee-cafe", "hotel-travel", "fitness-gym", "restaurant", "nonprofit"],
         personality: ["warm", "natural", "calm", "organic", "friendly"],
         avoidWhen: "There are fewer than 4 good photos, or the features are abstract (software settings): a mosaic of stock photos says nothing.",
+        excludeWhen: ["no-photos"],
         studiedFrom: "A nature-products 'discover what moves you' mosaic and spa and wellness feature grids.",
     },
     // ---------------- artifact-row ----------------
@@ -356,6 +357,7 @@ export const FEATURES = [
         bestFor: ["health-clinic", "creative-agency", "architecture-studio", "law-consulting", "designer-portfolio", "photographer-portfolio", "restaurant"],
         personality: ["editorial", "precise", "confident", "elegant", "modern"],
         avoidWhen: "There is no photo per service, or the services need prices and details side by side (use a ledger).",
+        excludeWhen: ["no-photos"],
         studiedFrom: "A dental clinic's technology index (camera, laser, imaging) with a photo preview and counter.",
     },
     {
@@ -400,6 +402,7 @@ export const FEATURES = [
         bestFor: ["health-clinic", "beauty-skincare", "fitness-gym", "hotel-travel", "automotive", "wedding"],
         personality: ["moody", "elegant", "calm", "premium", "bold"],
         avoidWhen: "There are more than 3 things to compare, or no strong photo per tab.",
+        excludeWhen: ["no-photos"],
         studiedFrom: "A women's-health app's dark tabbed panel (wellness / perimenopause).",
     },
     // ---------------- scroll-story ----------------
@@ -445,6 +448,7 @@ export const FEATURES = [
         bestFor: ["fintech", "hotel-travel", "real-estate", "nonprofit", "wedding", "fitness-gym"],
         personality: ["confident", "warm", "modern", "friendly", "bold"],
         avoidWhen: "The page already pins another section, or there are fewer than 3 strong photos.",
+        excludeWhen: ["no-photos"],
         studiedFrom: "A travel-money app's sticky info card over scrolling photos with payment chips.",
     },
     {
@@ -532,6 +536,7 @@ export const FEATURES = [
         bestFor: ["creative-agency", "designer-portfolio", "photographer-portfolio", "wedding", "music-artist"],
         personality: ["bold", "playful", "confident", "editorial", "warm"],
         avoidWhen: "The page already pins another section, or there are no images per service.",
+        excludeWhen: ["no-photos"],
         studiedFrom: "A studio's scroll-shuffle services section (01 Brand identity with a fanned card stack).",
     },
     // ---------------- numbered ----------------
@@ -608,7 +613,7 @@ export const FEATURES = [
             tablet: "Same as desktop; the head row under the bars stacks into one column at 768px.",
             watch: "A 64px number inside a bar that is 40% of 343px overflows it; move it above.",
         },
-        motion: "Bars grow from 0 to their length (600ms, ease-out) when they enter, the numbers count up with them; static under reduced motion.",
+        motion: "Bars grow from 0 to their length (600ms, ease-out) when they enter, the numbers ease up with them from ~80% of their value (never from 0); static under reduced motion.",
         a11y: "Each bar is a figure with its number and claim as text (or a <meter> with a label); the source of the numbers is linked.",
         wireframe: ` ┌────────────────────────────────── 98% ┐
  │ felt heard in their first session      │
@@ -754,6 +759,7 @@ export const FEATURES = [
         bestFor: ["fitness-gym", "beauty-skincare", "wedding", "coffee-cafe", "restaurant", "music-artist"],
         personality: ["calm", "warm", "elegant", "natural", "editorial"],
         avoidWhen: "There is no single strong photo of the service in use.",
+        excludeWhen: ["no-photos"],
         studiedFrom: "A yoga studio's 'why choose yoga' list beside a dancer cut-out.",
     },
     {
@@ -930,6 +936,7 @@ export const FEATURES = [
         bestFor: ["hotel-travel", "real-estate", "restaurant", "wedding", "furniture-home"],
         personality: ["elegant", "premium", "calm", "editorial", "minimal"],
         avoidWhen: "There are not four strong photos of the place, or the features are not visual.",
+        excludeWhen: ["no-photos"],
         studiedFrom: "A villa developer's amenities spread ('every indulgence, considered') with four captioned photos.",
     },
 ];

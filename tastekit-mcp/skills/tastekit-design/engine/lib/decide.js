@@ -3,7 +3,8 @@
 // motion and direction from its niche research, seeded per brand so two bakeries differ.
 // Anything the user did say always wins; every decision comes with its reason.
 import { DIRECTIONS, getDirection } from "../data/directions.js";
-import { detectNiche } from "./library.js";
+import { composeDNA } from "./compose.js";
+import { detectNiche, resolveNiche } from "./library.js";
 import { recommend } from "./recommend.js";
 import { rng, seedFrom } from "./seed.js";
 import { vibeWordsIn } from "./taste.js";
@@ -39,7 +40,9 @@ const CALLS = {
 };
 const FALLBACK = { vibes: ["confident, clean, warm", "bold, modern, playful", "calm, editorial, precise"], motion: "expressive", goal: "Get in touch", pageType: "Landing page" };
 const firstSentence = (s = "") => (s.match(/^[^.!?]+[.!?]?/)?.[0] ?? s).trim();
-const MOTION_WORDS = /\b(?:no (?:animation|motion)s?|static|subtle|expressive|cinematic|wow|scroll[- ]?(?:driven|story|telling)|immersive|lots of animation|animated)\b/i;
+const MOTION_WORDS = /\b(?:no (?:animation|motion)s?|static|subtle|expressive|cinematic|wow|scroll[- ]?(?:driven|story|telling)|immersive|lots of animation)\b/i;
+/** Words that ask to see motion without naming a level. Negated phrases ("no scroll animation") never count. */
+const MOTION_INTENT = /\b(?:scroll[- ]?animat\w*|scroll[- ]?effects?|animat(?:ed|ions?)|motion[- ]rich|3d(?![- ]?print)|three\.?js|webgl|parallax)\b/i;
 const THEME_WORDS = /\b(?:dark|light)(?: mode| theme)?\b/i;
 /**
  * Decide the whole brief from one request. `given` fields (what the user actually said) are kept verbatim.
@@ -47,7 +50,9 @@ const THEME_WORDS = /\b(?:dark|light)(?: mode| theme)?\b/i;
  */
 export function decide(request, given = {}, variant = 0) {
     const text = [request, given.product, given.audience].filter(Boolean).join(" ");
-    const niche = detectNiche(text);
+    // A niche the user named (brief field `niche`, CLI --niche) wins over detection.
+    const forced = resolveNiche(given.niche);
+    const niche = forced ?? detectNiche(text);
     const call = (niche && CALLS[niche.id]) || FALLBACK;
     const rand = rng(seedFrom("decide", (given.product ?? request).toLowerCase().slice(0, 80), variant));
     const decisions = [];
@@ -68,10 +73,16 @@ export function decide(request, given = {}, variant = 0) {
     const goal = keep("goal", call.goal, niche ? `what converts in this niche: ${firstSentence(niche.conversion?.[0] ?? "")}` : "the simplest next step");
     const pageType = keep("pageType", call.pageType, "fits what this kind of business needs");
     const asksMotion = request.match(MOTION_WORDS)?.[0];
-    const motion = keep("motion", asksMotion ?? call.motion, asksMotion ? "the words you used" : call.motion === "subtle" ? "trust comes from calm here; one signature moment is still allowed if you ask" : call.motion === "cinematic" ? "award-level sites in this niche tell the story with scroll; you get signature moments" : "noticeable motion with 1–2 signature moments, never on every section");
+    // "scroll animation", "3D", "animated": the user wants to see motion, so the page gets at least expressive motion
+    // (the niche's own level when it is higher). No niche's research rules motion out; a calm niche's quiet default
+    // is a default, not a ban.
+    const wantsMotion = !asksMotion && request.replace(/\b(?:no|not|without|avoid|never)\s+[\w-]+(?:\s+[\w-]+)?/gi, " ").match(MOTION_INTENT)?.[0];
+    const motion = wantsMotion
+        ? keep("motion", call.motion === "cinematic" ? `cinematic (you asked for ${wantsMotion})` : `expressive (you asked for ${wantsMotion})`, "the words you used: motion you can see, at least expressive")
+        : keep("motion", asksMotion ?? call.motion, asksMotion ? "the words you used" : call.motion === "subtle" ? "trust comes from calm here; one signature moment is still allowed if you ask" : call.motion === "cinematic" ? "award-level sites in this niche tell the story with scroll; you get signature moments" : "noticeable motion with 1–2 signature moments, never on every section");
     const theme = keep("theme", request.match(THEME_WORDS)?.[0] ?? "you decide", "the direction's own default");
     const style = keep("style", "none", "most brands read best without a visual effect");
-    const brief = { ...given, product, vibe, audience, goal, pageType, motion, theme, style, ...(niche && !given.niche ? { niche: niche.id } : {}) };
+    const brief = { ...given, product, vibe, audience, goal, pageType, motion, theme, style, ...(niche ? { niche: niche.id } : {}) };
     const { picks } = recommend(brief);
     // The top pick usually; the runner-up for some brands (and on re-roll) so a niche doesn't always get one look.
     const top = picks.slice(0, 2);
@@ -79,16 +90,28 @@ export function decide(request, given = {}, variant = 0) {
     const direction = getDirection(chosen.id) ?? DIRECTIONS[0];
     const alternative = getDirection(top.find((p) => p.id !== chosen.id)?.id ?? "") ?? undefined;
     decisions.push({ field: "direction", value: `${direction.name} (${direction.id})`, why: chosen.why.join("; ") || "best overall fit", given: false });
-    return { brief, niche, direction, alternative, decisions };
+    return { brief, niche, nicheGiven: !!forced, direction, alternative, decisions };
 }
 export function formatDecisions(d) {
     const rows = d.decisions.map((x) => `| ${x.field} | ${x.value.replace(/\|/g, "/")} | ${x.given ? "**yours**" : x.why.replace(/\|/g, "/")} |`).join("\n");
     return `## What TasteKit decided
-${d.niche ? `Niche: **${d.niche.name}** (research playbook applied).` : "No niche matched: generic defaults, so the real content matters more than usual."}
+${d.niche ? `Niche: **${d.niche.name}** (${d.nicheGiven ? "yours; " : ""}research playbook applied${d.nicheGiven ? "" : "; wrong? pass `niche` with the right id"}).` : "No niche matched: generic defaults, so the real content matters more than usual."}
 
 | Layer | Decision | Why |
 |---|---|---|
 ${rows}
 
 Don't ask the user to confirm these before building: build, then show the page and this table. They can change any line in one sentence ("darker", "less motion", "more playful") or ask for another take (\`variant: 1, 2…\`).${d.alternative ? ` The runner-up direction is **${d.alternative.name}** (\`${d.alternative.id}\`).` : ""}`;
+}
+/**
+ * The design DNA a focused tool (palette, typography) shows for a brief. With a direction it is that direction's
+ * DNA for the brief as given (what get_design_spec gives); without one it runs decide first, so `palette --product X`
+ * shows the palette `decide "X"` builds (it used to compose with no direction and a bare brief, so the two disagreed).
+ */
+export function focusedDNA(brief, direction, variant = 0) {
+    if (direction)
+        return composeDNA(brief, direction, variant);
+    const given = Object.fromEntries(Object.entries(brief).filter(([k, v]) => k !== "product" && typeof v === "string" && v.trim()));
+    const d = decide(brief.product, given, variant);
+    return composeDNA(d.brief, d.direction, variant);
 }

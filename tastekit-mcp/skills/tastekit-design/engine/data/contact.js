@@ -683,6 +683,7 @@ Rooms from Rs 18,500 a night, breakfast included`,
         bestFor: ["hotel-travel", "restaurant", "fitness-gym", "event-conference", "automotive"],
         personality: ["premium", "calm", "modern", "confident", "clear"],
         avoidWhen: "There is no live availability to check; a bar that only leads to 'we'll get back to you' over-promises.",
+        excludeWhen: ["no-live-availability"],
         studiedFrom: "Hotel and cabin hero booking bars, padel-court and flight search bars, and travel landing pages with date and guest segments.",
     },
     {
@@ -904,6 +905,7 @@ hello@kaarkhana.studio              │ ( ) Rs 15 lakh+               │
         bestFor: ["coffee-cafe", "restaurant", "health-clinic", "fitness-gym", "furniture-home", "hotel-travel", "beauty-skincare", "jewelry", "automotive", "event-conference"],
         personality: ["warm", "local", "calm", "honest", "friendly"],
         avoidWhen: "The business has no premises visitors come to (online-only), or several branches; then a branch list.",
+        excludeWhen: ["online-only"],
         studiedFrom: "'Come see us' map sections with hours and address, café 'Visit us' blocks, and 'Where to find us' panels with Get directions.",
     },
     {
@@ -990,6 +992,7 @@ lahore@…          dubai@…           london@…`,
         bestFor: ["creative-agency", "architecture-studio", "law-consulting", "developer-tool", "saas", "ai-product"],
         personality: ["editorial", "confident", "minimal", "precise", "bold"],
         avoidWhen: "One office, or the offices are only registered addresses; then the big email or a visit block.",
+        excludeWhen: ["single-location"],
         studiedFrom: "Agency contact pages listing Berlin / New York / Tokyo with local clocks, and 'Global reach, local precision' office stacks on phones.",
     },
     // ---------------- commit ----------------

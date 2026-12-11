@@ -13,6 +13,7 @@
 //  - The footer takes its colours from the page (a darker step of the background, the brand colour as a
 //    band, or the photo); it never introduces a new colour.
 
+import type { ExcludeRule } from "../lib/exclusions.js";
 export type FooterClosing = "cta" | "newsletter" | "statement" | "quote" | "app" | "contact" | "none";
 export type FooterStage = "light" | "dark" | "brand" | "photo" | "illustration";
 export type FooterAssets = "none" | "photo" | "illustration" | "cutout" | "render" | "ui";
@@ -103,6 +104,10 @@ export interface FooterRecipe {
   bestFor: string[];
   personality: string[];
   avoidWhen: string;
+  /** the recipe's look is a gradient or frosted glass (a direction that bans them never gets it) */
+  looks?: Array<"gradient" | "glass">;
+  /** the checkable part of avoidWhen: rules the picker enforces from the brief (see lib/exclusions.ts) */
+  excludeWhen?: ExcludeRule[];
   studiedFrom: string;
 }
 
@@ -162,6 +167,7 @@ export const FOOTERS: FooterRecipe[] = [
     bestFor: ["saas", "ai-product", "edtech", "fintech", "developer-tool"],
     personality: ["warm", "optimistic", "friendly", "calm", "modern"],
     avoidWhen: "The brand has no illustration style, or the page is dark and technical: a drawn sunrise then reads as stock art.",
+    looks: ["gradient"],
     studiedFrom: "A productivity SaaS that closes on an illustrated city sunrise.",
   },
   {
@@ -205,6 +211,7 @@ export const FOOTERS: FooterRecipe[] = [
     bestFor: ["creative-agency", "architecture-studio", "photographer-portfolio", "hotel-travel", "designer-portfolio"],
     personality: ["calm", "editorial", "elegant", "quiet", "cinematic"],
     avoidWhen: "There's no photo with a large plain sky, or the site needs a long directory of links.",
+    excludeWhen: ["no-photos"],
     studiedFrom: "A design studio footer on a landscape with a lone tree and a walker.",
   },
   {
@@ -248,6 +255,8 @@ export const FOOTERS: FooterRecipe[] = [
     bestFor: ["hotel-travel", "wedding", "real-estate", "restaurant"],
     personality: ["cinematic", "warm", "luxurious", "calm", "immersive"],
     avoidWhen: "The page is already photo-heavy all the way down, or there's no tall landscape photo.",
+    looks: ["gradient", "glass"],
+    excludeWhen: ["no-photos"],
     studiedFrom: "A travel company that closes on a mountain lake with yurts.",
   },
   // ---------------- edge-card ----------------
@@ -338,6 +347,8 @@ export const FOOTERS: FooterRecipe[] = [
     bestFor: ["creative-agency", "law-consulting", "saas", "edtech", "real-estate"],
     personality: ["friendly", "confident", "warm", "modern", "approachable"],
     avoidWhen: "There are no real team or work photos: two stock handshakes kill it.",
+    looks: ["gradient"],
+    excludeWhen: ["no-photos"],
     studiedFrom: "A digital marketing agency closing on a yellow-to-pink card with two framed team photos.",
   },
   // ---------------- name-floor ----------------
@@ -468,6 +479,7 @@ export const FOOTERS: FooterRecipe[] = [
     bestFor: ["nonprofit", "health-clinic", "law-consulting", "edtech", "creative-agency"],
     personality: ["bold", "human", "confident", "editorial", "moody"],
     avoidWhen: "There are no close-up photos of real people, or the statement is longer than 8 words.",
+    excludeWhen: ["no-photos"],
     studiedFrom: "A Canadian mental health nonprofit closing on 'Inclusive / Effective' with eyes set into the words.",
   },
   {
@@ -558,6 +570,7 @@ export const FOOTERS: FooterRecipe[] = [
     bestFor: ["hotel-travel", "fintech", "fitness-gym", "edtech", "restaurant", "ai-product"],
     personality: ["friendly", "modern", "clean", "warm", "optimistic"],
     avoidWhen: "There's no app, or the app screens are not ready to show.",
+    looks: ["gradient"],
     studiedFrom: "A travel booking app closing on a fan of orange app screens.",
   },
   // ---------------- visit-info ----------------
@@ -604,6 +617,7 @@ export const FOOTERS: FooterRecipe[] = [
     bestFor: ["fitness-gym", "health-clinic", "beauty-skincare", "restaurant", "coffee-cafe", "law-consulting"],
     personality: ["calm", "natural", "quiet", "trustworthy", "warm"],
     avoidWhen: "The business has no opening hours or address (an online product).",
+    excludeWhen: ["online-only"],
     studiedFrom: "A tai chi and qigong school closing on a bamboo photo and a quote.",
   },
   {
@@ -768,6 +782,7 @@ export const FOOTERS: FooterRecipe[] = [
     bestFor: ["creative-agency", "developer-tool", "architecture-studio", "law-consulting"],
     personality: ["technical", "playful", "precise", "confident", "modern"],
     avoidWhen: "The business is in one place and the time there doesn't matter to the visitor.",
+    excludeWhen: ["single-location"],
     studiedFrom: "The live-clock footer in the layout library and agency sites.",
   },
   // ---------------- directory ----------------

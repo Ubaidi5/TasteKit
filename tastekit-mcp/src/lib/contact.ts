@@ -9,6 +9,7 @@
 
 import { CONTACT_FAMILIES, CONTACT_FORM_RULES, CONTACT_PHONE_LAYOUTS, CONTACT_PHONE_RULES, CONTACT_RECIPES, contactFamilyOf, getContact, type ContactAction, type ContactChannel, type ContactRecipe } from "../data/contact.js";
 import { type Brief } from "./brief-utils.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import type { SectionPattern } from "./library.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
@@ -237,10 +238,10 @@ export function contactContext(b: Brief, opts: { nicheId?: string; directionWord
 export function pickContact(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; rand: () => number }): ContactDNA {
   const b = opts.brief;
   const ctx = contactContext(b, opts);
-  const scored = CONTACT_RECIPES.map((p) => ({ p, ...scoreContact(p, ctx) }));
+  const scored = enforceExclusions(CONTACT_RECIPES.map((p) => ({ p, ...scoreContact(p, ctx) })), (x) => x.p.excludeWhen, briefFacts(opts.brief, opts.nicheId));
   const asked = b.contact ? askedContact(b.contact) : undefined;
   const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.p, score: x.score })), opts.rand, 4, 2)!;
-  const ranked = scored.filter((x) => x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+  const ranked = scored.filter((x) => x.score > -Infinity && x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
   const alternatives: ContactRecipe[] = [];
   for (const x of ranked) {
     if (alternatives.length >= 2) break;

@@ -63,8 +63,8 @@ const EXTRA_ALIASES = {
   jewelry: ["jewelry", "jewellery", "watch", "watches", "rings", "accessories", "gold", "silver", "earrings", "necklace", "bangles", "diamond"],
   "furniture-home": ["furniture", "home decor", "interior shop", "lighting", "ceramics", "rugs", "bedding", "homeware", "decor", "lamps", "pottery", "carpets", "kitchenware", "interior store", "ceramics studio"],
   "kids-toys": ["toys", "kids", "baby", "children", "nursery", "toddler", "toy store", "babies", "school supplies", "kids clothing"],
-  saas: ["saas", "software", "platform", "b2b", "crm", "dashboard", "productivity app", "startup", "erp", "hr software", "project management", "productivity", "analytics", "tool for teams", "subscription software", "invoicing", "scheduling app"],
-  "ai-product": ["ai", "llm", "chatbot", "agent", "machine learning", "gpt", "copilot", "artificial intelligence", "ai agent", "agents", "ai assistant", "genai"],
+  saas: ["saas", "software", "platform", "b2b", "crm", "dashboard", "productivity app", "startup", "erp", "hr software", "project management", "productivity", "analytics", "tool for teams", "subscription software", "invoicing", "scheduling app", "app", "invoice", "accounting software", "accounting app", "bookkeeping app", "bookkeeping software", "tax app", "invoicing app", "subscription app"],
+  "ai-product": ["ai", "llm", "chatbot", "agent", "machine learning", "gpt", "copilot", "artificial intelligence", "ai agent", "agents", "ai assistant", "genai", "ai-powered", "ai powered", "ai tool"],
   "developer-tool": ["developer", "api", "sdk", "cli", "devtool", "open source", "database", "framework", "hosting", "developers", "dev tool", "deployment", "infrastructure", "devops", "observability", "code editor"],
   fintech: ["bank", "banking", "payments", "wallet", "crypto", "trading", "investing", "insurance", "loan", "fintech", "neobank", "payment app", "digital wallet", "savings", "saving", "savings app", "budget", "budgeting", "investment", "investments", "invest", "stocks", "exchange", "remittance", "money transfer", "loans", "lending", "credit card", "personal finance", "expense tracker", "expenses", "money app", "salary advance", "pension", "zakat", "halal investing", "islamic finance", "bnpl"],
   automotive: ["car", "cars", "ev", "dealership", "motorcycle", "bike rental", "car rental", "garage", "electric vehicle", "car dealer", "bikes", "rent a car", "auto repair", "car wash", "ride hailing"],
@@ -185,6 +185,7 @@ if (existsSync(join(tDir, "fonts.json"))) {
       bestFor: normNiches(f.bestFor, `font ${f.family}`),
       overuse: ["high", "medium", "low"].includes(str(f.overuse).toLowerCase()) ? str(f.overuse).toLowerCase() : "medium",
       notes: str(f.notes),
+      ...(f.capsCaution ? { capsCaution: str(f.capsCaution) } : {}),
       verified: f.verified !== false,
     }));
   for (const f of fonts) if (!f.weights.length) f.weights = [400];

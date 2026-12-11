@@ -6,6 +6,7 @@ import type { HeroRecipe } from "../data/heroes.js";
 import type { TestimonialRecipe } from "../data/testimonials.js";
 import { STATS_FAMILIES, STATS_HONESTY_RULES, STATS_PHONE_LAYOUTS, STATS_PHONE_RULES, STATS_RECIPES, getStats, statsFamilyOf, type StatsNeed, type StatsRecipe } from "../data/stats.js";
 import { type Brief } from "./brief-utils.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import type { SectionPattern } from "./library.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
@@ -227,13 +228,13 @@ export function statsContext(b: Brief, opts: { nicheId?: string; directionWords?
 }
 
 /** Picks the stats recipe. */
-export function pickStats(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; still?: boolean; hero?: HeroRecipe; testimonials?: TestimonialRecipe; rand: () => number }): StatsDNA {
+export function pickStats(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; still?: boolean; hero?: HeroRecipe; testimonials?: TestimonialRecipe; rand: () => number; exclude?: (p: StatsRecipe) => boolean }): StatsDNA {
   const b = opts.brief;
   const ctx = statsContext(b, opts);
-  const scored = STATS_RECIPES.map((p) => ({ p, ...scoreStats(p, ctx) }));
+  const scored = enforceExclusions(STATS_RECIPES.map((p) => ({ p, ...scoreStats(p, ctx) })).map((x) => (opts.exclude?.(x.p) ? { ...x, score: -Infinity } : x)), (x) => x.p.excludeWhen, briefFacts(opts.brief, opts.nicheId));
   const asked = b.stats ? askedStats(b.stats) : undefined;
   const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.p, score: x.score })), opts.rand, 5, 2)!;
-  const ranked = scored.filter((x) => x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+  const ranked = scored.filter((x) => x.score > -Infinity && x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
   const alternatives: StatsRecipe[] = [];
   for (const x of ranked) {
     if (alternatives.length >= 2) break;
@@ -252,6 +253,7 @@ export function statsAsPattern(p: StatsRecipe): SectionPattern & { images: numbe
     personality: p.personality,
     bestFor: p.bestFor,
     images: p.images,
+    photoCarried: !!p.excludeWhen?.includes("no-photos"),
   };
 }
 

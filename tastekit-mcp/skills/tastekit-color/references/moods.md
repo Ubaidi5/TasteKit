@@ -186,7 +186,7 @@ Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted�
 Contrast text/bg: light 16.1 · dark 17.7
 
 ## Ultramarine block (`ultramarine-block`) — colour-block
-_bold, artistic, confident, creative_
+_bold, artistic, confident, creative, futuristic_
 
 | token | light | dark |
 |---|---|---|
@@ -366,7 +366,7 @@ Roles light: bg→neutral-100, surface→neutral-50, text→neutral-900, muted�
 Contrast text/bg: light 16.1 · dark 17.7
 
 ## Graphite & mint (`graphite-mint`) — single-accent
-_technical, developer, precise, modern_
+_technical, developer, precise, modern, futuristic_
 
 | token | light | dark |
 |---|---|---|

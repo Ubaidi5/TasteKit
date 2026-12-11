@@ -7,7 +7,7 @@
 //   tastekit palette   [--product "..."] [--vibe "..."] [--brand "#hex #hex"] [--mood id] [--variant N]
 //   tastekit layout    (--product "..." [--vibe "..."] | --section hero) [--variant N]
 //   tastekit directions [--product ... --vibe ... (recommend)]
-//   tastekit decide    "<the user's request>" [--brand … --content … --motion … any brief flag] [--variant N]
+//   tastekit decide    "<the user's request>" [--niche id --brand … --content … --motion … any brief flag] [--variant N]
 //   tastekit spec      --direction id --product "..." --vibe "..." [--audience --goal --pageType --theme --motion --brand --content --stack --variant]
 //   tastekit recipes   [id id ...]
 //   tastekit audit     <file...> [--direction id] [--fonts "A,B"]
@@ -30,9 +30,9 @@ import { DIRECTIONS, getDirection } from "./data/directions.js";
 import { audit, formatAudit } from "./lib/audit.js";
 import { buildPalette, MOODS } from "./lib/color.js";
 import { brandHexes, composeDNA, diverseDNAs } from "./lib/compose.js";
-import { detectNiche, getNiche, library } from "./lib/library.js";
+import { detectNiche, getNiche, library, resolveNiche } from "./lib/library.js";
 import { recommend } from "./lib/recommend.js";
-import { decide, formatDecisions } from "./lib/decide.js";
+import { decide, focusedDNA, formatDecisions } from "./lib/decide.js";
 import { layoutReport, nichePlaybook, paletteReport, typographyReport } from "./lib/reports.js";
 import { buildSpec, motionCatalog, motionRecipeDoc } from "./lib/spec.js";
 import { getStyle, styleCatalog, styleDoc, suggestStyles } from "./lib/styles.js";
@@ -93,6 +93,7 @@ const brief = () => ({
     contact: flags.contact,
     story: flags.story,
     background: flags.background,
+    niche: flags.niche,
 });
 switch (cmd) {
     case "niche": {
@@ -111,7 +112,7 @@ switch (cmd) {
         const b = brief();
         if (!b.product)
             fail("--product is required");
-        const dna = composeDNA(b, flags.direction ? getDirection(flags.direction) : undefined, variant);
+        const dna = focusedDNA(b, flags.direction ? getDirection(flags.direction) : undefined, variant);
         if (!dna.typography)
             fail("Typography library is empty");
         out(typographyReport(dna.typography, dna.niche));
@@ -130,7 +131,7 @@ switch (cmd) {
             out(paletteReport(buildPalette(forced, brandHexes(b)), b.product ? detectNiche(b.product) : undefined));
             break;
         }
-        const dna = composeDNA(b, flags.direction ? getDirection(flags.direction) : undefined, variant);
+        const dna = b.product ? focusedDNA(b, flags.direction ? getDirection(flags.direction) : undefined, variant) : composeDNA(b, flags.direction ? getDirection(flags.direction) : undefined, variant);
         out(paletteReport(dna.color, dna.niche, dna.colorSystem));
         break;
     }
@@ -169,7 +170,9 @@ switch (cmd) {
     case "decide": {
         const request = pos.join(" ") || flags.request || flags.product;
         if (!request)
-            fail('usage: decide "<the user\'s request>" [--brand … --content … --variant N]');
+            fail('usage: decide "<the user\'s request>" [--niche id --brand … --content … --variant N]');
+        if (flags.niche && !resolveNiche(flags.niche))
+            fail(`Unknown niche "${flags.niche}". Valid: ${library().niches.map((n) => n.id).join(", ")}`);
         const given = Object.fromEntries(Object.entries(brief()).filter(([, x]) => x));
         const d = decide(request, given, variant);
         out(`${formatDecisions(d)}\n\n---\n\n${buildSpec(d.direction, d.brief, composeDNA(d.brief, d.direction, variant))}`);
@@ -327,6 +330,7 @@ switch (cmd) {
   style [id] [--product --vibe]       visual styles (glass, bento…): list, one recipe, or suggestions
   layout (--product | --section X)    page composition / section patterns
   directions [--product --vibe]       list or recommend directions
+  decide "<request>" [--niche id]     decide the brief + direction, then the full spec (--niche forces the niche)
   spec --direction --product --vibe   full design spec (design DNA)
   recipes [ids...]                    motion recipes
   audit <files> [--fonts "A,B"]       anti-slop audit
