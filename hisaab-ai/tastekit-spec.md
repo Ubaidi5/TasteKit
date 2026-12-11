@@ -8,62 +8,65 @@
 node tastekit-mcp/dist/cli.js decide "Hisaab AI, an AI bookkeeping app for Pakistani freelancers, reads bank SMS and invoices, files your tax summary, free trial then Rs 1,500 a month, bold and futuristic"
 ```
 
-(Variants 1 and 2 were also run; all three matched the same niche, so variant 0 was kept. See NOTES.md.) The engine answer follows verbatim.
+Engine built from branch `feature/showcase-sites` (with the niche fixes). The engine answer follows verbatim.
 
 ---
 
 ## What TasteKit decided
-Niche: **Law firms, consultancies, accountants & finance advisors** (research playbook applied).
+Niche: **SaaS (B2B / B2C software products)** (research playbook applied; wrong? pass `niche` with the right id).
 
 | Layer | Decision | Why |
 |---|---|---|
 | vibe | bold, futuristic | the words you used |
-| audience | Visitors judge credibility in seconds: who are the people, what are the credentials, who else trusts them, and how do I make contact without commitment. | from the niche research |
-| goal | Book a free consultation | what converts in this niche: Visible phone number and one low-commitment CTA (free consultation / talk to our team) |
+| audience | Visitors are evaluating whether the product fits their workflow in under a minute: they want to SEE the real product UI, understand who it is for, check pricing and integrations, and start a trial or book a demo. | from the niche research |
+| goal | Start a free trial | what converts in this niche: Seeing the real product UI quickly |
 | pageType | Landing page | fits what this kind of business needs |
-| motion | subtle | trust comes from calm here; one signature moment is still allowed if you ask |
+| motion | expressive | noticeable motion with 1–2 signature moments, never on every section |
 | theme | you decide | the direction's own default |
 | style | none | most brands read best without a visual effect |
-| direction | Swiss Editorial (swiss-editorial) | proven in this niche (law-consulting) |
+| direction | Dev Noir (dev-noir) | proven in this niche (saas); matches the feel you asked for: futuristic |
 
-Don't ask the user to confirm these before building: build, then show the page and this table. They can change any line in one sentence ("darker", "less motion", "more playful") or ask for another take (`variant: 1, 2…`). The runner-up direction is **Monochrome Ink** (`monochrome-ink`).
+Don't ask the user to confirm these before building: build, then show the page and this table. They can change any line in one sentence ("darker", "less motion", "more playful") or ask for another take (`variant: 1, 2…`). The runner-up direction is **Bento Showcase** (`bento-grid`).
 
 ---
 
-# Design spec — Swiss Editorial × Law firms, consultancies, accountants & finance advisors
-> Grid-strict, typographic, confident. The type is the design.
-> Feeling to aim for: A printed design annual or a Swiss poster translated to the web.
-> Design DNA #1rk2vuu: fonts, colour mood and section patterns were chosen for THIS brand (seeded by product + brand), so another law firms, consultancies, accountants & finance advisors gets a different combination. Pass `variant: 1, 2…` to re-roll.
+# Design spec — Dev Noir × SaaS (B2B / B2C software products)
+> Dark, precise, technical. Feels like a well-made developer tool.
+> Feeling to aim for: A precise developer tool whose landing page is basically the product itself.
+> Design DNA #1opgcah: fonts, colour mood and section patterns were chosen for THIS brand (seeded by product + brand), so another saas (b2b / b2c software products) gets a different combination. Pass `variant: 1, 2…` to re-roll.
 
-## Niche: Law firms, consultancies, accountants & finance advisors
-Visitors judge credibility in seconds: who are the people, what are the credentials, who else trusts them, and how do I make contact without commitment. Big firms are judged on insight/thought-leadership and people search; SME and online-service brands on clear pricing, free consultation and client logos.
-- Must have: clear statement of who you help and what for, practice areas / services, named lawyers/advisors with credentials and photos, proof (client logos, rankings, case results, regulation numbers), contact / free consultation CTA with phone, insights / thought leadership, regulatory disclaimer (not legal advice, SRA/bar number, not a CPA firm)
-- Niche components: people/lawyer search with filters (sector, location, language); practice-area mega-menu; attorney profile card (photo, bar admissions, languages, direct phone); consultation request form (name, matter type, brief description, consent); calendar scheduler for free call; fee/pricing tier table
-- What converts: Visible phone number and one low-commitment CTA (free consultation / talk to our team); Logos and named rankings above the fold; Named people with credentials; Case studies with real metrics
+## Niche: SaaS (B2B / B2C software products)
+Visitors are evaluating whether the product fits their workflow in under a minute: they want to SEE the real product UI, understand who it is for, check pricing and integrations, and start a trial or book a demo. B2B buyers also scan for social proof, security and changelog/velocity signals.
+- Must have: hero with real product screenshot or live UI, what-it-does in one sentence for a named audience, feature blocks each with a product visual, social proof (customer logos or quotes with name+role), pricing or 'talk to sales' path, closing CTA, security/integrations or changelog signal
+- Niche components: command palette demo; changelog list; pricing table with monthly/annual toggle; logo strip; testimonial cards with role; integrations grid
+- What converts: Seeing the real product UI quickly; Clear pricing or an honest 'contact sales' path; Free trial/start without card as primary, demo as secondary; Changelog and docs signals trust
+- **Caution:** No phone number in the brief: where this playbook says "with phone" or a recipe adds a `tel:` link, use the booking or contact action instead and ask the client for a number. Never invent one.
 
 Build ONLY from this spec. When something isn't covered, decide in the spirit of the direction, not from habit.
 
 ## Brief
 - **Product:** Hisaab AI, an AI bookkeeping app for Pakistani freelancers, reads bank SMS and invoices, files your tax summary, free trial then Rs 1,500 a month, bold and futuristic
-- **Audience:** Visitors judge credibility in seconds: who are the people, what are the credentials, who else trusts them, and how do I make contact without commitment.
-- **Goal:** Book a free consultation
+- **Audience:** Visitors are evaluating whether the product fits their workflow in under a minute: they want to SEE the real product UI, understand who it is for, check pricing and integrations, and start a trial or book a demo.
+- **Goal:** Start a free trial
 - **Feel:** bold, futuristic
-- **Theme:** light · **Motion:** subtle · **Stack:** single HTML file
+- **Theme:** dark · **Motion:** expressive · **Stack:** single HTML file
+- **Stated price:** Rs 1,500 a month · free trial — show it in the Pricing section (the plan, what it includes, and the trial or first step), and once more beside the hero's main button. A price the client gave is content: never drop it or round it.
 
 ## Typography
-- Display: **Basteleur** (headlines; idiosyncratic display serif, other, OFL) — Two styles: Moonlight (light, mapped to 300) and Bold (700). Odd, sharp details; 48px+ only. Self-host with @font-face (woff2).
-- Body: **Hanken Grotesk** (text & UI; neo-grotesk, google, OFL) — A less-seen Inter replacement with tighter, more Swiss feel. 400 body, 500 UI.
-- Why this pair: idiosyncratic Velvetyne serif (Moonlight/Bold) against a neutral grotesk
-- Setting: display weight 300, tracking -0.01em, case upper · body 16px / 1.55 · labels: Hanken Grotesk 12px uppercase 0.1em
+- Display: **Imbue** (headlines; condensed didone, google, OFL) — Condensed high-contrast; opsz 10–100. Stack 2–3 lines 96px+, leading 0.9.
+- Body: **Supreme** (text & UI; grotesque, fontshare, ITF FFL) — Clean grotesk with italics; good Inter alternative.
+- Mono: **Geist Mono** (code / data / labels; mono, google, OFL) — Seen on vercel.com, nothing.tech, every.to, raycast.com. Fine for code/labels but reads as Vercel-stack.
+- Why this pair: condensed didone stacks at 120px+ with leading 0.9 vs clean grotesk product copy
+- Setting: display weight 500, tracking -0.01em, case upper · body 16px / 1.55 · labels: Supreme 11px uppercase 0.14em 500
 - Type scale: perfect-fifth (ratio 1.5) — Bold brand, food & beverage, fitness, creative agency
 - Load:
-  `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">`
-  `<!-- Basteleur: self-host from https://gitlab.com/velvetyne/basteleur with @font-face -->`
+  `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Imbue:wght@500&family=Geist+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">`
+  `<link href="https://api.fontshare.com/v2/css?f[]=supreme@400,500&display=swap" rel="stylesheet"> <!-- Supreme (Fontshare) -->`
 
 ### Type system — Two-line split headline
 Measured from real templates: Modévo, Jordon, Poster, Lumark. Its exact CSS is in the Tokens block below — use it as-is.
-- h1: clamp(3rem, 9vw, 8.5rem), weight 300, line-height 0.9, tracking -0.01em, UPPERCASE
-- h2: clamp(2rem, 4vw, 3.5rem), weight 300, tracking -0.01em · body 16px / 1.55, weight 400
+- h1: clamp(3rem, 9vw, 8.5rem), weight 500, line-height 0.9, tracking -0.01em, UPPERCASE
+- h2: clamp(2rem, 4vw, 3.5rem), weight 500, tracking -0.01em · body 16px / 1.55, weight 400
 - Scale: Headline is exactly two short lines; line 2 is pushed to the opposite edge (or indented ~40%).
 - **Headline copy:** Hero = 2-4 words split over two lines (word or short phrase per line).
 - Line 2 may change colour (muted ink) or face (whole line in the second family, upright) — never a single word.
@@ -84,132 +87,131 @@ Typography rules:
 - Type-scale ratio follows personality: calm/editorial/luxury 1.25–1.333; product/SaaS UI 1.2; bold/poster/agency 1.5–1.618 or a 'jump' scale where H1 is ≥4× body. Do not use equal-step scales where H1 is barely bigger than H2.
 - Display sizes use fluid clamp() and come from the spec's Type system (measured from real templates): either one giant moment (12–18vw wordmark) with modest headings everywhere else, or a strict small modular scale. Never every heading at big-slogan size.
 - Tracking scales inversely with size: body 0; 32–64px −0.01 to −0.02em; 64px+ −0.02 to −0.04em (grotesks), −0.01em max for high-contrast serifs (hairlines crowd).
-- Direction's type attitude (applied to THESE fonts): Headlines in the display font at weight 400, never bold. Emphasis is a whole line in muted ink — never one italic word inside a headline.
+- Direction's type attitude (applied to THESE fonts): Headlines in the display font 500 (not 700), tracking -0.04em, often with the second line in --muted.
 
-If the user dislikes the fonts, offer these alternatives: Imbue + Supreme · Mona Sans + Mona Sans (or call get_design_spec with a new `variant`).
+If the user dislikes the fonts, offer these alternatives: Panchang + Supreme · Melodrama + Panchang (or call get_design_spec with a new `variant`).
 - Size curve (median of real sites, for every size you set, including the mobile size of each headline): 24px → 1.25 / 0 · 32px → 1.23 / 0 · 40px → 1.2 / 0 · 56px → 1.1 / -0.01em · 72px → 1.05 / -0.02em · 96px → 1 / -0.018em · 128px → 0.9 / -0.008em (line-height / tracking). Body: 16–18px at 1.5.
 
 ## Tokens
 ```css
 :root {
   /* Brand colours: change these and every shade + token follows. */
-  --primary: #2F6050;
-  --secondary: #78472A;
-  --neutral-tint: #6A887A;
+  --primary: #68D895;
+  --secondary: #6AC0B5;
+  --neutral-tint: #6B8496;
   /* Shades (fallback values; derived live below where supported) */
-  --primary-50: #F2F8F6;
-  --primary-100: #E6F1ED;
-  --primary-200: #CFE4DB;
-  --primary-300: #AFD0C3;
-  --primary-400: #8AB6A6;
-  --primary-500: #699B8A;
-  --primary-600: #4F806F;
-  --primary-700: #2F6050;
-  --primary-800: #284D41;
-  --primary-900: #19372D;
-  --primary-950: #082018;
-  --secondary-50: #FCF5F1;
-  --secondary-100: #F9EBE4;
-  --secondary-200: #F1D8CB;
-  --secondary-300: #E4BEA9;
-  --secondary-400: #D09E83;
-  --secondary-500: #B78163;
-  --secondary-600: #9A6649;
-  --secondary-700: #78472A;
-  --secondary-800: #603A24;
-  --secondary-900: #462816;
-  --secondary-950: #2A1406;
-  --neutral-50: #F7FBF9;
-  --neutral-100: #EEF4F1;
-  --neutral-200: #D7DEDB;
-  --neutral-300: #C1CAC5;
-  --neutral-400: #9BA4A0;
-  --neutral-500: #737D78;
-  --neutral-600: #56605C;
-  --neutral-700: #3E4843;
-  --neutral-800: #252D2A;
-  --neutral-900: #131916;
-  --neutral-950: #080C0A;
+  --primary-50: #EEFAF2;
+  --primary-100: #DFF5E6;
+  --primary-200: #C0EACD;
+  --primary-300: #68D895;
+  --primary-400: #63C288;
+  --primary-500: #31A868;
+  --primary-600: #008B4F;
+  --primary-700: #036D3D;
+  --primary-800: #00532D;
+  --primary-900: #013B1E;
+  --primary-950: #00220F;
+  --secondary-50: #F0F9F8;
+  --secondary-100: #E1F3F0;
+  --secondary-200: #C5E6E1;
+  --secondary-300: #9ED4CC;
+  --secondary-400: #6AC0B5;
+  --secondary-500: #49A096;
+  --secondary-600: #29857B;
+  --secondary-700: #106960;
+  --secondary-800: #02514A;
+  --secondary-900: #013934;
+  --secondary-950: #01201D;
+  --neutral-50: #F9FAFC;
+  --neutral-100: #F0F3F5;
+  --neutral-200: #DADDDF;
+  --neutral-300: #C4C8CA;
+  --neutral-400: #9EA2A5;
+  --neutral-500: #777B7E;
+  --neutral-600: #5A5E61;
+  --neutral-700: #424649;
+  --neutral-800: #282C2E;
+  --neutral-900: #151819;
+  --neutral-950: #090B0D;
   /* Semantic tokens: always style with these or with the shades, never raw hex */
-  --bg: var(--neutral-100);
-  --surface: var(--neutral-50);
-  --text: var(--neutral-900);
-  --muted: var(--neutral-600);
-  --border: var(--neutral-200);
-  --accent: var(--neutral-900);
-  --accent-text: var(--neutral-100);
-  --highlight: var(--primary-700);
-  --accent-ink: var(--neutral-900);
+  --bg: var(--neutral-950);
+  --surface: var(--neutral-900);
+  --text: var(--neutral-100);
+  --muted: var(--neutral-400);
+  --border: var(--neutral-800);
+  --accent: var(--primary-300);
+  --accent-text: var(--neutral-950);
+  --highlight: var(--primary-300);
 }
 @supports (color: oklch(from red l c h)) {
   :root {
-    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.035) h);
-    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.072) h);
-    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.156) h);
-    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.164) h);
-    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.146) h);
-    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.128) h);
-    --primary-600: oklch(from var(--primary) 0.56 min(calc(c * 1), 0.11) h);
-    --primary-700: var(--primary);
-    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.077) h);
-    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.061) h);
-    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.043) h);
-    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.013) h);
-    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.028) h);
-    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.058) h);
-    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.105) h);
-    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.174) h);
-    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.171) h);
-    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.147) h);
-    --secondary-700: var(--secondary);
-    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.102) h);
-    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.081) h);
-    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.057) h);
-    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.0048 h);
-    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0078 h);
-    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.0096 h);
-    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.0108 h);
-    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.012 h);
-    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.0132 h);
-    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.0144 h);
-    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.0144 h);
-    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.0132 h);
-    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.0108 h);
-    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.009 h);
+    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.038) h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.079) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.171) h);
+    --primary-300: var(--primary);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.182) h);
+    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.16) h);
+    --primary-600: oklch(from var(--primary) 0.56 min(calc(c * 1), 0.138) h);
+    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.115) h);
+    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.096) h);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.076) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.054) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.034) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.072) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.156) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.146) h);
+    --secondary-400: var(--secondary);
+    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.114) h);
+    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.098) h);
+    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.082) h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.068) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.054) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.038) h);
+    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.0024 h);
+    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0039 h);
+    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.0048 h);
+    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.0054 h);
+    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.006 h);
+    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.0066 h);
+    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.0072 h);
+    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.0072 h);
+    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.0066 h);
+    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.0054 h);
+    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0045 h);
   }
 }
 :root {
-  --font-display: "Basteleur", Georgia, serif;
-  --font-body: "Hanken Grotesk", system-ui, sans-serif;
-  --font-mono: ui-monospace, monospace;
-  --radius: 0px;
-  --radius-button: 0px;
-  --radius-input: 0px;
-  --radius-card: 0px;
-  --radius-image: 0px;
+  --font-display: "Imbue", Georgia, serif;
+  --font-body: "Supreme", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --radius: 10px;
+  --radius-button: 6px;
+  --radius-input: 6px;
+  --radius-card: 10px;
+  --radius-image: 10px;
   --radius-pill: 999px;
   --control-sm: 36px;
-  --control-md: 44px;
+  --control-md: 40px;
   --control-lg: 48px;
   --control-px: 20px;
-  --input-h: 48px;
+  --input-h: 44px;
   --touch-min: 44px;
-  --space-section: 128px;
-  --space-section-sm: 80px;
+  --space-section: 72px;
+  --space-section-sm: 40px;
   --shadow-overlay: 0 12px 32px -12px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.06);
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --text-sm: 0.708rem;
-  --text-base: 1.063rem;
-  --text-lg: 1.594rem;
-  --text-xl: 2.391rem;
-  --text-2xl: 3.586rem;
-  --text-3xl: 5.379rem;
-  --text-4xl: 8.068rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --text-sm: 0.667rem;
+  --text-base: 1.000rem;
+  --text-lg: 1.500rem;
+  --text-xl: 2.250rem;
+  --text-2xl: 3.375rem;
+  --text-3xl: 5.063rem;
+  --text-4xl: 7.594rem;
   --text-hero: clamp(3rem, 9vw, 8.5rem);
 }
 body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--text-base); -webkit-font-smoothing: antialiased; }
-h1, .display { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 300; line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; font-synthesis: none; }
-h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300; line-height: 1; letter-spacing: -0.01em; text-wrap: balance; font-synthesis: none; }
+h1, .display { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; font-synthesis: none; }
+h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.01em; text-wrap: balance; font-synthesis: none; }
 body { font-size: 16px; font-weight: 400; line-height: 1.55; }
 h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphasis — see Type system */
 @media (max-width: 767px) { /* mobile sizes: line-height from the measured size curve */
@@ -226,229 +228,201 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphas
 ```
 
 ### Shades
-- Two brand colours, each with 11 shades: --primary = #2F6050 (sits on primary-700); --secondary = #78472A (sits on secondary-700). Greys come from `--neutral-*`.
+- Two brand colours, each with 11 shades: --primary = #68D895 (sits on primary-300); --secondary = #6AC0B5 (sits on secondary-400). Greys come from `--neutral-*`.
 - Use shades by step: `--primary-500`, `--primary-100` for a tinted panel, `--neutral-200` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.
 - To re-theme, change only `--primary` / `--secondary`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.
 - Never add colours outside these scales.
-- Colour system "Depth from close tones": no accent hue — ink and paper only. --primary (#2F6050) moves to --highlight (focus rings, one tiny detail at most).
+- In light mode --accent uses primary-700 (darker than --primary) for contrast; dark mode uses a lighter step.
 
-### Colour system — Depth from close tones
-Accent share of the page: **0-1%** (measured on Poster, Gazette, Relinked, Nexon).
-- 2-3 neighbouring tones (e.g. #0a0a0a/#191b1f/#2a2c30 or #ededed/#f8f8f8) make panels; no shadows.
-- Accent only on hover/focus.
+### Colour system — Accent with one job
+Accent share of the page: **1-3%** (measured on Koombi, Mova, Agencieos, Digest 128).
+- Pick ONE job for the accent (primary buttons, OR tags, OR stat units, OR hover states) and use it nowhere else.
+- A second colour, if any, gets one different job (e.g. sale badge only).
+- No accent-tinted section backgrounds.
 - Muted text = the text colour at 60–80% opacity (or --muted). Separate sections with 1px hairlines / close tones; at most ONE inverted band.
 
 ## Shape & components
-- Buttons: **square (0px) buttons** · inputs 0px · cards 0px · images 0px (from the direction). Use these four radii and the pill only; no other values.
-- Control heights: sm 36px (nav, inline) · md 44px (default) · lg 48px (hero / main CTA) · inputs 48px. Horizontal padding 16/20/24px. One primary button per view; the second action is outline, text link or ghost.
-- Spacing: 4px base, steps 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 128px. Section gap 128px (desktop) / 80px (mobile).
+- Buttons: **rounded (6px) buttons** · inputs 6px · cards 10px · images 10px (from the direction). Use these four radii and the pill only; no other values.
+- Control heights: sm 36px (nav, inline) · md 40px (default) · lg 48px (hero / main CTA) · inputs 44px. Horizontal padding 16/20/24px. One primary button per view; the second action is outline, text link or ghost.
+- Spacing: 4px base, steps 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 72px. Section gap 72px (desktop) / 40px (mobile).
 - Elevation — **hairline**:
   - Separate surfaces with 1px hairlines (--border) and close background tones, not shadows.
   - Measured: 55% of real sites build depth this way; only 2% shadow ordinary cards.
-- Direction notes: radius 0px (sharp). Pills only for tags.; borders 1px solid var(--border) used as rules between sections; shadows none
+- Direction notes: radius 6–10px; borders 1px solid var(--border); cards get a subtle top highlight: inset 0 1px 0 rgba(255,255,255,0.04); shadows none, or one large soft glow behind the hero product shot
 
 ## Layout
-- 12-column grid with visible structure: section labels sit in columns 1-3, content starts at column 4.
-- Asymmetry over centering. Left-align almost everything.
-- Horizontal hairline rules separate sections, each with a small numbered label (01, 02...).
-- Generous vertical rhythm: 160px+ between sections on desktop.
+- Hero shows the real product: a terminal, code block or app screenshot, not an illustration.
+- Sections are framed by a faint grid or dotted background pattern at low opacity.
+- Feature sections alternate copy with real UI fragments (a config file, a log stream, a diff).
 
-## Nav — Slim bar that steps aside (`slim-autohide`, Floating and over the hero)
-Why: made for this kind of business. A slim bar (48–56px) that slides away when the reader scrolls down and returns the moment they scroll up, with a thin reading-progress line on long pages: the header for long reads and case studies.
-- **Bar (autohide):** 48–56px, edge to edge, sticky; translates up by its height after the reader scrolls down 80px+, comes back on any scroll up or when focus enters it.
-- **This brief adds:** the phone number as a tel: link and a Book button.
-- **Phone (drawer):** closed: Logo left, Menu right; hides on scroll down like the desktop bar. Open: close → links as 56px rows → the action at the bottom. Hiding the bar while the menu is open or while focus is inside it; always show it when focused or open.
+## Nav — Products menu with descriptions (`mega-products`, Big menus for big sites)
+Why: made for this kind of business; matches the feel (clear, organised, technical); there are several products to explain. A software header whose Product and Solutions links open a panel of items, each an icon, a name and a one-line description, with a featured card (a new release, a customer story) on the right.
+- **Bar (sticky):** 64px; logo left, Product ▾, Solutions ▾, Customers, Pricing, Docs; 'Sign in' as a text link and one solid button right.
+- **This brief adds:** a Book button.
+- **Phone (accordion):** closed: Logo left, the button ('Start free') and Menu right. Open: close → Product and Solutions as 56px rows that open their items (name and one line each) → the plain links → Sign in and the button full width at the bottom. Keeping the icons and the featured card on phones; they push the main links off the screen.
 - **Every header:** skip link first; <header><nav aria-label="Main">, aria-current="page" marked by more than colour; menu = <button aria-expanded aria-controls> that turns into Close in place; overlays trap focus, close on Esc, return focus, lock scroll; dropdowns open on click/Enter, never hover-only; 44px targets; the main action stays in the phone bar; scroll-padding-top = bar height.
-Full recipe: `get_nav_catalog({ id: "slim-autohide" })`. Others: `ruled-classic`, `utility-strip`.
+Full recipe: `get_nav_catalog({ id: "mega-products" })`. Others: `floating-pill`, `ruled-classic`.
 
-## Hero — Light headline beside glass art (`abstract-glass-column`)
-Family: **Abstract art split**: Light headline on one side, one abstract form (gradient sphere, glass column, 3D shape) on the other, logos underneath.
-Why: made for this kind of business; matches the feel (futuristic, premium, minimal).
+## Hero — Centred claim over a stat shelf (`claim-stat-shelf`)
+Family: **Claim with a proof shelf**: A centred claim over a soft glow, and below it a shelf of live numbers drawn as small charts instead of a screenshot.
+Why: made for this kind of business; matches the feel (modern, warm, clean).
 
-Thin headline with an italic second line on the left over a pale page; on the right, one abstract form (gradient sphere behind vertical glass columns); a button with a hard shadow and a trust score under it.
+Centred headline and one button over a warm gradient glow; below, an inset glass shelf with four white stat cards, each with a label, a number, a change and a tiny chart of its own kind.
 
 ```
-Visionary           ||(sphere)||
-Intelligence (it.)  ||        ||
-copy
-[Free consultation] (oo) 4.5
+    The support platform built
+          for B2B teams
+         [Book a demo]
+[127 ▮▮▮][4.2m ~~][98 |||][54% ∿]
 ```
 
-- **Composition:** split · **Depth:** side-by-side · **Subject:** abstract
-- **Layers, back to front:** 1) pale page 2) abstract art (CSS: radial gradient sphere + repeating-linear-gradient columns with backdrop blur) 3) headline + copy + button + trust 4) logo row
-- **Assets:** No photos needed: the hero is type, CSS art or a diagram.
-- **Headline type:** wide light grotesk (300) · clamp(3rem, 6vw, 5.5rem) · line-height 1.0 · tracking -0.03em. Left 45%. Fonts stay the spec's: this sets size, leading and placement for the hero h1 only.
-- **Emphasis:** Line 2 in italic (the whole line). Line-level only: never one word inside a sentence.
-- **Colour:** Art in the brand hue and one neighbour; button solid brand with a 3px ink offset shadow.
-- **Image:** focal point: Sphere centre at 60% width. Text safe zone: Left 45%. Without the asset: Pure CSS art.
-- **Around the headline:** avatar trio + trust score; logo row.
-- **Action:** Solid button with offset shadow.
-- **Motion:** Sphere drifts with the pointer (6px). Reduced motion: everything static in its final place.
-- **Accessibility:** Art aria-hidden.
-- **Don't use when:** Brands with strong real photos (use them).
+- **Composition:** centered · **Depth:** floating-layers · **Subject:** ui-fragments
+- **Layers, back to front:** 1) white page in a rounded frame 2) radial gradient glow (2 warm hues) rising from the bottom 3) headline + copy + button 4) frosted shelf with a dotted texture 5) 4 stat cards
+- **Assets:** Real interface fragments from the product (screens, cards, numbers); invented numbers are marked [REPLACE].
+- **Headline type:** neo-grotesk, regular (400) · clamp(3rem, 6.5vw, 6rem) · line-height 1.05 · tracking -0.035em. Centred, max 16ch. Fonts stay the spec's: this sets size, leading and placement for the hero h1 only.
+- **Emphasis:** none (two balanced lines). Line-level only: never one word inside a sentence.
+- **Colour:** Glow and button from the brand hue and one neighbour; card labels split two-tone (first word muted); green for positive change only.
+- **Image:** focal point: —. Text safe zone: —. Without the asset: —.
+- **Around the headline:** 4 stat cards: bars, waveform, ticks, line; change indicators with arrows.
+- **Action:** One glowing pill button.
+- **Motion:** Numbers ease up once from ~80% of their value (never from 0); charts draw in. Reduced motion: everything static in its final place.
+- **Accessibility:** Stats are text; charts aria-hidden.
+- **Don't use when:** No real numbers (never invent stats).
 
-### Hero on phones (375px) — visual-first, content height
-- **Order:** 1) art as a band 2) headline with its italic second line 3) copy (2 lines) 4) button 5) trust score
-- **Headline:** clamp(2.6rem, 12.5vw, 4rem), at most 2 lines.
-- **Visual:** Art as a full-width band about 30svh tall with four glass columns over the sphere.
-- **Keeps:** button with its offset shadow; trust score. **Drops:** logo row shrinks to three logos below the hero; four of the eight glass columns.
-- **Action:** Full-width button with the offset shadow, above the fold.
-- **Tablet:** Split stays with the art at 40vw.
-- **Watch for:** Backdrop-filter columns over a big gradient are expensive on phones: four columns, no animation.
+### Hero on phones (375px) — text-first, content height
+- **Order:** 1) headline 2) one sentence 3) button 4) stat shelf as a 2 × 2 grid
+- **Headline:** clamp(2.4rem, 10.5vw, 3rem), at most 3 lines.
+- **Visual:** Shelf as a 2 × 2 grid of cards about 160px wide; each keeps its number and one simplified chart.
+- **Keeps:** all four stat cards. **Drops:** second sentence of the copy; change indicators shrink to an arrow.
+- **Action:** Full-width glowing button under the sentence; the first row of cards peeks under it above the fold.
+- **Tablet:** Shelf as four cards in one row at 22vw.
+- **Watch for:** Four mini-charts at phone width blur into noise: one chart per card, five marks at most.
 - **All heroes:** h1 + primary button on the first 375×667 screen; min-height 100svh, never 100vh; text in normal flow; a portrait crop that keeps the focal point; at most two satellites; swipe rows snap without moving the page; 48px+ buttons; no parallax; nothing scrolls sideways at 320px.
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
-Other heroes that fit (switch with `hero: "<id>"`): **Claim with a ruled number row** (`claim-big-numbers-rule`, Claim with a proof shelf) · **Flow line through the headline** (`diagram-flow-line`, Connected diagram). Browse all 29 in the Hero Lab or with `get_hero_catalog`.
+Other heroes that fit (switch with `hero: "<id>"`): **Live product with floating fragments** (`theatre-floating-ui`, Product theatre) · **Light headline beside glass art** (`abstract-glass-column`, Abstract art split). Browse all 29 in the Hero Lab or with `get_hero_catalog`.
 
-## Page composition (landing page, Law firms, consultancies, accountants & finance advisors)
-- Grid: **12-col, text cols 3-10** — 12 cols, 24px gutters, 6vw margins; copy in cols 3-8, images bleed to col 12 or col 1.
-- Rhythm: **Numbered chapters** — Every section opens with a numbered marker (01, ( 05 ), [02.01]) and the nav lists the same chapters; each chapter repeats one module so readers learn it.
+## Page composition (landing page, SaaS (B2B / B2C software products))
+- Grid: **Fixed sidebar + fluid** — 200px sticky left rail; content fluid max 1200.
+- Rhythm: **Index then depth** — Front is a dense index; click goes to spacious detail.
 
-1. **nav — Slim bar that steps aside (Floating and over the hero)** (`slim-autohide`)
+1. **nav — Products menu with descriptions (Big menus for big sites)** (`mega-products`)
    Built from the **Nav** block (above the hero).
-2. **hero — Light headline beside glass art (Abstract art split)** (`abstract-glass-column`)
-   Thin headline with an italic second line on the left over a pale page; on the right, one abstract form (gradient sphere behind vertical glass columns); a button with a hard shadow and a trust score under it. Full recipe in the **Hero** block below.
-3. **proof — Count + partner logo grid** (`proof-partner-count-logo-grid`)
-   Large numeral (96px) with label, then a 6-col grid of monochrome logos 48px high; below it a plain text list of the same names for accessibility. 375px: 3 columns.
-   **Must include for this niche:** proof (client logos, rankings, case results, regulation numbers)
+2. **hero — Centred claim over a stat shelf (Claim with a proof shelf)** (`claim-stat-shelf`)
+   Centred headline and one button over a warm gradient glow; below, an inset glass shelf with four white stat cards, each with a label, a number, a change and a tiny chart of its own kind. Full recipe in the **Hero** block below.
+   **Must include for this niche:** hero with real product screenshot or live UI
+3. **proof — Customer story links, not logos** (`proof-customer-story-links`)
+   Eight company names as large text links (24px) in a 4x2 grid, each linking to a case study; ends with a gallery link. 375px: two columns.
+   **Must include for this niche:** social proof (customer logos or quotes with name+role)
    ```
-   21 partners
-   [logo][logo][logo][logo][logo]
-   + text list duplicate
+   Trusted by teams shipping big sites
+   Miro  Perplexity  Legora  Mixpanel
+   (8 links)  [See sites]
    ```
-4. **features — Artifact cards (Cards that show)** (`artifact-cards`)
+4. **features — One visual, three captions (Cards that show)** (`visual-band-captions`)
    Built from the **Features** block below.
-   **Must include for this niche:** practice areas / services
-5. **process — Weeks as bars (On the clock and calendar)** (`week-gantt`)
-   Built from the **How it works** block below.
-6. **team — Name list that shows each face (Faces, done right)** (`hover-name-list`)
-   Built from the **Team** block below.
-7. **case-study — Case study triptych** (`problem-solution-result`)
-   Each customer story broken into labelled Problem / Solution / Result with one metric and a named quote; 'Read story' link.
-8. **testimonials — Result cards (Results first)** (`result-cards`)
+   **Must include for this niche:** feature blocks each with a product visual; security/integrations or changelog signal
+5. **testimonials — Logo tabs over a quote panel (One at a time, you choose)** (`logo-tabs-panel`)
    Built from the **Testimonials** block below.
-9. **story — Quote broken into stacked short lines** (`story-stacked-quote-lines`)
-   Founder quote broken into 5-7 short lines at 6vw, left aligned in cols 2-9, attribution 14px mono; no card, no avatar. 375px: 9vw, full width.
-   **Must include for this niche:** clear statement of who you help and what for; insights / thought leadership
-   ```
-   "Short line
-   another short line
-   and another"  - Name
-   ```
-10. **stats — Ruled numerals (A row of figures, done right)** (`ruled-row`)
-   Built from the **Stats** block below.
-11. **gallery — Archive table by year, client and service (The index)** (`archive-table`)
-   Built from the **Work** block below.
-   **Must include for this niche:** named lawyers/advisors with credentials and photos
-12. **faq — Table with the short answer in its own column (Rules in writing)** (`policy-table`)
+6. **pricing — One price, set large (One price, said plainly)** (`one-price`)
+   Built from the **Pricing** block below.
+   **Must include for this niche:** pricing or 'talk to sales' path
+7. **faq — Doubts right under the prices (Doubts near the decision)** (`pricing-objections`)
    Built from the **FAQ** block below.
-13. **cta — Three-path closing CTA** (`three-path-final-cta`)
-   Closing section offers three buttons: talk to a person, learn the approach, start now - catering to different readiness levels.
-14. **contact-booking — Book a call on the calendar (Book a time)** (`book-a-call`)
-   Built from the **Contact** block below.
-   **Must include for this niche:** contact / free consultation CTA with phone
-15. **footer — Quote band, then the facts (Visit and hours)** (`visit-quote-band`)
+8. **footer — Glow panel (Closing statement)** (`statement-glow-panel`)
    Built from the **Footer** block below.
 
 Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one). Leave out sections the brand has no real content for.
 **Anti-template:** Do NOT default to a grid of 3 or 6 identical icon+title+text feature cards. Show features as product moments.
 
-## Stats — Ruled numerals (`ruled-row`, A row of figures, done right)
-Why: made for this kind of business; matches the feel (calm, editorial, confident). Three or four numbers set huge in the display face across one row, split by full-height hairlines, each with a two-line label and a footnote mark; the sources sit in one small line under the row.
-- **Each figure:** The number at 88–120px with its unit smaller beside it ('12,400 patients'), a 2-line label in the buyer's words under it, a superscript footnote mark that points to the sources line. **Honest:** Each footnote names the source and date; a count that keeps growing says 'to March 2026'. Unit and period on every figure; no '10K+' habit. **Needs:** the real figures, each with unit, period and source; none to give, drop the section.
-- **Phone (grid-2):** 1) label and sentence 2) the figures as a 2×2 grid with rules between 3) the sources line. A 120px number in a quarter column wraps at the comma; size to the longest figure.
-Full recipe: `get_stats_catalog({ id: "ruled-row" })`. Others: `sentence-figures`, `milestone-line`.
+## Features — One visual, three captions (`visual-band-captions`, Cards that show)
+Why: made for this kind of business; matches the feel (technical, bold, modern); your product's own screens carry each feature. A dark section with a headline and a short paragraph side by side, one wide visual that shows the product's core idea in motion, and three captioned columns under it split by hairlines.
+- **Each feature:** Under the visual: bold title (13–15px), then 2–3 lines muted. No icons. **Holds** 3–4. **Assets:** Crops of the real product UI (or a faithful drawn version); invented numbers are marked [REPLACE].
+- **Phone (stack):** 1) headline 2) paragraph 3) the visual, cropped 4) the three captions, stacked with rules between. All: nothing pins or depends on hover; the head and first feature on the first screen; 6+ items swipe (84% cards, scroll-snap, a count) or show 4 + 'Show all'; 48px tab/accordion rows with the visual under the open one; crop UI to the proof, 12px+ inside; numbers fit 320px; photos get a phone crop; bento spans reset to full width.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "visual-band-captions" })`. Others: `bento-proof-tiles`, `big-numeral-tiles`.
 
-## Work — Archive table by year, client and service (`archive-table`, The index)
-Why: made for this kind of business. Every project in one sortable table (year, project, client, service, place), with a small thumbnail per row and a few rows starred as full cases; the honest shape for a firm with decades of work.
-- **Honest:** real projects only, named with permission; outcomes are the client's figures; renders labelled. **Needs:** the year of each item; the full list of work.
-- **Phone (chips-grid):** title and count → search field and a 'Sort · Filter' button → rows as two-line cards → 'Show more' after 20; never sideways page scroll.
-Full recipe: `get_work_catalog({ id: "archive-table" })`. Others: `feature-plus-list`, `horizontal-strip`.
+## Testimonials — Logo tabs over a quote panel (`logo-tabs-panel`, One at a time, you choose)
+Why: made for this kind of business; matches the feel (confident, corporate, modern); your customers are companies, so their logos carry weight. A row of customer logos works as tabs; the chosen one opens a two-part panel with the person's portrait on the left and their quote set large on a brand-colour block on the right, plus two numbers.
+- **Each testimonial:** The quote at 28px in the block's light tone, the name and role, then two numbers with labels side by side and 'Read the story'. **Holds** 3–5, medium quotes. **Needs:** the customers' logos, with permission; real portraits (or initials, never stock faces); real quotes with names.
+- **Phone (one-at-a-time):** 1) head 2) logo tabs as a swipe row 3) portrait (16:10) 4) the brand block with the quote 5) the two numbers 6) the link. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "logo-tabs-panel" })`. Others: `result-cards`, `drifting-rows`.
 
-## Features — Artifact cards (`artifact-cards`, Cards that show)
-Why: made for this kind of business; your product's own screens carry each feature. Three cards in a row; each opens with a small icon and a plain title, then a crop of the product doing that job (a chart, a schedule, a review), then one sentence about the result.
-- **Each feature:** Small line icon in a 28px tinted square + title on one line, the artifact (about 45% of the card height), then one sentence naming the outcome. **Holds** 3–4. **Assets:** Crops of the real product UI (or a faithful drawn version); invented numbers are marked [REPLACE].
-- **Phone (swipe-row):** 1) head 2) the three cards as a swipe row 3) a count (1/3). All: nothing pins or depends on hover; the head and first feature on the first screen; 6+ items swipe (84% cards, scroll-snap, a count) or show 4 + 'Show all'; 48px tab/accordion rows with the visual under the open one; crop UI to the proof, 12px+ inside; numbers fit 320px; photos get a phone crop; bento spans reset to full width.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "artifact-cards" })`. Others: `service-index-rows`, `index-preview`.
+## Pricing — One price, set large (`one-price`, One price, said plainly)
+Why: made for this kind of business; matches the feel (bold, confident, simple); there's one plan. No tiers: one price set very large ('Rs 6,900 a year'), one line that says everything is included, the inclusions in two columns and one button.
+- **Each price:** The price, the period in the same line, the 'included' line, 8–12 inclusions in two columns with ticks, one button ('Become a member'), a line on cancelling. Real numbers with currency and period; say what's included and what isn't; at most one pick, with the reason; the button names the plan. **Needs:** the real prices, with currency, period and what's included; the one plan and everything it includes.
+- **Phone (stack):** 1) the price (64–72px) 2) the included line 3) the button 4) the inclusions (one column) 5) the cancel line. A 160px price on a phone overflows; size it so 'Rs 6,900' fits one line (about 64px).
+Full recipe and phone rules: `get_pricing_catalog({ id: "one-price" })`. Others: `billing-cards`, `bill-preview`.
 
-## How it works — Weeks as bars (`week-gantt`, On the clock and calendar)
-Why: made for this kind of business; matches the feel (structured, confident, precise); it's a project measured in weeks. The project laid out like a planner: weeks across the top, each phase a coloured bar from its start week to its end, with milestones as small flags and the final handover marked.
-- **Each step:** A bar labelled with the phase name inside it, starting and ending on its weeks; on hover or focus a note shows what you'll have at the end of it and what we need from you. 3–6 steps, each something that happens with who does it and how long (never "Discover / Design / Deliver"); the total time in the head. **Needs:** realistic week ranges for each phase.
-- **Phone (rail):** 1) head 2) each phase as a row: name, 'Weeks 3–5', a short bar showing its span within the whole 3) the final handover. A 12-week grid at 375px gives 25px weeks and unreadable bars; write the ranges out.
-Full recipe and phone rules: `get_process_catalog({ id: "week-gantt" })`. Others: `index-rows`, `flow-chart`.
+## FAQ — Doubts right under the prices (`pricing-objections`, Doubts near the decision)
+Why: made for this kind of business; matches the feel (clear, honest, minimal); the doubts are about the price, right under it. Four to six short questions directly under the plans, set as a compact two-column grid: the real objections (trial, cancel, hidden fees, contract, switching) answered in a line each.
+- **Answers:** One line each, with the number: 'Yes, 14 days, no card.' 'No setup fee. Tax is added at checkout (17% GST).' 'Cancel from Settings; you keep access to the end of the month.' Real questions only, answer first. Each a <button aria-expanded> in a heading (Enter/Space, never hover), answers kept in the HTML; FAQPage JSON-LD only for questions shown. **Needs:** the pricing section the doubts sit under; no real questions, no section.
+- **Phone (open-stack):** 1) after the last plan: small head 2) pairs in one column. On phones the plans are long; the objections must come right after the last plan, not after the comparison table.
+Full recipe: `get_faq_catalog({ id: "pricing-objections" })`. Others: `master-detail`, `numbered-index`.
 
-## Testimonials — Result cards (`result-cards`, Results first)
-Why: made for this kind of business; matches the feel (precise, confident, modern); your customers can point to a measured result; your customers are companies, so their logos carry weight. Three or four cards, each opened by the customer's result in large type (8×, −31%, 12 hours a week) with a one-line label, then the quote that explains it, the name and the company's logo; one card inverted to dark.
-- **Each testimonial:** The result at 56–64px in the display face, a 1-line label under it (what was measured, over how long), a hairline, 3–4 lines of quote, then name, role and the logo. **Holds** 3–4, medium quotes. **Needs:** measured results the customer approved; real quotes with names; the customers' logos, with permission.
-- **Phone (swipe-row):** 1) head 2) the cards as a swipe row, the dark one first 3) a count (1 / 3). All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "result-cards" })`. Others: `logo-tabs-panel`, `giant-quote`.
-
-## Team — Name list that shows each face (`hover-name-list`, Faces, done right)
-Why: made for this kind of business; matches the feel (editorial, bold, confident). A big ruled list of names in the display face with role and city in columns; moving to a name (mouse or keyboard focus) shows that person's portrait beside the list. Without photos, the list stands on its own.
-- **Honest:** real names, roles, credentials; never stock or AI faces. No photos given: initials or words, not faces. **Needs:** the real names and roles of the people who do the work.
-- **Phone (sheet-list):** title → names as rows with a 44px face at the left (or initials) → tap a row for the bio sheet.
-Full recipe: `get_team_catalog({ id: "hover-name-list" })`. Others: `partner-profiles`, `credits-roster`.
-
-## FAQ — Table with the short answer in its own column (`policy-table`, Rules in writing)
-Why: made for this kind of business; the answers are policies (coverage, fees, refunds, deadlines). Policy questions as table rows: the question, the short answer in bold in its own column (Covered / Rs 2,000 / 48 hours / No), and the condition in small text, so the visitor scans the answers without opening anything.
-- **Answers:** The short answer is a word, an amount or a time; the condition says when it changes; nothing hides in fine print. Real questions only, answer first. Each a <button aria-expanded> in a heading (Enter/Space, never hover), answers kept in the HTML; FAQPage JSON-LD only for questions shown. **Needs:** the written policies (coverage, fees, refunds, deadlines) with an updated date; no real questions, no section.
-- **Phone (rows):** 1) title and updated date 2) each row: question, then the short answer in bold, then the condition 3) full policy link. A three-column table at 375px scrolls sideways; rebuild rows as stacked blocks.
-Full recipe: `get_faq_catalog({ id: "policy-table" })`. Others: `contact-handoff`, `myth-fact`.
-
-## Contact — Book a call on the calendar (`book-a-call`, Book a time)
-Why: the visitor books a time. For demos and consultations: the host, how long and what you'll cover beside a calendar and the day's free times, in the visitor's time zone.
-- **Channels:** only booking calendar; invent none. Promise: "We reply within [fill in]".
-- **Form:** labels, autocomplete, tel/email types, inline errors, privacy note, success/error states, honeypot.
-- **Phone (date-strip):** host: face, name, duration → what you'll cover → time zone; 44px+ taps.
-Full recipe: `get_contact_catalog({ id: "book-a-call" })`. Others: `split-form-details`, `closing-band`.
-
-## Footer — Quote band, then the facts (`visit-quote-band`, Visit and hours)
-Why: made for this kind of business. A wide nature photo band carries one short quote; the dark footer under it puts the phone and email in large type opposite the logo, then four columns: about, opening hours, address and social links.
-- **Closing band:** One quote of under 30 words that says what the practice is about, centred in white at 24px, the author under it.
-- **Links:** About (two lines), Open hours (one line per day group), Address (three lines, linked to a map), Follow us (three social links as words). **Bottom row:** Copyright left, Privacy and Terms right.
-- **Colour:** Near-black with a green or warm tint taken from the photo; white text; muted grey for hours and address. **Assets:** Real photos (hot-link free ones per the Imagery plan if the user has none).
-- **Phone (one-column):** 1) photo band with the quote (taller, 320px) 2) logo + description 3) phone and email, large, left-aligned 4) Open hours 5) Address 6) About 7) Follow us 8) bottom row. Phone and email as tel:/mailto: links at 20px with 48px tap height; the address opens a map. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
-Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "visit-quote-band" })`. Others: `quiet-clock-locations`, `statement-inline-photos`.
+## Footer — Glow panel (`statement-glow-panel`, Closing statement)
+Why: made for this kind of business; matches the feel (technical, futuristic, confident). On a dark page, a large rounded panel lit by a soft glow and two thin curved light lines holds a centred two-line question and one bright button; the footer under it is a calm four-column row with contact details beside icons. **Its closing band is the page's last call to action, so there is no separate CTA section above it.**
+- **Closing band:** A two-line question about the result the product gives (bold, 56px), two lines of plain support, one accent button with a soft inner light.
+- **Links:** Brand (logo, three-line description, four round outline social icons), Company (3 links), Resources (5 links), Get in touch (address, phone, email with small accent icons). **Bottom row:** One centred copyright line in the muted colour.
+- **Colour:** Near-black with a warm tint, one accent (orange, electric blue, lime) used only for the glow, the bar, the button and the small icons.
+- **Phone (two-up-links):** 1) panel: question (3–4 lines), support line, button 2) logo + description 3) Company + Resources side by side 4) Get in touch 5) social icons 6) copyright. Button 52px full width; contact lines as tel:/mailto: links with 44px rows. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
+Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "statement-glow-panel" })`. Others: `scene-drawn-horizon`, `quiet-email-headline`.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
 - Grids: 3-up → 2-up at md → 1-up below md. Never squeeze 3 columns into a phone.
 - Rows that don't fit (logo strips, tabs, product rows, pricing comparison) become a horizontal scroll-snap row with the next item peeking, not a wrapped pile.
 - Every tap target is at least 44px tall. Small (sm) buttons and icon buttons keep a 44px hit area with padding or a ::before overlay.
-- Section spacing: 128px on desktop, 80px under md. Side padding 20–24px on phones.
+- Section spacing: 72px on desktop, 40px under md. Side padding 20–24px on phones.
 - Headlines step down with clamp(), and line-height loosens as size drops (see the size curve in Typography). Never set the mobile h1 at the desktop line-height.
 - Images keep their aspect ratio and crop with object-fit; full-bleed bands stay full-bleed, framed images keep their radius.
 
 ## Components
-- Buttons: text + arrow (→) with an underline that animates, or a solid sharp rectangle. No rounded pills.
-- Lists of work/services as full-width rows (title left, meta right, hairline between), not cards.
-- Numbers and stats set very large in the display serif.
+- Primary button is the inverse of the background (white on black), secondary is ghost with border.
+- Code blocks with a filename tab, copy button and real syntax colours.
+- Keyboard shortcut chips (⌘K) in mono.
 
-## Motion — subtle
-### Motion system — Editorial quiet
-Easing: cubic-bezier(.215,.61,.355,1) or plain ease. Duration: 150-300ms, nothing longer except a 1s chart transition. What moves: link underlines, colour, nav pill radius, data graphics responding to scroll. What never moves: headlines, images on scroll, the cursor, the page (native scroll). Signature moment: a sticky graphic that updates while captions scroll past.
-Seen on: pudding.cool, itsnicethat.com, acnestudios.com, ableton.com.
-- **One easing for the whole page:** `cubic-bezier(.215,.61,.355,1)`. Exits are faster than entrances (≈ ⅓ of the entrance time).
+## Motion — expressive
+### Motion system — Tool-snappy product UI
+Easing: cubic-bezier(.19,1,.22,1) or (.16,1,.3,1) for UI, cubic-bezier(.32,.72,0,1) for sheets. Duration: 80-220ms (Linear .12s most common; Family 100/200/220ms), sheets 500ms. What moves: menus, sheets, press states, small icon transitions. What never moves: marketing headlines on scroll, cursor, backgrounds. Signature moment: a drawer that feels native on the web.
+Seen on: linear.app, family.co.
+- **One easing for the whole page:** `cubic-bezier(.19,1,.22,1)`. Exits are faster than entrances (≈ ⅓ of the entrance time).
 - Measured on 631 professional interactions: hovers 300–600ms (median 500), clicks 262–475ms (median 300). Text and images may take 0.8–1.2s; UI feedback never more than 300ms.
 - Reveal 1–3 moments per page, not every section. Above-the-fold content is visible on first paint (animate it on load only if it stays readable, never from opacity 0 waiting for scroll).
 - Hover: change something INSIDE a still frame (label roll, fill sweep, image zoom 1.03–1.1 inside overflow:hidden), not lift + shadow on the card.
 
+### Signature moments (2) — build these, they are what visitors remember
+Each one owns exactly the section named. Everything else on the page stays calm around it.
+
+#### Stacked sticky sections (`stacked-sticky-sections`) → the **features** section (built with the *One visual, three captions (Cards that show)* pattern)
+Each step or feature is a full-screen panel that slides up over the previous one like a deck of cards. Pure CSS (position: sticky), so it is light and never fights the scroll.
+Code: fetch `stacked-sticky-sections` with `get_motion_recipes` (listed in the fetch line below).
+Knobs: 3–5 panels. Alternate `--bg` / `--surface` (or one `--primary-100` panel) so each new panel reads as a new card. · Each panel's content must fit one screen; taller panels automatically scroll normally.
+Mobile: Works on phones; panels taller than the screen fall back to normal scrolling.
+Reduced motion: Panels sit one after another with no sticking.
+Don't use for: Long-form text sections, more than 5 panels, or content that needs side-by-side comparison.
+
+#### Scrubbed statement (`scrubbed-statement`) → the **proof** section (built with the *Customer story links, not logos* pattern)
+One big statement sentence holds on screen while its words light up one by one as the visitor scrolls, like reading along. It turns the brand's point of view into the moment of the page. Words never move, only their opacity changes, so it stays readable.
+Code: fetch `scrubbed-statement` with `get_motion_recipes` (listed in the fetch line below).
+Mobile: Works on phones; the sentence wraps and still lights up word by word.
+Don't use for: A generic slogan (it amplifies weak copy), two statements on one page, or a page that already pins another section.
+
 Use exactly these patterns (4; each one's "don't use for" comes with its code):
-- **Underline draws in, exits the other way** (`link-underline-draw`, subtle) · measured: duration_ms 400 · easing cubic-bezier(.65,0,.35,1) · distance scaleX 0 -> 1, origin left on enter / right on leave
-  Reduced motion: Underline appears/disappears instantly.
-- **Sticky media with scrolling captions** (`sticky-media-swap`, subtle) · measured: duration_ms 600 · easing cubic-bezier(.65,0,.35,1) · distance crossfade only · stagger_ms 0
-  Reduced motion: Swap is instant (no fade); layout and content are identical.
-- **Reading progress bar (scroll-timeline + fallback)** (`scroll-progress-bar`, subtle) · measured: duration_ms 0 · easing linear · distance scaleX 0 -> 1 · height 2px
-  Reduced motion: Kept: it is position information that moves only in direct response to the user's own scroll (WCAG 2.3.3 targets non-essential motion; this is user-driven).
-- **Header hides on scroll down, returns on scroll up** (`header-hide-on-scroll`, subtle) · measured: duration_ms 300 · easing cubic-bezier(.4,0,.2,1) · distance translateY(-100%) · threshold_px 8
-  Reduced motion: Header still hides/shows (functional) but snaps without sliding.
+- **Drawer / bottom sheet with iOS-style curve** (`drawer-sheet`, subtle) · measured: duration_ms 500 · easing cubic-bezier(.32,.72,0,1) · distance translateY 100% -> 0
+  Reduced motion: Dialog opens/closes instantly. Browsers without @starting-style / allow-discrete also open instantly (graceful).
+- **Popover/dropdown: short directional slide + fade** (`dropdown-slide-fade`, subtle) · measured: duration_ms 180 · easing cubic-bezier(.16,1,.3,1) · distance 4px toward the trigger side · close_ms 120
+  Reduced motion: Popover appears instantly (opacity only would also be acceptable).
+- **Press feedback (active state), not hover lift** (`press-feedback`, subtle) · measured: duration_ms 150 · easing cubic-bezier(.4,0,.2,1) · distance scale .97 on :active
+  Reduced motion: No scale; colour change still confirms the press.
+- **Shared-element morph (card -> detail)** (`view-transition-shared-element`, expressive) · measured: duration_ms 600 · easing cubic-bezier(.19,1,.22,1) · distance element bounding-box morph
+  Reduced motion: startViewTransition is skipped; the dialog opens/closes instantly.
 
-#### Direction signature: List row hover shift (`row-hover-shift`, subtle)
-Full-width rows (projects, services, articles).
-Code: fetch `row-hover-shift` with `get_motion_recipes` (listed in the fetch line below).
+#### Direction signature: Terminal typewriter (`typewriter-terminal`, expressive)
+Developer tool heroes: type a command, then stream output lines.
+Code: fetch `typewriter-terminal` with `get_motion_recipes` (listed in the fetch line below).
 
-**Get the code before you build:** call `get_motion_recipes` with `ids: ["link-underline-draw", "sticky-media-swap", "scroll-progress-bar", "header-hide-on-scroll", "row-hover-shift"]` (engine: `recipes link-underline-draw sticky-media-swap scroll-progress-bar header-hide-on-scroll row-hover-shift`). Use it as-is; tune only the knobs it names.
+**Get the code before you build:** call `get_motion_recipes` with `ids: ["stacked-sticky-sections", "scrubbed-statement", "drawer-sheet", "dropdown-slide-fade", "press-feedback", "view-transition-shared-element", "typewriter-terminal"]` (engine: `recipes stacked-sticky-sections scrubbed-statement drawer-sheet dropdown-slide-fade press-feedback view-transition-shared-element typewriter-terminal`). Use it as-is; tune only the knobs it names.
 
 Motion never-do (habits that read as AI-generated):
 - Every section fades up 20-30px with ease-out 0.6s on scroll - uniform reveal on everything means no hierarchy; real sites reveal 1-3 things per page or nothing at all (BIG, Stripe, Pudding reveal no body blocks).
@@ -460,29 +434,27 @@ Motion never-do (habits that read as AI-generated):
 - Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
-## Imagery — 4 images (budget 1–5)
+## Imagery — 0 images (budget 1–5)
 Measured on real homepages — software: mostly product UI, at most 3 real photos (usually one customer story); trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
-| case-study | 2 | Real lawyers/advisors in candid, well-lit offices or on-site, not handshake stock | `law firms consultancies accountants finance` | 3:2 wide + one 4:5 detail |
-| story | 1 | Real lawyers/advisors in candid, well-lit offices or on-site, not handshake stock | `law firms consultancies accountants finance` | 3:2 |
-| contact-booking | 1 | Real lawyers/advisors in candid, well-lit offices or on-site, not handshake stock | `law firms consultancies accountants finance` | 3:2 of the actual place or entrance |
 
-No photos in: hero, proof, features, process, team, testimonials, stats, gallery, faq, cta. Carry those with type, colour and the graphic language below.
+No photos in: hero, proof, features, testimonials, pricing, faq. Carry those with type, colour and the graphic language below.
 
-### Treatment — Black & white, colour on hover · Frame — Hard rectangle
-Photos are grayscale at rest and regain colour on hover/focus. Lets type and the single accent lead; suits portraits, architecture, studios. Square corners, edge to edge where possible. Editorial, architectural, swiss.
+### Treatment — Brand duotone · Frame — Inset double frame
+Shadows become --primary-800, highlights --secondary-200: every photo, even mismatched stock, turns into one graphic set in brand colours. Bold and poster-like; use when the brand is graphic, not when the photo itself must sell (food, product, skin). The image sits inside a tinted outer frame with a larger radius (outer --primary-50 or --neutral-100, padding 8–12px). Premium product and tech.
 Wrap every content image as `<figure class="ph t-… f-…" data-replace="…"><img …></figure>`:
 ```css
 .ph { position: relative; margin: 0; overflow: hidden; background: var(--neutral-200); }
 .ph > img, .ph > video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ph[data-fit="contain"] > img { object-fit: contain; }
-.ph.t-mono > img { filter: grayscale(1) contrast(1.05); transition: filter .6s var(--ease, cubic-bezier(.22, 1, .36, 1)); }
-.ph.t-mono:hover > img, .ph.t-mono:focus-within > img, a:focus-visible .ph.t-mono > img { filter: none; }
-@media (hover: none) { .ph.t-mono > img { filter: grayscale(.6); } }
-@media (prefers-reduced-motion: reduce) { .ph.t-mono > img { transition: none; } }
-.ph.f-hard { border-radius: 0; }
+.ph.t-duo { background: var(--secondary-200); isolation: isolate; }        /* highlights become the light shade */
+.ph.t-duo > img { filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply; }
+.ph.t-duo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--primary-800); mix-blend-mode: lighten; }                   /* shadows become the dark shade */
+.ph.f-inset { padding: clamp(6px, 1vw, 12px); background: var(--neutral-100); border-radius: calc(var(--radius, 8px) * 2); }
+.ph.f-inset > img { border-radius: var(--radius, 8px); }
 ```
 
 ### Sourcing (no API keys)
@@ -496,18 +468,17 @@ Wrap every content image as `<figure class="ph t-… f-…" data-replace="…"><
 ## Graphic language
 The brand's own marks, so the page has identity before (and between) the photos. Use the primary motif in its places; the accent at most twice.
 
-### Primary motif: Dotted leaders (`dotted-leaders`)
-A dotted line joining a label to its value: menu item … price, spec … value.
-- Where: Menus, spec tables, price lists.
-- How much: Only in label/value lists.
-- Don't: Dotted leaders in navigation or feature lists.
+### Primary motif: Figure labels (`figure-labels`)
+Small mono labels that number things like a technical document or catalogue: 'Fig. 0.1', '01 — Choose', 'No. 014'.
+- Where: Top-left of figures, image captions, section headers.
+- How much: Number one series per page (steps OR sections, not both).
+- Don't: Giant outlined '01 02 03' numerals on every feature card.
 ```css
-.leader-row { display: flex; align-items: baseline; gap: .5em; }
-.leader-row .leader { flex: 1; border-bottom: 1.5px dotted var(--neutral-400); translate: 0 -.3em; }
-.leader-row .val { font-variant-numeric: tabular-nums; color: var(--neutral-900); }
+.fig { font: 500 .75rem/1.2 var(--font-mono, ui-monospace, monospace); letter-spacing: .04em; color: var(--neutral-500); font-variant-numeric: tabular-nums; }
+.fig b { font-weight: 500; color: var(--primary-600); }
 ```
 ```html
-<p class="leader-row"><span>Cortado</span><span class="leader"></span><span class="val">Rs 650</span></p>
+<p class="fig"><b>Fig. 02</b> — Roasting drum, Lahore</p>
 ```
 
 ### Placeholder frame (no photo yet, or a photo failed)
@@ -515,7 +486,7 @@ A dotted line joining a label to its value: menu item … price, spec … value.
 /* Higher specificity than the treatment rules, so a placeholder never inherits a photo filter. */
 .ph.ph.ph:not(:has(img, video)), .ph.ph.ph.is-empty { display: grid; place-items: end start; padding: 12px; min-height: 120px;
   background: var(--primary-100); color: var(--primary-800); font: 500 .75rem/1.3 var(--font-mono, ui-monospace, monospace); }
-.ph.ph.ph:not(:has(img, video))::before, .ph.ph.ph.is-empty::before { content: ""; position: absolute; inset: 0; mix-blend-mode: normal; opacity: 1; background: linear-gradient(90deg, color-mix(in oklch, var(--primary-800) 30%, transparent) 50%, transparent 50%) 0 70% / 6px 1.5px repeat-x; }
+.ph.ph.ph:not(:has(img, video))::before, .ph.ph.ph.is-empty::before { content: ""; position: absolute; inset: 0; mix-blend-mode: normal; opacity: 1; background: repeating-linear-gradient(315deg, color-mix(in oklch, var(--primary-800) 10%, transparent) 0 1px, transparent 0 50%) 0 0 / 10px 10px; }
 .ph.ph.ph:not(:has(img, video))::after, .ph.ph.ph.is-empty::after { content: attr(data-replace); position: relative; inset: auto; background: none; mix-blend-mode: normal; opacity: 1; z-index: 1; }
 ```
 ```js
@@ -523,14 +494,14 @@ A dotted line joining a label to its value: menu item … price, spec … value.
 document.querySelectorAll('.ph > img').forEach((img) => img.addEventListener('error', () => { img.parentElement.classList.add('is-empty'); img.remove(); }, { once: true }));
 ```
 
-## Background — Paper grain (`paper-grain`, Paper & print)
-Whole page (under every section); static. Why: real sites in this niche use this surface.
-- **Text:** --text, no scrim, 4.5:1. **Phone:** the same grain at 7%.
-Code: `get_background_catalog({ id: "paper-grain" })`. Or: `tonal-wash`, `marble`.
+## Background — Silk or metal folds (`silk-folds`, Living colour)
+The hero only; living (webgl), the page's only one; pauses off screen. Why: the motion layer's WebGL surface becomes the page's one living background.
+- **Text:** --neutral-50 on a 62% --primary-950 scrim, 4.5:1. **Phone:** lower resolution and 24 fps. **Reduced motion:** one still frame.
+Code: `get_background_catalog({ id: "silk-folds" })`. Or: `tonal-wash`, `dot-grid`.
 
 Direction notes on imagery:
-- Full-bleed photography with a strong crop, or no imagery at all.
-- Grayscale images that turn colour on hover work well.
+- Product UI, terminal output, diagrams drawn with 1px lines.
+- Avoid abstract 3D blobs.
 
 ## Copy
 Measured on 43 real homepages vs AI-generated pages: AI copy gives itself away by its SHAPE, not its words.
@@ -546,12 +517,12 @@ No content was provided: write specific, believable copy for THIS brand and mark
 - **Voice:** Third person or the product's name for what it does; "you" only where the visitor acts. Keep you/your under about a third of sentences.
 - **CTAs:** name the thing and the amount or time ("Book a table for tonight", "Give $60 monthly", "Add to bag — Rs 2,400"), never "Get started" / "Learn more" alone.
 - **No jokes or cute asides.** Plain, specific statements.
-- **Law firms, consultancies, accountants & finance advisors voice:** calm, precise, plain-english, authoritative-without-jargon. Lead with the client's question ('Should I hire a...?') then answer; Outcome and metric in case studies; Named people, titles and jurisdictions.
+- **SaaS (B2B / B2C software products) voice:** direct, confident, understated. Headline states what the tool is for a named workflow in under 8 words; Feature headings are verbs about the user's job, not adjectives about the product; Customer quotes name the team and a concrete outcome.
 
 ### Patterns to use (real sites)
-- **section-head-plain-label** — Utility and feature sections use the label a visitor scans for - the feature's real name or a plain noun - without a full stop. Template: `{Feature or section name as the customer says it}` _(seen on Resend, Counter Culture Coffee, Monmouth Coffee)_
-- **stat-headline-with-unit-and-time** — A number used as a headline always carries its unit and a time frame or scope. Template: `{exact number}{unit} {past-tense verb} {time frame or scope}` _(seen on Stripe, PostHog, Mercury)_
-- **benefit-verb-object-number** — Feature heads as verb + object + one number with its unit. Template: `{Verb} {object} {in/at/up to} {number}{unit}` _(seen on Mercury, Mercury, Monzo)_
+- **named-testimonial-with-context** — Testimonials carry a full name plus role and company, or the reviewer's own context (age, skin type, job), and often a number. Template: `"{specific before/after with a number}" — {Full Name}, {role}, {company or city}` _(seen on Supabase, Plausible, Gumroad)_
+- **hero-category-plus-audience** — Hero states what the product is in plain category words plus who it is for. No metaphor, often no verb, no full stop. Template: `{The/Your} {category noun people search for} for {specific audience or situation}` _(seen on Resend, Linear, Wise)_
+- **section-head-full-sentence** — Brand/argument sections use a complete sentence of 6-11 words that makes one checkable claim. 39% of real heads are full sentences; real section-head median is 4 words vs 2 in the AI sample. Template: `{We/Product} {verb} {specific object} {qualifier}.` _(seen on Parsley Health, Basecamp, GiveDirectly)_
 - **let-sentences-run-long** — Real body copy keeps about one sentence in nine at 20+ words (median 11% of sentences) and mixes in 1-6 word lines; the AI sample has about half as many long sentences (6.5%). Template: `One explanatory sentence of 20-30 words per section that lists the real parts (who, where, how many), then a short follow-up.` _(seen on Basecamp, Monmouth Coffee, AutoCamp)_
 
 ### Structural tells — never write these
@@ -567,27 +538,29 @@ No content was provided: write specific, believable copy for THIS brand and mark
 - **'Your X, your Y, or your Z' comic triad** (e.g. "Bring your laptop, your best friend, or your worst opinions.") → One joke per page, written as a single specific detail rather than the third beat of a list.
 - **Aphoristic 'future self' line** (e.g. "You won't miss it.") → Replace with the arithmetic: 'Rs 20 a day is Rs 7,300 by next December.'
 - Also keep out: buzzwords (unlock, elevate, seamless…), "Whether you're A or B", "Meet X", "Trusted by thousands", "From X to Y" taglines, exclamation marks in heads.
-- Law firms, consultancies, accountants & finance advisors clichés: Legalese in headlines; 'World-class' without evidence; Guarantees of outcomes (regulated); Stock 'we are passionate about justice'
+- SaaS (B2B / B2C software products) clichés: 'Supercharge', 'unlock', 'seamless', 'revolutionize'; 'All-in-one platform for modern teams'; Three-word taglines with commas
 
 The lint (audit_ui) counts these tells: 3 or more distinct ones on a page reads as AI (2% of real homepages reach 3).
 
 Direction notes on copy:
-- Short declarative sentences. No exclamation marks.
-- Write like a studio, not a startup.
+- Specific and technical: numbers, latency, commands.
+- Show the command, then explain it.
 
 ## Never do (this direction)
-- Gradients
-- Drop shadows
-- Icons in coloured circles
-- Rounded cards
-- Centered hero with two buttons
+- Purple-to-blue gradients
+- Glowing neon everywhere
+- Robot or brain illustrations
+- The words 'revolutionize' or 'seamless'
 
-## Never do (Law firms, consultancies, accountants & finance advisors clichés)
-- Gavel, scales of justice and columns imagery
-- Navy-and-gold palette with serif all-caps firm name
-- Stock handshake in suits
-- 'Experienced. Aggressive. Results.' headline
-- Dark hero video of city skyline at night
+## Never do (SaaS (B2B / B2C software products) clichés)
+- Purple/indigo-to-blue gradient hero with blurred glow blobs
+- Inter for everything at default tracking
+- Three equal icon-in-circle feature cards under the hero
+- Bento grid of 6 unrelated tiles with a different gradient each
+- Logo wall of grey logos directly under hero with 'Trusted by 10,000+ teams'
+- Centered hero with pill badge 'New: AI features', two buttons and a stock dashboard image
+- Stats band of '99.9% / 10k+ / 4.9' with no source
+- Gradient text on headlines, glassmorphism cards, floating 3D blobs
 
 ## Never do (anti-slop rules)
 - No purple/indigo/violet-to-blue gradients. No gradient text unless the direction asks for it.
@@ -606,6 +579,6 @@ Direction notes on copy:
 - Accessible: 4.5:1 text contrast, visible focus states, alt text, semantic HTML landmarks.
 
 ## Before you show the result
-1. Run `audit_ui` with your code and `directionId: "swiss-editorial"`, `fonts: ["Basteleur","Hanken Grotesk"]`. Fix every error and warning.
+1. Run `audit_ui` with your code and `directionId: "dev-noir"`, `fonts: ["Imbue","Supreme","Geist Mono"]`. Fix every error and warning.
 2. Check it at 375px, 768px, 1024px and 1440px: nothing overflows sideways, tap targets are 44px+, the primary CTA is reachable on mobile.
 3. Tell the user which direction you used and what you'd tweak next.

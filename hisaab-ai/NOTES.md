@@ -1,47 +1,55 @@
-# Hisaab AI: build notes and engine feedback
+# Hisaab AI: build notes and engine feedback (rebuild on the fixed engine)
 
 Brief: "Hisaab AI, an AI bookkeeping app for Pakistani freelancers, reads bank SMS and invoices, files your tax summary, free trial then Rs 1,500 a month, bold and futuristic"
 
-Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0). Variants 1 and 2 were also run. All three made the same wrong niche call, so variant 0 was kept.
+Command: `node tastekit-mcp/dist/cli.js decide "<brief>"`, variant 0 (branch `feature/showcase-sites`, with the niche fixes). The first build (Swiss Editorial, law/accounting niche) was thrown away; `fonts/` (Basteleur) was deleted because the new spec doesn't use it.
 
-## What the engine picked (variant 0)
-- Direction: Swiss Editorial (runner-up Monochrome Ink). Fonts: Basteleur (Moonlight 300 / Bold 700, self-hosted from the Velvetyne GitLab, OFL, in `fonts/`) + Hanken Grotesk.
-- Palette: primary #2F6050, secondary #78472A, neutral tint #6A887A. Colour system "Depth from close tones" (no accent hue, ink and paper).
-- Sections: slim-autohide nav, abstract-glass-column hero, proof count + logo grid, artifact-cards, week-gantt, hover-name-list, problem-solution-result case study, result-cards, stacked-quote-lines story, ruled-row stats, archive-table, policy-table FAQ, three-path CTA, book-a-call, visit-quote-band footer.
-- Motion: subtle. link-underline-draw, sticky-media-swap, scroll-progress-bar, header-hide-on-scroll, plus row-hover-shift as the direction's signature.
-- Background: paper-grain, static. The engine picked no living background, so none was added.
+## What the engine picked
+- Niche SaaS · goal "Start a free trial" · motion expressive · direction **Dev Noir** (runner-up Bento Showcase).
+- Fonts: Imbue 500 (display, uppercase h1) + Supreme (body) + Geist Mono (labels, logs).
+- Palette: primary #68D895 (green), secondary #6AC0B5 (teal), neutral tint #6B8496; dark theme, "accent with one job".
+- Grid: 200px sticky rail + fluid content. Motif: figure labels (Fig. 01–07, one series).
+- Sections and recipes: nav `mega-products` → hero `claim-stat-shelf` → proof `proof-customer-story-links` + `scrubbed-statement` → features `visual-band-captions` carried by `stacked-sticky-sections` → testimonials `logo-tabs-panel` → pricing `one-price` → FAQ `pricing-objections` → footer `statement-glow-panel`.
+- Background: `silk-folds` (WebGL, hero only), built with the recipe's runtime verbatim. It starts near the screen, pauses off screen and in a hidden tab, runs at 30/24 fps at half resolution, and draws one still frame under reduced motion or Save-Data. The CSS gradient poster stays underneath.
+- Motion: scrubbed statement (proof), stacked sticky panels (features), dropdown-slide-fade (mega panels), drawer-sheet (phone menu, start-trial sheet on phones), press-feedback (all buttons), view-transition morph (ledger line → detail dialog), typewriter-terminal (the SMS typing in the feature band). Hero numbers ease up once from 80%, and the charts draw in.
 
-## Engine bugs and weak picks
-1. **Wrong niche (the main bug).** `detectNiche` scores "bookkeeping" (+3) and "tax" (+3) under law-consulting. That beats ai-product ("ai", +3) and SaaS, which gets 0 because "app", "free trial" and "a month" are not SaaS aliases and "invoices" doesn't match "invoicing". So a subscription app got the law firm / accountant playbook: goal "Book a free consultation", motion "subtle", audience "who are the people, what are the credentials". Every variant does the same, because the niche isn't re-rolled. Suggested fixes: weight product-shape words ("app", "free trial", "per month", "subscription", "SaaS", "platform") above topic words, add a `saas` alias for "app", and let `decide` accept `--niche`.
-2. **No pricing section** in the composition, even though the brief gives a price (free trial, then Rs 1,500 a month). I added `one-price` from the pricing catalog.
-3. **"Bold and futuristic" was mostly lost.** Motion was set to subtle and the background is paper grain. Only the hero (glass column) reads as futuristic. The motion call comes from the niche's "trust comes from calm" default even though the user said "bold".
-4. **The recipes the spec picks don't fit an online product.** visit-quote-band's own "Don't use when" says "The business has no opening hours or address (an online product)", and the engine still picked it. archive-table ("decades of work") and problem-solution-result (named lawyers) don't fit either.
-5. **The audit flags the spec's own picks.** `three-card-grid` fires because artifact-cards (3 cards) and result-cards (3 cards) are both prescribed, along with the three-path CTA and the contact recipe's 3-across time grid. I left this warning in place on purpose, because the spec asked for those sections.
-6. **Rule conflicts inside the spec:**
-   - The direction says "Never: gradients, drop shadows", but the hero recipe uses a radial-gradient sphere and a 3px hard offset shadow. I followed the hero recipe, inside the hero only.
-   - The hero recipe wants an italic second line, but Basteleur has no italic and the tokens set `font-synthesis: none`. I used the type system's other option: a muted-ink second line, indented.
-   - scroll-progress-bar's own note says "Don't use for landing pages", but the nav recipe asks for it. I kept it, because the page is long.
-   - The colour system allows at most one inverted band, but hover-name-list wants a dark ground and the footer is dark. I kept the team list on a light ground.
-   - The motion never-do list says no count-ups, but ruled-row, one-price and result-cards each ask for a count-up. I didn't add any. Instead the stats rules draw in once.
-7. **Glyph quirk.** Basteleur's uncial capital A makes "AI" read as "aI" in the wordmark and the h1. That's awkward for a brand with "AI" in its name. The engine could flag display fonts with unusual capitals when the brand name is all caps.
-8. **The same palette for unrelated briefs.** `decide` gave exactly this palette (#2F6050 / #78472A / #6A887A) to the nonprofit brief (Parhai) too, and `bachat/` already uses it. `palette --product … --vibe …` for this brief returns Terracotta & clay instead. The mood seeding in `decide`/`composeDNA` looks stuck.
+## How the brief's facts were used
+- Hero shelf: the four cards are a **demo account's dashboard**, labelled "Demo account · sample figures": income received, alerts read, expenses logged, tax set aside. They are product UI, not usage claims. No user counts or other traction numbers are invented anywhere.
+- Price: "14 days free, then Rs 1,500 a month" sits beside the hero button, in the rail, in the pricing h2, in the FAQ and in the closing band. The trial length (14 days) is a placeholder, because the brief only says "free trial".
+- The 21 banks and wallets are plain text under "Works with SMS from 21 banks and wallets", with a no-partnership line. No logos are used.
+- The product is shown as HTML/CSS screens: SMS → ledger line → tax summary (animated band), an SMS thread beside the parse log, a clickable demo ledger, and a tax summary screen. There are no photos (the spec's image budget is 0).
 
 ## Deviations from the spec, and why
-- Goal: "Start 14 days free" instead of "Book a free consultation", because the niche was wrong. book-a-call is kept as a secondary "20-minute walkthrough".
-- Added: pricing `one-price`, because the brief has a price and the spec had no pricing section.
-- Dropped: case-study triptych and archive-table. A new app has no case history or decades of projects, and the spec says to leave out sections with no real content.
-- Added a small "One HBL alert, three seconds" scrollytelling block under the features. It gives the spec's `sticky-media-swap` motion (its signature moment) somewhere to live, because no section in the composition carried it.
-- Proof: the bank names are set as text, not logos, with a no-partnership line, because using the banks' logos would imply a partnership.
-- Footer visit-quote-band: "Open hours" became "Support hours" and the address is a clearly marked placeholder office.
-- Team: initials only (no portraits). The slot shows a big monogram and a one-line bio. Rows open a bio `<dialog>`.
-- Three-card warning: kept; see bug 5.
-- Copy: "14 days" for the trial length, the testimonials, the beta figures and the bank-SMS samples are invented. Each is marked `[REPLACE]` in an HTML comment, and the footer says the brand, figures and people are samples. Phone and email are placeholders (0300 0000000, `.example` domain).
+1. **Hero:** the recipe asks for a "white page in a rounded frame" with a warm glow. Here the living background (silk-folds) is the glow, and the recipe's left-side scrim became a centred radial scrim (70% at the centre), because the hero copy is centred. On phones the scrim is the recipe's bottom scrim, shifted to cover the top where the copy sits. The headline is set in Imbue 500 uppercase at -0.01em, not "neo-grotesk 400 at -0.035em", because the spec loads only Imbue 500 and the typography rules cap tracking on high-contrast serifs at -0.01em.
+2. **Proof:** `proof-customer-story-links` wants 8 customer names linking to case studies. A new app has neither, so the grid holds the 21 supported banks and wallets as plain text, not links. That is the brief's real proof.
+3. **Testimonials:** `logo-tabs-panel` says "Don't use when the customers are individuals". Freelancers are individuals, so the tabs carry people's names, the portrait slot is an initials monogram, and "Read the story" was dropped because there are no stories. All four voices are marked as samples.
+4. **Nav:** the spec says "This brief adds: a Book button". The brief asks for no booking or demo, and the component rules allow one primary button per view, so it was left out. "Docs" became "Help", which goes to the FAQ, because there are no docs.
+5. **Pricing:** the price doesn't count up from 80%. An animated price briefly shows a wrong price (Rs 1,200), which is misleading on a pricing block. The recipe's "brand-colour page" was replaced by `--surface`, because the colour system says no accent-tinted section backgrounds and keeps the accent to 1–3%. The recipe's example head "Rs 6,900 a year." got its full stop removed, because the audit flags it as a short fragment.
+6. **FAQ:** the spec's summary says each question is a `<button aria-expanded>`, but the recipe itself says static Q/A pairs, always open, no motion. I followed the recipe: a `<dl>` inside the pricing section, plus FAQPage JSON-LD. The head "Before you pick a plan"-style label was flagged by the audit as an insider phrase, so it reads "Trial, billing and privacy questions".
+7. **Footer:** the recipe asks for a two-line *question*. The audit flags rhetorical-question heads, so the close is a statement instead: "Tax season, handled / for Rs 1,500 a month". The social icons were dropped because there are no real accounts to link. The phone number was dropped because the brief has none (the spec's caution). Get in touch shows email, support hours and city, all placeholders.
+8. **Accent job:** the accent's one job is confirmed or positive data (plus amounts, ▲ changes, ticks, "added to ledger", "Ready to file"). Primary buttons follow the direction's "inverse of the background" rule (white on black), so they don't use the accent. The footer's glow, bar and hot spots use the accent as the recipe asks, which breaks the one-job rule; it's decorative.
+9. **Features on phones:** stacked-sticky says it works on phones, but the features phone rules say nothing pins below 768px, so the panels stack normally under 768px.
+10. **Rail:** the scroll-spy is my addition (aria-current plus a bar). It is hidden below 1024px.
 
-## Photos (checked by eye)
-- `photo-1470071459604-3b5ec3a7fe05`: green hills and a cliff edge under a low sun. Used in the footer quote band, shown in grayscale. Returns HTTP 200.
+## Engine issues still open
+1. **`claim-stat-shelf` picked with no real numbers.** The recipe's own "Don't use when: No real numbers (never invent stats)" applies to every pre-launch SaaS brief. The fallback used here (demo-account figures marked as samples) could be what the recipe says to do when there are no stats.
+2. **`logo-tabs-panel` and `proof-customer-story-links` were picked for a B2C product sold to individuals.** Both need company customers. The engine doesn't check a recipe's "Don't use when" against the brief's audience (freelancers).
+3. **Two pinned moments on one page.** `scrubbed-statement` says "Don't use for a page that already pins another section", and `stacked-sticky-sections` is assigned on the same page. I kept both, because the stack uses sticky rather than pinning, and the page still scrolls naturally.
+4. **The spec's copy rules contradict the recipes' example copy.** `one-price` ("Rs 6,900 a year."), `pricing-objections` ("Before you pick a plan") and `statement-glow-panel` (a two-line question) each prescribe copy that the audit's copy-shape lint flags as an AI tell. The first build tripped 4 tells this way.
+5. **The FAQ summary inside `decide` doesn't match the `pricing-objections` recipe:** it describes accordion buttons, while the recipe has static open pairs with no motion.
+6. **"This brief adds: a Book button"** appears for a brief with no booking request.
+7. **The hero headline spec conflicts with the type system:** neo-grotesk 400 at -0.035em, while the display face is a condensed didone loaded only at 500, with a -0.01em cap for high-contrast serifs.
+8. **The silk-folds scrim assumes left-aligned copy** (90° gradient), but the hero it is paired with is centred. The background recipe could offer a centred scrim variant when the hero composition is "centered".
+9. **The `glass-overuse` note (6×) counts the `-webkit-` prefixes and the reduced-transparency fallbacks.** The real uses are the sticky bar and the hero shelf (which the hero recipe asks for).
 
-## Audit
-`audit hisaab-ai/index.html --fonts "Basteleur,Hanken Grotesk"` gives 0 errors, 1 warning (three-card-grid, see above) and 1 note (one ", not X" sentence, "software, not a tax adviser", which is within the one allowed per page).
+## Placeholders ([REPLACE])
+Trial length, payment methods, support hours, email (`.example` domain), the sign-in URL (`app.hisaab.example`), all demo-account and ledger figures, the NTN (`0000000-0`), the four testimonials, the tax-summary figures, and the changelog item. Each is marked with `[REPLACE]` in an HTML comment, or labelled as a sample on the page.
 
 ## Checks
-No horizontal scroll at 375 or 1440. The phone drawer traps focus, closes on Esc and returns focus to the menu button. The team sheet is a native `<dialog>`. The booking demo validates inline and shows a success state that says nothing was sent. Reduced motion stops the header slide, the gantt growth, the rule draw and the sphere drift. FAQPage JSON-LD matches the visible table.
+- Audit (`--fonts "Imbue,Supreme,Geist Mono"`): 0 errors, 0 warnings, 1 note (glass-overuse, see issue 9).
+- No horizontal scroll at 320, 375, 768, 1024 or 1440. No console errors.
+- Tap targets are 44px or more. The 36px nav "Start free" has a 44px hit area through `::before`.
+- Mega menus open on click, Enter and Space, and close on Esc (focus returns) and on an outside click.
+- The phone menu is a modal `<dialog>`: focus is trapped, Esc closes it, focus returns to Menu, and scrolling is locked.
+- Tabs work with the arrow keys, Home and End. The ledger detail closes on Esc and returns focus to its row. The start-trial form validates inline and shows a demo success state ("nothing was sent").
+- Reduced motion: the silk draws one still frame, the scrub statement is fully lit and unpinned, the panels don't stick, the band shows its final state with no Pause button, and the numbers show their final values.
