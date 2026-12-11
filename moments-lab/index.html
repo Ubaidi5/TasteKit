@@ -254,7 +254,7 @@ code { font: 13px var(--mono); }
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center;
   padding: clamp(64px, 14vh, 160px) 6vw; overflow: clip; }
 .rise--flip .rise-copy { order: 2; }
-.rise-stage { position: relative; aspect-ratio: 4 / 5; max-height: 80vh; justify-self: center; width: min(100%, 560px); }
+.rise-stage { position: relative; aspect-ratio: var(--rise-ratio, 4 / 5); max-height: 80vh; justify-self: center; width: min(100%, 560px); }
 .rise-block { position: absolute; border-radius: var(--radius-image, 0); will-change: transform; }
 .rise-block--a { inset: 14% 22% -9% -9%; background: var(--rise-a); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .45), 0); }
 .rise-block--b { inset: -7% -7% 42% 46%; background: var(--rise-b); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .75), 0); }

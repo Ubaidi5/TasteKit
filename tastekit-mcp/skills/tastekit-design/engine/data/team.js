@@ -417,6 +417,7 @@ Talha · Maryam · Usman · Rabia · Saad · Nimra · and 14 more`,
         bestFor: ["health-clinic", "real-estate", "law-consulting", "automotive", "edtech"],
         personality: ["clear", "structured", "practical", "trustworthy", "neutral"],
         avoidWhen: "Fewer than about 12 people; filters over six people are theatre.",
+        excludeWhen: ["small-team"],
         studiedFrom: "Hospital 'find a doctor' pages, estate agency agent directories and law firm people search with chips, counts and compact rows.",
     },
     {

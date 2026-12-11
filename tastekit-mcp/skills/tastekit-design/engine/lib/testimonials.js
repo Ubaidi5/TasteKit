@@ -1,6 +1,7 @@
 // Picks the page's testimonials section from the testimonials catalog: a full recipe (what makes each voice
 // believable, how the quotes are arranged, what switches, a phone plan), plus two alternatives from other families.
 import { TESTIMONIAL_FAMILIES, TESTIMONIAL_PHONE_LAYOUTS, TESTIMONIAL_PHONE_RULES, TESTIMONIAL_PHONE_SUMMARY, TESTIMONIALS, getTestimonial, testimonialFamilyOf } from "../data/testimonials.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
@@ -117,10 +118,10 @@ export function testimonialContext(b, opts) {
 export function pickTestimonials(opts) {
     const b = opts.brief;
     const ctx = testimonialContext(b, opts);
-    const scored = TESTIMONIALS.map((t) => ({ t, ...scoreTestimonials(t, ctx) }));
+    const scored = enforceExclusions(TESTIMONIALS.map((t) => ({ t, ...scoreTestimonials(t, ctx) })), (x) => x.t.excludeWhen, briefFacts(b, opts.nicheId));
     const asked = b.testimonials ? askedTestimonials(b.testimonials) : undefined;
     const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.t, score: x.score })), opts.rand, 5, 2);
-    const ranked = scored.filter((x) => x.t.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+    const ranked = scored.filter((x) => x.score > -Infinity && x.t.family !== chosen.family).sort((a, b2) => b2.score - a.score);
     const alternatives = [];
     for (const x of ranked) {
         if (alternatives.length >= 2)

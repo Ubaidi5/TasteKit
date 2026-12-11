@@ -7,6 +7,7 @@ import { tokenize, type MotionLevel } from "./brief-utils.js";
 import { library, type MotionPattern, type MotionSystem, type SectionPattern } from "./library.js";
 import { MOMENTS, type Moment } from "../data/moments.js";
 import { pickWeighted } from "./seed.js";
+import { patternExcluded, type BriefFacts } from "./exclusions.js";
 import { expandVibe, groupFit, vibeGroups } from "./taste.js";
 
 const overlap = (a: string[] = [], b: string[] = []) => {
@@ -70,11 +71,13 @@ export function pickMoments(opts: {
   }).filter((x) => x.asked || (RANK[x.m.minLevel] <= lvl && x.fits && x.score >= 5));
   const max = Math.max(0, (lvl >= 3 ? 3 : lvl === 2 ? 2 : 0) - (opts.story ? 1 : 0));
   const out: MotionDNA["moments"] = [];
-  const pinned = () => !!opts.story?.pins || out.some((x) => x.moment.pins);
+  // A sticky stack holds the screen too: it never shares a page with a pinned moment or a pinned story.
+  const pinned = () => !!opts.story?.pins || out.some((x) => x.moment.pins || x.moment.sticks);
+  const holdsScreen = (m: Moment) => m.pins || !!m.sticks;
   // Asked-for moments first (always, up to 2, still only one that pins), then seeded picks up to the level's budget.
   for (const x of scored.filter((y) => y.asked)) {
     if (out.length >= 2) break;
-    if (x.m.pins && pinned()) continue;
+    if (holdsScreen(x.m) && pinned()) continue;
     // Asked for but no matching section on this page: add one for it.
     const slot = slotFor(x.m) ?? (x.m.slots[0] === "hero" ? undefined : `${x.m.slots[0]} (new section — add it)`);
     if (!slot) continue;
@@ -83,7 +86,7 @@ export function pickMoments(opts: {
   }
   let pool = scored.filter((y) => !y.asked);
   while (out.length < max && pool.length) {
-    const pick = pickWeighted(pool.filter((y) => slotFor(y.m) && !(y.m.pins && pinned())).map((y) => ({ item: y, score: y.score })), opts.rand, 4, 2);
+    const pick = pickWeighted(pool.filter((y) => slotFor(y.m) && !(holdsScreen(y.m) && pinned())).map((y) => ({ item: y, score: y.score })), opts.rand, 4, 2);
     if (!pick) break;
     const slot = slotFor(pick.m)!;
     taken.add(slot);
@@ -118,6 +121,8 @@ export function pickMotion(opts: {
   story?: { pins: boolean };
   /** the brief's page type (a landing page never gets a reading-progress bar) */
   pageType?: string;
+  /** the brief's facts: a pattern whose own rule holds (grain over small text on a serious brand) is out */
+  facts?: BriefFacts;
 }): MotionDNA | null {
   const M = library().motion;
   if (opts.level === "none" || !M.systems.length) return null;
@@ -155,7 +160,7 @@ export function pickMotion(opts: {
   // recipe says it only means something on long reads).
   const noGradient = !!opts.direction?.avoid.some((a) => /^gradients?\b/i.test(a.trim()));
   const landing = /\blanding\b/i.test(opts.pageType ?? "");
-  const allowed = (p: MotionPattern) => !(noGradient && /gradient/i.test(`${p.id} ${p.name}`)) && !(landing && p.id === "scroll-progress-bar") && RANK[p.level] <= lvl && p.group !== "webgl" && (p.id !== "smooth-scroll-lenis" || opts.level === "cinematic") && (p.id !== "horizontal-scroll-section" || askedSideways);
+  const allowed = (p: MotionPattern) => !(opts.facts && patternExcluded(p.id, opts.facts)) && !(noGradient && /gradient/i.test(`${p.id} ${p.name}`)) && !(landing && p.id === "scroll-progress-bar") && RANK[p.level] <= lvl && p.group !== "webgl" && (p.id !== "smooth-scroll-lenis" || opts.level === "cinematic") && (p.id !== "horizontal-scroll-section" || askedSideways);
   const score = (p: MotionPattern) =>
     -3 * avoidHits(p) +
     groupFit(groups, p.personality) * 2 + overlap(p.personality, system.personality) + (opts.nicheId && p.bestFor.includes(opts.nicheId) ? 2 : 0) + overlap(p.personality, dirWords) * 0.5;
@@ -189,6 +194,6 @@ export function pickMotion(opts: {
   const easing = system.description.match(/cubic-bezier\([^)]+\)/)?.[0] ?? opts.direction?.motion.easing.match(/cubic-bezier\([^)]+\)/)?.[0] ?? "cubic-bezier(.25,1,.5,1)";
   const moments = pickMoments({ level: opts.level, vibe: opts.vibe, nicheId: opts.nicheId, briefText: opts.askText ?? opts.briefText ?? "", sections: opts.sections ?? [], rand: opts.rand, heroTaken: !!webgl, story: opts.story });
   // One pinning mechanism per page: a moment (or the motion story) that pins replaces the GSAP pinned patterns.
-  if (opts.story?.pins || moments.some((x) => x.moment.pins)) patterns = patterns.filter((p) => !PINNING.has(p.id));
+  if (opts.story?.pins || moments.some((x) => x.moment.pins || x.moment.sticks)) patterns = patterns.filter((p) => !PINNING.has(p.id));
   return { system, easing, patterns, webgl, moments };
 }

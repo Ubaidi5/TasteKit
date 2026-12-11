@@ -2,6 +2,7 @@
 // treatment tuned to the subject, the small objects around the headline, stage, mobile, motion), plus two
 // alternatives from other families so the user can switch in one word.
 import { HERO_FAMILIES, HERO_PHONE_SUMMARY, HEROES, familyOf, getHero } from "../data/heroes.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
@@ -60,7 +61,7 @@ export function scoreHero(h, opts) {
 export function pickHero(opts) {
     const text = [opts.brief.hero, opts.brief.references, opts.brief.content].filter(Boolean).join(" ");
     const hasAssets = ASSET_WORDS.test(text);
-    const scored = HEROES.map((h) => ({ h, ...scoreHero(h, { nicheId: opts.nicheId, vibe: opts.brief.vibe, directionWords: opts.directionWords, displayCategory: opts.displayCategory, hasAssets }) })).map((x) => (opts.exclude?.(x.h) ? { ...x, score: -Infinity } : x));
+    const scored = enforceExclusions(HEROES.map((h) => ({ h, ...scoreHero(h, { nicheId: opts.nicheId, vibe: opts.brief.vibe, directionWords: opts.directionWords, displayCategory: opts.displayCategory, hasAssets }) })).map((x) => (opts.exclude?.(x.h) ? { ...x, score: -Infinity } : x)), (x) => x.h.excludeWhen, briefFacts(opts.brief, opts.nicheId));
     const asked = opts.brief.hero ? askedHero(opts.brief.hero) : undefined;
     const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.h, score: x.score })), opts.rand, 6, 2);
     const ranked = scored.filter((x) => x.score > -Infinity && x.h.family !== chosen.family).sort((a, b) => b.score - a.score);
@@ -83,7 +84,21 @@ export function heroAsPattern(h) {
         personality: h.personality,
         bestFor: h.bestFor,
         images: h.images,
+        shot: heroShot(h),
     };
+}
+/** What the hero's photos show, from the recipe: a cut-out hero needs cut-out subjects, not interiors. */
+function heroShot(h) {
+    const n = h.images;
+    if (!n)
+        return undefined;
+    if (h.assets === "cutout")
+        return `${n === 1 ? "one cut-out subject" : `${n} cut-out subjects`}: the product, dish or object itself (or the person the page is about) on a transparent background, same light (without cut-outs, the Hero block's "Without the asset" plan)`;
+    if (h.assets === "render")
+        return `${n === 1 ? "one product render or studio shot" : `${n} product renders or studio shots`} on a plain background`;
+    if (h.subject === "photo-tiles" || h.subject === "photo-card")
+        return `${n} photos of the real place, product or work, one light and one crop family`;
+    return undefined;
 }
 const ASSET_NOTE = {
     none: "No photos needed: the hero is type, CSS art or a diagram.",

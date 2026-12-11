@@ -14,7 +14,7 @@ import { MOMENTS } from "../dist/data/moments.js";
 import { decide } from "../dist/lib/decide.js";
 import { DIRECTIONS } from "../dist/data/directions.js";
 import { pickMoments } from "../dist/lib/motion-pick.js";
-import { detectCopyTells } from "../dist/lib/copy.js";
+import { detectCopyTells, notXCount, unansweredQuestions } from "../dist/lib/copy.js";
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { BUDGETS } from "../dist/lib/imagery.js";
@@ -58,10 +58,12 @@ import { nicheScores, resolveNiche } from "../dist/lib/library.js";
 import { focusedDNA } from "../dist/lib/decide.js";
 import { moodFitsDirection } from "../dist/lib/compose.js";
 import { statedPrices } from "../dist/lib/brief-utils.js";
-import { EXCLUDE_WHY, briefFacts, excludedBy } from "../dist/lib/exclusions.js";
-import { localSeals, localize, nicheCautions, pageAction } from "../dist/lib/wording.js";
-import { HISTORY_IDS, decorativeGradient, directionBans, frosted, specConflicts } from "../dist/lib/consistency.js";
-import { planShots } from "../dist/lib/imagery.js";
+import { EXCLUDE_WHY, PATTERN_EXCLUDE, briefFacts, excludedBy, patternExcluded } from "../dist/lib/exclusions.js";
+import { localFooter, localSeals, localize, nicheCautions, pageAction } from "../dist/lib/wording.js";
+import { HISTORY_IDS, bannedHue, decorativeGradient, directionBans, frosted, specConflicts } from "../dist/lib/consistency.js";
+import { PER_ITEM, RECIPE_IMAGES, planShots } from "../dist/lib/imagery.js";
+import { textOnShades } from "../dist/lib/color.js";
+import { navContext, navExtras } from "../dist/lib/nav.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -582,7 +584,8 @@ t("imagery: budgeted, image-free sections, niche-safe treatments, portfolio show
     assert.ok(!["mono-to-colour", "duotone"].includes(r.treatment.id), "food is never grayscale or duotone");
   }
   const khaka = im({ product: "Khaka — architecture studio", vibe: "minimal, architectural" });
-  assert.ok(khaka.shots.every((s) => ["hero", "work-index", "gallery"].includes(s.slot)), "portfolio: no decorative photos " + khaka.shots.map((s) => s.slot));
+  // A recipe built on photos (a story with a photo per subsection, a footer over a photo) is fed the studio's own work, never stock.
+  assert.ok(khaka.shots.every((s) => ["hero", "work-index", "gallery"].includes(s.slot) || /the studio's own project photos/.test(s.subject)), "portfolio: no decorative photos " + khaka.shots.map((s) => `${s.slot}: ${s.subject}`));
   assert.ok(Object.values(BUDGETS).every((b) => b.min <= b.max));
   for (const m of MOTIFS) assert.ok(!/#[0-9a-f]{6}\b/i.test(m.css.replace(/%23[0-9a-f]{3,6}/gi, "")) && (m.id === "grain-overlay" || /var\(--/.test(m.css + m.placeholderFill)), `${m.id} uses shade vars, no raw hex`);
   for (const t of TREATMENTS) assert.ok(!/#[0-9a-f]{6}\b/i.test(t.css), `${t.id} no raw hex`);
@@ -2233,7 +2236,7 @@ t("exclusions: a recipe is never picked against its own structured 'don't use wh
   assert.equal(excludedBy(["single-location"], f("offices in Lahore and Karachi", "law-consulting")), undefined);
   assert.equal(excludedBy(["no-phone"], f("book a call", "law-consulting")), "no-phone", "'book a call' is not a phone number");
   assert.equal(excludedBy(["no-phone"], f("WhatsApp 0300 5550188", "real-estate")), undefined);
-  assert.ok(Object.keys(EXCLUDE_WHY).length === 7);
+  assert.equal(Object.keys(EXCLUDE_WHY).length, 17);
   // the showcase picks the notes flagged
   assert.notEqual(SHOW.smashbros.dna.contact?.recipe.id, "availability-bar");
   assert.notEqual(SHOW.parhai.dna.stats?.recipe.id, "annotated-growth");
@@ -2350,6 +2353,262 @@ t("count-ups: every count-up line eases from ~80%, never from 0", () => {
   assert.match(doc, /<span data-count="12480">12,480<\/span>/, "the real number is in the HTML (no JS, no motion: still true)");
   assert.match(doc, /prefers-reduced-motion/);
   assert.match(doc, /querySelectorAll\('\[data-count\]'\)/, "every stat, not just the first");
+});
+
+
+// ---------- round two: the six rebuilt showcase sites' notes ----------
+const ROUND2 = [...Object.values(SHOWCASE), "website for my bakery in Lahore", "site for my dental clinic in Karachi", "a bold, playful website for my gym",
+  "portfolio for a wedding photographer, moody and cinematic", "landing page for a developer tool that lints SQL, free tier then $12 a month", "AI note-taking app for students, 3D hero",
+  "boutique hotel in Hunza, book a room", "specialty coffee roaster, subscription $18 a month", "architecture studio in Islamabad, minimal", "yoga studio in Karachi, class passes",
+  "fashion label, new collection, shop the look", "a nonprofit animal shelter, adopt or donate", "SaaS for restaurant inventory, scroll animation, animated", "creative agency in Dubai, award-winning, parallax",
+  "luxury watch brand, quiet luxury", "kids' toy shop, playful and colourful", "real estate agency in Bahria Town, plots for sale", "crypto wallet, futuristic, webgl",
+  "skincare brand with vitamin C serum, Rs 2,500", "barbershop in Islamabad, book a cut", "music festival in Karachi, tickets from Rs 3,000", "craft brewery taproom, events every Friday",
+  "home cleaning service, book online, from Rs 2,000", "Chartered accountants in Lahore, tax returns and audit", "a family-run law practice in Lahore, two lawyers, book a consultation",
+  "a hospital in Lahore with 46 specialists", "pizza place in Karachi, order on WhatsApp, reservations on WhatsApp too", "fintech app for saving in gold, B2C, Rs 500 to start"];
+const R2 = ROUND2.flatMap((b) => [0, 1, 2].map((v) => { const d = decide(b, {}, v); const dna = composeDNA(d.brief, d.direction, v); return { b, v, d, dna, spec: buildSpec(d.direction, d.brief, dna) }; }));
+
+t("round two, picks: recipes are never picked against their own rules (one shared fact extractor)", () => {
+  const f = (b, n) => briefFacts({ product: b }, n);
+  // the facts
+  assert.equal(f(SHOWCASE.smashbros, "restaurant").whatsapp, true);
+  assert.equal(excludedBy(["booked-on-whatsapp"], f(SHOWCASE.smashbros, "restaurant")), "booked-on-whatsapp", "book a table + order on WhatsApp is not a live booking system");
+  assert.equal(excludedBy(["booked-on-whatsapp"], f("burger joint, book online via our booking system, WhatsApp for orders", "restaurant")), undefined);
+  assert.equal(excludedBy(["no-figures"], f(SHOWCASE["hisaab-ai"], "saas")), "no-figures", "a price is not a track record");
+  assert.equal(excludedBy(["no-figures"], f(SHOWCASE.parhai, "nonprofit")), undefined);
+  assert.equal(excludedBy(["no-spending-split"], f(SHOWCASE.parhai, "nonprofit")), "no-spending-split");
+  assert.equal(excludedBy(["no-spending-split"], f("charity, 82% goes to programmes, 18% to running costs", "nonprofit")), undefined);
+  assert.equal(excludedBy(["no-percentages"], f(SHOWCASE.parhai, "nonprofit")), "no-percentages");
+  assert.equal(excludedBy(["no-faces"], f(SHOWCASE.parhai, "nonprofit")), "no-faces");
+  assert.equal(excludedBy(["small-team"], f(SHOWCASE["zameen-dha"], "real-estate")), "small-team", "family-run is not a specialist directory");
+  assert.equal(excludedBy(["small-team"], f("a hospital in Lahore with 46 specialists", "health-clinic")), undefined);
+  assert.equal(teamSize("four partners"), 4);
+  assert.equal(excludedBy(["consumer-audience"], f(SHOWCASE["hisaab-ai"], "saas")), "consumer-audience", "freelancers buy for themselves");
+  assert.equal(excludedBy(["consumer-audience"], f("B2B accounting SaaS for finance teams at mid-size companies", "saas")), undefined);
+  assert.equal(excludedBy(["serious-reading"], f(SHOWCASE.qanoon, "law-consulting")), "serious-reading");
+  assert.equal(excludedBy(["serious-reading"], f(SHOWCASE.smashbros, "restaurant")), undefined);
+  assert.equal(excludedBy(["one-page"], f("a one-page site for my band", "music-artist")), "one-page");
+  // the data carries the rules the notes found broken
+  for (const [id, rule, list] of [["table-reservation", "booked-on-whatsapp", CONTACT_RECIPES], ["specialist-directory", "small-team", TEAM_RECIPES], ["avatar-orbit", "no-faces", TESTIMONIALS],
+    ["logo-tabs-panel", "consumer-audience", TESTIMONIALS], ["claim-stat-shelf", "no-figures", HEROES], ["where-it-goes", "no-spending-split", STATS_RECIPES], ["proof-bars", "no-percentages", FEATURES]])
+    assert.ok(list.find((x) => x.id === id)?.excludeWhen?.includes(rule), `${id} carries ${rule}`);
+  for (const [id, rule] of [["proof-customer-story-links", "consumer-audience"], ["proof-stat-row-four", "no-figures"], ["proof-partner-count-logo-grid", "no-figures"], ["film-grain-static", "serious-reading"], ["inline-image", "serious-reading"]])
+    assert.ok(PATTERN_EXCLUDE[id]?.includes(rule), `${id} carries ${rule}`);
+  for (const r of Object.values(PATTERN_EXCLUDE).flat()) assert.ok(EXCLUDE_WHY[r], `${r} explained`);
+  // the showcase picks the notes flagged
+  for (const v of [0, 1, 2]) {
+    const pick = (k) => { const d = decide(SHOWCASE[k], {}, v); return composeDNA(d.brief, d.direction, v); };
+    const smash = pick("smashbros"), zameen = pick("zameen-dha"), qanoon = pick("qanoon"), hisaab = pick("hisaab-ai"), parhai = pick("parhai");
+    assert.notEqual(smash.contact?.recipe.id, "table-reservation", `v${v}`);
+    assert.notEqual(zameen.team?.recipe.id, "specialist-directory", `v${v}`);
+    assert.ok(!qanoon.motion?.patterns.some((p) => p.id === "film-grain-static"), `v${v}: no film grain on a law firm`);
+    assert.notEqual(qanoon.typography.system?.emphasis.id, "inline-image", `v${v}`);
+    assert.ok(!["claim-stat-shelf", "claim-big-numbers-rule"].includes(hisaab.hero.recipe.id), `v${v}: a new app has no figures for a stat hero`);
+    assert.ok(!hisaab.layout.sections.some((s) => ["proof-customer-story-links", "proof-partner-count-logo-grid", "proof-stat-row-four"].includes(s.pattern.id)), `v${v}`);
+    assert.notEqual(hisaab.testimonials?.recipe.id, "logo-tabs-panel", `v${v}`);
+    assert.ok(!["avatar-orbit", "avatar-picker", "portrait-row"].includes(parhai.testimonials?.recipe.id), `v${v}: no faces in the brief`);
+    assert.notEqual(parhai.stats?.recipe.id, "where-it-goes", `v${v}`);
+    assert.notEqual(parhai.features?.recipe.id, "proof-bars", `v${v}`);
+    // one section holds the screen: a scrubbed statement never shares the page with a sticky stack
+    const holders = (dna) => dna.motion?.moments.filter((m) => m.moment.pins || m.moment.sticks).length ?? 0;
+    for (const dna of [smash, zameen, qanoon, hisaab, parhai]) assert.ok(holders(dna) + (dna.features?.recipe.pins ? 1 : 0) + (dna.story?.pins ? 1 : 0) + (dna.process?.recipe.pins ? 1 : 0) <= 1, `v${v}: one pin or sticky stack per page`);
+  }
+  // tonal-wash is a soft watercolour wash: never on a print direction
+  assert.ok(getBackground("tonal-wash").wrongDirections?.includes("monochrome-ink"));
+  for (const v of [0, 1, 2]) { const d = decide(SHOWCASE.parhai, {}, v); const dna = composeDNA(d.brief, d.direction, v); if (d.direction.id === "monochrome-ink") assert.notEqual(dna.background?.recipe.id, "tonal-wash", `v${v}`); }
+});
+
+t("round two, contrast & palette: body text passes AA on every surface and filled shade; secondary hues obey the direction; food stays warm", () => {
+  let checked = 0;
+  for (const { b, v, d, dna } of R2) {
+    for (const mode of ["light", "dark"]) {
+      const P = dna.color[mode];
+      for (const [fg, bg] of [["text", "bg"], ["text", "surface"], ["accentText", "accent"]]) assert.ok(contrast(P[fg], P[bg]) >= 4.5, `${b} v${v} ${mode}: ${fg} on ${bg} ${contrast(P[fg], P[bg]).toFixed(2)}`);
+    }
+    for (const scale of ["primary", "secondary"]) for (const g of textOnShades(dna.color, scale)) {
+      if (g.text !== "large only") assert.ok(g.ratio >= 4.5, `${b} v${v} ${scale} ${g.steps.join("/")}: ${g.ratio}`);
+      checked++;
+    }
+    const bans = directionBans(d.direction);
+    for (const role of ["primary", "secondary"]) assert.ok(!bannedHue(dna.color.scales[role].source, bans), `${b} v${v}: ${role} ${dna.color.scales[role].source} is a hue ${d.direction.id} bans`);
+  }
+  assert.ok(checked > 100);
+  // the spec tells the builder which text goes on which filled shade
+  assert.match(SHOW.smashbros.spec, /\*\*Text on a filled shade\*\*[^\n]*primary [^\n]*→ white/);
+  // a red at 500 that takes neither dark text nor white at 4.5:1 is said to be large-type only, never "body text"
+  const red = buildPalette(MOODS[0], ["#E64E3C"]);
+  for (const g of textOnShades(red, "primary")) if (g.text === "large only") assert.ok(g.ratio < 4.5);
+  // corporate blue: banned by name; a grey is never "a blue"
+  const brut = directionBans(getDirection("neo-brutalist"));
+  assert.ok(brut.hues.length, "neo-brutalist bans corporate blue");
+  assert.ok(bannedHue("#1D4ED8", brut)); assert.ok(!bannedHue("#6B7280", brut)); assert.ok(!bannedHue("#E64E3C", brut));
+  // food palettes keep a natural food hue for the secondary (no cyan next to a burger)
+  for (const v of [0, 1, 2]) {
+    const d = decide(SHOWCASE.smashbros, {}, v); const dna = composeDNA(d.brief, d.direction, v);
+    const h = rgbToOklch(hexToRgb(dna.color.scales.secondary.source)).h;
+    assert.ok(!(h > 180 && h < 280), `v${v}: smash secondary ${dna.color.scales.secondary.source} (hue ${h.toFixed(0)}) is a cold blue`);
+  }
+});
+
+t("round two, imagery: the budget is the sum of what the chosen recipes need, counted honestly; the hero plan matches the hero", () => {
+  for (const { b, v, dna, spec } of R2) {
+    const shots = (slot) => dna.imagery.shots.filter((s) => s.slot === slot).reduce((n, s) => n + s.count, 0);
+    const owned = (slot) => dna.motion?.moments.some((m) => m.slot === slot);
+    for (const s of dna.layout.sections) {
+      const need = RECIPE_IMAGES[s.pattern.id];
+      if (need && !owned(s.slot)) assert.ok(shots(s.slot) >= need.count, `${b} v${v}: ${s.pattern.id} needs ${need.count}, plan ${shots(s.slot)}`);
+    }
+    for (const p of dna.motion?.patterns ?? []) {
+      const need = PER_ITEM[p.id]; const slot = need?.slots.find((x) => dna.layout.sections.some((s) => s.slot === x));
+      if (need && slot && !owned(slot)) assert.ok(shots(slot) >= need.count, `${b} v${v}: ${p.id} needs ${need.count} in ${slot}`);
+    }
+    if (dna.footer.recipe.images > 0) assert.ok(shots("footer") >= 1 || dna.imagery.noImage.includes("footer") === false, `${b} v${v}: the footer's photo band is in the plan`);
+    const head = spec.match(/## Imagery — (\d+) images? \(budget (\d+)–(\d+)/);
+    if (head) assert.ok(+head[1] <= +head[3], `${b} v${v}: ${head[0]}`);
+    const hero = dna.layout.sections.find((s) => s.slot === "hero")?.pattern;
+    if (hero?.shot && hero.images && !owned("hero")) assert.ok(shots("hero") >= hero.images, `${b} v${v}: hero ${hero.id} is built on ${hero.images} images`);
+  }
+  // the showcase numbers the notes counted by hand
+  const q = SHOW.qanoon.dna;
+  if (q.motion?.patterns.some((p) => p.id === "sticky-media-swap") && q.layout.sections.some((s) => s.slot === "case-study")) assert.ok(q.imagery.shots.find((s) => s.slot === "case-study").count >= 3, "one photo per case");
+  for (const k of Object.keys(SHOWCASE)) assert.doesNotMatch(SHOW[k].spec, /over the budget/, `${k}: the plan never breaks its own budget`);
+  assert.match(SHOW.attarhouse.spec, /The chosen recipes need \d+ of these/);
+});
+
+t("round two, layout & type: one wide grid, one owner per heading size, every used weight loaded, the accent budget and sticky stacks", () => {
+  for (const { b, v, d, dna, spec } of R2) {
+    if (dna.layout.sections.length >= 7) assert.doesNotMatch(`${dna.layout.grid?.id} ${dna.layout.grid?.description}`, /single[- ]column|one centred column/i, `${b} v${v}: ${dna.layout.sections.length} sections in one narrow column`);
+    const ty = dna.typography;
+    // the font link loads every weight the system and the label style use
+    for (const [fam, w] of [[ty.display.family, ty.system?.h1Weight], [ty.display.family, ty.system?.h2Weight], [ty.body.family, ty.system?.bodyWeight]]) if (w && ty.loaded[fam]?.length) assert.ok(ty.loaded[fam].includes(w), `${b} v${v}: ${fam} ${w} not loaded (${ty.loaded[fam]})`);
+    for (const [fam, ws] of Object.entries(ty.loaded)) for (const w of ws) assert.match(ty.cssLinks.join(" "), new RegExp(`${fam.replace(/ /g, "\\+")}[^&]*\\b${w}\\b|${fam}`), `${b} v${v}: ${fam} ${w} in the link`);
+    assert.match(spec, /\*\*Weights loaded:\*\*/);
+    if (d.direction.layout.some((l) => /accent[^.]*max \d+ places/i.test(l))) assert.match(spec, /\*\*Accent budget \(\d+ places\) beats the recipes:\*\*/, `${b} v${v}`);
+    if (dna.layout.rhythm?.id === "rhythm-sticky-stack") assert.match(spec, /Stick only sections that fit one screen|apply it nowhere/, `${b} v${v}`);
+  }
+  // Gabarito 700: the label style asks for it, so the link loads it
+  const smash = SHOW.smashbros.dna.typography;
+  if (/Gabarito[^;]*700/.test(smash.pairing.setting?.labelStyle ?? "")) assert.match(smash.cssLinks.join(" "), /Gabarito:wght@[^&"]*700/);
+  // qanoon: the direction's own grid is the page's one grid rule
+  const qd = SHOW.qanoon;
+  if (qd.d.direction.layout.some((l) => /columns? \d+\s*[-–]\s*\d+|\d+-column grid/i.test(l))) assert.equal(qd.dna.layout.grid?.id, "grid-direction");
+  // a footer that keeps its logo small owns its size: no "repeat the giant size as a footer wordmark" beside it
+  for (const { b, v, dna, spec } of R2) {
+    const typeSys = spec.slice(spec.indexOf("### Type system"), spec.indexOf("### Section labels"));
+    if (/footer wordmark/i.test(typeSys) && !/no giant footer repeat/.test(typeSys)) assert.match(`${dna.footer.recipe.summary} ${dna.footer.recipe.brand}`, /wordmark|cropped name|brand name|name/i, `${b} v${v}: ${dna.footer.recipe.id}`);
+    if (dna.hero && /### Type system/.test(spec)) assert.match(typeSys, /\*\*Size owners:\*\* hero h1 → the Hero block's size/, `${b} v${v}`);
+  }
+});
+
+t("round two, niche copy: footers, pricing, nav and hero wording fit this brief", () => {
+  // the nav adds a Book button only when the brief books
+  const nav = (b, n) => { const d = decide(b, {}, 0); return navExtras(d.brief, navContext(d.brief, { nicheId: n })).join("; "); };
+  assert.doesNotMatch(nav(SHOWCASE.attarhouse, "beauty-skincare"), /\bBook\b/, "an attar shop orders, it never books");
+  assert.doesNotMatch(nav(SHOWCASE["hisaab-ai"], "saas"), /\bBook\b/, "the niche playbook's 'book a demo' is not this brief");
+  assert.match(nav(SHOWCASE.qanoon, "law-consulting"), /'Book a call' button/);
+  assert.doesNotMatch(nav(SHOWCASE.qanoon, "law-consulting"), /the phone number as a tel: link/, "no number in the brief");
+  assert.match(nav(SHOWCASE.smashbros, "restaurant"), /'Reserve a table' button/);
+  assert.match(nav("a beauty salon in Lahore, book an appointment", "beauty-skincare"), /Book/);
+  // the travel-shaped scene footer, rewritten for an estate agency with no reviews
+  const z = SHOW["zameen-dha"].d.brief;
+  const scene = footerBlock({ recipe: getFooter("scene-photo-glass-bar"), why: [], asked: true, alternatives: [] });
+  const zf = localFooter(scene, "real-estate", z);
+  assert.doesNotMatch(zf, /Experiences|Destinations|traveller|star rating with/);
+  assert.match(zf, /About, Buy, Rent, Contact/);
+  assert.match(zf, /no star rating/);
+  assert.match(localFooter(scene, "hotel-travel", { product: "boutique hotel, 4.9 from 1,020 reviews" }), /Experiences, Destinations/, "a hotel keeps its groups");
+  // the law footer honours no phone
+  const quote = footerBlock({ recipe: getFooter("visit-quote-band"), why: [], asked: true, alternatives: [] });
+  const qf = localFooter(quote, "law-consulting", SHOW.qanoon.d.brief);
+  assert.doesNotMatch(qf, /[Pp]hone and email (?:in large type|at \d)/);
+  assert.match(qf, /the main action \('Book a call'\)/);
+  assert.match(qf, /never invent a number/);
+  assert.match(qf, /Social links only for accounts the client names/);
+  assert.match(localFooter(quote, "health-clinic", { product: "dental clinic, call 042 111 222 333" }), /phone and email in large type/, "a brief with a phone keeps it");
+  // object-tiers is no longer subscription-only
+  const tiers = getPricing("object-tiers");
+  assert.match(tiers.plan, /fee or commission/);
+  // the estate hero phone plan never makes one button both book and search
+  assert.match(localize("(date, guests, time open in a sheet from the button)", "real-estate", z), /separate round search button/);
+  // the arch hero is about a subject, not always a person
+  assert.doesNotMatch(getHero("cutout-arch-window").a11y, /the person once/);
+  assert.match(getHero("cutout-arch-window").summary, /product/);
+  // the niche's "featured listings" must-have belongs to the listings, not pricing
+  const zl = SHOW["zameen-dha"].dna.layout.sections;
+  for (const s of zl) if (s.mustHave?.some((m) => /featured listings/i.test(m))) assert.equal(s.slot, "product-grid");
+  for (const { b, v, dna, spec } of R2) {
+    const foot = spec.slice(spec.indexOf("\n## Footer — "), spec.indexOf("\n## ", spec.indexOf("\n## Footer — ") + 4));
+    if (dna.niche?.id !== "hotel-travel") assert.doesNotMatch(foot, /Experiences|Destinations|traveller/, `${b} v${v}`);
+  }
+});
+
+t("round two, recipe code: ratio knobs, full-bleed parallax bands, a page-level tonal wash", () => {
+  const rise = MOMENTS.find((m) => m.id === "layered-rise");
+  assert.match(rise.css, /aspect-ratio:\s*var\(--rise-ratio,\s*4 \/ 5\)/);
+  assert.ok(MOMENTS.find((m) => m.id === "stacked-sticky-sections").sticks);
+  const px = library().motion.patterns.find((p) => p.id === "image-parallax-frame");
+  assert.match(px.css, /aspect-ratio:var\(--px-ratio,4\/5\)/);
+  assert.match(px.css, /\.px--fill\{position:absolute;inset:0;aspect-ratio:auto\}/, "a band that fills its parent drops the 4:5");
+  const wash = getBackground("tonal-wash");
+  assert.match(wash.html, /class="bg bg--page bg-tonal-wash"/);
+  assert.match(wash.css, /\.bg-tonal-wash > \.bg-art/);
+});
+
+t("round two, lint: no false positives for mandated short heads, answered questions, icons, honeypots, glass fallbacks, stats/doc grids or one ', not X'", () => {
+  const r = (code) => audit(code).issues.map((i) => i.rule);
+  // short labels each with a sentence subhead (what the type system asks for)
+  const heads = ["Menu", "Story", "Visit", "Prices", "Questions", "Team"].map((h) => `<section><h2>${h}</h2><p class="sub">A plain sentence under the label that says what this section argues, with one specific number like 38 schools.</p></section>`).join("");
+  assert.ok(!r(`<main>${heads}</main>`).includes("short-heads"));
+  assert.ok(r(`<main>${["Menu", "Story", "Visit", "Prices", "Questions", "Team"].map((h) => `<section><h2>${h}</h2><div></div></section>`).join("")}</main>`).includes("short-heads"), "bare labels still flagged");
+  // a FAQ question answered right below is not a rhetorical question
+  const faq = `<h3>Is the first consultation free?</h3><p>Yes, the first thirty minutes with a partner cost nothing.</p><h3>Do you take property cases?</h3><p>Yes, we handle sales, inheritance and disputes.</p>`;
+  assert.deepEqual(unansweredQuestions(`<h1>Qanoon &amp; Co</h1>${faq}`), []);
+  assert.ok(unansweredQuestions(`<h1>Hisaab AI</h1><h2>Tired of paperwork?</h2><p>Our app reads your SMS.</p>`).length >= 1, "a rhetorical head is still caught");
+  // icons inside a button and a hidden honeypot are not small targets
+  const css = `<style>.btn{min-height:48px;height:48px}.btn svg{height:18px;width:18px}button .icon{height:20px}.hp{position:absolute;left:-9999px;height:1px}.btn::before{height:12px}</style><button class="btn">Go <svg class="icon"></svg></button><input class="hp" tabindex="-1">`;
+  assert.ok(!r(css).includes("small-touch-target"));
+  assert.ok(r(`<style>.btn{height:28px}</style><button class="btn">Go</button>`).includes("small-touch-target"), "a real 28px button still flagged");
+  // glass: a -webkit- prefix, a reduced-transparency fallback and the same rule in a media query are one place
+  const glass = `<style>.nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}@media (max-width:600px){.nav{backdrop-filter:blur(8px)}}@media (prefers-reduced-transparency:reduce){.nav{backdrop-filter:none;-webkit-backdrop-filter:none}}.bar{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}</style>`;
+  assert.ok(!r(glass).includes("glass-overuse"));
+  assert.ok(r(`<style>.a{backdrop-filter:blur(4px)}.b{backdrop-filter:blur(4px)}.c{backdrop-filter:blur(4px)}.d{backdrop-filter:blur(4px)}</style>`).includes("glass-overuse"));
+  // three columns: a stats row, a document grid and the same grid again in a media query are not feature cards
+  const three = `<style>.nums{display:grid;grid-template-columns:repeat(3,1fr)}.docs{display:grid;grid-template-columns:repeat(3,1fr)}@media (min-width:700px){.services{grid-template-columns:repeat(3,1fr)}}.services{grid-template-columns:repeat(3,1fr)}</style>`;
+  assert.ok(!r(three).includes("three-card-grid"));
+  assert.ok(r(`<style>.features{grid-template-columns:repeat(3,1fr)}.benefits{grid-template-columns:repeat(3,1fr)}</style>`).includes("three-card-grid"));
+  // one ", not X" is the allowance; two different ones are a note
+  assert.equal(notXCount(`<p>Smashed, not pressed.</p><p>Smashed, not pressed.</p>`), 1, "a marquee repeat is one clause");
+  assert.ok(!r(`<main><p>Smashed, not pressed. Two patties on a hot plate, salt and pepper, a soft bun.</p></main>`).includes("copy-shape"));
+  // the six rebuilt sites audit clean but for the one real tell
+  for (const k of Object.keys(SHOWCASE)) {
+    const issues = audit(readFileSync(new URL(`../../${k}/index.html`, import.meta.url), "utf8")).issues.filter((i) => ["short-heads", "glass-overuse", "small-touch-target", "three-card-grid", "heading-weight-sprawl"].includes(i.rule));
+    assert.deepEqual(issues.map((i) => i.rule), [], k);
+  }
+});
+
+t("round two, self-check: specConflicts finds nothing over 30+ briefs × 3 variants, and catches each new class", () => {
+  assert.ok(ROUND2.length >= 30);
+  let max = 0;
+  for (const { b, v, d, dna, spec } of R2) {
+    max = Math.max(max, spec.length);
+    assert.deepEqual(specConflicts(d.direction, d.brief, dna, spec), [], `${b} v${v} (${d.direction.id})`);
+  }
+  assert.ok(max < 60000, `largest spec ${max}`);
+  const { d, dna, spec } = SHOW.smashbros;
+  const has = (rule, x) => specConflicts(d.direction, d.brief, x.dna ?? dna, x.spec ?? spec).some((c) => c.rule === rule);
+  assert.ok(has("contrast", { dna: { ...dna, color: { ...dna.color, light: { ...dna.color.light, accentText: "#1F1509", accent: "#B23A2C" } } } }), "dark text on a deep red");
+  assert.ok(has("exclusion", { dna: { ...dna, contact: { ...dna.contact, asked: false, recipe: getContact("table-reservation") } } }), "table-reservation for a WhatsApp booking");
+  assert.ok(has("grid", { dna: { ...dna, layout: { ...dna.layout, sections: [...dna.layout.sections, ...dna.layout.sections].slice(0, 9), grid: { id: "grid-narrow-single-column", name: "Narrow", description: "Single 640px column", personality: [] } } } }));
+  assert.ok(has("imagery", { dna: { ...dna, imagery: { ...dna.imagery, shots: dna.imagery.shots.filter((s) => s.slot !== "menu-list" && s.slot !== "story") } } }));
+  assert.ok(has("font-weight", { dna: { ...dna, typography: { ...dna.typography, loaded: Object.fromEntries(Object.entries(dna.typography.loaded).map(([f, w]) => [f, w.filter((x) => x !== 700 && x !== dna.typography.system?.h1Weight)])) } } }));
+  assert.ok(has("footer", { spec: spec.replace(/\n## Footer — [^\n]*/, (m) => `${m}\nFour groups (About, Experiences, Destinations, Support)`) }));
+  const a = SHOW.attarhouse;
+  assert.ok(specConflicts(a.d.direction, a.d.brief, a.dna, a.spec.replace(/\*\*This brief adds:\*\*[^\n]*/, "**This brief adds:** a Book button")).some((c) => c.rule === "nav"), "a Book button for a shop");
+  const p = SHOW["zameen-dha"];
+  assert.equal(p.d.direction.id, "warm-organic");
+  assert.ok(specConflicts(p.d.direction, p.d.brief, { ...p.dna, color: { ...p.dna.color, scales: { ...p.dna.color.scales, secondary: { ...p.dna.color.scales.secondary, source: "#1D4ED8" } } } }, p.spec).some((c) => c.rule === "palette"), "a cold blue under a direction that bans it");
+  const h = SHOW["hisaab-ai"];
+  const pinned = { ...h.dna, motion: { ...h.dna.motion, moments: [...(h.dna.motion?.moments ?? []), { slot: "proof", moment: MOMENTS.find((m) => m.id === "stacked-sticky-sections") }, { slot: "story", moment: MOMENTS.find((m) => m.pins) }] } };
+  assert.ok(specConflicts(h.d.direction, h.d.brief, pinned, h.spec).some((c) => c.rule === "pins"));
 });
 
 console.log(`✔ unit: ${n} regression groups passed`);

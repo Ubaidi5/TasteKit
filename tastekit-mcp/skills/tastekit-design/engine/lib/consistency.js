@@ -1,9 +1,15 @@
 // What a direction forbids, read from its own "avoid" list, so every layer that adds a surface, a footer, a hero or
 // a motion pattern can honour it (a neo-brutalist page that bans gradients used to get a gradient footer scrim and a
 // drifting gradient). Plus the page-level rules that keep a spec from contradicting itself (one history section).
-import { contrast } from "./color.js";
-import { briefFacts, excludedBy } from "./exclusions.js";
+import { contrast, hexToRgb, rgbToOklch } from "./color.js";
+import { briefFacts, excludedBy, patternExcluded } from "./exclusions.js";
+import { PER_ITEM, RECIPE_IMAGES } from "./imagery.js";
 import { statedPrices } from "./brief-utils.js";
+/** Hue words in a never-do line, as OKLCH hue ranges. */
+const HUE_BANS = [
+    [/^corporate blue\b/i, [215, 266]],
+    [/^cold blues?\b/i, [190, 280]],
+];
 export function directionBans(d) {
     const avoid = d?.avoid ?? [];
     const rules = [...(d?.fonts.rules ?? []), ...(d?.avoid ?? [])].join(" ");
@@ -11,7 +17,13 @@ export function directionBans(d) {
         gradients: avoid.some((a) => /^gradients?\b/i.test(a.trim())),
         softness: avoid.some((a) => /^soft (?:blurry )?shadows\b/i.test(a.trim())),
         italic: /\bnever italici[sz]ed\b|\bno italics?\b|never (?:in )?italic\b/i.test(rules),
+        hues: HUE_BANS.filter(([re]) => avoid.some((a) => re.test(a.trim()))).map(([, r]) => r),
     };
+}
+/** A colour (hex) whose hue the direction's never-do list bans (greys and near-greys are never "a blue"). */
+export function bannedHue(hex, b) {
+    const o = rgbToOklch(hexToRgb(hex));
+    return o.c >= 0.06 && b.hues.some(([lo, hi]) => o.h >= lo && o.h <= hi);
 }
 /** A recipe whose look IS a gradient or a glow (a gradient sphere, a gradient card, a drifting wash); a scrim that
  *  only keeps text legible over a photo is not one (it becomes a solid scrim under a no-gradient direction). */
@@ -31,6 +43,8 @@ export function bansLine(b, text) {
         return "";
     return `\n- **Direction override:** this direction bans ${[g ? "gradients" : "", s ? "soft shadows and frosted glass" : ""].filter(Boolean).join(" and ")}: make every ${[g ? "gradient or scrim a solid colour block (a solid scrim at 70–85% where text sits on a photo)" : "", s ? "glass bar a solid bar with a hard ink edge" : ""].filter(Boolean).join(", every ")}.`;
 }
+/** A direction layout rule that is itself a page grid ("12-column grid", "columns 3-10", "compact sidebar"). */
+export const DIRECTION_GRID = /\b\d+-column grid\b|\bcolumns? \d+\s*[-–]\s*\d+\b|\bmulti-column\b|\bcompact sidebar\b|^bento grid\b/i;
 /** Sections that tell the business's history. A page gets one; three in a row repeat each other. */
 export const HISTORY_IDS = new Set(["milestone-line", "since-year", "company-timeline", "story-heritage-block-thumb-row", "story-timeline-alternating-years"]);
 /**
@@ -90,7 +104,10 @@ export function specConflicts(d, brief, dna, spec) {
         if (/\*\*Phone:\*\*[^\n]*\b(?:short-)?pin(?:s|ned)?\b(?![^\n]*no pin)/i.test(story))
             add("story", "gentle story with a pinned phone plan");
     }
-    const pins = !!(dna.features?.recipe.pins || dna.story?.pins || dna.process?.recipe.pins || dna.motion?.moments.some((m) => m.moment.pins));
+    const pins = !!(dna.features?.recipe.pins || dna.story?.pins || dna.process?.recipe.pins || dna.motion?.moments.some((m) => m.moment.pins || m.moment.sticks));
+    const holders = [dna.features?.recipe.pins ? "features" : "", dna.story?.pins ? "story" : "", dna.process?.recipe.pins ? "process" : "", ...(dna.motion?.moments ?? []).filter((m) => m.moment.pins || m.moment.sticks).map((m) => m.moment.id)].filter(Boolean);
+    if (holders.length > 1)
+        add("pins", `more than one section holds the screen: ${holders.join(", ")}`);
     if (pins && dna.layout.rhythm?.id === "rhythm-sticky-stack")
         add("rhythm", "sticky-stack rhythm on a page that already pins a section");
     if (dna.layout.sections.length >= 8 && dna.layout.rhythm?.id === "rhythm-compact-utility")
@@ -105,6 +122,100 @@ export function specConflicts(d, brief, dna, spec) {
         if (why)
             add("exclusion", `${slot} ${x.recipe.id} picked although ${why}`);
     }
+    // Recipes and patterns picked against their own structured "don't use when".
+    for (const [slot, x] of [["hero", dna.hero], ["team", dna.team], ["testimonials", dna.testimonials]]) {
+        const why = x && !x.asked ? excludedBy(x.recipe.excludeWhen, facts) : undefined;
+        if (why)
+            add("exclusion", `${slot} ${x.recipe.id} picked although ${why}`);
+    }
+    for (const s of dna.layout.sections) {
+        const why = patternExcluded(s.pattern.id, facts);
+        if (why)
+            add("exclusion", `${s.slot} ${s.pattern.id} picked although ${why}`);
+    }
+    for (const p of dna.motion?.patterns ?? []) {
+        const why = patternExcluded(p.id, facts);
+        if (why)
+            add("exclusion", `motion ${p.id} picked although ${why}`);
+    }
+    if (ty?.system) {
+        const why = patternExcluded(ty.system.emphasis.id, facts);
+        if (why)
+            add("exclusion", `emphasis ${ty.system.emphasis.id} picked although ${why}`);
+    }
+    // Palette: body text on every surface the palette names, and no hue the direction bans (unless the brand chose it).
+    for (const mode of ["light", "dark"]) {
+        const P = dna.color[mode];
+        for (const [fg, bg] of [["text", "bg"], ["text", "surface"], ["accentText", "accent"]]) {
+            const c = contrast(P[fg], P[bg]);
+            if (c < 4.5)
+                add("contrast", `${mode} ${fg} on ${bg} is ${c.toFixed(2)}:1`);
+        }
+    }
+    if (!/#[0-9a-f]{3,6}\b/i.test(brief.brand ?? "")) {
+        for (const role of ["primary", "secondary"]) {
+            const hex = dna.color.scales[role]?.source;
+            if (hex && bannedHue(hex, bans))
+                add("palette", `${role} ${hex} is a hue ${d.id} bans`);
+        }
+    }
+    // One page grid, wide enough for the sections it holds.
+    if (dna.layout.sections.length >= 7 && /single[- ]column|one centred column/i.test(`${dna.layout.grid?.id} ${dna.layout.grid?.description}`))
+        add("grid", `${dna.layout.grid?.id} for ${dna.layout.sections.length} sections`);
+    if (d.layout.some((l) => DIRECTION_GRID.test(l)) && dna.layout.grid?.id !== "grid-direction")
+        add("grid", `${d.id} has its own grid rule but the page composition names ${dna.layout.grid?.id}`);
+    // Imagery: every photo a chosen recipe or motion pattern needs is in the plan.
+    const shotsOf = (slot) => dna.imagery.shots.filter((x) => x.slot === slot).reduce((n, x) => n + x.count, 0);
+    const owned = (slot) => dna.motion?.moments.some((m) => m.slot === slot);
+    for (const s of dna.layout.sections) {
+        const need = RECIPE_IMAGES[s.pattern.id];
+        if (need && !owned(s.slot) && shotsOf(s.slot) < need.count)
+            add("imagery", `${s.slot} ${s.pattern.id} needs ${need.count} photos, the plan lists ${shotsOf(s.slot)}`);
+    }
+    for (const p of dna.motion?.patterns ?? []) {
+        const need = PER_ITEM[p.id];
+        const slot = need?.slots.find((x) => dna.layout.sections.some((s) => s.slot === x));
+        if (need && slot && !owned(slot) && shotsOf(slot) < need.count)
+            add("imagery", `${p.id} needs ${need.count} photos in ${slot}, the plan lists ${shotsOf(slot)}`);
+    }
+    const heroP = dna.layout.sections.find((s) => s.slot === "hero")?.pattern;
+    if (heroP?.shot && (heroP.images ?? 0) > 0 && !owned("hero") && shotsOf("hero") < (heroP.images ?? 0))
+        add("imagery", `hero ${heroP.id} is built on ${heroP.images} images, the plan lists ${shotsOf("hero")}`);
+    const head = spec.match(/## Imagery — (\d+) images? \(budget (\d+)–(\d+)/);
+    if (head && +head[1] > +head[3])
+        add("imagery", `the plan lists ${head[1]} images against a budget of ${head[2]}–${head[3]}`);
+    // Fonts: every weight the spec names for a family is one its link loads.
+    if (ty) {
+        const loaded = ty.loaded ?? {};
+        const need = [];
+        if (ty.system)
+            need.push([ty.display.family, ty.system.h1Weight], [ty.display.family, ty.system.h2Weight], [ty.body.family, ty.system.bodyWeight]);
+        for (const part of (ty.pairing.setting?.labelStyle ?? "").split(/;\s*/)) {
+            const f = [ty.display, ty.body, ty.accent, ty.mono].find((x) => x && part.startsWith(x.family));
+            const w = Number(part.match(/\b([1-9]00)\b(?![\w%])/)?.[1] ?? 0);
+            if (f && w && f.weights.includes(w))
+                need.push([f.family, w]);
+        }
+        for (const [fam, w] of need)
+            if (loaded[fam]?.length && !loaded[fam].includes(w))
+                add("font-weight", `${fam} ${w} is used but the link loads ${loaded[fam].join("/")}`);
+    }
+    // Type sizes: one owner each.
+    const typeSys = spec.slice(spec.indexOf("### Type system"), spec.indexOf("### Section labels"));
+    if (/footer wordmark/i.test(typeSys) && !/\bwordmark\b|cropped name|brand name[^.]*full width|name[^.]*(?:huge|giant)/i.test(`${dna.footer.recipe.summary} ${dna.footer.recipe.brand}`))
+        add("type", `the type system asks for a footer wordmark but ${dna.footer.recipe.id} sets its own brand size`);
+    // Copy from another niche.
+    const said = [brief.product, brief.goal, brief.nav].filter(Boolean).join(" ");
+    const adds = spec.match(/\*\*This brief adds:\*\*[^\n]*/)?.[0] ?? "";
+    if (/\bBook\b|'Reserve/.test(adds) && !/\b(?:book(?:ing)?s?|appointments?|reserv\w*|tables?|classes|consultations?|viewings?|test drives?|slots?)\b/i.test(said) && /\b(?:order|shop|store|buy|app|software|platform)\b/i.test(said))
+        add("nav", "a Book button for a brief that sells and never asked to book");
+    const footerBlockText = block("Footer — ");
+    if (dna.niche?.id !== "hotel-travel" && /Experiences|Destinations|traveller/.test(footerBlockText))
+        add("footer", "travel wording in a non-travel footer");
+    if (/star rating with a (?:real )?review count|small star rating/i.test(footerBlockText) && !/\b(?:reviews?|rated|ratings?|stars?)\b/i.test(said))
+        add("footer", "a star rating in the footer for a brief with no reviews");
+    if (/\b[Pp]hone and email (?:in large type|at \d)/.test(footerBlockText) && !/(?:\+?\d[\d\s-]{8,}\d)|\b(?:call us|call now|phone|tel(?:ephone)?|landline|helpline|hotline|uan|whatsapp)\b/i.test(said))
+        add("footer", "the footer's big slot is a phone number the brief doesn't have");
     if (statedPrices([brief.product, brief.content].filter(Boolean).join(" ")).length && (!/\*\*Stated price:\*\*/.test(spec) || !dna.layout.sections.some((s) => s.slot === "pricing" || s.slot === "menu-list" || s.slot === "product-grid")))
         add("price", "the brief states a price the page has no place for");
     return out;

@@ -18,6 +18,9 @@ export interface Moment {
   minImages: number;
   /** pins a section (only one pinned mechanism per page) */
   pins: boolean;
+  /** holds sections on the screen with position: sticky (a stack of panels): it counts as the page's one
+   *  screen-holding mechanism, so it never shares a page with a pinned moment or a pinned story */
+  sticks?: boolean;
   knobs: string[];
   mobile: string;
   reducedMotion: string;
@@ -252,6 +255,7 @@ export const MOMENTS: Moment[] = [
     minImages: 0,
     asks: /\b(?:stack(?:ed|ing)? (?:cards?|sections?|panels?)|cards? (?:stack|pile)|sticky (?:cards?|sections?|panels?))\b/i,
     pins: false,
+    sticks: true,
     knobs: ["3–5 panels. Alternate `--bg` / `--surface` (or one `--primary-100` panel) so each new panel reads as a new card.", "Each panel's content must fit one screen; taller panels automatically scroll normally."],
     mobile: "Works on phones; panels taller than the screen fall back to normal scrolling.",
     reducedMotion: "Panels sit one after another with no sticking.",
@@ -287,7 +291,7 @@ export const MOMENTS: Moment[] = [
     minImages: 1,
     asks: /\b(?:(?:image|photo|picture)s? (?:comes?|rises?|slides?|pops?) (?:in |up )?from (?:below|the bottom|bottom)|boxes? behind|layered (?:image|reveal|cards?)|blocks? behind)\b/i,
     pins: false,
-    knobs: ["Block colours: `--rise-a` / `--rise-b` (default a light tint of the primary and the accent). Use the palette tokens, never new hues.", "Travel: `--rise-dist` (default 45vh): how far below its place the image starts.", "Flip the composition with `.rise--flip` (image left, copy right) when two rises sit on one page; never more than two."],
+    knobs: ["Block colours: `--rise-a` / `--rise-b` (default a light tint of the primary and the accent). Use the palette tokens, never new hues.", "Travel: `--rise-dist` (default 45vh): how far below its place the image starts.", "Stage ratio: `--rise-ratio` (default 4 / 5): match the photo and the section's own pattern (a heritage block's 4:3 photo is `--rise-ratio: 4 / 3`).", "Flip the composition with `.rise--flip` (image left, copy right) when two rises sit on one page; never more than two."],
     mobile: "Single column, image under the copy, travel halved. Blocks stay inside the section (overflow clipped), so nothing scrolls sideways.",
     reducedMotion: "Everything sits in its final place; no movement.",
     avoidWhen: "The hero (the LCP image must not move in), dense product UIs, more than two per page.",
@@ -306,7 +310,7 @@ export const MOMENTS: Moment[] = [
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center;
   padding: clamp(64px, 14vh, 160px) 6vw; overflow: clip; }
 .rise--flip .rise-copy { order: 2; }
-.rise-stage { position: relative; aspect-ratio: 4 / 5; max-height: 80vh; justify-self: center; width: min(100%, 560px); }
+.rise-stage { position: relative; aspect-ratio: var(--rise-ratio, 4 / 5); max-height: 80vh; justify-self: center; width: min(100%, 560px); }
 .rise-block { position: absolute; border-radius: var(--radius-image, 0); will-change: transform; }
 .rise-block--a { inset: 14% 22% -9% -9%; background: var(--rise-a); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .45), 0); }
 .rise-block--b { inset: -7% -7% 42% 46%; background: var(--rise-b); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .75), 0); }

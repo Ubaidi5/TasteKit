@@ -14,6 +14,8 @@
 //  - A subject that overlaps the type only covers part of the letters, and only of a word people already know
 //    (a name, the brand). The message line is never covered.
 
+import type { ExcludeRule } from "../lib/exclusions.js";
+
 export type HeroDepth = "type-only" | "text-over-image" | "subject-over-type" | "type-wraps-subject" | "side-by-side" | "floating-layers";
 export type HeroSubject = "none" | "full-bleed-photo" | "cutout" | "render" | "ui-fragments" | "diagram" | "abstract" | "photo-tiles" | "photo-card";
 export type HeroAssets = "none" | "photo" | "cutout" | "render" | "ui";
@@ -112,6 +114,8 @@ export interface HeroRecipe {
   bestFor: string[];
   personality: string[];
   avoidWhen: string;
+  /** the checkable part of avoidWhen: rules the picker enforces from the brief (see lib/exclusions.ts) */
+  excludeWhen?: ExcludeRule[];
   /** the recipe's look is a gradient or frosted glass (a direction that bans them never gets it) */
   looks?: Array<"gradient" | "glass">;
   studiedFrom: string;
@@ -332,19 +336,19 @@ export const HEROES: HeroRecipe[] = [
     id: "cutout-arch-window",
     family: "cutout-stage",
     name: "Subject through an arch",
-    summary: "A tall arch shape holds a photo; the subject's head and shoulders break above the arch line; headline on the left in a serif, a tiny caption under the arch.",
+    summary: "A tall arch shape holds a photo; the top of the subject (a person's head and shoulders, or a product's neck, cap or stopper) breaks above the arch line; headline on the left in a serif, a tiny caption under the arch.",
     composition: "split", depth: "side-by-side", subject: "cutout", assets: "cutout", images: 1,
     layers: ["paper", "arch-shaped photo or colour field", "cut-out portion of the subject above the arch (same photo, masked)", "caption"],
     type: { face: "soft serif (regular, optical size large)", size: "clamp(3rem, 6.5vw, 6rem)", leading: "1.02", tracking: "-0.01em", case: "none", emphasis: "Second line in italic, on its own line", placement: "Left, top-aligned with the arch top" },
     colour: "Arch background sampled from the photo's darkest neutral; type in ink.",
-    image: { focal: "Head breaks the arch top by 10–15%", safeZone: "Left 45%", fallback: "Arch photo only, no break-out" },
+    image: { focal: "The subject's top (head, or a bottle's neck) breaks the arch top by 10–15%", safeZone: "Left 45%", fallback: "Arch photo only, no break-out" },
     satellites: ["caption under the arch in small caps", "a single stat or award line"],
     cta: "Underlined text link plus one small button.",
     mobile: {
       layout: "text-first", height: "content",
-      order: ["headline with its italic second line", "one sentence of copy", "button + text link", "arch with the head breaking its top", "caption under the arch"],
+      order: ["headline with its italic second line", "one sentence of copy", "button + text link", "arch with the subject breaking its top", "caption under the arch"],
       headline: { size: "clamp(2.6rem, 12vw, 3.4rem)", maxLines: 3 },
-      visual: "Arch 82vw wide at 5:6, starting about halfway down the first screen so its top (and the head breaking it) shows above the fold.",
+      visual: "Arch 82vw wide at 5:6, starting about halfway down the first screen so its top (and the subject breaking it) shows above the fold.",
       keep: ["button", "text link", "caption"],
       drop: ["award line moves under the arch"],
       cta: "Solid button with the text link beside it, both above the fold.",
@@ -352,7 +356,7 @@ export const HEROES: HeroRecipe[] = [
       watch: "An arch 80vw wide is about 400px tall; on top it pushes the headline off the first screen, so it goes under the copy.",
     },
     motion: "Arch scales from 0.96 with a clip reveal; break-out part follows 100ms later.",
-    a11y: "Alt text describes the person once (not twice for the two layers).",
+    a11y: "Alt text describes the subject (person or product) once, not twice for the two layers.",
     wireframe: "Calm skin,          _____\nslowly made        (  head )\nline               |photo|\n[Book ->]          |_____|  caption",
     bestFor: ["beauty-skincare", "health-clinic", "wedding", "jewelry", "fitness-gym"],
     personality: ["calm", "elegant", "soft", "luxurious", "warm"],
@@ -840,6 +844,7 @@ export const HEROES: HeroRecipe[] = [
     bestFor: ["saas", "ai-product", "fintech", "developer-tool", "edtech"],
     personality: ["modern", "warm", "clean", "confident"],
     avoidWhen: "No real numbers (never invent stats).",
+    excludeWhen: ["no-figures"],
     looks: ["gradient", "glass"],
     studiedFrom: "Support platform: orange glow, four metric cards with mini charts",
   },
@@ -872,6 +877,7 @@ export const HEROES: HeroRecipe[] = [
     bestFor: ["saas", "law-consulting", "fintech", "creative-agency", "nonprofit"],
     personality: ["confident", "editorial", "minimal", "serious"],
     avoidWhen: "Brands without verifiable numbers.",
+    excludeWhen: ["no-figures"],
     studiedFrom: "AI consulting page's number row",
   },
 

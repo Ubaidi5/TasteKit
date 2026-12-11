@@ -116,6 +116,8 @@ function eligible(r, o) {
         return false;
     if (o.bansGradients && /gradient|aurora|glow|rays|silk/i.test(`${r.id} ${r.name}`))
         return false;
+    if (o.directionId && r.wrongDirections?.includes(o.directionId))
+        return false;
     if (r.needsHue && o.inkOnly)
         return false;
     if (r.surface === "light" && o.theme === "dark")
@@ -200,7 +202,7 @@ export function pickBackground(o) {
     }
     if (!recipe) {
         const pool = scored.filter((x) => eligible(x.r, o));
-        recipe = pickWeighted(pool.map((x) => ({ item: x.r, score: x.score })), o.rand, 4, 2) ?? getBackground("tonal-wash");
+        recipe = pickWeighted(pool.map((x) => ({ item: x.r, score: x.score })), o.rand, 4, 2) ?? getBackground(o.directionId && getBackground("tonal-wash").wrongDirections?.includes(o.directionId) ? "paper-grain" : "tonal-wash");
         const w = scored.find((x) => x.r === recipe).why;
         why.push(...(w.length ? w : [recipe.offer === "default" ? "a quiet surface most pages read best on" : "a strong general fit"]));
         if (recipe.offer === "default" && !w.length)

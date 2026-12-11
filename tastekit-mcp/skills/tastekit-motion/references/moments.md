@@ -285,7 +285,7 @@ A large image rises from below the fold into place while two offset colour block
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center;
   padding: clamp(64px, 14vh, 160px) 6vw; overflow: clip; }
 .rise--flip .rise-copy { order: 2; }
-.rise-stage { position: relative; aspect-ratio: 4 / 5; max-height: 80vh; justify-self: center; width: min(100%, 560px); }
+.rise-stage { position: relative; aspect-ratio: var(--rise-ratio, 4 / 5); max-height: 80vh; justify-self: center; width: min(100%, 560px); }
 .rise-block { position: absolute; border-radius: var(--radius-image, 0); will-change: transform; }
 .rise-block--a { inset: 14% 22% -9% -9%; background: var(--rise-a); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .45), 0); }
 .rise-block--b { inset: -7% -7% 42% 46%; background: var(--rise-b); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .75), 0); }
@@ -321,6 +321,7 @@ A large image rises from below the fold into place while two offset colour block
 Knobs:
 - Block colours: `--rise-a` / `--rise-b` (default a light tint of the primary and the accent). Use the palette tokens, never new hues.
 - Travel: `--rise-dist` (default 45vh): how far below its place the image starts.
+- Stage ratio: `--rise-ratio` (default 4 / 5): match the photo and the section's own pattern (a heritage block's 4:3 photo is `--rise-ratio: 4 / 3`).
 - Flip the composition with `.rise--flip` (image left, copy right) when two rises sit on one page; never more than two.
 Mobile: Single column, image under the copy, travel halved. Blocks stay inside the section (overflow clipped), so nothing scrolls sideways.
 Reduced motion: Everything sits in its final place; no movement.

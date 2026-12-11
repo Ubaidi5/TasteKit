@@ -685,8 +685,8 @@ Coffee club sizes and prices
 
 - **Prices carried by:** drawing · **Moves:** hover · **Holds:** 3–4 plans or prices · **Needs:** the real prices, with currency, period and what's included; drawings in one consistent line style
 - **Layers, back to front:** 1) the brand-colour page 2) a shared baseline (a shelf or a ground line) 3) the drawings growing left to right 4) name, price, what's in it, button under each
-- **Head:** A plain head ('Coffee club sizes and prices') with how often it ships.
-- **Each price:** Drawing (120–220px tall, growing), name, price per delivery and per month, 3–4 lines ('250 g, every two weeks'), a button.
+- **Head:** A plain head ('Coffee club sizes and prices'); a subscription also says how often it ships.
+- **Each price:** Drawing (120–220px tall, growing), name, the price in the unit the business really charges (per delivery and per month for a subscription; a fee or commission with one worked example for a service or agency), 3–4 lines of what's in it ('250 g, every two weeks'), a button.
 - **Arrangement (1440px):** 3–4 columns sharing one baseline under the drawings; the drawings grow in height (1 : 1.4 : 1.9).
 - **Type:** Display face for names; prices tabular; lists 15px.
 - **Colour:** The brand colour as the page; drawings in ink line with one fill colour; the pick's drawing filled in the accent.

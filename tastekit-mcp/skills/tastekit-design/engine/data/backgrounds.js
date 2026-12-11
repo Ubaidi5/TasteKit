@@ -384,19 +384,24 @@ export const BG_RECIPES = [
         name: "Tonal wash",
         summary: "The page colour lit from above: a breath of the accent at the top fading into a slightly deeper tone at the bottom. You notice the light, not a gradient.",
         kind: "static", engine: "css", offer: "default", where: ["page", "hero"], surface: "page", loud: 1,
+        wrongDirections: ["neo-brutalist", "handmade-collage", "monochrome-ink", "newsprint"],
         bestFor: ["health-clinic", "fintech", "saas", "law-consulting", "beauty-skincare", "real-estate", "edtech", "nonprofit", "hotel-travel", "jewelry"],
         avoidNiches: [],
         personality: ["calm", "clean", "trustworthy", "premium", "soft", "modern", "minimal", "friendly", "precise", "luxurious"],
         fits: "Trust-first and clean directions (clinic, fintech, SaaS, law, skincare): it gives the hero light without adding a single object.",
         wrong: "Raw, brutalist and print directions that want flat ink and paper.",
         tokens: ["--bg", "--accent", "--text"],
-        html: `<section class="bg bg-tonal-wash">
-  <div class="bg-content">…</div>
-</section>`,
-        css: `.bg-tonal-wash { background:
+        html: `<body class="bg bg--page bg-tonal-wash">
+  <div class="bg-art" aria-hidden="true"></div>
+  <!-- the page -->
+</body>`,
+        css: `/* Painted on the .bg-art layer, never on <body> itself: a body gradient is propagated to the canvas and repeats
+   every screen with a seam. On the page the layer is fixed (.bg--page > .bg-art), so the light stays put.
+   Hero only: <section class="bg bg-tonal-wash"> with the same .bg-art inside. */
+.bg-tonal-wash > .bg-art { background:
   radial-gradient(120% 70% at 50% -10%, color-mix(in oklch, var(--accent) 12%, var(--bg)), transparent 70%),
   linear-gradient(to bottom, var(--bg) 40%, color-mix(in oklch, var(--text) 4%, var(--bg))); }
-@media (max-width: 600px) { .bg-tonal-wash { background:
+@media (max-width: 600px) { .bg-tonal-wash > .bg-art { background:
   radial-gradient(160% 55% at 50% -5%, color-mix(in oklch, var(--accent) 12%, var(--bg)), transparent 70%),
   linear-gradient(to bottom, var(--bg) 40%, color-mix(in oklch, var(--text) 4%, var(--bg))); } }`,
         checks: [{ label: "Body text", ink: "var(--text)", stops: ["var(--bg)", "color-mix(in oklch, var(--accent) 12%, var(--bg))", "color-mix(in oklch, var(--text) 4%, var(--bg))"] }],

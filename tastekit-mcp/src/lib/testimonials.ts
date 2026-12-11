@@ -5,6 +5,7 @@ import type { FeatureRecipe } from "../data/features.js";
 import type { FooterRecipe } from "../data/footers.js";
 import { TESTIMONIAL_FAMILIES, TESTIMONIAL_PHONE_LAYOUTS, TESTIMONIAL_PHONE_RULES, TESTIMONIAL_PHONE_SUMMARY, TESTIMONIALS, getTestimonial, testimonialFamilyOf, type TestimonialNeed, type TestimonialRecipe } from "../data/testimonials.js";
 import { type Brief } from "./brief-utils.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import type { SectionPattern } from "./library.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
@@ -129,10 +130,10 @@ export function testimonialContext(b: Brief, opts: { nicheId?: string; direction
 export function pickTestimonials(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; still?: boolean; footer?: FooterRecipe; features?: FeatureRecipe; rand: () => number }): TestimonialsDNA {
   const b = opts.brief;
   const ctx = testimonialContext(b, opts);
-  const scored = TESTIMONIALS.map((t) => ({ t, ...scoreTestimonials(t, ctx) }));
+  const scored = enforceExclusions(TESTIMONIALS.map((t) => ({ t, ...scoreTestimonials(t, ctx) })), (x) => x.t.excludeWhen, briefFacts(b, opts.nicheId));
   const asked = b.testimonials ? askedTestimonials(b.testimonials) : undefined;
   const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.t, score: x.score })), opts.rand, 5, 2)!;
-  const ranked = scored.filter((x) => x.t.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+  const ranked = scored.filter((x) => x.score > -Infinity && x.t.family !== chosen.family).sort((a, b2) => b2.score - a.score);
   const alternatives: TestimonialRecipe[] = [];
   for (const x of ranked) {
     if (alternatives.length >= 2) break;

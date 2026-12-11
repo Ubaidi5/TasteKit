@@ -43,7 +43,7 @@ function heroCount(p) {
 function slotCount(slot, p, nicheId) {
     const t = `${p?.description ?? ""}`;
     const mentions = /\b(?:photo|image|portrait|picture|video)s?\b/i.test(t);
-    if (/\bno (?:images?|photos?)\b/i.test(t))
+    if (/\bno (?:images?|photos?|avatars?)\b|\bno card, no avatar\b/i.test(t))
         return 0;
     switch (slot) {
         case "hero": return p?.images ?? heroCount(p);
@@ -103,18 +103,52 @@ const STOP = new Set(["the", "a", "an", "of", "on", "in", "with", "and", "or", "
 const queryOf = (s, extra) => [...new Set(`${extra} ${s}`.replace(/\([^)]*\)/g, " ").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)))].slice(0, 5).join(" ");
 function subjectFor(slot, niche) {
     // The niche notes mix shot ideas with delivery notes ("Large JPG/AVIF with srcset"); only shot ideas make a subject.
-    const pool = (niche?.imagery ?? []).filter((x) => !/\b(?:jpe?g|avif|webp|srcset|px|lazy|placeholder|loading|cdn|file size|compress\w*)\b/i.test(x));
+    const pool = (niche?.imagery ?? []).filter((x) => !/\b(?:jpe?g|avif|webp|srcset|px|lazy|placeholder|loading|cdn|file size|compress\w*|breakpoints?)\b|\b(?:desktop|tablet|mobile)\b[^.]*\bcrops?\b/i.test(x));
     const re = SLOT_WORDS[slot];
     return (re && pool.find((x) => re.test(x))) ?? pool[0] ?? "the real product, place or people of this brand";
 }
+/**
+ * Photos a library layout pattern is built on (its description says how many): they are what the chosen recipe needs,
+ * so the plan counts them in full and never trims them.
+ */
+export const RECIPE_IMAGES = {
+    "story-heritage-block-thumb-row": { count: 7, shot: "one large 4:3 photo of the place or the work + six thumbnails (real old photos; with none, recent photos of the area, the work or the product, never fake sepia)" },
+    "story-timeline-alternating-years": { count: 6, shot: "two or three photos per year block, real ones from that year" },
+    "story-chaptered-report": { count: 4, shot: "a small grid of photos of the work itself per chapter" },
+    "story-subsection-numbering-longform": { count: 3, shot: "one 4:5 photo per subsection" },
+    "story-alt-image-text-rows": { count: 3, shot: "one photo per row" },
+    "menu-photo-rows": { count: 8, shot: "one round photo per menu row, every dish shot the same way (a row without one gets a drawn thumb in the palette: all photos or all drawn, never three photos among twelve rows)" },
+    "menu-cards-grid": { count: 6, shot: "one photo per dish card, same plate and light" },
+    "feat-service-trio-tall-photo-columns": { count: 3, shot: "three tall 3:5 photos, one per service" },
+    "feat-accordion-image-swap": { count: 4, shot: "one photo per accordion item" },
+    "proc-method-image-grid": { count: 8, shot: "two or three photos of the artefacts of each stage" },
+    "cs-repeating-program-module": { count: 4, shot: "a photo per stat card and a small grid of the programme" },
+    "cs-hero-then-text-then-images": { count: 4, shot: "a full-width photo, then 1- and 2-up image blocks of the project" },
+    "stats-big-callouts-share": { count: 3, shot: "one photo of the evidence beside each callout" },
+    "proof-tearsheet-cover-row": { count: 5, shot: "4–5 real magazine covers or opening spreads" },
+};
+/** Motion patterns that swap one photo per item in the section they run on (the first of these slots on the page). */
+export const PER_ITEM = {
+    "sticky-media-swap": { slots: ["case-study", "features", "process", "work-index", "story"], count: 3, shot: "one photo per case or item: the sticky column swaps to it as that item's text scrolls past" },
+    "hover-follow-image": { slots: ["menu-list", "work-index", "pricing", "features"], count: 6, shot: "one photo per row, shown beside the pointer on hover (pointer devices only)" },
+};
 /** The section's recipe is carried by its photos (catalog recipes say so; a menu of photo rows does too). */
-const carried = (p) => !!p && (p.photoCarried ?? /^menu-.*photo/i.test(p.id));
+const carried = (p) => !!p && (p.photoCarried ?? (/^menu-.*photo/i.test(p.id) || !!RECIPE_IMAGES[p.id]));
 export function planShots(opts) {
     const nicheWord = opts.niche?.name.split(/[\/(]/)[0].trim().toLowerCase() ?? "";
     const shots = [];
     const noImage = [];
     const portfolio = BUDGETS.portfolio.niches.includes(opts.niche?.id ?? "");
     const isTile = (slot) => TILE_SLOTS.has(slot) || (portfolio && slot === "gallery");
+    // Per-item photo needs of the page's motion patterns, bound to the first section that hosts them.
+    const perItem = new Map();
+    for (const id of opts.patterns ?? []) {
+        const need = PER_ITEM[id];
+        const slot = need?.slots.find((s) => opts.sections.some((x) => x.slot === s));
+        if (need && slot)
+            perItem.set(slot, { count: Math.max(need.count, perItem.get(slot)?.count ?? 0), shot: need.shot });
+    }
+    const needsOf = (slot, p) => (p && RECIPE_IMAGES[p.id]) || perItem.get(slot);
     for (const { slot, pattern } of opts.sections) {
         if (slot === "nav")
             continue;
@@ -127,7 +161,14 @@ export function planShots(opts) {
         // The chosen recipe is carried by photos (a mosaic, a photo per step, round photo rows): it gets them. A plan
         // that said "no photos in features" next to a photo mosaic contradicted itself.
         if (carried(pattern))
-            count = Math.max(count, Math.min(pattern.images || 3, 8));
+            count = Math.max(count, Math.min(pattern.images || RECIPE_IMAGES[pattern.id]?.count || 3, 8));
+        // A recipe or a motion pattern that needs one photo per item gets them all.
+        const need = needsOf(slot, pattern);
+        if (need)
+            count = Math.max(count, need.count);
+        // The hero needs what its recipe is built on (three cut-outs over a band, one arch photo).
+        if (slot === "hero" && pattern.shot && pattern.images)
+            count = Math.max(count, pattern.images);
         // A moment's section always gets the photos the moment needs (a counter-scrolling wall with no photos is nothing).
         if (owner?.minImages)
             count = Math.max(count, owner.id === "counter-columns" ? 9 : owner.minImages);
@@ -144,14 +185,23 @@ export function planShots(opts) {
             noImage.push(slot);
             continue;
         }
-        const subject = portfolio && carried(pattern) && slot !== "hero" && !isTile(slot) ? "the studio's own project photos (real work, never stock)" : subjectFor(slot, opts.niche);
+        const subject = portfolio && carried(pattern) && slot !== "hero" && !isTile(slot) ? "the studio's own project photos (real work, never stock)" : pattern.shot ?? needsOf(slot, pattern)?.shot ?? subjectFor(slot, opts.niche);
         shots.push({ slot, count, subject, query: queryOf(subject, nicheWord), aspect: moment === "pinned-image-sequence" ? "3:2, shown full-screen (pick photos with a clear subject away from the bottom-left caption area)" : ASPECT[slot] ?? "3:2" });
     }
     // Over budget: trim the lowest-priority sections first (down to 0, then they join noImage).
     const rank = (s) => { const i = PRIORITY.indexOf(s); return i < 0 ? PRIORITY.length : i; };
-    const needs = (slot) => carried(opts.sections.find((x) => x.slot === slot)?.pattern);
-    const editorial = shots.filter((s) => !isTile(s.slot) && !needs(s.slot) && !opts.moments?.some((m) => m.slot === s.slot && m.moment.minImages >= 4));
-    // Photos a chosen recipe is carried by are never trimmed, but they use up the budget first.
+    const needs = (slot) => { const p = opts.sections.find((x) => x.slot === slot)?.pattern; return carried(p) || !!needsOf(slot, p) || (slot === "hero" && !!p?.shot); };
+    // A moment's photos sit outside the budget, unless the section's recipe needs them anyway (a menu of photo rows).
+    const owned = (slot) => !!opts.moments?.some((m) => m.slot === slot && m.moment.minImages >= 4) && !needsOf(slot, opts.sections.find((x) => x.slot === slot)?.pattern);
+    const editorial = shots.filter((s) => !isTile(s.slot) && !needs(s.slot) && !owned(s.slot));
+    // Photos a chosen recipe needs are never trimmed and use up the budget first. When they alone pass the measured
+    // budget, the budget is what the recipes need: the plan never lists fewer photos than the page it describes.
+    const required = shots.filter((s) => needs(s.slot) && !isTile(s.slot) && !owned(s.slot)).reduce((n, s) => n + s.count, 0);
+    const measured = opts.budget;
+    const budget = required > opts.budget.max
+        ? { ...opts.budget, max: required, why: `${opts.budget.why}; raised to ${required} because the chosen recipes need that many (pick photo-free recipes to stay leaner)` }
+        : opts.budget;
+    opts = { ...opts, budget };
     let total = editorial.reduce((n, s) => n + s.count, 0) + shots.filter((s) => needs(s.slot)).reduce((n, s) => n + s.count, 0);
     for (const s of [...editorial].sort((a, b) => rank(b.slot) - rank(a.slot))) {
         if (total <= opts.budget.max)
@@ -174,20 +224,24 @@ export function planShots(opts) {
     }
     for (const s of shots.filter((x) => !x.count))
         noImage.push(s.slot);
-    const owned = (slot) => opts.moments?.some((m) => m.slot === slot && m.moment.minImages >= 4);
+    // The budget is honest: what is left after trimming (recipe photos plus the one hero photo) is what the page needs.
+    const final = shots.filter((s) => s.count && !isTile(s.slot) && !owned(s.slot)).reduce((n, s) => n + s.count, 0);
+    const honest = final > budget.max
+        ? { ...budget, max: final, why: `${measured.why}; raised to ${final} because the chosen recipes need that many (pick photo-free recipes to stay leaner)` }
+        : budget;
     return {
         shots: shots.filter((s) => s.count).map((s) => isTile(s.slot) ? { ...s, of: "tile", subject: `${s.subject} (one per real item: these are index tiles, not decoration)` }
             : owned(s.slot) ? { ...s, of: "moment" }
                 : needs(s.slot) ? { ...s, of: "recipe" }
                     : s),
         noImage,
+        budget: honest,
     };
 }
 const fitScore = (personality, vibe) => personality.filter((p) => vibe.has(p)).length;
 export function pickImagery(opts) {
     const vibe = new Set([...expandVibe(opts.vibe), ...opts.words].map((w) => w.toLowerCase()));
-    const budget = budgetFor(opts.niche?.id, [...vibe]);
-    const { shots, noImage } = planShots({ sections: opts.sections, niche: opts.niche, budget, moments: opts.moments });
+    const { shots, noImage, budget } = planShots({ sections: opts.sections, niche: opts.niche, budget: budgetFor(opts.niche?.id, [...vibe]), moments: opts.moments, patterns: opts.patterns });
     const nicheId = opts.niche?.id ?? "";
     const treatment = pickWeighted(
     // "No hue" colour systems let photos carry the colour, so never strip it with a duotone.
@@ -234,9 +288,11 @@ export function imageryBlock(im, sourcesNote = "", surface, sourcesFull = true) 
     // says so instead of telling the builder "no photos in features" beside a photo mosaic.
     const editorial = sum((s) => !s.of || s.of === "recipe"), tiles = sum((s) => s.of === "tile"), moment = sum((s) => s.of === "moment");
     const over = editorial > im.budget.max ? `; ${editorial - im.budget.max} over the budget because the chosen recipes are carried by photos (or pick photo-free recipes)` : "";
+    const need = im.shots.filter((s) => s.of === "recipe");
+    const needLine = need.length ? `\nThe chosen recipes need ${need.reduce((n, s) => n + s.count, 0)} of these (${need.map((s) => `${s.slot} ${s.count}`).join(", ")}): count them in, never trim them.` : "";
     const tileNote = (tiles ? ` + ${tiles} index tile${tiles === 1 ? "" : "s"} (one per real item)` : "") + (moment ? ` + ${moment} for the signature moments` : "") + (tiles || moment ? ", outside the budget" : "");
     return `## Imagery — ${editorial} image${editorial === 1 ? "" : "s"} (budget ${im.budget.min}–${im.budget.max}${over})${tileNote}
-${im.budget.why}. More is not better: an image in every card is the AI-template look.
+${im.budget.why}. More is not better: an image in every card is the AI-template look.${needLine}
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|

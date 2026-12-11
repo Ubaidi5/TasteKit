@@ -59,7 +59,7 @@ export function localize(text, nicheId, brief) {
     t = t
         .replace(/ \(lights on in windows, a lit table\)/g, " (lights on in the windows)")
         .replace(/booking bar \(date, guests, button\)/g, estate ? "search bar (buy or rent, area, type, budget, then the button)" : "action bar (the one or two choices this visitor makes, then the button)")
-        .replace(/\(date, guests, time open in a sheet from the button\)/g, estate ? "(buy or rent, area, budget open in a sheet from the button)" : "(the choices open in a sheet from the button)")
+        .replace(/\(date, guests, time open in a sheet from the button\)/g, estate ? "(buy or rent, area and budget open in a sheet from a separate round search button beside it: one button never both books and searches)" : "(the choices open in a sheet from the button)")
         .replace(/\[date\]\[guests\]\[Check ->\]/g, estate ? "[buy/rent][area][budget][Search ->]" : `[choice][choice][${action} ->]`)
         .replace(/Booking bar with its three fields/g, estate ? "Search bar with its fields" : "The action bar with its fields")
         .replace(/A three-field booking bar/g, estate ? "A four-field search bar" : "A multi-field bar")
@@ -93,4 +93,53 @@ export function localSeals(text, nicheId, brief) {
         .replace(/\bEIN\s*\/\s*registered charity number\b/g, "registered charity number")
         .replace(/\bEIN\s*\/\s*charity number\b/g, "charity registration number")
         .replace(/\bthe EIN\/charity number\b/g, "the registration number");
+}
+const PHONE_IN = /(?:\+?\d[\d\s-]{8,}\d)|\b(?:call us|call now|phone|tel(?:ephone)?|landline|helpline|hotline|uan|whatsapp)\b/i;
+const EMAIL_IN = /\b[\w.+-]+@[\w-]+\.\w|\be-?mail\b/i;
+const SOCIAL_IN = /\b(?:instagram|insta|facebook|tiktok|youtube|linkedin|twitter|x\.com|threads|pinterest|social)\b|@\w{3,}/i;
+const REVIEWS_IN = /\b(?:reviews?|rated|ratings?|stars?|★|google rating|tripadvisor|trustpilot)\b/i;
+/** Footer groups for a scene footer when the business is not a travel company. */
+const FOOTER_GROUPS = {
+    "real-estate": "About, Buy, Rent, Contact",
+    restaurant: "About, Menu, Visit, Contact",
+    wedding: "About, Packages, Gallery, Contact",
+};
+/** Footer recipes were studied from travel sites and practices with a phone line; rewrite what this brief does not have. */
+export function localFooter(text, nicheId, brief) {
+    const said = [brief.product, brief.goal, brief.nav].filter(Boolean).join(" ");
+    const notes = [];
+    let t = text;
+    if (nicheId !== "hotel-travel") {
+        t = t
+            .replace(/the kind of traveller/g, "who it is for")
+            .replace(/\(About, Experiences, Destinations, Support\)/g, `(${FOOTER_GROUPS[nicheId ?? ""] ?? "About, what it offers, Visit or Contact, Support"})`);
+    }
+    if (!REVIEWS_IN.test(said)) {
+        const before = t;
+        t = t
+            .replace(/,? and a small star rating with a review count\./g, ".")
+            .replace(/Star rating with a real review count under the button/g, "Under the button, one real figure from the brief in place of a star rating")
+            .replace(/(\d\)) rating (?=\d\))/g, "$1 one real figure from the brief (no rating) ");
+        if (t !== before)
+            notes.push("No reviews in the brief, so no star rating: one real figure from the brief, or nothing.");
+    }
+    if (!PHONE_IN.test(said)) {
+        const action = pageAction(nicheId, brief);
+        const email = EMAIL_IN.test(said);
+        const big = email ? `the main action ('${action}') and the email` : `the main action ('${action}')`;
+        const before = t;
+        t = t
+            .replace(/\b(?:the )?[Pp]hone and email in large type\b/g, `${big} in large type`)
+            .replace(/\b[Pp]hone and email at (\d+)/g, (_m, n) => `${big.replace(/^the/, "The")} at ${n}`)
+            .replace(/phone and email large/g, `${big} large`)
+            .replace(/phone and email, large/g, `${big}, large`)
+            .replace(/Phone and email as tel:\/mailto: links/g, email ? "The action as a button and the email as a mailto: link" : "The action as a button");
+        if (t !== before)
+            notes.push("No phone in the brief: the big contact slot carries the main action; never invent a number.");
+    }
+    if (!EMAIL_IN.test(said) && /\bThe email address itself\b|\bthe contact email\b/i.test(t))
+        notes.push("No email in the brief: use the client's real address (ask for it); never invent one.");
+    if (!SOCIAL_IN.test(said) && /\bsocial\b|Follow us/i.test(t))
+        notes.push("Social links only for accounts the client names (none in the brief): leave them out or ask.");
+    return notes.length ? `${t}\n- **For this brief:** ${notes.join(" ")}` : t;
 }

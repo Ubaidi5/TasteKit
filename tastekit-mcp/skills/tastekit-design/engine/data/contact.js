@@ -640,6 +640,7 @@ Replies 9 am–9 pm · 0300 555 0142`,
         bestFor: ["restaurant", "coffee-cafe", "hotel-travel"],
         personality: ["warm", "premium", "calm", "elegant", "friendly"],
         avoidWhen: "The restaurant takes no reservations (walk-in only), or reservations go through WhatsApp; then visit-us or WhatsApp-first.",
+        excludeWhen: ["booked-on-whatsapp"],
         studiedFrom: "'Book a table' cards with party size, date and time on restaurant sites, printed-menu style reservation panels and 'Online reservation' forms with a call line for larger groups.",
     },
     {

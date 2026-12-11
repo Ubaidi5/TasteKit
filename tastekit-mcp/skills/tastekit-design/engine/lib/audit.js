@@ -1,6 +1,6 @@
 import { getDirection } from "../data/directions.js";
 import { library } from "./library.js";
-import { copyStats, detectCopyTells } from "./copy.js";
+import { copyStats, detectCopyTells, notXCount } from "./copy.js";
 const count = (code, re) => (code.match(new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g")) ?? []).length;
 const first = (code, re) => code.match(re)?.[0]?.slice(0, 80);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -127,7 +127,11 @@ export function audit(rawCode, directionId, fonts) {
         add({ rule: "lorem", severity: "error", message: "Lorem ipsum placeholder text.", fix: "Write real copy for this product, mark invented bits [REPLACE]." });
     // Copy SHAPE (measured: 43 real homepages vs generated pages). Distinct tells are counted; >=3 reads as AI.
     const tells = detectCopyTells(code);
-    if (tells.score >= tells.threshold)
+    // One ", not X" on a page is the allowance real sites use (the copy rules say "allow one per page"): a lone one with
+    // no other tell is not worth a note.
+    const loneNotX = tells.score === 1 && tells.findings[0].id === "not-x-antithesis" && notXCount(code) <= 1;
+    if (loneNotX) { /* allowed */ }
+    else if (tells.score >= tells.threshold)
         add({ rule: "copy-shape", severity: "warning", message: `${tells.score} structural AI-copy tells (3+ appear on 2% of real homepages): ${tells.findings.map((f) => `${f.name} ("${f.evidence}")`).join("; ")}.`, fix: tells.findings.map((f) => f.fix).filter(Boolean).slice(0, 3).join(" ") || "Rewrite heads as plain labels or full sentences; drop stacked fragments and mirrored pairs." });
     else if (tells.score)
         add({ rule: "copy-shape", severity: "info", message: `Copy tells: ${tells.findings.map((f) => `${f.name} ("${f.evidence}")`).join("; ")}. One or two also occur on real sites; three or more reads as AI.`, fix: tells.findings[0].fix });
@@ -187,8 +191,10 @@ export function audit(rawCode, directionId, fonts) {
     const classAttrs = code.match(/\bclass(?:Name)?\s*=\s*(?:"[^"]*"|'[^']*'|\{`[^`]*`\})/g) ?? [];
     // Three equal columns are only the AI tell when they hold feature/service cards. Photo walls (counter-scrolling
     // columns, galleries), pricing collections the spec prescribes, stats rows and footers are not that.
-    const NOT_CARDS = /drift|gallery|photo|image|img|masonry|price|pricing|plan|tier|collection|package|stats?\b|metric|footer|credits?|logo|calendar|month|slots?\b|times?\b|hours|days?\b|dates?\b|week|schedule|\bdl\b|\bdt\b|\bdd\b|definition|quick|actions?\b|toolbar|dock/i;
-    const cssThree = [...code.matchAll(/([^{}]{0,200})\{[^{}]*grid-template-columns\s*:\s*repeat\(\s*3\s*,/g)].filter((m) => !NOT_CARDS.test(m[1])).length;
+    const NOT_CARDS = /drift|gallery|photo|image|img|masonry|price|pricing|plan|tier|collection|package|stats?\b|stat-|metric|nums?\b|numbers|figures?\b|kpis?\b|counts?\b|facts?\b|docs?\b|documents?|files?\b|reports?\b|accounts\b|footer|credits?|logo|calendar|month|slots?\b|times?\b|hours|days?\b|dates?\b|week|schedule|\bdl\b|\bdt\b|\bdd\b|definition|quick|actions?\b|toolbar|dock/i;
+    // One grid counts once: the same selector set again inside a media query (or repeated for a breakpoint) is the
+    // same grid, not a second card row.
+    const cssThree = new Set([...code.matchAll(/([^{}]{0,200})\{[^{}]*grid-template-columns\s*:\s*repeat\(\s*3\s*,/g)].map((m) => m[1].replace(/@media[^{]*$/, "").trim()).filter((sel) => !NOT_CARDS.test(sel))).size;
     const threeCols = classAttrs.filter((c) => /(?:^|[\s"'`:])(?:\w+:)?grid-cols-3\b/.test(c) && !NOT_CARDS.test(c)).length + cssThree;
     const iconCircles = classAttrs.filter((c) => /\brounded-full\b/.test(c) && /\bbg-[a-z]+-(?:50|100)\b/.test(c)).length;
     if (threeCols >= 2 || (threeCols >= 1 && iconCircles >= 2))
@@ -213,7 +219,13 @@ export function audit(rawCode, directionId, fonts) {
     const headings = count(code, /<h[1-3]\b/g);
     if (centered >= 6 && centered >= headings)
         add({ rule: "center-everything", severity: "info", message: `text-center used ${centered}×. Fully centered pages look templated.`, fix: "Left-align most sections; keep centering for one or two moments." });
-    const blur = count(code, /backdrop-blur|backdrop-filter/g);
+    // Count the places that blur, not the declarations: a -webkit- prefix beside the standard property, a
+    // `backdrop-filter: none` fallback (reduced transparency) and the same rule repeated in a media query are one place.
+    const blurRules = new Set();
+    for (const m of code.matchAll(/([^{}]{0,200})\{([^{}]*)\}/g))
+        if (/(?:^|[;\s])(?:-webkit-)?backdrop-filter\s*:\s*(?!none\b)[^;]*blur/i.test(m[2]))
+            blurRules.add(m[1].replace(/@media[^{]*$/, "").trim());
+    const blur = blurRules.size + count(code, /(?<![\w-])backdrop-blur(?:-[\w[\].]+)?(?=[\s"'`])/g);
     if (blur > 3)
         add({ rule: "glass-overuse", severity: "info", message: `Glassmorphism used ${blur}×.`, fix: "Keep blur for the nav at most." });
     const scaleHovers = count(code, /hover:scale-1(?:05|10)|:hover[^{]{0,200}\{[^}]{0,400}scale\(1\.0[5-9]/g);
@@ -227,8 +239,15 @@ export function audit(rawCode, directionId, fonts) {
         return vals.length ? Math.max(...vals) : null;
     };
     const tapTags = [...tags(code, "button"), ...tags(code, "a")];
-    const smallTw = tapTags.filter((t) => /\b(?:h|size)-(?:6|7|8|9)\b/.test(t) && !/\bmin-h-(?:1[1-9]|touch|\[4\d)/.test(t)).length;
-    const smallCss = cssRules.filter((r) => /(?:^|[\s,>])(?:button|\.btn[\w-]*|\.button[\w-]*|\.cta[\w-]*)\b/.test(r.sel) && /(?:^|[;\s])height\s*:\s*([\d.]+)px/.test(r.body) && Number(r.body.match(/(?:^|[;\s])height\s*:\s*([\d.]+)px/)[1]) < 40).length;
+    const hiddenField = (t) => /\b(?:hidden|aria-hidden="true"|tabindex="-1")|\b(?:sr-only|visually-hidden|honeypot|hp)\b/i.test(t);
+    const smallTw = tapTags.filter((t) => /\b(?:h|size)-(?:6|7|8|9)\b/.test(t) && !/\bmin-h-(?:1[1-9]|touch|\[4\d)/.test(t) && !hiddenField(t)).length;
+    // Only rules that size the control itself: `.btn svg` / `button .icon` size an icon inside a 44px button, and a
+    // visually hidden honeypot field is never tapped.
+    const sizesControl = (sel) => sel.split(",").some((one) => {
+        const last = one.trim().split(/\s*[\s>+~]\s*/).pop() ?? "";
+        return /^(?:button|\.btn[\w-]*|\.button[\w-]*|\.cta[\w-]*)(?:[.:\[][^\s]*)?$/.test(last) && !/::?(?:before|after)\b/.test(last) && !/hp|honeypot|visually-hidden|sr-only|\bvh\b/i.test(last);
+    });
+    const smallCss = cssRules.filter((r) => sizesControl(r.sel) && /(?:^|[;\s])height\s*:\s*([\d.]+)px/.test(r.body) && Number(r.body.match(/(?:^|[;\s])height\s*:\s*([\d.]+)px/)[1]) < 40).length;
     if (smallTw + smallCss)
         add({ rule: "small-touch-target", severity: smallTw + smallCss >= 3 ? "warning" : "info", message: `${smallTw + smallCss} button(s)/link(s) sized under 40px tall. Real sites size main buttons 40–48px and keep tap targets at 44px.`, fix: "Use the spec's control heights (h-control-md / --control-md); small and icon buttons keep a 44px hit area (min-h-11 or a ::before overlay)." });
     const TW_WEIGHT = { thin: 100, extralight: 200, light: 300, normal: 400, medium: 500, semibold: 600, bold: 700, extrabold: 800, black: 900 };
@@ -239,7 +258,10 @@ export function audit(rawCode, directionId, fonts) {
             if (m)
                 headingWeights.add(TW_WEIGHT[m[1]]);
         }
-    for (const r of cssRules.filter((r) => /(?:^|[\s,>])h[1-3]\b/.test(r.sel))) {
+    // h1/h2 rules count wherever they sit; an h3 counts only as a page-wide rule (a card title inside a listing or a
+    // pricing tier is component UI, not a heading level).
+    const headingRule = (sel) => sel.split(",").some((one) => { const parts = one.trim().split(/\s*[\s>+~]\s*/); const last = parts.pop() ?? ""; return /^h[12]\b/.test(last) || (/^h3\b/.test(last) && !parts.length); });
+    for (const r of cssRules.filter((r) => headingRule(r.sel))) {
         const w = r.body.match(/font-weight\s*:\s*(\d{3}|bold|normal)/);
         if (w)
             headingWeights.add(w[1] === "bold" ? 700 : w[1] === "normal" ? 400 : Number(w[1]));
