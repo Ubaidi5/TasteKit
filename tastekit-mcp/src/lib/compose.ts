@@ -635,8 +635,9 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
         if (aud === "consumer" && (B2B_PATTERN.test(p.description + " " + (p.wireframe ?? "")) || p.personality.includes("corporate"))) sc -= 6;
         return sc;
       };
-      const fit = niche ? lib_.filter((p) => p.bestFor.includes(niche.id)) : lib_;
       const extras = nicheExtras[slot] ?? [];
+      // A niche pattern that also has a full recipe in the library competes once (as the niche's own).
+      const fit = (niche ? lib_.filter((p) => p.bestFor.includes(niche.id)) : lib_).filter((p) => !extras.some((x) => x.id === p.id));
       let options: Array<{ item: SectionPattern; score: number }>;
       if (fit.length || extras.length) {
         // Only patterns that suit this niche compete; unrelated patterns can't win by personality alone.

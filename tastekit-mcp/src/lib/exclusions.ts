@@ -41,7 +41,13 @@ export type ExcludeRule =
   /** a footer directory of links: wrong for a site of fewer than about 15 pages */
   | "few-pages"
   /** points to the next page: wrong for a one-page site */
-  | "one-page";
+  | "one-page"
+  /** built on a review score with its source and count: wrong when the brief names no reviews */
+  | "no-reviews"
+  /** a written case study per customer (a result, the facts, a link to the story): wrong when the brief has none */
+  | "no-case-studies"
+  /** a map of places with a count each: wrong when the brief names no places (one total is not "where") */
+  | "no-places";
 
 export const EXCLUDE_WHY: Record<ExcludeRule, string> = {
   "no-live-availability": "the brief has no live availability to check",
@@ -61,6 +67,9 @@ export const EXCLUDE_WHY: Record<ExcludeRule, string> = {
   "serious-reading": "the brand is serious and text-heavy (it would cost small-text legibility)",
   "few-pages": "the site has fewer than about 15 pages",
   "one-page": "it is a one-page site",
+  "no-reviews": "the brief names no reviews (no score, count or source to cite)",
+  "no-case-studies": "the brief has no written case studies to tell or link to",
+  "no-places": "the brief names no places with their own figures (a total is not a map)",
 };
 
 export interface BriefFacts {
@@ -91,6 +100,18 @@ export interface BriefFacts {
   serious: boolean;
   /** pages the site has: what the brief says, else one for a landing page and many for a shop */
   pages: number;
+  /** the brief names reviews: a score, a count or where they are (Google, Tripadvisor, Daraz) */
+  reviews: boolean;
+  /** the brief has written case studies or client stories (with results) */
+  cases: boolean;
+  /** the brief has real quotes or testimonials to use */
+  quotes: boolean;
+  /** the brief names places with their own figures: a list of cities, "branches in", "12 districts" */
+  places: boolean;
+  /** the client gave its own photos (of the place, the work, the people): free photos can't show THIS business */
+  ownPhotos: boolean;
+  /** the brief gives an email address (or says there is one) */
+  email: boolean;
 }
 
 /** How many people the brief says there are ("a team of 14", "40 staff", "four partners"), if it says. */
@@ -101,7 +122,7 @@ export function teamSize(text: string): number | undefined {
   return /^\d+$/.test(m[1]) ? +m[1] : NUM_WORDS[m[1].toLowerCase()];
 }
 const MANY_PEOPLE = /\b(?:directory|find a (?:doctor|lawyer|agent|specialist)|hospitals?|branches|offices in|across \d+ (?:cities|offices|branches))\b/i;
-const FACES = /\b(?:photos? of (?:the |our )?(?:team|staff|doctors?|people|founders?|chefs?|trainers?|partners|us|customers|clients|guests|students|patients|donors|families|members)|(?:team|staff|customer|client|guest|member) photos?|group photo|headshots?|portraits?|photoshoot|photo ?shoot|video testimonials?)\b/i;
+const FACES = /\b(?:photos? of (?:the |our )?(?:team|staff|doctors?|people|founders?|chefs?|trainers?|partners|us|customers|clients|guests|students|patients|donors|families|members)|(?:team|staff|customer|client|guest|member) photos?|group photo|headshots?|portraits?|photoshoot|photo ?shoot|video testimonials?|real photos|we have photos)\b/i;
 const NO_FACES = /\b(?:no (?:team |staff |real )?(?:photos?|headshots?|portraits?|pictures|faces)|without (?:photos?|headshots?|faces)|faceless)\b/i;
 const SPLIT = /\b(?:where (?:the|your) (?:money|donations?|gift) goes|(?:of )?every (?:rupee|dollar|pound|euro)|overheads?|spending (?:split|breakdown)|cost breakdown|audited (?:accounts|split|spending)|\d+\s?% (?:(?:goes|go|went) )?(?:to|on|into) (?:programmes|programs|schools|the field|running costs|admin))\b/i;
 const INDIVIDUALS = /\b(?:freelancers?|individuals|self-employed|creators|solo (?:workers|founders)|households?|homeowners|parents|students|patients|donors|diners|shoppers|families)\b/i;
@@ -131,6 +152,12 @@ const CLASS_NICHES = new Set(["fitness-gym", "edtech"]);
 const ONLINE_ONLY = /\b(?:online[- ]only|no (?:shop|store|office|premises)|fully online|remote[- ]first|100% online)\b/i;
 const PREMISES = /\b(?:visit us|walk[- ]?in|our (?:shop|store|office|clinic|branch|showroom|studio)|opening hours|open (?:daily|from)|address|located (?:at|in))\b/i;
 const MANY_PLACES = /\b(?:branches|outlets|(?:two|three|four|five|six|\d+)\s+(?:offices|branches|locations|cities|outlets|stores|shops|clinics|campuses)|offices in \w+ (?:and|&) \w+|locations in)\b/i;
+const REVIEWS = /\b(?:reviews?|rated|ratings?|\d(?:\.\d)?\s?(?:stars?|★)|google rating|tripadvisor|trustpilot|yelp|daraz|app store rating|play store rating)\b/i;
+const CASES = /\b(?:case stud(?:y|ies)|client stories|customer stories|success stories|stories from (?:our )?(?:clients|customers)|results for|clients? (?:like|include)|worked with)\b/i;
+const QUOTES = /\b(?:testimonials?|quotes? from|reviews?|what (?:our )?(?:clients|customers|guests|parents|students|patients|donors) say|kind words|feedback from)\b/i;
+const NUM = "(?:\\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)";
+const PLACES = new RegExp(`\\b(?:${NUM}\\s+(?:cities|towns|districts|provinces|regions|countries|branches|outlets|locations|campuses|offices)|(?:branches|outlets|offices|locations|campuses|clinics|schools|stores|shops) (?:in|across) [A-Z][a-z]+(?:,\\s*[A-Z][a-z]+)*,?\\s+(?:and|&)\\s+[A-Z][a-z]+|nationwide|chain of|across ${NUM} (?:cities|districts|provinces|countries))\\b`);
+const EMAIL = /\b[\w.+-]+@[\w-]+\.\w|\be-?mail\b/i;
 const PHONE = /(?:\+?\d[\d\s-]{8,}\d)|\b(?:call us|call now|phone|tel(?:ephone)?|landline|helpline|hotline|uan|whatsapp)\b/i;
 
 export function briefFacts(b: Brief, nicheId?: string): BriefFacts {
@@ -157,6 +184,12 @@ export function briefFacts(b: Brief, nicheId?: string): BriefFacts {
     individuals: aud !== "b2b" && (aud === "consumer" || INDIVIDUALS.test([b.product, b.audience].filter(Boolean).join(" "))),
     pages: pageCount(text, nicheId),
     serious: (!!nicheId && SERIOUS_NICHES.has(nicheId) && !PLAYFUL_FEEL.test(b.vibe ?? "")) || SERIOUS_FEEL.test(b.vibe ?? ""),
+    reviews: REVIEWS.test(text),
+    cases: CASES.test(text),
+    quotes: QUOTES.test(text),
+    places: PLACES.test(text) || MANY_PLACES.test(text),
+    ownPhotos: PHOTO_WORDS.test(text),
+    email: EMAIL.test([b.product, b.goal, b.content, b.nav].filter(Boolean).join(" ")),
   };
 }
 
@@ -180,6 +213,9 @@ export function excludedBy(rules: ExcludeRule[] | undefined, f: BriefFacts): Exc
     : r === "serious-reading" ? f.serious
     : r === "few-pages" ? f.pages < 15
     : r === "one-page" ? f.pages <= 1
+    : r === "no-reviews" ? !f.reviews
+    : r === "no-case-studies" ? !f.cases
+    : r === "no-places" ? !f.places
     : false);
 }
 

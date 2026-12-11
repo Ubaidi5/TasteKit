@@ -1,7 +1,7 @@
 {
   "name": "tastekit-mcp",
   "version": "0.2.0",
-  "description": "Free MCP server that makes AI coding tools interview you first, pick a real design direction, and build UI without AI slop.",
+  "description": "Free MCP server that turns a one-line brief into a researched design spec (niche, direction, fonts, palette, a recipe for every section, motion, backgrounds) and lints the result, so AI coding tools stop building generic UI.",
   "homepage": "https://github.com/Ubaidi5/TasteKit#readme",
   "repository": {
     "type": "git",
@@ -36,11 +36,21 @@
   },
   "keywords": [
     "mcp",
+    "mcp-server",
+    "model-context-protocol",
     "claude",
+    "claude-code",
     "cursor",
     "ui",
     "design",
+    "web-design",
+    "landing-page",
+    "design-system",
+    "typography",
+    "color-palette",
     "animation",
+    "scroll-animation",
+    "accessibility",
     "ai-slop"
   ],
   "license": "MIT",

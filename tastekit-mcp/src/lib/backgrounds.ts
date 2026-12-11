@@ -253,8 +253,9 @@ export function backgroundWhere(d: BackgroundDNA): string {
   return d.where === "section" ? `The ${SLOT_NAME[d.slot] ?? d.slot} only` : d.where === "cards" ? `Behind one card in the ${SLOT_NAME[d.slot] ?? d.slot}` : WHERE[d.where];
 }
 
-/** The compact block that goes into the build spec (the full recipe and its code are one call away). */
-export function backgroundBlock(d: BackgroundDNA): string {
+/** The compact block that goes into the build spec (the full recipe and its code are one call away). `opaque`: why the
+ *  page's sections are opaque, so a fixed page layer behind them would never show. */
+export function backgroundBlock(d: BackgroundDNA, opaque = ""): string {
   const r = d.recipe;
   const c = r.checks[0];
   const text = `${c.ink.replace(/var\((--[\w-]+)\)/g, "$1")}${c.scrim ? ` on a ${Math.round(c.scrim.alpha * 100)}% ${c.scrim.color.replace(/var\((--[\w-]+)\)/g, "$1")} scrim` : ", no scrim"}`;
@@ -262,7 +263,7 @@ export function backgroundBlock(d: BackgroundDNA): string {
   const why = d.asked ? "You asked for it." : `Why: ${d.why[0]}.`;
   return `## Background — ${r.name} (\`${r.id}\`, ${bgFamilyOf(r).name})
 ${backgroundWhere(d)}; ${motion}. ${why}
-- **Text:** ${text}, 4.5:1. **Phone:** ${firstClause(r.phone)}.${r.kind === "living" ? " **Reduced motion:** one still frame." : ""}
+- **Text:** ${text}, 4.5:1. **Phone:** ${firstClause(r.phone)}.${r.kind === "living" ? " **Reduced motion:** one still frame." : ""}${opaque && d.slot === "page" ? `\n- **Opaque sections** (${opaque}): a fixed layer behind them never shows; paint it on each light section instead (a first-child layer over its own --bg), never on ink bands, cards or photos.` : ""}
 Code: \`get_background_catalog({ id: "${r.id}" })\`.${d.alternatives.length ? ` Or: ${d.alternatives.map((a) => `\`${a.id}\``).join(", ")}.` : ""}`;
 }
 

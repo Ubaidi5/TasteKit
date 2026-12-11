@@ -563,8 +563,9 @@ export function pickLayout(words, niche, rand, slots, primary, brief) {
                 sc -= 6;
             return sc;
         };
-        const fit = niche ? lib_.filter((p) => p.bestFor.includes(niche.id)) : lib_;
         const extras = nicheExtras[slot] ?? [];
+        // A niche pattern that also has a full recipe in the library competes once (as the niche's own).
+        const fit = (niche ? lib_.filter((p) => p.bestFor.includes(niche.id)) : lib_).filter((p) => !extras.some((x) => x.id === p.id));
         let options;
         if (fit.length || extras.length) {
             // Only patterns that suit this niche compete; unrelated patterns can't win by personality alone.
