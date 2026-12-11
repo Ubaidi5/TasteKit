@@ -1,7 +1,22 @@
 # zameen-dha: build notes and engine feedback
 
 Brief: "Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing"
-Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, engine rounds three and four, main 8c18af3). Full answer: `tastekit-spec.md`.
+Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, engine round five, main 217c3bf). Full answer: `tastekit-spec.md`.
+Round five (PR #38) changed no pick for this brief: only wording lines moved (heritage year, team groups, footer channels, photo rules, stamp text). The site got small targeted edits; everything else is as in round three.
+
+## Round five changes
+
+| What changed in the spec (8c18af3 → 217c3bf) | What changed on the site |
+|---|---|
+| Story heritage pattern: "'Since 19xx' heading … large sepia photo" → **"'Since 2006' (the brief's year) heading … large photo"** | The 05 story heading now leads with the year: "Since 2006, we have walked DHA one phase at a time." (was "Twenty years of DHA, one phase at a time."); the chip moved from "Area guides · since 2006" to "Our story · area guides" so the year isn't said twice. No sepia was ever applied beyond the direction's own shared grade (`sepia(.08)` in the spec's `t-warm` treatment), which stays because the spec prints it. |
+| Stamp code: "Roasted in Lahore • Since 2013" → **"Bahria & DHA Homes • Since 2006 •"** | The story stamp's ring text and `aria-label` now read exactly that (was "DHA Lahore • Family-run • Since 2006 •"). Checked at 2x: the text closes the ring with no overlap. |
+| Team `care-team-by-role` wording: clinic groups → **"Sales by area, Rentals, Files and transfers"**; Needs → **"the real agency registration and dealer licences, where they exist"**; phone plan adds **"a 48px 'Book a viewing' button after the last group"** | Groups renamed "Sales by area" (with the sub-line "Houses and plots, shown by the agent who knows the phase"), "Rentals" and "Files and transfers"; Front desk stays (deviation 5). Every "DHA card 0000" credential is now "Dealer licence 0000", the note under the groups says "Names and licence numbers are samples", and the [REPLACE] comment asks for the agency registration and dealer licences. The phone button was already there (round three). |
+| Footer `scene-photo-glass-bar`: "social icons" → **"own channels"**; "No social accounts in the brief: 'own channels' are the ones it names (WhatsApp, phone, email) or nothing" | Already satisfied: the glass bar has only the WhatsApp and phone icons (both from the brief). No change. |
+| Imagery: "count them in, never trim them" → **"plan for all of them, or give a whole row its own fallback … never half a row"** | Already satisfied: features (4) and process (4) are full photo rows; the story's six thumbs are one whole row of text area-guide tiles (the row's own fallback). Round three's deviation 2 is no longer a deviation. |
+| No-photos line now names **product-grid and features** and adds **"items and cases labelled 'Sample'; a named city, area or landmark: Wikimedia Commons, with author and licence credited"** | Each of the six listing tiles now carries its own small "Sample · stand-in photo" tag on the photo (the two plot cards: "Sample · drawn plan"), on top of the existing "Sample listings for this demo" note. Features already had its stand-in line; the named place (Jasmine Block) was already a credited Commons photo. |
+| Imagery note "trimmed because the brand reads quiet" → "the direction's look is quiet" | Wording only; nothing to change. |
+| Round-five general rules (scores as "Rating to come", no-email footer, accent on the main action's button, links never stick, stats under a hero number row) | Checked, nothing to change: there is no rating or score anywhere (the footer shows the brief's "1,200+ families moved since 2006"); the brief has no email and this footer isn't built on one; the main action's buttons are the accent green; the only sticky parts (features card, filter bar) hold no links (the card is `aria-hidden` copy, the bar is form controls); the hero has no number row. |
+
 Round three is again a targeted refresh: the team section was rebuilt for the new pick and every photo that could read as the agency's own is now an honest, labelled stand-in. Everything else (listings and their filter state, hero search, features, process, statement rows, story, fees band, proof, contact, footer, phone dock, motion) is unchanged.
 
 ## Round three changes
@@ -88,18 +103,24 @@ Unchanged picks: nav `category-rail`, hero `atmosphere-dusk-full`, listings `pro
   - Hero, features, process and footer photos are labelled stand-ins; the story photo is a credited Commons photo of a real Bahria Town street, captioned as such.
   - The footer closing band shows "1,200+ families moved since 2006" instead of a star rating.
 
-## Deviations (and why), after round three
+## Deviations (and why), after round five
 1. **Initials instead of faces in `care-team-by-role`.** The recipe allows it ("initials where there are no photos"), so this is no longer a deviation, only a note: swap in real portraits shot in one light when they exist.
-2. **Story thumbnails stay text area guides, not six photos.** The imagery plan still counts 7 story photos. Only one honest photo of an area the agency covers was found (the Jasmine Block street); stock houses captioned "Phase 5" would misrepresent the place. The six tiles keep the niche's must-include (area guides with average asking prices, labelled samples).
+2. ~~Story thumbnails stay text area guides, not six photos.~~ Resolved in round five: the engine now allows "a whole row its own fallback (drawn thumbs …)", and the six text area-guide tiles are exactly that (one whole row, never half). Only one honest photo of an area the agency covers was found (the Jasmine Block street); stock houses captioned "Phase 5" would misrepresent the place.
 3. **Hero, features and process keep stock photos as labelled stand-ins** rather than placeholder frames or fewer photos. The engine allows "honest stand-ins … captioned without claiming to be theirs"; these show the product (a house, a room) and each section says plainly they are from elsewhere. The hero needs an evening exterior that no free photo of DHA offers.
 4. **The story photo is a local file, not a hot-link.** Wikimedia rate-limited this container (429 on the API and upload host), so the verified 960px rendition is saved in the folder with its CC BY 4.0 credit on the page.
-5. **Front desk is a group of one.** The recipe's own example has one, and its "people, honestly" rule asks for the person who answers the phone; its "don't use when: groups of one are noise" is aimed at every group being one.
+5. **Front desk is a group of one, on top of the spec's three groups (Sales by area, Rentals, Files and transfers).** The recipe's own example has one, and its "people, honestly" rule asks for the person who answers the phone; its "don't use when: groups of one are noise" is aimed at every group being one.
 6. **Broken overlaps in three places, not everywhere.** The listings grid, statement rows, fees tiers and team groups stay aligned: they are for comparing.
 7. **The pick's drawing in the fees band is filled with primary-300, not "the accent".** On a page that is itself the brand colour, an accent fill would vanish.
 8. **The colour shift stays light, with the green fees band as a solid section.**
 9. **Statement rows: one figure (1,200+) is from the brief; the rest are samples,** labelled as such. **Proof badges** use 0000 numbers and are not links. **Status tags stay tonal** under "No second hue".
 
-## Remaining engine issues (round three)
+## Remaining engine issues (round five)
+- **The listing tiles still need a per-item rule the engine leaves implicit.** "Items and cases labelled 'Sample'" fixes the honesty, but `property-listings` itself still asks for "a photo per listing"; for a brief with no photos the recipe could offer its own row fallback (drawn plans, as the plot cards here use) instead of six stock houses with tags.
+- **The heritage pattern's "six archival thumbnails" still assumes old photos exist** for every brand; the new "whole row fallback" line fixes the count, but the story recipe text itself could name text tiles (area guides) as its fallback.
+- **The team group example is now niche-true but drops the front desk** the recipe's own "people, honestly" rule asks for (the person who answers the number); the example could keep it ("Front desk, Sales by area, Rentals, Files and transfers").
+- Fixed by the engine in round five (from the round-three list below): team wording now follows the niche; the no-photos line covers product-grid and features; "Since 19xx"/"sepia" now use the brief's year; the footer says "own channels"; Commons is named for named places; "count them in" now allows a whole-row fallback.
+
+## Remaining engine issues (round three, for history)
 - **`care-team-by-role` speaks clinic in an estate agency's spec.** The one-line summary in the spec is "Staff grouped as the visitor meets them (Dentists, Hygienists, Front desk)", the phone plan's button is "Book an appointment" and the honest line asks for "registration numbers". The pick itself works for a family agency; its wording should follow the niche (agents by area, rentals, files and transfer; "Book a viewing").
 - **The "No photos from the client" line names hero, process, story and footer but not product-grid or features**, which on this page hold the most stock houses and rooms (six listing tiles, four rooms with "Listing sent" chips). Listings are labelled samples here, but the engine should cover every photo slot, or say why listings are exempt (index tiles of sample items).
 - **The story imagery count still assumes photos of the place exist** (7 story photos for a set of housing phases); the plan should allow photo-free thumbs (area guides, drawn maps) when there are no real photos.
@@ -108,6 +129,11 @@ Unchanged picks: nav `category-rail`, hero `atmosphere-dusk-full`, listings `pro
 - **The footer recipe still says "social icons right"** in the glass bar while the brief rule says to leave social links out; the bar's two icons are the brief's own channels (WhatsApp, phone).
 - **The heritage pattern still reads "Since 19xx" and "large sepia photo"** for a 2006 agency, while the imagery plan says "never fake sepia".
 - Fixed by the engine since round two: `portrait-grid-sheet` is no longer picked for a brief without portraits.
+
+## Audit (round five)
+`node tastekit-mcp/dist/cli.js audit zameen-dha/index.html --fonts "Libre Caslon Display,Albert Sans"`: **0 errors, 0 warnings, 0 notes** ("no known patterns found").
+
+QA with Playwright (local server, port 8802, stopped after): no horizontal scroll at 320, 375 or 1440, with and without reduced motion; no console errors, page errors or failed requests. Element screenshots checked at 1440 and 375: listings (the new Sample tags sit bottom-left on each photo, clear of the status chip and save button), story (new heading, stamp text checked at 2x), team (new group names, licence lines), footer (unchanged). Search sheet, filters, swipe rows and the phone dock were not touched.
 
 ## Audit (round three)
 `node tastekit-mcp/dist/cli.js audit zameen-dha/index.html --fonts "Libre Caslon Display,Albert Sans"` (with or without `--direction warm-organic`): **0 errors, 0 warnings, 0 notes** ("no known patterns found"). The first pass flagged the hero's "Stand-in photo, not one of our listings" as a ', not X' note; reworded.

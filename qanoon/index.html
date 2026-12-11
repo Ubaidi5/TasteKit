@@ -415,6 +415,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
 .sm-steps > li { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; padding-block: 48px; border-top: 1px solid var(--border); }
 .sm-steps > li:first-child { border-top: 0; }
 .case-kicker { color: var(--muted); }
+.case .sample-tag { align-self: flex-start; margin-bottom: 10px; }
 .case h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; letter-spacing: -0.02em; margin: 10px 0 24px; max-width: 20ch; }
 .psr { margin: 0 0 28px; border-top: 1px solid var(--text); }
 .psr > div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
@@ -622,8 +623,8 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
 }
 
 /* ---------- Footer: quiet-email-headline ---------- */
-/* One quiet line: the email is the headline, in the display face at the largest size on the page.
-   The brief gives no email, so the headline is the engine's [REPLACE] placeholder at the same size, not a link. */
+/* One quiet line in the display face at the largest size on the page. The brief gives no email, so the
+   headline is the main action ("Book a call", one link) and the email waits in the small row as a plain-text placeholder. */
 .site-footer { padding-block: clamp(72px, 10vw, 144px) max(28px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: color-mix(in oklch, var(--neutral-100) 55%, var(--bg)); }
 .qf-head { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
 .qf-label { grid-column: 1 / span 3; margin: 0; font-family: var(--font-accent); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -637,11 +638,9 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
 .qf-mail:hover::after, .qf-mail:focus-visible::after { transform: scaleX(1); }
 .qf-mail:focus-visible { outline-offset: 8px; }
 @media (prefers-reduced-motion: reduce) { .qf-mail::after { transition: none; } }
-.qf-mail.is-ph { padding-bottom: 0; margin-bottom: 0; }
-.qf-mail.is-ph::after { display: none; }
-.qf-mail .qf-tag { display: block; color: var(--muted); }
 .qf-book { display: none; }
-.qf-ph { grid-column: 1 / -1; margin: 20px 0 0; font-family: var(--font-accent); font-size: 13px; color: var(--muted); }
+.qf-own { grid-column: 1 / -1; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; min-height: 44px; font-family: var(--font-accent); font-size: 14px; color: var(--muted); }
+.qf-own .qf-ph-mail { color: var(--text); }
 .disclaimer { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); margin: clamp(48px, 6vw, 88px) 0 0; padding-top: 20px; border-top: 1px solid var(--border); max-width: none; }
 .disclaimer span { display: block; max-width: 72em; }
 .qf-row { grid-column: 1 / -1; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 0 28px; align-items: center; font-family: var(--font-accent); font-size: 13px; color: var(--muted); }
@@ -655,12 +654,12 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
   .site-footer { padding-top: 64px; }
   .site-footer > .grid { display: flex; flex-direction: column; }
   .qf-head { display: contents; }
-  .qf-label { order: 1; } .qf-mail { order: 2; } .qf-ph { order: 3; } .qf-avail { order: 4; } .qf-book { order: 5; } .disclaimer { order: 6; } .qf-row { order: 7; }
+  .qf-label { order: 1; } .qf-mail { order: 2; } .qf-avail { order: 3; } .qf-book { order: 4; } .qf-own { order: 5; } .disclaimer { order: 6; } .qf-row { order: 7; }
   .qf-book { display: flex; width: 100%; min-height: 48px; margin-top: 24px; }
-  /* phones: the address breaks after the @ so each half fills the width */
-  .qf-mail { font-size: clamp(2.4rem, 12.6vw, 4rem); line-height: 1.02; letter-spacing: -0.04em; margin-top: 12px; }
-  .qf-mail span { display: block; }
-  .qf-avail { margin-top: 24px; }
+  /* phones: the action is one link that wraps between words, never overflowing */
+  .qf-mail { font-size: clamp(2.6rem, 15vw, 4.5rem); line-height: 1.02; letter-spacing: -0.04em; margin-top: 12px; }
+  .qf-avail { margin-top: 20px; }
+  .qf-own { margin-top: 16px; }
   .qf-row { flex-direction: column; align-items: flex-start; gap: 0; font-size: 13px; }
   .qf-row > * { min-height: 32px; display: block; padding-block: 6px; }
   .qf-row a { display: inline-block; min-height: 44px; padding-block: 12px; line-height: 20px; }
@@ -855,18 +854,20 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
   <p class="lab num-label"><b>04</b> Cases</p>
   <div class="body">
     <div class="chapter-head">
-      <h2 id="cases-h">Three recent matters, told with the clients' permission and without their names.</h2>
+      <h2 id="cases-h">Three sample matters, the kind of work each practice takes on, told without names.</h2>
     </div>
-    <!-- [REPLACE] sample cases: real matters only, anonymised and with written consent -->
+    <!-- [REPLACE] sample cases: real matters only, anonymised and with written consent. Photos are material stand-ins (papers, a model house, a printed chart) until the firm sends its own. -->
     <div class="sm">
       <figure class="sm-media" aria-hidden="true">
-        <div class="ph t-mono f-hard is-on" data-replace="case 1: the firm's own photo, a partner with a file at the desk"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1100&h=1400&q=65&auto=format&fit=crop" width="1100" height="1400" loading="lazy" alt=""></div>
-        <div class="ph t-mono f-hard" data-replace="case 2: a meeting at the firm's table"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1100&h=1400&q=65&auto=format&fit=crop" width="1100" height="1400" loading="lazy" alt=""></div>
-        <div class="ph t-mono f-hard" data-replace="case 3: the client's office, with permission"><img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1100&h=1400&q=65&auto=format&fit=crop" width="1100" height="1400" loading="lazy" alt=""></div>
+        <div class="ph t-mono f-hard is-on" data-replace="case 1: the firm's own photo, a partner with a file at the desk (stand-in: a hand signing papers)"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1100&h=1400&q=65&auto=format&fit=crop" width="1100" height="1400" loading="lazy" alt=""></div>
+        <div class="ph t-mono f-hard" data-replace="case 2: the firm's own photo for a property matter (stand-in: a model house and keys)"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1100&h=1400&q=65&auto=format&fit=crop" width="1100" height="1400" loading="lazy" alt=""></div>
+        <div class="ph t-mono f-hard" data-replace="case 3: the firm's own photo for a corporate matter (stand-in: a printed chart)"><img src="https://images.unsplash.com/photo-1618044733300-9472054094ee?w=1100&h=1400&q=65&auto=format&fit=crop" width="1100" height="1400" loading="lazy" alt=""></div>
+        <figcaption>Stand-in photos</figcaption>
       </figure>
       <ol class="sm-steps">
         <li class="case" data-step="0">
           <figure class="ph t-mono f-hard inline-ph" data-replace="case 1 photo"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&h=533&q=65&auto=format&fit=crop" width="800" height="533" loading="lazy" alt="A hand signing a document on a desk"></figure>
+          <p class="sample-tag">Sample case · stand-in photo</p>
           <p class="mono case-kicker">Inheritance · G-10, Islamabad · 2025</p>
           <h3>A house shared by six heirs, divided without a single court hearing.</h3>
           <dl class="psr"><div><dt>Problem</dt><dd>Six siblings, two living abroad, one house and no will. One brother had been living in it for nine years.</dd></div><div><dt>Solution</dt><dd>Succession certificate, then a family settlement deed with a valuation all six signed, two of them by attested power of attorney.</dd></div><div><dt>Result</dt><dd>The house was sold and the money paid out in the shares the law gives each heir.</dd></div></dl>
@@ -874,7 +875,8 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
           <blockquote><p>Nobody had to stand in a courtroom against their own brother.</p><footer>S. M., one of the six heirs, Toronto</footer></blockquote>
         </li>
         <li class="case" data-step="1">
-          <figure class="ph t-mono f-hard inline-ph" data-replace="case 2 photo"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&h=533&q=65&auto=format&fit=crop" width="800" height="533" loading="lazy" alt="People around a wooden meeting table with papers and notebooks"></figure>
+          <figure class="ph t-mono f-hard inline-ph" data-replace="case 2 photo"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=533&q=65&auto=format&fit=crop" width="800" height="533" loading="lazy" alt="A small model house on a wooden table with a set of keys beside it"></figure>
+          <p class="sample-tag">Sample case · stand-in photo</p>
           <p class="mono case-kicker">Property · E-11 and B-17 · 2026</p>
           <h3>A buyer's token money recovered after the seller sold the plot twice.</h3>
           <dl class="psr"><div><dt>Problem</dt><dd>The client paid a PKR 35 lakh token on a plot that turned out to be under a second sale agreement.</dd></div><div><dt>Solution</dt><dd>A legal notice the same week, then a suit for specific performance with a stay on any further transfer.</dd></div><div><dt>Result</dt><dd>The seller returned the token and agreed costs in a settlement recorded by the court.</dd></div></dl>
@@ -882,7 +884,8 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
           <blockquote><p>They checked the file in two days. I wish I'd called them before paying.</p><footer>Client, a retired schoolteacher, Islamabad</footer></blockquote>
         </li>
         <li class="case" data-step="2">
-          <figure class="ph t-mono f-hard inline-ph" data-replace="case 3 photo"><img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800&h=533&q=65&auto=format&fit=crop" width="800" height="533" loading="lazy" alt="A bright office with a long desk, a laptop and a tall plant by the window"></figure>
+          <figure class="ph t-mono f-hard inline-ph" data-replace="case 3 photo"><img src="https://images.unsplash.com/photo-1618044733300-9472054094ee?w=800&h=533&q=65&auto=format&fit=crop" width="800" height="533" loading="lazy" alt="A printed line chart lying on pages of financial tables"></figure>
+          <p class="sample-tag">Sample case · stand-in photo</p>
           <p class="mono case-kicker">Corporate · Blue Area · 2026</p>
           <h3>Three founders, one software company and a shareholder agreement before the first investor.</h3>
           <dl class="psr"><div><dt>Problem</dt><dd>A private limited company with equal shares, no vesting and an investor's term sheet on the table.</dd></div><div><dt>Solution</dt><dd>Articles amended with SECP, a shareholder agreement with four-year vesting, and a review of the term sheet.</dd></div><div><dt>Result</dt><dd>The round closed on the founders' terms, with the changes filed before signing.</dd></div></dl>
@@ -891,7 +894,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
         </li>
       </ol>
     </div>
-    <p class="cases-note">Sample cases for this demo, for the firm to clear under the Bar Council rules before use. Past results do not guarantee future outcomes.</p>
+    <p class="cases-note">Sample cases for this demo, with stand-in photos (papers, a model house, a printed chart) until the firm sends its own. Each case is for the firm to clear under the Bar Council rules before use. Past results do not guarantee future outcomes.</p>
   </div>
 </section>
 
@@ -1077,12 +1080,12 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
 <footer class="site-footer" aria-labelledby="foot-h">
   <div class="grid">
     <div class="qf-head">
-      <h2 class="qf-label" id="foot-h"><b>10</b>Write to a partner</h2>
-      <p class="qf-avail">Prefer to talk first? The first 30-minute call is free: <a class="lud" href="#book">book a time with a partner</a>.</p>
+      <h2 class="qf-label" id="foot-h"><b>10</b>Free first consultation</h2>
+      <p class="qf-avail">Thirty minutes with a partner, at a time you pick. No fee, and nothing to sign.</p>
     </div>
-    <!-- [REPLACE] the firm's real email, as one mailto: link (restore the underline-draw on it). The brief gives none, so this is a placeholder, not a link. -->
-    <p class="qf-mail is-ph" data-replace="footer: the firm's real email, as one mailto: link"><span class="qf-tag">[REPLACE]</span> <span>hello@<wbr></span><span>your-domain</span></p>
-    <p class="qf-ph">The brief gives no email yet. Until the firm adds its own, the free call is the way in.</p>
+    <a class="qf-mail" href="#book">Book a call</a>
+    <!-- [REPLACE] the firm's real email: once it exists, make it one mailto: link here. The brief names no WhatsApp, phone or social accounts, so this is the only own channel. -->
+    <p class="qf-own"><span>Email</span> <span class="qf-ph-mail" data-replace="footer: the firm's real email, as a mailto: link">[REPLACE] hello@your-domain</span></p>
     <a class="btn btn-primary qf-book" href="#book">Book a call</a>
     <p class="disclaimer"><span>General information, not legal advice. Past results do not guarantee future outcomes. Advocates' advertising in Pakistan is governed by the Bar Councils' canons of professional conduct: the cases and client letters on this page are samples for the firm to clear before publishing.</span></p>
     <div class="qf-row">
