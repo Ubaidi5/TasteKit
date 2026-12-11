@@ -334,6 +334,20 @@ switch (cmd) {
   spec --direction --product --vibe   full design spec (design DNA)
   recipes [ids...]                    motion recipes
   audit <files> [--fonts "A,B"]       anti-slop audit
+Section catalogs (no arg: the whole catalog; an id: one full recipe; a family or niche id: filter):
+  nav [id|family|niche]               navigation + phone menu
+  hero [id|family|niche]              heroes
+  story [id|family|niche]             scroll-driven motion stories
+  features [id|family|niche]          features
+  process [id|family|niche]           how it works
+  stats [id|family|niche]             stats and key figures
+  work [id|family|niche]              work, gallery, listings
+  team [id|family|niche]              team and about
+  pricing [id|family|niche]           pricing
+  testimonials [id|family|niche]      testimonials and reviews
+  faq [id|family|niche]               FAQ
+  contact [id|family|niche]           contact and booking
+  footer [id|family|niche]            footers
   backgrounds [id|family|niche|kind]  backgrounds catalog (paper grain … living shaders)
 Common: --variant N re-rolls choices for the same brand.`);
 }

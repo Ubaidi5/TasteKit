@@ -841,6 +841,7 @@ Multan 1 · Peshawar 1 (2027)  · · · · · · · · · ·`,
         bestFor: ["health-clinic", "real-estate", "nonprofit", "hotel-travel", "fintech", "automotive", "coffee-cafe"],
         personality: ["confident", "established", "technical", "clear", "modern"],
         avoidWhen: "One or two places; a map of two dots looks empty.",
+        excludeWhen: ["no-places"],
         studiedFrom: "Dot-matrix maps with location pins and counts; logistics and network pages with the total beside the map.",
     },
     {

@@ -1178,6 +1178,27 @@
     ],
     "generic": false,
     "seenOn": []
+   },
+   {
+    "id": "changelog-on-homepage",
+    "name": "Changelog as proof of velocity",
+    "wireframe": "Shipped this month              View all releases ->\n12 Dec  [v2.4]  Reads bank SMS              one line ->\n03 Dec  [v2.3]  Tax summary as a PDF        one line ->\n21 Nov  [v2.2]  Invoice reminders           one line ->",
+    "description": "A short dated list of the last 4-6 releases, newest first, in place of a generic feature list: each row a date in mono (13px), a version or tag pill, a one-line title (17px, semibold) and one plain sentence on what changed, linking to its full note; 'View all releases' closes the list. Head 4 columns left with one line on how often the product ships; the list 8 columns right, rows ruled by hairlines, 20px apart. Only real releases with real dates: leave it out when there are fewer than four, or the newest is older than three months (a stale changelog says the opposite). 375px: one column, head first; each row puts date and pill on one line, title and sentence under it; 'View all' is a 48px row.",
+    "personality": [
+     "technical",
+     "modern",
+     "precise",
+     "honest"
+    ],
+    "bestFor": [
+     "saas",
+     "developer-tool",
+     "ai-product"
+    ],
+    "generic": false,
+    "seenOn": [
+     "Linear"
+    ]
    }
   ],
   "features": [

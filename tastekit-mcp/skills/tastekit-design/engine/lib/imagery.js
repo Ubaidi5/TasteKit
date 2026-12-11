@@ -117,7 +117,7 @@ export const RECIPE_IMAGES = {
     "story-chaptered-report": { count: 4, shot: "a small grid of photos of the work itself per chapter" },
     "story-subsection-numbering-longform": { count: 3, shot: "one 4:5 photo per subsection" },
     "story-alt-image-text-rows": { count: 3, shot: "one photo per row" },
-    "menu-photo-rows": { count: 8, shot: "one round photo per menu row, every dish shot the same way (a row without one gets a drawn thumb in the palette: all photos or all drawn, never three photos among twelve rows)" },
+    "menu-photo-rows": { count: 8, shot: "one round photo per menu row, every dish shot the same way: 8 is an 8-row menu, a longer menu gets one per row; without a real photo for every row, draw every thumb in the palette instead (all photos or all drawn, never a mix)" },
     "menu-cards-grid": { count: 6, shot: "one photo per dish card, same plate and light" },
     "feat-service-trio-tall-photo-columns": { count: 3, shot: "three tall 3:5 photos, one per service" },
     "feat-accordion-image-swap": { count: 4, shot: "one photo per accordion item" },
@@ -279,6 +279,13 @@ export const SOURCING = [
     "If you can't reach the web, or a photo fails to load, don't use grey boxes, picsum or emoji: render the graphic-language placeholder frame below at the same aspect ratio, with the same data-replace label.",
     "Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.",
 ];
+/** A shot that only this business's own photos can show (its premises, its work, its people, its area). */
+export const OWN_PLACE_SHOT = /\b(?:the place|interiors?|exteriors?|the work|of the area|where it happened|the venue|the studio|the kitchen|the clinic|the team|named people|its surroundings)\b/i;
+/** No photos from the client: rows that ask for this business's own place, work or people get honest stand-ins. */
+export function standInLine(im) {
+    const rows = im.shots.filter((s) => s.of !== "tile" && OWN_PLACE_SHOT.test(s.subject)).map((s) => s.slot);
+    return rows.length ? `- **No photos from the client (none in the brief):** free photos can't show THIS business. In ${rows.join(", ")}, use honest stand-ins (the product or its material, the city, the street, captioned without claiming to be theirs) or the placeholder frame with its \`data-replace\` label, or fewer photos; never a stock interior, team or project passed off as theirs.` : "";
+}
 /** `surface`: the background recipe id when the primary motif became the page's background (its CSS lives there). */
 export function imageryBlock(im, sourcesNote = "", surface, sourcesFull = true) {
     // Index tiles (one per real product/project) sit outside the editorial budget, so they are counted apart:
