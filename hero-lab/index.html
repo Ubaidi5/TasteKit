@@ -47,10 +47,10 @@ button { font: inherit; color: inherit; }
 .bar-end { justify-self: end; display: flex; gap: 22px; align-items: center; color: var(--muted); }
 .bar-end a { color: var(--ink); font-size: 14px; font-weight: 500; padding-block: 12px; }
 .clock { min-width: 11ch; text-align: right; }
-@media (max-width: 860px) {
+@media (max-width: 1600px) { .clock { display: none; } }
+@media (max-width: 1360px) {
   .bar { grid-template-columns: 1fr auto; }
   .nav { grid-column: 1 / -1; order: 3; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
-  .clock { display: none; }
 }
 
 /* reveal */
@@ -878,12 +878,13 @@ button { font: inherit; color: inherit; }
   <nav class="nav" aria-label="Sections">
     <a class="u" href="../index.html#work"><span>01</span>Work</a>
     <a class="u" aria-current="page" href="../hero-lab/index.html"><span>02</span>Hero Lab</a>
-    <a class="u" href="../features-lab/index.html"><span>03</span>Features Lab</a>
-    <a class="u" href="../how-it-works-lab/index.html"><span>04</span>How It Works Lab</a>
-    <a class="u" href="../pricing-lab/index.html"><span>05</span>Pricing Lab</a>
-    <a class="u" href="../testimonials-lab/index.html"><span>06</span>Testimonials Lab</a>
-    <a class="u" href="../footer-lab/index.html"><span>07</span>Footer Lab</a>
-    <a class="u" href="../moments-lab/index.html"><span>08</span>Moments Lab</a>
+    <a class="u" href="../stats-lab/index.html"><span>03</span>Stats Lab</a>
+    <a class="u" href="../features-lab/index.html"><span>04</span>Features Lab</a>
+    <a class="u" href="../how-it-works-lab/index.html"><span>05</span>How It Works Lab</a>
+    <a class="u" href="../pricing-lab/index.html"><span>06</span>Pricing Lab</a>
+    <a class="u" href="../testimonials-lab/index.html"><span>07</span>Testimonials Lab</a>
+    <a class="u" href="../footer-lab/index.html"><span>08</span>Footer Lab</a>
+    <a class="u" href="../moments-lab/index.html"><span>09</span>Moments Lab</a>
   </nav>
   <div class="bar-end"><span class="mono clock" data-clock aria-label="Local time in Lahore">LHR --:--:--</span><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a></div>
 </header>
@@ -2674,7 +2675,7 @@ node engine/cli.js heroes dental</code></div>
   <div class="foot-top">
     <p class="foot-lede">One line of brief in, <em>a designed site out.</em></p>
     <div class="foot-cols">
-      <div><p class="mono">Explore</p><a class="u" href="../index.html#work">All work</a><a class="u" href="../hero-lab/index.html">Hero Lab</a><a class="u" href="../features-lab/index.html">Features Lab</a><a class="u" href="../how-it-works-lab/index.html">How It Works Lab</a><a class="u" href="../pricing-lab/index.html">Pricing Lab</a><a class="u" href="../testimonials-lab/index.html">Testimonials Lab</a><a class="u" href="../footer-lab/index.html">Footer Lab</a><a class="u" href="../moments-lab/index.html">Moments Lab</a></div>
+      <div><p class="mono">Explore</p><a class="u" href="../index.html#work">All work</a><a class="u" href="../hero-lab/index.html">Hero Lab</a><a class="u" href="../stats-lab/index.html">Stats Lab</a><a class="u" href="../features-lab/index.html">Features Lab</a><a class="u" href="../how-it-works-lab/index.html">How It Works Lab</a><a class="u" href="../pricing-lab/index.html">Pricing Lab</a><a class="u" href="../testimonials-lab/index.html">Testimonials Lab</a><a class="u" href="../footer-lab/index.html">Footer Lab</a><a class="u" href="../moments-lab/index.html">Moments Lab</a></div>
       <div><p class="mono">Built from</p><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a><span style="display:block;padding-block:7px;color:var(--night-muted);font-size:15px">26 niche studies, 82 measured sites, 30 templates</span></div>
     </div>
   </div>

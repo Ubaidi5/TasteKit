@@ -28,6 +28,8 @@ export interface Brief {
   process?: string;
   /** a pricing recipe or family from the pricing catalog (id or name) */
   pricing?: string;
+  /** a stats recipe or family from the stats catalog (id or name) */
+  stats?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";

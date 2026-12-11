@@ -154,7 +154,7 @@ ${renders.join("\n")}
 ${bar("footers", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 06 · Footer Lab</span><span>${FOOTERS.length} recipes · ${FOOTER_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
+    <p class="hl-k mono rv"><span>Lab 07 · Footer Lab</span><span>${FOOTERS.length} recipes · ${FOOTER_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[FOOTERS.length] ?? FOOTERS.length} ways</span><em>to close a page.</em></h1>
     <p class="hl-side rv" style="--d:.15s">A footer is not four columns of links. Each recipe is the last thing the page asks for, the stage it sits on, how the links are grouped, what surrounds them, and how all of it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.</p>
   </section>
