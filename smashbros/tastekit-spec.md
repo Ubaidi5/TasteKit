@@ -2,7 +2,7 @@
 
 **Brief:** "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"` (variant 0, engine rounds three and four, main 8c18af3)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"` (variant 0, engine round five, main 217c3bf)
 
 Engine answer, verbatim:
 
@@ -293,6 +293,7 @@ Centred headline; three cut-out subjects (biggest in the middle) lean over the t
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
 Other heroes that fit (switch with `hero: "<id>"`): **Cut-out on a soft blob** (`cutout-on-blob`, Cut-out on a shape) · **Filmstrip with captions** (`strip-filmstrip-captions`, Headline over a treated image strip). Browse all 29 in the Hero Lab or with `get_hero_catalog`.
+- **Proof numbers:** the brief gives no reviews or figures: the rating and any count the hero prints is a labelled placeholder ('Rating to come', with `data-replace`), never a number, or one real fact from the brief instead.
 
 ## Page composition (landing page, Restaurant / bar / bakery / food brand)
 - Grid: **Broken grid overlaps** — Elements deliberately overlap neighbouring cols, 5-15% offsets.
@@ -305,10 +306,10 @@ Other heroes that fit (switch with `hero: "<id>"`): **Cut-out on a soft blob** (
 3. **motion-story — Layers that build it (Put it together)** (`layer-stack`)
    Built from the **Motion story** block below.
 4. **story — Heritage block with thumbnail row** (`story-heritage-block-thumb-row`)
-   Large photo (cols 1-7, 4:3) with 'Since 19xx' heading and paragraph (cols 9-12); beneath, a row of six equal archival thumbnails 160px with 8px gaps. 375px: photo full width, thumbs in a horizontal scroller.
+   Large photo (cols 1-7, 4:3) with 'Since [year]' (ask for the year; never invent one) heading and paragraph (cols 9-12); beneath, a row of six equal archival thumbnails 160px with 8px gaps. 375px: photo full width, thumbs in a horizontal scroller.
    ```
-   Since 1961
-   [ large sepia photo ]   paragraph
+   Since [year]
+   [ large photo ]   paragraph
    [t][t][t][t][t][t]
    ```
 5. **menu-list — Round-thumbnail rows** (`menu-photo-rows`)
@@ -319,7 +320,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Cut-out on a soft blob** (
    ```
 6. **proof — Aggregate rating with category breakdown** (`proof-guest-rating-breakdown`)
    Two columns (5/7). Left: score at 72-96px display weight, a one-word verdict at 18px, review count and verification note at 14px, and a row of source scores (Tripadvisor, Google, Booking-style) as small text pairs. Right: four to six category rows, each a label, a 4px-high rule filled to the score, and the numeric score in mono. One latest review quote may sit below. At 375px stack: score block first, bars full-width beneath, source scores wrap to a second line.
-   **No reviews in the brief:** the score, count and sources are a labelled sample (`data-replace`) until the real ones are given; never a rating shown as real.
+   **No reviews in the brief:** the score, count and sources are a labelled placeholder ('Rating to come', with `data-replace`), never a number, until the real ones are given.
    ```
    | 9.4   Exceptional          | Location     ======== 9.7  |
    | 1,284 verified stays       | Cleanliness  ======== 9.5  |
@@ -350,11 +351,11 @@ Full recipe: `get_contact_catalog({ id: "whatsapp-topics" })`. Others: `private-
 ## Footer — Drawn map and today's hours (`visit-map-hours`, Visit and hours)
 Why: made for this kind of business; matches the feel (warm, friendly, crafted). The footer is a visit card: a big 'Find us' with the address beside a simple drawn map with one pin, and an hours table with today's row highlighted, a 'Book a table' button and 'Get directions'.
 - **Closing band:** A big 'Find us' (or 'Come in') heading with the address as two lines under it and the neighbourhood named.
-- **Links:** Hours table (7 rows or grouped days), one small group of 3–4 site links, social as words. **Bottom row:** Logo, copyright and a credit for the map data if a real map is used.
+- **Links:** Hours table (7 rows or grouped days), one small group of 3–4 site links, own channels. **Bottom row:** Logo, copyright and a credit for the map data if a real map is used.
 - **Colour:** Deep brand colour (espresso, forest, oxblood) with cream text; the pin and today's row in the accent.
 - **Phone (one-column):** 1) Find us + address 2) Open now badge 3) Get directions + Book buttons 4) the map, full width, 200px tall 5) hours table 6) site links 7) bottom row. Two buttons at 48px, half width each (Directions opens the maps app with the address; Book opens the booking page); the phone number is a tel: link. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
 Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "visit-map-hours" })`. Others: `edge-card-breakout`, `name-band-subject`.
-- **For this brief:** Social links only for accounts the client names (none in the brief): leave them out or ask.
+- **For this brief:** No social accounts in the brief: 'own channels' are the ones it names (WhatsApp, phone, email) or nothing; never icons for accounts that may not exist.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -409,7 +410,7 @@ Motion never-do (habits that read as AI-generated; the full list comes with that
 
 ## Imagery — 20 images (budget 8–20)
 Measured on real homepages — hotels and restaurants: hero photo/video, places, 2–3 experiences. Strong pages leave 30–50% of sections with no photo; raised to 20 because the chosen recipes need that many (pick photo-free recipes to stay leaner). More is not better: an image in every card is the AI-template look.
-The chosen recipes need 20 of these (hero 5, story 7, menu-list 8): count them in, never trim them.
+The chosen recipes are built on 20 of these (hero 5, story 7, menu-list 8): plan for all of them, or give a whole row its own fallback (drawn thumbs, the hero's "Without the asset" plan, the placeholder frame); never half a row.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
@@ -438,7 +439,7 @@ Wrap every content image as `<figure class="ph t-… f-…" data-replace="…"><
 - Every content image gets a descriptive `alt` (what's in the photo, not "image") and `data-replace="<section>: <what the real photo should show>"` so the user can find and swap it later. Credit the photographer if the source asks for it (in the footer or an HTML comment).
 - If you can't reach the web, or a photo fails to load, don't use grey boxes, picsum or emoji: render the graphic-language placeholder frame below at the same aspect ratio, with the same data-replace label.
 - Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.
-- **No photos from the client (none in the brief):** free photos can't show THIS business. In story, use honest stand-ins (the product or its material, the city, the street, captioned without claiming to be theirs) or the placeholder frame with its `data-replace` label, or fewer photos; never a stock interior, team or project passed off as theirs.
+- **No photos from the client (none in the brief):** free photos can't show THIS business. In hero, story, menu-list, use honest stand-ins (the material, the city, the street, captioned as stand-ins; items and cases labelled "Sample"; a named city, area or landmark: Wikimedia Commons, with author and licence credited) or the placeholder frame with its `data-replace` label, or the row's own fallback; never a stock interior, team, project or item passed off as theirs.
 
 ## Graphic language
 The brand's own marks, so the page has identity before (and between) the photos. Use the primary motif in its places; the accent at most twice.

@@ -2,7 +2,7 @@
 
 **Brief:** Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing"` (variant 0, engine rounds three and four, main 8c18af3)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing"` (variant 0, engine round five, main 217c3bf)
 
 ---
 
@@ -312,11 +312,11 @@ Other heroes that fit (switch with `hero: "<id>"`): **Two-tone wordmark behind t
 6. **stats — A statement of figures (Numbers said plainly)** (`statement-rows`)
    Built from the **Stats** block below.
 7. **story — Heritage block with thumbnail row** (`story-heritage-block-thumb-row`)
-   Large photo (cols 1-7, 4:3) with 'Since 19xx' heading and paragraph (cols 9-12); beneath, a row of six equal archival thumbnails 160px with 8px gaps. 375px: photo full width, thumbs in a horizontal scroller.
+   Large photo (cols 1-7, 4:3) with 'Since 2006' (the brief's year) heading and paragraph (cols 9-12); beneath, a row of six equal archival thumbnails 160px with 8px gaps. 375px: photo full width, thumbs in a horizontal scroller.
    **Must include for this niche:** area guides / market insight
    ```
-   Since 1961
-   [ large sepia photo ]   paragraph
+   Since 2006
+   [ large photo ]   paragraph
    [t][t][t][t][t][t]
    ```
 8. **team — Team grouped by role (Credentials first)** (`care-team-by-role`)
@@ -363,9 +363,9 @@ Why: made for this kind of business; matches the feel (warm, human, documentary)
 Full recipe and phone rules: `get_process_catalog({ id: "photo-columns" })`. Others: `status-tracker`, `serif-steps-photo`.
 
 ## Team — Team grouped by role (`care-team-by-role`, Credentials first)
-Why: matches the feel (warm, trustworthy, clear). Staff grouped as the visitor meets them (Dentists, Hygienists, Front desk), each group a labelled row of small faces with name and one credential line.
-- **Honest:** real names, roles, credentials; never stock or AI faces. No photos given: initials or words, not faces. **Needs:** the real qualifications and registration numbers.
-- **Phone (open-stack):** head → each group: label, then people as rows of face + name + credential.
+Why: matches the feel (warm, trustworthy, clear). Staff grouped as the visitor meets them (Sales by area, Rentals, Files and transfers), each group a labelled row of small faces with name and one credential line.
+- **Honest:** real names, roles, credentials; never stock or AI faces. No photos given: initials or words, not faces. **Needs:** the real agency registration and dealer licences, where they exist.
+- **Phone (open-stack):** head → each group: label, then people as rows of face + name + credential → a 48px 'Book a viewing' button after the last group.
 Full recipe: `get_team_catalog({ id: "care-team-by-role" })`. Others: `initials-monograms`, `founder-letter`.
 
 ## Pricing — Tiers you can see (`object-tiers`, Packages you can picture)
@@ -381,13 +381,13 @@ Why: made for this kind of business. One big 'Chat on WhatsApp' button with the 
 Full recipe: `get_contact_catalog({ id: "whatsapp-first" })`. Others: `listing-enquiry`, `private-hire-enquiry`.
 
 ## Footer — Photo that keeps going (`scene-photo-glass-bar`, Footer on a scene)
-Why: made for this kind of business; matches the feel (cinematic, warm, luxurious). The closing call to action sits on a mountain photo, the footer columns continue on a dark gradient over the same scene, the landscape shows again at the bottom, and the copyright and social icons sit in a frosted glass bar. **Its closing band is the page's last call to action, so there is no separate CTA section above it.**
+Why: made for this kind of business; matches the feel (cinematic, warm, luxurious). The closing call to action sits on a mountain photo, the footer columns continue on a dark gradient over the same scene, the landscape shows again at the bottom, and the copyright and own channels sit in a frosted glass bar. **Its closing band is the page's last call to action, so there is no separate CTA section above it.**
 - **Closing band:** A serif headline of 3 words, two lines of invitation under it, one white pill button.
-- **Links:** Brand block (logo, two-line line about who it is for) + four groups (About, Buy, Rent, Contact), 4–5 links each; headings in the display serif. **Bottom row:** Inside the glass bar: copyright left, social icons right.
+- **Links:** Brand block (logo, two-line line about who it is for) + four groups (About, Buy, Rent, Contact), 4–5 links each; headings in the display serif. **Bottom row:** Inside the glass bar: copyright left, own channels right.
 - **Colour:** Everything in white over the photo; the gradient is a darker step of the photo's own shadows, not black. **Assets:** Real photos (hot-link free ones per the Imagery plan if the user has none).
-- **Phone (scene-under):** 1) closing headline 2) invitation 3) button, full width 4) one real figure from the brief (no rating) 5) logo + description 6) link groups as accordions 7) the lower landscape, cropped 8) glass bar: copyright, then icons. Button 52px full width; accordion headers 52px; social icons 44px. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
+- **Phone (scene-under):** 1) closing headline 2) invitation 3) button, full width 4) one real figure from the brief (no rating) 5) logo + description 6) link groups as accordions 7) the lower landscape, cropped 8) glass bar: copyright, then icons. Button 52px full width; accordion headers 52px; own channels 44px. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
 Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "scene-photo-glass-bar" })`. Others: `edge-card-collage`, `visit-map-hours`.
-- **For this brief:** No reviews in the brief, so no star rating: one real figure from the brief, or nothing. Social links only for accounts the client names (none in the brief): leave them out or ask.
+- **For this brief:** No reviews in the brief, so no star rating: one real figure from the brief, or nothing. No social accounts in the brief: 'own channels' are the ones it names (WhatsApp, phone, email) or nothing; never icons for accounts that may not exist.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -429,8 +429,8 @@ Motion never-do (habits that read as AI-generated; the full list comes with that
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
 ## Imagery — 17 images (budget 8–17) + 6 index tiles (one per real item), outside the budget
-Measured on real homepages — hotels and restaurants: hero photo/video, places, 2–3 experiences; trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo; raised to 17 because the chosen recipes need that many (pick photo-free recipes to stay leaner). More is not better: an image in every card is the AI-template look.
-The chosen recipes need 16 of these (features 4, process 4, story 7, footer 1): count them in, never trim them.
+Measured on real homepages — hotels and restaurants: hero photo/video, places, 2–3 experiences; trimmed because the direction's look is quiet. Strong pages leave 30–50% of sections with no photo; raised to 17 because the chosen recipes need that many (pick photo-free recipes to stay leaner). More is not better: an image in every card is the AI-template look.
+The chosen recipes are built on 16 of these (features 4, process 4, story 7, footer 1): plan for all of them, or give a whole row its own fallback (drawn thumbs, the hero's "Without the asset" plan, the placeholder frame); never half a row.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
@@ -463,7 +463,7 @@ Wrap every content image as `<figure class="ph t-… f-…" data-replace="…"><
 - Every content image gets a descriptive `alt` (what's in the photo, not "image") and `data-replace="<section>: <what the real photo should show>"` so the user can find and swap it later. Credit the photographer if the source asks for it (in the footer or an HTML comment).
 - If you can't reach the web, or a photo fails to load, don't use grey boxes, picsum or emoji: render the graphic-language placeholder frame below at the same aspect ratio, with the same data-replace label.
 - Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.
-- **No photos from the client (none in the brief):** free photos can't show THIS business. In hero, process, story, footer, use honest stand-ins (the product or its material, the city, the street, captioned without claiming to be theirs) or the placeholder frame with its `data-replace` label, or fewer photos; never a stock interior, team or project passed off as theirs.
+- **No photos from the client (none in the brief):** free photos can't show THIS business. In hero, product-grid, features, process, story, footer, use honest stand-ins (the material, the city, the street, captioned as stand-ins; items and cases labelled "Sample"; a named city, area or landmark: Wikimedia Commons, with author and licence credited) or the placeholder frame with its `data-replace` label, or the row's own fallback; never a stock interior, team, project or item passed off as theirs.
 
 ## Graphic language
 The brand's own marks, so the page has identity before (and between) the photos. Use the primary motif in its places; the accent at most twice.
@@ -498,9 +498,9 @@ A round seal with text around the edge that carries a real fact ('Est. 2013', 'R
 .stamp circle { fill: var(--primary-100); stroke: currentColor; stroke-width: 1; }
 ```
 ```html
-<svg class="stamp" viewBox="0 0 100 100" role="img" aria-label="Roasted in Lahore since 2013">
+<svg class="stamp" viewBox="0 0 100 100" role="img" aria-label="Bahria & DHA Homes, Since 2006">
   <circle cx="50" cy="50" r="49"/><path id="stamp-arc" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" fill="none"/>
-  <text><textPath href="#stamp-arc" textLength="236" lengthAdjust="spacing">Roasted in Lahore • Since 2013 •</textPath></text>
+  <text><textPath href="#stamp-arc" textLength="236" lengthAdjust="spacing">Bahria & DHA Homes • Since 2006 •</textPath></text>
   <text x="50" y="55" text-anchor="middle" style="font-size:14px;letter-spacing:0">✦</text>
 </svg>
 ```

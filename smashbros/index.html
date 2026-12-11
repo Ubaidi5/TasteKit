@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Smash Bros · Smash burger joint in Boat Basin, Karachi, home of the Double</title>
 <meta name="description" content="Smash Bros in Boat Basin, Clifton, Karachi. The Double: two 90 g halal beef patties smashed for 40 seconds, Rs 1,450. Order on WhatsApp or book a table, open until 2am.">
-<!-- TasteKit design DNA: Neo-Brutalist Pop (variant 0, engine ceaa9d2, round two) × Restaurant · Shrikhand + Gabarito + DM Mono · #E64E3C + mustard #A58613 · story: layer-stack · contact: whatsapp-topics -->
+<!-- TasteKit design DNA: Neo-Brutalist Pop (variant 0, engine round five, main 217c3bf) × Restaurant · Shrikhand + Gabarito + DM Mono · #E64E3C + mustard #A58613 · story: layer-stack · contact: whatsapp-topics -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand:wght@400&family=Gabarito:wght@400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=640&h=640&fit=crop&crop=entropy&q=70&auto=format">
@@ -263,6 +263,7 @@ html.is-locked { overflow: hidden; }
 .band > div { padding: clamp(20px, 2.4vw, 36px) clamp(20px, 3vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 150px; }
 .band .dark { background: var(--primary-800); color: var(--neutral-50); border-inline: var(--line); align-items: center; text-align: center; gap: 14px; }
 .band .num { font: 400 clamp(2.4rem, 4vw, 3.6rem)/1 var(--font-display); letter-spacing: -.03em; color: var(--primary-800); }
+.band .num.is-ph { font-size: clamp(1.5rem, 2.2vw, 2.1rem); letter-spacing: -.01em; color: var(--neutral-700); }
 .band .num small { font: 500 15px var(--font-mono); letter-spacing: 0; margin-left: 4px; }
 .band p { margin: 0; font-weight: 500; }
 .band .dark p { font-size: 15px; color: var(--primary-100); }
@@ -273,7 +274,8 @@ html.is-locked { overflow: hidden; }
 .avatars span:nth-child(3) { background: var(--primary-300); }
 .sat { position: absolute; z-index: 4; }
 .sat-card { left: 4vw; top: clamp(200px, 22vw, 330px); width: 220px; transform: rotate(-4deg); display: flex; gap: 12px; align-items: center; text-decoration: none; padding: 10px; }
-.sat-card .ph { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--ink); flex: none; }
+.sat-card .ph-draw { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--ink); flex: none; display: grid; place-items: center; background: var(--neutral-50); }
+.sat-card .ph-draw svg { width: 44px; height: 44px; }
 .sat-card b { display: block; font: 400 20px/1.1 var(--font-display); }
 .sat-card span { font: 500 14px var(--font-mono); }
 .sat-card .arr { width: 36px; height: 36px; border: 2px solid var(--ink); border-radius: 50%; display: grid; place-items: center; margin-left: auto; flex: none; background: var(--secondary-400); }
@@ -411,10 +413,10 @@ html.is-locked { overflow: hidden; }
 .rise-media img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(calc(1.25 - .25 * var(--p))); }
 .rise-copy h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); margin-bottom: 18px; color: var(--neutral-50); }
 .thumbs-note { margin: 0; padding: 0 6vw clamp(56px, 8vh, 96px); font-size: 13px; color: var(--neutral-100); max-width: calc(62ch + 12vw); }
-.thumbs { list-style: none; margin: 0 auto; padding: 0 6vw 16px; display: grid; grid-template-columns: repeat(5, 160px); gap: 8px; justify-content: start; }
+.thumbs { list-style: none; margin: 0 auto; padding: 0 6vw 16px; display: grid; grid-template-columns: repeat(6, 160px); gap: 8px; justify-content: start; }
 .thumbs .ph { width: 160px; height: 160px; border-radius: var(--radius-image); border: 2px solid var(--ink); }
 .thumbs .cap { font-size: 13px; margin-top: 6px; line-height: 1.3; color: var(--neutral-100); }
-@media (max-width: 1180px) { .thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); } .thumbs .ph { width: 100%; height: auto; aspect-ratio: 1; } }
+@media (max-width: 1180px) { .thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .thumbs .ph { width: 100%; height: auto; aspect-ratio: 1; } }
 @media (max-width: 800px) {
   .rise { grid-template-columns: 1fr; --rise-dist: 22vh; padding: 48px 20px 28px; }
   .rise--flip .rise-copy { order: 0; }
@@ -449,8 +451,9 @@ html.is-locked { overflow: hidden; }
 .notes p { margin: 0 0 4px; }
 .mrow > button:hover .nm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .allergen { font-size: 14px; margin-top: 18px; }
-.hfi-img{position:fixed;left:0;top:0;width:min(28vw,360px);aspect-ratio:4/5;object-fit:cover;pointer-events:none;z-index:20;opacity:0;scale:.9;transition:opacity .3s,scale .4s cubic-bezier(.16,1,.3,1);border:var(--line);border-radius:var(--radius-image);box-shadow:var(--hard)}
+.hfi-img{position:fixed;left:0;top:0;width:min(28vw,360px);aspect-ratio:4/5;display:grid;place-items:center;background:var(--neutral-50);pointer-events:none;z-index:20;opacity:0;scale:.9;transition:opacity .3s,scale .4s cubic-bezier(.16,1,.3,1);border:var(--line);border-radius:var(--radius-image);box-shadow:var(--hard)}
 .hfi-img.is-on{opacity:1;scale:1}
+.hfi-img svg{width:78%;height:auto}
 @media (hover: none), (prefers-reduced-motion: reduce){.hfi-img{display:none}}
 .menu-foot { margin-top: 28px; display: flex; gap: 16px 28px; align-items: center; flex-wrap: wrap; }
 @media (max-width: 900px) { .menu-cols { grid-template-columns: 1fr; } }
@@ -468,6 +471,7 @@ html.is-locked { overflow: hidden; }
 .proof { background: var(--neutral-950); color: var(--neutral-100); }
 .proof .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
 .score { font: 400 clamp(5rem, 8vw, 7.5rem)/.9 var(--font-display); letter-spacing: -.04em; color: var(--primary-300); }
+.score.is-ph { font-size: clamp(2.6rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -.02em; color: var(--neutral-300); }
 .verdict { font: 700 22px/1.2 var(--font-body); margin: 10px 0 4px; }
 .sample-tag { display: inline-block; margin: 14px 0 10px; padding: 3px 10px; border: 2px solid var(--neutral-100); border-radius: var(--radius-pill); font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 .proof .count { color: var(--neutral-300); font-size: 14px; }
@@ -537,6 +541,8 @@ html.is-locked { overflow: hidden; }
 .vf .btn.paper { background: var(--neutral-50); }
 .vf-tel { font-size: 17px; line-height: 1.2; margin: 0; }
 .vf-tel a { display: inline-flex; align-items: center; min-height: 44px; }
+.email-ph { display: inline-block; padding-block: 6px; font: 500 15px/1.4 var(--font-mono); opacity: .82; }
+.rise-copy h2 .yr { opacity: .75; }
 .vf-map { margin: 0; }
 .vf-map svg { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border: 2.5px solid var(--neutral-50); border-radius: var(--radius-image); box-shadow: 5px 5px 0 var(--neutral-950); }
 .vf-map figcaption { font: 400 13px var(--font-mono); color: var(--neutral-300); margin-top: 10px; }
@@ -640,26 +646,25 @@ html.is-locked { overflow: hidden; }
 <section class="hero bg bg-paper-grain" id="top" aria-labelledby="hero-title" data-bar="var(--primary-100)" data-barfg="var(--neutral-900)">
   <div class="bg-art" aria-hidden="true"></div>
   <div class="hero-top">
-    <span class="plabel">(Double smash burgers, Boat Basin, Karachi)</span>
+    <span class="plabel">(Double smash burgers, Karachi · sample photos)</span>
     <h1 id="hero-title" class="cc" data-char-cascade><span class="ln">Smash</span> <span class="ln">Bros</span></h1>
   </div>
   <a class="sticker sat sat-card" href="#menu">
-    <figure class="ph" data-replace="hero card: the Double, top-down, round crop"><img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=120&h=120&fit=crop&q=70&auto=format" alt="" width="120" height="120" decoding="async"></figure>
+    <span class="ph-draw" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-double"/></svg></span>
     <span><b>The Double</b><span>Rs 1,450</span></span>
     <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
   </a>
-  <p class="sat seal" aria-label="Smashing in Clifton since 2019">Since 2019<small>Boat Basin</small></p>
+  <p class="sat seal" aria-label="Our signature: the double smash">Double<small>Smash</small></p>
   <div class="subjects">
-    <figure class="ph f-pill is-round subject l" data-replace="hero: a Smash Bros single, round cut-out"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=460&h=460&fit=crop&crop=entropy&q=70&auto=format" alt="A double cheeseburger with sauce dripping down the patties" width="460" height="460" decoding="async"></figure>
-    <figure class="ph f-pill is-round subject mid" data-replace="hero: the Double, side-on, round cut-out"><img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=640&h=640&fit=crop&crop=entropy&q=70&auto=format" alt="The Double: two smashed beef patties with melted cheese in a sesame bun" width="640" height="640" fetchpriority="high" decoding="async"></figure>
-    <figure class="ph f-pill is-round subject r" data-replace="hero: the Triple, round cut-out"><img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=460&h=460&fit=crop&crop=entropy&q=70&auto=format" alt="A tall cheeseburger with crisp patties on a dark background" width="460" height="460" decoding="async"></figure>
+    <figure class="ph f-pill is-round subject l" data-replace="hero: a Smash Bros single, round cut-out"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=460&h=460&fit=crop&crop=entropy&q=70&auto=format" alt="Sample photo: a double cheeseburger with sauce dripping down the patties" width="460" height="460" decoding="async"></figure>
+    <figure class="ph f-pill is-round subject mid" data-replace="hero: the Double, side-on, round cut-out"><img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=640&h=640&fit=crop&crop=entropy&q=70&auto=format" alt="Sample photo: two smashed beef patties with melted cheese in a sesame bun" width="640" height="640" fetchpriority="high" decoding="async"></figure>
+    <figure class="ph f-pill is-round subject r" data-replace="hero: the Triple, round cut-out"><img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=460&h=460&fit=crop&crop=entropy&q=70&auto=format" alt="Sample photo: a tall cheeseburger with crisp patties on a dark background" width="460" height="460" decoding="async"></figure>
   </div>
   <div class="band">
     <div class="left">
-      <div class="avatars" aria-hidden="true"><span>SA</span><span>MK</span><span>ZR</span></div>
-      <!-- [REPLACE] rating and review count -->
-      <span class="num tnum" data-replace="hero band: the real Google rating">4.7<small>/ 5</small></span>
-      <p data-replace="hero band: rating source and review count">Sample rating · real reviews go here</p>
+      <!-- [REPLACE] rating and review count: the brief gives none, so no number until the real ones are linked -->
+      <span class="num is-ph" data-replace="hero band: the real Google rating">Rating to come</span>
+      <p data-replace="hero band: rating source and review count">Google rating and review count go here</p>
     </div>
     <div class="dark">
       <p>Two 90 g halal beef patties, smashed for 40 seconds, cheddar, pickles, Bros sauce.</p>
@@ -667,9 +672,9 @@ html.is-locked { overflow: hidden; }
       <svg class="arrow-mark" viewBox="0 0 70 50" aria-hidden="true"><path pathLength="1" d="M66 6C50 2 30 6 20 22c-4 7-6 14-6 22M14 44l-8-10M14 44l10-7"/></svg></span>
     </div>
     <div class="right">
-      <!-- [REPLACE] the year's real count of doubles -->
-      <span class="num tnum" data-replace="hero band: the real number of doubles sold last year">38,412</span>
-      <p>doubles smashed in 2025</p>
+      <!-- one real fact from the brief instead of an invented count -->
+      <span class="num">Karachi</span>
+      <p>smashed here, eaten in or sent out on WhatsApp</p>
     </div>
   </div>
 </section>
@@ -722,10 +727,10 @@ html.is-locked { overflow: hidden; }
   <div class="rise rise--flip">
     <div class="rise-copy">
       <span class="plabel">(Our story)</span>
-      <!-- [REPLACE] founding story is a placeholder -->
-      <h2 id="her-title">Since 2019</h2>
-      <p class="sub">Hamza and Danish Siddiqui started with one flat-top, a cooler of beef and a folding table at the Boat Basin food street in March 2019, selling 60 doubles a night to anyone still awake after midnight.</p>
-      <p>The table became a shop in 2021. The flat-top is still the same one.</p>
+      <!-- [REPLACE] founding year (the brief gives none) and the founding story are placeholders -->
+      <h2 id="her-title">Since <span class="yr" data-replace="story: the year Smash Bros opened">[year]</span></h2>
+      <p class="sub">Hamza and Danish Siddiqui started with one flat-top, a cooler of beef and a folding table at the Boat Basin food street, smashing doubles for anyone still awake after midnight.</p>
+      <p>The table became a shop. The flat-top is still the same one.</p>
     </div>
     <div class="rise-stage">
       <span class="rise-block rise-block--a" aria-hidden="true"></span>
@@ -734,11 +739,12 @@ html.is-locked { overflow: hidden; }
     </div>
   </div>
   <ul class="thumbs" aria-label="Stand-in photos of burgers and fries">
-    <li><figure class="ph" data-replace="story thumb 1: the first table at Boat Basin, 2019"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=320&h=320&fit=crop&q=70&auto=format" alt="Fries in a wire basket on a wooden table" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">Fries in a wire basket</p></li>
-    <li><figure class="ph" data-replace="story thumb 2: the first shop, 2021"><img src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=320&h=320&fit=crop&q=70&auto=format" alt="A cheeseburger with lettuce and tomato on a dark background" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A cheeseburger with lettuce and tomato</p></li>
-    <li><figure class="ph" data-replace="story thumb 3: the Triple's first night, 2022"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=320&h=320&fit=crop&q=70&auto=format" alt="A triple-patty cheeseburger stacked high" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A triple stack</p></li>
-    <li><figure class="ph" data-replace="story thumb 4: the steel fry cone, 2023"><img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=320&h=320&fit=crop&q=70&auto=format" alt="A burger beside a steel cone of fries" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A burger and a fry cone</p></li>
+    <li><figure class="ph" data-replace="story thumb 1: the first table at Boat Basin"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=320&h=320&fit=crop&q=70&auto=format" alt="Fries in a wire basket on a wooden table" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">Fries in a wire basket</p></li>
+    <li><figure class="ph" data-replace="story thumb 2: the first shop"><img src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=320&h=320&fit=crop&q=70&auto=format" alt="A cheeseburger with lettuce and tomato on a dark background" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A cheeseburger with lettuce and tomato</p></li>
+    <li><figure class="ph" data-replace="story thumb 3: the Triple's first night"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=320&h=320&fit=crop&q=70&auto=format" alt="A triple-patty cheeseburger stacked high" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A triple stack</p></li>
+    <li><figure class="ph" data-replace="story thumb 4: the steel fry cone"><img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=320&h=320&fit=crop&q=70&auto=format" alt="A burger beside a steel cone of fries" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A burger and a fry cone</p></li>
     <li><figure class="ph" data-replace="story thumb 5: the 1am queue"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=320&h=320&fit=crop&q=70&auto=format" alt="A burger and fries on a wooden board, lit against black" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A late-night combo</p></li>
+    <li><figure class="ph" data-replace="story thumb 6: the flat-top at full heat"><img src="https://images.unsplash.com/photo-1603064752734-4c48eff53d05?w=320&h=320&fit=crop&q=70&auto=format" alt="A single cheeseburger with melted cheese in a soft bun" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A single cheeseburger</p></li>
   </ul>
   <p class="thumbs-note">Stand-in photos of burgers and fries, not our kitchen or our food. Our own photos from Boat Basin replace them.</p>
 </section>
@@ -762,12 +768,12 @@ html.is-locked { overflow: hidden; }
       <div class="mgroup" id="m-smash">
         <h3>Smashes</h3>
         <ul>
-          <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n1" data-img="https://images.unsplash.com/photo-1603064752734-4c48eff53d05?w=720&h=900&fit=crop&q=70&auto=format"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-single"/></svg></span><span class="nm">Single Smash</span><span class="ds">One 90 g patty, cheddar, pickles</span><span class="pr">990<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n1" hidden><p>Contains gluten, dairy, egg and mustard. Add a second patty for Rs 460.</p></div></li>
-          <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n2" data-img="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=720&h=900&fit=crop&q=70&auto=format"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-double"/></svg></span><span class="nm">The Double <span class="chip sig">Signature</span></span><span class="ds">Two 90 g patties, two cheddar, pickles, grilled onions</span><span class="pr">1,450<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n2" hidden><p>Our first burger and still half of what we sell. Contains gluten, dairy, egg and mustard.</p></div></li>
-          <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n3" data-img="https://images.unsplash.com/photo-1596662951482-0c4ba74a6df6?w=720&h=900&fit=crop&q=70&auto=format"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-triple"/></svg></span><span class="nm">The Triple</span><span class="ds">Three patties, three cheddar, pickles, onions</span><span class="pr">1,890<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n3" hidden><p>270 g of beef. Contains gluten, dairy, egg and mustard.</p></div></li>
-          <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n4" data-img="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=720&h=900&fit=crop&q=70&auto=format"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-egg"/></svg></span><span class="nm">Bun Kebab Smash</span><span class="ds">Double, fried egg, green chutney, onion rings</span><span class="pr">1,590<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n4" hidden><p>Our nod to the Burns Road bun kebab. Contains gluten, dairy and egg.</p></div></li>
+          <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n1"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-single"/></svg></span><span class="nm">Single Smash</span><span class="ds">One 90 g patty, cheddar, pickles</span><span class="pr">990<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n1" hidden><p>Contains gluten, dairy, egg and mustard. Add a second patty for Rs 460.</p></div></li>
+          <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n2"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-double"/></svg></span><span class="nm">The Double <span class="chip sig">Signature</span></span><span class="ds">Two 90 g patties, two cheddar, pickles, grilled onions</span><span class="pr">1,450<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n2" hidden><p>Our first burger and still half of what we sell. Contains gluten, dairy, egg and mustard.</p></div></li>
+          <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n3"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-triple"/></svg></span><span class="nm">The Triple</span><span class="ds">Three patties, three cheddar, pickles, onions</span><span class="pr">1,890<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n3" hidden><p>270 g of beef. Contains gluten, dairy, egg and mustard.</p></div></li>
+          <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n4"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-egg"/></svg></span><span class="nm">Bun Kebab Smash</span><span class="ds">Double, fried egg, green chutney, onion rings</span><span class="pr">1,590<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n4" hidden><p>Our nod to the Burns Road bun kebab. Contains gluten, dairy and egg.</p></div></li>
           <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n5"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-double"/></svg></span><span class="nm">Spicy Karachi <span class="chip hot">Spicy</span></span><span class="ds">Double, green chilli, jalapeño achar, chilli mayo</span><span class="pr">1,550<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n5" hidden><p>Hot. Ask for it mild and we hold the chilli mayo. Contains gluten, dairy, egg and mustard.</p></div></li>
-          <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n6" data-img="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=720&h=900&fit=crop&q=70&auto=format"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-chicken"/></svg></span><span class="nm">Chicken Smash</span><span class="ds">Smashed thigh, garlic mayo, slaw</span><span class="pr">1,190<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n6" hidden><p>Contains gluten, dairy and egg.</p></div></li>
+          <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n6"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-chicken"/></svg></span><span class="nm">Chicken Smash</span><span class="ds">Smashed thigh, garlic mayo, slaw</span><span class="pr">1,190<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n6" hidden><p>Contains gluten, dairy and egg.</p></div></li>
           <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n7"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-veg"/></svg></span><span class="nm">Aloo Tikki Smash <span class="chip v">Veg</span></span><span class="ds">Potato tikki smashed crisp, cheddar, imli mayo</span><span class="pr">850<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n7" hidden><p>Cooked on its own corner of the flat-top. Contains gluten, dairy and egg.</p></div></li>
         </ul>
       </div>
@@ -775,7 +781,7 @@ html.is-locked { overflow: hidden; }
         <div class="mgroup" id="m-sides">
           <h3>Sides</h3>
           <ul>
-            <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n8" data-img="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=720&h=900&fit=crop&q=70&auto=format"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-fries"/></svg></span><span class="nm">Fries <span class="chip v">Veg</span></span><span class="ds">Cut every afternoon, fried twice</span><span class="pr">450<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n8" hidden><p>Masala fries Rs 520. Cheese-sauce fries Rs 750.</p></div></li>
+            <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n8"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-fries"/></svg></span><span class="nm">Fries <span class="chip v">Veg</span></span><span class="ds">Cut every afternoon, fried twice</span><span class="pr">450<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n8" hidden><p>Masala fries Rs 520. Cheese-sauce fries Rs 750.</p></div></li>
             <li class="mrow"><button type="button" aria-expanded="false" aria-controls="n9"><span class="th" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-rings"/></svg></span><span class="nm">Onion rings <span class="chip v">Veg</span></span><span class="ds">Beer-free batter, Bros sauce to dip</span><span class="pr">550<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="notes" id="n9" hidden><p>Contains gluten and egg.</p></div></li>
           </ul>
         </div>
@@ -795,29 +801,30 @@ html.is-locked { overflow: hidden; }
       <a class="ulink" href="#book" data-wt-pick="1">Or reserve a table</a>
     </div>
   </div>
-  <img class="hfi-img" alt="" aria-hidden="true">
 </section>
+<!-- hover-follow preview: outside the menu section, whose content-visibility would contain a fixed element -->
+<div class="hfi-img" aria-hidden="true"><svg viewBox="0 0 56 56"><use href="#ic-double"/></svg></div>
 
 <!-- ===== Proof: rating breakdown ===== -->
 <section class="proof section on-dark after-story" id="reviews" aria-labelledby="proof-title" data-bar="var(--neutral-950)" data-barfg="var(--neutral-50)">
   <!-- [REPLACE] every figure in this section is a placeholder until real review data is connected -->
   <div class="wrap">
     <div>
-      <span class="plabel">(Reviews · sample)</span>
+      <span class="plabel">(Reviews · to come)</span>
       <h2 id="proof-title" class="vh">Reviews</h2>
       <p class="sample-tag">Sample</p>
-      <p class="score tnum" data-replace="reviews: the real overall score">4.7</p>
-      <p class="verdict">Sample figures, shown for layout</p>
-      <p class="count" data-replace="reviews: the real review count and where it comes from">No reviews connected yet. Every number in this section is a sample until Smash Bros links its real Google and Foodpanda reviews.</p>
-      <div class="sources" data-replace="reviews: each source with its real score"><span>Google · sample</span><span>Foodpanda · sample</span><span>Tripadvisor · sample</span></div>
+      <p class="score is-ph" data-replace="reviews: the real overall score">Rating to come</p>
+      <p class="verdict">No reviews connected yet</p>
+      <p class="count" data-replace="reviews: the real review count and where it comes from">The score, the review count and the category scores fill in once Smash Bros links its real Google and Foodpanda reviews. Until then nothing here is a number.</p>
+      <div class="sources" data-replace="reviews: each source with its real score"><span>Google · to come</span><span>Foodpanda · to come</span></div>
     </div>
     <div>
-      <ul class="bars" data-replace="reviews: real category scores" aria-label="Sample scores by category">
-        <li><span class="lbl">Taste</span><span class="rule"><i style="--v:98%"></i></span><span class="val">4.9</span></li>
-        <li><span class="lbl">Vibe</span><span class="rule"><i style="--v:94%"></i></span><span class="val">4.7</span></li>
-        <li><span class="lbl">Service</span><span class="rule"><i style="--v:92%"></i></span><span class="val">4.6</span></li>
-        <li><span class="lbl">Value</span><span class="rule"><i style="--v:90%"></i></span><span class="val">4.5</span></li>
-        <li><span class="lbl">Speed</span><span class="rule"><i style="--v:86%"></i></span><span class="val">4.3</span></li>
+      <ul class="bars" data-replace="reviews: real category scores" aria-label="Scores by category, to come">
+        <li><span class="lbl">Taste</span><span class="rule"></span><span class="val">–</span></li>
+        <li><span class="lbl">Vibe</span><span class="rule"></span><span class="val">–</span></li>
+        <li><span class="lbl">Service</span><span class="rule"></span><span class="val">–</span></li>
+        <li><span class="lbl">Value</span><span class="rule"></span><span class="val">–</span></li>
+        <li><span class="lbl">Speed</span><span class="rule"></span><span class="val">–</span></li>
       </ul>
       <blockquote class="latest" data-replace="reviews: one real recent review, with name, source and date">“Crispy lace edges, soft potato bun, and they were still smashing at 1:30 on a Sunday. The Spicy Karachi made my eyes water in the best way.”<footer>Sample quote · a real recent review goes here</footer></blockquote>
     </div>
@@ -868,7 +875,7 @@ html.is-locked { overflow: hidden; }
         <a class="btn" href="https://maps.google.com/?q=Boat+Basin+Clifton+Karachi" rel="noopener">Get directions</a>
         <a class="btn paper" href="#book" data-wt-pick="1">Reserve a table</a>
       </div>
-      <p class="vf-tel"><a href="tel:+922100000000" class="mono">021 0000 0000</a><br><a href="mailto:hello@smashbros.pk">hello@smashbros.pk</a></p>
+      <p class="vf-tel"><a href="tel:+922100000000" class="mono">021 0000 0000</a><br><span class="email-ph" data-replace="email: the real address (the brief gives none)">[REPLACE] hello@your-domain</span></p>
     </div>
     <figure class="vf-map" data-replace="footer: redraw the map from the real street layout around the shop">
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn map: Smash Bros at Shop 7 on the Boat Basin food street, Block 5, Clifton, Karachi, beside the parking lot.">
@@ -904,14 +911,14 @@ html.is-locked { overflow: hidden; }
       <ul><li><a href="#menu">Menu</a></li><li><a href="#double">The Double</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#book">WhatsApp us</a></li></ul>
     </nav>
     <div>
-      <h3>Order</h3>
-      <ul><li><a href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20I%27d%20like%20to%20order%20for%20delivery.%20My%20area%3A%20">On WhatsApp</a></li><li><a href="#book" data-wt-pick="1">Reserve a table</a></li></ul>
+      <h3>Reach us</h3>
+      <ul><li><a href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20I%27d%20like%20to%20order%20for%20delivery.%20My%20area%3A%20">WhatsApp</a></li><li><a href="tel:+922100000000">Call 021 0000 0000</a></li><li><a href="#book" data-wt-pick="1">Reserve a table</a></li></ul>
     </div>
     <p class="vf-pay">Walk-ins welcome until the kitchen closes, 30 minutes before close. Cash, card and Raast QR. Delivery Rs 150 in Clifton and DHA on <a href="https://wa.me/920000000000">WhatsApp</a>.</p>
   </div>
   <div class="wrap vf-bot">
     <span class="vf-logo">Smash Bros</span>
-    <span>© 2026 Smash Bros, Karachi. Phone, WhatsApp, reviews and address are placeholders.</span>
+    <span>© 2026 Smash Bros, Karachi. Phone, WhatsApp, the email line, reviews and address are placeholders.</span>
     <span class="made">Made with TasteKit · <a href="../playground/index.html?q=Smash%20Bros%2C%20smash%20burger%20joint%20in%20Karachi%2C%20signature%20double%20smash%2C%20order%20on%20WhatsApp%20or%20book%20a%20table%2C%20playful%2C%20scroll%20animation">try this brief in the playground</a> · <a href="tastekit-spec.md">read the spec it was built from</a> · Photos: Unsplash</span>
   </div>
 </footer>
@@ -1051,8 +1058,10 @@ if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: 
     img.style.transform = `translate3d(${cx + 24}px,${cy - img.offsetHeight / 2}px,0)`;
     raf = (Math.abs(x - cx) + Math.abs(y - cy) > 0.1) ? requestAnimationFrame(loop) : 0;
   };
-  document.querySelectorAll('.mrow [data-img]').forEach((a) => {
-    a.addEventListener('pointerenter', (e) => { if (!a.dataset.pre) { new Image().src = a.dataset.img; a.dataset.pre = 1; } img.src = a.dataset.img; if (!img.classList.contains('is-on')) { cx = x = e.clientX; cy = y = e.clientY; } img.classList.add('is-on'); });
+  const use = img.querySelector('use');
+  document.querySelectorAll('.mrow > button').forEach((a) => {
+    const art = a.querySelector('.th use').getAttribute('href');
+    a.addEventListener('pointerenter', (e) => { use.setAttribute('href', art); if (!img.classList.contains('is-on')) { cx = x = e.clientX; cy = y = e.clientY; } img.classList.add('is-on'); });
     a.addEventListener('pointerleave', () => img.classList.remove('is-on'));
     a.addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
   });

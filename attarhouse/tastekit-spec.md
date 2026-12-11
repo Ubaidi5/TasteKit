@@ -2,7 +2,7 @@
 
 **Brief:** "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"` (variant 0, engine rounds three and four, main 8c18af3)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"` (variant 0, engine round five, main 217c3bf)
 
 Engine answer, verbatim:
 
@@ -295,6 +295,7 @@ line               |photo|
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
 Other heroes that fit (switch with `hero: "<id>"`): **Products rising from the counter** (`peek-product-row`, Peek over the band) · **Photo with an overlapping product shelf** (`photo-product-shelf`, Photo with a shoppable shelf). Browse all 29 in the Hero Lab or with `get_hero_catalog`.
+- **Proof numbers:** the brief gives no figures: any count the hero prints is a labelled placeholder ('Count to come', with `data-replace`), never a number, or one real fact from the brief instead.
 
 ## Page composition (e-commerce / product page, Beauty, skincare, fragrance, haircare)
 - Grid: **12-col, text cols 3-10** — 12 cols, 24px gutters, 6vw margins; copy in cols 3-8, images bleed to col 12 or col 1.
@@ -313,16 +314,16 @@ Other heroes that fit (switch with `hero: "<id>"`): **Products rising from the c
 5. **pricing — Price list like a menu (A price list)** (`service-menu`)
    Built from the **Pricing** block below.
 6. **story — Heritage block with thumbnail row** (`story-heritage-block-thumb-row`)
-   Large photo (cols 1-7, 4:3) with 'Since 19xx' heading and paragraph (cols 9-12); beneath, a row of six equal archival thumbnails 160px with 8px gaps. 375px: photo full width, thumbs in a horizontal scroller.
+   Large photo (cols 1-7, 4:3) with 'Since [year]' (ask for the year; never invent one) heading and paragraph (cols 9-12); beneath, a row of six equal archival thumbnails 160px with 8px gaps. 375px: photo full width, thumbs in a horizontal scroller.
    ```
-   Since 1961
-   [ large sepia photo ]   paragraph
+   Since [year]
+   [ large photo ]   paragraph
    [t][t][t][t][t][t]
    ```
 7. **features — Photo mosaic (Bento of real things)** (`bento-photo-mosaic`)
    Built from the **Features** block below.
    **Must include for this niche:** ingredients/benefits
-8. **testimonials — Rating summary (Scores you can check)** (`rating-summary`)
+8. **testimonials — Card deck (One at a time, you choose)** (`card-deck`)
    Built from the **Testimonials** block below.
    **Must include for this niche:** reviews
 9. **faq — Accordion beside a photo of the place (One list that opens)** (`photo-beside`)
@@ -359,12 +360,12 @@ Why: made for this kind of business; matches the feel (warm, natural, calm). A h
 - **Phone (stack):** 1) headline 2) note 3) the wide photo tile (it carries the closing line) 4) photo tiles two to a row 5) text tiles as a list of links. All: nothing pins or depends on hover; the head and first feature on the first screen; 6+ items swipe (84% cards, scroll-snap, a count) or show 4 + 'Show all'; 48px tab/accordion rows with the visual under the open one; crop UI to the proof, 12px+ inside; numbers fit 320px; photos get a phone crop; bento spans reset to full width.
 Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "bento-photo-mosaic" })`. Others: `photo-numbered-list`, `tabbed-photo-panel`.
 
-## Testimonials — Rating summary (`rating-summary`, Scores you can check)
-Why: made for this kind of business; you have a review score with a source to cite; buyers read reviews of the product before they buy. The score in large type with its source and count, a bar for each star level, filters by topic, and a list of reviews that each carry a title, the product or size bought, a verified mark, the date and the customer's own photos.
-- **Each testimonial:** A review row: stars and the title in bold ('Fits true to size'), name, city, 'Verified buyer', what they bought (colour, size), the date; 2–4 lines; thumbnails of their photos (64px); 'Helpful (12)'. **Holds** 4–8, medium quotes. **Needs:** a review score with its source and count; real quotes with names.
-- **Sample content:** no quotes: write 4 believable samples; no review score: the score, count and source are a labelled placeholder ('Rating to come'), never a number. Each one carries a visible "Sample" label and `data-replace`; never present a sample as a real customer.
-- **Phone (wall-cut):** 1) the score, source and count 2) distribution bars 3) topic chips as a swipe row 4) 4 reviews 5) 'Show more reviews' button. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "rating-summary" })`. Others: `before-after-readouts`, `card-deck`.
+## Testimonials — Card deck (`card-deck`, One at a time, you choose)
+Why: made for this kind of business; matches the feel (playful, warm, crafted). Testimonials stacked like a deck of cards in the middle of the section: the top card readable, two behind it offset and turned a few degrees; arrows or a drag send the top card to the back.
+- **Each testimonial:** A card 520px wide: a quotation mark, 4–5 lines at 18px, a rule, a 40px portrait or initials, name and role. **Holds** 4–8, medium quotes. **Needs:** real quotes with names.
+- **Sample content:** no quotes: write 4 believable samples. Each one carries a visible "Sample" label and `data-replace`; never present a sample as a real customer.
+- **Phone (swipe-row):** 1) head 2) the cards as a swipe row (the deck flattens) 3) counter + arrows. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "card-deck" })`. Others: `before-after-readouts`, `rating-summary`.
 
 ## Pricing — Price list like a menu (`service-menu`, A price list)
 Why: made for this kind of business; matches the feel (elegant, calm, honest); there are many priced services. Treatments or services listed like a printed menu: centred serif group heads between rules, each item's name, how long it takes, and its price at the right edge.
@@ -379,13 +380,13 @@ Why: made for this kind of business; matches the feel (warm, elegant, calm). A t
 Full recipe: `get_faq_catalog({ id: "photo-beside" })`. Others: `chat-bubbles`, `topic-cards`.
 
 ## Footer — Quote band, then the facts (`visit-quote-band`, Visit and hours)
-Why: made for this kind of business; matches the feel (calm, natural, quiet). A wide nature photo band carries one short quote; the dark footer under it puts the phone and email in large type opposite the logo, then four columns: about, opening hours, address and social links.
+Why: made for this kind of business; matches the feel (calm, natural, quiet). A wide nature photo band carries one short quote; the dark footer under it puts the phone and email in large type opposite the logo, then four columns: about, opening hours, address and own channels.
 - **Closing band:** One quote of under 30 words that says what the practice is about, centred in white at 24px, the author under it.
-- **Links:** About (two lines), Open hours (one line per day group), Address (three lines, linked to a map), Follow us (three social links as words). **Bottom row:** Copyright left, Privacy and Terms right.
+- **Links:** About (two lines), Open hours (one line per day group), Address (three lines, linked to a map), Reach us (own channels). **Bottom row:** Copyright left, Privacy and Terms right.
 - **Colour:** Near-black with a green or warm tint taken from the photo; white text; muted grey for hours and address. **Assets:** Real photos (hot-link free ones per the Imagery plan if the user has none).
-- **Phone (one-column):** 1) photo band with the quote (taller, 320px) 2) logo + description 3) phone and email, large, left-aligned 4) Open hours 5) Address 6) About 7) Follow us 8) bottom row. Phone and email as tel:/mailto: links at 20px with 48px tap height; the address opens a map. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
+- **Phone (one-column):** 1) photo band with the quote (taller, 320px) 2) logo + description 3) phone and email, large, left-aligned 4) Open hours 5) Address 6) About 7) Reach us 8) bottom row. Phone and email as tel:/mailto: links at 20px with 48px tap height; the address opens a map. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
 Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "visit-quote-band" })`. Others: `scene-drawn-horizon`, `edge-card-breakout`.
-- **For this brief:** Social links only for accounts the client names (none in the brief): leave them out or ask.
+- **For this brief:** No email in the brief: wherever this footer shows the email, set `[REPLACE] hello@your-domain` (plain text with `data-replace`, not a mailto: link until the client gives the real address); never invent one. No social accounts in the brief: 'own channels' are the ones it names (WhatsApp, phone, email) or nothing; never icons for accounts that may not exist.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -439,7 +440,7 @@ Motion never-do (habits that read as AI-generated; the full list comes with that
 
 ## Imagery — 14 images (budget 6–14) + 4 index tiles (one per real item), outside the budget
 Measured on real homepages — shops: hero, 3–6 category tiles, one product grid, one story image; trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo; raised to 14 because the chosen recipes need that many (pick photo-free recipes to stay leaner). More is not better: an image in every card is the AI-template look.
-The chosen recipes need 14 of these (hero 1, story 7, features 4, faq 1, footer 1): count them in, never trim them.
+The chosen recipes are built on 14 of these (hero 1, story 7, features 4, faq 1, footer 1): plan for all of them, or give a whole row its own fallback (drawn thumbs, the hero's "Without the asset" plan, the placeholder frame); never half a row.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
@@ -472,7 +473,7 @@ Wrap every content image as `<figure class="ph t-… f-…" data-replace="…"><
 - Every content image gets a descriptive `alt` (what's in the photo, not "image") and `data-replace="<section>: <what the real photo should show>"` so the user can find and swap it later. Credit the photographer if the source asks for it (in the footer or an HTML comment).
 - If you can't reach the web, or a photo fails to load, don't use grey boxes, picsum or emoji: render the graphic-language placeholder frame below at the same aspect ratio, with the same data-replace label.
 - Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.
-- **No photos from the client (none in the brief):** free photos can't show THIS business. In story, footer, use honest stand-ins (the product or its material, the city, the street, captioned without claiming to be theirs) or the placeholder frame with its `data-replace` label, or fewer photos; never a stock interior, team or project passed off as theirs.
+- **No photos from the client (none in the brief):** free photos can't show THIS business. In hero, product-grid, story, features, faq, footer, use honest stand-ins (the material, the city, the street, captioned as stand-ins; items and cases labelled "Sample"; a named city, area or landmark: Wikimedia Commons, with author and licence credited) or the placeholder frame with its `data-replace` label, or the row's own fallback; never a stock interior, team, project or item passed off as theirs.
 
 ## Graphic language
 The brand's own marks, so the page has identity before (and between) the photos. Use the primary motif in its places; the accent at most twice.
@@ -488,9 +489,9 @@ A round seal with text around the edge that carries a real fact ('Est. 2013', 'R
 .stamp circle { fill: var(--primary-100); stroke: currentColor; stroke-width: 1; }
 ```
 ```html
-<svg class="stamp" viewBox="0 0 100 100" role="img" aria-label="Roasted in Lahore since 2013">
+<svg class="stamp" viewBox="0 0 100 100" role="img" aria-label="Attar House, [REPLACE] one real fact">
   <circle cx="50" cy="50" r="49"/><path id="stamp-arc" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" fill="none"/>
-  <text><textPath href="#stamp-arc" textLength="236" lengthAdjust="spacing">Roasted in Lahore • Since 2013 •</textPath></text>
+  <text><textPath href="#stamp-arc" textLength="236" lengthAdjust="spacing">Attar House • [REPLACE] one real fact •</textPath></text>
   <text x="50" y="55" text-anchor="middle" style="font-size:14px;letter-spacing:0">✦</text>
 </svg>
 ```

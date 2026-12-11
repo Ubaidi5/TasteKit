@@ -2,7 +2,7 @@
 
 **Brief:** "Parhai Foundation, a nonprofit running 38 girls' schools in rural Sindh since 2011, 6,400 students enrolled, donate monthly or give zakat"
 
-**Command (variant 0, engine rounds three and four, main 8c18af3):**
+**Command (variant 0, engine round five, main 217c3bf):**
 
 ```
 node tastekit-mcp/dist/cli.js decide "Parhai Foundation, a nonprofit running 38 girls' schools in rural Sindh since 2011, 6,400 students enrolled, donate monthly or give zakat"
@@ -252,7 +252,7 @@ Accent share of the page: **5-10%** (measured on Homvix, Techio, Dwellis, Hairfl
 - Black/white section inversion as the main rhythm device.
 - The accent colour appears in max 3 places on the whole page.
 - Big numbered statements instead of feature cards.
-- **Accent budget (3 places) beats the recipes:** recipes below that each ask for the accent (a nav button, units, rings, arrows, underlines) share these 3. Spend them on the main action first, then the one or two things the page is about; everything else uses ink or a primary shade.
+- **Accent budget (3 places) beats the recipes:** recipes below that each ask for the accent (a nav button, units, rings, arrows, underlines) share these 3. Spend them on the main action first, then the one or two things the page is about; everything else (the full recipes too) uses ink or a primary step far from the accent (100–200 or 800–900), never a near step that reads as the accent.
 
 ## Nav — Logo left, links right, one button (`ruled-classic`, One bar, done right)
 Why: made for this kind of business. The classic bar with the slop taken out: the wordmark left, four or five links and one solid button right, a hairline under it, the current page underlined, and the button still there on phones next to the word Menu.
@@ -303,21 +303,18 @@ Other heroes that fit (switch with `hero: "<id>"`): **Faces over the proof band*
 
 ## Page composition (landing page, Nonprofit / charity / NGO / foundation / cause)
 - Grid: **7/5 asymmetry** — Two blocks always 7+5 cols, swapped each section; never 6/6.
-- Rhythm: **Sticky stack** — Sections stick and overlap like cards. Stick only sections that fit one screen and hold nothing focusable: here **stats**, **story**, **proof**, **cta**; every other section scrolls normally (forms, grids, lists and accordions never stick, or their bottoms hide). Desktop (≥1024px) only, none under reduced motion.
+- Rhythm: **Sticky stack** — Sections stick and overlap like cards. Stick only sections that fit one screen and hold nothing focusable: here **story**, **proof**; every other section scrolls normally (forms, grids, lists and accordions never stick, or their bottoms hide). Desktop (≥1024px) only, none under reduced motion.
 
 1. **nav — Logo left, links right, one button (One bar, done right)** (`ruled-classic`)
    Built from the **Nav** block (above the hero).
 2. **hero — Claim with a ruled number row (Claim with a proof shelf)** (`claim-big-numbers-rule`)
    Full recipe in the **Hero** block below.
-3. **testimonials — Case story panel (Results first)** (`case-story-panel`)
+3. **testimonials — Before and after readouts (Results first)** (`before-after-readouts`)
    Built from the **Testimonials** block below.
 4. **pricing — What each amount does (Passes, tickets and amounts)** (`donation-amounts`)
    Built from the **Pricing** block below.
    **Must include for this niche:** donate button always visible (header); preset donation amounts with monthly toggle
-5. **stats — Numbers inside a paragraph (Numbers said plainly)** (`sentence-figures`)
-   Built from the **Stats** block below.
-   **Must include for this niche:** impact numbers (with unit and year)
-6. **story — Quote broken into stacked short lines** (`story-stacked-quote-lines`)
+5. **story — Quote broken into stacked short lines** (`story-stacked-quote-lines`)
    Founder quote broken into 5-7 short lines at 6vw, left aligned in cols 2-9, attribution 14px mono; no card, no avatar. 375px: 9vw, full width.
    **Must include for this niche:** mission statement in one sentence; stories with named people
    ```
@@ -325,7 +322,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Faces over the proof band*
    another short line
    and another"  - Name
    ```
-7. **proof — Count + partner logo grid** (`proof-partner-count-logo-grid`)
+6. **proof — Count + partner logo grid** (`proof-partner-count-logo-grid`)
    Large numeral (96px) with label, then a 6-col grid of monochrome logos 48px high; below it a plain text list of the same names for accessibility. 375px: 3 columns.
    **Must include for this niche:** transparency: rating badges, charity registration number, financials link
    ```
@@ -333,28 +330,24 @@ Other heroes that fit (switch with `hero: "<id>"`): **Faces over the proof band*
    [logo][logo][logo][logo][logo]
    + text list duplicate
    ```
-8. **features — Colour blocks (Bento of real things)** (`bento-colour-blocks`)
+7. **features — Colour blocks (Bento of real things)** (`bento-colour-blocks`)
    Built from the **Features** block below.
    **Must include for this niche:** ways to get involved (volunteer, fundraise, partner)
-9. **team — Team grouped by role (Credentials first)** (`care-team-by-role`)
+8. **team — Team grouped by role (Credentials first)** (`care-team-by-role`)
    Built from the **Team** block below.
-10. **cta — Same single button repeated** (`cta-repeated-single-button`)
+9. **cta — Same single button repeated** (`cta-repeated-single-button`)
    One high-contrast button repeated at 3-4 points in the page, same label every time, never a secondary. 375px: full width.
    **Must include for this niche:** newsletter signup
    ```
    [ Donate ] after each section
    ```
-11. **footer — The email is the headline (One quiet line)** (`quiet-email-headline`)
+10. **footer — The email is the headline (One quiet line)** (`quiet-email-headline`)
    Built from the **Footer** block below.
+
+Left out: **stats** (the hero's number row (`claim-big-numbers-rule`) already shows the brief's figures; a stats section would say them twice. Add it back with figures the hero doesn't show).
 
 Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one). Leave out sections the brand has no real content for.
 **Anti-template:** Do NOT default to a grid of 3 or 6 identical icon+title+text feature cards. Show features as product moments.
-
-## Stats — Numbers inside a paragraph (`sentence-figures`, Numbers said plainly)
-Why: made for this kind of business. A large editorial paragraph (40–56px) that tells the story with its numbers in it, each number marked only by a footnote figure, and the footnotes set as a small ruled list beneath.
-- **Each figure:** A number inside the sentence in the same face and colour, tabular, followed by a superscript footnote figure; the footnote gives source and date. **Honest:** The footnotes are the point: every number gets one, with source and date. Unit and period on every figure; no '10K+' habit. **Needs:** the real figures, each with unit, period and source; none to give, drop the section.
-- **Phone (stack):** 1) label 2) the paragraph at 26–28px 3) the footnotes as one column. Numbers must not be styled differently from the words around them (no bold, no colour); the footnote marks do the work.
-Full recipe: `get_stats_catalog({ id: "sentence-figures" })`. Others: `head-beside-grid`, `ticking-total`.
 
 ## Features — Colour blocks (`bento-colour-blocks`, Bento of real things)
 Why: made for this kind of business; matches the feel (playful, friendly, warm). Five or six tiles in different soft colours, each with a bold title, one line and a drawing or cut-out that breaks the tile's edge, set inside one rounded panel.
@@ -362,17 +355,17 @@ Why: made for this kind of business; matches the feel (playful, friendly, warm).
 - **Phone (stack):** 1) head 2) the tiles in their reading order, tall ones first. All: nothing pins or depends on hover; the head and first feature on the first screen; 6+ items swipe (84% cards, scroll-snap, a count) or show 4 + 'Show all'; 48px tab/accordion rows with the visual under the open one; crop UI to the proof, 12px+ inside; numbers fit 320px; photos get a phone crop; bento spans reset to full width.
 Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "bento-colour-blocks" })`. Others: `service-index-rows`, `big-numeral-tiles`.
 
-## Testimonials — Case story panel (`case-story-panel`, Results first)
-Why: made for this kind of business; matches the feel (confident, precise, trustworthy); your customers can point to a measured result. One wide panel tells a single customer's story: their photo on one side, and on the other the logo, the result as the headline, three facts, a quote and a link to the full story; logos above it switch to the next customer.
-- **Each testimonial:** Logo (24px tall), the result written as a headline at 32–40px ('Daftar cut month-end from 9 days to 2'), three facts in a row (industry, team size, time with us), a 2–3 line quote with the name, then 'Read the story →'. **Holds** 1–4, medium quotes. **Needs:** measured results the customer approved; photos of the customer where it happened; the customers' logos, with permission; real quotes with names.
-- **Sample content:** no quotes: write 3 believable samples; no case studies: each result and fact is a labelled sample and the 'Read the story' link waits for a written story. Each one carries a visible "Sample" label and `data-replace`; never present a sample as a real customer.
-- **Phone (one-at-a-time):** 1) head 2) the logo tabs as a swipe row 3) the photo, 16:10 4) the headline result 5) the 3 facts, stacked 6) the quote and name 7) the link. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "case-story-panel" })`. Others: `photo-strip-quote`, `framed-letter`.
+## Testimonials — Before and after readouts (`before-after-readouts`, Results first)
+Why: made for this kind of business; your customers can point to a measured result. Each story shows the person's own numbers before and after as readouts (blood pressure, deadlift, skin hydration, a test score) drawn like the instrument that measured them, beside their photo and a few lines in their words.
+- **Each testimonial:** Portrait (3:4) with first name and age or city; 2–3 readouts (gauge, bar or plain numbers) with before → after and the weeks between; a 3-line quote in their words. **Holds** 2–3, medium quotes. **Needs:** measured results the customer approved; real portraits (or initials, never stock faces); real quotes with names.
+- **Sample content:** no quotes: write 3 believable samples; no case studies: each result and fact is a labelled sample. Each one carries a visible "Sample" label and `data-replace`; never present a sample as a real customer.
+- **Phone (stack):** 1) head 2) for each story: portrait (1:1) with name 3) the readouts in a 2-up grid 4) the quote. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "before-after-readouts" })`. Others: `photo-strip-quote`, `framed-letter`.
 
 ## Team — Team grouped by role (`care-team-by-role`, Credentials first)
-Why: made for this kind of business; the credentials are the reason to trust them. Staff grouped as the visitor meets them (Dentists, Hygienists, Front desk), each group a labelled row of small faces with name and one credential line.
-- **Honest:** real names, roles, credentials; never stock or AI faces. No photos given: initials or words, not faces. **Needs:** the real qualifications and registration numbers.
-- **Phone (open-stack):** head → each group: label, then people as rows of face + name + credential.
+Why: made for this kind of business; the credentials are the reason to trust them. Staff grouped as the visitor meets them (Teachers, Field staff, Donor care), each group a labelled row of small faces with name and one credential line.
+- **Honest:** real names, roles, credentials; never stock or AI faces. No photos given: initials or words, not faces. **Needs:** the real roles and qualifications.
+- **Phone (open-stack):** head → each group: label, then people as rows of face + name + credential → a 48px 'Donate' button after the last group.
 Full recipe: `get_team_catalog({ id: "care-team-by-role" })`. Others: `values-and-team`, `initials-monograms`.
 
 ## Pricing — What each amount does (`donation-amounts`, Passes, tickets and amounts)
@@ -382,13 +375,13 @@ Why: made for this kind of business; it's a cause, so each amount should say wha
 Full recipe and phone rules: `get_pricing_catalog({ id: "donation-amounts" })`. Others: `one-price`, `split-two`.
 
 ## Footer — The email is the headline (`quiet-email-headline`, One quiet line)
-Why: matches the feel (minimal, confident, editorial). The footer is one huge line: the contact email in the display face at the largest size on the page, with an underline that draws in on hover, and a small row of social links and the copyright under it.
-- **Closing band:** The email address itself, preceded by a 3-word label.
-- **Links:** No link groups: 3–4 social links as words in the small row. **Bottom row:** Location, copyright and a credit in one mono row.
+Why: matches the feel (minimal, confident, editorial). The footer is one huge line: the main action in the display face at the largest size on the page, with an underline that draws in on hover, and a small row of own channels and the copyright under it.
+- **Closing band:** The main action ('Donate') in the email's place and size, preceded by a 3-word label.
+- **Links:** No link groups: own channels in the small row. **Bottom row:** Location, copyright and a credit in one mono row.
 - **Colour:** Text colour on the page colour; the underline in the accent.
-- **Phone (one-column):** 1) label 2) the email, broken at the @ onto two lines 3) availability 4) socials as 44px rows 5) copyright row. The whole email is one mailto: link; on phones it breaks after the @ (a <wbr> or two spans) so it never overflows. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
+- **Phone (one-column):** 1) label 2) the action, one link 3) availability 4) own channels as 44px rows 5) copyright row. The action line is one link that wraps between words, never overflowing. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
 Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "quiet-email-headline" })`. Others: `name-cropped-baseline`, `statement-glow-panel`.
-- **For this brief:** No email in the brief, and this footer's headline IS the email: set a placeholder at the same size (`[REPLACE] hello@your-domain`, with `data-replace`) until the client gives the real address, never a made-up address that looks real; the phone's full-width button is 'Donate'. Social links only for accounts the client names (none in the brief): leave them out or ask.
+- **For this brief:** No email in the brief, so the headline is the main action, not a placeholder: 'Donate' at the email's size, one link (the phone's full-width button is 'Donate' too); the email waits in the small row as `[REPLACE] hello@your-domain` (plain text with `data-replace`, not a mailto: link until the client gives the real address). No social accounts in the brief: 'own channels' are the ones it names (WhatsApp, phone, email) or nothing; never icons for accounts that may not exist.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -400,7 +393,7 @@ Read the full recipe before building (layers, type, extras, wireframe, phone pla
 - Images keep their aspect ratio and crop with object-fit; full-bleed bands stay full-bleed, framed images keep their radius.
 
 ## Components
-- Buttons are solid black rectangles that invert on hover.
+- Buttons are solid black rectangles that invert on hover; the main action's button is the one in the accent (Accent budget).
 - Hover on rows inverts the whole row.
 
 ## Motion — subtle
@@ -428,13 +421,13 @@ Motion never-do (habits that read as AI-generated; the full list comes with that
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
 ## Imagery — 1 image (budget 4–9)
-Measured on real homepages — care: real, named people; outcomes, steps and the CTA stay image-free; trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
+Measured on real homepages — care: real, named people; outcomes, steps and the CTA stay image-free; trimmed because the direction's look is quiet. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
 | pricing | 1 | Dignified portraits of named people at eye level, looking at camera, in their own context (not pity framing) | `nonprofit dignified portraits named people` | 4:3, one per package, same light |
 
-No photos in: hero, testimonials, stats, story, proof, features, team, cta. Carry those with type, colour and the graphic language below.
+No photos in: hero, testimonials, story, proof, features, team, cta. Carry those with type, colour and the graphic language below.
 
 ### Treatment — Black & white, colour on hover · Frame — Hard rectangle
 Photos are grayscale at rest and regain colour on hover/focus. Lets type and the single accent lead; suits portraits, architecture, studios. Square corners, edge to edge where possible. Editorial, architectural, swiss.
@@ -457,7 +450,7 @@ Wrap every content image as `<figure class="ph t-… f-…" data-replace="…"><
 - Every content image gets a descriptive `alt` (what's in the photo, not "image") and `data-replace="<section>: <what the real photo should show>"` so the user can find and swap it later. Credit the photographer if the source asks for it (in the footer or an HTML comment).
 - If you can't reach the web, or a photo fails to load, don't use grey boxes, picsum or emoji: render the graphic-language placeholder frame below at the same aspect ratio, with the same data-replace label.
 - Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.
-- **No photos from the client (none in the brief):** free photos can't show THIS business. In pricing, use honest stand-ins (the product or its material, the city, the street, captioned without claiming to be theirs) or the placeholder frame with its `data-replace` label, or fewer photos; never a stock interior, team or project passed off as theirs.
+- **No photos from the client (none in the brief):** free photos can't show THIS business. In pricing, use honest stand-ins (the material, the city, the street, captioned as stand-ins; items and cases labelled "Sample"; a named city, area or landmark: Wikimedia Commons, with author and licence credited) or the placeholder frame with its `data-replace` label, or the row's own fallback; never a stock interior, team, project or item passed off as theirs.
 
 ## Graphic language
 The brand's own marks, so the page has identity before (and between) the photos. Use the primary motif in its places; the accent at most twice.

@@ -320,6 +320,8 @@ body.bg-tonal-wash::before { content: ""; position: fixed; inset: 0; z-index: -1
 .status.offer { background: var(--primary-950); color: var(--neutral-50); }
 .status.sold { background: color-mix(in oklch, var(--neutral-50) 70%, transparent); color: var(--neutral-700); }
 .status.rent { background: var(--neutral-200); }
+.smp-tag { position: absolute; left: 12px; bottom: 12px; z-index: 2; font-size: 12px; line-height: 1.2; padding: 5px 10px; border-radius: var(--radius-pill); background: color-mix(in oklch, var(--primary-950) 62%, transparent); color: var(--neutral-50); }
+.plot-plan .smp-tag { background: var(--neutral-50); color: var(--neutral-700); border: 1px dashed var(--neutral-400); }
 .save { position: absolute; right: 10px; top: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; background: color-mix(in oklch, var(--neutral-50) 88%, transparent); cursor: pointer; transition: transform .15s var(--ease-ui), background-color .3s var(--ease-ui); }
 .save:active { transform: scale(.94); }
 .save svg { width: 20px; height: 20px; fill: transparent; stroke: var(--primary-950); stroke-width: 1.6; transition: fill .2s var(--ease-ui); }
@@ -856,6 +858,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
       <li class="card" data-purpose="sale" data-type="house" data-phase="6" data-price="97500000" data-date="2026-12-08">
         <figure class="ph t-warm" data-replace="listing DHA6-D-0412: front of the actual house, daylight, from the street">
           <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=600&q=65&auto=format&fit=crop" width="800" height="600" loading="lazy" alt="Two-storey house with a timber-clad upper wall, white render and a front lawn with stepping stones">
+          <span class="smp-tag">Sample · stand-in photo</span>
         </figure>
         <span class="status">For sale</span>
         <button class="save" type="button" aria-pressed="false" aria-label="Save Phase 6 corner house"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
@@ -874,6 +877,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
       <li class="card" data-purpose="sale" data-type="house" data-phase="8" data-price="52000000" data-date="2026-12-05">
         <figure class="ph t-warm" data-replace="listing DHA8-AA-0377: front of the actual house">
           <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&q=65&auto=format&fit=crop" width="800" height="600" loading="lazy" alt="New house with a timber front, black cladding and a gravel drive, a child walking a dog outside">
+          <span class="smp-tag">Sample · stand-in photo</span>
         </figure>
         <span class="status">For sale</span>
         <button class="save" type="button" aria-pressed="false" aria-label="Save Phase 8 house"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
@@ -892,6 +896,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
       <li class="card" data-purpose="rent" data-type="house" data-phase="4" data-price="340000" data-date="2026-12-03">
         <figure class="ph t-warm" data-replace="listing DHA4-CC-0129: front of the actual house">
           <img src="https://images.unsplash.com/photo-1600563438938-a9a27216b4f5?w=800&h=600&q=65&auto=format&fit=crop" width="800" height="600" loading="lazy" alt="Modern house with a gabled white upper storey and a front wall of upright concrete posts">
+          <span class="smp-tag">Sample · stand-in photo</span>
         </figure>
         <span class="status rent">For rent</span>
         <button class="save" type="button" aria-pressed="false" aria-label="Save Phase 4 house for rent"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
@@ -919,6 +924,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
             <path class="dim" d="M180 40v150"/><text x="186" y="120">90 ft</text>
             <text class="big" x="20" y="275">1 kanal · corner</text>
           </svg>
+          <span class="smp-tag">Sample · drawn plan</span>
         </figure>
         <span class="status">For sale</span>
         <button class="save" type="button" aria-pressed="false" aria-label="Save Phase 7 corner plot"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
@@ -937,6 +943,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
       <li class="card" data-purpose="sale" data-type="house" data-phase="5" data-price="89000000" data-date="2026-11-22">
         <figure class="ph t-warm" data-replace="listing DHA5-L-0254: front of the actual house">
           <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&h=600&q=65&auto=format&fit=crop" width="800" height="600" loading="lazy" alt="White rendered house with a flat roof, a paved path through a lawn and a pine tree beside it">
+          <span class="smp-tag">Sample · stand-in photo</span>
         </figure>
         <span class="status offer">Under offer</span>
         <button class="save" type="button" aria-pressed="false" aria-label="Save Phase 5 house, under offer"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
@@ -962,6 +969,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
             <path class="dim" d="M140 56h52M140 52v8M192 52v8"/><text x="148" y="46">35 ft</text>
             <text class="big" x="24" y="270">10 marla · sold</text>
           </svg>
+          <span class="smp-tag">Sample · drawn plan</span>
         </figure>
         <span class="status sold">Sold</span>
         <button class="save" type="button" aria-pressed="false" aria-label="Save Phase 9 Prism plot, sold"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
@@ -1142,15 +1150,15 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
           <img src="jasmine-block-bahria-town-lahore.jpg" width="960" height="960" loading="lazy" alt="A residential street in Jasmine Block, Bahria Town Lahore, at dusk: two-storey houses with gabled roofs, a wooden gate and a balcony in the foreground">
         </figure>
         <p class="story-cap">Jasmine Block, Bahria Town Lahore, one of the areas we cover (not our office). Photo: <a href="https://commons.wikimedia.org/wiki/File:Jasmine_Block,_Bahria_Town,_Lahore.jpg" target="_blank" rel="noopener">AlidPedian, CC BY 4.0</a>, via Wikimedia Commons.</p>
-        <svg class="stamp" viewBox="0 0 100 100" role="img" aria-label="Bahria and DHA Homes, DHA Lahore, since 2006">
+        <svg class="stamp" viewBox="0 0 100 100" role="img" aria-label="Bahria &amp; DHA Homes, Since 2006">
           <circle cx="50" cy="50" r="49"/><path id="stamp-arc" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" fill="none"/>
-          <text><textPath href="#stamp-arc" textLength="236" lengthAdjust="spacing">DHA Lahore • Family-run • Since 2006 •</textPath></text>
+          <text><textPath href="#stamp-arc" textLength="236" lengthAdjust="spacing">Bahria &amp; DHA Homes • Since 2006 •</textPath></text>
           <text x="50" y="57" text-anchor="middle" style="font: 400 18px var(--font-display); letter-spacing:0; text-transform:none">06</text>
         </svg>
       </div>
       <div class="story-text">
-        <span class="chip"><span class="no">05</span> Area guides · since 2006</span>
-        <h2 id="areas-h">Twenty years of DHA, one phase at a time.</h2>
+        <span class="chip"><span class="no">05</span> Our story · area guides</span>
+        <h2 id="areas-h">Since 2006, we have walked DHA one phase at a time.</h2>
         <p>Mushtaq Ahmed opened a one-room office in Phase 3 in 2006 with a landline, a Suzuki and a map of every block pinned to the wall, and the family has walked those streets with buyers ever since.</p>
         <p>We know which lanes flood in August, which blocks are still waiting on possession, and <span class="scribble">which corner plots are worth the premium.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8c40-6 90-7 130-3 22 2 44 1 66-3"/></svg></span></p>
       </div>
@@ -1181,7 +1189,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
       </div>
       <p class="who">Rabia answers your first message, an agent who knows your phase shows you round, and Kashif takes the file through the DHA transfer office. Nine people, one family office in Phase 6.</p>
     </div>
-    <!-- [REPLACE] names, roles and DHA card numbers: the agency's real staff, as DHA writes them. No faces until real portraits exist, all shot the same way: initials only. -->
+    <!-- [REPLACE] names, roles and licence numbers: the agency's real staff, with the agency registration and dealer licences where they exist (DHA dealer registration, Punjab licence). No faces until real portraits exist, all shot the same way: initials only. -->
     <div class="tm-groups" data-tm>
       <div class="tm-group" style="--g:0">
         <h3 id="tg-1">Front desk<small>Your first message</small></h3>
@@ -1190,32 +1198,32 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
         </ul>
       </div>
       <div class="tm-group" style="--g:1">
-        <h3 id="tg-2">Houses to buy or sell<small>Shows you round</small></h3>
+        <h3 id="tg-2">Sales by area<small>Houses and plots, shown by the agent who knows the phase</small></h3>
         <ul aria-labelledby="tg-2">
-          <li class="tm-p"><span class="tm-face" aria-hidden="true">BM</span><span><span class="nm">Bilal Mushtaq</span><span class="rl">Phase 6 and 8 · DHA card 0000</span></span></li>
-          <li class="tm-p"><span class="tm-face" aria-hidden="true">IA</span><span><span class="nm">Imran Akhtar</span><span class="rl">Phase 4 and 5 · DHA card 0000</span></span></li>
-          <li class="tm-p"><span class="tm-face" aria-hidden="true">WH</span><span><span class="nm">Waqas Hussain</span><span class="rl">Phase 8 and 9 Prism · DHA card 0000</span></span></li>
-          <li class="tm-p"><span class="tm-face" aria-hidden="true">ZA</span><span><span class="nm">Zeeshan Ali</span><span class="rl">Bahria Town Lahore · card 0000</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">BM</span><span><span class="nm">Bilal Mushtaq</span><span class="rl">Phase 6 and 8 · Dealer licence 0000</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">IA</span><span><span class="nm">Imran Akhtar</span><span class="rl">Phase 4 and 5 · Dealer licence 0000</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">WH</span><span><span class="nm">Waqas Hussain</span><span class="rl">Phase 8 and 9 Prism · Dealer licence 0000</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">ZA</span><span><span class="nm">Zeeshan Ali</span><span class="rl">Bahria Town Lahore · Dealer licence 0000</span></span></li>
         </ul>
       </div>
       <div class="tm-group" style="--g:2">
-        <h3 id="tg-3">Houses to rent<small>Tenants and owners abroad</small></h3>
+        <h3 id="tg-3">Rentals<small>Tenants and owners abroad</small></h3>
         <ul aria-labelledby="tg-3">
-          <li class="tm-p"><span class="tm-face" aria-hidden="true">SM</span><span><span class="nm">Sana Mushtaq</span><span class="rl">Owners abroad, rent collection · DHA card 0000</span></span></li>
-          <li class="tm-p"><span class="tm-face" aria-hidden="true">AK</span><span><span class="nm">Ayesha Kamal</span><span class="rl">Tenants, agreements, police verification · DHA card 0000</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">SM</span><span><span class="nm">Sana Mushtaq</span><span class="rl">Owners abroad, rent collection · Dealer licence 0000</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">AK</span><span><span class="nm">Ayesha Kamal</span><span class="rl">Tenants, agreements, police verification · Dealer licence 0000</span></span></li>
         </ul>
       </div>
       <div class="tm-group" style="--g:3">
-        <h3 id="tg-4">Plots, files and transfer<small>Before any money moves</small></h3>
+        <h3 id="tg-4">Files and transfers<small>Before any money moves</small></h3>
         <ul aria-labelledby="tg-4">
           <li class="tm-p"><span class="tm-face" aria-hidden="true">MA</span><span><span class="nm">Mushtaq Ahmed</span><span class="rl">Founder, 2006 · plots and old allotment files</span></span></li>
-          <li class="tm-p"><span class="tm-face" aria-hidden="true">KM</span><span><span class="nm">Kashif Mehmood</span><span class="rl">NDC and transfer at the DHA office · DHA card 0000</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">KM</span><span><span class="nm">Kashif Mehmood</span><span class="rl">NDC and transfer at the DHA office · Dealer licence 0000</span></span></li>
         </ul>
       </div>
     </div>
     <div class="tm-end">
       <a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20viewing%20in%20DHA%20Lahore." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Book a viewing</a>
-      <p class="tm-foot">Names and card numbers are samples for this demo. One number reaches everyone: say who you'd like and Rabia passes it on. Portraits replace the initials once the family has them taken, all in one light.</p>
+      <p class="tm-foot">Names and licence numbers are samples for this demo. One number reaches everyone: say who you'd like and Rabia passes it on. Portraits replace the initials once the family has them taken, all in one light.</p>
     </div>
   </div>
 </section>

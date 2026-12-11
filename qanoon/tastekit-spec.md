@@ -2,7 +2,7 @@
 
 **Brief:** Qanoon & Co, a law firm in Islamabad for family, property and corporate law, four partners, free first consultation, book a call
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Qanoon & Co, a law firm in Islamabad for family, property and corporate law, four partners, free first consultation, book a call"` (variant 0, engine rounds three and four, main 8c18af3)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Qanoon & Co, a law firm in Islamabad for family, property and corporate law, four partners, free first consultation, book a call"` (variant 0, engine round five, main 217c3bf)
 
 ---
 
@@ -376,7 +376,7 @@ Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catal
 
 ## Team — Partner profiles in ruled rows (`partner-profiles`, Credentials first)
 Why: made for this kind of business; matches the feel (serious, trustworthy, structured). Each partner in a wide ruled row: a sober portrait, name, title, bar enrolment with year, practice areas, education, and direct email and phone; the firm's seniority reads top to bottom.
-- **Honest:** real names, roles, credentials; never stock or AI faces. No photos given: initials or words, not faces. **Needs:** the real qualifications and registration numbers; each person's speciality.
+- **Honest:** real names, roles, credentials; never stock or AI faces. No photos given: initials or words, not faces. **Needs:** the real bar enrolments and qualifications; each person's speciality.
 - **Phone (sheet-list):** head → partners as rows: face, name, title, enrolment → tap for the full profile sheet with areas and contacts.
 Full recipe: `get_team_catalog({ id: "partner-profiles" })`. Others: `credits-roster`, `hover-name-list`.
 
@@ -394,13 +394,13 @@ Why: the visitor books a time. The service with its length and price, a day from
 Full recipe: `get_contact_catalog({ id: "slot-picker" })`. Others: `split-form-details`, `viewing-slots`.
 
 ## Footer — The email is the headline (`quiet-email-headline`, One quiet line)
-Why: matches the feel (minimal, confident, editorial). The footer is one huge line: the contact email in the display face at the largest size on the page, with an underline that draws in on hover, and a small row of social links and the copyright under it.
-- **Closing band:** The email address itself, preceded by a 3-word label.
-- **Links:** No link groups: 3–4 social links as words in the small row. **Bottom row:** Location, copyright and a credit in one mono row.
+Why: matches the feel (minimal, confident, editorial). The footer is one huge line: the main action in the display face at the largest size on the page, with an underline that draws in on hover, and a small row of own channels and the copyright under it.
+- **Closing band:** The main action ('Book a call') in the email's place and size, preceded by a 3-word label.
+- **Links:** No link groups: own channels in the small row. **Bottom row:** Location, copyright and a credit in one mono row.
 - **Colour:** Text colour on the page colour; the underline in the accent.
-- **Phone (one-column):** 1) label 2) the email, broken at the @ onto two lines 3) availability 4) socials as 44px rows 5) copyright row. The whole email is one mailto: link; on phones it breaks after the @ (a <wbr> or two spans) so it never overflows. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
+- **Phone (one-column):** 1) label 2) the action, one link 3) availability 4) own channels as 44px rows 5) copyright row. The action line is one link that wraps between words, never overflowing. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
 Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "quiet-email-headline" })`. Others: `visit-quote-band`, `name-cropped-baseline`.
-- **For this brief:** No email in the brief, and this footer's headline IS the email: set a placeholder at the same size (`[REPLACE] hello@your-domain`, with `data-replace`) until the client gives the real address, never a made-up address that looks real; the phone's full-width button is 'Book a call'. Social links only for accounts the client names (none in the brief): leave them out or ask.
+- **For this brief:** No email in the brief, so the headline is the main action, not a placeholder: 'Book a call' at the email's size, one link (the phone's full-width button is 'Book a call' too); the email waits in the small row as `[REPLACE] hello@your-domain` (plain text with `data-replace`, not a mailto: link until the client gives the real address). No social accounts in the brief: 'own channels' are the ones it names (WhatsApp, phone, email) or nothing; never icons for accounts that may not exist.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -442,8 +442,8 @@ Motion never-do (habits that read as AI-generated; the full list comes with that
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
 ## Imagery — 7 images (budget 1–7)
-Measured on real homepages — software: mostly product UI, at most 3 real photos (usually one customer story); trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo; raised to 7 because the chosen recipes need that many (pick photo-free recipes to stay leaner). More is not better: an image in every card is the AI-template look.
-The chosen recipes need 7 of these (case-study 3, story 4): count them in, never trim them.
+Measured on real homepages — law and advisory firms: mostly type, at most 3 real photos (the people, the office, the city); trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo; raised to 7 because the chosen recipes need that many (pick photo-free recipes to stay leaner). More is not better: an image in every card is the AI-template look.
+The chosen recipes are built on 7 of these (case-study 3, story 4): plan for all of them, or give a whole row its own fallback (drawn thumbs, the hero's "Without the asset" plan, the placeholder frame); never half a row.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
@@ -473,7 +473,7 @@ Wrap every content image as `<figure class="ph t-… f-…" data-replace="…"><
 - Every content image gets a descriptive `alt` (what's in the photo, not "image") and `data-replace="<section>: <what the real photo should show>"` so the user can find and swap it later. Credit the photographer if the source asks for it (in the footer or an HTML comment).
 - If you can't reach the web, or a photo fails to load, don't use grey boxes, picsum or emoji: render the graphic-language placeholder frame below at the same aspect ratio, with the same data-replace label.
 - Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.
-- **No photos from the client (none in the brief):** free photos can't show THIS business. In story, use honest stand-ins (the product or its material, the city, the street, captioned without claiming to be theirs) or the placeholder frame with its `data-replace` label, or fewer photos; never a stock interior, team or project passed off as theirs.
+- **No photos from the client (none in the brief):** free photos can't show THIS business. In case-study, story, use honest stand-ins (the material, the city, the street, captioned as stand-ins; items and cases labelled "Sample"; a named city, area or landmark: Wikimedia Commons, with author and licence credited) or the placeholder frame with its `data-replace` label, or the row's own fallback; never a stock interior, team, project or item passed off as theirs.
 
 ## Graphic language
 The brand's own marks, so the page has identity before (and between) the photos. Use the primary motif in its places; the accent at most twice.

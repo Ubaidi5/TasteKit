@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Attar House · Hand-blended attar and perfume oils from Lahore's walled city</title>
 <meta name="description" content="Attar House blends alcohol-free attar and perfume oils by hand beside Wazir Khan Chowk, Lahore. Order online or on WhatsApp, 3, 6 and 12 ml, delivered across Pakistan in 2 to 4 days.">
-<!-- TasteKit design DNA: Warm Organic (variant 0, engine ceaa9d2, round two) × Beauty, skincare, fragrance · Gambarino + Amulya · burnt-amber ramp #A65D25 · motion expressive · story: pour-fill · signature: layered-rise on the heritage block · nav centred-split · reviews rating-summary -->
+<!-- TasteKit design DNA: Warm Organic (variant 0, engine round five, main 217c3bf) × Beauty, skincare, fragrance · Gambarino + Amulya · burnt-amber ramp #A65D25 · motion expressive · story: pour-fill · signature: layered-rise on the heritage block · nav centred-split · reviews card-deck -->
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=amulya@300,400,500&display=swap" rel="stylesheet">
@@ -238,7 +238,7 @@ html.is-locked { overflow: hidden; }
 .arch { position: relative; aspect-ratio: 5 / 6; border-radius: 999px 999px var(--radius-image) var(--radius-image); overflow: hidden; background: var(--neutral-800); box-shadow: var(--shadow-soft); }
 .arch .ph { position: absolute; inset: 0; border-radius: inherit; }
 .arch-col .blob { left: -22%; bottom: -8%; width: 74%; }
-.arch-cap { margin-top: 16px; display: flex; justify-content: space-between; gap: 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.arch-cap { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
 .motion-ok .arch { animation: archin 1.1s cubic-bezier(.19,1,.22,1) both; }
 @keyframes archin { from { transform: scale(.96); clip-path: inset(8% 0 0 0 round 999px 999px var(--radius-image) var(--radius-image)); } to { transform: none; clip-path: inset(0 0 0 0 round 999px 999px var(--radius-image) var(--radius-image)); } }
 @media (max-width: 1023px) and (min-width: 768px) {
@@ -501,47 +501,50 @@ html.is-locked { overflow: hidden; }
   .pt.wide .pt-cap { right: 68px; }
 }
 
-/* ---------- Testimonials: rating-summary ---------- */
-.revs .grid { align-items: start; }
-.rv-sum { grid-column: 1 / span 4; position: sticky; top: calc(var(--bar-h) + 32px); }
-.rv-list { grid-column: 6 / span 7; }
-.rv-sum h2 { font-size: clamp(2rem, 3vw, 2.75rem); }
-.rv-sum h2 .rv-c { color: var(--muted); }
-.rv-flag { display: inline-flex; gap: 8px; align-items: baseline; margin: 16px 0 24px; padding: 10px 14px; border-radius: var(--radius-input); background: var(--primary-100); color: var(--primary-900); font-size: 14px; line-height: 1.4; }
-.rv-flag b { font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; flex: none; }
-.rv-score { display: flex; align-items: baseline; gap: 6px; margin: 0; }
-.rv-score .n { font: 400 clamp(2.25rem, 3.4vw, 3rem)/1.05 var(--font-display); color: var(--muted); }
-.rv-score .of { font-size: 18px; color: var(--muted); }
-.stars { display: block; width: 104px; height: 18px; color: var(--primary-600); }
-.stars--empty { color: color-mix(in oklch, var(--text) 16%, transparent); margin-top: 12px; }
-.rv-src { margin: 10px 0 20px; font-size: 14px; color: var(--muted); }
-.rv-bars { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; }
-.rv-bars li { display: grid; grid-template-columns: 14px 1fr 40px; gap: 10px; align-items: center; font-size: 13.5px; }
-.rv-bars .tr { height: 8px; border-radius: var(--radius-pill); background: color-mix(in oklch, var(--text) 10%, transparent); overflow: hidden; }
-.rv-bars .pc { text-align: right; color: var(--muted); }
-.rv-chips { display: flex; flex-wrap: wrap; gap: 4px 8px; }
-.rv-chips button { min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; }
-.rv-chips button span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid color-mix(in oklch, var(--text) 22%, transparent); font-size: 14.5px; }
-.rv-chips button[aria-pressed="true"] span { background: var(--text); color: var(--neutral-50); border-color: var(--text); }
-.rv { padding: 22px 0 14px; border-top: 1px solid color-mix(in oklch, var(--text) 14%, transparent); }
-.rv:last-of-type { border-bottom: 1px solid color-mix(in oklch, var(--text) 14%, transparent); }
-.rv-sample { display: inline-block; margin: 0 0 10px; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid color-mix(in oklch, var(--primary-700) 45%, transparent); background: none; color: var(--primary-900); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
-.rv .stars { width: 84px; height: 15px; margin-bottom: 10px; }
-.rv h3 { font: 500 17px/1.35 var(--font-body); margin-bottom: 6px; }
-.rv-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
-.rv-meta .vf { color: var(--secondary-700); font-weight: 500; }
-.rv blockquote { margin: 0; font-size: 16.5px; line-height: 1.55; max-width: 60ch; }
-.rv-help { margin-top: 2px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
-.rv-help[aria-pressed="true"] { color: var(--secondary-700); }
-.rv[hidden] { display: none; }
-@media (max-width: 1023px) and (min-width: 768px) { .rv-sum { grid-column: 1 / span 5; } .rv-list { grid-column: 6 / span 7; } }
+/* ---------- Testimonials: card-deck ---------- */
+.deck-wrap .grid { align-items: center; }
+.deck-head { grid-column: 1 / span 5; }
+.deck-head p { max-width: 38ch; margin-top: 16px; }
+.deck-ctl { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+.deck-ctl button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid color-mix(in oklch, var(--text) 25%, transparent); background: transparent; cursor: pointer; display: grid; place-items: center; transition: background-color .2s var(--ui-ease); }
+.deck-ctl button:hover { background: color-mix(in oklch, var(--text) 6%, transparent); }
+.deck-ctl svg { width: 18px; height: 18px; }
+.deck-count { font: 500 14px/1 var(--font-mono); min-width: 64px; font-variant-numeric: tabular-nums; }
+.deck { grid-column: 7 / span 6; position: relative; height: 400px; }
+.card { position: absolute; inset: 0 auto auto 50%; width: min(520px, 100%); translate: -50% 0; min-height: 360px; border-radius: var(--radius-card); padding: 32px 36px 26px; transition: transform .4s cubic-bezier(.4,0,.2,1), opacity .4s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; }
+.card:nth-child(3n+1) { background: var(--primary-100); }
+.card:nth-child(3n+2) { background: var(--neutral-200); }
+.card:nth-child(3n+3) { background: var(--primary-200); }
+.card-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.card .q { font: 400 56px/.6 var(--font-display); color: var(--primary-700); height: 28px; padding-top: 14px; }
+.card .smp { display: inline-block; padding: 3px 10px; border-radius: var(--radius-pill); border: 1px solid color-mix(in oklch, var(--primary-800) 50%, transparent); color: var(--primary-900); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.card blockquote { margin: 18px 0 0; font-size: 18.5px; line-height: 1.5; font-weight: 300; flex: 1; }
+.card footer { display: flex; align-items: center; gap: 12px; border-top: 1px solid color-mix(in oklch, var(--text) 16%, transparent); padding-top: 16px; margin-top: 20px; font-size: 14.5px; line-height: 1.4; }
+.card .ini { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-700); color: var(--primary-50); display: grid; place-items: center; font-weight: 500; font-size: 14px; flex: none; }
+.card footer b { display: block; font-weight: 500; }
+.card footer .muted { display: block; }
+.card[data-pos="0"] { z-index: 3; transform: none; }
+.card[data-pos="1"] { z-index: 2; transform: translate(12px, 12px) rotate(3deg); }
+.card[data-pos="2"] { z-index: 1; transform: translate(-12px, 14px) rotate(-4deg); }
+.card[data-pos="3"] { z-index: 0; transform: translate(0, 16px) rotate(-1deg); opacity: 0; }
+.card.is-out { transform: translateX(120%) rotate(12deg) !important; z-index: 4 !important; }
+@media (min-width: 768px) { .card:not([data-pos="0"]):not(.is-out) > * { visibility: hidden; } }
+@media (max-width: 1023px) and (min-width: 768px) { .deck-head { grid-column: 1 / span 5; } .deck { grid-column: 6 / span 7; } .card { width: min(440px, 100%); } }
 @media (max-width: 767px) {
-  .rv-sum, .rv-list { grid-column: 1 / -1; position: static; }
-  .rv-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding-inline: 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .rv-chips button { flex: none; scroll-snap-align: start; }
-  .rv blockquote { font-size: 16px; }
+  .deck-head, .deck { grid-column: 1 / -1; }
+  .deck { height: auto; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -20px; padding: 4px 20px 12px; scroll-padding-inline: 20px; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .deck::-webkit-scrollbar { display: none; }
+  .card { position: relative; inset: auto; translate: none; transform: none !important; opacity: 1 !important; flex: 0 0 84%; scroll-snap-align: start; min-height: 0; padding: 24px 22px 20px; }
+  .card blockquote { font-size: 17px; }
+  .deck-wrap .grid { row-gap: 20px; }
+  .deck-head { display: contents; }
+  .deck-head > * { grid-column: 1 / -1; }
+  .deck-head > .label { justify-self: start; margin-bottom: 0; }
+  .deck-ctl { order: 3; margin-top: 0; }
 }
 
+.arch-cap span { white-space: nowrap; }
+.smp-tag { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 4px 10px; border-radius: var(--radius-pill); background: rgb(17 9 4 / .72); color: #fff; font: 500 12px/1.3 var(--font-body); letter-spacing: .04em; pointer-events: none; }
 /* ---------- FAQ: photo-beside ---------- */
 .faq .grid { align-items: stretch; }
 .faq-photo { grid-column: 1 / span 5; position: relative; }
@@ -592,6 +595,9 @@ html.is-locked { overflow: hidden; }
 .foot-brand { font: 400 34px/1 var(--font-display); color: var(--neutral-50); margin: 0 0 10px; }
 .foot-big { text-align: right; display: grid; gap: 6px; }
 .foot-big a { font: 400 24px/1.3 var(--font-display); text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; justify-content: flex-end; }
+.foot-big .email-ph { font-size: 15px; color: var(--neutral-300); }
+.email-ph { font: 400 15px/1.4 var(--font-mono); color: var(--muted); }
+.her-copy h2 .yr { color: var(--muted); }
 .foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 40px 0; border-bottom: 1px solid rgb(255 255 255 / .14); }
 .foot-cols h3 { font: 500 13px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--neutral-400); margin-bottom: 14px; }
 .foot-cols p, .foot-cols li { font-size: 15.5px; margin: 0 0 6px; }
@@ -741,14 +747,14 @@ html.is-locked { overflow: hidden; }
       <h1 id="hero-title">Attar, blended by hand <span class="l2">beside Wazir Khan Chowk.</span></h1>
       <p class="hero-lede">Rose from Pattoki, sandalwood from Mysore and saffron from Pishin, blended in small copper batches in Lahore's walled city and sent across Pakistan in 2 to 4 days.</p>
       <div class="hero-act">
-        <a class="btn" href="#shop">Shop 14 attars <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+        <a class="btn" href="#shop">Shop the attars <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
         <a class="tlink" href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar">Order on WhatsApp</a>
       </div>
     </div>
     <div class="hero-meta">
-        <svg class="stamp float" viewBox="0 0 100 100" role="img" aria-label="Blended in Lahore since 1974">
+        <svg class="stamp float" viewBox="0 0 100 100" role="img" aria-label="Attar House, hand-blended in Lahore's old city">
           <circle cx="50" cy="50" r="49"/><path id="stamp-arc" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" fill="none"/>
-          <text><textPath href="#stamp-arc" textLength="236" lengthAdjust="spacing">Blended in Lahore • Since 1974 •</textPath></text>
+          <text><textPath href="#stamp-arc" textLength="236" lengthAdjust="spacing">Attar House • Hand-blended in Lahore •</textPath></text>
           <text x="50" y="55" text-anchor="middle" style="font-size:14px;letter-spacing:0">✦</text>
         </svg>
         <p class="muted"><strong class="tnum">3 · 6 · 12 ml</strong>Every attar in three sizes, alcohol-free, with a glass dauber.</p>
@@ -760,7 +766,7 @@ html.is-locked { overflow: hidden; }
           <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1100&h=1320&fit=crop&crop=entropy&q=70&auto=format" alt="An amber glass oil bottle with a dropper on a turned wooden stand, palm-leaf shadows on the wall behind" width="1100" height="1320" fetchpriority="high" decoding="async">
         </figure>
       </div>
-      <p class="arch-cap"><span>Gulab Shamama, 12 ml</span><span>Rs 4,800</span></p>
+      <p class="arch-cap"><span>Sample photo</span><span>Gulab Shamama, 12 ml · Rs 4,800</span></p>
     </div>
   </div>
 </section>
@@ -832,6 +838,7 @@ html.is-locked { overflow: hidden; }
         <figure class="ph t-warm f-soft is-land" data-replace="lookbook: the four day attars in our own bottles, top-down on the counter (stand-in photo of attar bottles, not our shop)">
           <img src="img/attar-day-table.webp" alt="Rows of cut-glass and square attar bottles in amber, gold and pale green oils on a striped cloth" width="1100" height="823" loading="lazy" decoding="async">
         </figure>
+        <span class="smp-tag">Sample photo, not our counter</span>
         <button class="marker" type="button" style="left:87%;top:50%" data-piece="l1-1" aria-label="1, Gulab-e-Lahore"><span>1</span></button>
         <button class="marker" type="button" style="left:59%;top:53%" data-piece="l1-2" aria-label="2, Motia"><span>2</span></button>
         <button class="marker" type="button" style="left:47%;top:71%" data-piece="l1-3" aria-label="3, Amber Lahori"><span>3</span></button>
@@ -855,6 +862,7 @@ html.is-locked { overflow: hidden; }
         <figure class="ph t-warm f-soft is-land" data-replace="lookbook: the four evening attars in our own cut-glass decanters, side light (stand-in photo of attar decanters, not our shop)">
           <img src="img/decanters.webp" alt="Cut-glass attar decanters with faceted stoppers, holding deep orange, amber and pale gold oils" width="1000" height="1337" loading="lazy" decoding="async" style="object-position:50% 56%">
         </figure>
+        <span class="smp-tag">Sample photo, not our counter</span>
         <button class="marker" type="button" style="left:37%;top:66%" data-piece="l2-1" aria-label="1, Oud Kashmiri"><span>1</span></button>
         <button class="marker" type="button" style="left:11%;top:58%" data-piece="l2-2" aria-label="2, Sandal Mysore"><span>2</span></button>
         <button class="marker" type="button" style="left:89%;top:58%" data-piece="l2-3" aria-label="3, Mitti"><span>3</span></button>
@@ -936,10 +944,10 @@ html.is-locked { overflow: hidden; }
     <div class="rise rise--flip">
       <div class="rise-copy her-copy">
         <span class="label">Our story</span>
-        <!-- [REPLACE] founding year and names are placeholders -->
-        <h2 id="her-title">Since 1974</h2>
+        <!-- [REPLACE] founding year (the brief gives none) and founder names are placeholders -->
+        <h2 id="her-title">Since <span class="yr" data-replace="story: the year the shop opened">[year]</span></h2>
         <p>Haji Abdul Rauf opened a two-metre counter in Gali Surjan Singh, a lane off Wazir Khan Chowk, selling rose and khus oil by the tola to shopkeepers, wedding families and men coming out of Friday prayers. His granddaughter Sana runs it now.</p>
-        <p class="muted">We still blend in the copper deghs he bought in Kannauj in 1979, and we still wrap every bottle in cotton.</p>
+        <p class="muted">We still blend in the copper deghs he bought in Kannauj, and we still wrap every bottle in cotton.</p>
       </div>
       <div class="rise-stage her-photo">
         <span class="rise-block rise-block--a" aria-hidden="true"></span>
@@ -967,7 +975,7 @@ html.is-locked { overflow: hidden; }
     <div class="bento-panel">
       <div class="bento-head">
         <h2 id="feat-title" data-word-rise>Every attar starts as flowers, wood and resin we can name.</h2>
-        <p class="muted">No alcohol and no synthetic fixatives. Each tile below is one ingredient and where we buy it.</p>
+        <p class="muted">No alcohol and no synthetic fixatives. Each tile below is one ingredient and where we buy it; the photos are stand-ins of each ingredient until our own shoot.</p>
       </div>
       <div class="bento">
         <div class="tt-col">
@@ -993,7 +1001,7 @@ html.is-locked { overflow: hidden; }
         <div class="tt tt-in"><h3>Forty spices and resins in Shamama</h3><p class="muted">Clove, nagarmotha, cardamom, cinnamon, oakmoss, benzoin and thirty-four more, cooked slowly over hina.</p><a href="#shop">Add Shamama <span aria-hidden="true">→</span></a></div>
         <a class="pt wide" href="#visit" data-pt>
           <figure class="ph t-warm" data-replace="features wide: Sana filling a 12 ml bottle from the decanter at our counter"><img src="https://images.unsplash.com/photo-1709666414115-47ecd5143293?w=1200&h=900&fit=crop&q=70&auto=format" alt="A glass dropper letting amber oil fall into a small square glass bottle" width="1200" height="900" loading="lazy" decoding="async"></figure>
-          <span class="pt-cap"><b>Filled by dropper, to order</b><span>Smell all fourteen at the counter, 11am to 10pm</span></span>
+          <span class="pt-cap"><b>Filled by dropper, to order</b><span>Smell every one at the counter, 11am to 10pm</span></span>
           <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
         </a>
       </div>
@@ -1001,65 +1009,25 @@ html.is-locked { overflow: hidden; }
   </div>
 </section>
 
-<!-- ===== Testimonials: rating summary ===== -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="st5" viewBox="0 0 120 20"><g fill="currentColor"><path id="st1" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/><use href="#st1" x="25"/><use href="#st1" x="50"/><use href="#st1" x="75"/><use href="#st1" x="100"/></g></symbol></defs></svg>
-<section class="section revs after-story" id="reviews" aria-labelledby="rev-title" data-bg="var(--neutral-100)">
+<!-- ===== Testimonials: card deck ===== -->
+<section class="section deck-wrap after-story" id="reviews" aria-labelledby="rev-title" data-bg="var(--neutral-100)">
   <div class="wrap grid">
-    <div class="rv-sum">
-      <h2 id="rev-title">Reviews <span class="rv-c">(samples)</span></h2>
-      <!-- [REPLACE] score, source and count stay a labelled placeholder until the shop's own Google rating is linked -->
-      <p class="rv-flag"><b>Sample</b><span>No rating yet. The score, the review count and the bars fill in from the shop's Google listing; the four reviews below are samples that show the layout.</span></p>
-      <p class="rv-score" data-replace="reviews: the shop's real rating out of 5"><span class="n">Rating to come</span></p>
-      <svg class="stars stars--empty" aria-hidden="true"><use href="#st5"/></svg>
-      <p class="rv-src" data-replace="reviews: rating source and review count">Google rating and review count to come</p>
-      <ul class="rv-bars" aria-label="Share of reviews by stars, to come">
-        <li><span>5</span><span class="tr"></span><span class="pc">–</span></li>
-        <li><span>4</span><span class="tr"></span><span class="pc">–</span></li>
-        <li><span>3</span><span class="tr"></span><span class="pc">–</span></li>
-        <li><span>2</span><span class="tr"></span><span class="pc">–</span></li>
-        <li><span>1</span><span class="tr"></span><span class="pc">–</span></li>
-      </ul>
-      <div class="rv-chips" role="group" aria-label="Show reviews about">
-        <button type="button" aria-pressed="true" data-topic="all"><span>All</span></button>
-        <button type="button" aria-pressed="false" data-topic="lasting"><span>How long it lasts</span></button>
-        <button type="button" aria-pressed="false" data-topic="delivery"><span>Delivery</span></button>
-        <button type="button" aria-pressed="false" data-topic="gifts"><span>Weddings and gifts</span></button>
+    <div class="deck-head">
+      <span class="label">Reviews</span>
+      <h2 id="rev-title">Notes from customers <span class="h2-sub">Four samples, until the real ones come in.</span></h2>
+      <p class="muted">These four show how real notes will sit here; each is marked Sample. We will replace them with messages customers send us on WhatsApp, with their permission.</p>
+      <div class="deck-ctl">
+        <button type="button" data-deck-prev aria-label="Previous review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5"/></svg></button>
+        <span class="deck-count" aria-live="polite" data-deck-count>01 / 04</span>
+        <button type="button" data-deck-next aria-label="Next review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
       </div>
     </div>
-    <div class="rv-list" data-rv-list>
-      <!-- [REPLACE] four sample reviews until real ones are collected -->
-      <article class="rv" data-replace="reviews: a real customer review (title, name, area, what they bought, month)" data-topic="lasting">
-        <p class="rv-sample">Sample review</p>
-        <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
-        <h3>Still on my dupatta after midnight</h3>
-        <p class="rv-meta"><span>Hira B. · Model Town, Lahore</span><span class="vf">Ordered on WhatsApp</span><span>Gulab-e-Lahore, 6 ml</span><span>November 2026</span></p>
-        <blockquote>I wore it to my sister's nikah at nine in the morning and my dupatta still smelled of it when we got home after midnight. My khala asked for the name before dessert.</blockquote>
-        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
-      </article>
-      <article class="rv" data-replace="reviews: a real customer review (title, name, area, what they bought, month)" data-topic="delivery">
-        <p class="rv-sample">Sample review</p>
-        <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
-        <h3>Gujranwala in two days, wrapped in cotton</h3>
-        <p class="rv-meta"><span>Usman G. · Gujranwala</span><span class="vf">Ordered online</span><span>Shamama, 12 ml</span><span>October 2026</span></p>
-        <blockquote>Ordered on a Monday, it reached on Wednesday inside a tin, the bottle wrapped in cotton. It is the smell of my grandfather's sherwani.</blockquote>
-        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
-      </article>
-      <article class="rv" data-replace="reviews: a real customer review (title, name, area, what they bought, month)" data-topic="gifts">
-        <p class="rv-sample">Sample review</p>
-        <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
-        <h3>Three trays for the mehndi</h3>
-        <p class="rv-meta"><span>Ayesha and Bilal · DHA Phase 5, Lahore</span><span class="vf">Ordered on WhatsApp</span><span>Wedding tray, Motia, 3 ml × 40</span><span>September 2026</span></p>
-        <blockquote>Every guest took a bottle home, and two aunties have since ordered their own Motia. Sana packed the trays the night before and sent a photo to check.</blockquote>
-        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
-      </article>
-      <article class="rv" data-replace="reviews: a real customer review (title, name, area, what they bought, month)" data-topic="delivery">
-        <p class="rv-sample">Sample review</p>
-        <svg class="stars" role="img" aria-label="4 out of 5" style="clip-path: inset(0 20% 0 0)"><use href="#st5"/></svg>
-        <h3>Sample card first, then the full bottle</h3>
-        <p class="rv-meta"><span>Mehreen Q. · Gulshan-e-Iqbal, Karachi</span><span class="vf">Ordered online</span><span>Sample card, then Mitti, 6 ml</span><span>August 2026</span></p>
-        <blockquote>I could not choose, so I took the sample card and they took the Rs 900 off my Mitti bottle. Karachi delivery took four days, one more than they said.</blockquote>
-        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
-      </article>
+    <!-- [REPLACE] four sample quotes until real ones are collected -->
+    <div class="deck" role="region" aria-label="Testimonials" data-deck>
+      <article class="card" data-replace="testimonials: a real customer quote with name, area and what they bought" aria-label="Sample review 1 of 4"><div class="card-top"><span class="q" aria-hidden="true">“</span><span class="smp">Sample</span></div><blockquote>I wore it to my sister's nikah at nine in the morning and my dupatta still smelled of it when we got home after midnight. My khala asked for the name before dessert.</blockquote><footer><span class="ini" aria-hidden="true">HB</span><span><b>Hira B.</b><span class="muted">Model Town, Lahore · Gulab-e-Lahore, 6 ml</span></span></footer></article>
+      <article class="card" data-replace="testimonials: a real customer quote with name, area and what they bought" aria-label="Sample review 2 of 4"><div class="card-top"><span class="q" aria-hidden="true">“</span><span class="smp">Sample</span></div><blockquote>Ordered on WhatsApp on a Monday, it reached on Wednesday inside a tin, the bottle wrapped in cotton. It is the smell of my grandfather's sherwani.</blockquote><footer><span class="ini" aria-hidden="true">UG</span><span><b>Usman G.</b><span class="muted">Gujranwala · Shamama, 12 ml</span></span></footer></article>
+      <article class="card" data-replace="testimonials: a real customer quote with name, area and what they bought" aria-label="Sample review 3 of 4"><div class="card-top"><span class="q" aria-hidden="true">“</span><span class="smp">Sample</span></div><blockquote>We ordered three trays of small bottles for the mehndi. Every guest took one home, and two aunties have since ordered their own Motia.</blockquote><footer><span class="ini" aria-hidden="true">AB</span><span><b>Ayesha and Bilal</b><span class="muted">DHA Phase 5, Lahore · wedding trays, Motia</span></span></footer></article>
+      <article class="card" data-replace="testimonials: a real customer quote with name, area and what they bought" aria-label="Sample review 4 of 4"><div class="card-top"><span class="q" aria-hidden="true">“</span><span class="smp">Sample</span></div><blockquote>I could not choose, so I took the sample card and they took the Rs 900 off my Mitti bottle. Karachi delivery took four days, one more than they said.</blockquote><footer><span class="ini" aria-hidden="true">MQ</span><span><b>Mehreen Q.</b><span class="muted">Gulshan-e-Iqbal, Karachi · sample card, then Mitti</span></span></footer></article>
     </div>
   </div>
 </section>
@@ -1071,6 +1039,7 @@ html.is-locked { overflow: hidden; }
       <figure class="ph t-warm f-soft" data-replace="faq: our shop front and shelves in Gali Surjan Singh (stand-in: a neutral product shot)">
         <img src="https://images.unsplash.com/photo-1646149757906-e6e9e9a7c77f?w=720&h=900&fit=crop&q=70&auto=format" alt="A small faceted attar bottle with a black and copper cap, a little amber oil inside, on a plain grey ground" width="720" height="900" loading="lazy" decoding="async">
       </figure>
+      <span class="smp-tag">Sample photo</span>
       <a class="chip" href="https://wa.me/920000000000?text=Salaam%20Sana%2C%20I%20have%20a%20question">Ask Sana on WhatsApp <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
     </div>
     <div class="faq-list">
@@ -1093,7 +1062,8 @@ html.is-locked { overflow: hidden; }
     <p class="big" id="so-title">Your first order comes with three sample vials, free.</p>
     <div class="signoff-row">
       <a class="btn" href="#shop">Choose your first attar</a>
-      <!-- [REPLACE] placeholder email --><a class="tlink" href="mailto:hello@attarhouse.pk">hello@attarhouse.pk</a>
+      <a class="tlink" href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar">or order on WhatsApp</a>
+      <span class="email-ph" data-replace="email: the shop's real address (the brief gives none)">[REPLACE] hello@your-domain</span>
     </div>
     <form class="signup" style="margin-top:40px" data-signup novalidate>
       <label for="em">Get the Eid and wedding-season batch list, twice a year</label>
@@ -1112,7 +1082,7 @@ html.is-locked { overflow: hidden; }
     <figure class="ph px px--fill" data-replace="footer band: the street outside the shop or Wazir Khan Mosque at dusk, wide">
       <img src="img/wazir-khan-front.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 40%">
     </figure>
-    <blockquote><!-- [REPLACE] -->An attar should sit close to the skin, so only the person you greet can tell you are wearing it.<cite>Haji Abdul Rauf, who opened the counter in 1974</cite></blockquote>
+    <blockquote><!-- [REPLACE] -->An attar should sit close to the skin, so only the person you greet can tell you are wearing it.<cite>Haji Abdul Rauf, who opened the counter</cite></blockquote>
     <p class="qband-cap">Wazir Khan Mosque, a stand-in photo</p>
   </div>
   <div class="foot">
@@ -1123,19 +1093,19 @@ html.is-locked { overflow: hidden; }
           <p>Hand-blended attar and perfume oils, walled city of Lahore.</p>
         </div>
         <div class="foot-big">
+          <a href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar" rel="noopener">Order on WhatsApp</a>
           <a href="tel:+924200000000">042 0000 0000</a>
-          <!-- [REPLACE] the brief gives no email: this address is a placeholder -->
-          <a href="mailto:hello@attarhouse.pk">hello@attarhouse.pk</a>
+          <span class="email-ph" data-replace="email: the shop's real address (the brief gives none)">[REPLACE] hello@your-domain</span>
         </div>
       </div>
       <div class="foot-cols">
-        <div><h3>About</h3><p>Fourteen attars blended in copper deghs beside Wazir Khan Chowk since 1974, sent across Pakistan and to four countries abroad.</p></div>
+        <div><h3>About</h3><p>Attars and perfume oils blended by hand in copper deghs beside Wazir Khan Chowk, sent across Pakistan and abroad.</p></div>
         <div><h3>Open hours</h3><p class="hrs">Saturday to Thursday, 11am to 10pm</p><p class="hrs">Friday, 3pm to 10pm</p><p class="hrs">WhatsApp orders, 10am to 11pm</p></div>
         <div><h3>Address</h3><p><a href="https://maps.google.com/?q=Wazir+Khan+Chowk+Lahore" rel="noopener">Shop 6, Gali Surjan Singh<br>near Wazir Khan Chowk, Walled City<br>Lahore 54000</a></p></div>
-        <div><h3>Order</h3><ul><li><a href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar" rel="noopener">Order on WhatsApp</a></li><li><a href="#shop">Shop online</a></li><li><a href="#faq">Delivery and returns</a></li></ul></div>
+        <div><h3>Reach us</h3><ul><li><a href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar" rel="noopener">WhatsApp</a></li><li><a href="tel:+924200000000">Call us</a></li><li><a href="#shop">Order online</a></li></ul></div>
       </div>
       <div class="foot-bot">
-        <span>© 2026 Attar House. Phone, WhatsApp, email and address are placeholders.</span>
+        <span>© 2026 Attar House. Phone, WhatsApp, address and the email line are placeholders.</span>
         <nav aria-label="Legal"><a href="#visit">Privacy</a><a href="#visit">Terms</a></nav>
       </div>
       <p class="credits">Made with TasteKit · <a href="../playground/index.html?q=Attar%20House%2C%20hand-blended%20attar%20and%20perfume%20oils%20from%20Lahore's%20old%20city%2C%20order%20online%20and%20on%20WhatsApp%2C%20scroll%20animation">try this brief in the playground</a> · <a href="tastekit-spec.md">read the spec it was built from</a><br>
@@ -1351,15 +1321,25 @@ document.querySelectorAll('.qa-item h3 button').forEach((b) => b.addEventListene
   const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); document.getElementById(b.getAttribute('aria-controls')).hidden = !o;
 }));
 
-/* ---------- Reviews: topic chips filter the four samples ---------- */
+/* ---------- Testimonials deck: desktop stack, phone swipe row ---------- */
 (() => {
-  const list = document.querySelector('[data-rv-list]'); if (!list) return;
-  const rows = [...list.querySelectorAll('.rv')], chips = [...document.querySelectorAll('.rv-chips button')];
-  chips.forEach((c) => c.addEventListener('click', () => {
-    const topic = c.dataset.topic; chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
-    rows.forEach((r) => { r.hidden = topic !== 'all' && r.dataset.topic !== topic; });
-  }));
-  list.addEventListener('click', (e) => { const h = e.target.closest('.rv-help'); if (h) { const on = h.getAttribute('aria-pressed') !== 'true'; h.setAttribute('aria-pressed', on); h.textContent = on ? 'Marked helpful' : 'Helpful'; } });
+  const deck = document.querySelector('[data-deck]'); if (!deck) return;
+  const cards = [...deck.querySelectorAll('.card')], count = document.querySelector('[data-deck-count]');
+  const phone = matchMedia('(max-width: 767px)');
+  let top = 0, busy = false;
+  const pad = (n) => String(n).padStart(2, '0');
+  const lay = () => cards.forEach((c, i) => { const pos = (i - top + cards.length) % cards.length; c.dataset.pos = pos; c.inert = !phone.matches && pos !== 0; });
+  const show = () => { count.textContent = `${pad(top + 1)} / ${pad(cards.length)}`; };
+  const go = (d) => {
+    if (phone.matches) { top = (top + d + cards.length) % cards.length; deck.scrollTo({ left: cards[top].offsetLeft - cards[0].offsetLeft, behavior: RM ? 'auto' : 'smooth' }); show(); return; }
+    if (busy) return;
+    if (d > 0 && !RM) { busy = true; const c = cards[top]; c.classList.add('is-out'); setTimeout(() => { c.classList.remove('is-out'); top = (top + 1) % cards.length; lay(); show(); busy = false; }, 400); }
+    else { top = (top + d + cards.length) % cards.length; lay(); show(); }
+  };
+  document.querySelector('[data-deck-next]').addEventListener('click', () => go(1));
+  document.querySelector('[data-deck-prev]').addEventListener('click', () => go(-1));
+  deck.addEventListener('scroll', () => { if (!phone.matches) return; const step = cards[1].offsetLeft - cards[0].offsetLeft; top = Math.min(cards.length - 1, Math.round(deck.scrollLeft / step)); show(); }, { passive: true });
+  phone.addEventListener('change', () => { lay(); show(); }); lay(); show();
 })();
 
 /* ---------- Email capture ---------- */

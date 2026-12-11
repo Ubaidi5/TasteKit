@@ -1,9 +1,23 @@
 # Attar House: build notes
 
 Brief: "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"
-Spec: `tastekit-spec.md` (decide, variant 0, engine rounds three and four, main 8c18af3; built first on round two, ceaa9d2). Direction Warm Organic, fonts Gambarino (display) and Amulya (body) from Fontshare, palette tokens copied from the spec as they are (primary #A65D25, secondary #2E855B).
+Spec: `tastekit-spec.md` (decide, variant 0, engine round five, main 217c3bf; built first on round two, ceaa9d2, refreshed on rounds three/four, 8c18af3). Direction Warm Organic, fonts Gambarino (display) and Amulya (body) from Fontshare, palette tokens copied from the spec as they are (primary #A65D25, secondary #2E855B).
 
 Round two is a targeted refresh: the sections whose recipe changed were replaced, everything else (cart, lookbook, price list, pour-fill story, FAQ, sign-off) was kept as it was.
+
+## Round five changes
+
+Round five (PR #38) changed one pick for this brief: testimonials `rating-summary` → **`card-deck`** (no review score in the brief, so no score section). Direction, fonts, palette, section order and every other recipe are the same. The new answer also adds honesty lines; each was applied.
+
+| What changed in the spec (8c18af3 → 217c3bf) | What changed on the site |
+|---|---|
+| Testimonials `rating-summary` → **`card-deck`** ("One at a time, you choose"); sample content: 4 believable samples, each with a visible "Sample" label and `data-replace` | Rating summary removed (the "Rating to come" score, empty stars, empty bars, topic chips and their filter JS, Helpful toggles, the stars symbol, the sticky summary column). New deck: head in 5 columns left ("Notes from customers" with its second line muted, a line saying they are samples), arrows and a mono `01 / 04` counter (`aria-live`) under it; four cards 520px wide in three palette tints (primary-100, neutral-200, primary-200), quotation mark, quote at 18.5px, rule, initials, name and area · what they bought, and a **Sample** pill on every card plus `data-replace`. Two cards behind turned +3° / −4° and offset 12px; Next slides the top card out 120% and rotated (400ms, the page's easing) and tucks it under; only the top card is focusable (`inert` on the rest) and the cards behind hide their text so nothing peeks. Phones: the deck flattens into a scroll-snap swipe row (84% cards, the next one peeks), counter and 44px+ arrows under it, no rotation. Reduced motion: a plain swap. |
+| Story pattern: **'Since [year]' (ask for the year; never invent one)**, "[ large photo ]" (no more "sepia") | Heading "Since 1974" → **"Since [year]"** (the year in muted ink, `data-replace`); the invented 1979 deghs date, the "since 1974" in the About column and "who opened the counter in 1974" in the footer quote are gone. The founder names stay as marked placeholders. |
+| Hero **proof numbers**: no figures in the brief → any count is "Count to come" or one real fact from the brief | "Shop 14 attars" → "Shop the attars"; "Smell all fourteen" and "Fourteen attars" reworded without a count. The stamp now carries a real fact from the brief: "Attar House • Hand-blended in Lahore •" (it said "Since 1974"). The "3 · 6 · 12 ml" line stays: it is the sizes on sale, not a proof number. |
+| Footer: **no email in the brief** → `[REPLACE] hello@your-domain` as plain text with `data-replace`, no mailto; "Follow us" → **"Reach us (own channels)"** | Footer big type is now the main action and the phone: **Order on WhatsApp** / 042 0000 0000, then the email as a plain-text `[REPLACE] hello@your-domain` line (mono, muted). The fourth column is **Reach us**: WhatsApp, Call us, Order online. The sign-off's mailto link became "or order on WhatsApp" plus the same plain-text email line. No `hello@attarhouse.pk` left anywhere. No icons. |
+| Imagery: **"plan for all of them, or give a whole row its own fallback; never half a row"** and **items labelled "Sample"**, named places from Wikimedia Commons credited; the no-photos line now covers hero, product-grid, features and faq too | Rows were already whole (1 hero, 6 thumbs + 1 story photo, 4 features, 1 FAQ, 1 footer band; Commons places already credited). Added visible labels: the hero caption reads "Sample photo · Gulab Shamama, 12 ml · Rs 4,800"; both lookbook photos carry a "Sample photo, not our counter" tag; the FAQ bottle carries "Sample photo"; the bento note says the photos are stand-ins of each ingredient. |
+| Stamp example text: "Attar House, [REPLACE] one real fact" | Filled with the brief's own fact (see the proof-numbers row). |
+| Round-five lines already satisfied | Accent on the main action's button (`.btn` is `--accent`, primary-600, already); no sticky section with links (the sticky review column went with `rating-summary`; the pour-fill pin holds only the size picker and Add to bag, as its recipe asks); no social icons; palette, fonts, nav, motion, background unchanged. |
 
 ## Round three changes
 
@@ -58,10 +72,10 @@ Rounds three and four changed no pick for this brief (same direction, fonts, pal
 | 5 | Pricing | `service-menu` | Four groups; on phones each is an accordion, first open. |
 | 6 | Story | `story-heritage-block-thumb-row` + signature **`layered-rise`** | Recipe CSS/JS as-is with `--rise-ratio: 4 / 3`. Photo cols 1–7, copy right (`.rise--flip`), six thumbs below (no fake sepia). Phones: copy first, photo under it at 88%, travel halved (recipe), thumbs swipe. Reduced motion: everything in place. |
 | 7 | Features | `bento-photo-mosaic` | Text tiles + three photo tiles + one dark text tile + wide closing photo tile (4 photos, per the budget). |
-| 8 | Testimonials | `rating-summary` | See Round three changes. "Rating to come" instead of a score, empty bars, 4 sample reviews each tagged "Sample review", topic chips filter. |
+| 8 | Testimonials | `card-deck` | Since round five (see Round five changes): a deck of 4 tinted cards, each tagged Sample; swipe row on phones. |
 | 9 | FAQ | `photo-beside` | Six questions, FAQPage JSON-LD for the six shown. |
-| 10 | CTA | `cta-self-aware-sign-off` ("Big plain sign-off") | "Your first order comes with three sample vials, free." Email capture with honeypot. |
-| 11 | Footer | `visit-quote-band` | Quote band photo uses **`image-parallax-frame`** with `.px--fill` (recipe CSS as-is; CSS `view()` timeline, still image when unsupported or reduced motion). "Follow us" became "Order" (no social accounts in the brief). |
+| 10 | CTA | `cta-self-aware-sign-off` ("Big plain sign-off") | "Your first order comes with three sample vials, free." One button, "or order on WhatsApp", the email as a plain-text `[REPLACE]` line (no address in the brief). Email capture with honeypot. |
+| 11 | Footer | `visit-quote-band` | Quote band photo uses **`image-parallax-frame`** with `.px--fill` (recipe CSS as-is; CSS `view()` timeline, still image when unsupported or reduced motion). Big type: Order on WhatsApp and the phone; the email is a plain-text `[REPLACE]` line; fourth column "Reach us" (round five). |
 | – | Cart | `drawer-sheet` | Bottom sheet on phones, right drawer from 768px, saved in localStorage, checkout opens WhatsApp with the order typed out. |
 
 Background `tonal-wash`. Section colour changes use `section-color-shift` (registered `--bg`). Buttons use `press-feedback`.
@@ -78,17 +92,17 @@ For Attar House fill the brackets with the shop's real bottle ("cut-glass attar 
 
 ## Deviations from the spec, and why
 
-1. **No customer photos in the reviews.** `rating-summary` wants 64px thumbnails of each customer's own photos, but the imagery plan says "No photos in: testimonials" and there are no real customer photos. Left out.
-2. **No score, sample reviews.** The recipe needs "a review score with its source and count"; the brief gives none, so (per the round-three "Sample content" line) the summary says "Rating to come", the bars are empty, and the 4 reviews are tagged samples. "Helpful" is a toggle with no invented count.
-3. **"Verified buyer" is "Ordered online / Ordered on WhatsApp".** Plainer, and doesn't claim a verification system the shop doesn't have yet.
+1. **Card-deck initials, not portraits.** The recipe allows "a 40px portrait or initials"; with sample quotes, initials (no stock faces).
+2. **Deck head copy says they are samples** in its muted second line and note, on top of the per-card Sample pill, so nobody reads the deck as real customers.
+3. **Footer big type is "Order on WhatsApp" and the phone, not "phone and email".** The recipe puts phone and email in large type; with no email in the brief the main action takes the email's place and the email is a small plain-text `[REPLACE]` line (round-five rule).
 4. **No WhatsApp button in the desktop bar.** `centred-split` puts utilities on the right (phone, bag); the brief's WhatsApp ordering stays in the hero, the bag's checkout (it sends the order on WhatsApp), the phone menu and the footer.
 5. **Lookbook ratio.** Recipe asks for 4:5; both looks run 4:3 because the honest stand-ins are landscape crops.
 6. **FAQ photo is a product shot, not the place** (no verified photo of an attar shop in Lahore; see Photos).
 7. **Background.** Direction notes mention paper grain; the background pick is `tonal-wash`. Used tonal-wash only.
 8. **`drawer-sheet`** is a bottom sheet; from 768px it becomes a right-hand drawer.
-9. **No "Show more reviews" on phones.** The phone plan asks for 4 reviews then a Show more button, but the sample rule asks for exactly 4 samples, so there is nothing more to show; the button is left out.
+9. **"Since [year]" is shown as a bracketed placeholder in the heading.** The pattern asks for the year and says never invent one; until the shop gives it, the heading says so openly (muted, `data-replace`).
 
-Round one's deviations on the heritage stage ratio, the parallax ratio, the nav Book button and the image count are resolved by the round-two engine.
+Round three's rating-summary deviations (no customer photos, no score, "Ordered online" instead of "Verified buyer", no "Show more reviews") went away with the section in round five. Round one's deviations on the heritage stage ratio, the parallax ratio, the nav Book button and the image count are resolved by the round-two engine.
 
 ## Honesty fix in this rebuild (photos)
 
@@ -111,7 +125,7 @@ All photos are stand-ins; every `<figure>` has a `data-replace` describing the r
 - `photo-1519378058457-4c29a0a2efac`: rose bed (features)
 - `photo-1532336414038-cf19250c5757`: bowls of whole spices (heritage thumb 5; round two dropped its second use as a features tile)
 
-Round three added no photos (the new lines ask for honest captions, not more photos).
+Round three added no photos (the new lines ask for honest captions, not more photos). Round five added none either: every row was already whole; it added visible "Sample photo" tags on the hero, the two lookbook photos and the FAQ photo.
 
 Rejected: Al Haramain-branded bottles (`photo-1612784641667…`, `photo-1612784642053…`), Ittar Store labelled roll-ons (`photo-1669444699729…`, `photo-1661759740900…`), an Armani-shaped red bottle set (`photo-1693960794637…`), shop-shelf shots of unknown location (`photo-1598193681146…`, `photo-1598207548924…`), and from the first build Chanel, Dior "Dune", Jean Paul Gaultier, doTERRA.
 
@@ -135,20 +149,22 @@ Commons hotlinks fail in headless Chrome (ERR_BLOCKED_BY_ORB), so these stay loc
 
 ## Placeholders to replace
 
-Phone `042 0000 0000`, WhatsApp `920000000000`, email `hello@attarhouse.pk` (`[REPLACE]`), street address details, opening hours, the rating ("Rating to come"), the four sample review quotes and names, all prices (plausible PKR), "Since 1974", the founder names, the hero headline. All are marked [REPLACE] or written as placeholders.
+Phone `042 0000 0000`, WhatsApp `920000000000`, the email (`[REPLACE] hello@your-domain`, plain text), street address details, opening hours, the four sample quotes and names (each tagged Sample), all prices (plausible PKR), the founding year ("Since [year]"), the founder names, the hero headline. All are marked [REPLACE] or written as placeholders.
 
 ## Checks
 
+- Round five: audit (`audit attarhouse/index.html --fonts "Gambarino,Amulya"`) **0 errors, 0 warnings, 0 notes**; Playwright at 320/375/1440 and reduced motion at 375/1440: no sideways scroll, no console errors or failed requests. Deck checked from the keyboard (Enter on Next twice → `03 / 04`, only the top card not `inert`) and on a 375px touch screen (Next scrolls the row one card, counter `02 / 04`, page does not scroll sideways).
 - Round three: audit (`audit attarhouse/index.html --fonts "Gambarino,Amulya"`) **0 errors, 0 warnings, 0 notes**; Playwright at 320/375/1440 and reduced motion at 375/1440: no sideways scroll, no console errors or failed requests.
 - Round two audit: **0 errors, 0 warnings, 0 notes** ("no known patterns found").
 - Playwright at 320, 375, 768, 1024, 1440 and reduced motion at 375/1440: no sideways scroll, no console errors or failed requests, every control 44px+ (only the inline credit links in the footer paragraph are shorter, which is allowed for inline text links). Phone menu traps focus, closes on Esc and returns focus; review chips filter (keyboard checked in round three: Delivery shows 2, All shows 4); cart still works; reduced motion: story unpinned, rise and parallax static, bars drawn at full width.
 
 ## Remaining engine issues
 
-1. **`rating-summary` picked with no review source (half fixed).** The new "Sample content" line handles it honestly ("Rating to come"), but the "Why" still says "you have a review score with a source to cite", and a section built around a score now shows a big "Rating to come" and five empty bars. With no score in the brief the pick should fall back to a quote recipe (`card-deck`, `photo-strip-quote`).
-2. **`rating-summary` wants customer photos while the imagery plan says "No photos in: testimonials".** One of the two should give way.
-3. **`centred-split` drops the brief's main action.** For a WhatsApp-order shop the bar has no place for "Order on WhatsApp"; the recipe only mentions "Reserve" for booking brands. A line for order-by-chat brands would help.
-4. **Heritage pattern text still says "large sepia photo"** while the imagery plan now says "never fake sepia".
-5. **`photo-beside` FAQ** still assumes a photo of the place; for an online-first shop the engine could allow a product shot explicitly.
-6. **Sample count vs phone plan.** "write 4 believable samples" and the `rating-summary` phone plan ("4 reviews then 'Show more reviews'") don't fit together: with 4 there is nothing more. Either ask for 6 samples or drop Show more when samples are used.
-7. **No `[REPLACE]` email line for this brief.** The brief gives no email, but this answer has no footer email-placeholder line (other round-three answers do), while `visit-quote-band` still asks for "phone and email in large type". Applied anyway.
+Round three's issues 1, 2 and 6 (rating-summary with no score, its customer photos vs "no photos in testimonials", 4 samples vs "Show more") are fixed by the round-five pick (`card-deck`). Issue 4 (sepia in the heritage wireframe) and 7 (no `[REPLACE]` email line for this brief) are fixed. Still open:
+
+1. **`centred-split` drops the brief's main action.** For a WhatsApp-order shop the desktop bar has no place for "Order on WhatsApp" (the phone plan now names it as an option for the right slot; the desktop plan doesn't).
+2. **`photo-beside` FAQ** still asks for "real photos of the place or thing"; for an online-first shop the engine could say a product shot is fine.
+3. **`card-deck`'s "Why" says "matches the feel (playful, warm, crafted)"** while this brief's feel is "earthy, natural, warm"; it reads like the pick's stock reason rather than this brief's.
+4. **`visit-quote-band` still describes "phone and email in large type"** in its own text; the round-five "For this brief" line overrides it for no-email briefs, but the footer recipe and its phone plan (step 3 "phone and email, large") could say "phone and the main action" when there is no email.
+5. **Stamp example text** prints "[REPLACE] one real fact" literally; the proof-numbers line allows "one real fact from the brief instead": the stamp line could say the same (this page uses "Hand-blended in Lahore").
+6. **Hero "Around the headline: a single stat or award line"** has no proof-number rule of its own; the new Proof numbers line covers counts but not award lines (none used here).
