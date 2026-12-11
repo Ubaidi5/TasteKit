@@ -2,8 +2,46 @@
 
 Brief: "Hisaab AI, an AI bookkeeping app for Pakistani freelancers, reads bank SMS and invoices, files your tax summary, free trial then Rs 1,500 a month, bold and futuristic"
 
-Command: `node tastekit-mcp/dist/cli.js decide "<brief>"`, variant 0, engine rounds three and four (main 8c18af3). Full answer: `tastekit-spec.md`.
-Round three was a targeted refresh. Every pick is the same as round two (Dev Noir; Imbue / Supreme / Geist Mono; primary #68D895; `mega-products`, `theatre-isometric-object`, `changelog-on-homepage`, `visual-band-captions` in `stacked-sticky-sections`, `drifting-rows`, `one-price`, `pricing-objections`, `statement-glow-panel`; `silk-folds`; the same motion recipes). The new answer adds rules; those are what changed on the site.
+Command: `node tastekit-mcp/dist/cli.js decide "<brief>"`, variant 0, engine round five (main 217c3bf). Full answer: `tastekit-spec.md`.
+Round five was a targeted refresh. Every pick is the same as rounds two and three (Dev Noir; Imbue / Supreme / Geist Mono; primary #68D895, secondary #6AC0B5; `mega-products`, `theatre-isometric-object`, `changelog-on-homepage`, `visual-band-captions` in `stacked-sticky-sections`, `drifting-rows`, `one-price`, `pricing-objections`, `statement-glow-panel`; `silk-folds`; the same six motion recipes). The answer changed in seven lines; those are what changed on the site.
+
+## Round five changes
+
+| What changed in the spec | What changed on the site |
+|---|---|
+| **Accent budget** now names the steps: everything except the main action's button uses ink or a primary step **far from the accent (100–200 or 800–900)**, never a near step | Moved every 500/600/700 use off the near steps. Hero: the ledger card's "+ Rs 142,500" and "Added to ledger" primary-700 → primary-800 (on the white card); the "Ready to file" badge's ring primary-600 → primary-200 at 35%. Footer: the top glow primary-700 → primary-800, the panel's bottom glow primary-600 → primary-800, its border primary-700 → primary-800, the accent bar primary-500 → primary-200 (its glow primary-800), the two curved lines primary-500 at 55% → primary-200 at 30%. The silk-folds colours (the background recipe's own `--bg-c2: primary-700`) and the button's inner shading stay as they are: they are the background and the accent button itself, not stand-ins for the accent. |
+| Hero **Assets**: "the product's own object, drawn: its real UI on an SVG or CSS 3D shape in the palette (not a studio photo)"; imagery row `saas product own object drawn` | Nothing to change: the hero object was already the drawn isometric phone with the app's ledger on its screen. Round-three deviation 1 and engine issue 2 are resolved by the engine. |
+| Imagery: "built on 1 of these: plan for all of them, or give a whole row its own fallback; never half a row" | Satisfied: the one hero image is the drawn object. |
+| Changelog **Sample content**: "the brief names no releases: write four dated sample rows, each with a visible 'Sample' label and `data-replace`" | Each of the four releases now carries a "Sample" pill under its version pill (date, version and Sample on one line on phones) and `data-replace="changelog: a real release from the last three months (…)"`. The closing note now says why: "the brief names no releases, so each row waits for a real one from the last three months". Round-three engine issue 4 is resolved. |
+| Footer **For this brief**: no email, so wherever the footer shows it, `[REPLACE] hello@your-domain` as plain text with `data-replace`, not a `mailto:` link; "own channels" are the ones the brief names or nothing | The Get-in-touch email `hello@hisaab.example` (a mailto link) is now plain text `[REPLACE] hello@your-domain` with `data-replace`; the page has no `mailto:` links left. No social icons were ever shown, and the brief names no channels, so the brand column stays without them. |
+| Footer links / phone plan: "four round outline social icons" → "own channels" | Nothing to change (see above). |
+| Components: "Primary button (the main action) is the accent, its one job under the Accent budget" (was "inverse of the background, white on black") | Nothing to change: round three already put the accent on the main buttons only. Round-three engine issue 1 is resolved by the engine. |
+| Imagery intro: "trimmed because the direction's look is quiet" (was "the brand reads quiet") | Nothing to change. Round-three engine issue 5 is resolved (the reason now names the direction, which is quiet, not the "bold" brand). |
+| Round-five general rules checked against this page | Scores: the page shows no rating or score anywhere (the hero family's "a rating" is not drawn). No "Since 19xx" or sepia. No stats section, so nothing doubles the hero. Sections with links: only the features stack sticks, and its panels hold no links (the changelog's head is sticky, not the section). Footer icons: none. |
+
+## Deviations (round five)
+1. **The "+" amounts in the demo ledger, the "added to ledger" log lines and the tax summary's "Ready to file" status are primary-200**, inside the new "100–200 or 800–900" range: still readable as positive money on the dark page without reusing the button's green (was round-three deviation 2; now inside the rule's letter).
+2. **Changelog rows link to the part of this page that shows the feature**, not to a full release note: there are no note pages for a demo product. "View all releases" goes to a `.example` URL.
+3. **No "link to the full wall" in the testimonials head and chips don't link to original posts**: there is no wall page and the quotes are samples. Chips are focusable so keyboard users can stop the drift.
+4. **Silk-folds scrim on phones stays at the top** (the background recipe moves it to the bottom), because on phones the copy is first and the object sits below it.
+5. **Carried over and still true:** Imbue uppercase at -0.01em for the h1 (only Imbue 500 is loaded); pricing price doesn't animate and sits on `--surface`; FAQ is the recipe's static pairs; footer close is a statement, not a question; features don't stick under 768px; the rail scroll-spy is an addition; no phone number (the brief gives none); the sign-in URL stays a placeholder (`app.hisaab.example`).
+
+## Remaining engine issues (round five)
+1. **`statement-glow-panel` still asks for an accent glow, accent bar and accent hot spots**, and now the accent budget moves all of them to 100–200 / 800–900. On a dark page a primary-800 glow is barely visible, so the recipe's signature look mostly goes; the recipe could name its glow in those steps itself.
+2. **`changelog-on-homepage` is still picked for a brief with no releases.** The new Sample-content line makes it honest, but its own "leave it out when there are fewer than four" now competes with "write four sample rows"; for a pre-launch app the section is four labelled samples.
+3. **`drifting-rows` (a volume-is-the-proof wall) is still picked with no quotes**; all twelve chips are labelled samples.
+4. **Copy rules vs recipe example copy** (`one-price` "Rs 6,900 a year.", the two-line question in `statement-glow-panel`) and the FAQ summary describing `<button aria-expanded>` accordions while `pricing-objections` is static pairs are unchanged.
+- Fixed by the engine since round three: the inverse-button line vs the accent's one job, the hero image budget asking for a studio photo of a phone app, "a primary shade" standing in for the accent with no steps named, the changelog without a Sample-content line, and "the brand reads quiet".
+
+## Checks (round five)
+- Audit (`--fonts "Imbue,Supreme,Geist Mono"`): no findings (0 errors, 0 warnings, 0 notes). The first pass flagged `accent-word-headline` because the Sample pill sat inside each release's h3; it moved beside the version pill.
+- Playwright: no sideways scroll at 320, 375, 768, 1024 and 1440, with and without reduced motion; no console or page errors. Four changelog rows carry the Sample pill and `data-replace`; no `mailto:` links on the page; the phone footer email is plain text in a 44px row.
+
+---
+
+# Round three notes (kept for history)
+
+Superseded in round five: deviation 1 (drawn object vs a studio-photo budget), engine issues 1–5 (fixed by the engine), and the footer's `hello@hisaab.example` mailto link.
 
 ## Round three changes
 

@@ -8,7 +8,7 @@
 node tastekit-mcp/dist/cli.js decide "Hisaab AI, an AI bookkeeping app for Pakistani freelancers, reads bank SMS and invoices, files your tax summary, free trial then Rs 1,500 a month, bold and futuristic"
 ```
 
-Engine rounds three and four (main 8c18af3). The engine answer follows verbatim.
+Engine round five (main 217c3bf). The engine answer follows verbatim.
 
 ---
 
@@ -251,7 +251,7 @@ Accent share of the page: **1-3%** (measured on Koombi, Mova, Agencieos, Digest 
 - Hero shows the real product: a terminal, code block or app screenshot, not an illustration.
 - Sections are framed by a faint grid or dotted background pattern at low opacity.
 - Feature sections alternate copy with real UI fragments (a config file, a log stream, a diff).
-- **Accent budget (one job) beats the recipes:** Hero, Footer each ask for the accent; it does one job here, the main action's button. Every other accent they name (units, rings, links, underlines, glows) uses ink or a primary shade.
+- **Accent budget (one job) beats the recipes:** Hero, Footer each ask for the accent; it does one job here, the main action's button. Every other accent they name (units, rings, links, underlines, glows) uses ink or a primary step far from the accent (100–200 or 800–900), never a near step that reads as the accent.
 
 ## Nav — Products menu with descriptions (`mega-products`, Big menus for big sites)
 Why: made for this kind of business; matches the feel (clear, organised, technical); there are several products to explain. A software header whose Product and Solutions links open a panel of items, each an icon, a name and a one-line description, with a featured card (a new release, a customer story) on the right.
@@ -275,7 +275,7 @@ B2B business            [  open box  ]
 
 - **Composition:** split · **Depth:** floating-layers · **Subject:** ui-fragments
 - **Layers, back to front:** 1) paper with a faint square grid 2) isometric object in greys 3) UI cards rising from it 4) one brand-colour badge 5) logo row under a hairline
-- **Assets:** A product render or studio photo on a plain background (mix-blend-mode: multiply on a light stage works for white backgrounds).
+- **Assets:** The product's own object, drawn: its real UI on an SVG or CSS 3D shape in the palette, on this page's own stage (not a studio photo).
 - **Headline type:** grotesk (600) · clamp(2.8rem, 5.5vw, 5rem) · line-height 1.05 · tracking -0.03em. Left 50%. Fonts stay the spec's: this sets size, leading and placement for the hero h1 only.
 - **Emphasis:** none. Line-level only: never one word inside a sentence.
 - **Colour:** Monochrome scene with one brand-colour object (badge) and the primary button.
@@ -313,6 +313,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Light headline beside glas
 3. **proof — Changelog as proof of velocity** (`changelog-on-homepage`)
    A short dated list of the last 4-6 releases, newest first, in place of a generic feature list: each row a date in mono (13px), a version or tag pill, a one-line title (17px, semibold) and one plain sentence on what changed, linking to its full note; 'View all releases' closes the list. Head 4 columns left with one line on how often the product ships; the list 8 columns right, rows ruled by hairlines, 20px apart. Only real releases with real dates: leave it out when there are fewer than four, or the newest is older than three months (a stale changelog says the opposite). 375px: one column, head first; each row puts date and pill on one line, title and sentence under it; 'View all' is a 48px row.
    **Must include for this niche:** social proof (customer logos or quotes with name+role)
+   **Sample content:** the brief names no releases: write four dated sample rows, each with a visible "Sample" label and `data-replace`, until the client gives four real ones from the last three months; with none, swap the section for the features it would list.
    ```
    Shipped this month              View all releases ->
    12 Dec  [v2.4]  Reads bank SMS              one line ->
@@ -363,11 +364,11 @@ Full recipe: `get_faq_catalog({ id: "pricing-objections" })`. Others: `master-de
 ## Footer — Glow panel (`statement-glow-panel`, Closing statement)
 Why: made for this kind of business; matches the feel (technical, futuristic, confident). On a dark page, a large rounded panel lit by a soft glow and two thin curved light lines holds a centred two-line question and one bright button; the footer under it is a calm four-column row with contact details beside icons. **Its closing band is the page's last call to action, so there is no separate CTA section above it.**
 - **Closing band:** A two-line question about the result the product gives (bold, 56px), two lines of plain support, one accent button with a soft inner light.
-- **Links:** Brand (logo, three-line description, four round outline social icons), Company (3 links), Resources (5 links), Get in touch (address, phone, email with small accent icons). **Bottom row:** One centred copyright line in the muted colour.
+- **Links:** Brand (logo, three-line description, own channels), Company (3 links), Resources (5 links), Get in touch (address, phone, email with small accent icons). **Bottom row:** One centred copyright line in the muted colour.
 - **Colour:** Near-black with a warm tint, one accent (orange, electric blue, lime) used only for the glow, the bar, the button and the small icons.
-- **Phone (two-up-links):** 1) panel: question (3–4 lines), support line, button 2) logo + description 3) Company + Resources side by side 4) Get in touch 5) social icons 6) copyright. Button 52px full width; contact lines as tel:/mailto: links with 44px rows. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
+- **Phone (two-up-links):** 1) panel: question (3–4 lines), support line, button 2) logo + description 3) Company + Resources side by side 4) Get in touch 5) own channels 6) copyright. Button 52px full width; contact lines as tel:/mailto: links with 44px rows. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
 Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "statement-glow-panel" })`. Others: `scene-drawn-horizon`, `quiet-email-headline`.
-- **For this brief:** Social links only for accounts the client names (none in the brief): leave them out or ask.
+- **For this brief:** No email in the brief: wherever this footer shows the email, set `[REPLACE] hello@your-domain` (plain text with `data-replace`, not a mailto: link until the client gives the real address); never invent one. No social accounts in the brief: 'own channels' are the ones it names (WhatsApp, phone, email) or nothing; never icons for accounts that may not exist.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -379,7 +380,7 @@ Read the full recipe before building (layers, type, extras, wireframe, phone pla
 - Images keep their aspect ratio and crop with object-fit; full-bleed bands stay full-bleed, framed images keep their radius.
 
 ## Components
-- Primary button is the inverse of the background (white on black), secondary is ghost with border.
+- Primary button (the main action) is the accent, its one job under the Accent budget; secondary is ghost with border.
 - Code blocks with a filename tab, copy button and real syntax colours.
 - Keyboard shortcut chips (⌘K) in mono.
 
@@ -420,12 +421,12 @@ Motion never-do (habits that read as AI-generated; the full list comes with that
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
 ## Imagery — 1 image (budget 1–5)
-Measured on real homepages — software: mostly product UI, at most 3 real photos (usually one customer story); trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
-The chosen recipes need 1 of these (hero 1): count them in, never trim them.
+Measured on real homepages — software: mostly product UI, at most 3 real photos (usually one customer story); trimmed because the direction's look is quiet. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
+The chosen recipes are built on 1 of these (hero 1): plan for all of them, or give a whole row its own fallback (drawn thumbs, the hero's "Without the asset" plan, the placeholder frame); never half a row.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
-| hero | 1 | one product render or studio shot on a plain background | `saas one product render studio` | 16:9 on desktop, 4:5 crop on phones |
+| hero | 1 | the product's own object, drawn: its real UI on an SVG or CSS 3D shape in the palette, or a device frame with real screens (not a studio photo) | `saas product own object drawn` | 16:9 on desktop, 4:5 crop on phones |
 
 No photos in: proof, features, testimonials, pricing, faq. Carry those with type, colour and the graphic language below.
 
