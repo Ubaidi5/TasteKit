@@ -262,7 +262,7 @@ ${work.map(card).join("\n")}
     </ol>
   </section>
 </main>
-${foot()}
+${foot(".", "work")}
 <script>
 ${SHELL_JS}
 // Live previews: load when near, fit the 1440px page to its frame, travel down the page on hover.

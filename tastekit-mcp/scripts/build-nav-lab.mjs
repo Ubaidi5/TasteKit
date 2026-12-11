@@ -219,7 +219,7 @@ node engine/cli.js \\
   <div class="hl-dbody"><div class="hl-dshot" id="hl-dshot"></div><div class="hl-dpw"><div class="hl-dphone" id="hl-dphone" tabindex="0" aria-label="Phone view, scrolls"></div><span class="hl-fold mono" id="hl-fold" style="border-top:0;padding-top:0">375px<br>closed, then<br>open: scroll<br>the phone;<br>tap Menu</span></div></div>
 </dialog>
 
-${foot("..")}
+${foot("..", "nav")}
 <script>
 ${SHELL_JS}
 (() => {
