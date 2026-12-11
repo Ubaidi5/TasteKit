@@ -1,4 +1,4 @@
-// Shared chrome for the TasteKit preview pages (gallery, Nav Lab, Hero Lab, Stats Lab, Gallery Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Contact Lab, Footer Lab, Moments Lab): one type system, one palette,
+// Shared chrome for the TasteKit preview pages (gallery, Brief Playground, Nav Lab, Hero Lab, Stats Lab, Gallery Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Contact Lab, Footer Lab, Moments Lab): one type system, one palette,
 // one top bar and one footer, so the pages read as one carefully made site.
 
 export const FONTS_HREF = "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
@@ -47,6 +47,11 @@ button { font: inherit; color: inherit; }
 .here-now i { font: 500 10px/1 var(--mono); color: var(--muted); font-style: normal; letter-spacing: .04em; }
 .bar-end { justify-self: end; display: flex; gap: 8px 20px; align-items: center; }
 .bar-end > a { font-size: 14px; font-weight: 500; padding-block: 12px; }
+.try { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .3s var(--ease); }
+.try i { font-style: normal; transition: transform .4s var(--ease); }
+.try:hover, .try:focus-visible { background: var(--accent); }
+.try:hover i { transform: translateX(3px); }
+.try[aria-current="page"] { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
 .labs-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 18px; border: 1px solid var(--rule-strong); border-radius: 999px; background: transparent; cursor: pointer; font-size: 14px; font-weight: 500; transition: background .3s, color .3s, border-color .3s; }
 .labs-btn span { font: 500 10px/1 var(--mono); color: var(--muted); }
 .labs-btn svg { width: 12px; height: 12px; transition: transform .45s var(--ease); }
@@ -64,6 +69,8 @@ button { font: inherit; color: inherit; }
 .labs-intro p { margin: 0; color: var(--muted); font-size: 14px; max-width: 24ch; }
 .labs-intro a { font-size: 14px; font-weight: 500; padding-block: 6px; align-self: start; }
 .labs-intro a[aria-current="page"] { color: var(--accent); }
+.labs-intro a.labs-try { font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.05; padding: 8px 0 10px; }
+.labs-intro a.labs-try small { display: block; font: 400 10.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; margin-top: 4px; }
 .labs-g h3 { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font: 400 21px/1.1 var(--serif); }
 .labs-g h3 em { color: var(--muted); }
 .labs-g a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-items: baseline; padding: 9px 0; min-height: 44px; }
@@ -79,13 +86,15 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) {
   .bar { grid-template-columns: minmax(0, 1fr) auto; }
   .here { display: none; }
-  .bar-end > a { display: none; }
+  .bar-end > a:not(.try) { display: none; }
+  .bar-end { gap: 8px; }
   .labs-panel { height: calc(100dvh - 64px); padding-bottom: 48px; }
   .labs-in { grid-template-columns: minmax(0, 1fr); }
   .labs-intro > a { display: none; }
-  .labs-intro a.labs-all { display: block; }
+  .labs-intro a.labs-all, .labs-intro a.labs-try { display: block; }
 }
-@media (max-width: 400px) { .mark sup { display: none; } }
+@media (max-width: 430px) { .mark sup { display: none; } .try { padding: 0 14px; } .labs-btn { padding: 0 14px; } .labs-btn span { display: none; } }
+@media (max-width: 340px) { .try i { display: none; } }
 
 /* reveal */
 .rv { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
@@ -144,15 +153,17 @@ export const bar = (active, base = ".") => {
   const cur = all[i], prev = all[i - 1], next = all[i + 1];
   const step = (l, dir) => l ? `<a class="here-step" href="${base}/${l.href}/index.html" aria-label="${dir === "prev" ? "Previous" : "Next"}: ${l.name}" title="${l.name}">${dir === "prev" ? "←" : "→"}</a>`
     : dir === "prev" ? `<a class="here-step" href="${base}/index.html#work" aria-label="Previous: all work" title="All work">←</a>` : `<span class="here-step" aria-disabled="true" aria-hidden="true">→</span>`;
+  const toFirst = `<a class="here-step" href="${base}/${all[0].href}/index.html" aria-label="Next: ${all[0].name}" title="${all[0].name}">→</a>`;
   const here = cur ? `<div class="here">${step(prev, "prev")}<p class="here-now" aria-label="You are on ${cur.name}"><b>${cur.name.replace(/ Lab$/, "")}</b><i>LAB</i></p>${step(next, "next")}</div>`
-    : `<div class="here"><p class="here-now"><b>All work</b></p><a class="here-step" href="${base}/${all[0].href}/index.html" aria-label="Next: ${all[0].name}" title="${all[0].name}">→</a></div>`;
+    : active === "playground" ? `<div class="here"><a class="here-step" href="${base}/index.html" aria-label="Previous: all work" title="All work">←</a><p class="here-now" aria-label="You are on the Brief Playground"><b>Playground</b><i>LIVE</i></p>${toFirst}</div>`
+    : `<div class="here"><p class="here-now"><b>All work</b></p>${toFirst}</div>`;
   return `<header class="bar" id="bar">
   <a class="mark" href="${base}/index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
   ${here}
-  <div class="bar-end"><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a><button class="labs-btn" type="button" aria-expanded="false" aria-controls="labs-panel" data-labs>All labs <span>${all.length}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></div>
+  <div class="bar-end"><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a><a class="try" href="${base}/playground/index.html"${active === "playground" ? ' aria-current="page"' : ""}>Try a brief <i aria-hidden="true">→</i></a><button class="labs-btn" type="button" aria-expanded="false" aria-controls="labs-panel" data-labs>All labs <span>${all.length}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></div>
   <nav class="labs-panel" id="labs-panel" aria-label="All labs, in page order" hidden>
     <div class="labs-in">
-      <div class="labs-intro"><p>Every section of a page, each a catalog of recipes with a desktop and a phone plan. In page order.</p><a class="u labs-all"${active === "work" ? ' aria-current="page"' : ""} href="${base}/index.html#work">All work →</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a></div>
+      <div class="labs-intro"><a class="labs-try u" href="${base}/playground/index.html"${active === "playground" ? ' aria-current="page"' : ""}>Try a brief →<small>Type one line, see every pick live</small></a><p>Every section of a page, each a catalog of recipes with a desktop and a phone plan. In page order.</p><a class="u labs-all"${active === "work" ? ' aria-current="page"' : ""} href="${base}/index.html#work">All work →</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a></div>
       ${LABS.map((g) => `<div class="labs-g"><h3>${g.groups[0]} <em>${g.groups[1]}</em></h3>${g.labs.map((l) => `<a href="${base}/${l.href}/index.html"${l.key === active ? ' aria-current="page"' : ""}><b>${l.name}</b><small>${l.count}</small></a>`).join("")}</div>`).join("\n      ")}
     </div>
   </nav>
@@ -190,7 +201,7 @@ export const foot = (base = ".", active = "") => `<footer class="foot">
         <p class="foot-sub"><b>${ALL_LABS.length} labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
       </div>
       <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-copy aria-label="Copy the install command">Copy</button></div></div>
-      <div class="foot-links"><a class="u" href="${base}/index.html#work">All work</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
+      <div class="foot-links"><a class="u" href="${base}/playground/index.html"${active === "playground" ? ' aria-current="page"' : ""}>Try a brief</a><a class="u" href="${base}/index.html#work">All work</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
     </div>
     <nav class="foot-map" aria-label="All labs, in page order">
       <p class="mono"><span>The labs, in page order</span><span>${ALL_LABS.length} labs</span></p>

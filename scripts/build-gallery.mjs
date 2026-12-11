@@ -56,7 +56,11 @@ const sites = readdirSync(ROOT)
     };
   })
   .sort((a, b) => a.dir.localeCompare(b.dir));
-const work = sites.filter((s) => !s.lab);
+// The Brief Playground is a page of the site, not a piece of work: it gets its own band, under the intro.
+const PLAYGROUND = "playground";
+const work = sites.filter((s) => !s.lab && s.dir !== PLAYGROUND);
+const playground = sites.some((s) => s.dir === PLAYGROUND);
+const { EXAMPLES } = playground ? await import(pathToFileURL(join(ROOT, "tastekit-mcp/scripts/playground-page.mjs")).href) : { EXAMPLES: [] };
 const labs = sites.filter((s) => s.lab).sort((a, b) => a.lab - b.lab);
 
 rmSync(OUT, { recursive: true, force: true });
@@ -193,6 +197,24 @@ ${SHELL_CSS}
 .frame--night .dots i { box-shadow: inset 0 0 0 1px var(--night-rule); }
 .frame--night .frame-go { color: var(--paper); }
 
+.try-band { padding: 0 var(--gutter) clamp(72px, 10vw, 140px); }
+.try-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 24px; padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--ink); }
+.try-in > .mono { grid-column: 1 / span 3; color: var(--accent); margin: 0; padding-top: 1.1em; }
+.try-in h2 { grid-column: 4 / span 9; margin: 0; font: 400 clamp(40px, 5.2vw, 84px)/.98 var(--serif); letter-spacing: -.03em; }
+.try-in h2 em { color: var(--muted); }
+.try-form { grid-column: 4 / -1; }
+.try-form label { display: block; color: var(--muted); margin-bottom: 12px; }
+.try-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--ink); border-radius: 18px; background: var(--paper); }
+.try-row:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.try-row input { min-width: 0; border: 0; background: transparent; color: var(--ink); font: 400 clamp(22px, 2.4vw, 34px)/1.2 var(--serif); padding: 16px 20px 16px 24px; min-height: 68px; border-radius: 18px 0 0 18px; }
+.try-row input:focus { outline: none; }
+.try-row button { margin: 8px; padding: 0 24px; min-height: 52px; border: 0; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 500; font-size: 16px; cursor: pointer; transition: background .3s var(--ease); }
+.try-row button:hover { background: var(--accent); }
+.try-chips { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.try-chips a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+.try-chips a span { color: var(--muted); font: 500 10px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; margin-right: 8px; }
+@media (max-width: 860px) { .try-in > .mono, .try-in h2, .try-form { grid-column: 1 / -1; } .try-row { grid-template-columns: minmax(0, 1fr); } .try-row input { border-radius: 18px 18px 0 0; } }
+
 .labs { background: var(--night); color: var(--paper); padding: clamp(72px, 11vw, 150px) var(--gutter) clamp(40px, 6vw, 80px); }
 .sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; margin-bottom: clamp(40px, 6vw, 80px); }
 .sec-head .mono { grid-column: 1 / span 3; color: var(--muted); align-self: start; margin: 0; padding-top: 1.1em; }
@@ -249,6 +271,18 @@ ${bar("work")}
       <div><b>${nicheCount}</b><span class="mono">Niches researched</span></div>
     </div>
   </section>
+${playground ? `
+  <section class="try-band" aria-labelledby="try-title">
+    <div class="try-in">
+      <p class="mono rv">Brief Playground</p>
+      <h2 id="try-title" class="rv">Type one line, <em>watch it decide.</em></h2>
+      <form class="try-form rv" action="${PLAYGROUND}/index.html" method="get">
+        <label class="mono" for="try-q">Your brief: the engine runs in your browser and shows every pick, with its reasons</label>
+        <div class="try-row"><input id="try-q" name="q" type="text" autocomplete="off" maxlength="300" placeholder="${esc(EXAMPLES[0]?.[1] ?? "")}" required><button type="submit">Decide →</button></div>
+        <ul class="try-chips" aria-label="Example briefs">${EXAMPLES.slice(0, 6).map(([tag, q]) => `<li><a class="u" href="${PLAYGROUND}/index.html?q=${encodeURIComponent(q)}"><span>${esc(tag)}</span>${esc(q)}</a></li>`).join("")}</ul>
+      </form>
+    </div>
+  </section>` : ""}
 ${labs.length ? `
   <section class="labs" aria-labelledby="labs-title">
     <div class="sec-head"><p class="mono rv">Laboratory</p><h2 id="labs-title" class="rv">The parts, <em>taken apart.</em></h2><p class="rv">Thirteen working rooms where every header and its phone menu, every hero, every stats section, every work and gallery section, every features section, every how-it-works section, every team section, every pricing section, every testimonials section, every FAQ, every contact and booking section, every footer and every scroll moment can be seen on its own before it goes into a site.</p></div>

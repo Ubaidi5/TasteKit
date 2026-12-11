@@ -16,6 +16,7 @@ import { DIRECTIONS } from "../dist/data/directions.js";
 import { pickMoments } from "../dist/lib/motion-pick.js";
 import { detectCopyTells } from "../dist/lib/copy.js";
 import { readFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import { BUDGETS } from "../dist/lib/imagery.js";
 import { MOTIFS } from "../dist/data/motifs.js";
 import { TREATMENTS } from "../dist/data/imagery.js";
@@ -1807,5 +1808,56 @@ t("contact: the full recipe and the spec block carry the form rules, the channel
     assert.ok(blk.length < 900, `${r.id}: the spec block stays compact (${blk.length})`);
   }
 });
+
+// ---------- Brief Playground: the engine in the browser ----------
+{
+  const PG = new URL("../../playground/", import.meta.url);
+  const { run: nodeRun } = await import("../dist/browser/plan.js");
+  const { formatDecisions } = await import("../dist/lib/decide.js");
+  const engine = await import(new URL("engine.js", PG).href);
+  const specBundle = await import(new URL("spec.js", PG).href);
+  engine.seed(JSON.parse(readFileSync(new URL("library.json", PG), "utf8")));
+  specBundle.seed(JSON.parse(readFileSync(new URL("library-full.json", PG), "utf8")));
+  const BRIEFS = ["A new dental clinic in Lahore, patients book on WhatsApp", "Karachi restaurant, book a table online", "DHA Lahore real estate agency, plots and houses for sale",
+    "Invoicing SaaS for freelancers, start a free trial", "Nonprofit building girls' schools in rural Sindh, donate", "Portfolio for a freelance product designer",
+    "A gym in Islamabad with monthly membership plans", "Boutique hotel in Hunza, book your stay", "an architecture studio in Lahore, 40 projects since 2004",
+    "glassmorphism landing page for an AI note-taking app, dark mode", "a law firm in Karachi, no FAQ, three partners", "something with no niche at all"];
+  t("playground: the browser bundle plans every brief exactly as node does (sections, recipes, reasons, type, colour)", () => {
+    for (const b of BRIEFS) for (const v of [0, 1, 2]) {
+      const web = engine.run(b, v), here = nodeRun(b, v);
+      assert.deepEqual(web.sections.map((x) => `${x.slot}:${x.id}`), here.sections.map((x) => `${x.slot}:${x.id}`), `${b} v${v}: section order and recipes`);
+      assert.deepEqual(web, here, `${b} v${v}: the whole plan`);
+    }
+  });
+  t("playground: the full answer built in the browser is decide_design's, word for word", () => {
+    for (const b of BRIEFS.slice(0, 6)) for (const v of [0, 1]) {
+      const d = decide(b, {}, v);
+      const mcp = `${formatDecisions(d)}\n\n---\n\n${buildSpec(d.direction, d.brief, composeDNA(d.brief, d.direction, v))}`;
+      assert.equal(specBundle.decideDesignText(b, v), mcp, `${b} v${v}`);
+    }
+  });
+  t("playground: the bundles carry no node code and stay small", () => {
+    for (const f of ["engine.js", "spec.js"]) assert.doesNotMatch(readFileSync(new URL(f, PG), "utf8"), /["']node:|readFileSync|fileURLToPath/, `${f} has no filesystem`);
+    const gz = (f) => gzipSync(readFileSync(new URL(f, PG))).length;
+    assert.ok(gz("engine.js") < 160_000, `engine.js ${gz("engine.js")} B gzip`);
+    assert.ok(gz("library.json") < 240_000, `library.json ${gz("library.json")} B gzip`);
+    const html = readFileSync(new URL("index.html", PG), "utf8");
+    assert.match(html, /<label for="q">/, "the brief input has a label");
+    assert.match(html, /aria-live="polite"/, "results are announced");
+    assert.match(html, /src="app\.js"/);
+    assert.doesNotMatch(html, /src="\//, "assets load relative to the page (GitHub Pages serves it under /TasteKit/)");
+  });
+  t("playground: every recipe it links to has its anchor in its lab", () => {
+    const LABS = [["nav-lab", NAV_RECIPES], ["hero-lab", HEROES], ["stats-lab", STATS_RECIPES], ["gallery-lab", WORK_RECIPES], ["features-lab", FEATURES], ["how-it-works-lab", PROCESS_RECIPES],
+      ["team-lab", TEAM_RECIPES], ["pricing-lab", PRICING_RECIPES], ["testimonials-lab", TESTIMONIALS], ["faq-lab", FAQ_RECIPES], ["contact-lab", CONTACT_RECIPES], ["footer-lab", FOOTERS], ["moments-lab", MOMENTS]];
+    const html = Object.fromEntries(LABS.map(([dir]) => [dir, readFileSync(new URL(`../../${dir}/index.html`, import.meta.url), "utf8")]));
+    for (const [dir, recipes] of LABS) for (const r of recipes) assert.ok(html[dir].includes(`id="${r.id}"`), `${dir} has #${r.id}`);
+    for (const b of BRIEFS) {
+      const p = nodeRun(b, 0);
+      for (const s of p.sections.filter((x) => x.lab)) assert.ok(html[s.lab.dir].includes(`id="${s.lab.anchor}"`), `${b}: ${s.lab.dir}#${s.lab.anchor}`);
+      assert.ok(p.sections.filter((x) => ["nav", "hero", "footer"].includes(x.slot)).every((x) => x.lab && x.family && x.why.length && x.phone), `${b}: nav, hero and footer carry family, reasons, phone plan and lab`);
+    }
+  });
+}
 
 console.log(`✔ unit: ${n} regression groups passed`);
