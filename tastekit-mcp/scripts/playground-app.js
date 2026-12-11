@@ -104,6 +104,8 @@ function render(plan) {
   const upper = t && t.setting.displayCase === "upper" ? "text-transform:uppercase;" : "";
   const sample = plan.request.replace(/[,.;:!?].*$/, "").trim() || plan.request;
   const pal = plan.color.theme === "dark" ? plan.color.dark : plan.color.light;
+  const bg = plan.background;
+  const bgState = !bg ? "" : bg.kind === "living" ? (bg.live ? "Living · moves here" : "Living, held still") : bg.kind === "reactive" ? "Answers the pointer" : "Still surface";
   const moments = plan.moments.length
     ? plan.moments.map((m) => `<div><dt class="mono">On ${esc(m.label.toLowerCase())}</dt><dd><a class="u" href="../moments-lab/index.html#${encodeURIComponent(m.id)}">${esc(m.name)}&nbsp;↗</a><p>${esc(m.what)}</p></dd></div>`).join("")
     : `<div><dt class="mono">Scroll moments</dt><dd>None for this brief<p>${plan.motion.level === "subtle" ? "Trust comes from calm here, so no section moves on scroll." : "No section of this page carries one."}</p></dd></div>`;
@@ -142,9 +144,9 @@ function render(plan) {
   </section>
 
   <section class="block" aria-labelledby="h-tc">
-    <div class="b-head"><p class="mono">04 · Type and colour</p><h3 id="h-tc">The pairing <em>and the palette.</em></h3><p>Set in the real fonts, filled with the real tokens. ${plan.color.theme === "dark" ? "The page is dark, so the card is too." : ""}</p></div>
+    <div class="b-head"><p class="mono">04 · Type and colour</p><h3 id="h-tc">The pairing, <em>the palette and the surface.</em></h3><p>Set in the real fonts, filled with the real tokens${bg && t ? `, on the background the engine picked (${esc(bg.name)}), running in this palette` : ""}. ${plan.color.theme === "dark" ? "The page is dark, so the card is too." : ""}</p></div>
     <div class="tc">
-      ${t ? `<div class="spec-card" style="${paletteVars(plan.color)};${ty};--pbtn:${r}">
+      ${t ? `${bg ? `<div class="bgstage" style="${paletteVars(plan.color)}"><iframe title="${esc(bg.name)}, the background the engine picked, running in this palette" tabindex="-1" aria-hidden="true" sandbox="allow-scripts" loading="lazy"></iframe>` : ""}<div class="spec-card" style="${paletteVars(plan.color)};${ty};--pbtn:${r}">
         <div class="spec-top">
           <p class="spec-k"><span>${esc(t.display.family)} + ${esc(t.body.family)}</span><span>${esc(plan.color.mood.name)}</span></p>
           <p class="spec-big" style="font-weight:${t.setting.displayWeight || 400};letter-spacing:${esc(t.setting.displayTracking || "normal")};${upper}">${esc(sample)}</p>
@@ -156,7 +158,7 @@ function render(plan) {
           <div><b style="font-family:var(--fd)">${esc(t.display.family)}</b><small>Display · ${esc(t.display.classification)} · ${esc(t.display.source)}</small></div>
           <div><b style="font-family:var(--fb)">${esc(t.body.family)}</b><small>Body · ${esc(t.body.classification)} · ${esc(t.body.source)}</small></div>
         </div>
-      </div>` : ""}
+      </div>${bg ? `<p class="bgcap mono"><span>Behind it: ${esc(bg.name)}</span><span>${esc(bgState)}</span></p></div>` : ""}` : ""}
       <div class="tc-side">
         <dl class="pair">
           <div><dt class="mono">Why</dt><dd>${t ? esc(t.contrast) : "No pairing in the library fits."}</dd></div>
@@ -164,6 +166,7 @@ function render(plan) {
           ${t && t.mono ? `<div><dt class="mono">Mono</dt><dd>${esc(t.mono.family)}</dd></div>` : ""}
           ${t && t.alternatives.length ? `<div><dt class="mono">Or</dt><dd>${t.alternatives.map(esc).join(" · ")}</dd></div>` : ""}
           <div><dt class="mono">Colour</dt><dd>${esc(plan.color.mood.name)}${plan.color.system ? ` · ${esc(plan.color.system)}` : ""}</dd></div>
+          ${bg ? `<div><dt class="mono">Surface</dt><dd><a class="u" href="../${esc(bg.lab.dir)}/index.html#${encodeURIComponent(bg.lab.anchor)}">${esc(bg.name)}&nbsp;↗</a><p class="bgwhy">${esc(bg.family)} · ${esc(bg.where)}. ${esc(bg.why.map((w) => w.replace(/^\w/, (c) => c.toUpperCase())).join(". "))}.${bg.still ? ` Held still: ${esc(bg.still)}.` : ""}</p><p class="row-phone">${PHONE}<span><span class="sr-only">On a phone: </span>${esc(bg.phone)}</span></p></dd></div>` : `<div><dt class="mono">Surface</dt><dd>Plain: the brief asked for no background.</dd></div>`}
           <div><dt class="mono">Buttons</dt><dd>${esc(plan.ui.buttonShape)}, ${r === "999px" ? "fully round" : r + " corners"}</dd></div>
         </dl>
         ${swatches(plan.color.light, `Light <em>${plan.color.theme === "light" ? "· the page" : ""}</em>`, false)}
@@ -195,6 +198,17 @@ function render(plan) {
       <pre id="ans-pre" tabindex="0" aria-label="The full decide_design answer">…</pre>
     </details>
   </section>`;
+
+  // The picked background, live behind the type card: the recipe's own code in a sandboxed frame, in this palette.
+  if (bg && t) {
+    const token = plan.seed + ":" + bg.id;
+    out.dataset.bg = token;
+    import("./backgrounds.js").then((m) => {
+      const f = out.querySelector(".bgstage iframe");
+      if (!f || out.dataset.bg !== token) return;
+      f.srcdoc = m.doc(bg.id, plan.color.vars, { reduced: still.matches || !bg.live, extraCss: ".bg-content{display:none}" });
+    }).catch(() => {});
+  }
 
   // Rows and the spine light each other up.
   const rows = [...out.querySelectorAll(".row")], blocks = [...out.querySelectorAll(".sp")];

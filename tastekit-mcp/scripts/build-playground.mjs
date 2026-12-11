@@ -7,6 +7,8 @@
 //                      only when the visitor asks to see or copy it
 //   index.html         the page, in the site's shared shell (scripts/playground-page.mjs, scripts/shell.mjs)
 //   app.js             the page's script (scripts/playground-app.js): runs the brief, draws the answer
+//   backgrounds.js     every background recipe's HTML, CSS and JS with the shared runtime (scripts/bg-demo.mjs),
+//                      loaded when the answer is drawn, to run the picked background live behind the type card
 // Run after `tsc` (it reads dist/lib/library.js). scripts/unit.mjs checks both bundles answer exactly as node does.
 import { build } from "esbuild";
 import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -14,6 +16,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { playgroundPage } from "./playground-page.mjs";
+import { BG_BASE, BG_DOC_SRC, BG_RUNTIME, DEMO_MEDIA, DEMO_PARTS } from "./bg-demo.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = join(HERE, "..");
@@ -44,6 +47,7 @@ const STRIP = {
   "testimonials.ts": ["TESTIMONIALS", ["summary", "motion", "type"]], "work.ts": ["WORK_RECIPES", ["summary", "motion", "type"]],
   "moments.ts": ["MOMENTS", ["html", "css", "js", "knobs", "reducedMotion", "mobile", "avoidWhen"]], "motifs.ts": ["MOTIFS", ["html", "css", "placeholderFill", "slop"]],
   "motion.ts": ["MOTION", ["html", "css", "js", "notes"]],
+  "backgrounds.ts": ["BG_RECIPES", ["html", "css", "js", "checks", "contrast", "perf", "reduced", "donts", "seenOn", "fits", "wrong", "tokens", "summary", "cost"]],
 };
 // nav's top-level `bar` is prose; its phone plan's `bar` is the one line the page shows.
 const ts = (await import("typescript")).default;
@@ -112,16 +116,26 @@ for (const n of lib.niches) n.cliches = [];
 for (const st of lib.styles) for (const k of ["recipe", "color", "references", "sloppyVersion", "accessibility", "performance", "browserSupport", "typography", "components", "motion", "intensity", "summary", "era"]) delete st[k];
 writeFileSync(join(OUT, "library.json"), JSON.stringify(lib));
 
-// 3. The page.
+// 3. The backgrounds, live: the recipes' own code (engine.js ships without it), loaded after the answer is drawn.
+writeFileSync(join(OUT, "backgrounds.js"), `// The background recipes as live demos for the Brief Playground (built by scripts/build-playground.mjs).
+export const BASE = ${JSON.stringify(BG_BASE.css)};
+export const RUNTIME = ${JSON.stringify(BG_RUNTIME)};
+export const PARTS = ${JSON.stringify(DEMO_PARTS)};
+export const CREDITS = ${JSON.stringify(Object.fromEntries(Object.entries(DEMO_MEDIA).map(([k, v]) => [k, v.credit])))};
+${BG_DOC_SRC}
+export const doc = (id, vars, o) => bgDoc(PARTS[id], BASE, RUNTIME, vars, o);
+`);
+
+// 4. The page.
 const size = (f) => {
   const buf = readFileSync(join(OUT, f));
   return { raw: statSync(join(OUT, f)).size, gzip: gzipSync(buf, { level: 9 }).length };
 };
-const sizes = { engine: size("engine.js"), library: size("library.json"), spec: size("spec.js"), full: size("library-full.json") };
+const sizes = { engine: size("engine.js"), library: size("library.json"), spec: size("spec.js"), full: size("library-full.json"), bg: size("backgrounds.js") };
 const { version } = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
 writeFileSync(join(OUT, "index.html"), playgroundPage({ sizes, niches: lib.niches.length, version }));
 copyFileSync(join(HERE, "playground-app.js"), join(OUT, "app.js"));
 
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
 const line = (f, s) => `${f} ${kb(s.raw)} (${kb(s.gzip)} gzip)`;
-console.error(`playground: ${line("engine.js", sizes.engine)} + ${line("library.json", sizes.library)}; on demand ${line("spec.js", sizes.spec)} + ${line("library-full.json", sizes.full)} → ${join(OUT, "index.html")}`);
+console.error(`playground: ${line("engine.js", sizes.engine)} + ${line("library.json", sizes.library)}; on demand ${line("spec.js", sizes.spec)} + ${line("library-full.json", sizes.full)}; after the answer ${line("backgrounds.js", sizes.bg)} → ${join(OUT, "index.html")}`);

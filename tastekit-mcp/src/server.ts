@@ -24,6 +24,7 @@ import { teamCatalog } from "./lib/team.js";
 import { workCatalog } from "./lib/work.js";
 import { contactCatalog } from "./lib/contact.js";
 import { storyCatalog } from "./lib/stories.js";
+import { backgroundCatalog } from "./lib/backgrounds.js";
 import { navCatalog } from "./lib/nav.js";
 import { heroCatalog } from "./lib/hero.js";
 import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
@@ -37,7 +38,7 @@ Whenever the user asks you to design or build a UI (page, site, landing page, po
 3. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself at phone and desktop widths. A clean lint is not proof of good design.
 4. Show the result with TasteKit's decision table; the user steers in plain words ("calmer", "darker", "more playful") or asks for another take (variant).
 Use start_design_brief + recommend_directions + get_design_spec only when the user explicitly wants to choose the direction themselves.
-Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_work_catalog, get_team_catalog, get_faq_catalog, get_contact_catalog, get_story_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
+Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_work_catalog, get_team_catalog, get_faq_catalog, get_contact_catalog, get_story_catalog, get_background_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
 Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -318,6 +319,17 @@ export function createServer(): McpServer {
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'flavour-spin'), family id (e.g. 'tour'), niche id (e.g. 'coffee-cafe'), object (e.g. 'drink') or engine (e.g. 'canvas-frames')") },
     },
     async ({ id }) => text(storyCatalog(id)),
+  );
+
+  server.registerTool(
+    "get_background_catalog",
+    {
+      title: "Get backgrounds catalog",
+      description:
+        "The backgrounds catalog: the surface sections sit on, from quiet to living. Paper grain, a halftone ramp, a tonal wash, a soft gradient mesh, a sky that follows the visitor's clock, a fading dot grid, a blueprint, contour lines, a spotlight that follows the pointer, a glow behind the product, rays from above, window light on a wall, drifting colour fields (aurora), a liquid gradient and silk or metal folds on the GPU, a starfield, a dithered field, an ASCII field, a brand duotone photo, a photo or a film under a wash, frosted glass over colour, terrazzo and marble. Each reads only the palette tokens (it recolours with the brand and the theme), names the briefs it fits and where it is wrong (no shader on a law firm, no starfield on a bakery), gives the build in plain CSS/SVG or a small vanilla canvas or WebGL program (no library) with a shared runtime that starts near the screen, pauses off screen and in a hidden tab, caps fps and pixel ratio and keeps a CSS poster, the contrast rule and the scrim text needs (WCAG AA), the reduced-motion and reduced-transparency plans, a phone plan and where on the page it belongs. 24 recipes in 8 families, studied from 731 Dribbble shots. No args: list all. `id`: one recipe in full with its code. A family id, niche id, kind (static, reactive, living) or engine (css, svg, css-js, canvas, webgl, video) filters the list. decide_design already picks one for every page (quiet by default, living only at expressive or cinematic motion or when asked, one per page); use this to read it in full or when the user wants another (then pass `background` to decide_design / get_design_spec, or `background: \"none\"`).",
+      inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'mesh-gradient'), family id (e.g. 'living'), niche id (e.g. 'ai-product'), kind (e.g. 'living') or engine (e.g. 'webgl')") },
+    },
+    async ({ id }) => text(backgroundCatalog(id)),
   );
 
   server.registerTool(

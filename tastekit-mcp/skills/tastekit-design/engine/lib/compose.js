@@ -10,13 +10,14 @@ import { pickPricing, pricingAsPattern } from "./pricing.js";
 import { STATS_ASK, briefFigures, pickStats, statsAsPattern } from "./stats.js";
 import { FAQ_ASK, FAQ_NO, FAQ_SIGNAL, faqAsPattern, pickFaq } from "./faq.js";
 import { heroAsPattern, pickHero } from "./hero.js";
-import { navAsPattern, pickNav } from "./nav.js";
+import { heroIsPhoto, navAsPattern, pickNav } from "./nav.js";
 import { WORK_ASK, WORK_NO, pickWork, workAsPattern, workKind, workSlot, workSlotFor } from "./work.js";
 import { CONTACT_ASK, CONTACT_NO, contactAsPattern, pickContact } from "./contact.js";
 import { pickStory, storyAsPattern, storySkipReason } from "./stories.js";
+import { WEBGL_SURFACE, pickBackground } from "./backgrounds.js";
 import { TEAM_ASK, TEAM_NAMED, TEAM_NO, TEAM_SIGNAL, pickTeam, teamAsPattern } from "./team.js";
 import { pickUiSystem } from "./ui-system.js";
-import { motionLevel, tokenize } from "./brief-utils.js";
+import { motionLevel, themeChoice, tokenize } from "./brief-utils.js";
 import { buildPalette, resolveRoles, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch } from "./color.js";
 import { pickColorSystem, pickSystems } from "./systems.js";
 import { pickMotion } from "./motion-pick.js";
@@ -703,7 +704,24 @@ export function composeDNA(brief, direction, variant = 0) {
     const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
     const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
     const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, work, contact, story, nav, layout };
+    // The surface under the sections: the background the brief names, else the asked style's surface, else the texture
+    // motif, else a quiet surface for this niche, feel and palette. One per page, so never two living ones; a living one
+    // never shares the hero with a WebGL signature or a hero moment, and never takes the story's section.
+    const heroMoment = !!motion?.moments.some((m) => m.slot === "hero");
+    const surface = motion?.webgl ? WEBGL_SURFACE[motion.webgl.id] : undefined;
+    const background = pickBackground({
+        brief, nicheId: niche?.id, directionWords: primary, level: motionLevel(brief),
+        theme: themeChoice(brief, direction?.defaultTheme ?? "light"),
+        inkOnly: colorSystem?.accentMode === "ink" || rgbToOklch(hexToRgb(color.scales.primary.source)).c < 0.04,
+        styleId: style?.style.id, motifId: imagery.motifs.primary.id, heroPhoto: heroIsPhoto(hero.recipe),
+        heroBusy: (!!motion?.webgl && !surface) || heroMoment, webgl: !!motion?.webgl && !surface, webglSurface: surface,
+        slots: layout.sections.map((s) => s.slot), momentSlots: (motion?.moments ?? []).map((m) => m.slot),
+        rand: rng(seedFrom(seed, "background")),
+    });
+    // A WebGL surface shader from the motion layer gives way to the living background (one living surface per page).
+    if (motion?.webgl && surface && background?.recipe.kind === "living")
+        motion.webgl = undefined;
+    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, work, contact, story, background, nav, layout };
 }
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */
 function applyColorSystem(p, cs) {

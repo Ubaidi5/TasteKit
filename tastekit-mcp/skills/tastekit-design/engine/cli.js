@@ -22,6 +22,7 @@ import { teamCatalog } from "./lib/team.js";
 import { workCatalog } from "./lib/work.js";
 import { contactCatalog } from "./lib/contact.js";
 import { storyCatalog } from "./lib/stories.js";
+import { backgroundCatalog } from "./lib/backgrounds.js";
 import { navCatalog } from "./lib/nav.js";
 import { heroCatalog } from "./lib/hero.js";
 import { readFileSync } from "node:fs";
@@ -91,6 +92,7 @@ const brief = () => ({
     work: flags.work,
     contact: flags.contact,
     story: flags.story,
+    background: flags.background,
 });
 switch (cmd) {
     case "niche": {
@@ -235,6 +237,12 @@ switch (cmd) {
         out(contactCatalog(pos.join(" ") || undefined));
         break;
     }
+    case "background":
+    case "backgrounds":
+    case "bg": {
+        out(backgroundCatalog(pos.join(" ") || undefined));
+        break;
+    }
     case "story":
     case "stories":
     case "motion-story": {
@@ -322,5 +330,6 @@ switch (cmd) {
   spec --direction --product --vibe   full design spec (design DNA)
   recipes [ids...]                    motion recipes
   audit <files> [--fonts "A,B"]       anti-slop audit
+  backgrounds [id|family|niche|kind]  backgrounds catalog (paper grain … living shaders)
 Common: --variant N re-rolls choices for the same brand.`);
 }

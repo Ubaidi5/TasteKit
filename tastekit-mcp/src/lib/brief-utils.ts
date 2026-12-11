@@ -42,6 +42,8 @@ export interface Brief {
   contact?: string;
   /** a motion story (scroll-driven product story) recipe or family from the stories catalog (id or name), or "none" */
   story?: string;
+  /** a background (the surface sections sit on) from the backgrounds catalog (id, family or name), or "none" */
+  background?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";

@@ -194,6 +194,8 @@ export function pickImagery(opts) {
     return { budget, shots, noImage, treatment, frame, motifs: { primary, accent } };
 }
 const list = (xs) => xs.map((x) => `- ${x}`).join("\n");
+/** The spec's one-line version of SOURCING[0..3]; the URL formats and steps come with get_imagery and the skill. */
+export const SOURCING_SHORT = "Hot-link free photos by URL, no API key: Unsplash first (never Unsplash+ or plus.unsplash.com), Pexels as the fallback, Openverse or a Wikipedia file for real places, artworks and history (credit CC BY files). The exact search steps and URL formats (size, crop, quality) come with `get_imagery` or `tastekit-imagery/references/photos.md`; `source.unsplash.com` is dead.";
 export const SOURCING = [
     "Hot-link free photos by URL (verified Dec 2026; no API key). Never download them into the project unless the user asks. Don't use the same photo twice.",
     "**Unsplash first:** fetch `https://unsplash.com/s/photos/<2–3 specific words>`, pick a `/photos/<slug>-<id>` whose slug matches the shot, fetch that page for its `images.unsplash.com/photo-…` URL and photographer. Skip anything on `plus.unsplash.com` or marked Unsplash+ (paid licence). URL: `https://images.unsplash.com/photo-…?w=<2× display width, max 2400>&h=<px>&fit=crop&crop=entropy&q=70&auto=format`. (`source.unsplash.com` is dead.)",
@@ -205,7 +207,8 @@ export const SOURCING = [
     "If you can't reach the web, or a photo fails to load, don't use grey boxes, picsum or emoji: render the graphic-language placeholder frame below at the same aspect ratio, with the same data-replace label.",
     "Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.",
 ];
-export function imageryBlock(im, sourcesNote = "") {
+/** `surface`: the background recipe id when the primary motif became the page's background (its CSS lives there). */
+export function imageryBlock(im, sourcesNote = "", surface, sourcesFull = true) {
     // Index tiles (one per real product/project) sit outside the editorial budget, so they are counted apart:
     // a single total ("15 images, budget 6–9") reads as a plan that breaks its own budget.
     const sum = (f) => im.shots.filter(f).reduce((n, s) => n + s.count, 0);
@@ -229,24 +232,24 @@ ${im.frame.css}
 \`\`\`
 
 ### Sourcing (no API keys)
-${list(SOURCING)}
+${list(sourcesFull ? SOURCING : [SOURCING_SHORT, ...SOURCING.slice(4)])}
 ${sourcesNote}
 
-${motifBlock(im.motifs)}`;
+${motifBlock(im.motifs, surface)}`;
 }
-export function motifBlock(m) {
-    const one = (x, role) => `### ${role}: ${x.name} (\`${x.id}\`)
+export function motifBlock(m, surface) {
+    const one = (x, role, asSurface) => `### ${role}: ${x.name} (\`${x.id}\`)
 ${x.what}
 - Where: ${x.where}
 - How much: ${x.howMuch}
 - Don't: ${x.slop}
-\`\`\`css
+${asSurface ? `- It is the page's surface: build it from the **Background** block below (\`${asSurface}\`), the same texture with its phone plan; reuse that colour and mask for placeholders and gutters.` : `\`\`\`css
 ${motifCss(x)}
-\`\`\`${x.html ? `\n\`\`\`html\n${x.html}\n\`\`\`` : ""}`;
+\`\`\`${x.html ? `\n\`\`\`html\n${x.html}\n\`\`\`` : ""}`}`;
     return `## Graphic language
 The brand's own marks, so the page has identity before (and between) the photos. Use the primary motif in its places; the accent at most twice.
 
-${one(m.primary, "Primary motif")}
+${one(m.primary, "Primary motif", surface)}
 ${m.accent ? `\n${one(m.accent, "Accent motif")}` : ""}
 
 ### Placeholder frame (no photo yet, or a photo failed)

@@ -33,7 +33,7 @@ const GOOD = `<html><head><meta name="viewport" content="width=device-width, ini
 
 async function exercise(client, label) {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_contact_catalog", "get_copy_guide", "get_design_spec", "get_faq_catalog", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_nav_catalog", "get_niche_playbook", "get_pricing_catalog", "get_process_catalog", "get_stats_catalog", "get_story_catalog", "get_team_catalog", "get_testimonials_catalog", "get_typography", "get_visual_style", "get_work_catalog", "list_directions", "recommend_directions", "start_design_brief"]);
+  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_background_catalog", "get_color_palette", "get_contact_catalog", "get_copy_guide", "get_design_spec", "get_faq_catalog", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_nav_catalog", "get_niche_playbook", "get_pricing_catalog", "get_process_catalog", "get_stats_catalog", "get_story_catalog", "get_team_catalog", "get_testimonials_catalog", "get_typography", "get_visual_style", "get_work_catalog", "list_directions", "recommend_directions", "start_design_brief"]);
   const prompts = (await client.listPrompts()).prompts.map((p) => p.name);
   assert.ok(prompts.includes("design"));
 
@@ -91,6 +91,16 @@ async function exercise(client, label) {
   assert.match(story, /ffmpeg/);
   assert.match(await call("get_story_catalog", {}), /# Motion stories catalog — \d+ recipes in \d+ families/);
   assert.match(await call("get_story_catalog", { id: "drink" }), /flavour-spin/);
+  assert.match(bake, /## Background — /, "every page gets a background block");
+  const aurora = await call("decide_design", { request: "an AI note-taking app with an aurora background" });
+  assert.match(aurora, /## Background — Drifting colour fields \(`aurora-blobs`/, "asking for an aurora gets the drifting fields");
+  const bg = await call("get_background_catalog", { id: "liquid-gradient" });
+  assert.match(bg, /## Background — Liquid gradient/);
+  assert.match(bg, /BG\.webgl/, "a living recipe carries its code");
+  assert.match(bg, /const BG = \(\(\) =>/, "and the shared runtime");
+  assert.match(await call("get_background_catalog", {}), /# Backgrounds catalog — \d+ recipes in \d+ families/);
+  assert.match(await call("get_background_catalog", { id: "living" }), /silk-folds/);
+  assert.doesNotMatch(await call("get_background_catalog", { id: "law-consulting" }), /liquid-gradient|starfield/, "no shader or starfield offered to a law firm");
   const wk = await call("get_work_catalog", { id: "before-after-slider" });
   assert.match(wk, /## Work — Before and after slider/);
   assert.match(wk, /Every work section on phones:/);
@@ -217,7 +227,7 @@ async function exercise(client, label) {
   const badDir = await client.callTool({ name: "get_design_spec", arguments: { directionId: "nope", product: "x", vibe: "y" } });
   assert.ok(badDir.isError);
 
-  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, features, testimonials, process, pricing, stats, work, team, faq, contact, stories, nav, footers, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
+  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, features, testimonials, process, pricing, stats, work, team, faq, contact, stories, backgrounds, nav, footers, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
   return spec;
 }
 
