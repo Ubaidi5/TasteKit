@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Attar House · Hand-blended attar and perfume oils from Lahore's walled city</title>
 <meta name="description" content="Attar House blends alcohol-free attar and perfume oils by hand beside Wazir Khan Chowk, Lahore. Order online or on WhatsApp, 3, 6 and 12 ml, delivered across Pakistan in 2 to 4 days.">
-<!-- TasteKit design DNA #1poikwc: Warm Organic (variant 0, engine b54f3ec) × Beauty, skincare, fragrance · Gambarino + Amulya · burnt-amber ramp #A65D25 · motion expressive · story: pour-fill · signature: layered-rise on the heritage block -->
+<!-- TasteKit design DNA: Warm Organic (variant 0, engine ceaa9d2, round two) × Beauty, skincare, fragrance · Gambarino + Amulya · burnt-amber ramp #A65D25 · motion expressive · story: pour-fill · signature: layered-rise on the heritage block · nav centred-split · reviews rating-summary -->
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=amulya@300,400,500&display=swap" rel="stylesheet">
@@ -93,6 +93,8 @@ h1, .display { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4
 h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 400; line-height: 1.1; letter-spacing: 0em; text-wrap: balance; font-synthesis: none; }
 body { font-size: 16px; font-weight: 300; line-height: 1.45; }
 h1 em, h1 i, h2 em, h2 i { font-style: normal; }
+b, strong { font-weight: 500; }
+body { font-synthesis: none; }
 @media (max-width: 767px) {
   h1, .display { line-height: 1.2; letter-spacing: 0; }
   h2 { line-height: 1.24; letter-spacing: 0; }
@@ -160,64 +162,64 @@ button { font: inherit; color: inherit; }
 
 /* graphic language */
 .stamp { width: 112px; aspect-ratio: 1; color: var(--primary-700); }
-.stamp text { font: 600 8.5px var(--font-body); letter-spacing: .12em; text-transform: uppercase; fill: currentColor; }
+.stamp text { font: 500 8.5px var(--font-body); letter-spacing: .12em; text-transform: uppercase; fill: currentColor; }
 .stamp circle { fill: var(--primary-100); stroke: currentColor; stroke-width: 1; }
 .blob { position: absolute; z-index: -1; width: min(70%, 520px); aspect-ratio: 1; background: var(--primary-100); border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
 .blob.is-alt { background: var(--secondary-100); border-radius: 58% 42% 38% 62% / 55% 38% 62% 45%; }
 .float { animation: float 6s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-10px); } }
 
-/* ---------- Header: reserve-header ---------- */
+/* ---------- Header: centred-split ---------- */
 .bar { position: sticky; top: 0; z-index: 40; height: var(--bar-h); background: color-mix(in oklch, var(--bg) 92%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid color-mix(in oklch, var(--text) 10%, transparent); }
 @media (prefers-reduced-transparency: reduce) { .bar { background: var(--bg); backdrop-filter: none; } }
-.bar-in { height: 100%; display: flex; align-items: center; gap: 28px; width: min(100% - 6vw, 1440px); margin-inline: auto; }
-.brand { font: 400 26px/1 var(--font-display); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+/* three zones in a grid (1fr auto 1fr) so the logo is truly centred whatever the link widths */
+.bar-in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 32px; padding-inline: clamp(20px, 3.4vw, 56px); }
+.brand { grid-column: 2; grid-row: 1; font: 400 28px/1 var(--font-display); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
 .brand svg { width: 22px; height: 30px; color: var(--primary-600); }
-.links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15.5px; font-weight: 400; text-decoration: none; border-radius: var(--radius-pill); }
-.links a:hover { background: color-mix(in oklch, var(--text) 6%, transparent); }
-.links a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
-.bar-end { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 400; text-decoration: none; min-height: 44px; padding: 0 6px; white-space: nowrap; }
-.status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary-600); box-shadow: 0 0 0 3px color-mix(in oklch, var(--secondary-600) 22%, transparent); }
-.status.is-closed .dot { background: var(--neutral-400); box-shadow: none; }
-.tel { font-size: 14.5px; font-weight: 400; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
-.bag { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 0; background: color-mix(in oklch, var(--text) 6%, transparent); display: inline-grid; place-items: center; cursor: pointer; }
-.bag svg { width: 20px; height: 20px; }
-.bag-count { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-text); font: 500 12px/20px var(--font-body); text-align: center; }
+.zone-l { grid-column: 1; grid-row: 1; justify-self: start; }
+.zone-r { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 8px; }
+.links { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.links a, .tel, .bag-w { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font: 500 12.5px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.links a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 8px; text-decoration-thickness: 1px; transition: text-decoration-color .3s var(--ui-ease); }
+.links a:hover { text-decoration-color: currentColor; }
+.links a[aria-current] { text-decoration-color: currentColor; }
+.tel { letter-spacing: .06em; }
+.bag-w { gap: 8px; border: 0; background: none; cursor: pointer; color: inherit; }
+.bag-w svg { width: 20px; height: 20px; display: none; }
+.bag-count { min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-text); font: 500 12px/20px var(--font-body); letter-spacing: 0; text-align: center; }
 .bag-count[data-n="0"] { background: var(--neutral-700); }
-.menu-btn { display: none; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 0; background: var(--text); color: var(--neutral-50); font-weight: 500; cursor: pointer; }
-.tlink.book-l { font-size: 15px; white-space: nowrap; }
-.btn.book svg { width: 18px; height: auto; aspect-ratio: 1; }
-.btn.book:hover svg { transform: none; }
-@media (max-width: 1360px) { .book-l { display: none !important; } }
-@media (max-width: 1180px) { .tel { display: none; } }
+.menu-btn { display: none; grid-column: 1; grid-row: 1; justify-self: start; min-height: 44px; min-width: 44px; padding: 0 4px; border: 0; background: none; font: 500 13px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+@media (max-width: 1279px) { .tel { display: none; } }
 @media (max-width: 1023px) {
-  .links, .bar .status, .bar .book { display: none; }
-  .menu-btn { display: inline-flex; align-items: center; }
   :root { --bar-h: 64px; }
-  .brand { font-size: 23px; }
+  .zone-l, .zone-r .links { display: none; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .brand { font-size: 23px; gap: 8px; }
+  .brand svg { width: 18px; height: 26px; }
+  .bag-w { width: 44px; justify-content: center; padding: 0; position: relative; }
+  .bag-w svg { display: block; }
+  .bag-w .bag-t { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .bag-count { position: absolute; top: 0; right: -4px; }
 }
-/* phone quick-actions bar */
-.qa { display: none; }
-@media (max-width: 1023px) {
-  .qa { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 39; background: var(--neutral-50); border-top: 1px solid color-mix(in oklch, var(--text) 12%, transparent); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -8px 24px -16px color-mix(in oklch, var(--primary-950) 40%, transparent); }
-  .qa a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; font-size: 13px; font-weight: 500; text-decoration: none; text-align: center; line-height: 1.15; padding: 0 6px; }
-  .qa a svg { width: 20px; height: 20px; }
-  .qa a.is-main { background: var(--accent); color: var(--accent-text); }
-  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-}
-/* fullscreen menu */
-.fs { position: fixed; inset: 0; z-index: 60; background: var(--neutral-50); padding: 0 20px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; display: none; }
-.fs.is-open { display: block; animation: fsin .2s var(--ui-ease); }
+@media (max-width: 359px) { .brand svg { display: none; } }
+/* fullscreen menu: close sits exactly where Menu was */
+.fs { position: fixed; inset: 0; z-index: 60; background: var(--neutral-50); padding: 0 20px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; display: none; flex-direction: column; }
+.fs.is-open { display: flex; }
+.motion-ok .fs.is-open { animation: fsin .2s var(--ui-ease); }
+.motion-ok .fs.is-open .fs-links li { animation: fsrise .35s var(--ui-ease) both; animation-delay: calc(var(--i) * 40ms); }
 @keyframes fsin { from { opacity: 0; } }
-.fs-top { height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; }
-.fs ul { list-style: none; margin: 8px 0 28px; padding: 0; }
-.fs ul a { display: flex; align-items: center; min-height: 56px; font: 400 32px/1.1 var(--font-display); text-decoration: none; border-bottom: 1px solid color-mix(in oklch, var(--text) 10%, transparent); }
-.fs dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0 0 20px; font-size: 16px; }
-.fs dt { color: var(--muted); }
-.fs dd { margin: 0; }
-.fs .fs-contact a { display: flex; align-items: center; min-height: 48px; font-size: 18px; font-weight: 400; }
+@keyframes fsrise { from { opacity: 0; transform: translateY(12px); } }
+.fs-top { height: var(--bar-h); flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+.fs-top .menu-btn { display: inline-flex; align-items: center; }
+.fs-top .brand { grid-column: 2; }
+.fs-links { list-style: none; margin: 8px 0 24px; padding: 0; }
+.fs-links a { display: flex; align-items: center; min-height: 56px; font: 400 34px/1.1 var(--font-display); text-decoration: none; border-bottom: 1px solid color-mix(in oklch, var(--text) 10%, transparent); }
+.fs-small { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 0; }
+.fs-small a { display: flex; align-items: center; min-height: 48px; font-size: 17px; font-weight: 400; text-underline-offset: 5px; }
+.fs-foot { margin-top: auto; padding-top: 20px; border-top: 1px solid color-mix(in oklch, var(--text) 10%, transparent); font-size: 15px; }
+.fs-foot dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0; }
+.fs-foot dt { color: var(--muted); }
+.fs-foot dd { margin: 0; }
 html.is-locked { overflow: hidden; }
 
 /* ---------- Hero: cutout-arch-window ---------- */
@@ -417,7 +419,7 @@ html.is-locked { overflow: hidden; }
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center;
   padding: clamp(64px, 14vh, 160px) 6vw; overflow: clip; }
 .rise--flip .rise-copy { order: 2; }
-.rise-stage { position: relative; aspect-ratio: 4 / 5; max-height: 80vh; justify-self: center; width: min(100%, 560px); }
+.rise-stage { position: relative; aspect-ratio: var(--rise-ratio, 4 / 5); max-height: 80vh; justify-self: center; width: min(100%, 560px); }
 .rise-block { position: absolute; border-radius: var(--radius-image, 0); will-change: transform; }
 .rise-block--a { inset: 14% 22% -9% -9%; background: var(--rise-a); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .45), 0); }
 .rise-block--b { inset: -7% -7% 42% 46%; background: var(--rise-b); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .75), 0); }
@@ -429,18 +431,16 @@ html.is-locked { overflow: hidden; }
   .rise--flip .rise-copy { order: 0; }
   .rise-stage { width: 82%; }
 }
-/* Page fit (not the recipe's knobs): the section already has its padding and wrap, and the
-   heritage pattern asks for a 4:3 photo in cols 1-7, so the stage takes the photo's ratio. */
-.her { overflow: clip; }
+/* Knob: the heritage pattern's 4:3 photo (--rise-ratio). Page fit: the section already has its padding and wrap. */
+.her { overflow: clip; --rise-ratio: 4 / 3; }
 .her .rise { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); padding: 48px 0 56px; overflow: visible; align-items: end; }
-.her .rise-stage { aspect-ratio: 4 / 3; width: 100%; max-height: none; }
+.her .rise-stage { width: 100%; max-height: none; }
 .her-copy { padding-bottom: 8px; }
 .her-copy h2 { font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1; margin-bottom: 24px; }
 .her-copy p:first-of-type::first-letter { font: 400 3.4em/.8 var(--font-display); float: left; margin: 6px 10px 0 0; color: var(--primary-700); }
 .thumbs { display: grid; grid-template-columns: repeat(6, 160px); gap: 8px; margin-top: 24px; list-style: none; padding: 0; }
 .thumbs li { margin: 0; }
 .thumbs .ph { width: 160px; height: 160px; border-radius: var(--radius-input); }
-.thumbs .ph > img { filter: sepia(.55) saturate(.7) contrast(.95) brightness(1.02); }
 .thumbs figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.3; }
 @media (max-width: 1180px) { .thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .thumbs .ph { width: 100%; height: auto; aspect-ratio: 1; } }
 @media (max-width: 800px) {
@@ -461,6 +461,10 @@ html.is-locked { overflow: hidden; }
 .tt-col { grid-row: 1 / span 3; display: grid; gap: 16px; grid-template-rows: repeat(3, 1fr); }
 .tt { background: color-mix(in oklch, var(--primary-600) 13%, var(--bg)); border-radius: var(--radius-image); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
 .tt h3 { font: 400 22px/1.2 var(--font-display); }
+.tt-in { background: var(--primary-700); color: var(--primary-50); }
+.tt-in h3 { font-size: 26px; }
+.tt-in p { color: color-mix(in oklch, var(--primary-50) 82%, transparent); font-size: 15px; margin: 0; }
+.tt-in a { color: var(--primary-50); }
 .tt a { font-size: 15px; font-weight: 400; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-underline-offset: 4px; }
 .pt { position: relative; border-radius: var(--radius-image); overflow: hidden; display: block; text-decoration: none; color: var(--neutral-50); min-height: 220px; }
 .pt .ph { position: absolute; inset: 0; }
@@ -487,42 +491,57 @@ html.is-locked { overflow: hidden; }
   .pt:not(.wide) .pt-cap span { display: none; }
   .tt-col { grid-column: 1 / -1; grid-row: auto; display: block; order: 2; }
   .tt { background: none; padding: 0; border-radius: 0; border-top: 1px solid color-mix(in oklch, var(--text) 14%, transparent); flex-direction: row; align-items: center; min-height: 48px; }
+  .tt-in { grid-column: 1 / -1; order: 3; color: var(--text); border-bottom: 1px solid color-mix(in oklch, var(--text) 14%, transparent); }
+  .tt-in h3 { font-size: 17px; }
+  .tt-in p { display: none; }
+  .tt-in a { color: inherit; }
   .tt h3 { font: 400 17px/1.25 var(--font-body); }
   .tt a { white-space: nowrap; }
   .pt.wide .pt-cap { right: 68px; }
 }
 
-/* ---------- Testimonials: card-deck ---------- */
-.deck-wrap .grid { align-items: center; }
-.deck-head { grid-column: 1 / span 5; }
-.deck-head p { max-width: 36ch; margin-top: 16px; }
-.deck-ctl { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
-.deck-ctl button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid color-mix(in oklch, var(--text) 25%, transparent); background: transparent; cursor: pointer; display: grid; place-items: center; }
-.deck-ctl button:hover { background: color-mix(in oklch, var(--text) 6%, transparent); }
-.deck-ctl svg { width: 18px; height: 18px; }
-.deck-count { font: 500 14px/1 var(--font-mono); min-width: 64px; }
-.deck { grid-column: 7 / span 6; position: relative; height: 380px; }
-.card { position: absolute; inset: 0 auto auto 50%; width: min(520px, 100%); translate: -50% 0; min-height: 340px; border-radius: var(--radius-card); padding: 36px 36px 28px; transition: transform .4s cubic-bezier(.4,0,.2,1), opacity .4s; display: flex; flex-direction: column; }
-.card:nth-child(3n+1) { background: var(--primary-100); }
-.card:nth-child(3n+2) { background: var(--neutral-200); }
-.card:nth-child(3n+3) { background: var(--primary-200); }
-.card .q { font: 400 56px/.6 var(--font-display); color: var(--primary-700); height: 28px; }
-.card blockquote { margin: 0; font-size: 18.5px; line-height: 1.5; font-weight: 300; flex: 1; }
-.card footer { display: flex; align-items: center; gap: 12px; border-top: 1px solid color-mix(in oklch, var(--text) 16%, transparent); padding-top: 16px; margin-top: 20px; font-size: 14.5px; }
-.card .ini { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-700); color: var(--primary-50); display: grid; place-items: center; font-weight: 500; font-size: 14px; flex: none; }
-.card footer b { display: block; font-weight: 500; }
-.card[data-pos="0"] { z-index: 3; transform: none; }
-.card[data-pos="1"] { z-index: 2; transform: translate(12px, 12px) rotate(3deg); }
-.card[data-pos="2"] { z-index: 1; transform: translate(-12px, 14px) rotate(-4deg); }
-.card[data-pos="3"], .card[data-pos="4"], .card[data-pos="5"] { z-index: 0; transform: translate(0, 16px) rotate(-1deg); opacity: 0; }
-.card.is-out { transform: translateX(120%) rotate(12deg) !important; z-index: 4 !important; }
+/* ---------- Testimonials: rating-summary ---------- */
+.revs .grid { align-items: start; }
+.rv-sum { grid-column: 1 / span 4; position: sticky; top: calc(var(--bar-h) + 32px); }
+.rv-list { grid-column: 6 / span 7; }
+.rv-sum h2 { font-size: clamp(2rem, 3vw, 2.75rem); }
+.rv-sum h2 .rv-c { color: var(--muted); }
+.rv-flag { display: inline-flex; gap: 8px; align-items: baseline; margin: 16px 0 24px; padding: 10px 14px; border-radius: var(--radius-input); background: var(--primary-100); color: var(--primary-900); font-size: 14px; line-height: 1.4; }
+.rv-flag b { font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; flex: none; }
+.rv-score { display: flex; align-items: baseline; gap: 6px; margin: 0; }
+.rv-score .n { font: 400 64px/1 var(--font-display); }
+.rv-score .of { font-size: 18px; color: var(--muted); }
+.stars { display: block; width: 104px; height: 18px; color: var(--primary-600); }
+.rv-src { margin: 10px 0 20px; font-size: 14px; color: var(--muted); }
+.rv-bars { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; }
+.rv-bars li { display: grid; grid-template-columns: 14px 1fr 40px; gap: 10px; align-items: center; font-size: 13.5px; }
+.rv-bars .tr { height: 8px; border-radius: var(--radius-pill); background: color-mix(in oklch, var(--text) 10%, transparent); overflow: hidden; }
+.rv-bars .fl { display: block; height: 100%; width: var(--w); background: var(--primary-600); border-radius: inherit; transform-origin: left; }
+.motion-ok .rv-bars .fl { transform: scaleX(0); transition: transform .9s cubic-bezier(.4,0,.2,1); transition-delay: calc(var(--i) * 60ms); }
+.motion-ok .rv-bars.is-in .fl { transform: none; }
+.rv-bars .pc { text-align: right; color: var(--muted); }
+.rv-chips { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.rv-chips button { min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; }
+.rv-chips button span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid color-mix(in oklch, var(--text) 22%, transparent); font-size: 14.5px; }
+.rv-chips button[aria-pressed="true"] span { background: var(--text); color: var(--neutral-50); border-color: var(--text); }
+.rv { padding: 22px 0 14px; border-top: 1px solid color-mix(in oklch, var(--text) 14%, transparent); }
+.rv:last-of-type { border-bottom: 1px solid color-mix(in oklch, var(--text) 14%, transparent); }
+.rv .stars { width: 84px; height: 15px; margin-bottom: 10px; }
+.rv h3 { font: 500 17px/1.35 var(--font-body); margin-bottom: 6px; }
+.rv-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+.rv-meta .vf { color: var(--secondary-700); font-weight: 500; }
+.rv blockquote { margin: 0; font-size: 16.5px; line-height: 1.55; max-width: 60ch; }
+.rv-help { margin-top: 2px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.rv-help[aria-pressed="true"] { color: var(--secondary-700); }
+.rv[hidden] { display: none; }
+.rv-more { display: none; }
+@media (max-width: 1023px) and (min-width: 768px) { .rv-sum { grid-column: 1 / span 5; } .rv-list { grid-column: 6 / span 7; } }
 @media (max-width: 767px) {
-  .deck-head, .deck { grid-column: 1 / -1; }
-  .deck { height: auto; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -20px; padding: 4px 20px 12px; overscroll-behavior-x: contain; scrollbar-width: none; }
-  .card { position: relative; inset: auto; translate: none; transform: none !important; opacity: 1 !important; flex: 0 0 86%; scroll-snap-align: center; min-height: 0; padding: 28px 24px 22px; }
-  .card blockquote { font-size: 17px; }
-  .deck-ctl { order: 3; margin-top: 8px; }
-  .deck-wrap .grid { row-gap: 20px; }
+  .rv-sum, .rv-list { grid-column: 1 / -1; position: static; }
+  .rv-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding-inline: 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .rv-chips button { flex: none; scroll-snap-align: start; }
+  .rv-more { display: flex; width: 100%; margin-top: 20px; }
+  .rv blockquote { font-size: 16px; }
 }
 
 /* ---------- FAQ: photo-beside ---------- */
@@ -565,7 +584,6 @@ html.is-locked { overflow: hidden; }
 .qband { position: relative; height: 320px; display: grid; place-items: center; text-align: center; color: #fff; isolation: isolate; }
 .qband { overflow: clip; }
 .qband .ph { position: absolute; inset: 0; z-index: -2; }
-.qband .ph.px { aspect-ratio: auto; } /* the band sets the frame; the recipe's 4:5 is for a free-standing figure */
 .qband::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(17 9 4 / .6); }
 .qband blockquote { margin: 0; max-width: 34ch; padding: 0 20px; font: 400 24px/1.4 var(--font-display); }
 .qband cite { display: block; font: 300 15px/1.4 var(--font-body); font-style: normal; margin-top: 14px; opacity: .9; }
@@ -596,8 +614,9 @@ html.is-locked { overflow: hidden; }
   .foot-cols { grid-template-columns: 1fr; gap: 24px; }
 }
 
-/* image-parallax-frame (recipe CSS as-is) on the footer quote band */
-.px{margin:0;overflow:clip;aspect-ratio:4/5}
+/* image-parallax-frame (recipe CSS as-is; .px--fill because the frame fills the quote band) */
+.px{margin:0;overflow:clip;aspect-ratio:var(--px-ratio,4/5)}
+.px--fill{position:absolute;inset:0;aspect-ratio:auto}
 .px img{display:block;width:100%;height:100%;object-fit:cover}
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -639,9 +658,8 @@ html.is-locked { overflow: hidden; }
 .cart-sum .tot { font: 400 24px/1.2 var(--font-display); margin: 8px 0 16px; }
 .cart-sum .btn { width: 100%; }
 .cart-note { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
-.toast { position: fixed; left: 50%; bottom: 96px; translate: -50% 0; z-index: 70; background: var(--text); color: var(--neutral-50); padding: 12px 18px; border-radius: var(--radius-pill); font-size: 15px; box-shadow: var(--shadow-overlay); opacity: 0; pointer-events: none; transition: opacity .2s var(--ui-ease); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 70; background: var(--text); color: var(--neutral-50); padding: 12px 18px; border-radius: var(--radius-pill); font-size: 15px; box-shadow: var(--shadow-overlay); opacity: 0; pointer-events: none; transition: opacity .2s var(--ui-ease); }
 .toast.is-on { opacity: 1; }
-@media (min-width: 1024px) { .toast { bottom: 32px; } }
 .story-pin, .vessel { will-change: auto; }
 .after-story { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 </style>
@@ -660,53 +678,52 @@ html.is-locked { overflow: hidden; }
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
-  <div class="bar-in">
+  <nav class="bar-in" aria-label="Main">
     <a class="brand" href="#top" aria-label="Attar House, home">
       <svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 1c3 4 4 7 0 10-4-3-3-6 0-10Z" fill="currentColor"/><rect x="8" y="11" width="6" height="4" fill="currentColor"/><path d="M4 16h14l1 10c0 2-1 3-3 3H6c-2 0-3-1-3-3l1-10Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       Attar House
     </a>
-    <nav aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="fs-menu">Menu</button>
+    <ul class="links zone-l">
+      <li><a href="#shop" aria-current="true">Shop</a></li>
+      <li><a href="#prices">Price list</a></li>
+      <li><a href="#story">Our story</a></li>
+    </ul>
+    <div class="zone-r">
       <ul class="links">
-        <li><a href="#shop" aria-current="true">Shop</a></li>
-        <li><a href="#prices">Price list</a></li>
-        <li><a href="#story">Our story</a></li>
+        <li><a href="#faq">Delivery</a></li>
         <li><a href="#visit">Visit</a></li>
       </ul>
-    </nav>
-    <div class="bar-end">
-      <a class="status" href="#visit" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>Open today · 11am to 10pm</span></a>
       <a class="tel" href="tel:+924200000000">042 0000 0000</a>
-      <button class="bag" type="button" data-open-cart aria-label="Bag, 0 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-count" data-n="0" aria-hidden="true">0</span></button>
-      <a class="tlink book-l" href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20blending%20sitting">Book a sitting</a>
-      <a class="btn sm book" href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg>Order on WhatsApp</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="fs-menu">Menu</button>
+      <button class="bag-w" type="button" data-open-cart aria-label="Bag, 0 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-t" aria-hidden="true">Bag</span><span class="bag-count" data-n="0" aria-hidden="true">0</span></button>
     </div>
-  </div>
+  </nav>
 </header>
 
 <div class="fs" id="fs-menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="fs-top">
+    <button class="menu-btn" type="button" data-close-menu aria-expanded="true" aria-controls="fs-menu">Close</button>
     <span class="brand" aria-hidden="true">Attar House</span>
-    <button class="menu-btn" type="button" data-close-menu style="display:inline-flex" aria-expanded="true" aria-controls="fs-menu">Close</button>
   </div>
   <nav aria-label="Menu links">
-    <ul>
-      <li><a href="#shop">Shop by the bottle</a></li>
-      <li><a href="#prices">Price list</a></li>
-      <li><a href="#story">Our story</a></li>
+    <ul class="fs-links">
+      <li style="--i:0"><a href="#shop">Shop by the bottle</a></li>
+      <li style="--i:1"><a href="#prices">Price list</a></li>
+      <li style="--i:2"><a href="#story">Our story</a></li>
+      <li style="--i:3"><a href="#visit">Visit the counter</a></li>
+    </ul>
+    <ul class="fs-small">
+      <li><a href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar">Order on WhatsApp</a></li>
       <li><a href="#faq">Delivery and returns</a></li>
-      <li><a href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20blending%20sitting">Book a sitting</a></li>
-      <li><a href="#visit">Visit</a></li>
+      <li><a href="tel:+924200000000">042 0000 0000</a></li>
     </ul>
   </nav>
-  <dl>
-    <dt>Sat to Thu</dt><dd>11am to 10pm</dd>
-    <dt>Friday</dt><dd>3pm to 10pm</dd>
-    <dt>Address</dt><dd>Shop 6, Gali Surjan Singh, near Wazir Khan Chowk, Walled City, Lahore</dd>
-  </dl>
-  <div class="fs-contact">
-    <a href="tel:+924200000000">042 0000 0000</a>
-    <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+  <div class="fs-foot">
+    <dl>
+      <dt>Address</dt><dd>Shop 6, Gali Surjan Singh, near Wazir Khan Chowk, Walled City, Lahore</dd>
+      <dt>Sat to Thu</dt><dd>11am to 10pm</dd>
+      <dt>Friday</dt><dd>3pm to 10pm</dd>
+    </dl>
   </div>
 </div>
 
@@ -967,11 +984,7 @@ html.is-locked { overflow: hidden; }
           <span class="pt-cap"><b>Petals dried on our roof</b><span>For Gulab Shamama</span></span>
           <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
         </a>
-        <a class="pt" href="#shop" data-pt>
-          <figure class="ph t-warm" data-replace="features: the spice and resin jars for Shamama"><img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=900&h=900&fit=crop&crop=entropy&q=70&auto=format&sat=-10" alt="Bowls of ground and whole spices in reds, browns and greens" width="900" height="900" loading="lazy" decoding="async"></figure>
-          <span class="pt-cap"><b>Forty spices for Shamama</b><span>Clove, nagarmotha, cardamom, more</span></span>
-          <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
-        </a>
+        <div class="tt tt-in"><h3>Forty spices and resins in Shamama</h3><p class="muted">Clove, nagarmotha, cardamom, cinnamon, oakmoss, benzoin and thirty-four more, cooked slowly over hina.</p><a href="#shop">Add Shamama <span aria-hidden="true">→</span></a></div>
         <a class="pt wide" href="#visit" data-pt>
           <figure class="ph t-warm" data-replace="features wide: Sana filling a 12 ml bottle from the decanter at our counter"><img src="https://images.unsplash.com/photo-1709666414115-47ecd5143293?w=1200&h=900&fit=crop&q=70&auto=format" alt="A glass dropper letting amber oil fall into a small square glass bottle" width="1200" height="900" loading="lazy" decoding="async"></figure>
           <span class="pt-cap"><b>Filled by dropper, to order</b><span>Smell all fourteen at the counter, 11am to 10pm</span></span>
@@ -982,26 +995,76 @@ html.is-locked { overflow: hidden; }
   </div>
 </section>
 
-<!-- ===== Testimonials: card deck ===== -->
-<section class="section deck-wrap after-story" aria-labelledby="rev-title" data-bg="var(--neutral-100)">
+<!-- ===== Testimonials: rating summary ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="st5" viewBox="0 0 120 20"><g fill="currentColor"><path id="st1" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/><use href="#st1" x="25"/><use href="#st1" x="50"/><use href="#st1" x="75"/><use href="#st1" x="100"/></g></symbol></defs></svg>
+<section class="section revs after-story" id="reviews" aria-labelledby="rev-title" data-bg="var(--neutral-100)">
   <div class="wrap grid">
-    <div class="deck-head">
-      <span class="label">Reviews</span>
-      <h2 id="rev-title">What customers wrote back</h2>
-      <p class="muted">Five notes from orders this year, sent to us on WhatsApp and kept with permission.</p>
-      <div class="deck-ctl">
-        <button type="button" data-deck-prev aria-label="Previous review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5"/></svg></button>
-        <span class="deck-count" aria-live="polite" data-deck-count>01 / 05</span>
-        <button type="button" data-deck-next aria-label="Next review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+    <div class="rv-sum">
+      <h2 id="rev-title">Reviews <span class="rv-c">(sample)</span></h2>
+      <!-- [REPLACE] every figure in this column is a sample until the shop's own Google rating and count are linked -->
+      <p class="rv-flag"><b>Sample</b><span>The score, count and bars here show the layout only. They switch to the shop's real Google rating and review count before launch.</span></p>
+      <p class="rv-score" aria-label="Sample score: 4.8 out of 5. Review count to come from the shop's Google listing."><span class="n tnum" aria-hidden="true">4.8</span><span class="of" aria-hidden="true">/5</span></p>
+      <svg class="stars" aria-hidden="true"><use href="#st5"/></svg>
+      <p class="rv-src">Google · <span class="tnum">000</span> reviews (placeholder)</p>
+      <ul class="rv-bars" aria-label="Sample share of reviews by stars">
+        <li><span>5</span><span class="tr"><span class="fl" style="--w:82%;--i:0"></span></span><span class="pc tnum">82%</span></li>
+        <li><span>4</span><span class="tr"><span class="fl" style="--w:12%;--i:1"></span></span><span class="pc tnum">12%</span></li>
+        <li><span>3</span><span class="tr"><span class="fl" style="--w:4%;--i:2"></span></span><span class="pc tnum">4%</span></li>
+        <li><span>2</span><span class="tr"><span class="fl" style="--w:1%;--i:3"></span></span><span class="pc tnum">1%</span></li>
+        <li><span>1</span><span class="tr"><span class="fl" style="--w:1%;--i:4"></span></span><span class="pc tnum">1%</span></li>
+      </ul>
+      <div class="rv-chips" role="group" aria-label="Show reviews about">
+        <button type="button" aria-pressed="true" data-topic="all"><span>All</span></button>
+        <button type="button" aria-pressed="false" data-topic="lasting"><span>How long it lasts</span></button>
+        <button type="button" aria-pressed="false" data-topic="delivery"><span>Delivery</span></button>
+        <button type="button" aria-pressed="false" data-topic="gifts"><span>Weddings and gifts</span></button>
       </div>
     </div>
-    <!-- [REPLACE] testimonials are placeholders until real ones are collected -->
-    <div class="deck" role="region" aria-label="Testimonials" data-deck>
-      <article class="card"><span class="q" aria-hidden="true">“</span><blockquote>I wore the Gulab-e-Lahore to my sister's nikah at nine in the morning and my dupatta still smelled of it when we got home after midnight. My khala asked for the name before dessert.</blockquote><footer><span class="ini" aria-hidden="true">HB</span><span><b>Hira Batool</b>Model Town, Lahore</span></footer></article>
-      <article class="card"><span class="q" aria-hidden="true">“</span><blockquote>Ordered Shamama on WhatsApp on a Monday, it reached Gujranwala on Wednesday wrapped in cotton inside a tin. It is the smell of my grandfather's sherwani.</blockquote><footer><span class="ini" aria-hidden="true">UG</span><span><b>Usman Ghani</b>Gujranwala</span></footer></article>
-      <article class="card"><span class="q" aria-hidden="true">“</span><blockquote>I could not choose, so Sana sent the sample card first and took the Rs 900 off my Mitti bottle. It smells exactly like the first rain on our roof in Karachi.</blockquote><footer><span class="ini" aria-hidden="true">MQ</span><span><b>Mehreen Qureshi</b>Gulshan-e-Iqbal, Karachi</span></footer></article>
-      <article class="card"><span class="q" aria-hidden="true">“</span><blockquote>The Oud Kashmiri is strong, one touch on each wrist is enough. 3 ml has lasted me since October and I wear it to the office three days a week.</blockquote><footer><span class="ini" aria-hidden="true">FA</span><span><b>Faraz Ahmed</b>F-10, Islamabad</span></footer></article>
-      <article class="card"><span class="q" aria-hidden="true">“</span><blockquote>We ordered three wedding trays for the mehndi. Every guest took a bottle home, and two aunties have since ordered their own Motia.</blockquote><footer><span class="ini" aria-hidden="true">AB</span><span><b>Ayesha and Bilal</b>DHA Phase 5, Lahore</span></footer></article>
+    <div class="rv-list" data-rv-list>
+      <!-- [REPLACE] sample reviews until real ones are collected -->
+      <article class="rv" data-topic="lasting">
+        <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
+        <h3>Still on my dupatta after midnight</h3>
+        <p class="rv-meta"><span>Hira B. · Model Town, Lahore</span><span class="vf">Ordered on WhatsApp</span><span>Gulab-e-Lahore, 6 ml</span><span>November 2026</span></p>
+        <blockquote>I wore it to my sister's nikah at nine in the morning and my dupatta still smelled of it when we got home after midnight. My khala asked for the name before dessert.</blockquote>
+        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
+      </article>
+      <article class="rv" data-topic="delivery">
+        <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
+        <h3>Gujranwala in two days, wrapped in cotton</h3>
+        <p class="rv-meta"><span>Usman G. · Gujranwala</span><span class="vf">Ordered online</span><span>Shamama, 12 ml</span><span>October 2026</span></p>
+        <blockquote>Ordered on a Monday, it reached on Wednesday inside a tin, the bottle wrapped in cotton. It is the smell of my grandfather's sherwani.</blockquote>
+        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
+      </article>
+      <article class="rv" data-topic="lasting">
+        <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
+        <h3>3 ml has lasted since October</h3>
+        <p class="rv-meta"><span>Faraz A. · F-10, Islamabad</span><span class="vf">Ordered online</span><span>Oud Kashmiri, 3 ml</span><span>November 2026</span></p>
+        <blockquote>It is strong, one touch on each wrist is enough. I wear it to the office three days a week and the bottle is not half gone.</blockquote>
+        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
+      </article>
+      <article class="rv" data-topic="gifts">
+        <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
+        <h3>Three trays for the mehndi</h3>
+        <p class="rv-meta"><span>Ayesha and Bilal · DHA Phase 5, Lahore</span><span class="vf">Ordered on WhatsApp</span><span>Wedding tray, Motia, 3 ml × 40</span><span>September 2026</span></p>
+        <blockquote>Every guest took a bottle home, and two aunties have since ordered their own Motia. Sana packed the trays the night before and sent a photo to check.</blockquote>
+        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
+      </article>
+      <article class="rv" data-topic="delivery">
+        <svg class="stars" role="img" aria-label="4 out of 5" style="clip-path: inset(0 20% 0 0)"><use href="#st5"/></svg>
+        <h3>Sample card first, then the full bottle</h3>
+        <p class="rv-meta"><span>Mehreen Q. · Gulshan-e-Iqbal, Karachi</span><span class="vf">Ordered online</span><span>Sample card, then Mitti, 6 ml</span><span>August 2026</span></p>
+        <blockquote>I could not choose, so I took the sample card and they took the Rs 900 off my Mitti bottle. Karachi delivery took four days, one more than they said.</blockquote>
+        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
+      </article>
+      <article class="rv" data-topic="gifts">
+        <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
+        <h3>Eid gift for my father, in Riyadh</h3>
+        <p class="rv-meta"><span>Saad M. · Riyadh</span><span class="vf">Ordered on WhatsApp</span><span>Sandal Mysore, 12 ml</span><span>June 2026</span></p>
+        <blockquote>Paid by card link, DHL took six days. My father says it is the closest thing to the sandal his own father wore in Lahore.</blockquote>
+        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
+      </article>
+      <button class="btn ghost rv-more" type="button" aria-expanded="false" data-rv-more>Show more reviews</button>
     </div>
   </div>
 </section>
@@ -1051,7 +1114,7 @@ html.is-locked { overflow: hidden; }
 <!-- ===== Footer: visit-quote-band ===== -->
 <footer id="visit">
   <div class="qband">
-    <figure class="ph px" data-replace="footer band: the street outside the shop or Wazir Khan Mosque at dusk, wide">
+    <figure class="ph px px--fill" data-replace="footer band: the street outside the shop or Wazir Khan Mosque at dusk, wide">
       <img src="img/wazir-khan-front.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 40%">
     </figure>
     <blockquote><!-- [REPLACE] -->An attar should sit close to the skin, so only the person you greet can tell you are wearing it.<cite>Haji Abdul Rauf, who opened the counter in 1974</cite></blockquote>
@@ -1072,7 +1135,7 @@ html.is-locked { overflow: hidden; }
         <div><h3>About</h3><p>Fourteen attars blended in copper deghs beside Wazir Khan Chowk since 1974, sent across Pakistan and to four countries abroad.</p></div>
         <div><h3>Open hours</h3><p class="hrs">Saturday to Thursday, 11am to 10pm</p><p class="hrs">Friday, 3pm to 10pm</p><p class="hrs">WhatsApp orders, 10am to 11pm</p></div>
         <div><h3>Address</h3><p><a href="https://maps.google.com/?q=Wazir+Khan+Chowk+Lahore" rel="noopener">Shop 6, Gali Surjan Singh<br>near Wazir Khan Chowk, Walled City<br>Lahore 54000</a></p></div>
-        <div><h3>Follow us</h3><ul><li><a href="https://www.instagram.com/" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li><li><a href="https://wa.me/920000000000" rel="noopener">WhatsApp</a></li></ul></div>
+        <div><h3>Order</h3><ul><li><a href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar" rel="noopener">Order on WhatsApp</a></li><li><a href="#shop">Shop online</a></li><li><a href="#faq">Delivery and returns</a></li></ul></div>
       </div>
       <div class="foot-bot">
         <span>© 2026 Attar House. Phone, WhatsApp and address are placeholders.</span>
@@ -1084,11 +1147,6 @@ html.is-locked { overflow: hidden; }
   </div>
 </footer>
 
-<nav class="qa" aria-label="Quick actions">
-  <a href="tel:+924200000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
-  <a href="https://maps.google.com/?q=Wazir+Khan+Chowk+Lahore" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Directions</a>
-  <a class="is-main" href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg>Order on WhatsApp</a>
-</nav>
 
 <dialog class="ds" aria-labelledby="cart-title" data-cart>
   <div class="ds-head"><h2 id="cart-title">Your bag</h2><button class="x" type="button" data-close-cart aria-label="Close bag"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
@@ -1111,18 +1169,6 @@ document.querySelectorAll('.ph > img').forEach((img) => img.addEventListener('er
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WA = '920000000000';
 const rs = (n) => 'Rs ' + n.toLocaleString('en-PK');
-
-/* ---------- Open-now status (Asia/Karachi) ---------- */
-(() => {
-  const el = document.querySelector('[data-status]'); if (!el) return;
-  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
-  const get = (t) => parts.find((p) => p.type === t).value;
-  const day = get('weekday'), h = +get('hour') + (+get('minute')) / 60;
-  const open = day === 'Fri' ? 15 : 11, close = 22;
-  const txt = el.querySelector('[data-status-text]');
-  if (h >= open && h < close) { txt.textContent = 'Open now · until 10pm'; }
-  else { el.classList.add('is-closed'); txt.textContent = h < open ? `Closed · opens ${open === 15 ? '3pm' : '11am'}` : 'Closed · opens 11am tomorrow'; }
-})();
 
 /* ---------- Fullscreen phone menu: focus trap, Esc, scroll lock ---------- */
 (() => {
@@ -1308,25 +1354,24 @@ document.querySelectorAll('.qa-item h3 button').forEach((b) => b.addEventListene
   const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); document.getElementById(b.getAttribute('aria-controls')).hidden = !o;
 }));
 
-/* ---------- Testimonials deck ---------- */
+/* ---------- Reviews: topic chips, Show more on phones, bars grow once ---------- */
 (() => {
-  const deck = document.querySelector('[data-deck]'); if (!deck) return;
-  const cards = [...deck.querySelectorAll('.card')], count = document.querySelector('[data-deck-count]');
-  const phone = matchMedia('(max-width: 767px)');
-  let top = 0, busy = false;
-  const pad = (n) => String(n).padStart(2, '0');
-  const lay = () => cards.forEach((c, i) => { const pos = (i - top + cards.length) % cards.length; c.dataset.pos = pos; c.inert = !phone.matches && pos !== 0; });
-  const show = () => { count.textContent = `${pad(top + 1)} / ${pad(cards.length)}`; };
-  const go = (d) => {
-    if (phone.matches) { top = (top + d + cards.length) % cards.length; cards[top].scrollIntoView({ inline: 'center', block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); show(); return; }
-    if (busy) return;
-    if (d > 0 && !RM) { busy = true; const c = cards[top]; c.classList.add('is-out'); setTimeout(() => { c.classList.remove('is-out'); top = (top + 1) % cards.length; lay(); show(); busy = false; }, 400); }
-    else { top = (top + d + cards.length) % cards.length; lay(); show(); }
+  const list = document.querySelector('[data-rv-list]'); if (!list) return;
+  const rows = [...list.querySelectorAll('.rv')], more = list.querySelector('[data-rv-more]');
+  const chips = [...document.querySelectorAll('.rv-chips button')], phone = matchMedia('(max-width: 767px)');
+  let topic = 'all', open = false;
+  const apply = () => {
+    const hits = rows.filter((r) => topic === 'all' || r.dataset.topic === topic);
+    const cut = phone.matches && !open ? 4 : Infinity;
+    rows.forEach((r) => { r.hidden = !hits.includes(r) || hits.indexOf(r) >= cut; });
+    more.hidden = !phone.matches || hits.length <= 4 || open;
   };
-  document.querySelector('[data-deck-next]').addEventListener('click', () => go(1));
-  document.querySelector('[data-deck-prev]').addEventListener('click', () => go(-1));
-  deck.addEventListener('scroll', () => { if (!phone.matches) return; const w = deck.scrollLeft / (cards[1].offsetLeft - cards[0].offsetLeft); top = Math.round(w); show(); }, { passive: true });
-  phone.addEventListener('change', lay); lay(); show();
+  chips.forEach((c) => c.addEventListener('click', () => { topic = c.dataset.topic; chips.forEach((x) => x.setAttribute('aria-pressed', x === c)); apply(); }));
+  more.addEventListener('click', () => { open = true; more.setAttribute('aria-expanded', 'true'); apply(); const h = rows.filter((r) => !r.hidden)[4]?.querySelector('h3'); if (h) { h.tabIndex = -1; h.focus(); } });
+  list.addEventListener('click', (e) => { const h = e.target.closest('.rv-help'); if (h) { const on = h.getAttribute('aria-pressed') !== 'true'; h.setAttribute('aria-pressed', on); h.textContent = on ? 'Marked helpful' : 'Helpful'; } });
+  phone.addEventListener('change', apply); apply();
+  const bars = document.querySelector('.rv-bars');
+  if (bars) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { bars.classList.add('is-in'); o.disconnect(); } }, { threshold: .5 }).observe(bars);
 })();
 
 /* ---------- Email capture ---------- */

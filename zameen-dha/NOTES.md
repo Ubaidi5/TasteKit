@@ -1,8 +1,23 @@
 # zameen-dha: build notes and engine feedback
 
 Brief: "Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing"
-Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, engine built from main b54f3ec). Full answer: `tastekit-spec.md`.
-Rebuilt on the new engine from the first build. Listings, the hero, features, process, story, contact and footer were kept where the new spec still calls for the same recipe; stats, team, pricing, tokens and the chapter rhythm were rebuilt.
+Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, engine round two, main ceaa9d2). Full answer: `tastekit-spec.md`.
+Round two is a targeted refresh of the b54f3ec build: the team section was replaced, the page grid now overlaps on purpose, and the footer groups follow the new wording. Everything else (listings and their shared filter state, hero search, features, process, statement rows, story, fees band, proof, contact, phone dock) was kept.
+
+## Round two changes
+
+| What changed in the spec (b54f3ec → ceaa9d2) | What changed on the site |
+|---|---|
+| Team `specialist-directory` → **`portrait-grid-sheet`** ("No photos given: get real portraits first or switch") | Directory, search, filter chips and their JS removed. New grid of **8 people** (a small family office: Mushtaq sahib, his son and daughter, five agents) four across on desktop, three on tablets, two on phones; every person is one `<button aria-haspopup="dialog">` with a 4:5 tile, name (18px semibold) and role (15px muted). There are no real portraits, so each tile is the person's **initials** in the display face on one sage tint with a hairline frame and "Portrait to come", identical for everyone (no faces, no stock). Tiles fade up in a 60ms stagger once. A tap opens a native `<dialog>` bio sheet: from the right at 440px on desktop (280ms), a bottom sheet (max 90svh) on phones; initials, name, role, a two-sentence bio of what they do for the visitor, works-in, years with the firm, "Agent card 0000 (sample)", "Ask for … on WhatsApp" and "Call the office"; Esc and the close button close it and focus returns to the person. Names, bios and card numbers are labelled samples. |
+| Page grid **Single 640px column → Broken grid overlaps** (5–15% offsets) | Three deliberate overlaps on desktop: the features sticky card now reaches about 8% into the photo column (the UI chips on the photos moved to the right edge so the card never covers them); the story copy sits on a card that overlaps the photo by one column and drops about 22%, with the stamp moved to the photo's top-left corner; the process photos step down on every other column. On phones the story card overlaps the photo's bottom by 56px; nothing scrolls sideways. Round one's deviation 1 (wide containers instead of 640px) is gone. |
+| Footer: groups **About, Buy, Rent, Contact**, brand line "about who it is for", no star rating, no social accounts | Groups renamed and refilled: About (our story, agents, figures, area guides), Buy, Rent, and Contact (WhatsApp, call, office map, book a viewing), which never folds on phones. Brand line now says who it is for. The closing band keeps the brief's real figure ("1,200+ families moved since 2006"); the glass bar keeps only the WhatsApp and phone icons (channels from the brief, not social accounts). |
+| Nav adds a **'Book a viewing'** button; hero phone plan now gives search its own round button | Both were already so (round one deviation 5 resolved by the engine). Fixed a flex gap that rendered the header button as "Book  a viewing". |
+| `object-tiers` copy now allows "a fee or commission with one worked example" | Already built that way (round one deviation 3 resolved by the engine). |
+| "Featured listings" must-include moved from pricing to the listings grid | Already where the listings are; nothing to change. |
+| Imagery 11 → **17** (features 4, process 4, story 7, footer 1) | Features 4, process 4, footer 1 and the story photo were already there. The six story thumbnails stay **text area-guide tiles**, not photos: see deviation 2. |
+| "Weights loaded: Albert Sans 300/400/500/600, no faux bold" | `b, strong` set to 600 and `font-synthesis: none` on body. |
+
+Also fixed while checking 375px: the story paragraph's last full stop sat alone on its own line under the hand-drawn underline.
 
 ## Old vs new engine
 
@@ -33,7 +48,7 @@ Unchanged picks: nav `category-rail`, hero `atmosphere-dusk-full`, listings `pro
   - 03 process `photo-columns`: a swipe row on phones.
   - 04 stats `statement-rows`: a real `<table>` with a caption and `th scope=row`. The source column moves under the label on phones, and there is a heavy accent rule above the closing line.
   - 05 story `story-heritage-block-thumb-row`: the six thumbs are area guides.
-  - 06 team `specialist-directory`: search, toggle chips with aria-pressed, an aria-live count and a 150ms cross-fade. On phones the chips form one sticky row, with 6 rows shown and then "Show all 12".
+  - 06 team `portrait-grid-sheet` (round two): 8 initials tiles, bios in a side / bottom sheet. See Round two changes.
   - 07 pricing `object-tiers`: the one inverted band, with the brand green as the page. The drawings are a plot, a small house and a two-storey house, growing 110, 154 and 209px on one baseline. Their lines draw in once and lift 4px on hover. On phones they become a swipe row with the pick first and a count.
   - proof `proof-accreditation-badges`: 4 badges.
   - 08 contact `whatsapp-first`.
@@ -57,41 +72,36 @@ Unchanged picks: nav `category-rail`, hero `atmosphere-dusk-full`, listings `pro
 - Honesty:
   - Listings, prices, staff names, figures and registration numbers are labelled as samples and carry `[REPLACE]` comments.
   - Badges use 0000 numbers and are not links.
-  - Staff have initials, not faces.
+  - Staff have initials, not faces, until real portraits are taken.
   - The footer closing band shows "1,200+ families moved since 2006" instead of a star rating.
 
 ## Deviations (and why)
-1. **Grid: wide containers, not a single 640px column.** This was raised before and has not changed. "Single 640px column" cannot hold a 3-up listing grid, a 3 + 9 directory or a 3-tier shelf. The 640px column is used for prose only.
-2. **`specialist-directory` with 12 people, against its own "Don't use when: fewer than about 12 people".** The brief says "family-run" and gives no head count. I built the directory at its minimum, 12 sample people with Bahria Town as an area because it is in the agency's name, with initials only, and labelled them as samples. With fewer real staff the agency should switch to `initials-monograms`, the engine's own alternative.
-3. **`object-tiers` prices are commission terms, not "per delivery and per month".** The tiers are what is being sold or let (a plot, a house to let, a house to sell), so the drawings can grow honestly. Each tier shows a worked example in PKR. Buyers' fees and excluded government charges sit right under the prices.
-4. **The pick's drawing is filled with primary-300, not "the accent".** On a page that is itself the brand colour, an accent fill would vanish.
-5. **The phone dock is "Book a viewing" (WhatsApp) plus a round search button.** The hero phone plan says "one full-width 'Book a viewing' button" and also says the search fields "open in a sheet from the button". One button cannot do both, so the search sheet gets its own 52px icon button next to it.
-6. **The colour shift stays light, with the green fees band as a solid section.** The same reason as before: a whole-page shift to green would leave the neighbouring sections' explicit text colours on a dark ground mid-transition.
-7. **The footer closing band has no star rating.** The brief has no reviews, so a rating would be invented. It shows the brief's real figure instead.
-8. **Statement rows: one figure (1,200+) is from the brief; the rest are samples.** The rows say where each figure would come from, the head says nobody audits them, and a flat year (2025 vs 2026) is shown as the recipe asks. There is no PDF report to link, so the closing link asks for sales by phase on WhatsApp.
-9. **Proof membership badge.** The recipe's four slots are registration, regulator, rating and membership. There is no real rating, so the four are DHA registration, FBR NTN, the Punjab licence and association membership, all with 0000 numbers.
-10. **Status tags stay tonal** (ink, outline, faded) under "No second hue", as before.
+1. **Initials instead of portraits in `portrait-grid-sheet`.** The recipe needs real portraits of everyone and says "No photos for everyone: … use initials-monograms instead". There are none, so the grid keeps the recipe's structure, ratio, button and sheet but every tile is the person's initials, identical in style, marked "Portrait to come". Swap in real portraits (one light, one crop) when they exist.
+2. **Story thumbnails stay text area guides, not six photos.** The imagery plan now counts 7 story photos ("recent photos of the area, the work or the product, never fake sepia"). There are no verified photos of the individual DHA phases (a Commons search for DHA Lahore found nothing usable), and stock houses captioned "Phase 5" would misrepresent the place. The six tiles keep the niche's must-include (area guides with average asking prices, labelled samples).
+3. **Broken overlaps in three places, not everywhere.** The listings grid, statement rows, fees tiers and team grid stay aligned: they are for comparing, and overlapping them would hide prices and names.
+4. **`specialist-directory`'s round-one deviation is gone** (the engine no longer picks it for a family-run brief).
+5. **The pick's drawing in the fees band is filled with primary-300, not "the accent".** On a page that is itself the brand colour, an accent fill would vanish.
+6. **The colour shift stays light, with the green fees band as a solid section.** A whole-page shift to green would leave neighbouring sections' explicit text colours on a dark ground mid-transition.
+7. **Statement rows: one figure (1,200+) is from the brief; the rest are samples,** labelled as such.
+8. **Proof badges** are DHA registration, FBR NTN, the Punjab licence and association membership, all with 0000 numbers and not links (no real rating to show).
+9. **Status tags stay tonal** (ink, outline, faded) under "No second hue".
 
 ## Remaining engine issues
-- **The page grid conflicts with the sections it picks.** "Single 640px column / images break out to 960" is still chosen for a 12-section full marketing site whose listings, directory and pricing recipes all need 9 to 12 columns.
-- **There is no team-size gate.** `specialist-directory` is picked for a "family-run" brief although its own rule says not to use it under about 12 people. The engine should prefer `initials-monograms` or `portrait-grid-sheet` when the brief suggests a small team.
-- **The `object-tiers` copy is subscription-shaped** ("price per delivery and per month", "how often it ships"). For real estate the engine should either re-word it to fit or prefer `fee-schedule`, which it already lists as the alternative.
-- **A must-include lands in the wrong section.** "Featured listings with price, beds/baths, area, status badge" is attached to the **pricing** section in the page composition. It belongs to product-grid.
-- **The hero phone plan contradicts itself.** The single sticky "Book a viewing" button is also the button that opens the search fields.
-- **The footer recipe is travel-shaped.** It still asks for a star rating with a review count and groups named "Experiences / Destinations", and it has no path for a brief without reviews.
-- **There are three history-flavoured blocks.** The statement rows, the heritage story ("Since 19xx") and the area-guide thumbs cover some of the same ground. This is better than the old three-timeline stack, but the story recipe still asks for "archival thumbnails" a 2006 agency does not have.
-- **Audit notes.** `glass-overuse` counts the header blur, the footer glass bar that the recipe requires, and the reduced-transparency fallback. `heading-weight-sprawl` counts the h3 weights in listing cards.
+- **`portrait-grid-sheet` is picked with no portraits in the brief.** Its own honesty line says to switch when there are no photos, and the engine lists `initials-monograms` as the alternative; for a brief that gives no staff photos the engine should pick that directly (it now gets the team size right: small team, no directory).
+- **The story imagery count assumes photos of the place exist.** "7 story photos" for an agency whose place is a set of housing phases invites stock houses passed off as specific phases; the plan should allow photo-free thumbs (area guides, drawn maps) or ask for real ones.
+- **"Broken grid overlaps" for a listings-heavy site** gives no guidance on which sections may overlap; comparison sections (listings, fees, figures) should stay aligned and the spec could say so.
+- **The footer recipe still says "social icons right"** in the glass bar while the brief rule says to leave social links out; for a brief with only WhatsApp and a phone, the bar's icons should be named as channels.
+- **The heritage pattern still reads "Since 19xx" and "large sepia photo"** for a 2006 agency, while the imagery plan now says "never fake sepia".
+- **Lint:** the three-card-grid check counts any `repeat(3, …)` that isn't a gallery or pricing, so a recipe-prescribed three-across portrait grid on tablets trips it (built here with `auto-fill`); "people who" in a team head trips the audience-framing note even though the recipe's own example head uses it.
 
 ## Audit
-`node tastekit-mcp/dist/cli.js audit zameen-dha/index.html --fonts "Libre Caslon Display,Albert Sans" --direction warm-organic` gives 0 errors, 0 warnings and 3 notes (glass-overuse, small-touch-target, heading-weight-sprawl; see above). The first run also flagged "File checked, token paid" as a mirrored pair, which was rewritten.
+`node tastekit-mcp/dist/cli.js audit zameen-dha/index.html --fonts "Libre Caslon Display,Albert Sans"` (with or without `--direction warm-organic`): **0 errors, 0 warnings, 0 notes** ("no known patterns found").
 
 QA, with Playwright:
-- No horizontal scroll at 320, 375, 768, 1024 or 1440. The rail fits at 1440 and fades at 900 to 1279. At 320 the header button overflowed by 39px, a bug carried over from the first build; it now reads "Book" below 360px.
-- No JS errors. All interactive targets at 375 are at least 44px.
-- Directory: Rentals leaves 4, then + Bahria Town leaves 1, and clearing brings back 12. "Show all" moves focus to the first newly shown row, and searching "phase 8" gives 3.
-- The sheet opens from the dock with focus on its first field; Esc closes it and focus returns.
-- The fees swipe count reads 1 / 3, then 2 / 3.
-- Reduced motion: no motion-ok class and no split headings.
+- No horizontal scroll at 320, 375, 768, 1024 or 1440, nor with reduced motion at 375/1440. No console errors or failed requests.
+- All controls 44px+; the only shorter hits are listing titles, whose stretched link covers the whole card, and the hero/sheet selects, which sit inside 64px labelled fields.
+- Team: Enter on a person opens the bio sheet (side sheet at 1440, bottom sheet at 375) with focus on Close; Esc closes it and focus returns to the person. Reduced motion: tiles visible at once, the sheet just appears.
+- Listings filters, the search sheet, swipe counts and the fees row work as in round one.
 
 ## Photos (Unsplash, hot-linked, each checked HTTP 200 and by eye)
 | Where | ID | Shows |

@@ -1,9 +1,23 @@
 # Attar House: build notes
 
 Brief: "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"
-Spec: `tastekit-spec.md` (decide, variant 0, engine built from main b54f3ec). Direction Warm Organic, fonts Gambarino (display) and Amulya (body) from Fontshare, palette tokens copied from the spec as they are (primary #A65D25, secondary #2E855B).
+Spec: `tastekit-spec.md` (decide, variant 0, engine round two, main ceaa9d2). Direction Warm Organic, fonts Gambarino (display) and Amulya (body) from Fontshare, palette tokens copied from the spec as they are (primary #A65D25, secondary #2E855B).
 
-This is a rebuild on the fixed engine. The page keeps what worked in the first build (cart, lookbook markers, accordions, story runtime, placeholders) and follows the new spec where it changed: palette, motion level, nav action, signature moment, parallax, CTA copy, imagery plan.
+Round two is a targeted refresh: the sections whose recipe changed were replaced, everything else (cart, lookbook, price list, pour-fill story, FAQ, sign-off) was kept as it was.
+
+## Round two changes
+
+| What changed in the spec (b54f3ec → ceaa9d2) | What changed on the site |
+|---|---|
+| Nav `reserve-header` → **`centred-split`** (no Book button, no open-now chip, no phone action bar) | New header: a 1fr auto 1fr grid, logo truly centred; Shop · Price list · Our story left; Delivery · Visit · phone (from 1280px) · Bag (count in the accent) right; 12.5px spaced capitals, underline marks the current link. Phones: the word Menu left, logo centred, bag right; full-screen menu with Close exactly where Menu was, links at 34px rising 12px in a 40ms stagger (none under reduced motion), small links (Order on WhatsApp, Delivery and returns, phone), address and hours at the bottom. Removed: status chip and its clock JS, "Book a sitting" link, bottom Call / Directions / Order bar and the page padding it needed. |
+| Testimonials `card-deck` → **`rating-summary`** | Summary column (sticky on desktop): score 4.8/5 at 64px, stars as one image, "Google · 000 reviews (placeholder)", five distribution bars that grow once, topic chips (`aria-pressed`) that filter the list. Six review rows with title, name and area, a green "Ordered online / on WhatsApp" mark, what was bought (attar and size), month, 2–4 lines, a Helpful toggle. Phones: chips as a swipe row, 4 reviews then "Show more reviews" (`aria-expanded`). **Every figure is labelled as a sample** in a visible note, the heading reads "Reviews (sample)" and the count is written as 000. |
+| Imagery budget 8 → **14** (hero 1, story 7, features 4, faq 1, footer 1) and "never fake sepia" on the story thumbs | Page now uses exactly 14 in-budget photos plus the 2 lookbook photos (index tiles, outside the budget). Features dropped from 5 photos to 4: the "Forty spices" tile (a repeat of the spice photo already used as a story thumb) is now a dark text tile. Removed the sepia filter from the six story thumbs. |
+| `layered-rise` gained the `--rise-ratio` knob | The heritage block now sets `--rise-ratio: 4 / 3` and uses the recipe's CSS as-is (round one's page-level override is gone). |
+| `image-parallax-frame` gained `.px--fill` | Footer quote band uses `.px--fill`; round one's `aspect-ratio: auto` override is gone. |
+| Footer: "social links only for accounts the client names (none in the brief)" | "Follow us" column (Instagram, Facebook) replaced with an "Order" column (Order on WhatsApp, Shop online, Delivery and returns); Instagram link removed from the phone menu. |
+| "Weights loaded: Gambarino 400 · Amulya 300/400/500, no faux bold" | `b, strong` set to 500, stamp text 600 → 500, `font-synthesis: none` on body. |
+| Hero recipe now names a product subject (bottle neck/stopper) | Nothing to change: the hero already shows a bottle; still the "arch photo only" fallback (no cut-out). |
+| `pricing` no longer gets a photo; text-on-shade rule added | No pricing photo was used; the new dark text tile uses primary-700 with white-ish text (≥4.9:1 per the rule). |
 
 ## Old vs new engine
 
@@ -26,17 +40,17 @@ This is a rebuild on the fixed engine. The page keeps what worked in the first b
 
 | # | Section | Recipe | Notes |
 |---|---|---|---|
-| 1 | Nav | `reserve-header` | Open-now chip in Asia/Karachi time (Sat–Thu 11am–10pm, Fri 3pm–10pm), phone (hidden under 1180px), bag with count, "Book a sitting" text link (1360px and up), solid **Order on WhatsApp** button. Phones: full-screen menu (focus trap, Esc, inert page, includes "Book a sitting") and a bottom bar with Call / Directions / Order on WhatsApp. |
+| 1 | Nav | `centred-split` | See Round two changes. Full-screen phone menu: focus trap, Esc, inert page, scroll lock, focus returns to Menu. |
 | 2 | Hero | `cutout-arch-window` | "Arch photo only" fallback (no cut-out). Second line in muted ink, upright. Stamp seal with `float-gentle`, one flat organic blob. |
 | 3 | Motion story | `pour-fill` | Pinned and scrubbed: 100svh + 200svh desktop, 100svh + 150svh phone. Shared runtime: `@property --p`, sticky pin, `animation-timeline` with a JS fallback. Hand-drawn SVG cut-glass bottle; the liquid colour changes per chapter; the wave runs only while on screen. Reduced motion: no pin, full bottle, all chapters, buy block visible. |
 | 4 | Product grid | `lookbook-shop` | Two looks ("For the day", "For evenings"), numbered markers linked to rows, add buttons, "Add all four". Headline uses `word-rise-css`. |
 | 5 | Pricing | `service-menu` | Four groups; on phones each is an accordion, first open. |
-| 6 | Story | `story-heritage-block-thumb-row` + signature **`layered-rise`** | Recipe CSS/JS as-is. Photo cols 1–7, copy right (`.rise--flip`), six sepia thumbs below. Phones: copy first, photo under it at 88%, travel halved (recipe), thumbs swipe. Reduced motion: everything in place. |
-| 7 | Features | `bento-photo-mosaic` | Text tiles + four photo tiles + wide closing tile. |
-| 8 | Testimonials | `card-deck` | Counter, arrows; swipe row on phones. Quotes are placeholders. |
+| 6 | Story | `story-heritage-block-thumb-row` + signature **`layered-rise`** | Recipe CSS/JS as-is with `--rise-ratio: 4 / 3`. Photo cols 1–7, copy right (`.rise--flip`), six thumbs below (no fake sepia). Phones: copy first, photo under it at 88%, travel halved (recipe), thumbs swipe. Reduced motion: everything in place. |
+| 7 | Features | `bento-photo-mosaic` | Text tiles + three photo tiles + one dark text tile + wide closing photo tile (4 photos, per the budget). |
+| 8 | Testimonials | `rating-summary` | See Round two changes. Score, count, bars and reviews are samples, labelled on the page. |
 | 9 | FAQ | `photo-beside` | Six questions, FAQPage JSON-LD for the six shown. |
 | 10 | CTA | `cta-self-aware-sign-off` ("Big plain sign-off") | "Your first order comes with three sample vials, free." Email capture with honeypot. |
-| 11 | Footer | `visit-quote-band` | Quote band photo uses **`image-parallax-frame`** (recipe CSS as-is; CSS `view()` timeline, still image when unsupported or reduced motion). |
+| 11 | Footer | `visit-quote-band` | Quote band photo uses **`image-parallax-frame`** with `.px--fill` (recipe CSS as-is; CSS `view()` timeline, still image when unsupported or reduced motion). "Follow us" became "Order" (no social accounts in the brief). |
 | – | Cart | `drawer-sheet` | Bottom sheet on phones, right drawer from 768px, saved in localStorage, checkout opens WhatsApp with the order typed out. |
 
 Background `tonal-wash`. Section colour changes use `section-color-shift` (registered `--bg`). Buttons use `press-feedback`.
@@ -53,14 +67,16 @@ For Attar House fill the brackets with the shop's real bottle ("cut-glass attar 
 
 ## Deviations from the spec, and why
 
-1. **Heritage stage ratio.** `layered-rise` uses a 4:5 stage; the heritage pattern asks for a 4:3 photo in cols 1–7, and the only real Lahore lane photo is landscape. The stage takes 4:3 and the section's own padding (page fit, not a knob change). The block colours, travel and maths are the recipe's.
-2. **`image-parallax-frame` has 4:5 in its CSS.** On the absolutely positioned footer band that ratio stretched the photo far past the band, so the band sets `aspect-ratio: auto` and `overflow: clip`.
-3. **Nav "Book" button.** The spec adds a Book button for an attar shop. Kept as "Book a sitting" (a real blending sitting on the price list), as a text link from 1360px and in the phone menu, so Order on WhatsApp stays the one solid button.
-4. **Imagery count.** The plan budgets 8 images + 4 index tiles; the chosen recipes (lookbook 2, heritage 1 + 6 thumbs, bento 5, FAQ 1, hero 1, footer 1) need about 17. Followed the recipes.
-5. **FAQ photo is a product shot, not the place.** `photo-beside` wants the shop itself. There is no verified photo of an attar shop in Lahore (see Photos), so the FAQ uses a neutral attar-bottle packshot.
-6. **Lookbook ratio.** Recipe asks for 4:5; both looks run 4:3 because the honest stand-ins are landscape crops.
+1. **No customer photos in the reviews.** `rating-summary` wants 64px thumbnails of each customer's own photos, but the imagery plan says "No photos in: testimonials" and there are no real customer photos. Left out.
+2. **Sample score and count.** The recipe needs "a review score with its source and count" and says not to use it with under 20 real reviews. The brief gives none, so the score (4.8), bars and reviews are visibly labelled samples and the count is written 000 until the shop's Google listing is linked. "Helpful" is a toggle with no invented count.
+3. **"Verified buyer" is "Ordered online / Ordered on WhatsApp".** Plainer, and doesn't claim a verification system the shop doesn't have yet.
+4. **No WhatsApp button in the desktop bar.** `centred-split` puts utilities on the right (phone, bag); the brief's WhatsApp ordering stays in the hero, the bag's checkout (it sends the order on WhatsApp), the phone menu and the footer.
+5. **Lookbook ratio.** Recipe asks for 4:5; both looks run 4:3 because the honest stand-ins are landscape crops.
+6. **FAQ photo is a product shot, not the place** (no verified photo of an attar shop in Lahore; see Photos).
 7. **Background.** Direction notes mention paper grain; the background pick is `tonal-wash`. Used tonal-wash only.
 8. **`drawer-sheet`** is a bottom sheet; from 768px it becomes a right-hand drawer.
+
+Round one's deviations on the heritage stage ratio, the parallax ratio, the nav Book button and the image count are resolved by the round-two engine.
 
 ## Honesty fix in this rebuild (photos)
 
@@ -81,7 +97,7 @@ All photos are stand-ins; every `<figure>` has a `data-replace` describing the r
 - `photo-1709666414115-47ecd5143293`: glass dropper letting amber oil into a small square bottle, Fulvio Ciccolo (features wide tile) **new**
 - `photo-1646149757906-e6e9e9a7c77f`: small faceted attar bottle, black and copper cap, grey ground, Sandip Kalal (FAQ) **new**
 - `photo-1519378058457-4c29a0a2efac`: rose bed (features)
-- `photo-1532336414038-cf19250c5757`: bowls of whole spices (features, heritage thumb 5)
+- `photo-1532336414038-cf19250c5757`: bowls of whole spices (heritage thumb 5; round two dropped its second use as a features tile)
 
 Rejected: Al Haramain-branded bottles (`photo-1612784641667…`, `photo-1612784642053…`), Ittar Store labelled roll-ons (`photo-1669444699729…`, `photo-1661759740900…`), an Armani-shaped red bottle set (`photo-1693960794637…`), shop-shelf shots of unknown location (`photo-1598193681146…`, `photo-1598207548924…`), and from the first build Chanel, Dior "Dune", Jean Paul Gaultier, doTERRA.
 
@@ -109,15 +125,13 @@ Phone `042 0000 0000`, WhatsApp `920000000000`, email, street address details, o
 
 ## Checks
 
-- Audit (`audit attarhouse/index.html --fonts "Gambarino,Amulya"`): **0 errors, 0 warnings, 2 notes**. Notes: copy-shape flags the FAQ question "Is every attar alcohol-free?" (it's a real FAQ question, answered right under it), and small-touch-target counts two `.btn svg` / accordion `button svg` icon-size rules (16–18px icons inside 44px+ buttons).
-- Playwright: no horizontal scroll at 375 or 1440; no visible tap target under 44px at 375; phone menu traps focus, closes on Esc and returns focus; cart add + drawer works; reduced motion: story unpinned with the full bottle, rise and parallax static; no console errors.
+- Audit (`audit attarhouse/index.html --fonts "Gambarino,Amulya"`): **0 errors, 0 warnings, 0 notes** ("no known patterns found").
+- Playwright at 320, 375, 768, 1024, 1440 and reduced motion at 375/1440: no sideways scroll, no console errors or failed requests, every control 44px+ (only the inline credit links in the footer paragraph are shorter, which is allowed for inline text links). Phone menu traps focus, closes on Esc and returns focus; review chips filter, Show more reveals the rest and moves focus to the first new review; cart still works; reduced motion: story unpinned, rise and parallax static, bars drawn at full width.
 
 ## Remaining engine issues
 
-1. **`reserve-header` still adds "a Book button" for a shop.** For a product brand the extra action should be dropped or turned into something real (here a blending sitting).
-2. **`layered-rise` hard-codes a 4:5 stage**, but it's assigned to the heritage block whose pattern is a 4:3 photo. A ratio knob (`--rise-ratio`) would avoid page-level overrides.
-3. **`image-parallax-frame` CSS includes `aspect-ratio: 4/5` on `.px`**, which breaks when the frame is an absolutely positioned band (footer quote band). The ratio belongs in an optional modifier.
-4. **Imagery budget vs recipes.** 8 images + 4 tiles, while the picked recipes need ~17 (heritage thumb row alone is 6 + 1).
-5. **`photo-beside` FAQ** assumes a photo of the place; for an online-first shop with no place photo the engine could fall back to `chat-bubbles` or allow a product shot explicitly.
-6. **Lint false positives:** small-touch-target counts `height` on `svg` icons inside buttons; copy-shape flags real FAQ questions as rhetorical headlines.
-7. **`cutout-arch-window` assumes a person** ("the subject's head and shoulders", "Alt text describes the person once") even when the subject is a product, as here.
+1. **`rating-summary` picked with no review source.** Its "Why" says "you have a review score with a source to cite", but the brief has none and the recipe itself says not to use it then. The pick should require a score in the brief, or fall back to a quote recipe (`card-deck`, `photo-strip-quote`).
+2. **`rating-summary` wants customer photos while the imagery plan says "No photos in: testimonials".** One of the two should give way.
+3. **`centred-split` drops the brief's main action.** For a WhatsApp-order shop the bar has no place for "Order on WhatsApp"; the recipe only mentions "Reserve" for booking brands. A line for order-by-chat brands would help.
+4. **Heritage pattern text still says "large sepia photo"** while the imagery plan now says "never fake sepia".
+5. **`photo-beside` FAQ** still assumes a photo of the place; for an online-first shop the engine could allow a product shot explicitly.

@@ -2,7 +2,7 @@
 
 **Brief:** "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"` (variant 0, engine built from main b54f3ec)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"` (variant 0, engine round two, main ceaa9d2)
 
 Engine answer, verbatim:
 
@@ -54,7 +54,8 @@ Build ONLY from this spec. When something isn't covered, decide in the spirit of
 - Setting: display weight 400, tracking -0.05em, case none · body 16px / 1.45 · labels: Gabarito 13px uppercase 0.06em 700
 - Type scale: perfect-fifth (ratio 1.5) — Bold brand, food & beverage, fitness, creative agency
 - Load:
-  `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shrikhand:wght@400&family=Gabarito:wght@400;500;600&family=DM+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">`
+  `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shrikhand:wght@400&family=Gabarito:wght@400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">`
+- **Weights loaded:** Shrikhand 400 · Gabarito 400/500/600/700 · DM Mono 400/500. Any other weight named below means the nearest of these (no faux bold).
 
 ### Type system — Giant wordmark, then a hard drop
 Measured from real templates: Gazette, Lumark, Jordon, Sweet Spot, Poster. Its exact CSS is in the Tokens block below — use it as-is.
@@ -63,8 +64,8 @@ Measured from real templates: Gazette, Lumark, Jordon, Sweet Spot, Poster. Its e
 - Scale: Two sizes only for display: the giant hero word(s) and a modest section size. No mid-size slogans anywhere.
 - **Headline copy:** Hero = the brand/product name or a 1-2 word label (may break across 2 lines, optional ® or index number). Section heads = 1-3 words, a plain noun ('Menu', 'Visit').
 - Let the hero word touch or bleed past the container edge.
-- Repeat the giant size once more only as a footer wordmark.
 - Body copy stays small and calm next to it.
+- **Size owners:** hero h1 → the Hero block's size (clamp(3.2rem, 8vw, 7.5rem)); footer → `visit-map-hours` sizes its own brand block (no giant footer repeat); every other heading → this system.
 
 ### Section labels — Parenthesis label
 (Approach) — body font, normal case, muted, 14-16px. (Instead of letter-spaced tiny-caps eyebrows.)
@@ -78,7 +79,6 @@ Typography rules:
 - Never ship a page whose ONLY families are from the overused list. At least the display face must have overuse 'low' (or 'medium' with a configured variable axis).
 - Use at most 2 families plus 1 optional mono/label accent. A single superfamily (e.g. IBM Plex, Red Hat, Mona/Hubot, Bespoke, EB Garamond) counts as one.
 - Contrast must be on at least two axes between display and body: classification (serif vs sans), width (condensed/extended vs normal), weight (≥300 units apart) or case. Two similar geometric sans faces together is a failure.
-- Type-scale ratio follows personality: calm/editorial/luxury 1.25–1.333; product/SaaS UI 1.2; bold/poster/agency 1.5–1.618 or a 'jump' scale where H1 is ≥4× body. Do not use equal-step scales where H1 is barely bigger than H2.
 - Display sizes use fluid clamp() and come from the spec's Type system (measured from real templates): either one giant moment (12–18vw wordmark) with modest headings everywhere else, or a strict small modular scale. Never every heading at big-slogan size.
 - Tracking scales inversely with size: body 0; 32–64px −0.01 to −0.02em; 64px+ −0.02 to −0.04em (grotesks), −0.01em max for high-contrast serifs (hairlines crowd).
 - Direction's type attitude (applied to THESE fonts): Headlines in the display font 800 at the largest optical size, tracking -0.03em.
@@ -91,7 +91,7 @@ If the user dislikes the fonts, offer these alternatives: Besley + Albert Sans �
 :root {
   /* Brand colours: change these and every shade + token follows. */
   --primary: #E64E3C;
-  --secondary: #0197C4;
+  --secondary: #A58613;
   --neutral-tint: #A37640;
   /* Shades (fallback values; derived live below where supported) */
   --primary-50: #FFF4F2;
@@ -105,17 +105,17 @@ If the user dislikes the fonts, offer these alternatives: Besley + Albert Sans �
   --primary-800: #840B03;
   --primary-900: #600300;
   --primary-950: #3A0100;
-  --secondary-50: #EDF9FF;
-  --secondary-100: #DDF3FD;
-  --secondary-200: #BBE6F9;
-  --secondary-300: #8ED2F1;
-  --secondary-400: #56B8E1;
-  --secondary-500: #0197C4;
-  --secondary-600: #0280A7;
-  --secondary-700: #036483;
-  --secondary-800: #004C65;
-  --secondary-900: #013648;
-  --secondary-950: #011E2A;
+  --secondary-50: #FAF7EC;
+  --secondary-100: #F5EEDA;
+  --secondary-200: #EADEB7;
+  --secondary-300: #DBC689;
+  --secondary-400: #C4A853;
+  --secondary-500: #A58613;
+  --secondary-600: #8D7102;
+  --secondary-700: #6E5800;
+  --secondary-800: #544301;
+  --secondary-900: #3C2F00;
+  --secondary-950: #221A01;
   --neutral-50: #FFF9F2;
   --neutral-100: #FBF1E5;
   --neutral-200: #E7DACC;
@@ -151,17 +151,17 @@ If the user dislikes the fonts, offer these alternatives: Besley + Albert Sans �
     --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.156) h);
     --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.124) h);
     --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.088) h);
-    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.015) h);
-    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.03) h);
-    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.062) h);
-    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.108) h);
-    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.144) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.033) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.068) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.136) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.169) h);
+    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.151) h);
     --secondary-500: var(--secondary);
-    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.109) h);
-    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.091) h);
-    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.076) h);
-    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.06) h);
-    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.042) h);
+    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.114) h);
+    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.096) h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.079) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.063) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.044) h);
     --neutral-50: oklch(from var(--neutral-tint) 0.985 0.012 h);
     --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0195 h);
     --neutral-200: oklch(from var(--neutral-tint) 0.895 0.024 h);
@@ -223,7 +223,8 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphas
 ```
 
 ### Shades
-- Two brand colours, each with 11 shades: --primary = #E64E3C (sits on primary-500); --secondary = #0197C4 (sits on secondary-500). Greys come from `--neutral-*`.
+- **Text on a filled shade** (bands, chips, buttons; body text needs 4.5:1): primary 50–500 → --text (≥4.7:1); 600–950 → white (≥5.1:1). Secondary 50–500 → --text (≥5.1:1); 600–950 → white (≥4.6:1).
+- Two brand colours, each with 11 shades: --primary = #E64E3C (sits on primary-500); --secondary = #A58613 (sits on secondary-500). Greys come from `--neutral-*`.
 - Use shades by step: `--primary-500`, `--primary-100` for a tinted panel, `--neutral-200` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.
 - To re-theme, change only `--primary` / `--secondary`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.
 - Never add colours outside these scales.
@@ -253,7 +254,7 @@ Accent share of the page: **40-70%** (measured on Portfolifa, Statute (hero half
 ## Nav — Open-now status and a Reserve button (`reserve-header`, The facts in the bar)
 Why: made for this kind of business; matches the feel (warm, friendly, practical); the main action is a booking. A hospitality header: the name, four links, a live status ('Open now · until 11pm') and a Reserve button; on phones a bottom action bar holds Call, Directions and Reserve within reach of the thumb.
 - **Bar (sticky):** 72–80px, edge to edge; name left, links in the middle or after the name, then the status chip (a small dot and 'Open now · until 11pm') and a solid Reserve button at the right.
-- **This brief adds:** the phone number as a tel: link and a Book button; today's hours in words ('Open until 11pm').
+- **This brief adds:** the phone number as a tel: link and a 'Reserve a table' button; today's hours in words ('Open until 11pm').
 - **Phone (fullscreen):** closed: Name left, Menu right; a bottom action bar (64px plus the safe area) holds Call, Directions and Reserve, always visible. Open: close → links at 32px → hours for each day and the address → Instagram and the phone number. The bottom bar covering the page's own last button and the cookie banner; pad the page's bottom by its height.
 - **Every header:** skip link first; <header><nav aria-label="Main">, aria-current="page" marked by more than colour; menu = <button aria-expanded aria-controls> that turns into Close in place; overlays trap focus, close on Esc, return focus, lock scroll; dropdowns open on click/Enter, never hover-only; 44px targets; the main action stays in the phone bar; scroll-padding-top = bar height.
 Full recipe: `get_nav_catalog({ id: "reserve-header" })`. Others: `bottom-tab-bar`, `centred-split`.
@@ -329,7 +330,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Cut-out on a soft blob** (
    | Tripadvisor 4.5 | Google 4.8 | Service      ======= 9.3  |
    |                            | Value        ====== 8.9    |
    ```
-7. **contact-booking — A table for how many, when (Reserve)** (`table-reservation`)
+7. **contact-booking — Pick a topic, open the chat (Chat first)** (`whatsapp-topics`)
    Built from the **Contact** block below.
    **Must include for this niche:** reservation/order CTA; address, hours, phone, map
 8. **footer — Drawn map and today's hours (Visit and hours)** (`visit-map-hours`)
@@ -344,12 +345,11 @@ Why: you asked for a scroll story. Right after the hero. Pins 3 screens: the pag
 - **Phone:** short-pin, about 2 screens. **Reduced motion:** the composed still.
 Recipe, code, prompts: `get_story_catalog({ id: "layer-stack" })`. Others: `tap-stories`, `cutout-parallax`.
 
-## Contact — A table for how many, when (`table-reservation`, Reserve)
-Why: the visitor reserves. A small card that asks only what the kitchen needs: party size, date and time as chips, then name and mobile; larger parties and private dining get a phone line instead of a form.
+## Contact — Pick a topic, open the chat (`whatsapp-topics`, Chat first)
+Why: made for this kind of business. Three to six chips for what people usually ask ('Price of braces', 'Book a cleaning'); each opens WhatsApp with that question already typed.
 - **Channels:** only WhatsApp, booking calendar; invent none. Promise: "We reply within [fill in]".
-- **Form:** labels, autocomplete, tel/email types, inline errors, privacy note, success/error states, honeypot.
-- **Phone (sheet):** head and seatings → guests chips → date chips; 44px+ taps.
-Full recipe: `get_contact_catalog({ id: "table-reservation" })`. Others: `whatsapp-first`, `closing-band`.
+- **Phone (tap-buttons):** head → topic chips wrapping in rows → the preview bubble; 44px+ taps.
+Full recipe: `get_contact_catalog({ id: "whatsapp-topics" })`. Others: `private-hire-enquiry`, `closing-band`.
 
 ## Footer — Drawn map and today's hours (`visit-map-hours`, Visit and hours)
 Why: made for this kind of business; matches the feel (warm, friendly, crafted). The footer is a visit card: a big 'Find us' with the address beside a simple drawn map with one pin, and an hours table with today's row highlighted, a 'Book a table' button and 'Get directions'.
@@ -358,6 +358,7 @@ Why: made for this kind of business; matches the feel (warm, friendly, crafted).
 - **Colour:** Deep brand colour (espresso, forest, oxblood) with cream text; the pin and today's row in the accent.
 - **Phone (one-column):** 1) Find us + address 2) Open now badge 3) Get directions + Book buttons 4) the map, full width, 200px tall 5) hours table 6) site links 7) bottom row. Two buttons at 48px, half width each (Directions opens the maps app with the address; Book opens the booking page); the phone number is a tel: link. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
 Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "visit-map-hours" })`. Others: `edge-card-breakout`, `name-band-subject`.
+- **For this brief:** Social links only for accounts the client names (none in the brief): leave them out or ask.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -388,7 +389,7 @@ Each one owns exactly the section named. Everything else on the page stays calm 
 #### Layered rise (`layered-rise`) → the **story** section (built with the *Heritage block with thumbnail row* pattern)
 A large image rises from below the fold into place while two offset colour blocks behind it rise at different speeds and settle a beat earlier, so the picture lands on a stack of shapes with real depth. Scrubbed to the scroll (it plays backwards if you scroll up), no pinning. The portfolio-site effect people remember.
 Code: fetch `layered-rise` with `get_motion_recipes` (listed in the fetch line below).
-Knobs: Block colours: `--rise-a` / `--rise-b` (default a light tint of the primary and the accent). Use the palette tokens, never new hues. · Travel: `--rise-dist` (default 45vh): how far below its place the image starts. · Flip the composition with `.rise--flip` (image left, copy right) when two rises sit on one page; never more than two.
+Knobs: Block colours: `--rise-a` / `--rise-b` (default a light tint of the primary and the accent). Use the palette tokens, never new hues. · Travel: `--rise-dist` (default 45vh): how far below its place the image starts. · Stage ratio: `--rise-ratio` (default 4 / 5): match the photo and the section's own pattern (a heritage block's 4:3 photo is `--rise-ratio: 4 / 3`). · Flip the composition with `.rise--flip` (image left, copy right) when two rises sit on one page; never more than two.
 Mobile: Single column, image under the copy, travel halved. Blocks stay inside the section (overflow clipped), so nothing scrolls sideways.
 Reduced motion: Everything sits in its final place; no movement.
 Don't use for: The hero (the LCP image must not move in), dense product UIs, more than two per page.
@@ -421,17 +422,17 @@ Motion never-do (habits that read as AI-generated):
 - Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
-## Imagery — 10 images (budget 8–15)
-Measured on real homepages — hotels and restaurants: hero photo/video, places, 2–3 experiences. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
+## Imagery — 20 images (budget 8–20)
+Measured on real homepages — hotels and restaurants: hero photo/video, places, 2–3 experiences. Strong pages leave 30–50% of sections with no photo; raised to 20 because the chosen recipes need that many (pick photo-free recipes to stay leaner). More is not better: an image in every card is the AI-template look.
+The chosen recipes need 20 of these (hero 5, story 7, menu-list 8): count them in, never trim them.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
-| hero | 5 | Per-location interior shots | `restaurant per-location interior` | 16:9 on desktop, 4:5 crop on phones |
-| story | 1 | Staff/hands/process over empty dining rooms | `restaurant staff hands process over` | 3:2 |
-| menu-list | 3 | Real food photographed at table height in natural light with imperfect plating | `restaurant food photographed table height` | 1:1 close-ups, top-down or 45° |
-| contact-booking | 1 | Staff/hands/process over empty dining rooms | `restaurant staff hands process over` | 3:2 of the actual place or entrance |
+| hero | 5 | 5 cut-out subjects: the product, dish or object itself (or the person the page is about) on a transparent background, same light (without cut-outs, the Hero block's "Without the asset" plan) | `restaurant cut-out subjects product dish` | 16:9 on desktop, 4:5 crop on phones |
+| story | 7 | one large 4:3 photo of the place or the work + six thumbnails (real old photos; with none, recent photos of the area, the work or the product, never fake sepia) | `restaurant one large place work` | 3:2 |
+| menu-list | 8 | one round photo per menu row, every dish shot the same way (a row without one gets a drawn thumb in the palette: all photos or all drawn, never three photos among twelve rows) | `restaurant one round per menu` | 1:1 close-ups, top-down or 45° |
 
-No photos in: motion-story, proof. Carry those with type, colour and the graphic language below.
+No photos in: motion-story, proof, contact-booking. Carry those with type, colour and the graphic language below.
 
 ### Treatment — Full colour, consistent crop · Frame — Pill and circle cut-outs
 Photos carry the colour; the UI stays neutral. Consistency comes from crop, light and frame, not filters. Images cut into pills (wide) or circles (portraits, small details). Playful, kids, food, friendly.
@@ -511,7 +512,7 @@ document.querySelectorAll('.ph > img').forEach((img) => img.addEventListener('er
 ## Background — Paper grain (`paper-grain`, Paper & print)
 Whole page (under every section); static. Why: real sites in this niche use this surface.
 - **Text:** --text, no scrim, 4.5:1. **Phone:** the same grain at 7%.
-Code: `get_background_catalog({ id: "paper-grain" })`. Or: `tonal-wash`, `terrazzo`.
+Code: `get_background_catalog({ id: "paper-grain" })`. Or: `terrazzo`.
 
 Direction notes on imagery:
 - Cut-out photos with outlines, hand-drawn doodles, chunky custom illustrations.

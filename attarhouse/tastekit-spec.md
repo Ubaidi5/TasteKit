@@ -2,7 +2,7 @@
 
 **Brief:** "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"` (variant 0, engine built from main b54f3ec)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"` (variant 0, engine round two, main ceaa9d2)
 
 Engine answer, verbatim:
 
@@ -55,6 +55,7 @@ Build ONLY from this spec. When something isn't covered, decide in the spirit of
 - Load:
   `<link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet"> <!-- Gambarino (Fontshare) -->`
   `<link href="https://api.fontshare.com/v2/css?f[]=amulya@300,400,500&display=swap" rel="stylesheet"> <!-- Amulya (Fontshare) -->`
+- **Weights loaded:** Gambarino 400 · Amulya 300/400/500. Any other weight named below means the nearest of these (no faux bold).
 
 ### Type system — Upright serif at regular weight
 Measured from real templates: Miller Property, Astera, Sseraskin, Insurancer, Matter. Its exact CSS is in the Tokens block below — use it as-is.
@@ -65,6 +66,7 @@ Measured from real templates: Miller Property, Astera, Sseraskin, Insurancer, Ma
 - Serif is NEVER italicised for emphasis.
 - Serif tracking stays 0; only the sans may go negative.
 - Quotes/testimonials may be set in the sans (counter-intuitive, reads designed).
+- **Size owners:** hero h1 → the Hero block's size (clamp(3rem, 6.5vw, 6rem)); every other heading → this system.
 
 ### Section labels — Filled chip label
 small pill/box, 12-14px, sentence case, filled with a surface tint or the accent; no letter-spacing. (Instead of letter-spaced tiny-caps eyebrows.)
@@ -78,7 +80,6 @@ Typography rules:
 - Never ship a page whose ONLY families are from the overused list. At least the display face must have overuse 'low' (or 'medium' with a configured variable axis).
 - Use at most 2 families plus 1 optional mono/label accent. A single superfamily (e.g. IBM Plex, Red Hat, Mona/Hubot, Bespoke, EB Garamond) counts as one.
 - Contrast must be on at least two axes between display and body: classification (serif vs sans), width (condensed/extended vs normal), weight (≥300 units apart) or case. Two similar geometric sans faces together is a failure.
-- Type-scale ratio follows personality: calm/editorial/luxury 1.25–1.333; product/SaaS UI 1.2; bold/poster/agency 1.5–1.618 or a 'jump' scale where H1 is ≥4× body. Do not use equal-step scales where H1 is barely bigger than H2.
 - Display sizes use fluid clamp() and come from the spec's Type system (measured from real templates): either one giant moment (12–18vw wordmark) with modest headings everywhere else, or a strict small modular scale. Never every heading at big-slogan size.
 - Tracking scales inversely with size: body 0; 32–64px −0.01 to −0.02em; 64px+ −0.02 to −0.04em (grotesks), −0.01em max for high-contrast serifs (hairlines crowd).
 - Direction's type attitude (applied to THESE fonts): Headlines in the display font with SOFT=100 at weight 400–500 for a soft, warm serif.
@@ -224,6 +225,7 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphas
 ```
 
 ### Shades
+- **Text on a filled shade** (bands, chips, buttons; body text needs 4.5:1): primary 50–500 → --text (≥5.3:1); 600–950 → white (≥4.9:1). Secondary 50–500 → --text (≥5.8:1); 600–950 → white (≥4.5:1).
 - Two brand colours, each with 11 shades: --primary = #A65D25 (sits on primary-600); --secondary = #2E855B (sits on secondary-600). Greys come from `--neutral-*`.
 - Use shades by step: `--primary-500`, `--primary-100` for a tinted panel, `--neutral-200` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.
 - To re-theme, change only `--primary` / `--secondary`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.
@@ -251,19 +253,19 @@ Accent share of the page: **whole page is the hue** (measured on Sseraskin, Dwel
 - Content slightly off-center, with handwritten-style annotations or arrows.
 - Subtle paper grain texture over the whole page (SVG noise at 4% opacity).
 
-## Nav — Open-now status and an Order on WhatsApp button (`reserve-header`, The facts in the bar)
-Why: made for this kind of business; matches the feel (warm, friendly, practical); people call before they come. A hospitality header: the name, four links, a live status ('Open now · until 11pm') and an Order on WhatsApp button; on phones a bottom action bar holds Call, Directions and Order on WhatsApp within reach of the thumb.
-- **Bar (sticky):** 72–80px, edge to edge; name left, links in the middle or after the name, then the status chip (a small dot and 'Open now · until 11pm') and a solid Order on WhatsApp button at the right.
-- **This brief adds:** the bag with a count badge, opening a cart drawer; the phone number as a tel: link and a Book button.
-- **Phone (fullscreen):** closed: Name left, Menu right; a bottom action bar (64px plus the safe area) holds Call, Directions and Order on WhatsApp, always visible. Open: close → links at 32px → hours for each day and the address → Instagram and the phone number. The bottom bar covering the page's own last button and the cookie banner; pad the page's bottom by its height.
+## Nav — Centred logo, links split around it (`centred-split`, One bar, done right)
+Why: made for this kind of business; matches the feel (editorial, luxurious, warm). The logo sits in the middle of the bar with the links split left and right of it (shop links on one side, journal and bag on the other), in small spaced capitals over a hairline: the fashion house and hotel header.
+- **Bar (sticky):** 72–88px tall, edge to edge with 40–64px gutters; three zones in a grid (1fr auto 1fr) so the logo is truly centred whatever the link widths; left zone starts left, right zone ends right.
+- **This brief adds:** the bag with a count badge, opening a cart drawer; the phone number as a tel: link.
+- **Phone (fullscreen):** closed: The word 'Menu' left, the logo centred, the bag (or Order on WhatsApp) right; no hamburger icon needed. Open: close button left where Menu was → links large and left-aligned → account, language and help as small links → an image or the address at the bottom. Centring the logo with flex and unequal sides; it drifts off centre and collides with the right links at 1024px.
 - **Every header:** skip link first; <header><nav aria-label="Main">, aria-current="page" marked by more than colour; menu = <button aria-expanded aria-controls> that turns into Close in place; overlays trap focus, close on Esc, return focus, lock scroll; dropdowns open on click/Enter, never hover-only; 44px targets; the main action stays in the phone bar; scroll-padding-top = bar height.
-Full recipe: `get_nav_catalog({ id: "reserve-header" })`. Others: `centred-split`, `mega-columns`.
+Full recipe: `get_nav_catalog({ id: "centred-split" })`. Others: `reserve-header`, `mega-columns`.
 
 ## Hero — Subject through an arch (`cutout-arch-window`)
 Family: **Cut-out on a shape**: A cut-out subject sits on one soft brand-coloured shape and breaks out of it; the headline owns the other half.
 Why: made for this kind of business; matches the feel (calm, elegant, soft); the display face is a serif, which this hero is set in.
 
-A tall arch shape holds a photo; the subject's head and shoulders break above the arch line; headline on the left in a serif, a tiny caption under the arch.
+A tall arch shape holds a photo; the top of the subject (a person's head and shoulders, or a product's neck, cap or stopper) breaks above the arch line; headline on the left in a serif, a tiny caption under the arch.
 
 ```
 Calm skin,          _____
@@ -278,17 +280,17 @@ line               |photo|
 - **Headline type:** soft serif (regular, optical size large) · clamp(3rem, 6.5vw, 6rem) · line-height 1.02 · tracking -0.01em. Left, top-aligned with the arch top. Fonts stay the spec's: this sets size, leading and placement for the hero h1 only.
 - **Emphasis:** Second line in muted ink, upright (no italic: Gambarino has no italic). Line-level only: never one word inside a sentence.
 - **Colour:** Arch background sampled from the photo's darkest neutral; type in ink.
-- **Image:** focal point: Head breaks the arch top by 10–15%. Text safe zone: Left 45%. Without the asset: Arch photo only, no break-out.
+- **Image:** focal point: The subject's top (head, or a bottle's neck) breaks the arch top by 10–15%. Text safe zone: Left 45%. Without the asset: Arch photo only, no break-out.
 - **Around the headline:** caption under the arch in small caps; a single stat or award line.
 - **Action:** Underlined text link plus one small button.
 - **Motion:** Arch scales from 0.96 with a clip reveal; break-out part follows 100ms later. Reduced motion: everything static in its final place.
-- **Accessibility:** Alt text describes the person once (not twice for the two layers).
+- **Accessibility:** Alt text describes the subject (person or product) once, not twice for the two layers.
 - **Don't use when:** Loud, energetic brands.
 
 ### Hero on phones (375px) — text-first, content height
-- **Order:** 1) headline with its muted second line 2) one sentence of copy 3) button + text link 4) arch with the head breaking its top 5) caption under the arch
+- **Order:** 1) headline with its muted second line 2) one sentence of copy 3) button + text link 4) arch with the subject breaking its top 5) caption under the arch
 - **Headline:** clamp(2.6rem, 12vw, 3.4rem), at most 3 lines.
-- **Visual:** Arch 82vw wide at 5:6, starting about halfway down the first screen so its top (and the head breaking it) shows above the fold.
+- **Visual:** Arch 82vw wide at 5:6, starting about halfway down the first screen so its top (and the subject breaking it) shows above the fold.
 - **Keeps:** button; text link; caption. **Drops:** award line moves under the arch.
 - **Action:** Solid button with the text link beside it, both above the fold.
 - **Tablet:** Split 55/45 with the arch at 40vw.
@@ -303,10 +305,10 @@ Other heroes that fit (switch with `hero: "<id>"`): **Products rising from the c
 - Grid: **12-col, text cols 3-10** — 12 cols, 24px gutters, 6vw margins; copy in cols 3-8, images bleed to col 12 or col 1.
 - Rhythm: **Index then depth** — Front is a dense index; click goes to spacious detail.
 
-1. **nav — Open-now status and an Order on WhatsApp button (The facts in the bar)** (`reserve-header`)
+1. **nav — Centred logo, links split around it (One bar, done right)** (`centred-split`)
    Built from the **Nav** block (above the hero).
 2. **hero — Subject through an arch (Cut-out on a shape)** (`cutout-arch-window`)
-   A tall arch shape holds a photo; the subject's head and shoulders break above the arch line; headline on the left in a serif, a tiny caption under the arch. Full recipe in the **Hero** block below.
+   A tall arch shape holds a photo; the top of the subject (a person's head and shoulders, or a product's neck, cap or stopper) breaks above the arch line; headline on the left in a serif, a tiny caption under the arch. Full recipe in the **Hero** block below.
    **Must include for this niche:** hero
 3. **motion-story — Fill the bottle (Scrub the film)** (`pour-fill`)
    Built from the **Motion story** block below.
@@ -325,7 +327,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Products rising from the c
 7. **features — Photo mosaic (Bento of real things)** (`bento-photo-mosaic`)
    Built from the **Features** block below.
    **Must include for this niche:** ingredients/benefits
-8. **testimonials — Card deck (One at a time, you choose)** (`card-deck`)
+8. **testimonials — Rating summary (Scores you can check)** (`rating-summary`)
    Built from the **Testimonials** block below.
    **Must include for this niche:** reviews
 9. **faq — Accordion beside a photo of the place (One list that opens)** (`photo-beside`)
@@ -362,11 +364,11 @@ Why: made for this kind of business; matches the feel (warm, natural, calm). A h
 - **Phone (stack):** 1) headline 2) note 3) the wide photo tile (it carries the closing line) 4) photo tiles two to a row 5) text tiles as a list of links. All: nothing pins or depends on hover; the head and first feature on the first screen; 6+ items swipe (84% cards, scroll-snap, a count) or show 4 + 'Show all'; 48px tab/accordion rows with the visual under the open one; crop UI to the proof, 12px+ inside; numbers fit 320px; photos get a phone crop; bento spans reset to full width.
 Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "bento-photo-mosaic" })`. Others: `photo-numbered-list`, `tabbed-photo-panel`.
 
-## Testimonials — Card deck (`card-deck`, One at a time, you choose)
-Why: made for this kind of business; matches the feel (playful, warm, crafted). Testimonials stacked like a deck of cards in the middle of the section: the top card readable, two behind it offset and turned a few degrees; arrows or a drag send the top card to the back.
-- **Each testimonial:** A card 520px wide: a quotation mark, 4–5 lines at 18px, a rule, a 40px portrait or initials, name and role. **Holds** 4–8, medium quotes. **Needs:** real quotes with names.
-- **Phone (swipe-row):** 1) head 2) the cards as a swipe row (the deck flattens) 3) counter + arrows. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "card-deck" })`. Others: `before-after-readouts`, `rating-summary`.
+## Testimonials — Rating summary (`rating-summary`, Scores you can check)
+Why: made for this kind of business; you have a review score with a source to cite; buyers read reviews of the product before they buy. The score in large type with its source and count, a bar for each star level, filters by topic, and a list of reviews that each carry a title, the product or size bought, a verified mark, the date and the customer's own photos.
+- **Each testimonial:** A review row: stars and the title in bold ('Fits true to size'), name, city, 'Verified buyer', what they bought (colour, size), the date; 2–4 lines; thumbnails of their photos (64px); 'Helpful (12)'. **Holds** 4–8, medium quotes. **Needs:** a review score with its source and count; real quotes with names.
+- **Phone (wall-cut):** 1) the score, source and count 2) distribution bars 3) topic chips as a swipe row 4) 4 reviews 5) 'Show more reviews' button. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "rating-summary" })`. Others: `before-after-readouts`, `card-deck`.
 
 ## Pricing — Price list like a menu (`service-menu`, A price list)
 Why: made for this kind of business; matches the feel (elegant, calm, honest); there are many priced services. Treatments or services listed like a printed menu: centred serif group heads between rules, each item's name, how long it takes, and its price at the right edge.
@@ -387,6 +389,7 @@ Why: made for this kind of business; matches the feel (calm, natural, quiet). A 
 - **Colour:** Near-black with a green or warm tint taken from the photo; white text; muted grey for hours and address. **Assets:** Real photos (hot-link free ones per the Imagery plan if the user has none).
 - **Phone (one-column):** 1) photo band with the quote (taller, 320px) 2) logo + description 3) phone and email, large, left-aligned 4) Open hours 5) Address 6) About 7) Follow us 8) bottom row. Phone and email as tel:/mailto: links at 20px with 48px tap height; the address opens a map. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
 Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "visit-quote-band" })`. Others: `scene-drawn-horizon`, `edge-card-breakout`.
+- **For this brief:** Social links only for accounts the client names (none in the brief): leave them out or ask.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -416,7 +419,7 @@ Each one owns exactly the section named. Everything else on the page stays calm 
 #### Layered rise (`layered-rise`) → the **story** section (built with the *Heritage block with thumbnail row* pattern)
 A large image rises from below the fold into place while two offset colour blocks behind it rise at different speeds and settle a beat earlier, so the picture lands on a stack of shapes with real depth. Scrubbed to the scroll (it plays backwards if you scroll up), no pinning. The portfolio-site effect people remember.
 Code: fetch `layered-rise` with `get_motion_recipes` (listed in the fetch line below).
-Knobs: Block colours: `--rise-a` / `--rise-b` (default a light tint of the primary and the accent). Use the palette tokens, never new hues. · Travel: `--rise-dist` (default 45vh): how far below its place the image starts. · Flip the composition with `.rise--flip` (image left, copy right) when two rises sit on one page; never more than two.
+Knobs: Block colours: `--rise-a` / `--rise-b` (default a light tint of the primary and the accent). Use the palette tokens, never new hues. · Travel: `--rise-dist` (default 45vh): how far below its place the image starts. · Stage ratio: `--rise-ratio` (default 4 / 5): match the photo and the section's own pattern (a heritage block's 4:3 photo is `--rise-ratio: 4 / 3`). · Flip the composition with `.rise--flip` (image left, copy right) when two rises sit on one page; never more than two.
 Mobile: Single column, image under the copy, travel halved. Blocks stay inside the section (overflow clipped), so nothing scrolls sideways.
 Reduced motion: Everything sits in its final place; no movement.
 Don't use for: The hero (the LCP image must not move in), dense product UIs, more than two per page.
@@ -449,19 +452,20 @@ Motion never-do (habits that read as AI-generated):
 - Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
-## Imagery — 8 images (budget 6–9) + 4 index tiles (one per real item), outside the budget
-Measured on real homepages — shops: hero, 3–6 category tiles, one product grid, one story image; trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
+## Imagery — 14 images (budget 6–14) + 4 index tiles (one per real item), outside the budget
+Measured on real homepages — shops: hero, 3–6 category tiles, one product grid, one story image; trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo; raised to 14 because the chosen recipes need that many (pick photo-free recipes to stay leaner). More is not better: an image in every card is the AI-template look.
+The chosen recipes need 14 of these (hero 1, story 7, features 4, faq 1, footer 1): count them in, never trim them.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
-| hero | 1 | Separate desktop/tablet/mobile hero crops | `beauty skincare fragrance haircare separate` | 16:9 on desktop, 4:5 crop on phones |
+| hero | 1 | one cut-out subject: the product, dish or object itself (or the person the page is about) on a transparent background, same light (without cut-outs, the Hero block's "Without the asset" plan) | `beauty skincare fragrance haircare one` | 16:9 on desktop, 4:5 crop on phones |
 | product-grid | 4 | Product on solid or tinted surface with soft shadow, packshots in consistent crop (one per real item: these are index tiles, not decoration) | `beauty skincare fragrance haircare product` | 4:5, product centred, same background on every item |
-| pricing | 1 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 4:3, one per package, same light |
-| story | 1 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 3:2 |
+| story | 7 | one large 4:3 photo of the place or the work + six thumbnails (real old photos; with none, recent photos of the area, the work or the product, never fake sepia) | `beauty skincare fragrance haircare one` | 3:2 |
 | features | 4 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 4:3 real product or place moments, not stock concepts |
 | faq | 1 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 4:5 of the place or the product in use |
+| footer | 1 | a calm, wide photo of the place or its surroundings (the band the footer's text sits on) | `beauty skincare fragrance haircare calm` | wide (21:9 on desktop, 4:5 crop on phones), calm area where the text sits |
 
-No photos in: motion-story, testimonials, cta. Carry those with type, colour and the graphic language below.
+No photos in: motion-story, testimonials, cta, pricing. Carry those with type, colour and the graphic language below.
 
 ### Treatment — Warm grade · Frame — Soft radius
 A gentle shared grade (slightly warmer, a touch less saturated, lifted blacks) so photos from different sources sit together like one shoot. One small radius everywhere (the token --radius, 6–12px). Product, friendly, modern.

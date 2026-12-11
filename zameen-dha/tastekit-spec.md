@@ -2,7 +2,7 @@
 
 **Brief:** Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing"` (variant 0, engine built from main b54f3ec)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing"` (variant 0, engine round two, main ceaa9d2)
 
 ---
 
@@ -52,6 +52,7 @@ Build ONLY from this spec. When something isn't covered, decide in the spirit of
 - Type scale: major-third (ratio 1.25) — Calm marketing sites, healthcare, professional services, wellness
 - Load:
   `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display:wght@400&family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">`
+- **Weights loaded:** Libre Caslon Display 400 · Albert Sans 300/400/500/600. Any other weight named below means the nearest of these (no faux bold).
 
 ### Type system — Upright serif at regular weight
 Measured from real templates: Miller Property, Astera, Sseraskin, Insurancer, Matter. Its exact CSS is in the Tokens block below — use it as-is.
@@ -62,6 +63,7 @@ Measured from real templates: Miller Property, Astera, Sseraskin, Insurancer, Ma
 - Serif is NEVER italicised for emphasis.
 - Serif tracking stays 0; only the sans may go negative.
 - Quotes/testimonials may be set in the sans (counter-intuitive, reads designed).
+- **Size owners:** hero h1 → the Hero block's size (clamp(2.6rem, 5vw, 4.5rem)); every other heading → this system.
 
 ### Section labels — Filled chip label
 small pill/box, 12-14px, sentence case, filled with a surface tint or the accent; no letter-spacing. (Instead of letter-spaced tiny-caps eyebrows.)
@@ -75,7 +77,6 @@ Typography rules:
 - Never ship a page whose ONLY families are from the overused list. At least the display face must have overuse 'low' (or 'medium' with a configured variable axis).
 - Use at most 2 families plus 1 optional mono/label accent. A single superfamily (e.g. IBM Plex, Red Hat, Mona/Hubot, Bespoke, EB Garamond) counts as one.
 - Contrast must be on at least two axes between display and body: classification (serif vs sans), width (condensed/extended vs normal), weight (≥300 units apart) or case. Two similar geometric sans faces together is a failure.
-- Type-scale ratio follows personality: calm/editorial/luxury 1.25–1.333; product/SaaS UI 1.2; bold/poster/agency 1.5–1.618 or a 'jump' scale where H1 is ≥4× body. Do not use equal-step scales where H1 is barely bigger than H2.
 - Display sizes use fluid clamp() and come from the spec's Type system (measured from real templates): either one giant moment (12–18vw wordmark) with modest headings everywhere else, or a strict small modular scale. Never every heading at big-slogan size.
 - Tracking scales inversely with size: body 0; 32–64px −0.01 to −0.02em; 64px+ −0.02 to −0.04em (grotesks), −0.01em max for high-contrast serifs (hairlines crowd).
 - Direction's type attitude (applied to THESE fonts): Headlines in the display font with SOFT=100 at weight 400–500 for a soft, warm serif.
@@ -220,6 +221,7 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphas
 ```
 
 ### Shades
+- **Text on a filled shade** (bands, chips, buttons; body text needs 4.5:1): primary 50–500 → --text (≥5.6:1); 600 → large type only (best 4.4:1); 700–950 → white (≥6.6:1). Secondary 50–500 → --text (≥5.5:1); 600–950 → white (≥4.6:1).
 - Two brand colours, each with 11 shades: --primary = #074C3D (sits on primary-800); --secondary = #5E571A (sits on secondary-700). Greys come from `--neutral-*`.
 - Use shades by step: `--primary-500`, `--primary-100` for a tinted panel, `--neutral-200` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.
 - To re-theme, change only `--primary` / `--secondary`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.
@@ -250,7 +252,7 @@ Accent share of the page: **whole page is the hue** (measured on Sseraskin, Dwel
 ## Nav — A row of categories under the bar (`category-rail`, Big menus for big sites)
 Why: made for this kind of business; matches the feel (practical, organised, clear); there are categories to browse. The main bar holds the logo, search and account; a second row under it lists the categories (or neighbourhoods, or departments) as plain words that scroll sideways on phones: everything one tap away, no hidden menu.
 - **Bar (condense):** Main bar 64px: logo, a search field, account/bag. Category row 44–48px under it with 8–14 categories evenly spaced or left-aligned. On scroll the main bar slides away and the category row sticks (or both stick, condensed to 56px).
-- **This brief adds:** search; the phone number as a tel: link and a Book button.
+- **This brief adds:** search; the phone number as a tel: link and a 'Book a viewing' button.
 - **Phone (inline):** closed: Logo, search icon (or field) and account; under it the category row scrolling sideways with the next one peeking. Open: nothing opens for categories; a small Menu (account, help, about) may sit at the right of the main bar. Wrapping the categories into three lines on a phone; keep one row that scrolls, with a fade or the next item peeking so people know it does.
 - **Every header:** skip link first; <header><nav aria-label="Main">, aria-current="page" marked by more than colour; menu = <button aria-expanded aria-controls> that turns into Close in place; overlays trap focus, close on Esc, return focus, lock scroll; dropdowns open on click/Enter, never hover-only; 44px targets; the main action stays in the phone bar; scroll-padding-top = bar height.
 Full recipe: `get_nav_catalog({ id: "category-rail" })`. Others: `transparent-solidify`, `utility-strip`.
@@ -285,7 +287,7 @@ by the river (muted)
 - **Order:** 1) evening photo filling the screen 2) location line 3) headline, low 4) sticky 'Book a viewing' button
 - **Headline:** clamp(2.4rem, 11vw, 3rem), at most 3 lines.
 - **Visual:** Portrait crop keeping the light source in the upper half; scrim over the bottom 50%.
-- **Keeps:** location line. **Drops:** search bar fields (buy or rent, area, budget open in a sheet from the button).
+- **Keeps:** location line. **Drops:** search bar fields (buy or rent, area and budget open in a sheet from a separate round search button beside it: one button never both books and searches).
 - **Action:** One full-width 'Book a viewing' button stuck to the bottom of the screen (with the safe-area inset) until the footer.
 - **Tablet:** Search bar with its fields, as on desktop.
 - **Watch for:** A four-field search bar is unusable at 375px: one button opens the fields in a sheet.
@@ -296,7 +298,7 @@ Hero rules that make this work: two sizes only inside the hero (display + small 
 Other heroes that fit (switch with `hero: "<id>"`): **Two-tone wordmark behind the place** (`wordmark-two-tone-building`, Subject in front of the wordmark) · **Photo with a numbered caption index** (`photo-caption-index`, Full-bleed photo with an annotation). Browse all 29 in the Hero Lab or with `get_hero_catalog`.
 
 ## Page composition (full marketing site, Real estate (agencies, developments, listings))
-- Grid: **Single 640px column** — Everything in one centred column; images break out to 960.
+- Grid: **Broken grid overlaps** — Elements deliberately overlap neighbouring cols, 5-15% offsets.
 - Rhythm: **Numbered chapters** — Every section opens with a numbered marker (01, ( 05 ), [02.01]) and the nav lists the same chapters; each chapter repeats one module so readers learn it.
 
 1. **nav — A row of categories under the bar (Big menus for big sites)** (`category-rail`)
@@ -307,6 +309,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Two-tone wordmark behind t
    **Must include for this niche:** search (location, price, beds, type)
 3. **product-grid — Listing cards with the facts (Things to buy or rent)** (`property-listings`)
    Built from the **Work** block below.
+   **Must include for this niche:** featured listings with price, beds/baths, area, status badge
 4. **features — Sticky copy, scrolling photos (Sticky side, scrolling side)** (`sticky-copy-photos`)
    Built from the **Features** block below.
 5. **process — A photo for every step (Photos and drawings)** (`photo-columns`)
@@ -321,11 +324,10 @@ Other heroes that fit (switch with `hero: "<id>"`): **Two-tone wordmark behind t
    [ large sepia photo ]   paragraph
    [t][t][t][t][t][t]
    ```
-8. **team — Directory with filters (Credentials first)** (`specialist-directory`)
+8. **team — Portrait grid, bios in a sheet (Faces, done right)** (`portrait-grid-sheet`)
    Built from the **Team** block below.
 9. **pricing — Tiers you can see (Packages you can picture)** (`object-tiers`)
    Built from the **Pricing** block below.
-   **Must include for this niche:** featured listings with price, beds/baths, area, status badge
 10. **proof — Accreditation badges in footer zone** (`proof-accreditation-badges`)
    Four monochrome badges 64px high in one row above legal text, each linking to its own page; only real ones that apply to this business in its own country (a bar enrolment, a medical council or charity registration, a regulator licence, a real rating). Never borrowed US charity seals. 375px: 2x2 wrap.
    **Must include for this niche:** trust: years in business, awards, regulation membership (e.g. client money protection)
@@ -365,15 +367,15 @@ Why: made for this kind of business; matches the feel (warm, human, documentary)
 - **Phone (swipe-row):** 1) head 2) photo cards as a swipe row 3) count. Four tall photos stacked are 2,400px of pictures before the action; swipe instead.
 Full recipe and phone rules: `get_process_catalog({ id: "photo-columns" })`. Others: `status-tracker`, `serif-steps-photo`.
 
-## Team — Directory with filters (`specialist-directory`, Credentials first)
-Why: made for this kind of business. A searchable, filterable directory of everyone: chips for speciality and location, a search field, and compact rows or cards with face, name, speciality, credential and the one action; built for 12 to 200 people.
-- **Honest:** real names, roles, credentials; never stock or AI faces. No photos given: initials or words, not faces. **Needs:** the full staff list; each person's speciality.
-- **Phone (chips-list):** head and count → search field 52px → sticky chips (speciality, location) → result rows → 'Show more'.
-Full recipe: `get_team_catalog({ id: "specialist-directory" })`. Others: `initials-monograms`, `portrait-grid-sheet`.
+## Team — Portrait grid, bios in a sheet (`portrait-grid-sheet`, Faces, done right)
+Why: made for this kind of business; matches the feel (clear, friendly, modern). A grid of matching 4:5 portraits, four across, with name and role under each; clicking a person opens their bio, credentials and links in a side sheet, so the grid stays calm.
+- **Honest:** real names, roles, credentials; never stock or AI faces. No photos given: get real portraits first or switch. **Needs:** real portraits of everyone, one light; a two-line bio each.
+- **Phone (grid-2):** label and title → portraits two across with name and role → 'Show all 12' when there are more than 8.
+Full recipe: `get_team_catalog({ id: "portrait-grid-sheet" })`. Others: `initials-monograms`, `care-team-by-role`.
 
 ## Pricing — Tiers you can see (`object-tiers`, Packages you can picture)
 Why: matches the feel (playful, warm, friendly). Each tier is drawn as an object that grows (a small bag, a bigger bag, a crate; a sapling, a tree; a silver ring, a gold one), with its name and price under the drawing.
-- **Each price:** Drawing (120–220px tall, growing), name, price per delivery and per month, 3–4 lines ('250 g, every two weeks'), a button. Real numbers with currency and period; say what's included and what isn't; at most one pick, with the reason; the button names the plan. **Needs:** the real prices, with currency, period and what's included; drawings in one consistent line style.
+- **Each price:** Drawing (120–220px tall, growing), name, the price in the unit the business really charges (per delivery and per month for a subscription; a fee or commission with one worked example for a service or agency), 3–4 lines of what's in it ('250 g, every two weeks'), a button. Real numbers with currency and period; say what's included and what isn't; at most one pick, with the reason; the button names the plan. **Needs:** the real prices, with currency, period and what's included; drawings in one consistent line style.
 - **Phone (swipe-row):** 1) head 2) the tiers as a swipe row (drawing on top of each card), the pick first 3) count. When stacked the growth disappears; a swipe row keeps them side by side.
 Full recipe and phone rules: `get_pricing_catalog({ id: "object-tiers" })`. Others: `fee-schedule`, `starting-at`.
 
@@ -385,11 +387,12 @@ Full recipe: `get_contact_catalog({ id: "whatsapp-first" })`. Others: `listing-e
 
 ## Footer — Photo that keeps going (`scene-photo-glass-bar`, Footer on a scene)
 Why: made for this kind of business; matches the feel (cinematic, warm, luxurious). The closing call to action sits on a mountain photo, the footer columns continue on a dark gradient over the same scene, the landscape shows again at the bottom, and the copyright and social icons sit in a frosted glass bar. **Its closing band is the page's last call to action, so there is no separate CTA section above it.**
-- **Closing band:** A serif headline of 3 words, two lines of invitation under it, one white pill button, and a small star rating with a review count.
-- **Links:** Brand block (logo, two-line line about the kind of traveller) + four groups (About, Experiences, Destinations, Support), 4–5 links each; headings in the display serif. **Bottom row:** Inside the glass bar: copyright left, social icons right.
+- **Closing band:** A serif headline of 3 words, two lines of invitation under it, one white pill button.
+- **Links:** Brand block (logo, two-line line about who it is for) + four groups (About, Buy, Rent, Contact), 4–5 links each; headings in the display serif. **Bottom row:** Inside the glass bar: copyright left, social icons right.
 - **Colour:** Everything in white over the photo; the gradient is a darker step of the photo's own shadows, not black. **Assets:** Real photos (hot-link free ones per the Imagery plan if the user has none).
-- **Phone (scene-under):** 1) closing headline 2) invitation 3) button, full width 4) rating 5) logo + description 6) link groups as accordions 7) the lower landscape, cropped 8) glass bar: copyright, then icons. Button 52px full width; accordion headers 52px; social icons 44px. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
+- **Phone (scene-under):** 1) closing headline 2) invitation 3) button, full width 4) one real figure from the brief (no rating) 5) logo + description 6) link groups as accordions 7) the lower landscape, cropped 8) glass bar: copyright, then icons. Button 52px full width; accordion headers 52px; social icons 44px. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
 Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "scene-photo-glass-bar" })`. Others: `edge-card-collage`, `visit-map-hours`.
+- **For this brief:** No reviews in the brief, so no star rating: one real figure from the brief, or nothing. Social links only for accounts the client names (none in the brief): leave them out or ask.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -439,8 +442,9 @@ Motion never-do (habits that read as AI-generated):
 - Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
-## Imagery — 11 images (budget 8–11) + 6 index tiles (one per real item), outside the budget
-Measured on real homepages — hotels and restaurants: hero photo/video, places, 2–3 experiences; trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
+## Imagery — 17 images (budget 8–17) + 6 index tiles (one per real item), outside the budget
+Measured on real homepages — hotels and restaurants: hero photo/video, places, 2–3 experiences; trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo; raised to 17 because the chosen recipes need that many (pick photo-free recipes to stay leaner). More is not better: an image in every card is the AI-template look.
+The chosen recipes need 16 of these (features 4, process 4, story 7, footer 1): count them in, never trim them.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
@@ -448,8 +452,8 @@ Measured on real homepages — hotels and restaurants: hero photo/video, places,
 | product-grid | 6 | Bright, wide-angle, straightened architectural interiors, ideally twilight exteriors for hero (one per real item: these are index tiles, not decoration) | `estate bright wide-angle straightened architectural` | 4:5, product centred, same background on every item |
 | features | 4 | Developments: rendered CGI with real site photography clearly labelled | `estate developments rendered cgi site` | 4:3 real product or place moments, not stock concepts |
 | process | 4 | Bright, wide-angle, straightened architectural interiors, ideally twilight exteriors for hero | `estate bright wide-angle straightened architectural` | 4:3 |
-| story | 1 | Bright, wide-angle, straightened architectural interiors, ideally twilight exteriors for hero | `estate bright wide-angle straightened architectural` | 3:2 |
-| footer | 1 | Bright, wide-angle, straightened architectural interiors, ideally twilight exteriors for hero | `estate bright wide-angle straightened architectural` | wide (21:9 on desktop, 4:5 crop on phones), calm area where the text sits |
+| story | 7 | one large 4:3 photo of the place or the work + six thumbnails (real old photos; with none, recent photos of the area, the work or the product, never fake sepia) | `estate one large place work` | 3:2 |
+| footer | 1 | a calm, wide photo of the place or its surroundings (the band the footer's text sits on) | `estate calm wide place its` | wide (21:9 on desktop, 4:5 crop on phones), calm area where the text sits |
 
 No photos in: stats, team, pricing, proof, contact-booking. Carry those with type, colour and the graphic language below.
 
