@@ -76,7 +76,7 @@ The same library ships as nine Claude skills in [`skills/`](skills/). They work 
 | `tastekit-layout` | Section patterns with wireframes, grids, page rhythms |
 | `tastekit-motion` | Motion recipes and rules |
 | `tastekit-copy` | Copy shape, patterns and AI-copy tells |
-| `tastekit-imagery` | Image budgets, sourcing, treatments, frames, graphic-language motifs |
+| `tastekit-imagery` | Image budgets, sourcing, treatments, frames, graphic-language motifs, backgrounds |
 | `tastekit-styles` | Optional visual styles (glass, bento, brutalism…) |
 
 Install for Claude Code:

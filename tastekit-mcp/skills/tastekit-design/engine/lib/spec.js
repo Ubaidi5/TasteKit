@@ -17,6 +17,7 @@ import { teamBlock } from "./team.js";
 import { workBlock } from "./work.js";
 import { contactBlock } from "./contact.js";
 import { storyBlock } from "./stories.js";
+import { backgroundBlock } from "./backgrounds.js";
 import { navBlock } from "./nav.js";
 import { heroBlock } from "./hero.js";
 import { copyBlock } from "./copy.js";
@@ -228,7 +229,7 @@ ${list(d.components)}
 ## Motion — ${level}
 ${level === "none" ? "No animation beyond 150ms colour/opacity hover transitions." : dna?.motion ? motionBlock(dna.motion, level, recipes) : `Personality: ${d.motion.personality}\nEasing: \`${d.motion.easing}\` · Durations: ${d.motion.durations}\n${recipeBlocks}`}
 
-${dna ? imageryBlock(dna.imagery) + `\n\nDirection notes on imagery:\n${list(d.imagery)}` : `## Imagery\n${list(d.imagery)}`}
+${dna ? imageryBlock(dna.imagery, "", dna.background?.from === "motif" ? dna.background.recipe.id : undefined, false) + (dna.background ? `\n\n${backgroundBlock(dna.background)}` : "") + `\n\nDirection notes on imagery:\n${list(d.imagery)}` : `## Imagery\n${list(d.imagery)}`}
 
 ${dna ? copyBlock(dna.copy, { niche: dna.niche, headlineRule: ty?.system?.type.headlineCopy, content: brief.content }) + `\n\nDirection notes on copy:\n${list(d.copy)}` : `## Copy\n${list(d.copy)}\n${brief.content ? `\nUse the user's real content:\n> ${brief.content.slice(0, 2000)}` : "\nNo content was provided: write specific, believable copy for THIS product and mark anything invented with [REPLACE]."}`}
 

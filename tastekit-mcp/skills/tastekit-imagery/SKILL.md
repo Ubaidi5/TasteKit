@@ -1,6 +1,6 @@
 ---
 name: tastekit-imagery
-description: Use when choosing, sourcing or placing photos and images on a website or UI, deciding how many images a page needs, styling images (grayscale, duotone, grain, frames, arch/pill crops), adding placeholder images, or giving a brand its own graphic language (grain, hatch, dot grid, ticker, stamps, contour lines…). Plans an image budget measured on 46 real homepages, hot-links free photos with no API key (Unsplash, Pexels, Openverse), and adds branded placeholders the user can swap later.
+description: Use when choosing, sourcing or placing photos and images on a website or UI, deciding how many images a page needs, styling images (grayscale, duotone, grain, frames, arch/pill crops), adding placeholder images, or giving a brand its own graphic language (grain, hatch, dot grid, ticker, stamps, contour lines…), or choosing the background a page or section sits on (paper grain, gradient mesh, aurora, shader gradients, starfield, blueprint, spotlight, glass, terrazzo, marble, photo or video under a wash). Plans an image budget measured on 46 real homepages, hot-links free photos with no API key (Unsplash, Pexels, Openverse), and adds branded placeholders the user can swap later.
 ---
 
 # TasteKit Imagery
@@ -28,5 +28,8 @@ Generic AI pages have the wrong number of images: a photo in every section, an i
   - One background motif per brand, behind content at 5–12% opacity.
   - Avoid blurred gradient blobs and glowing dot-grid heroes, the most recognisable AI-landing-page looks.
   - Avoid a spinning "scroll down" badge.
+
+## Backgrounds (the surface under the sections)
+The spec's **Background** block names one surface for the page: 24 recipes in 8 families in [references/backgrounds.md](references/backgrounds.md) (MCP `get_background_catalog`, CLI `backgrounds [id]`). Which wins: the background the user names, else the surface of a style they asked for (aurora, glass), else the primary motif when it is a texture (grain, dot grid, halftone, contours; then the motif IS the surface, not a second texture), else a quiet surface by niche, feel and palette. Every recipe reads only the palette tokens, names its scrim so text keeps 4.5:1, and has a phone plan. At most one living (animated) background per page, in one section, with the shared runtime (lazy start, pause off screen, fps and pixel-ratio caps, CSS poster, one still frame for reduced motion). See them all live, recoloured across five palettes, in `backgrounds-lab/index.html` (repo root).
 
 See [references/motifs.md](references/motifs.md) for the 18 motifs (with real sites, CSS, placement and slop versions).

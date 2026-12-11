@@ -39,6 +39,8 @@ const { contactCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/conta
 const { CONTACT_RECIPES, CONTACT_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/contact.js")).href);
 const { storyCatalog, storyRecipeDoc } = await import(pathToFileURL(join(ROOT, "dist/lib/stories.js")).href);
 const { STORY_RECIPES, STORY_PHONE_RULES, STORY_ASSET_RULES, STORY_CODE } = await import(pathToFileURL(join(ROOT, "dist/data/stories.js")).href);
+const { backgroundCatalog, backgroundRecipeDoc } = await import(pathToFileURL(join(ROOT, "dist/lib/backgrounds.js")).href);
+const { BG_RECIPES, BG_BASE, BG_RUNTIME } = await import(pathToFileURL(join(ROOT, "dist/data/backgrounds.js")).href);
 const write = (rel, text) => {
   const p = join(SK, rel);
   mkdirSync(dirname(p), { recursive: true });
@@ -417,5 +419,9 @@ console.error(`skills built: ${readdirSync(SK).map((d) => `${d} (${count(d)} md)
   for (const p of STORY_RECIPES) md += "\n" + storyRecipeDoc(p) + "\n";
   write("tastekit-motion/references/stories.md", md);
 }
-
-
+// ---------- backgrounds catalog ----------
+{
+  let md = banner + backgroundCatalog() + "\n\n# The shared base and runtime\n```html\n" + BG_BASE.html + "\n```\n```css\n" + BG_BASE.css + "\n```\nLiving backgrounds (WebGL, canvas and CSS-animated) mount through one small runtime:\n```js\n" + BG_RUNTIME + "\n```\n\n# Full recipes\n";
+  for (const r of BG_RECIPES) md += "\n" + backgroundRecipeDoc(r, [], false) + "\n";
+  write("tastekit-imagery/references/backgrounds.md", md);
+}

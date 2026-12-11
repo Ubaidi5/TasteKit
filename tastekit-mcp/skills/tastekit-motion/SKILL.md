@@ -23,6 +23,9 @@ Motion is a spectrum: **none → subtle → expressive → cinematic**. AI motio
 ## Motion stories (when the spec has a **Motion story** block)
 A full section right after the hero where the scroll tells the product's story (ingredients into the bowl, a burger built layer by layer, a can turning through its flavours, a colourway slider, a film scrubbed on a canvas, a villa walked room by room). 21 recipes in 8 families in [references/stories.md](references/stories.md), each with the build, budget, honest asset list with image and video prompts (TasteKit plans assets, it never makes them), a no-AI version, a phone plan and a reduced-motion still. It is the page's one pinned mechanism: moments around it stay calm. See them all running in `motion-stories-lab/index.html` (repo root).
 
+## Living backgrounds (when the spec's **Background** block says living)
+A drifting colour field, a liquid gradient or silk folding on the GPU, a starfield, a dithered or ASCII field, a film under a scrim: the background catalog's living recipes ([../tastekit-imagery/references/backgrounds.md](../tastekit-imagery/references/backgrounds.md)). One per page, in one section, never with a WebGL hero signature, a motion story's section or a pinned moment; a WebGL surface the motion layer would pick (animated mesh gradient, noise field, flowing lines) is built as the living background instead. Mount it with the shared runtime: it starts near the screen, pauses off screen and in a hidden tab, caps fps (30, 24 on phones) and pixel ratio, keeps a CSS poster, and shows one still frame under reduced motion.
+
 ## Signature moments (optional)
 Dependency-free recipes in [references/moments.md](references/moments.md), each owning ONE section. See them all running in `moments-lab/index.html` (repo root).
 - `layered-rise`: an image rises from below and lands on two offset colour blocks that arrive a beat earlier (portfolios, studios, story sections). No pinning.

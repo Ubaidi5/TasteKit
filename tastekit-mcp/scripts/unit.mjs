@@ -51,6 +51,8 @@ import { CONTACT_RECIPES, CONTACT_FAMILIES, CONTACT_PHONE_LAYOUTS, CONTACT_PHONE
 import { CONTACT_ASK, CONTACT_NO, askedContact, contactAction, contactAsPattern, contactBlock, contactCatalog, contactChannels, contactLocations, contactPromise, pickContact } from "../dist/lib/contact.js";
 import { STORY_RECIPES, STORY_FAMILIES, STORY_PHONE_LAYOUTS, STORY_PHONE_RULES, STORY_ASSET_RULES, getStory } from "../dist/data/stories.js";
 import { STORY_ASK, askedStory, pickStory, storyBlock, storyCatalog, storyObject } from "../dist/lib/stories.js";
+import { BG_BASE, BG_FAMILIES, BG_PHONE_RULES, BG_PLACEMENTS, BG_RECIPES, BG_RULES, BG_RUNTIME, getBackground } from "../dist/data/backgrounds.js";
+import { BG_NO, MOTIF_SURFACE, WEBGL_SURFACE, askedBackground, backgroundBlock, backgroundCatalog, checkContrast, paletteVars, pickBackground, resolveColor } from "../dist/lib/backgrounds.js";
 import { WORK_ASK, WORK_NO, askedWork, pickWork, workAsPattern, workBlock, workCatalog, workContext, workCount, workKind } from "../dist/lib/work.js";
 
 let n = 0;
@@ -1883,6 +1885,151 @@ t("stories: right after the hero, the page's only pin (no pinned moment, no pinn
   assert.match(storyCatalog("drink"), /flavour-spin/); assert.match(storyCatalog("real-estate"), /room-walkthrough/); assert.match(storyCatalog("canvas-frames"), /turntable-scrub/);
 });
 
+
+// ---------- Backgrounds: the surface the sections sit on ----------
+t("backgrounds: catalog is complete; every recipe has its fit, tokens, code, contrast rule, budget, reduced-motion still, phone plan and don'ts", () => {
+  assert.ok(BG_RECIPES.length >= 20 && BG_RECIPES.length <= 24, `${BG_RECIPES.length} recipes`);
+  assert.ok(BG_FAMILIES.length >= 6 && BG_FAMILIES.length <= 8);
+  assert.equal(new Set(BG_RECIPES.map((r) => r.id)).size, BG_RECIPES.length, "ids are unique");
+  for (const f of BG_FAMILIES) assert.ok(BG_RECIPES.filter((r) => r.family === f.id).length >= 2, `${f.id} has at least two recipes`);
+  assert.ok(BG_RULES.length >= 5 && BG_PHONE_RULES.length >= 4);
+  for (const r of BG_RECIPES) {
+    for (const k of ["name", "summary", "fits", "wrong", "html", "css", "contrast", "perf", "reduced", "phone", "seenOn"]) assert.ok(r[k] && r[k].length > (k === "name" ? 3 : 12), `${r.id}.${k}`);
+    assert.ok(BG_FAMILIES.some((f) => f.id === r.family), `${r.id} family`);
+    assert.ok(r.where.length && r.where.every((w) => w in BG_PLACEMENTS), `${r.id} where`);
+    assert.ok(r.tokens.length >= 2 && r.checks.length >= 1 && r.donts.length >= 2, `${r.id} tokens, checks, don'ts`);
+    assert.ok(r.html.includes(`bg-${r.id}`) && r.css.includes(`.bg-${r.id}`), `${r.id}: html and css use its own class`);
+    assert.ok(r.phone.length <= 240, `${r.id}: the phone plan is short (${r.phone.length})`);
+    assert.match(r.perf, /\S/);
+    if (r.kind === "living") {
+      assert.ok(r.js, `${r.id}: a living background ships its JS`);
+      assert.ok(/BG\.(webgl|canvas|css)\(/.test(r.js) || (/IntersectionObserver/.test(r.js) && /visibilitychange/.test(r.js) && /prefers-reduced-motion/.test(r.js)), `${r.id}: runs on the shared runtime, or pauses off screen, in a hidden tab and under reduced motion itself`);
+      assert.match(r.reduced, /still|frame|poster|holds?/i, `${r.id}: a still for reduced motion`);
+      assert.ok(r.where.every((w) => w !== "page"), `${r.id}: a living surface never covers the whole page`);
+    }
+    if (r.engine === "webgl") assert.doesNotMatch(r.js, /three|import\s/, `${r.id}: plain WebGL, no library`);
+  }
+  const counts = BG_RECIPES.reduce((m, r) => ({ ...m, [r.kind]: (m[r.kind] ?? 0) + 1 }), {});
+  assert.ok(counts.static >= 12, "most surfaces are still");
+});
+
+t("backgrounds: colours come only from the palette's tokens (no hex, rgb or hsl outside masks and data URIs), so every surface recolours", () => {
+  for (const r of BG_RECIPES) {
+    const css = r.css.replace(/(?:-webkit-)?mask(?:-image)?\s*:[^;}]*[;}]/g, "").replace(/url\((?:[^()]|\([^()]*\))*\)/g, "");
+    assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(\s*[\d.]/, `${r.id}: hard-coded colour`);
+    assert.match(r.css, /var\(--/, `${r.id} reads tokens`);
+    for (const t of r.tokens) assert.ok(t.startsWith("--"), `${r.id}: token ${t}`);
+  }
+  assert.doesNotMatch(BG_BASE.css, /#[0-9a-fA-F]{3,8}\b|rgba?\(/);
+});
+
+t("backgrounds: text on every surface holds WCAG AA (4.5:1) in every direction's palette, light and dark, with its scrim", () => {
+  let n = 0;
+  for (const d of DIRECTIONS) for (const [i, product] of ["organic coffee shop", "B2B accounting SaaS", "jewellery brand"].entries()) {
+    const dna = composeDNA({ product, vibe: "bold, warm" }, d, i);
+    for (const theme of ["light", "dark"]) {
+      const vars = paletteVars(dna.color, theme);
+      for (const r of BG_RECIPES) for (const c of r.checks) {
+        const w = checkContrast(c, vars); n++;
+        assert.ok(w.ratio >= 4.5, `${r.id} / ${c.label} in ${d.id} ${theme}: ${w.ratio.toFixed(2)} at ${w.stop}`);
+      }
+    }
+  }
+  assert.ok(n > 1500, `${n} checks`);
+  assert.equal(resolveColor("color-mix(in srgb, #000000 50%, #ffffff)", {}).toLowerCase(), "#808080", "the checker mixes like the browser (srgb)");
+});
+
+const bgPick = (q, v = 0, extra = {}) => { const d = decide(q, extra, v); return composeDNA({ ...d.brief, ...extra }, d.direction, v); };
+t("backgrounds: quiet by default; calm and trust niches never get a living surface; asked by words, id or family; 'none' is none", () => {
+  for (const q of ["a law firm in Karachi", "Shifa Dental clinic in Lahore, book on WhatsApp", "a fintech app for savings", "a nonprofit building schools in Sindh"]) for (const v of [0, 1, 2, 3]) {
+    const b = bgPick(q, v).background;
+    assert.ok(b, `${q} v${v} has a surface`);
+    assert.notEqual(b.recipe.kind, "living", `${q} v${v}: ${b.recipe.id}`);
+    assert.ok(b.recipe.loud <= 2, `${q} v${v}: ${b.recipe.id} is quiet`);
+  }
+  for (const v of [0, 1, 2, 3]) assert.notEqual(bgPick("a bakery in Gulberg Lahore", v).background.recipe.id, "starfield", "never an unasked starfield on a bakery");
+  assert.equal(bgPick("a bakery in Lahore, starfield background").background.recipe.id, "starfield", "asked in words");
+  assert.ok(bgPick("a bakery in Lahore, starfield background").background.asked);
+  assert.equal(bgPick("an AI note-taking app", 0, { background: "silk-folds" }).background.recipe.id, "silk-folds", "asked by id");
+  assert.equal(bgPick("an AI note-taking app", 0, { background: "particles" }).background.recipe.family, "particles", "asked by family");
+  assert.equal(bgPick("an AI app with a gradient mesh background").background.recipe.id, "mesh-gradient");
+  assert.equal(bgPick("a law firm in Karachi", 0, { background: "none" }).background, undefined);
+  assert.equal(bgPick("a law firm in Karachi, plain background").background, undefined);
+  assert.match("no background effects", BG_NO);
+  assert.equal(askedBackground("aurora")?.id, "aurora-blobs");
+});
+
+t("backgrounds: living only at expressive or cinematic motion (or asked); motion none gives the still frame; style and motif set the surface", () => {
+  const still = bgPick("an AI app, shader background, no motion").background;
+  assert.equal(still.recipe.id, "liquid-gradient"); assert.equal(still.live, false); assert.match(still.still, /none/);
+  const aurora = bgPick("an AI app, aurora background, cinematic").background;
+  assert.equal(aurora.recipe.id, "aurora-blobs"); assert.ok(aurora.live);
+  const glass = bgPick("glassmorphism landing page for an AI note-taking app, dark mode").background;
+  assert.equal(glass.recipe.id, "frosted-panel");
+  // living is never offered unasked below expressive
+  for (const q of ["a law firm in Karachi", "an AI note-taking app", "a creative agency in Karachi", "a music artist releasing an album", "Invoicing SaaS for freelancers", "Boutique hotel in Hunza", "an AI research lab, cinematic motion"]) for (const v of [0, 1, 2, 3]) {
+    const d = decide(q, {}, v), b = composeDNA(d.brief, d.direction, v).background;
+    if (b && b.recipe.kind === "living" && !b.asked && b.from !== "style") assert.ok(["expressive", "cinematic"].includes(motionLevel(d.brief)), `${q} v${v}: ${b.recipe.id} at ${motionLevel(d.brief)}`);
+  }
+  let living = 0;
+  for (const q of ["an AI research lab, cinematic motion", "an AI image generator, cinematic and futuristic", "a music artist releasing an album, cinematic"]) for (const v of [0, 1, 2, 3]) {
+    const b = bgPick(q, v).background; if (b?.recipe.kind === "living") living++;
+  }
+  assert.ok(living >= 3, `cinematic AI and music briefs get a living surface sometimes (${living}/12)`);
+  // motif → surface mapping is written once
+  for (const [motif, bg] of Object.entries(MOTIF_SURFACE)) assert.ok(getBackground(bg), `${motif} → ${bg}`);
+  for (const [sig, bg] of Object.entries(WEBGL_SURFACE)) assert.equal(getBackground(bg).kind, "living", `${sig} → ${bg}`);
+});
+
+t("backgrounds: never two living surfaces; the motion layer's WebGL surface gives way to it; never live on a story's or a moment's section", () => {
+  const BRIEFS = ["an AI research lab, cinematic motion", "Boutique hotel in Hunza", "Invoicing SaaS for freelancers", "a music artist releasing an album, cinematic", "an AI app, aurora background, cinematic",
+    "a bakery in Gulberg, croissants with desi butter, scroll animation", "a burger joint in Lahore, cinematic scroll story", "a perfume brand, cinematic", "an AI image generator, cinematic and futuristic"];
+  for (const q of BRIEFS) for (const v of [0, 1, 2, 3, 4, 5]) {
+    const dna = bgPick(q, v), b = dna.background;
+    if (!b || b.recipe.kind !== "living") continue;
+    if (b.live) {
+      assert.ok(!dna.motion?.webgl || !WEBGL_SURFACE[dna.motion.webgl.id], `${q} v${v}: the WebGL surface shader was replaced, not doubled`);
+      assert.ok(!(dna.motion?.moments ?? []).some((m) => m.slot === b.slot), `${q} v${v}: no moment on ${b.slot}`);
+      assert.notEqual(b.slot, "motion-story");
+      assert.notEqual(b.where, "page");
+    }
+    if (b.from === "motion") assert.equal(dna.motion?.webgl, undefined, `${q} v${v}: one living surface`);
+  }
+  // the picker itself: a moment on the band holds the surface still
+  const ctx = { brief: { product: "an AI app", background: "starfield" }, level: "cinematic", theme: "dark", slots: ["hero", "features", "cta", "footer"], momentSlots: ["cta", "footer"], rand: rng(1) };
+  const held = pickBackground({ ...ctx, heroBusy: true });
+  assert.equal(held.live, false, `${held.slot}: held still`);
+  const none = pickBackground({ ...ctx, level: "none" });
+  assert.equal(none.live, false); assert.match(none.still, /none/);
+});
+
+t("backgrounds: the spec carries one compact Background block (≤ 500 chars) and writes a motif that became the surface once", () => {
+  let max = 0;
+  for (const [i, q] of ["a law firm in Karachi", "an AI research lab, cinematic motion", "a bakery in Gulberg Lahore", "glassmorphism landing page for an AI note-taking app", "a music artist releasing an album", "a developer tool CLI for deploying"].entries()) for (const v of [0, 2, 3]) {
+    const d = decide(q, {}, v), dna = composeDNA(d.brief, d.direction, v), spec = buildSpec(d.direction, d.brief, dna);
+    const b = dna.background;
+    assert.ok(b, q);
+    const block = backgroundBlock(b);
+    max = Math.max(max, block.length);
+    assert.ok(block.length <= 500, `${q} v${v}: ${block.length} chars`);
+    assert.ok(spec.includes(block), `${q} v${v}: the spec carries the block`);
+    assert.match(block, /4\.5:1/); assert.match(block, /get_background_catalog/);
+    if (b.from === "motif") assert.ok(spec.includes(`build it from the **Background** block below (\`${b.recipe.id}\`)`), `${q} v${v}: motif CSS not written twice`);
+    assert.equal((spec.match(/## Background — /g) ?? []).length, 1);
+  }
+  assert.ok(max > 200, "the block says something");
+  assert.match(backgroundCatalog("liquid-gradient"), /BG\.webgl/);
+  assert.match(backgroundCatalog("living"), /aurora-blobs/);
+  assert.doesNotMatch(backgroundCatalog("law-consulting"), /liquid-gradient/);
+});
+
+t("backgrounds: the runtime pauses off screen and in a hidden tab, caps the pixel ratio and fps, draws one still frame for reduced motion and survives a lost context", () => {
+  for (const [what, re] of [["off screen", /IntersectionObserver/], ["hidden tab", /visibilitychange/], ["pixel ratio", /devicePixelRatio[^;]*dpr/], ["reduced motion", /prefers-reduced-motion/],
+    ["data-motion", /dataset\.motion === 'reduce'/], ["frame cap", /1000 \/ fps/], ["context loss", /webglcontextlost/], ["context cap", /live >= api\.max/], ["save-data", /saveData/], ["release", /WEBGL_lose_context/]])
+    assert.match(BG_RUNTIME, re, what);
+  assert.ok(BG_RUNTIME.length < 9000, `${BG_RUNTIME.length} chars`);
+});
+
 // ---------- Brief Playground: the engine in the browser ----------
 {
   const PG = new URL("../../playground/", import.meta.url);
@@ -1915,6 +2062,10 @@ t("stories: right after the hero, the page's only pin (no pinned moment, no pinn
     const gz = (f) => gzipSync(readFileSync(new URL(f, PG))).length;
     assert.ok(gz("engine.js") < 160_000, `engine.js ${gz("engine.js")} B gzip`);
     assert.ok(gz("library.json") < 240_000, `library.json ${gz("library.json")} B gzip`);
+    assert.ok(gz("backgrounds.js") < 40_000, `backgrounds.js ${gz("backgrounds.js")} B gzip`);
+    const bgjs = readFileSync(new URL("backgrounds.js", PG), "utf8");
+    for (const r of BG_RECIPES) assert.ok(bgjs.includes(JSON.stringify(r.id)), `backgrounds.js runs ${r.id}`);
+    assert.doesNotMatch(bgjs, /src=\\"…|loop\.webm/, "no placeholder media in the demos");
     const html = readFileSync(new URL("index.html", PG), "utf8");
     assert.match(html, /<label for="q">/, "the brief input has a label");
     assert.match(html, /aria-live="polite"/, "results are announced");
@@ -1923,13 +2074,15 @@ t("stories: right after the hero, the page's only pin (no pinned moment, no pinn
   });
   t("playground: every recipe it links to has its anchor in its lab", () => {
     const LABS = [["nav-lab", NAV_RECIPES], ["hero-lab", HEROES], ["stats-lab", STATS_RECIPES], ["gallery-lab", WORK_RECIPES], ["features-lab", FEATURES], ["how-it-works-lab", PROCESS_RECIPES],
-      ["team-lab", TEAM_RECIPES], ["pricing-lab", PRICING_RECIPES], ["testimonials-lab", TESTIMONIALS], ["faq-lab", FAQ_RECIPES], ["contact-lab", CONTACT_RECIPES], ["footer-lab", FOOTERS], ["moments-lab", MOMENTS], ["motion-stories-lab", STORY_RECIPES]];
+      ["team-lab", TEAM_RECIPES], ["pricing-lab", PRICING_RECIPES], ["testimonials-lab", TESTIMONIALS], ["faq-lab", FAQ_RECIPES], ["contact-lab", CONTACT_RECIPES], ["footer-lab", FOOTERS], ["moments-lab", MOMENTS], ["motion-stories-lab", STORY_RECIPES], ["backgrounds-lab", BG_RECIPES]];
     const html = Object.fromEntries(LABS.map(([dir]) => [dir, readFileSync(new URL(`../../${dir}/index.html`, import.meta.url), "utf8")]));
     for (const [dir, recipes] of LABS) for (const r of recipes) assert.ok(html[dir].includes(`id="${r.id}"`), `${dir} has #${r.id}`);
     for (const b of BRIEFS) {
       const p = nodeRun(b, 0);
       for (const s of p.sections.filter((x) => x.lab)) assert.ok(html[s.lab.dir].includes(`id="${s.lab.anchor}"`), `${b}: ${s.lab.dir}#${s.lab.anchor}`);
       assert.ok(p.sections.filter((x) => ["nav", "hero", "footer"].includes(x.slot)).every((x) => x.lab && x.family && x.why.length && x.phone), `${b}: nav, hero and footer carry family, reasons, phone plan and lab`);
+      assert.ok(p.background && p.background.why.length && p.background.phone && html[p.background.lab.dir].includes(`id="${p.background.lab.anchor}"`), `${b}: the background links to its tile`);
+      assert.ok(p.color.vars["--bg"] && p.color.vars["--primary-950"], `${b}: the plan carries every token a background reads`);
     }
   });
 }

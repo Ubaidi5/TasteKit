@@ -11,14 +11,15 @@ import { pickPricing, pricingAsPattern, type PricingDNA } from "./pricing.js";
 import { STATS_ASK, briefFigures, pickStats, statsAsPattern, type StatsDNA } from "./stats.js";
 import { FAQ_ASK, FAQ_NO, FAQ_SIGNAL, faqAsPattern, pickFaq, type FaqDNA } from "./faq.js";
 import { heroAsPattern, pickHero, type HeroDNA } from "./hero.js";
-import { navAsPattern, pickNav, type NavDNA } from "./nav.js";
+import { heroIsPhoto, navAsPattern, pickNav, type NavDNA } from "./nav.js";
 import { WORK_ASK, WORK_NO, pickWork, workAsPattern, workKind, workSlot, workSlotFor, type WorkDNA } from "./work.js";
 import { CONTACT_ASK, CONTACT_NO, contactAsPattern, pickContact, type ContactDNA } from "./contact.js";
 import { pickStory, storyAsPattern, storySkipReason, type StoryDNA } from "./stories.js";
+import { WEBGL_SURFACE, pickBackground, type BackgroundDNA } from "./backgrounds.js";
 import { TEAM_ASK, TEAM_NAMED, TEAM_NO, TEAM_SIGNAL, pickTeam, teamAsPattern, type TeamDNA } from "./team.js";
 import { pickUiSystem, type UiSystem } from "./ui-system.js";
 import { type Direction, type Palette } from "../data/directions.js";
-import { type Brief, motionLevel, tokenize } from "./brief-utils.js";
+import { type Brief, motionLevel, themeChoice, tokenize } from "./brief-utils.js";
 import { buildPalette, resolveRoles, type RoleMap, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch, type ColorMood, type PaletteResult } from "./color.js";
 import { pickColorSystem, pickSystems, type PickedSystems } from "./systems.js";
 import { pickMotion, type MotionDNA } from "./motion-pick.js";
@@ -84,6 +85,8 @@ export interface DesignDNA {
   /** the motion story from the stories catalog (a scroll-driven product story right after the hero), when there is
    *  something to stage and the niche or the brief calls for one */
   story?: StoryDNA;
+  /** the surface the sections sit on, from the backgrounds catalog (every page gets one unless the brief says none) */
+  background?: BackgroundDNA;
   /** the header and its phone menu from the nav catalog (every page has one) */
   nav: NavDNA;
   layout: {
@@ -753,7 +756,23 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
   const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
   const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, work, contact, story, nav, layout };
+  // The surface under the sections: the background the brief names, else the asked style's surface, else the texture
+  // motif, else a quiet surface for this niche, feel and palette. One per page, so never two living ones; a living one
+  // never shares the hero with a WebGL signature or a hero moment, and never takes the story's section.
+  const heroMoment = !!motion?.moments.some((m) => m.slot === "hero");
+  const surface = motion?.webgl ? WEBGL_SURFACE[motion.webgl.id] : undefined;
+  const background = pickBackground({
+    brief, nicheId: niche?.id, directionWords: primary, level: motionLevel(brief),
+    theme: themeChoice(brief, direction?.defaultTheme ?? "light"),
+    inkOnly: colorSystem?.accentMode === "ink" || rgbToOklch(hexToRgb(color.scales.primary.source)).c < 0.04,
+    styleId: style?.style.id, motifId: imagery.motifs.primary.id, heroPhoto: heroIsPhoto(hero.recipe),
+    heroBusy: (!!motion?.webgl && !surface) || heroMoment, webgl: !!motion?.webgl && !surface, webglSurface: surface,
+    slots: layout.sections.map((s) => s.slot), momentSlots: (motion?.moments ?? []).map((m) => m.slot),
+    rand: rng(seedFrom(seed, "background")),
+  });
+  // A WebGL surface shader from the motion layer gives way to the living background (one living surface per page).
+  if (motion?.webgl && surface && background?.recipe.kind === "living") motion.webgl = undefined;
+  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, work, contact, story, background, nav, layout };
 }
 
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */

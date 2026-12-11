@@ -18,6 +18,8 @@ import { STORY_FAMILIES } from "../data/stories.js";
 import { TEAM_FAMILIES } from "../data/team.js";
 import { TESTIMONIAL_FAMILIES } from "../data/testimonials.js";
 import { WORK_FAMILIES } from "../data/work.js";
+import { BG_FAMILIES } from "../data/backgrounds.js";
+import { backgroundWhere, paletteVars } from "../lib/backgrounds.js";
 import { themeChoice } from "../lib/brief-utils.js";
 import { composeDNA, type DesignDNA } from "../lib/compose.js";
 import { decide, type Decided } from "../lib/decide.js";
@@ -72,8 +74,17 @@ export interface Plan {
     light: Record<string, string>;
     dark: Record<string, string>;
     theme: string;
+    /** every token (semantic roles, sources and shades) as hex, in the page's theme: what a background recipe reads */
+    vars: Record<string, string>;
   };
   motion: { level: string; system: string | null; easing: string | null };
+  /** the surface the sections sit on (none when the brief asks for a plain page) */
+  background: {
+    id: string; name: string; family: string; kind: string; engine: string;
+    where: string; slot: string; live: boolean; still?: string; asked: boolean; from?: string;
+    why: string[]; phone: string; alternatives: string[];
+    lab: { dir: string; name: string; anchor: string };
+  } | null;
   ui: { buttonShape: string; radius: { button: number; input: number; card: number; image: number } };
 }
 
@@ -172,9 +183,22 @@ export function toPlan(request: string, variant: number, d: Decided, dna: Design
       light: { ...dna.color.light } as unknown as Record<string, string>,
       dark: { ...dna.color.dark } as unknown as Record<string, string>,
       theme: themeChoice(d.brief, d.direction.defaultTheme),
+      vars: paletteVars(dna.color, themeChoice(d.brief, d.direction.defaultTheme) === "dark" ? "dark" : "light"),
     },
     motion: { level: d.brief.motion ?? "", system: dna.motion?.system.name ?? null, easing: dna.motion?.easing ?? null },
     ui: { buttonShape: String(dna.ui.buttonShape), radius: { ...dna.ui.radius } },
+    background: dna.background
+      ? {
+          id: dna.background.recipe.id, name: dna.background.recipe.name,
+          family: BG_FAMILIES.find((f) => f.id === dna.background!.recipe.family)?.name ?? dna.background.recipe.family,
+          kind: dna.background.recipe.kind, engine: dna.background.recipe.engine,
+          where: backgroundWhere(dna.background), slot: dna.background.slot, live: dna.background.live,
+          ...(dna.background.still ? { still: dna.background.still } : {}), asked: dna.background.asked,
+          ...(dna.background.from ? { from: dna.background.from } : {}),
+          why: dna.background.why, phone: dna.background.recipe.phone, alternatives: dna.background.alternatives.map((a) => a.name),
+          lab: { dir: "backgrounds-lab", name: "Backgrounds Lab", anchor: dna.background.recipe.id },
+        }
+      : null,
   };
 }
 
