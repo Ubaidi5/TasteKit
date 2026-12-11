@@ -1,7 +1,19 @@
 # zameen-dha: build notes and engine feedback
 
 Brief: "Bahria & DHA Homes, a family-run real estate agency in DHA Lahore since 2006, 1,200+ families moved, houses and plots for sale and rent, WhatsApp 0300 5550188, book a viewing"
-Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, engine round two, main ceaa9d2). Full answer: `tastekit-spec.md`.
+Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, engine rounds three and four, main 8c18af3). Full answer: `tastekit-spec.md`.
+Round three is again a targeted refresh: the team section was rebuilt for the new pick and every photo that could read as the agency's own is now an honest, labelled stand-in. Everything else (listings and their filter state, hero search, features, process, statement rows, story, fees band, proof, contact, footer, phone dock, motion) is unchanged.
+
+## Round three changes
+
+| What changed in the spec (ceaa9d2 → 8c18af3) | What changed on the site |
+|---|---|
+| Team `portrait-grid-sheet` → **`care-team-by-role`** ("Credentials first"; "No photos given: initials or words, not faces"; phone plan `open-stack`) | Portrait grid, its `<dialog>` bio sheet and the sheet JS removed. New "06 Agents · Who looks after you" on a pale brand-tint band, with one journey line under the head. **Nine people in four groups, in the order a visitor meets them**: Front desk (Rabia, who answers the WhatsApp number, added because the recipe says every role that touches the visitor counts), Houses to buy or sell (4), Houses to rent (2), Plots, files and transfer (Mushtaq sahib, Kashif). Each group is a `<ul aria-labelledby>` under an `h3` in the display face at 28px in the left 3 columns, with a small sub-line; people sit in the 9 columns on the right, four across: an 80px initials tile (no faces exist), name 16px semibold, one 14px credential line with the phases they cover and "DHA card 0000". Hairlines between groups, 40px rhythm. Groups fade in one after another (140ms apart), static under reduced motion. Tablet: label on top, three across. Phone: label, then 60px rows with a 44px initials tile; one full-width 48px "Book a viewing" button after the last group; nothing else to tap. Names and card numbers are labelled samples. |
+| New sourcing line: **"No photos from the client: in hero, process, story, footer use honest stand-ins (the city, the street, the product, captioned without claiming to be theirs) or the placeholder frame, or fewer photos; never a stock interior, team or project passed off as theirs"** | **Story:** the stock white villa with a pool (shown next to the founder's story, `data-replace` "the office front") is replaced by a real street in **Jasmine Block, Bahria Town Lahore** (Wikimedia Commons, AlidPedian, CC BY 4.0), saved locally as `jasmine-block-bahria-town-lahore.jpg` because the Commons API and upload host rate-limited this container; a visible caption names the place, says it is not the office, and credits the photographer. **Hero:** the dusk house stays (the recipe needs an evening exterior with lit windows, and no free photo of a DHA house at dusk exists) with a small visible label "Stand-in photo of a house elsewhere". **Process:** the four photos stay with a line under them, "Step photos are stand-ins from elsewhere, with no real client in them". **Footer:** the glass bar now reads "listings, prices and names are samples; photos are stand-ins". Every `data-replace` now asks for the agency's own photo. **Features** (not named in the line, but the same stock rooms with "Listing sent" chips) get the same treatment: one line under the list. |
+| Typography, motion never-do, copy tells and headline system now point to their own calls instead of being printed in full | Nothing to change: the page already follows them. |
+| Motion patterns: reduced-motion plans now come with each pattern's code | Nothing to change: all four already behave as before under reduced motion. |
+| Imagery: product-grid and process rows say "as hero" | Nothing to change. |
+
 Round two is a targeted refresh of the b54f3ec build: the team section was replaced, the page grid now overlaps on purpose, and the footer groups follow the new wording. Everything else (listings and their shared filter state, hero search, features, process, statement rows, story, fees band, proof, contact, phone dock) was kept.
 
 ## Round two changes
@@ -48,7 +60,7 @@ Unchanged picks: nav `category-rail`, hero `atmosphere-dusk-full`, listings `pro
   - 03 process `photo-columns`: a swipe row on phones.
   - 04 stats `statement-rows`: a real `<table>` with a caption and `th scope=row`. The source column moves under the label on phones, and there is a heavy accent rule above the closing line.
   - 05 story `story-heritage-block-thumb-row`: the six thumbs are area guides.
-  - 06 team `portrait-grid-sheet` (round two): 8 initials tiles, bios in a side / bottom sheet. See Round two changes.
+  - 06 team `care-team-by-role` (round three): nine people in four role groups, initials tiles, one credential line each. See Round three changes.
   - 07 pricing `object-tiers`: the one inverted band, with the brand green as the page. The drawings are a plot, a small house and a two-storey house, growing 110, 154 and 209px on one baseline. Their lines draw in once and lift 4px on hover. On phones they become a swipe row with the pick first and a count.
   - proof `proof-accreditation-badges`: 4 badges.
   - 08 contact `whatsapp-first`.
@@ -73,37 +85,40 @@ Unchanged picks: nav `category-rail`, hero `atmosphere-dusk-full`, listings `pro
   - Listings, prices, staff names, figures and registration numbers are labelled as samples and carry `[REPLACE]` comments.
   - Badges use 0000 numbers and are not links.
   - Staff have initials, not faces, until real portraits are taken.
+  - Hero, features, process and footer photos are labelled stand-ins; the story photo is a credited Commons photo of a real Bahria Town street, captioned as such.
   - The footer closing band shows "1,200+ families moved since 2006" instead of a star rating.
 
-## Deviations (and why)
-1. **Initials instead of portraits in `portrait-grid-sheet`.** The recipe needs real portraits of everyone and says "No photos for everyone: … use initials-monograms instead". There are none, so the grid keeps the recipe's structure, ratio, button and sheet but every tile is the person's initials, identical in style, marked "Portrait to come". Swap in real portraits (one light, one crop) when they exist.
-2. **Story thumbnails stay text area guides, not six photos.** The imagery plan now counts 7 story photos ("recent photos of the area, the work or the product, never fake sepia"). There are no verified photos of the individual DHA phases (a Commons search for DHA Lahore found nothing usable), and stock houses captioned "Phase 5" would misrepresent the place. The six tiles keep the niche's must-include (area guides with average asking prices, labelled samples).
-3. **Broken overlaps in three places, not everywhere.** The listings grid, statement rows, fees tiers and team grid stay aligned: they are for comparing, and overlapping them would hide prices and names.
-4. **`specialist-directory`'s round-one deviation is gone** (the engine no longer picks it for a family-run brief).
-5. **The pick's drawing in the fees band is filled with primary-300, not "the accent".** On a page that is itself the brand colour, an accent fill would vanish.
-6. **The colour shift stays light, with the green fees band as a solid section.** A whole-page shift to green would leave neighbouring sections' explicit text colours on a dark ground mid-transition.
-7. **Statement rows: one figure (1,200+) is from the brief; the rest are samples,** labelled as such.
-8. **Proof badges** are DHA registration, FBR NTN, the Punjab licence and association membership, all with 0000 numbers and not links (no real rating to show).
-9. **Status tags stay tonal** (ink, outline, faded) under "No second hue".
+## Deviations (and why), after round three
+1. **Initials instead of faces in `care-team-by-role`.** The recipe allows it ("initials where there are no photos"), so this is no longer a deviation, only a note: swap in real portraits shot in one light when they exist.
+2. **Story thumbnails stay text area guides, not six photos.** The imagery plan still counts 7 story photos. Only one honest photo of an area the agency covers was found (the Jasmine Block street); stock houses captioned "Phase 5" would misrepresent the place. The six tiles keep the niche's must-include (area guides with average asking prices, labelled samples).
+3. **Hero, features and process keep stock photos as labelled stand-ins** rather than placeholder frames or fewer photos. The engine allows "honest stand-ins … captioned without claiming to be theirs"; these show the product (a house, a room) and each section says plainly they are from elsewhere. The hero needs an evening exterior that no free photo of DHA offers.
+4. **The story photo is a local file, not a hot-link.** Wikimedia rate-limited this container (429 on the API and upload host), so the verified 960px rendition is saved in the folder with its CC BY 4.0 credit on the page.
+5. **Front desk is a group of one.** The recipe's own example has one, and its "people, honestly" rule asks for the person who answers the phone; its "don't use when: groups of one are noise" is aimed at every group being one.
+6. **Broken overlaps in three places, not everywhere.** The listings grid, statement rows, fees tiers and team groups stay aligned: they are for comparing.
+7. **The pick's drawing in the fees band is filled with primary-300, not "the accent".** On a page that is itself the brand colour, an accent fill would vanish.
+8. **The colour shift stays light, with the green fees band as a solid section.**
+9. **Statement rows: one figure (1,200+) is from the brief; the rest are samples,** labelled as such. **Proof badges** use 0000 numbers and are not links. **Status tags stay tonal** under "No second hue".
 
-## Remaining engine issues
-- **`portrait-grid-sheet` is picked with no portraits in the brief.** Its own honesty line says to switch when there are no photos, and the engine lists `initials-monograms` as the alternative; for a brief that gives no staff photos the engine should pick that directly (it now gets the team size right: small team, no directory).
-- **The story imagery count assumes photos of the place exist.** "7 story photos" for an agency whose place is a set of housing phases invites stock houses passed off as specific phases; the plan should allow photo-free thumbs (area guides, drawn maps) or ask for real ones.
-- **"Broken grid overlaps" for a listings-heavy site** gives no guidance on which sections may overlap; comparison sections (listings, fees, figures) should stay aligned and the spec could say so.
-- **The footer recipe still says "social icons right"** in the glass bar while the brief rule says to leave social links out; for a brief with only WhatsApp and a phone, the bar's icons should be named as channels.
-- **The heritage pattern still reads "Since 19xx" and "large sepia photo"** for a 2006 agency, while the imagery plan now says "never fake sepia".
-- **Lint:** the three-card-grid check counts any `repeat(3, …)` that isn't a gallery or pricing, so a recipe-prescribed three-across portrait grid on tablets trips it (built here with `auto-fill`); "people who" in a team head trips the audience-framing note even though the recipe's own example head uses it.
+## Remaining engine issues (round three)
+- **`care-team-by-role` speaks clinic in an estate agency's spec.** The one-line summary in the spec is "Staff grouped as the visitor meets them (Dentists, Hygienists, Front desk)", the phone plan's button is "Book an appointment" and the honest line asks for "registration numbers". The pick itself works for a family agency; its wording should follow the niche (agents by area, rentals, files and transfer; "Book a viewing").
+- **The "No photos from the client" line names hero, process, story and footer but not product-grid or features**, which on this page hold the most stock houses and rooms (six listing tiles, four rooms with "Listing sent" chips). Listings are labelled samples here, but the engine should cover every photo slot, or say why listings are exempt (index tiles of sample items).
+- **The story imagery count still assumes photos of the place exist** (7 story photos for a set of housing phases); the plan should allow photo-free thumbs (area guides, drawn maps) when there are no real photos.
+- **Honesty captions trip the copy lint.** "Stand-in photo, not one of our listings" was flagged as the ', not X' antithesis tell; the lint could skip captions and labels, or the engine could suggest wording for stand-in labels.
+- **Stand-ins of "the city, the street" need a source the engine doesn't name for this case.** Unsplash has nothing for DHA or Bahria Town; Wikimedia Commons does (CC BY), but the imagery plan only mentions Commons "for real places, artworks and history". Saying "search Commons for the neighbourhood" in the no-photos line would help.
+- **The footer recipe still says "social icons right"** in the glass bar while the brief rule says to leave social links out; the bar's two icons are the brief's own channels (WhatsApp, phone).
+- **The heritage pattern still reads "Since 19xx" and "large sepia photo"** for a 2006 agency, while the imagery plan says "never fake sepia".
+- Fixed by the engine since round two: `portrait-grid-sheet` is no longer picked for a brief without portraits.
 
-## Audit
-`node tastekit-mcp/dist/cli.js audit zameen-dha/index.html --fonts "Libre Caslon Display,Albert Sans"` (with or without `--direction warm-organic`): **0 errors, 0 warnings, 0 notes** ("no known patterns found").
+## Audit (round three)
+`node tastekit-mcp/dist/cli.js audit zameen-dha/index.html --fonts "Libre Caslon Display,Albert Sans"` (with or without `--direction warm-organic`): **0 errors, 0 warnings, 0 notes** ("no known patterns found"). The first pass flagged the hero's "Stand-in photo, not one of our listings" as a ', not X' note; reworded.
 
-QA, with Playwright:
-- No horizontal scroll at 320, 375, 768, 1024 or 1440, nor with reduced motion at 375/1440. No console errors or failed requests.
-- All controls 44px+; the only shorter hits are listing titles, whose stretched link covers the whole card, and the hero/sheet selects, which sit inside 64px labelled fields.
-- Team: Enter on a person opens the bio sheet (side sheet at 1440, bottom sheet at 375) with focus on Close; Esc closes it and focus returns to the person. Reduced motion: tiles visible at once, the sheet just appears.
-- Listings filters, the search sheet, swipe counts and the fees row work as in round one.
+QA, with Playwright (local server, port 8802):
+- No horizontal scroll at 320, 375 or 1440, with and without reduced motion. No console errors, page errors or failed requests.
+- Team: four groups, each `ul` labelled by its `h3`; at 375 the only control is the 48px "Book a viewing" button (the front-desk number is plain text there; it is linked in the header, dock and footer). Reduced motion: groups visible at once.
+- The search sheet still opens from the keyboard and closes on Esc; listings filters, swipe counts and the fees row unchanged from round two.
+- Screenshots checked at 1440 and 375: hero label, features and process notes, story photo and caption (the caption stays clear of the overlapping story card), team, footer.
 
-## Photos (Unsplash, hot-linked, each checked HTTP 200 and by eye)
+## Photos (Unsplash hot-linked, each checked HTTP 200 and by eye; one Commons photo saved locally)
 | Where | ID | Shows |
 |---|---|---|
 | hero | photo-1600585154340-be6161a56a0c | modern house at dusk, lights on, big tree |
@@ -119,7 +134,7 @@ QA, with Playwright:
 | process 2 | photo-1600047508788-786f3865b4b9 | entrance hall, timber stair |
 | process 3 | photo-1503387762-592deb58ef4e | hands marking up a floor plan |
 | process 4 | photo-1556912173-3bb406ef7e77 | white kitchen, marble tops |
-| story | photo-1600596542815-ffad4c1539a9 | white three-storey house, pool |
+| story (round three) | Wikimedia Commons `File:Jasmine_Block,_Bahria_Town,_Lahore.jpg`, AlidPedian, CC BY 4.0, saved locally as `jasmine-block-bahria-town-lahore.jpg` (960×960) | a residential street in Jasmine Block, Bahria Town Lahore, at dusk: gabled two-storey houses, a carved wooden gate, a motorbike |
 | footer | photo-1600585154526-990dced4db0d | dark facade, lit entrance at dusk |
 
-The plot listings use drawn site plans (SVG), not stock photos, and the fee drawings are inline SVG. No local assets.
+Removed in round three: story `photo-1600596542815-ffad4c1539a9` (a white villa with a pool, read as the agency's office). The plot listings use drawn site plans (SVG), and the fee drawings are inline SVG. One local asset: the Commons story photo.
