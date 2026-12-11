@@ -244,7 +244,7 @@ npx -p tastekit-mcp tastekit audit index.html --fonts "Display Font,Body Font"
 
 ## Live site and examples
 
-On every push to `main`, a GitHub Pages workflow (`.github/workflows/pages.yml`) publishes every top-level folder with an `index.html`, plus a [gallery page](https://ubaidi5.github.io/TasteKit/) that previews them live. To add a site, add a folder with an `index.html`. Locally, `node scripts/build-gallery.mjs` writes the same site to `_site/`.
+On every push to `main`, a GitHub Pages workflow (`.github/workflows/pages.yml`) publishes every top-level folder with an `index.html`, plus a [gallery page](https://ubaidi5.github.io/TasteKit/) that previews each one full length. To add a site, add a folder with an `index.html`. Locally, `node scripts/build-gallery.mjs` writes the same site to `_site/`.
 
 **[Brief Playground](https://ubaidi5.github.io/TasteKit/playground/)** (`playground/`) runs the engine in the browser: type a one-line brief and see the niche and direction it decides with its reasons, every section in order with its recipe and phone plan, what it left out and why, and the type pairing and palette on the chosen background. `?q=` carries the brief, so a result can be shared.
 
@@ -296,7 +296,7 @@ npm run build                      # compile, regenerate skills/, labs and the p
 npm test                           # build, unit tests, MCP end-to-end (stdio and HTTP)
 ```
 
-The gallery (`node scripts/build-gallery.mjs`, run by the Pages workflow) shows each site card as a still from `previews/<dir>.jpg`, and a live iframe for a site that has none yet. After a site changes, re-run `node scripts/build-previews.mjs` (or `--only <dir>`; needs Playwright and Python, runs locally, not in CI) and commit the new image.
+The gallery (`node scripts/build-gallery.mjs`, run by the Pages workflow) shows each site and lab card as a still from `previews/<dir>.jpg`, and a live iframe for one that has none yet. After a site or lab changes, re-run `node scripts/build-previews.mjs` (or `--only <dir>`; needs Playwright and Python, runs locally, not in CI) and commit the new image.
 
 The raw research lives in `research/` and the generated design data in `tastekit-mcp/library/`. Issues and pull requests are welcome, especially new niches and directions.
 

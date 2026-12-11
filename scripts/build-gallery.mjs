@@ -1,5 +1,5 @@
 // Builds the GitHub Pages site: every top-level folder with an index.html is a site, copied as-is,
-// plus an index page that presents them all live, with each site's real fonts and colours.
+// plus an index page that presents them all as full-page previews, with each site's real fonts and colours.
 //   node scripts/build-gallery.mjs [outDir=_site]
 // Adding a new site = adding a folder with an index.html. Nothing else to register.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -104,7 +104,7 @@ const nicheCount = existsSync(join(ROOT, "tastekit-mcp/library/niches")) ? readd
 const pad = (n) => String(n).padStart(2, "0");
 const allFontLinks = [...new Set(work.flatMap((s) => s.links))];
 
-// A site with a still preview (previews/<dir>.jpg) shows it; anything else (a lab, a new site) runs live in a lazy iframe.
+// A site with a still preview (previews/<dir>.jpg) shows it; anything else (a new site or lab) runs live in a lazy iframe.
 const shot = (s) => existsSync(join(PREVIEWS, `${s.dir}.jpg`))
   ? `<img src="previews/${s.dir}.jpg" width="1440" height="3200" loading="lazy" decoding="async" alt="">`
   : `<iframe data-src="${s.dir}/index.html" title="${esc(s.name)}, live preview" scrolling="no" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>`;
@@ -163,7 +163,7 @@ writeFileSync(join(OUT, "index.html"), `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TasteKit · Index of work</title>
-<meta name="description" content="Every site designed with TasteKit, live, with its real fonts and colours, plus the Nav Lab, Hero Lab, Motion Stories Lab, Backgrounds Lab, Stats Lab, Gallery Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Contact Lab, Footer Lab and Moments Lab.">
+<meta name="description" content="Every site designed with TasteKit, shown full page with its real fonts and colours, plus the Nav Lab, Hero Lab, Motion Stories Lab, Backgrounds Lab, Stats Lab, Gallery Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Contact Lab, Footer Lab and Moments Lab.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS_HREF}">
 ${allFontLinks.map((h) => `<link rel="stylesheet" href="${esc(h)}" media="print" onload="this.media='all'">`).join("\n")}
@@ -273,7 +273,7 @@ ${bar("work")}
   <section class="intro" aria-labelledby="intro-title">
     <p class="intro-k mono rv"><span>Index of work</span><span>${new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span></p>
     <h1 id="intro-title" class="rv"><span>${WORDS[work.length] ?? work.length} websites,</span><span>each designed</span><em>from a single sentence.</em></h1>
-    <div class="intro-side rv" style="--d:.15s"><p>TasteKit reads a one-line brief, studies the niche, and decides the type, colour, layout, hero and motion. Every page below is the real site, running live, scaled down to fit.</p></div>
+    <div class="intro-side rv" style="--d:.15s"><p>TasteKit reads a one-line brief, studies the niche, and decides the type, colour, layout, hero and motion. Every page below is the real site, captured full length; open one to see it running live.</p></div>
     <div class="counts rv" style="--d:.25s">
       <div><b>${pad(work.length)}</b><span class="mono">Live sites</span></div>
       <div><b>${heroCount || "—"}</b><span class="mono">Hero recipes</span></div>
@@ -300,7 +300,7 @@ ${labs.length ? `
   </section>` : ""}
 
   <section class="work-sec" id="work" aria-labelledby="work-title">
-    <div class="sec-head"><p class="mono rv">Work · ${pad(work.length)}</p><h2 id="work-title" class="rv">Selected sites, <em>shown live.</em></h2><p class="rv">Hover a preview to scroll through the page. Fonts and colours are read from each site's own code.</p></div>
+    <div class="sec-head"><p class="mono rv">Work · ${pad(work.length)}</p><h2 id="work-title" class="rv">Selected sites, <em>shown in full.</em></h2><p class="rv">Hover a preview to scroll through the page, open it for the live site. Fonts and colours are read from each site's own code.</p></div>
     <ol class="works">
 ${work.map(card).join("\n")}
     </ol>

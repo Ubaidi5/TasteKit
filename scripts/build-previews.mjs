@@ -1,9 +1,9 @@
-// Takes the still previews the gallery shows for each site card: previews/<dir>.jpg.
+// Takes the still previews the gallery shows for each site and lab card: previews/<dir>.jpg.
 // The gallery falls back to a live iframe for a site that has no preview yet, so this is run by hand
 // (it needs Playwright and Python), not in CI. Re-run it after a site changes.
-//   node scripts/build-previews.mjs             every site card
+//   node scripts/build-previews.mjs             every site and lab card
 //   node scripts/build-previews.mjs --only safar
-// Each site is served from the repo over http on a free local port and shot at 1440 px wide and
+// Each page is served from the repo over http on a free local port and shot at 1440 px wide and
 // 3200 px down, at 0.75x: a 1080 × 2400 JPEG.
 import { spawn } from "node:child_process";
 import { mkdirSync, statSync } from "node:fs";
@@ -11,7 +11,7 @@ import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { workDirs } from "./sites.mjs";
+import { cardDirs } from "./sites.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "previews");
@@ -30,8 +30,8 @@ const PREPARE = {
 
 const args = process.argv.slice(2);
 const only = args.includes("--only") ? args[args.indexOf("--only") + 1] : null;
-const all = workDirs(ROOT);
-if (only && !all.includes(only)) { console.error(`--only ${only}: not a site card. Sites: ${all.join(", ")}`); process.exit(1); }
+const all = cardDirs(ROOT);
+if (only && !all.includes(only)) { console.error(`--only ${only}: not a site or lab card. Cards: ${all.join(", ")}`); process.exit(1); }
 const dirs = only ? [only] : all;
 
 let chromium;

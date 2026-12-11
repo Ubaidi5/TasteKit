@@ -15,3 +15,6 @@ export const siteDirs = (root) => readdirSync(root)
 
 /** The folders shown as site cards under "Work": not a lab, not the playground. */
 export const workDirs = (root) => siteDirs(root).filter((d) => !LABS[d] && d !== PLAYGROUND);
+
+/** The folders the gallery shows a preview card for: the site cards and the lab cards. */
+export const cardDirs = (root) => siteDirs(root).filter((d) => d !== PLAYGROUND);
