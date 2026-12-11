@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parhai Foundation · 38 girls' schools in rural Sindh since 2011</title>
 <meta name="description" content="Parhai Foundation runs 38 girls' schools in rural Sindh, with 6,400 students enrolled. Give monthly, or give zakat to a separate zakat account.">
-<!-- TasteKit design DNA #1q7r1b1: Monochrome Ink × Nonprofit · Schibsted Grotesk + Newsreader + Martian Mono · primary #DE1D46, secondary #B75E2A · variant 0 · engine main b54f3ec -->
+<!-- TasteKit design DNA #1q7r1b1: Monochrome Ink × Nonprofit · Schibsted Grotesk + Newsreader + Martian Mono · primary #DE1D46, secondary #B75E2A · variant 0 · engine round two (main ceaa9d2) -->
 <!-- Demo brand: Parhai Foundation is fictional. Figures come from the brief only (38 schools, 6,400 students, since 2011); people, quotes, amounts and account details are samples. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,600;1,600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,600;0,700;1,600;1,700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   /* Brand colours: change these and every shade + token follows. */
@@ -100,16 +100,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* ---------- Background: tonal-wash (engine recipe, page-wide) ---------- */
-.bg { position: relative; isolation: isolate; overflow: clip; background: var(--bg); color: var(--text); }
-.bg-tonal-wash { background:
-  radial-gradient(120% 70% at 50% -10%, color-mix(in oklch, var(--accent) 12%, var(--bg)), transparent 70%),
-  linear-gradient(to bottom, var(--bg) 40%, color-mix(in oklch, var(--text) 4%, var(--bg))); }
-@media (max-width: 600px) { .bg-tonal-wash { background:
-  radial-gradient(160% 55% at 50% -5%, color-mix(in oklch, var(--accent) 12%, var(--bg)), transparent 70%),
-  linear-gradient(to bottom, var(--bg) 40%, color-mix(in oklch, var(--text) 4%, var(--bg))); } }
-/* The light pool sits over the first screen only; the page below stays flat paper. */
-body.bg-tonal-wash { background-repeat: no-repeat; background-size: 100% 1200px, 100% 100%; background-color: var(--bg); overflow: visible; }
+/* ---------- Background: paper-grain (engine recipe, page-wide) ----------
+   The recipe's ink at 8% through a 180px noise tile (7% on phones). Sections here are opaque (the sticky stack needs them to be),
+   so a fixed layer behind them would never show: the same tile, with the ink and the 8% baked into the SVG's colour matrix,
+   is painted on each light surface instead. Static, no JS, under 1 KB; kept off photos, cards and the ink band. */
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .098 0 0 0 0 .09 0 0 0 0 .075 .176 0 0 0 -.068'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+@media (max-width: 600px) { :root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .098 0 0 0 0 .09 0 0 0 0 .075 .154 0 0 0 -.0595'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); } }
+.bg { position: relative; background: var(--bg); color: var(--text); }
 
 /* ---------- Layout: 12 columns, 7/5 asymmetry ---------- */
 .wrap { padding-inline: var(--margin); }
@@ -228,49 +225,53 @@ body.bg-tonal-wash { background-repeat: no-repeat; background-size: 100% 1200px,
 .mq-pause { position: absolute; right: 0; top: 0; bottom: 0; min-width: 64px; border: 0; border-left: 2px solid var(--text); background: var(--bg); font: 500 .75rem/1 var(--font-mono); text-transform: uppercase; padding: 0 14px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .mq-track { animation: none; padding-inline: var(--margin); } .mq { white-space: normal; } .mq-track span[aria-hidden] { display: none; } .mq-pause { display: none; } }
 
-/* ---------- Testimonials: avatar-orbit on the ink band ---------- */
-.voices { background: var(--primary-950); color: var(--neutral-100); border-top: 0; }
-.voices .grid { align-items: center; row-gap: 40px; }
-.voices-head { grid-column: 1 / 5; }
-.voices-head h2 { color: var(--neutral-50); }
-.voices-head .sub { color: var(--neutral-300); }
-.orbit { grid-column: 5 / 10; position: relative; width: min(100%, 480px); aspect-ratio: 1; justify-self: center; }
-.ring { position: absolute; border-radius: 50%; border: 1px solid color-mix(in oklch, var(--neutral-50) 16%, transparent); inset: var(--in); animation: spin var(--dur) linear infinite; animation-direction: var(--dir, normal); }
-.orbit:hover .ring, .orbit:focus-within .ring, .orbit.is-paused .ring,
-.orbit:hover .face, .orbit:focus-within .face, .orbit.is-paused .face { animation-play-state: paused; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.ring .face { position: absolute; left: calc(50% + 50% * var(--x)); top: calc(50% + 50% * var(--y)); width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; border: 2px solid var(--neutral-50); background: var(--neutral-800); color: var(--neutral-50); font: 600 .9375rem/1 var(--font-display); cursor: pointer; display: grid; place-items: center; animation: spin var(--dur) linear infinite reverse; animation-direction: var(--rdir, reverse); }
-.ring .face[aria-pressed="true"] { background: var(--neutral-50); color: var(--primary-950); outline: 2px solid var(--neutral-50); outline-offset: 4px; }
-.ring .dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; left: calc(50% + 50% * var(--x)); top: calc(50% + 50% * var(--y)); margin: -4px 0 0 -4px; background: var(--c); }
-.core { position: absolute; inset: 39%; border: 2px solid var(--neutral-50); display: grid; place-items: center; font: 600 clamp(2rem, 4vw, 3.25rem)/1 var(--font-display); letter-spacing: -0.05em; color: var(--neutral-50); background: var(--primary-950); }
-.quote-card { grid-column: 10 / 13; background: var(--surface); color: var(--text); padding: 24px; margin: 0; }
-.quote-card blockquote { margin: 0; font: 400 1.125rem/1.45 var(--font-body); }
-.quote-card .who { margin-top: 16px; font: 600 .9375rem/1.3 var(--font-display); }
-.quote-card .who span { display: block; font: 400 .875rem/1.35 var(--font-body); color: var(--muted); margin-top: 2px; }
-.orbit-pause { grid-column: 5 / 10; justify-self: center; min-height: 44px; padding: 0 16px; border: 1px solid color-mix(in oklch, var(--neutral-50) 40%, transparent); background: none; color: var(--neutral-100); font: 500 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
-.tabs-row { display: none; }
-.voices .note { grid-column: 1 / -1; color: var(--neutral-300); }
-.voices .again { grid-column: 1 / -1; margin-top: 8px; border-color: color-mix(in oklch, var(--neutral-50) 30%, transparent); }
-.voices .again p { color: var(--neutral-200); }
-.voices :focus-visible { outline-color: var(--neutral-50); }
-@media (prefers-reduced-motion: reduce) { .ring, .ring .face { animation: none; } .orbit-pause { display: none; } }
+/* ---------- Testimonials: case-story-panel ---------- */
+.cases-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; }
+.cases-head .sub { margin-top: 10px; }
+.ctabs { display: flex; gap: 0; border: 2px solid var(--text); }
+.ctabs [role="tab"] { min-height: 48px; padding: 0 20px; border: 0; background: none; font: 600 1rem/1 var(--font-display); color: color-mix(in oklch, var(--text) 45%, transparent); cursor: pointer; white-space: nowrap; }
+.ctabs [role="tab"] + [role="tab"] { border-left: 2px solid var(--text); }
+.ctabs [role="tab"]:hover { color: var(--text); }
+.ctabs [role="tab"][aria-selected="true"] { background: var(--text); color: var(--neutral-50); }
+.ctabs [role="tab"]:focus-visible { outline-offset: -6px; outline-color: var(--primary-300); }
+.cpanels { display: grid; margin-top: 28px; }
+.cpanel { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); min-height: 520px; border: 2px solid var(--text); background: var(--surface); transition: opacity .25s cubic-bezier(.35,0,0,1); }
+.cpanel[hidden] { display: grid; visibility: hidden; opacity: 0; }
+.cp-face { grid-column: 1 / 7; background: var(--primary-950); color: var(--neutral-100); display: grid; align-content: space-between; padding: 28px; margin: -2px 0 -2px -2px; }
+.cp-face .ini { font: 700 clamp(7rem, 14vw, 13rem)/.8 var(--font-display); letter-spacing: -0.06em; color: var(--neutral-50); }
+.cp-face p { font: 400 .75rem/1.5 var(--font-mono); color: var(--neutral-300); max-width: 34ch; }
+.cp-face p b { display: block; font: 500 .8125rem/1.4 var(--font-mono); color: var(--neutral-50); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.cp-body { grid-column: 7 / 13; padding: 32px 32px 32px 8px; display: grid; align-content: start; gap: 22px; }
+.cp-mark { display: flex; align-items: center; gap: 10px; height: 24px; font: 500 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+.cp-mark::before { content: ""; width: 18px; height: 18px; border: 2px solid var(--text); transform: rotate(45deg) scale(.8); }
+.cp-body h3 { font: 700 clamp(1.75rem, 2.6vw, 2.5rem)/1.05 var(--font-display); letter-spacing: -0.035em; max-width: 18ch; }
+.cp-facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-block: 16px; border-block: 1px solid var(--text); }
+.cp-facts dt { font: 500 .8125rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.cp-facts dd { margin: 4px 0 0; font-size: 1rem; line-height: 1.3; }
+.cp-body figure { margin: 0; }
+.cp-body blockquote { margin: 0; font: 400 1.0625rem/1.5 var(--font-body); max-width: 40rem; }
+.cp-body figcaption { margin-top: 10px; font: 600 .9375rem/1.3 var(--font-display); }
+.cp-body figcaption span { font: 400 .9375rem/1.3 var(--font-body); color: var(--muted); }
+.cp-link { display: inline-flex; align-items: center; min-height: 44px; font: 600 1rem/1.2 var(--font-display); text-underline-offset: .25em; text-decoration-thickness: 2px; justify-self: start; }
+.cases .note { margin-top: 16px; }
+@media (prefers-reduced-motion: reduce) { .cpanel { transition: none; } }
 @media (max-width: 1023px) {
-  .voices-head { grid-column: 1 / -1; }
-  .orbit { grid-column: 1 / 7; }
-  .quote-card { grid-column: 7 / 13; }
-  .orbit-pause { grid-column: 1 / 7; }
+  .cp-face { grid-column: 1 / 5; } .cp-body { grid-column: 5 / 13; }
 }
 @media (max-width: 767px) {
-  .voices .grid { row-gap: 24px; }
-  .orbit { grid-column: 1 / -1; width: 280px; }
-  .ring { animation: none !important; }
-  .ring .face { animation: none !important; width: 40px; height: 40px; margin: -20px 0 0 -20px; font-size: .75rem; pointer-events: none; }
-  .ring.outer { display: none; }
-  .orbit-pause { display: none; }
-  .tabs-row { grid-column: 1 / -1; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 6px 4px; }
-  .tabs-row button { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--neutral-50); background: var(--neutral-800); color: var(--neutral-50); font: 600 .875rem/1 var(--font-display); scroll-snap-align: start; cursor: pointer; }
-  .tabs-row button[aria-pressed="true"] { background: var(--neutral-50); color: var(--primary-950); outline: 2px solid var(--neutral-50); outline-offset: 3px; }
-  .quote-card { grid-column: 1 / -1; }
+  .cases-head { display: block; }
+  .ctabs { margin: 20px calc(var(--margin) * -1) 0; padding-inline: var(--margin); border: 0; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .ctabs::-webkit-scrollbar { display: none; }
+  .ctabs [role="tab"] { flex: none; min-height: 44px; border: 2px solid var(--text) !important; scroll-snap-align: start; padding: 0 16px; }
+  .cpanels { margin-top: 16px; }
+  .cpanel { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .cp-face { grid-column: 1; aspect-ratio: 16 / 10; margin: -2px -2px 0; padding: 18px; }
+  .cp-face .ini { font-size: clamp(4.5rem, 26vw, 7rem); }
+  .cp-body { grid-column: 1; padding: 20px 18px 22px; gap: 16px; }
+  .cp-facts { grid-template-columns: 1fr; gap: 10px; }
+  .cp-facts > div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .cp-facts dd { margin: 0; text-align: right; }
+  .cp-body blockquote { font-size: 1.0625rem; }
 }
 
 /* ---------- Give: donation-amounts ---------- */
@@ -342,12 +343,53 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
   .pay dd { margin-bottom: 8px; }
 }
 
-/* ---------- Story: stacked quote lines (the one sticky-stack card) ---------- */
-.story { z-index: 0; }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .story.is-stack { position: sticky; top: var(--bar-h); }
-  .story.is-stack + .sec { z-index: 1; box-shadow: 0 -1px 0 var(--text); }
+/* ---------- Stats: map-counts on the ink band ---------- */
+.sites { background: var(--primary-950); color: var(--neutral-100); border-top: 0; padding-block: clamp(56px, 7vh, 72px); }
+.sites .grid { align-items: start; row-gap: 32px; }
+.where-text { grid-column: 1 / 6; }
+.sites h2 { color: var(--neutral-50); font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; max-width: 14ch; }
+.sites h2 .n { display: block; font: 700 clamp(4.5rem, 7vw, 6rem)/.85 var(--font-display); letter-spacing: -0.05em; margin-bottom: 14px; }
+.sites .lede { margin-top: 14px; font-size: 1.0625rem; color: var(--neutral-200); max-width: 30rem; }
+.places { margin: 28px 0 0; padding: 0; list-style: none; columns: 2; column-gap: var(--gutter); border-top: 1px solid color-mix(in oklch, var(--neutral-50) 30%, transparent); }
+.places li { break-inside: avoid; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-height: 44px; padding-block: 10px; border-bottom: 1px solid color-mix(in oklch, var(--neutral-50) 18%, transparent); font-size: 1rem; }
+.places li span { font: 500 .875rem/1 var(--font-mono); color: var(--neutral-50); font-variant-numeric: tabular-nums; }
+.sites .tag { background: none; display: inline-block; margin-top: 16px; padding: 4px 10px; border: 1px solid var(--neutral-300); border-radius: var(--radius-pill); font: 500 .6875rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--neutral-200); }
+.sites .src { margin-top: 10px; font: 400 .75rem/1.5 var(--font-mono); color: var(--neutral-300); max-width: 34rem; }
+.map { grid-column: 6 / 13; justify-self: end; width: min(100%, 560px); margin: 0; }
+.map svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.map .dots { fill: none; stroke: color-mix(in oklch, var(--neutral-50) 22%, transparent); stroke-width: 4.6; stroke-linecap: round; }
+.map .pin circle.c { fill: var(--neutral-50); }
+.map .pin circle.r { fill: none; stroke: var(--neutral-50); stroke-width: 1.5; }
+.map .pin text { font: 500 15px/1 var(--font-body); fill: var(--neutral-50); }
+.map .pin text tspan { font: 500 13px/1 var(--font-mono); fill: var(--neutral-300); }
+.map .ref rect { fill: var(--neutral-300); }
+.map .ref text { font: 400 12px/1 var(--font-mono); fill: var(--neutral-300); letter-spacing: .04em; }
+@media (prefers-reduced-motion: no-preference) {
+  .sites.is-armed .pin { opacity: 0; transform: translateY(-14px); transition: opacity .35s cubic-bezier(.35,0,0,1), transform .5s cubic-bezier(.35,0,0,1); transition-delay: calc(var(--i) * 60ms); }
+  .sites.is-armed.is-in .pin { opacity: 1; transform: none; }
 }
+@media (max-width: 1023px) { .where-text { grid-column: 1 / -1; } .map { grid-column: 1 / -1; justify-self: center; } }
+@media (max-width: 767px) {
+  .sites .grid { row-gap: 0; }
+  /* phones: total, then the map (4:3 crop), then the places as rows */
+  .where-text { display: contents; }
+  .where-text > *, .map { grid-column: 1 / -1; }
+  .sites h2 { order: 1; } .sites .lede { order: 2; } .map { order: 3; margin-top: 24px; } .sites .tag { order: 4; justify-self: start; margin-top: 24px; } .places { order: 5; margin-top: 16px; } .sites .src { order: 6; margin-top: 14px; }
+  .map { width: 100%; }
+  .map .pin text, .map .ref { display: none; }
+  .map .pin circle.c { r: 6px; } .map .pin circle.r { r: 12px; }
+  .places { columns: 1; }
+  .places li { min-height: 48px; }
+}
+
+/* ---------- Sticky stack: stats and story stick on desktop when they fit one screen and hold nothing focusable ---------- */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  [data-stack].is-stack { position: sticky; top: var(--bar-h); }
+  [data-stack].is-stack + .sec { z-index: 1; box-shadow: 0 -1px 0 var(--text); }
+}
+
+/* ---------- Story: stacked quote lines ---------- */
+.story { z-index: 0; }
 .story blockquote { grid-column: 2 / 13; margin: 0; }
 .story blockquote p { font: 600 clamp(2.25rem, 5.4vw, 5.5rem)/1 var(--font-display); letter-spacing: -0.045em; }
 .story blockquote p span { display: block; }
@@ -377,30 +419,45 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
 @media (max-width: 1023px) { .proof-count, .proof-head { grid-column: 1 / -1; } }
 @media (max-width: 767px) { .logo-grid { grid-template-columns: 1fr 1fr; } .logo-grid a, .logo-grid div { min-height: 132px; padding: 14px; } .logo-grid b { font-size: 1.0625rem; } .proof-count .n { font-size: 4.5rem; } }
 
-/* ---------- Get involved: service-index-rows ---------- */
+/* ---------- Get involved: bento-colour-blocks ---------- */
 .help-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 14px; align-items: end; }
 .help-head h2 { grid-column: 1 / 6; }
 .help-head .sub { grid-column: 7 / 13; margin: 0; }
-.rows { list-style: none; margin: 40px 0 0; padding: 0; border-top: 2px solid var(--text); }
-.rows li { border-bottom: 1px solid var(--text); }
-.rows a { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; min-height: 84px; padding-block: 14px; text-decoration: none; transition: color .4s cubic-bezier(.35,0,0,1); }
-.rows a::before { content: ""; position: absolute; inset: 0 calc(var(--margin) * -1); z-index: -1; background: var(--text); transform: scaleX(0); transform-origin: 0 50%; transition: transform .4s cubic-bezier(.35,0,0,1); }
-.rows a:hover, .rows a:focus-visible { color: var(--neutral-50); }
-.rows a:hover::before, .rows a:focus-visible::before { transform: scaleX(1); }
-.rows a:focus-visible { outline-offset: -2px; }
-.rows .i { grid-column: 1 / 2; font: 400 .9375rem/1 var(--font-mono); }
-.rows .t { grid-column: 2 / 6; font: 600 clamp(1.25rem, 1.8vw, 1.625rem)/1.15 var(--font-display); letter-spacing: -0.02em; }
-.rows .d { grid-column: 6 / 12; font-size: 1rem; line-height: 1.4; }
-.rows .d small { display: block; margin-top: 4px; font: 400 .75rem/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; opacity: .8; }
-.rows .ar { grid-column: 12 / 13; justify-self: end; font: 400 1.5rem/1 var(--font-display); transition: transform .4s cubic-bezier(.35,0,0,1); }
-.rows a:hover .ar, .rows a:focus-visible .ar { transform: translateX(4px); }
-@media (max-width: 1023px) { .help-head h2, .help-head .sub { grid-column: 1 / -1; } }
+.bento { margin: 40px 0 0; padding: 20px; list-style: none; background: var(--neutral-50); border: 2px solid var(--text); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 112px; gap: 16px; }
+.bento li { grid-row: span 2; display: grid; }
+.bento li.tall { grid-row: span 3; }
+.tile { position: relative; display: grid; align-content: start; gap: 8px; padding: 24px 24px 24px; text-decoration: none; color: var(--text); background: var(--tint); border: 2px solid var(--text); }
+.tile h3 { font: 700 clamp(1.5rem, 2.1vw, 1.875rem)/1.05 var(--font-display); letter-spacing: -0.035em; max-width: 12ch; }
+.tile p { font-size: .9375rem; line-height: 1.4; max-width: 24ch; }
+.tile .go { margin-top: 4px; font: 500 .75rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.tile:hover h3, .tile:focus-visible h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+.tile:focus-visible { outline-offset: 4px; }
+.tile .art { position: absolute; right: -14px; bottom: -14px; width: 46%; max-width: 170px; height: auto; pointer-events: none; transform-origin: 70% 90%; }
+.tile .art * { vector-effect: non-scaling-stroke; }
+.tile .chip { position: absolute; right: -12px; bottom: -12px; display: grid; gap: 4px; padding: 12px 14px; background: var(--surface); border: 2px solid var(--text); font: 500 .6875rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; box-shadow: 6px 6px 0 var(--text); }
+.tile .chip b { font: 700 1rem/1.15 var(--font-display); text-transform: none; letter-spacing: -0.01em; }
+.t1 { --tint: var(--primary-100); } .t2 { --tint: var(--neutral-200); } .t3 { --tint: var(--secondary-100); }
+.t4 { --tint: var(--secondary-200); } .t5 { --tint: var(--neutral-200); } .t6 { --tint: var(--primary-50); }
+/* masonry of two sizes, 5 row units per column: tall = 3, short = 2 */
+@media (min-width: 1024px) {
+  .bento { grid-template-rows: repeat(5, 104px); grid-auto-rows: 0; }
+  .bento li:nth-child(1) { grid-area: 1 / 1 / 4 / 2; } .bento li:nth-child(2) { grid-area: 4 / 1 / 6 / 2; }
+  .bento li:nth-child(3) { grid-area: 1 / 2 / 3 / 3; } .bento li:nth-child(4) { grid-area: 3 / 2 / 6 / 3; }
+  .bento li:nth-child(5) { grid-area: 1 / 3 / 3 / 4; } .bento li:nth-child(6) { grid-area: 3 / 3 / 6 / 4; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bento.is-armed .art { transform: rotate(4deg) scale(.96); transition: transform .7s cubic-bezier(.35,0,0,1); }
+  .bento.is-armed li.is-in .art { transform: none; }
+}
+@media (max-width: 1023px) {
+  .help-head h2, .help-head .sub { grid-column: 1 / -1; }
+  .bento { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 767px) {
-  .rows a { grid-template-columns: 36px 1fr 24px; column-gap: 10px; row-gap: 6px; min-height: 64px; padding-block: 16px; }
-  .rows .i { grid-column: 1; grid-row: 1; }
-  .rows .t { grid-column: 2; grid-row: 1; }
-  .rows .ar { grid-column: 3; grid-row: 1; }
-  .rows .d { grid-column: 2 / 4; grid-row: 2; font-size: .9375rem; }
+  .bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; padding: 14px; gap: 14px; }
+  .bento li, .bento li.tall { grid-row: auto; }
+  .tile { min-height: 220px; padding: 20px; }
+  .tile .art { width: 40%; right: -10px; bottom: -10px; }
 }
 
 /* ---------- Team: care-team-by-role ---------- */
@@ -446,6 +503,8 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
 .foot-mail::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.04em; height: max(3px, .045em); background: var(--accent); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .3s cubic-bezier(.35,0,0,1); }
 .foot-mail:hover::after, .foot-mail:focus-visible::after { transform: scaleX(1); transform-origin: 0 50%; }
 .foot-avail { margin-top: 22px; font-size: 1.125rem; max-width: 40rem; }
+.foot-ph { margin-top: 14px; font: 400 .8125rem/1.5 var(--font-mono); color: var(--muted); }
+.foot-ph mark { background: var(--primary-100); color: var(--primary-900); padding: 2px 6px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 40px; padding: 0; list-style: none; }
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; font: 500 1rem/1 var(--font-body); }
 .foot-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--text); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font: 400 .75rem/1.7 var(--font-mono); color: var(--muted); }
@@ -458,9 +517,12 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
   .foot-links li { border-bottom: 1px solid color-mix(in oklch, var(--text) 20%, transparent); }
   .foot-links a { min-height: 48px; width: 100%; }
 }
+
+/* paper-grain on every light surface (see the Background note) */
+body, .sec:not(.sites), .mq, .mq-pause, .foot, .bar.is-scrolled { background-image: var(--grain); background-size: 180px 180px; }
 </style>
 </head>
-<body class="bg bg-tonal-wash">
+<body class="bg bg--page bg-paper-grain">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar" id="bar">
@@ -525,45 +587,49 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
     <button class="mq-pause" type="button" aria-pressed="false">Pause</button>
   </div>
 
-  <!-- TESTIMONIALS · avatar-orbit (ink band) -->
-  <section class="sec voices wrap" aria-labelledby="h-voices">
-    <div class="grid">
-      <div class="voices-head">
-        <h2 id="h-voices">In their words</h2>
-        <p class="sub">A parent in Umerkot, a head teacher, a former student, two donors and a volunteer trainer: six people on both sides of a Parhai gift.</p>
+  <!-- TESTIMONIALS · case-story-panel. Three sample stories with named people; names, quotes and details are placeholders. [REPLACE] -->
+  <section class="sec cases wrap" aria-labelledby="h-voices">
+    <div class="cases-head">
+      <div>
+        <h2 id="h-voices">Stories from the schools</h2>
+        <p class="sub">A former student, a head teacher and a parent, each from a different district.</p>
       </div>
-      <div class="orbit" id="orbit">
-        <div class="ring outer" style="--in:0%;--dur:90s">
-          <button class="face" type="button" data-q="0" style="--x:0;--y:-1" aria-pressed="true" aria-label="Amina Soomro, parent">AS</button>
-          <button class="face" type="button" data-q="2" style="--x:.87;--y:.5" aria-pressed="false" aria-label="Sindhu Kolhi, former student">SK</button>
-          <button class="face" type="button" data-q="4" style="--x:-.87;--y:.5" aria-pressed="false" aria-label="Shazia Ahmed, zakat donor">SA</button>
-          <span class="dot" style="--x:.71;--y:-.71;--c:var(--primary-300)"></span>
-          <span class="dot" style="--x:-.5;--y:-.87;--c:var(--secondary-300)"></span>
-        </div>
-        <div class="ring" style="--in:17%;--dur:110s;--dir:reverse;--rdir:normal">
-          <button class="face" type="button" data-q="1" style="--x:-.94;--y:-.34" aria-pressed="false" aria-label="Rukhsana Memon, head teacher">RM</button>
-          <button class="face" type="button" data-q="3" style="--x:.94;--y:-.34" aria-pressed="false" aria-label="Faisal Rehman, monthly donor">FR</button>
-          <button class="face" type="button" data-q="5" style="--x:0;--y:1" aria-pressed="false" aria-label="Omar Jatoi, volunteer">OJ</button>
-          <span class="dot" style="--x:.5;--y:.87;--c:var(--neutral-300)"></span>
-        </div>
-        <div class="core" aria-hidden="true">P</div>
-      </div>
-      <div class="tabs-row" role="group" aria-label="Choose a voice">
-        <button type="button" data-q="0" aria-pressed="true" aria-label="Amina Soomro, parent">AS</button>
-        <button type="button" data-q="1" aria-pressed="false" aria-label="Rukhsana Memon, head teacher">RM</button>
-        <button type="button" data-q="2" aria-pressed="false" aria-label="Sindhu Kolhi, former student">SK</button>
-        <button type="button" data-q="3" aria-pressed="false" aria-label="Faisal Rehman, monthly donor">FR</button>
-        <button type="button" data-q="4" aria-pressed="false" aria-label="Shazia Ahmed, zakat donor">SA</button>
-        <button type="button" data-q="5" aria-pressed="false" aria-label="Omar Jatoi, volunteer">OJ</button>
-      </div>
-      <figure class="quote-card" aria-live="polite">
-        <blockquote id="q-text">My husband walked her to the gate every morning for the first term. Now she walks her two cousins, and he waits at home.</blockquote>
-        <figcaption class="who" id="q-who">Amina Soomro<span>Parent, Umerkot district</span></figcaption>
-      </figure>
-      <button class="orbit-pause" type="button" aria-pressed="false">Pause the rings</button>
-      <p class="note">Names and quotes are samples for this demo; initials stand in until real portraits are given with consent.</p>
-      <div class="again"><p>A standing order on the 1st of the month lets the head teachers plan the year.</p><a class="bfs bfs--paper" href="#give">Give monthly</a></div>
+      <div class="ctabs" role="tablist" aria-label="Choose a story"><button role="tab" id="ct-tharparkar" aria-controls="cp-tharparkar" aria-selected="true" tabindex="0" type="button">Tharparkar</button><button role="tab" id="ct-mirpurkhas" aria-controls="cp-mirpurkhas" aria-selected="false" tabindex="-1" type="button">Mirpurkhas</button><button role="tab" id="ct-umerkot" aria-controls="cp-umerkot" aria-selected="false" tabindex="-1" type="button">Umerkot</button></div>
     </div>
+    <div class="cpanels">
+        <div class="cpanel" role="tabpanel" id="cp-tharparkar" aria-labelledby="ct-tharparkar" tabindex="0">
+          <div class="cp-face"><span class="ini" aria-hidden="true">SK</span><p><b>Sindhu Kolhi · Former student</b>Initials stand in until a portrait is taken at the school, with consent.</p></div>
+          <div class="cp-body">
+            <p class="cp-mark">Parhai school · Tharparkar</p>
+            <h3>Sindhu finished Class 10 at a Parhai school and is now training as a nurse in Hyderabad</h3>
+            <dl class="cp-facts"><div><dt>District</dt><dd>Tharparkar</dd></div><div><dt>At Parhai</dt><dd>Class 1 to Class 10</dd></div><div><dt>Now</dt><dd>Nursing student</dd></div></dl>
+            <figure><blockquote>I was in one of the first classes to finish. I am training as a nurse in Hyderabad, and my sister is in the school I went to.</blockquote><figcaption>Sindhu Kolhi, <span>former student, Tharparkar</span></figcaption></figure>
+            <a class="cp-link" href="#accounts">Read Sindhu's story in the annual report →</a>
+          </div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="cp-mirpurkhas" aria-labelledby="ct-mirpurkhas" tabindex="0" hidden>
+          <div class="cp-face"><span class="ini" aria-hidden="true">RM</span><p><b>Rukhsana Memon · Head teacher</b>Initials stand in until a portrait is taken at the school, with consent.</p></div>
+          <div class="cp-body">
+            <p class="cp-mark">Parhai school · Mirpurkhas</p>
+            <h3>Rukhsana's shy readers answer aloud now, in Sindhi first and then in Urdu</h3>
+            <dl class="cp-facts"><div><dt>District</dt><dd>Mirpurkhas</dd></div><div><dt>Role</dt><dd>Head teacher</dd></div><div><dt>Training</dt><dd>Saturday training days</dd></div></dl>
+            <figure><blockquote>The training days changed how I teach reading. We read aloud in Sindhi first, then Urdu, and the shy girls answer now.</blockquote><figcaption>Rukhsana Memon, <span>head teacher, Mirpurkhas district</span></figcaption></figure>
+            <a class="cp-link" href="#accounts">Read Rukhsana's story in the annual report →</a>
+          </div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="cp-umerkot" aria-labelledby="ct-umerkot" tabindex="0" hidden>
+          <div class="cp-face"><span class="ini" aria-hidden="true">AS</span><p><b>Amina Soomro · Parent</b>Initials stand in until a portrait is taken at the school, with consent.</p></div>
+          <div class="cp-body">
+            <p class="cp-mark">Parhai school · Umerkot</p>
+            <h3>Amina's daughter, once walked to the gate by her father, now walks her two cousins to school</h3>
+            <dl class="cp-facts"><div><dt>District</dt><dd>Umerkot</dd></div><div><dt>Family</dt><dd>Three girls enrolled</dd></div><div><dt>Getting there</dt><dd>On foot, 20 minutes</dd></div></dl>
+            <figure><blockquote>My husband walked her to the gate every morning for the first term. Now she walks her two cousins, and he waits at home.</blockquote><figcaption>Amina Soomro, <span>parent, Umerkot district</span></figcaption></figure>
+            <a class="cp-link" href="#accounts">Read Amina's story in the annual report →</a>
+          </div>
+        </div>
+    </div>
+    <p class="note">Sample stories for this demo: names, quotes and details are placeholders until Parhai's real stories are cleared with the families.</p>
+    <div class="again"><p>A standing order on the 1st of the month lets the head teachers plan the year.</p><a class="bfs" href="#give">Give monthly</a></div>
   </section>
 
   <!-- PRICING · donation-amounts -->
@@ -624,7 +690,23 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
     </div>
   </section>
 
-  <!-- STORY · stacked quote lines (sticks; Accounts slides over it on desktop) -->
+  <!-- STATS · map-counts. Total from the brief (38 schools, 6,400 students, since 2011). The split by district is a SAMPLE for Parhai to replace. [REPLACE] -->
+  <section class="sec sites wrap" id="schools" aria-labelledby="h-where" data-stack>
+    <div class="grid">
+      <div class="where-text">
+        <h2 id="h-where"><span class="n">38</span> girls' schools in rural Sindh</h2>
+        <p class="lede">6,400 students enrolled, the first school opened in 2011, every one within walking distance of the girls who attend.</p>
+        <span class="tag">Sample split by district</span>
+        <ul class="places" aria-label="Schools by district (sample)"><li>Mirpurkhas<span>9 schools</span></li><li>Tharparkar<span>8 schools</span></li><li>Umerkot<span>7 schools</span></li><li>Sanghar<span>5 schools</span></li><li>Badin<span>4 schools</span></li><li>Tando Allahyar<span>3 schools</span></li><li>Thatta<span>2 schools</span></li></ul>
+        <p class="src">Total and enrolment as reported by Parhai Foundation, 2026. The district split is a sample for this demo; Parhai's school list replaces it.</p>
+      </div>
+      <figure class="map" role="img" aria-label="Dot map of Sindh with pins in seven districts in the south-east of the province, around Mirpurkhas, Tharparkar and Umerkot (sample split of the 38 schools).">
+        <svg viewBox="0 0 592 699" data-phone-viewbox="40 300 480 360" aria-hidden="true" focusable="false"><path class="dots" d="M276 29h0M289 29h0M302 29h0M315 29h0M328 29h0M341 29h0M354 29h0M367 29h0M380 29h0M393 29h0M406 29h0M250 42h0M263 42h0M276 42h0M289 42h0M302 42h0M315 42h0M328 42h0M341 42h0M354 42h0M367 42h0M380 42h0M393 42h0M406 42h0M224 55h0M237 55h0M250 55h0M263 55h0M276 55h0M289 55h0M302 55h0M315 55h0M328 55h0M341 55h0M354 55h0M367 55h0M380 55h0M393 55h0M406 55h0M211 68h0M224 68h0M237 68h0M250 68h0M263 68h0M276 68h0M289 68h0M302 68h0M315 68h0M328 68h0M341 68h0M354 68h0M367 68h0M380 68h0M393 68h0M406 68h0M198 81h0M211 81h0M224 81h0M237 81h0M250 81h0M263 81h0M276 81h0M289 81h0M302 81h0M315 81h0M328 81h0M341 81h0M354 81h0M367 81h0M380 81h0M393 81h0M406 81h0M419 81h0M172 94h0M185 94h0M198 94h0M211 94h0M224 94h0M237 94h0M250 94h0M263 94h0M276 94h0M289 94h0M302 94h0M315 94h0M328 94h0M341 94h0M354 94h0M367 94h0M380 94h0M393 94h0M406 94h0M419 94h0M432 94h0M120 107h0M133 107h0M146 107h0M159 107h0M172 107h0M185 107h0M198 107h0M211 107h0M224 107h0M237 107h0M250 107h0M263 107h0M276 107h0M289 107h0M302 107h0M315 107h0M328 107h0M341 107h0M354 107h0M367 107h0M380 107h0M393 107h0M406 107h0M419 107h0M432 107h0M445 107h0M120 120h0M133 120h0M146 120h0M159 120h0M172 120h0M185 120h0M198 120h0M211 120h0M224 120h0M237 120h0M250 120h0M263 120h0M276 120h0M289 120h0M302 120h0M315 120h0M328 120h0M341 120h0M354 120h0M367 120h0M380 120h0M393 120h0M406 120h0M419 120h0M432 120h0M107 133h0M120 133h0M133 133h0M146 133h0M159 133h0M172 133h0M185 133h0M198 133h0M211 133h0M224 133h0M237 133h0M250 133h0M263 133h0M276 133h0M289 133h0M302 133h0M315 133h0M328 133h0M341 133h0M354 133h0M367 133h0M380 133h0M393 133h0M406 133h0M419 133h0M432 133h0M107 146h0M120 146h0M133 146h0M146 146h0M159 146h0M172 146h0M185 146h0M198 146h0M211 146h0M224 146h0M237 146h0M250 146h0M263 146h0M276 146h0M289 146h0M302 146h0M315 146h0M328 146h0M341 146h0M354 146h0M367 146h0M380 146h0M393 146h0M406 146h0M419 146h0M94 159h0M107 159h0M120 159h0M133 159h0M146 159h0M159 159h0M172 159h0M185 159h0M198 159h0M211 159h0M224 159h0M237 159h0M250 159h0M263 159h0M276 159h0M289 159h0M302 159h0M315 159h0M328 159h0M341 159h0M354 159h0M367 159h0M380 159h0M393 159h0M406 159h0M94 172h0M107 172h0M120 172h0M133 172h0M146 172h0M159 172h0M172 172h0M185 172h0M198 172h0M211 172h0M224 172h0M237 172h0M250 172h0M263 172h0M276 172h0M289 172h0M302 172h0M315 172h0M328 172h0M341 172h0M354 172h0M367 172h0M380 172h0M393 172h0M94 185h0M107 185h0M120 185h0M133 185h0M146 185h0M159 185h0M172 185h0M185 185h0M198 185h0M211 185h0M224 185h0M237 185h0M250 185h0M263 185h0M276 185h0M289 185h0M302 185h0M315 185h0M328 185h0M341 185h0M354 185h0M367 185h0M380 185h0M94 198h0M107 198h0M120 198h0M133 198h0M146 198h0M159 198h0M172 198h0M185 198h0M198 198h0M211 198h0M224 198h0M237 198h0M250 198h0M263 198h0M276 198h0M289 198h0M302 198h0M315 198h0M328 198h0M341 198h0M354 198h0M367 198h0M94 211h0M107 211h0M120 211h0M133 211h0M146 211h0M159 211h0M172 211h0M185 211h0M198 211h0M211 211h0M224 211h0M237 211h0M250 211h0M263 211h0M276 211h0M289 211h0M302 211h0M315 211h0M328 211h0M341 211h0M354 211h0M367 211h0M94 224h0M107 224h0M120 224h0M133 224h0M146 224h0M159 224h0M172 224h0M185 224h0M198 224h0M211 224h0M224 224h0M237 224h0M250 224h0M263 224h0M276 224h0M289 224h0M302 224h0M315 224h0M328 224h0M341 224h0M354 224h0M367 224h0M94 237h0M107 237h0M120 237h0M133 237h0M146 237h0M159 237h0M172 237h0M185 237h0M198 237h0M211 237h0M224 237h0M237 237h0M250 237h0M263 237h0M276 237h0M289 237h0M302 237h0M315 237h0M328 237h0M341 237h0M354 237h0M367 237h0M94 250h0M107 250h0M120 250h0M133 250h0M146 250h0M159 250h0M172 250h0M185 250h0M198 250h0M211 250h0M224 250h0M237 250h0M250 250h0M263 250h0M276 250h0M289 250h0M302 250h0M315 250h0M328 250h0M341 250h0M354 250h0M367 250h0M94 263h0M107 263h0M120 263h0M133 263h0M146 263h0M159 263h0M172 263h0M185 263h0M198 263h0M211 263h0M224 263h0M237 263h0M250 263h0M263 263h0M276 263h0M289 263h0M302 263h0M315 263h0M328 263h0M341 263h0M354 263h0M367 263h0M81 276h0M94 276h0M107 276h0M120 276h0M133 276h0M146 276h0M159 276h0M172 276h0M185 276h0M198 276h0M211 276h0M224 276h0M237 276h0M250 276h0M263 276h0M276 276h0M289 276h0M302 276h0M315 276h0M328 276h0M341 276h0M354 276h0M367 276h0M380 276h0M393 276h0M94 289h0M107 289h0M120 289h0M133 289h0M146 289h0M159 289h0M172 289h0M185 289h0M198 289h0M211 289h0M224 289h0M237 289h0M250 289h0M263 289h0M276 289h0M289 289h0M302 289h0M315 289h0M328 289h0M341 289h0M354 289h0M367 289h0M380 289h0M393 289h0M406 289h0M419 289h0M432 289h0M445 289h0M94 302h0M107 302h0M120 302h0M133 302h0M146 302h0M159 302h0M172 302h0M185 302h0M198 302h0M211 302h0M224 302h0M237 302h0M250 302h0M263 302h0M276 302h0M289 302h0M302 302h0M315 302h0M328 302h0M341 302h0M354 302h0M367 302h0M380 302h0M393 302h0M406 302h0M419 302h0M432 302h0M445 302h0M94 315h0M107 315h0M120 315h0M133 315h0M146 315h0M159 315h0M172 315h0M185 315h0M198 315h0M211 315h0M224 315h0M237 315h0M250 315h0M263 315h0M276 315h0M289 315h0M302 315h0M315 315h0M328 315h0M341 315h0M354 315h0M367 315h0M380 315h0M393 315h0M406 315h0M419 315h0M432 315h0M445 315h0M107 328h0M120 328h0M133 328h0M146 328h0M159 328h0M172 328h0M185 328h0M198 328h0M211 328h0M224 328h0M237 328h0M250 328h0M263 328h0M276 328h0M289 328h0M302 328h0M315 328h0M328 328h0M341 328h0M354 328h0M367 328h0M380 328h0M393 328h0M406 328h0M419 328h0M432 328h0M445 328h0M107 341h0M120 341h0M133 341h0M146 341h0M159 341h0M172 341h0M185 341h0M198 341h0M211 341h0M224 341h0M237 341h0M250 341h0M263 341h0M276 341h0M289 341h0M302 341h0M315 341h0M328 341h0M341 341h0M354 341h0M367 341h0M380 341h0M393 341h0M406 341h0M419 341h0M432 341h0M445 341h0M120 354h0M133 354h0M146 354h0M159 354h0M172 354h0M185 354h0M198 354h0M211 354h0M224 354h0M237 354h0M250 354h0M263 354h0M276 354h0M289 354h0M302 354h0M315 354h0M328 354h0M341 354h0M354 354h0M367 354h0M380 354h0M393 354h0M406 354h0M419 354h0M432 354h0M120 367h0M133 367h0M146 367h0M159 367h0M172 367h0M185 367h0M198 367h0M211 367h0M224 367h0M237 367h0M250 367h0M263 367h0M276 367h0M289 367h0M302 367h0M315 367h0M328 367h0M341 367h0M354 367h0M367 367h0M380 367h0M393 367h0M406 367h0M419 367h0M432 367h0M120 380h0M133 380h0M146 380h0M159 380h0M172 380h0M185 380h0M198 380h0M211 380h0M224 380h0M237 380h0M250 380h0M263 380h0M276 380h0M289 380h0M302 380h0M315 380h0M328 380h0M341 380h0M354 380h0M367 380h0M380 380h0M393 380h0M406 380h0M419 380h0M432 380h0M445 380h0M120 393h0M133 393h0M146 393h0M159 393h0M172 393h0M185 393h0M198 393h0M211 393h0M224 393h0M237 393h0M250 393h0M263 393h0M276 393h0M289 393h0M302 393h0M315 393h0M328 393h0M341 393h0M354 393h0M367 393h0M380 393h0M393 393h0M406 393h0M419 393h0M432 393h0M445 393h0M458 393h0M120 406h0M133 406h0M146 406h0M159 406h0M172 406h0M185 406h0M198 406h0M211 406h0M224 406h0M237 406h0M250 406h0M263 406h0M276 406h0M289 406h0M302 406h0M315 406h0M328 406h0M341 406h0M354 406h0M367 406h0M380 406h0M393 406h0M406 406h0M419 406h0M432 406h0M445 406h0M458 406h0M510 406h0M107 419h0M120 419h0M133 419h0M146 419h0M159 419h0M172 419h0M185 419h0M198 419h0M211 419h0M224 419h0M237 419h0M250 419h0M263 419h0M276 419h0M289 419h0M302 419h0M315 419h0M328 419h0M341 419h0M354 419h0M367 419h0M380 419h0M393 419h0M406 419h0M419 419h0M432 419h0M445 419h0M458 419h0M471 419h0M484 419h0M497 419h0M510 419h0M94 432h0M107 432h0M120 432h0M133 432h0M146 432h0M159 432h0M172 432h0M185 432h0M198 432h0M211 432h0M224 432h0M237 432h0M250 432h0M263 432h0M276 432h0M289 432h0M302 432h0M315 432h0M328 432h0M341 432h0M354 432h0M367 432h0M380 432h0M393 432h0M406 432h0M419 432h0M432 432h0M445 432h0M458 432h0M471 432h0M484 432h0M497 432h0M510 432h0M94 445h0M107 445h0M120 445h0M133 445h0M146 445h0M159 445h0M172 445h0M185 445h0M198 445h0M211 445h0M224 445h0M237 445h0M250 445h0M263 445h0M276 445h0M289 445h0M302 445h0M315 445h0M328 445h0M341 445h0M354 445h0M367 445h0M380 445h0M393 445h0M406 445h0M419 445h0M432 445h0M445 445h0M458 445h0M471 445h0M484 445h0M497 445h0M510 445h0M81 458h0M94 458h0M107 458h0M120 458h0M133 458h0M146 458h0M159 458h0M172 458h0M185 458h0M198 458h0M211 458h0M224 458h0M237 458h0M250 458h0M263 458h0M276 458h0M289 458h0M302 458h0M315 458h0M328 458h0M341 458h0M354 458h0M367 458h0M380 458h0M393 458h0M406 458h0M419 458h0M432 458h0M445 458h0M458 458h0M471 458h0M484 458h0M497 458h0M510 458h0M523 458h0M81 471h0M94 471h0M107 471h0M120 471h0M133 471h0M146 471h0M159 471h0M172 471h0M185 471h0M198 471h0M211 471h0M224 471h0M237 471h0M250 471h0M263 471h0M276 471h0M289 471h0M302 471h0M315 471h0M328 471h0M341 471h0M354 471h0M367 471h0M380 471h0M393 471h0M406 471h0M419 471h0M432 471h0M445 471h0M458 471h0M471 471h0M484 471h0M497 471h0M510 471h0M523 471h0M68 484h0M81 484h0M94 484h0M107 484h0M120 484h0M133 484h0M146 484h0M159 484h0M172 484h0M185 484h0M198 484h0M211 484h0M224 484h0M237 484h0M250 484h0M263 484h0M276 484h0M289 484h0M302 484h0M315 484h0M328 484h0M341 484h0M354 484h0M367 484h0M380 484h0M393 484h0M406 484h0M419 484h0M432 484h0M445 484h0M458 484h0M471 484h0M484 484h0M497 484h0M510 484h0M523 484h0M536 484h0M68 497h0M81 497h0M94 497h0M107 497h0M120 497h0M133 497h0M146 497h0M159 497h0M172 497h0M185 497h0M198 497h0M211 497h0M224 497h0M237 497h0M250 497h0M263 497h0M276 497h0M289 497h0M302 497h0M315 497h0M328 497h0M341 497h0M354 497h0M367 497h0M380 497h0M393 497h0M406 497h0M419 497h0M432 497h0M445 497h0M458 497h0M471 497h0M484 497h0M497 497h0M510 497h0M523 497h0M536 497h0M42 510h0M55 510h0M68 510h0M81 510h0M94 510h0M107 510h0M120 510h0M133 510h0M146 510h0M159 510h0M172 510h0M185 510h0M198 510h0M211 510h0M224 510h0M237 510h0M250 510h0M263 510h0M276 510h0M289 510h0M302 510h0M315 510h0M328 510h0M341 510h0M354 510h0M367 510h0M380 510h0M393 510h0M406 510h0M419 510h0M432 510h0M445 510h0M458 510h0M471 510h0M484 510h0M497 510h0M510 510h0M523 510h0M536 510h0M549 510h0M29 523h0M42 523h0M55 523h0M68 523h0M81 523h0M94 523h0M107 523h0M120 523h0M133 523h0M146 523h0M159 523h0M172 523h0M185 523h0M198 523h0M211 523h0M224 523h0M237 523h0M250 523h0M263 523h0M276 523h0M289 523h0M302 523h0M315 523h0M328 523h0M341 523h0M354 523h0M367 523h0M380 523h0M393 523h0M406 523h0M419 523h0M432 523h0M445 523h0M458 523h0M471 523h0M484 523h0M497 523h0M510 523h0M523 523h0M536 523h0M549 523h0M81 536h0M94 536h0M107 536h0M120 536h0M133 536h0M146 536h0M159 536h0M172 536h0M185 536h0M198 536h0M211 536h0M224 536h0M237 536h0M250 536h0M263 536h0M276 536h0M289 536h0M302 536h0M315 536h0M328 536h0M341 536h0M354 536h0M367 536h0M380 536h0M393 536h0M406 536h0M419 536h0M432 536h0M445 536h0M458 536h0M471 536h0M484 536h0M497 536h0M510 536h0M523 536h0M536 536h0M549 536h0M562 536h0M81 549h0M94 549h0M107 549h0M120 549h0M133 549h0M146 549h0M159 549h0M172 549h0M185 549h0M198 549h0M211 549h0M224 549h0M237 549h0M250 549h0M263 549h0M276 549h0M289 549h0M302 549h0M315 549h0M328 549h0M341 549h0M354 549h0M367 549h0M380 549h0M393 549h0M406 549h0M419 549h0M432 549h0M445 549h0M458 549h0M471 549h0M484 549h0M497 549h0M510 549h0M523 549h0M536 549h0M549 549h0M562 549h0M81 562h0M94 562h0M107 562h0M120 562h0M133 562h0M146 562h0M159 562h0M172 562h0M185 562h0M198 562h0M211 562h0M224 562h0M237 562h0M250 562h0M263 562h0M276 562h0M289 562h0M302 562h0M315 562h0M328 562h0M341 562h0M354 562h0M367 562h0M380 562h0M393 562h0M406 562h0M419 562h0M432 562h0M445 562h0M458 562h0M471 562h0M484 562h0M497 562h0M510 562h0M523 562h0M536 562h0M549 562h0M562 562h0M94 575h0M107 575h0M120 575h0M133 575h0M146 575h0M159 575h0M172 575h0M185 575h0M198 575h0M211 575h0M224 575h0M237 575h0M250 575h0M263 575h0M276 575h0M289 575h0M302 575h0M315 575h0M328 575h0M341 575h0M354 575h0M367 575h0M380 575h0M393 575h0M406 575h0M419 575h0M432 575h0M445 575h0M458 575h0M471 575h0M484 575h0M497 575h0M510 575h0M523 575h0M536 575h0M549 575h0M94 588h0M107 588h0M120 588h0M133 588h0M146 588h0M159 588h0M172 588h0M185 588h0M198 588h0M211 588h0M224 588h0M237 588h0M250 588h0M263 588h0M276 588h0M289 588h0M302 588h0M315 588h0M328 588h0M341 588h0M354 588h0M367 588h0M380 588h0M393 588h0M406 588h0M419 588h0M432 588h0M445 588h0M458 588h0M471 588h0M484 588h0M497 588h0M510 588h0M523 588h0M536 588h0M549 588h0M562 588h0M575 588h0M107 601h0M120 601h0M133 601h0M146 601h0M159 601h0M172 601h0M185 601h0M198 601h0M211 601h0M224 601h0M237 601h0M250 601h0M263 601h0M276 601h0M289 601h0M302 601h0M315 601h0M328 601h0M341 601h0M354 601h0M367 601h0M380 601h0M393 601h0M406 601h0M419 601h0M432 601h0M445 601h0M458 601h0M510 601h0M523 601h0M536 601h0M549 601h0M107 614h0M120 614h0M133 614h0M146 614h0M159 614h0M172 614h0M185 614h0M198 614h0M211 614h0M224 614h0M237 614h0M250 614h0M263 614h0M276 614h0M393 614h0M406 614h0M419 614h0M432 614h0M445 614h0M523 614h0M536 614h0M107 627h0M120 627h0M133 627h0M146 627h0M159 627h0M172 627h0M185 627h0M198 627h0M211 627h0M224 627h0M237 627h0M250 627h0M263 627h0M276 627h0M107 640h0M120 640h0M133 640h0M146 640h0M159 640h0M172 640h0M185 640h0M198 640h0M211 640h0M224 640h0M237 640h0M250 640h0M263 640h0M276 640h0M120 653h0M133 653h0M146 653h0M159 653h0M172 653h0M185 653h0M198 653h0M211 653h0M224 653h0M237 653h0M133 666h0M146 666h0M159 666h0M172 666h0M185 666h0M198 666h0M185 679h0"/><g class="ref"><rect x="55.7" y="520.6" width="6" height="6"/><text x="68.7" y="527.6">Karachi</text></g><g class="pin" style="--i:0"><circle class="r" cx="311.2" cy="429.4" r="9"/><circle class="c" cx="311.2" cy="429.4" r="4.5"/><text x="325.2" y="434.4" text-anchor="start">Mirpurkhas <tspan>9</tspan></text></g><g class="pin" style="--i:1"><circle class="r" cx="410.9" cy="540.4" r="9"/><circle class="c" cx="410.9" cy="540.4" r="4.5"/><text x="424.9" y="545.4" text-anchor="start">Tharparkar <tspan>8</tspan></text></g><g class="pin" style="--i:2"><circle class="r" cx="403.3" cy="453.3" r="9"/><circle class="c" cx="403.3" cy="453.3" r="4.5"/><text x="417.3" y="458.3" text-anchor="start">Umerkot <tspan>7</tspan></text></g><g class="pin" style="--i:3"><circle class="r" cx="303.6" cy="356.3" r="9"/><circle class="c" cx="303.6" cy="356.3" r="4.5"/><text x="317.6" y="361.3" text-anchor="start">Sanghar <tspan>5</tspan></text></g><g class="pin" style="--i:4"><circle class="r" cx="289.7" cy="551.7" r="9"/><circle class="c" cx="289.7" cy="551.7" r="4.5"/><text x="275.7" y="556.7" text-anchor="end">Badin <tspan>4</tspan></text></g><g class="pin" style="--i:5"><circle class="r" cx="274.5" cy="439.2" r="9"/><circle class="c" cx="274.5" cy="439.2" r="4.5"/><text x="260.5" y="444.2" text-anchor="end">Tando Allahyar <tspan>3</tspan></text></g><g class="pin" style="--i:6"><circle class="r" cx="173.6" cy="539.0" r="9"/><circle class="c" cx="173.6" cy="539.0" r="4.5"/><text x="159.6" y="544.0" text-anchor="end">Thatta <tspan>2</tspan></text></g></svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- STORY · stacked quote lines (sticks on desktop; Accounts slides over it) -->
   <section class="sec story wrap" id="story" aria-label="Why Parhai started" data-stack>
     <div class="grid">
       <blockquote>
@@ -654,19 +736,13 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
     </div>
   </section>
 
-  <!-- FEATURES · service-index-rows (ways to get involved) -->
+  <!-- FEATURES · bento-colour-blocks (ways to get involved) -->
   <section class="sec wrap" id="help" aria-labelledby="h-help">
     <div class="help-head">
       <h2 id="h-help">Get involved</h2>
-      <p class="sub">Five ways in, from a standing order that takes five minutes at your bank to a Saturday spent with Parhai's teachers in Mirpurkhas.</p>
+      <p class="sub">Six ways in, from a standing order that takes five minutes at your bank to a Saturday spent with Parhai's teachers in Mirpurkhas.</p>
     </div>
-    <ol class="rows">
-      <li><a href="#give"><span class="i">01</span><span class="t">Give monthly</span><span class="d">A standing order on the 1st of the month, so the head teachers can plan around money that arrives.<small>standing order · receipts · yearly report</small></span><span class="ar" aria-hidden="true">↗</span></a></li>
-      <li><a href="#zakat"><span class="i">02</span><span class="t">Give zakat</span><span class="d">Kept in its own account and spent only on fees, books, uniforms and transport for girls whose families are eligible.<small>own account · eligibility checked · zakat policy</small></span><span class="ar" aria-hidden="true">↗</span></a></li>
-      <li><a href="mailto:give@parhai.example?subject=Teaching%20on%20a%20Saturday"><span class="i">03</span><span class="t">Teach on a Saturday</span><span class="d">Volunteer teachers join the monthly training days with Parhai's head teachers, in person or by video.<small>training days · in person · by video</small></span><span class="ar" aria-hidden="true">↗</span></a></li>
-      <li><a href="mailto:give@parhai.example?subject=Fundraising%20for%20Parhai"><span class="i">04</span><span class="t">Raise it with friends</span><span class="d">A birthday, a wedding or an office drive: we set up a page in your name and send every receipt.<small>birthdays · weddings · office drives</small></span><span class="ar" aria-hidden="true">↗</span></a></li>
-      <li><a href="mailto:give@parhai.example?subject=Partnering%20with%20Parhai"><span class="i">05</span><span class="t">Partner with us</span><span class="d">Companies and trusts can fund one school's year, its teachers' training or its van, and visit it.<small>companies · trusts · one school</small></span><span class="ar" aria-hidden="true">↗</span></a></li>
-    </ol>
+    <ul class="bento"><li class="tall"><a class="tile t1" href="#give"><h3>Give monthly</h3><p>A standing order on the 1st, so the head teachers can plan around money that arrives.</p><span class="go">Set it up</span><svg class="art" viewBox="0 0 160 140" aria-hidden="true" focusable="false" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="18" y="26" width="118" height="100" fill="var(--neutral-50)"/><path d="M18 50h118" /><rect x="18" y="26" width="118" height="24" fill="var(--primary-300)"/><path d="M44 16v20M110 16v20"/><circle cx="77" cy="88" r="24" fill="var(--primary-100)"/><text x="77" y="100" text-anchor="middle" stroke="none" fill="var(--text)" style="font:700 34px var(--font-display)">1</text></svg></a></li><li><a class="tile t2" href="#zakat"><h3>Give zakat</h3><p>Its own account, spent only on fees, books, uniforms and transport for eligible girls.</p><span class="go">Give zakat</span><svg class="art" viewBox="0 0 160 140" aria-hidden="true" focusable="false" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M48 40h64v10c10 6 14 16 14 28v38a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10V78c0-12 4-22 14-28z" fill="var(--neutral-50)"/><rect x="44" y="24" width="72" height="16" fill="var(--secondary-300)"/><path d="M34 80h92"/><ellipse cx="62" cy="112" rx="13" ry="5" fill="var(--secondary-200)"/><ellipse cx="62" cy="104" rx="13" ry="5" fill="var(--secondary-200)"/><ellipse cx="94" cy="112" rx="13" ry="5" fill="var(--secondary-200)"/><path d="M84 58a10 10 0 1 0 8 16a8 8 0 1 1-8-16z" fill="var(--text)" stroke="none"/></svg></a></li><li><a class="tile t3" href="mailto:give@parhai.example?subject=Teaching%20on%20a%20Saturday"><h3>Teach on a Saturday</h3><p>Join the monthly training days, in person in Mirpurkhas or by video.</p><span class="go">Email donor care</span><svg class="art" viewBox="0 0 160 140" aria-hidden="true" focusable="false" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="22" width="132" height="96" fill="var(--secondary-300)"/><rect x="26" y="34" width="108" height="72" fill="var(--neutral-800)"/><path d="M40 56c6-8 12 8 18 0s12 8 18 0M40 80h40M40 92h26" stroke="var(--neutral-50)"/><rect x="96" y="70" width="26" height="8" transform="rotate(-20 109 74)" fill="var(--neutral-50)" stroke="var(--neutral-50)"/><path d="M60 118l-12 18M100 118l12 18"/></svg></a></li><li class="tall"><a class="tile t4" href="mailto:give@parhai.example?subject=Partnering%20with%20Parhai"><h3>Fund one school's van</h3><p>Companies and trusts can pay for a school's year, its teachers' training or its van, and visit it.</p><span class="go">Talk to us</span><svg class="art" viewBox="0 0 160 130" aria-hidden="true" focusable="false" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 100V54a8 8 0 0 1 8-8h86l22 22h12a8 8 0 0 1 8 8v24z" fill="var(--neutral-50)"/><path d="M104 46v22h22" /><rect x="22" y="56" width="22" height="16" fill="var(--secondary-100)"/><rect x="52" y="56" width="22" height="16" fill="var(--secondary-100)"/><rect x="82" y="56" width="16" height="16" fill="var(--secondary-100)"/><path d="M10 84h136"/><circle cx="40" cy="104" r="12" fill="var(--neutral-800)"/><circle cx="116" cy="104" r="12" fill="var(--neutral-800)"/></svg></a></li><li><a class="tile t5" href="mailto:give@parhai.example?subject=Fundraising%20for%20Parhai"><h3>Raise it with friends</h3><p>A birthday, a wedding or an office drive: a page in your name and every receipt.</p><span class="go">Start a page</span><svg class="art" viewBox="0 0 160 140" aria-hidden="true" focusable="false" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="60" width="104" height="66" fill="var(--primary-300)"/><rect x="22" y="44" width="116" height="20" fill="var(--primary-100)"/><path d="M80 44v82" stroke-width="8" stroke="var(--neutral-50)"/><path d="M80 44v82"/><path d="M80 44c-10-20-34-22-34-8s24 8 34 8zm0 0c10-20 34-22 34-8s-24 8-34 8z" fill="var(--neutral-50)"/></svg></a></li><li class="tall"><a class="tile t6" href="#accounts"><h3>Read the accounts first</h3><p>Six documents, from the audited accounts to the zakat policy, before you give a rupee.</p><span class="go">See the documents</span><span class="chip" aria-hidden="true">PDF · to attach<b>Audited accounts</b>Year to 30 June 2025</span></a></li></ul>
   </section>
 
   <!-- TEAM · care-team-by-role -->
@@ -716,8 +792,10 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
 <!-- FOOTER · quiet-email-headline -->
 <footer class="foot">
   <p class="foot-label">Questions about giving</p>
+  <!-- [REPLACE] Parhai's real email. give@parhai.example is a reserved .example address that cannot receive mail. -->
   <a class="foot-mail" href="mailto:give@parhai.example"><span>give@</span><span>parhai.example</span></a>
   <p class="foot-avail">Receipts, standing orders and zakat questions, answered by donor care from Monday to Saturday.</p>
+  <p class="foot-ph"><mark>Placeholder address</mark> the brief gives no email; Parhai's real donor-care address goes here before launch.</p>
   <ul class="foot-links" aria-label="Footer">
     <li><a href="#give">Give</a></li>
     <li><a href="#zakat">Zakat</a></li>
@@ -751,7 +829,7 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
     const id = ids.includes(e.target.id) ? e.target.id : null;
     links.forEach((a) => (id && a.getAttribute('href') === '#' + id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  [...ids.map((id) => document.getElementById(id)), $('.hero'), $('.voices'), $('#story'), $('.close')].forEach((el) => io.observe(el));
+  [...ids.map((id) => document.getElementById(id)), $('.hero'), $('.cases'), $('#schools'), $('#story'), $('.close')].forEach((el) => io.observe(el));
 
   // Drawer: dialog, focus trap, Esc, focus returned, page locked.
   const drawer = $('#drawer'), openBtn = $('.bar .menu-btn'), main = $('#main');
@@ -784,33 +862,44 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
   new IntersectionObserver((es) => es.forEach((e) => { $('.mq-track', e.target).style.animationPlayState = e.isIntersecting ? '' : 'paused'; })).observe(mq);
   $('.mq-pause').addEventListener('click', (e) => { const p = mq.classList.toggle('is-paused'); e.currentTarget.textContent = p ? 'Play' : 'Pause'; e.currentTarget.setAttribute('aria-pressed', String(p)); });
 
-  // Sticky stack: the story card sticks only when it fits the screen.
-  const story = $('#story');
-  const fit = () => story.classList.toggle('is-stack', story.offsetHeight < innerHeight - bar.offsetHeight - 24);
-  addEventListener('resize', fit); fit();
+  // Sticky stack: stats and story stick (desktop, CSS) only when they fit the screen.
+  const stacks = $$('[data-stack]');
+  const fit = () => stacks.forEach((el) => el.classList.toggle('is-stack', el.offsetHeight < innerHeight - bar.offsetHeight - 24));
+  addEventListener('resize', fit); fit(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
 
-  // On phones the orbit is decoration; the tab row picks the quote.
-  const orbit = $('#orbit'), mqPhone = matchMedia('(max-width: 767px)');
-  const syncOrbit = () => { orbit.inert = mqPhone.matches; orbit.setAttribute('aria-hidden', String(mqPhone.matches)); };
-  mqPhone.addEventListener('change', syncOrbit); syncOrbit();
-
-  // Voices.
-  const quotes = [
-    ['My husband walked her to the gate every morning for the first term. Now she walks her two cousins, and he waits at home.', 'Amina Soomro', 'Parent, Umerkot district'],
-    ['The training days changed how I teach reading. We read aloud in Sindhi first, then Urdu, and the shy girls answer now.', 'Rukhsana Memon', 'Head teacher, Mirpurkhas district'],
-    ['I was in one of the first classes to finish. I am training as a nurse in Hyderabad, and my sister is in the school I went to.', 'Sindhu Kolhi', 'Former student, Tharparkar'],
-    ['I give on the 1st by standing order and read the accounts every June. It is the one giving decision I never have to remake.', 'Faisal Rehman', 'Monthly donor, Karachi'],
-    ['I asked how zakat is kept apart from other money. They sent me the zakat policy and the number of the account it goes into.', 'Shazia Ahmed', 'Zakat donor, Lahore'],
-    ['I join the Saturday training by video from Islamabad. The teachers ask harder questions than my university students.', 'Omar Jatoi', 'Volunteer teacher trainer, Islamabad'],
-  ];
-  const qText = $('#q-text'), qWho = $('#q-who');
-  const pick = (i) => {
-    $$('[data-q]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.q === i)));
-    qText.textContent = quotes[i][0]; qWho.innerHTML = `${quotes[i][1]}<span>${quotes[i][2]}</span>`;
+  // Case stories: a tablist (arrow keys, Home, End); the panel cross-fades in CSS.
+  const ctabs = $$('.ctabs [role="tab"]');
+  const sel = (t, focus) => {
+    ctabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+    if (innerWidth < 768) t.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
   };
-  $$('[data-q]').forEach((b) => { b.addEventListener('click', () => pick(+b.dataset.q)); if (b.classList.contains('face')) { b.addEventListener('mouseenter', () => pick(+b.dataset.q)); b.addEventListener('focus', () => pick(+b.dataset.q)); } });
-  $('.orbit-pause').addEventListener('click', (e) => { const p = orbit.classList.toggle('is-paused'); e.currentTarget.textContent = p ? 'Turn the rings' : 'Pause the rings'; e.currentTarget.setAttribute('aria-pressed', String(p)); });
-  if (!reduce) new IntersectionObserver((es) => es.forEach((e) => { if (!orbit.classList.contains('is-paused')) $$('.ring, .ring .face', e.target).forEach((r) => r.style.animationPlayState = e.isIntersecting ? '' : 'paused'); })).observe(orbit);
+  ctabs.forEach((t, i) => {
+    t.addEventListener('click', () => sel(t));
+    t.addEventListener('keydown', (e) => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); sel(ctabs[(i + k + ctabs.length) % ctabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); sel(ctabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); sel(ctabs[ctabs.length - 1], true); }
+    });
+  });
+
+  // Map: pins drop in once (60ms apart) when the band comes into view; phones get a 4:3 crop around the places.
+  const where = $('#schools'), mapSvg = $('.map svg'), fullVB = mapSvg.getAttribute('viewBox');
+  const crop = () => mapSvg.setAttribute('viewBox', innerWidth < 768 ? mapSvg.dataset.phoneViewbox : fullVB);
+  addEventListener('resize', crop); crop();
+  if (!reduce && 'IntersectionObserver' in window) {
+    where.classList.add('is-armed');
+    new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { where.classList.add('is-in'); o.disconnect(); } }), { threshold: .3 }).observe(where);
+  }
+
+  // Bento: each drawing settles (4 degrees, from .96) as its tile enters.
+  const bento = $('.bento');
+  if (!reduce && 'IntersectionObserver' in window) {
+    bento.classList.add('is-armed');
+    const bio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); bio.unobserve(e.target); } }), { threshold: .4 });
+    $$('li', bento).forEach((li) => bio.observe(li));
+  }
 
   // Giving form (demo: shows sample bank / JazzCash details, never takes card data).
   const form = $('#give-form'), btn = $('#give-btn'), any = $('#any-amt'), err = $('#any-err'), pay = $('#pay');

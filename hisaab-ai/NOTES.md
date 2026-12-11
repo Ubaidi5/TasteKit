@@ -1,8 +1,55 @@
-# Hisaab AI: build notes and engine feedback (rebuild on the fixed engine)
+# Hisaab AI: build notes and engine feedback
 
 Brief: "Hisaab AI, an AI bookkeeping app for Pakistani freelancers, reads bank SMS and invoices, files your tax summary, free trial then Rs 1,500 a month, bold and futuristic"
 
-Command: `node tastekit-mcp/dist/cli.js decide "<brief>"`, variant 0 (branch `feature/showcase-sites`, with the niche fixes). The first build (Swiss Editorial, law/accounting niche) was thrown away; `fonts/` (Basteleur) was deleted because the new spec doesn't use it.
+Command: `node tastekit-mcp/dist/cli.js decide "<brief>"`, variant 0, engine round two (main ceaa9d2). Full answer: `tastekit-spec.md`.
+Round two was a targeted refresh: direction (Dev Noir), fonts, palette, grid, rail, features stack, pricing, FAQ, footer, background and every motion recipe that stayed in the spec are unchanged from the build described further down.
+
+## Round two changes
+
+| What changed in the spec | What changed on the site |
+|---|---|
+| Hero `claim-stat-shelf` → `theatre-isometric-object` (split: headline left with a "New" chip; right, an isometric object in greys with two UI cards floating out of it and one brand-colour badge; logo row under a hairline) | Rebuilt the hero. Left: "New · Tax summary for the 2025–26 return" chip (links to the changelog), the h1, one sentence, "Start 14 days free" + a quiet "See how it reads an SMS" link, the price line. Right: a phone lying flat, drawn as an isometric SVG (stacked rounded layers make the extruded body; the screen is the ledger drawn in the face's own coordinates), in neutral greys on a faint square grid that fades out. Two HTML cards float out of it with dashed connectors: the Meezan Bank SMS and the ledger line it became. One badge in the brand green: "Tax summary 2025–26 · Ready to file". The stage is `role="img"` with a one-sentence label; the cards are `aria-hidden`. Cards and badge float up once on load (900ms, staggered); static under reduced motion. Phones: copy first, then the object at a fixed 330px. Logo row: the 21 banks and wallets as words (six shown, three on phones) plus an "All 21" disclosure that opens the full list in place; the menus' "Bank coverage" links open it too. The demo-account stat shelf, its count-up and chart-draw JS are gone. |
+| Hero image budget 0 → 1 ("one product render or studio shot on a plain background") | Drawn in SVG/HTML instead of a photo, which is the recipe's own "without the asset: flat illustration of the object" (and the brief's product is an app; there is no render to photograph). See deviation 1. |
+| Hero size owner: clamp(2.8rem, 5.5vw, 5rem), phones clamp(2.5rem, 11vw, 3.2rem) | Applied (was 6.5vw/6rem centred). |
+| Silk-folds scrim | The hero copy is on the left again, so the background recipe's own 90° scrim (62% on the copy side) replaced the centred radial scrim of round one. Round-one deviation 1 (centred scrim) and engine issue 8 are resolved. |
+| Proof `proof-customer-story-links` → `changelog-on-homepage` | New "Fig. 01 · Changelog" section: "Shipped this autumn", four dated releases (date, version pill, title, one line, a link to the section of the page that shows the feature) and "View all releases →" (to a `.example` URL). Labelled as sample release notes. The mega menu's changelog card and the rail's 01 now point here. |
+| Signature `scrubbed-statement` dropped (2 signature moments → 1) | Scrubbed statement section, its CSS and JS removed. Round-one engine issue 3 (two pinned moments) is gone with it. |
+| Testimonials `logo-tabs-panel` → `drifting-rows` | Twelve short quote chips (28px initials avatar, name and role, 15px quote, 340px wide) in two full-bleed rows drifting in opposite directions (40s and 55s loops, each row its chips twice with the copy `aria-hidden`), fading at both ends. Paused on hover and focus-within, plus a visible Pause/Play button (`aria-pressed`, WCAG 2.2.2). Head: "12 freelancers on their first tax season with Hisaab", the accent only on the count. Reduced motion: rows stand still and scroll sideways, no Pause button. Phones: one scroll-snap row of 84% chips at 17px with ← 1 / 12 → (44px buttons). The four tab panels and tab JS are gone. |
+| "This brief adds: a Book button" removed | Nothing to change: there never was one. Round-one deviation 4 and engine issue 6 resolved. |
+| Footer: "Social links only for accounts the client names" | Already none. |
+| Weights loaded, text-on-shade, size-owner lines; type-scale line removed | Checked: page loads Imbue 500, Supreme 400/500, Geist Mono 400/500. The badge (primary-300) carries --neutral-950 text, as the text-on-shade rule says for 50–500. |
+
+## Deviations (round two)
+1. **The hero's isometric object is drawn, not photographed.** The imagery plan counts 1 hero image ("product render or studio shot"); the recipe's own fallback is "flat illustration of the object", and the brief's product is a phone app. The phone is an SVG built from the page's neutral shades; its screen is the app's ledger.
+2. **Primary button stays white (the direction's "inverse of the background"), not "accent primary".** The colour system gives the accent one job (positive data: + amounts, ticks, "Ready to file"), and the recipe's own colour line wants the scene monochrome with one brand-colour object (the badge). A green button would be a second green object.
+3. **No "link to the full wall" in the testimonials head.** There is no wall page; all twelve quotes are already in the two rows (6 + 6), and phones get the count and buttons instead.
+4. **Chips don't link to original posts** (the phone plan's "chips link to the original posts"): the quotes are samples with no posts behind them. Chips are focusable (`tabindex="0"`) so keyboard users can stop the drift by focusing one, as the recipe asks.
+5. **Silk-folds scrim on phones stays at the top** (the background recipe moves it to the bottom), because on phones the copy is first and the object sits below it. Carried over from round one.
+6. **Carried over and still true:** Imbue uppercase at -0.01em for the h1 (only Imbue 500 is loaded and the type rules cap tracking on high-contrast serifs); pricing price doesn't animate and sits on `--surface`; FAQ is the recipe's static pairs; footer close is a statement, not a question; features don't stick under 768px; the rail scroll-spy is an addition.
+
+## Remaining engine issues (round two)
+1. **Hero image budget asks for "one product render or studio shot" for a phone app.** For SaaS, `theatre-isometric-object` should budget the object as drawn UI/illustration (or 0 photos), not a studio photo; it also says "mix-blend-mode: multiply on a light stage" while the direction is dark.
+2. **The hero's layers say "paper with a faint square grid", while the spec gives the hero the WebGL `silk-folds` background.** Two backgrounds for one section; the hero recipe could defer its layer 1 to the background pick.
+3. **"Accent primary" in the hero vs. "Accent with one job" in the colour system vs. the direction's white primary button.** Three rules about the same button.
+4. **`drifting-rows` "Needs: real quotes with names"** and the testimonials rules want a real count in the head; a pre-launch brief has neither, and the engine picks a volume-is-the-proof wall (10–24 quotes) anyway. A single sample quote would be more honest for a new app; here all twelve are labelled samples.
+5. **`changelog-on-homepage` has no full recipe** (only a one-line pattern in the layout catalog: no layers, type, phone plan or "don't use when"), unlike every other section pick.
+6. **The imagery intro still says "trimmed because the brand reads quiet"** for a "bold and futuristic" brief.
+7. **Copy rules vs. recipe example copy** (round-one issue 4) and the FAQ summary describing accordions while `pricing-objections` is static pairs (round-one issue 5) are unchanged.
+- Fixed by the engine since round one: the stat shelf with no real numbers, story links/logo tabs for a B2C product, two pinned moments, the stray Book button, the centred-hero/left-scrim mismatch; the audit's glass-overuse note no longer appears.
+
+## Checks (round two)
+- Audit (`--fonts "Imbue,Supreme,Geist Mono"`): no findings (0 errors, 0 warnings, 0 notes).
+- No horizontal scroll at 320, 375, 768, 1024 or 1440; no console or page errors.
+- Mega menu (Enter opens, Esc closes, focus returns), phone menu dialog (Esc closes, focus back to Menu), start-trial dialog, "All 21" disclosure (`aria-expanded`, 22 rows), Pause/Play (both rows `paused`), phone ← / → (1 / 12 → 3 / 12, prev disabled at 1) all checked with Playwright.
+- Reduced motion: no drift (rows scroll sideways), no Pause button, hero cards static, silk draws one still frame.
+- Tap targets at 375: the 36px "Start free" keeps its 44px `::before` hit area; the changelog links are 44px. Desktop footer links are 40px tall (unchanged from round one).
+
+---
+
+# Round one notes (kept for history)
+
+Superseded in round two: everything below about the `claim-stat-shelf` hero (demo-account shelf, centred scrim), the scrubbed statement, the bank list as the proof section (it now sits in the hero's logo row), and the `logo-tabs-panel` testimonials.
 
 ## What the engine picked
 - Niche SaaS · goal "Start a free trial" · motion expressive · direction **Dev Noir** (runner-up Bento Showcase).

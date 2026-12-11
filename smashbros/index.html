@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Smash Bros · Smash burger joint in Boat Basin, Karachi, home of the Double</title>
 <meta name="description" content="Smash Bros in Boat Basin, Clifton, Karachi. The Double: two 90 g halal beef patties smashed for 40 seconds, Rs 1,450. Order on WhatsApp or book a table, open until 2am.">
-<!-- TasteKit design DNA #125ybjc: Neo-Brutalist Pop (variant 0) × Restaurant · Shrikhand + Gabarito + DM Mono · story: layer-stack -->
+<!-- TasteKit design DNA: Neo-Brutalist Pop (variant 0, engine ceaa9d2, round two) × Restaurant · Shrikhand + Gabarito + DM Mono · #E64E3C + mustard #A58613 · story: layer-stack · contact: whatsapp-topics -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand:wght@400&family=Gabarito:wght@400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=640&h=640&fit=crop&crop=entropy&q=70&auto=format">
@@ -14,7 +14,7 @@
 :root {
   /* Brand colours: change these and every shade + token follows. */
   --primary: #E64E3C;
-  --secondary: #0197C4;
+  --secondary: #A58613;
   --neutral-tint: #A37640;
   /* Shades (fallback values; derived live below where supported) */
   --primary-50: #FFF4F2;
@@ -28,17 +28,17 @@
   --primary-800: #840B03;
   --primary-900: #600300;
   --primary-950: #3A0100;
-  --secondary-50: #EDF9FF;
-  --secondary-100: #DDF3FD;
-  --secondary-200: #BBE6F9;
-  --secondary-300: #8ED2F1;
-  --secondary-400: #56B8E1;
-  --secondary-500: #0197C4;
-  --secondary-600: #0280A7;
-  --secondary-700: #036483;
-  --secondary-800: #004C65;
-  --secondary-900: #013648;
-  --secondary-950: #011E2A;
+  --secondary-50: #FAF7EC;
+  --secondary-100: #F5EEDA;
+  --secondary-200: #EADEB7;
+  --secondary-300: #DBC689;
+  --secondary-400: #C4A853;
+  --secondary-500: #A58613;
+  --secondary-600: #8D7102;
+  --secondary-700: #6E5800;
+  --secondary-800: #544301;
+  --secondary-900: #3C2F00;
+  --secondary-950: #221A01;
   --neutral-50: #FFF9F2;
   --neutral-100: #FBF1E5;
   --neutral-200: #E7DACC;
@@ -74,17 +74,17 @@
     --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.156) h);
     --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.124) h);
     --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.088) h);
-    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.015) h);
-    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.03) h);
-    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.062) h);
-    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.108) h);
-    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.144) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.033) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.068) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.136) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.169) h);
+    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.151) h);
     --secondary-500: var(--secondary);
-    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.109) h);
-    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.091) h);
-    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.076) h);
-    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.06) h);
-    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.042) h);
+    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.114) h);
+    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.096) h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.079) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.063) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.044) h);
     --neutral-50: oklch(from var(--neutral-tint) 0.985 0.012 h);
     --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0195 h);
     --neutral-200: oklch(from var(--neutral-tint) 0.895 0.024 h);
@@ -219,6 +219,13 @@ button, input, select { font: inherit; color: inherit; }
   .brand { font-size: 25px; }
   .bar-end { gap: 10px; }
 }
+@media (max-width: 359px) {
+  .brand { font-size: 21px; }
+  .bar-in { gap: 8px; width: calc(100% - 24px); }
+  .bar-end { gap: 8px; }
+  .bar .btn.sm { padding: 0 12px; }
+  .menu-btn { padding: 0 10px; }
+}
 .qa { display: none; }
 @media (max-width: 1023px) {
   .qa { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 49; background: var(--neutral-50); border-top: var(--line); padding-bottom: env(safe-area-inset-bottom); }
@@ -329,8 +336,8 @@ html.is-locked { overflow: hidden; }
 .l-sauce::after { content: ""; position: absolute; left: 18%; top: 10px; width: 14px; height: 18px; background: var(--primary-200); border: var(--line); border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 120px 2px 0 -2.5px var(--primary-200); }
 .l-patty { width: 104%; height: 48px; background: var(--neutral-800); border: var(--line); border-radius: 26px / 50%; margin-bottom: -4px; z-index: 3; }
 .l-patty::before { content: ""; position: absolute; inset: 8px 12% auto; height: 6px; border-radius: 4px; background: var(--neutral-700); box-shadow: 0 12px 0 var(--neutral-700); opacity: .9; }
-.l-cheese { width: 100%; height: 14px; background: var(--primary-400); border: var(--line); margin-bottom: -10px; z-index: 4; clip-path: none; }
-.l-cheese::before, .l-cheese::after { content: ""; position: absolute; top: 8px; width: 22px; height: 26px; background: var(--primary-400); border: var(--line); border-top: 0; border-radius: 0 0 12px 12px; }
+.l-cheese { width: 100%; height: 14px; background: var(--secondary-300); border: var(--line); margin-bottom: -10px; z-index: 4; clip-path: none; }
+.l-cheese::before, .l-cheese::after { content: ""; position: absolute; top: 8px; width: 22px; height: 26px; background: var(--secondary-300); border: var(--line); border-top: 0; border-radius: 0 0 12px 12px; }
 .l-cheese::before { left: 8%; } .l-cheese::after { right: 22%; height: 18px; }
 .l-pickles { width: 86%; height: 20px; display: flex; justify-content: space-around; margin-bottom: -6px; z-index: 5; }
 .l-pickles i { width: 52px; height: 20px; border-radius: 50%; background: var(--neutral-400); border: var(--line); }
@@ -473,44 +480,44 @@ html.is-locked { overflow: hidden; }
 .latest footer { font-size: 14px; color: var(--neutral-300); margin-top: 10px; }
 @media (max-width: 767px) { .proof .wrap { grid-template-columns: 1fr; gap: 24px; } .bars li { grid-template-columns: 90px 1fr 40px; } }
 
-/* ---------- Contact: table-reservation ---------- */
+/* ---------- Contact: whatsapp-topics ---------- */
 .booking { background: var(--primary-600); color: var(--neutral-50); }
-.book-head { margin-bottom: 28px; max-width: 760px; }
+.wt { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 80px); align-items: start; }
+.wt-side { grid-column: 1; grid-row: 1; }
+.wt-cta { grid-column: 1; grid-row: 2; }
+.wt-phone { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 .book-head h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); }
-.book-head .sub { margin: 10px 0 0; color: var(--neutral-50); }
-.res { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); border: var(--line); border-radius: var(--radius-image); overflow: clip; box-shadow: var(--hard); background: var(--primary-900); }
-.res-photo { grid-area: 1 / 1 / 2 / 3; min-height: 100%; }
-.res-card { grid-area: 1 / 2; margin: 32px 32px 32px 0; background: var(--neutral-50); color: var(--ink); border: var(--line); border-radius: var(--radius-card); box-shadow: var(--hard); padding: 24px 24px 20px; position: relative; z-index: 1; }
-.res-card h3 { font: 400 30px/1.1 var(--font-display); letter-spacing: -.02em; margin-bottom: 14px; }
-.chips { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
-.chips legend { font: 700 13px/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; padding: 0; margin-bottom: 8px; }
-.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip-row label { position: relative; }
-.chip-row input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.chip-row span { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 12px; border: 2px solid var(--ink); border-radius: var(--radius-button); background: var(--neutral-50); font: 600 15px/1 var(--font-body); }
-.chip-row input:checked + span { background: var(--primary-500); box-shadow: 3px 3px 0 var(--ink); }
-.chip-row input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
-.chip-row input:disabled + span { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
-.pick { margin-top: 10px; }
-.pick label, .field label { display: block; font: 700 14px/1.3 var(--font-body); margin-bottom: 4px; }
-.field { margin-bottom: 12px; }
-.field .hint { font-weight: 400; color: var(--neutral-700); }
-.pick input, .field input { width: 100%; height: var(--input-h); border: 2px solid var(--ink); border-radius: var(--radius-input); background: var(--neutral-50); padding: 0 12px; font: 400 16px var(--font-body); }
-.field input[aria-invalid="true"] { border-color: var(--primary-700); box-shadow: 0 0 0 2px var(--primary-700); }
-.err { color: var(--primary-700); font-size: 14px; font-weight: 600; margin: 6px 0 0; }
-.hold { font-size: 14px; font-weight: 600; margin: 4px 0 12px; }
-.res-card .go { width: 100%; min-height: 52px; }
-.privacy { font-size: 13.5px; color: var(--neutral-700); margin: 10px 0 0; }
-.privacy .ulink { font-size: 13.5px; min-height: 44px; background: none; border: 0; padding: 0; cursor: pointer; }
-.res-done h3 { margin-bottom: 8px; }
-.res-done p[data-res-sum] { font-size: 17px; margin-bottom: 16px; }
-.big-party { font-size: 14px; margin: 16px 0 0; padding-top: 12px; border-top: 2px solid var(--ink); }
-.big-party a { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.book-head .sub { margin: 10px 0 28px; color: var(--neutral-50); }
+.wt-topics { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.wt-topics a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 2.5px solid var(--neutral-50); border-radius: var(--radius-button); color: var(--neutral-50); font: 600 16px/1.1 var(--font-body); text-decoration: none; transition: background-color .15s, color .15s, box-shadow .15s; }
+.wt-topics a:hover { background: color-mix(in oklch, var(--neutral-50) 14%, transparent); }
+.wt-topics a[aria-checked="true"] { background: var(--neutral-50); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.wt-go { min-height: 56px; font-size: 17px; }
+.wt-meta { margin: 18px 0 0; font-size: 16px; }
+.wt-meta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.wt-phone { justify-self: center; width: min(100%, 360px); background: var(--neutral-50); color: var(--ink); border: var(--line); border-radius: var(--radius-card); box-shadow: var(--hard); padding: 14px 14px 18px; rotate: 2deg; }
+.wt-phone-top { display: flex; align-items: center; gap: 10px; padding: 6px 6px 14px; border-bottom: 2px solid var(--ink); }
+.wt-av { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); background: var(--primary-500); display: grid; place-items: center; font: 400 15px/1 var(--font-display); color: var(--ink); flex: none; }
+.wt-phone-top b { display: block; font-weight: 700; font-size: 16px; }
+.wt-phone-top span { font: 400 12.5px var(--font-mono); color: var(--neutral-700); }
+.wt-chat { min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 4px 0; }
+.wt-day { align-self: center; font: 400 12px var(--font-mono); color: var(--neutral-700); margin: 0 0 14px; }
+.wt-bubble { align-self: flex-end; max-width: 88%; margin: 0; background: var(--secondary-100); border: 2px solid var(--ink); border-radius: var(--radius-card); padding: 12px 14px 8px; font-size: 16px; line-height: 1.4; transition: opacity .15s; }
+.wt-bubble.is-swap { opacity: 0; }
+.wt-bubble small { display: block; text-align: right; font: 400 11.5px var(--font-mono); color: var(--neutral-700); margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .wt-bubble { transition: none; } }
 @media (max-width: 860px) {
-  .res { grid-template-columns: 1fr; background: none; border: 0; box-shadow: none; overflow: visible; }
-  .res-photo { grid-area: auto; aspect-ratio: 16 / 9; min-height: 0; border: var(--line); border-radius: var(--radius-image); }
-  .res-card { grid-area: auto; margin: -20px 10px 0; padding: 20px 16px 16px; }
-  .chip-row span { min-height: 48px; min-width: 48px; }
+  .wt { grid-template-columns: 1fr; gap: 28px; }
+  .wt-cta, .wt-phone { grid-column: auto; grid-row: auto; }
+  .wt-side { display: contents; }
+  .wt-phone { order: 2; width: 100%; rotate: none; background: none; border: 0; box-shadow: none; padding: 0; }
+  .wt-phone-top, .wt-day { display: none; }
+  .wt-chat { min-height: 0; padding: 0; }
+  .wt-bubble { max-width: 100%; align-self: stretch; color: var(--ink); }
+  .wt-go { width: 100%; }
+  .wt-topics { margin-bottom: 0; }
+  .book-head .sub { margin-bottom: 22px; }
+  .wt-cta { order: 3; }
 }
 
 /* ---------- Footer: visit-map-hours ---------- */
@@ -592,7 +599,7 @@ html.is-locked { overflow: hidden; }
       <a class="status" href="#visit" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>Open today · 1pm to 2am</span></a>
       <a class="tel" href="tel:+922100000000">021 0000 0000</a>
       <a class="btn sm wa-sm" href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20I%27d%20like%20to%20order%3A%20" aria-label="Order on WhatsApp">Order</a>
-      <a class="btn sm book blr" href="#book"><span class="blr-in"><span>Book a table</span><span aria-hidden="true">Book a table</span></span></a>
+      <a class="btn sm book blr" href="#book" data-wt-pick="1"><span class="blr-in"><span>Reserve a table</span><span aria-hidden="true">Reserve a table</span></span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="fs-menu">Menu</button>
     </div>
   </div>
@@ -605,7 +612,7 @@ html.is-locked { overflow: hidden; }
       <li><a href="#menu">Menu</a></li>
       <li><a href="#double">The Double</a></li>
       <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#book">Book a table</a></li>
+      <li><a href="#book" data-wt-pick="1">Reserve a table</a></li>
       <li><a href="#visit">Visit</a></li>
     </ul>
   </nav>
@@ -616,7 +623,7 @@ html.is-locked { overflow: hidden; }
   </dl>
   <div class="fs-contact">
     <a href="tel:+922100000000">021 0000 0000</a>
-    <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+    <a href="https://wa.me/920000000000">WhatsApp us</a>
   </div>
 </div>
 
@@ -643,7 +650,7 @@ html.is-locked { overflow: hidden; }
       <div class="avatars" aria-hidden="true"><span>SA</span><span>MK</span><span>ZR</span></div>
       <!-- [REPLACE] rating and review count -->
       <span class="num tnum">4.7<small>/ 5</small></span>
-      <p>1,862 reviews on Google and Foodpanda</p>
+      <p>Sample rating · real reviews go here</p>
     </div>
     <div class="dark">
       <p>Two 90 g halal beef patties, smashed for 40 seconds, cheddar, pickles, Bros sauce.</p>
@@ -774,7 +781,7 @@ html.is-locked { overflow: hidden; }
     </div>
     <div class="menu-foot">
       <a class="btn" href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20I%27d%20like%20to%20order%3A%20">Order on WhatsApp · delivery Rs 150 in Clifton and DHA</a>
-      <a class="ulink" href="#book">Or book a table</a>
+      <a class="ulink" href="#book" data-wt-pick="1">Or reserve a table</a>
     </div>
   </div>
   <img class="hfi-img" alt="" aria-hidden="true">
@@ -785,11 +792,11 @@ html.is-locked { overflow: hidden; }
   <!-- [REPLACE] every figure in this section is a placeholder until real review data is connected -->
   <div class="wrap">
     <div>
-      <span class="plabel">(Reviews)</span>
+      <span class="plabel">(Reviews · sample)</span>
       <h2 id="proof-title" class="vh">Reviews</h2>
       <p class="score tnum">4.7</p>
-      <p class="verdict">Brilliant, say 1,862 people</p>
-      <p class="count">Google and Foodpanda reviews from March 2019 to December 2026, all of them, not a selection.</p>
+      <p class="verdict">Sample figures, shown for layout</p>
+      <p class="count">Every number in this section is a placeholder until Smash Bros connects its real Google and Foodpanda reviews.</p>
       <div class="sources"><span>Google 4.7</span><span>Foodpanda 4.8</span><span>Tripadvisor 4.5</span></div>
     </div>
     <div>
@@ -805,60 +812,34 @@ html.is-locked { overflow: hidden; }
   </div>
 </section>
 
-<!-- ===== Contact: table-reservation ===== -->
+<!-- ===== Contact: whatsapp-topics ===== -->
 <section class="booking section on-dark after-story" id="book" aria-labelledby="book-title" data-bar="var(--primary-600)" data-barfg="var(--neutral-50)">
-  <div class="wrap">
-    <div class="book-head">
-      <span class="plabel">(Reserve)</span>
-      <h2 id="book-title">Book a table</h2>
-      <p class="sub">Lunch from 1pm, dinner seatings from 7pm, and the last table goes at 12:30am on Friday to Sunday. Tables for 1 to 8, inside or on the terrace, and a person confirms every request on WhatsApp, usually within 15 minutes.<!-- [REPLACE] reply time --></p>
-    </div>
-    <div class="res">
-      <figure class="ph res-photo" data-replace="contact: our dining room and counter at Boat Basin, wide"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1800&h=1100&fit=crop&crop=entropy&q=70&auto=format" alt="A diner-style dining room with red booths, wooden tables and a long counter" width="1800" height="1100" loading="lazy" decoding="async"></figure>
-      <div class="res-card">
-        <form data-res novalidate aria-labelledby="res-title">
-          <h3 id="res-title">A table at Boat Basin</h3>
-          <fieldset class="chips">
-            <legend>Guests</legend>
-            <div class="chip-row">
-              <label><input type="radio" name="guests" value="1"><span>1</span></label>
-              <label><input type="radio" name="guests" value="2" checked><span>2</span></label>
-              <label><input type="radio" name="guests" value="3"><span>3</span></label>
-              <label><input type="radio" name="guests" value="4"><span>4</span></label>
-              <label><input type="radio" name="guests" value="5"><span>5</span></label>
-              <label><input type="radio" name="guests" value="6"><span>6</span></label>
-              <label><input type="radio" name="guests" value="7"><span>7</span></label>
-              <label><input type="radio" name="guests" value="8"><span>8</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="chips">
-            <legend>Day</legend>
-            <div class="chip-row">
-              <label><input type="radio" name="day" value="0" checked><span data-day-label="0">Today</span></label>
-              <label><input type="radio" name="day" value="1"><span data-day-label="1">Tomorrow</span></label>
-              <label><input type="radio" name="day" value="pick"><span>Pick a date</span></label>
-            </div>
-            <div class="pick" data-pick hidden><label for="r-date">Date</label><input id="r-date" name="date" type="date"></div>
-          </fieldset>
-          <fieldset class="chips">
-            <legend>Time</legend>
-            <div class="chip-row" data-times></div>
-          </fieldset>
-          <div class="field"><label for="r-name">Name</label><input id="r-name" name="name" type="text" autocomplete="name" required></div>
-          <div class="field"><label for="r-tel">Mobile <span class="hint">(for the WhatsApp confirmation)</span></label><input id="r-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" required></div>
-          <input type="text" name="company" tabindex="-1" autocomplete="off" class="vh" aria-hidden="true">
-          <p class="hold">We hold the table for 15 minutes. No deposit, no booking fee.</p>
-          <button class="btn go" type="submit">Request this table</button>
-          <p class="privacy">We only use your number to confirm this booking. No marketing messages.</p>
-        </form>
-        <div class="res-done" data-res-done hidden tabindex="-1">
-          <h3>Nearly done</h3>
-          <p data-res-sum></p>
-          <a class="btn go" data-res-send href="#" rel="noopener">Send the request on WhatsApp</a>
-          <p class="privacy">We don't have a live booking system yet, so a person checks the floor and confirms on WhatsApp. <button class="ulink" type="button" data-res-edit>Change the details</button></p>
-        </div>
-        <p class="big-party">Table for 9 or more, or the whole terrace: call <a href="tel:+922100000000" class="mono">021 0000 0000</a></p>
+  <div class="wrap wt">
+    <div class="wt-side">
+      <div class="book-head">
+        <span class="plabel">(WhatsApp)</span>
+        <h2 id="book-title">Ask us on WhatsApp</h2>
+        <p class="sub">Pick one and WhatsApp opens with the message already typed. A person at the counter replies, 1pm to 1am, usually within 15 minutes.<!-- [REPLACE] reply time --></p>
+        <ul class="wt-topics" aria-label="Topics" data-wt>
+          <li><a href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20I%27d%20like%20to%20order%20for%20delivery.%20My%20area%3A%20" data-msg="Salaam Smash Bros, I'd like to order for delivery. My area: ">Order for delivery</a></li>
+          <li><a href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20I%27d%20like%20to%20reserve%20a%20table%20for%20__%20people%20on%20__%20at%20__." data-msg="Salaam Smash Bros, I'd like to reserve a table for __ people on __ at __.">Reserve a table</a></li>
+          <li><a href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20we%27re%20a%20group%20of%20more%20than%208.%20Can%20we%20book%20the%20terrace%20on%20__%3F" data-msg="Salaam Smash Bros, we're a group of more than 8. Can we book the terrace on __?">Group of 9 or more</a></li>
+          <li><a href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20I%20need%2020%20or%20more%20burgers%20for%20an%20office%20or%20a%20party%20on%20__." data-msg="Salaam Smash Bros, I need 20 or more burgers for an office or a party on __.">Office or party order</a></li>
+          <li><a href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20a%20question%20about%20allergies%3A%20" data-msg="Salaam Smash Bros, a question about allergies: ">Allergies</a></li>
+          <li><a href="https://wa.me/920000000000" data-msg="">Something else</a></li>
+        </ul>
       </div>
+    </div>
+    <div class="wt-phone">
+      <div class="wt-phone-top"><span class="wt-av" aria-hidden="true">SB</span><div><b>Smash Bros</b><span>replies 1pm to 1am</span></div></div>
+      <div class="wt-chat">
+        <p class="wt-day" aria-hidden="true">Today</p>
+        <p class="wt-bubble" aria-live="polite"><span class="vh">Your message will read: </span><span data-wt-text>Salaam Smash Bros, I'd like to order for delivery. My area: …</span><small aria-hidden="true">now ✓✓</small></p>
+      </div>
+    </div>
+    <div class="wt-cta">
+      <a class="btn wt-go" data-wt-go href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20I%27d%20like%20to%20order%20for%20delivery.%20My%20area%3A%20" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg>Chat on WhatsApp</a>
+      <p class="wt-meta">WhatsApp <a class="mono" href="https://wa.me/920000000000">0300 0000000</a> · call <a class="mono" href="tel:+922100000000">021 0000 0000</a><!-- [REPLACE] numbers --></p>
     </div>
   </div>
 </section>
@@ -873,7 +854,7 @@ html.is-locked { overflow: hidden; }
       <p class="status vf-status" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>Open today · 1pm to 2am</span></p>
       <div class="vf-act">
         <a class="btn" href="https://maps.google.com/?q=Boat+Basin+Clifton+Karachi" rel="noopener">Get directions</a>
-        <a class="btn paper" href="#book">Book a table</a>
+        <a class="btn paper" href="#book" data-wt-pick="1">Reserve a table</a>
       </div>
       <p class="vf-tel"><a href="tel:+922100000000" class="mono">021 0000 0000</a><br><a href="mailto:hello@smashbros.pk">hello@smashbros.pk</a></p>
     </div>
@@ -908,11 +889,11 @@ html.is-locked { overflow: hidden; }
   <div class="wrap vf-links">
     <nav aria-label="Footer">
       <h3>On this page</h3>
-      <ul><li><a href="#menu">Menu</a></li><li><a href="#double">The Double</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#book">Book a table</a></li></ul>
+      <ul><li><a href="#menu">Menu</a></li><li><a href="#double">The Double</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#book">WhatsApp us</a></li></ul>
     </nav>
     <div>
-      <h3>Follow</h3>
-      <ul><li><a href="https://www.instagram.com/" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/" rel="noopener">TikTok</a></li><li><a href="https://www.foodpanda.pk/" rel="noopener">Foodpanda</a></li></ul>
+      <h3>Order</h3>
+      <ul><li><a href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20I%27d%20like%20to%20order%20for%20delivery.%20My%20area%3A%20">On WhatsApp</a></li><li><a href="#book" data-wt-pick="1">Reserve a table</a></li></ul>
     </div>
     <p class="vf-pay">Walk-ins welcome until the kitchen closes, 30 minutes before close. Cash, card and Raast QR. Delivery Rs 150 in Clifton and DHA on <a href="https://wa.me/920000000000">WhatsApp</a>.</p>
   </div>
@@ -926,22 +907,22 @@ html.is-locked { overflow: hidden; }
 <nav class="qa" aria-label="Quick actions">
   <a href="tel:+922100000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
   <a href="https://maps.google.com/?q=Boat+Basin+Clifton+Karachi" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Directions</a>
-  <a class="is-main" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a table</a>
+  <a class="is-main" href="#book" data-wt-pick="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reserve a table</a>
 </nav>
 
-<!-- menu thumbnails: drawn, in the palette (no photos in the menu list, per the imagery plan) -->
+<!-- menu thumbnails: drawn, in the palette (the recipe's rule: all photos or all drawn; 8 budgeted photos can't cover 12 rows) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <g id="bun-top"><path d="M10 26c0-10 8-16 18-16s18 6 18 16Z" fill="var(--neutral-300)" stroke="var(--neutral-950)" stroke-width="2.5"/><g fill="var(--neutral-50)"><ellipse cx="22" cy="17" rx="2" ry="1.2"/><ellipse cx="30" cy="15" rx="2" ry="1.2"/><ellipse cx="36" cy="19" rx="2" ry="1.2"/></g></g>
     <g id="bun-bot"><path d="M11 40h34c0 5-4 7-8 7H19c-4 0-8-2-8-7Z" fill="var(--neutral-300)" stroke="var(--neutral-950)" stroke-width="2.5"/></g>
-    <g id="ic-single"><use href="#bun-top"/><rect x="9" y="27" width="38" height="8" rx="4" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M11 35h34l-3 4H14Z" fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="2"/><use href="#bun-bot"/></g>
-    <g id="ic-double"><g transform="translate(0 -4)"><use href="#bun-top"/></g><rect x="9" y="23" width="38" height="7" rx="3.5" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M11 30h34l-3 3H14Z" fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="2"/><rect x="9" y="33" width="38" height="7" rx="3.5" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><use href="#bun-bot"/></g>
+    <g id="ic-single"><use href="#bun-top"/><rect x="9" y="27" width="38" height="8" rx="4" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M11 35h34l-3 4H14Z" fill="var(--secondary-300)" stroke="var(--neutral-950)" stroke-width="2"/><use href="#bun-bot"/></g>
+    <g id="ic-double"><g transform="translate(0 -4)"><use href="#bun-top"/></g><rect x="9" y="23" width="38" height="7" rx="3.5" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M11 30h34l-3 3H14Z" fill="var(--secondary-300)" stroke="var(--neutral-950)" stroke-width="2"/><rect x="9" y="33" width="38" height="7" rx="3.5" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><use href="#bun-bot"/></g>
     <g id="ic-triple"><g transform="translate(0 -7)"><use href="#bun-top"/></g><rect x="9" y="19" width="38" height="6" rx="3" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><rect x="9" y="26" width="38" height="6" rx="3" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><rect x="9" y="33" width="38" height="6" rx="3" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><use href="#bun-bot"/></g>
-    <g id="ic-egg"><g transform="translate(0 -4)"><use href="#bun-top"/></g><ellipse cx="28" cy="26" rx="18" ry="4" fill="var(--neutral-50)" stroke="var(--neutral-950)" stroke-width="2.5"/><circle cx="28" cy="26" r="3.5" fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="1.5"/><rect x="9" y="31" width="38" height="8" rx="4" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><use href="#bun-bot"/></g>
-    <g id="ic-chicken"><use href="#bun-top"/><path d="M8 29c6-3 12 2 20-1s14-1 20 1l-2 7H10Z" fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="2.5"/><use href="#bun-bot"/></g>
-    <g id="ic-veg"><use href="#bun-top"/><rect x="10" y="27" width="36" height="9" rx="4.5" fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M12 36h32" stroke="var(--neutral-500)" stroke-width="4"/><use href="#bun-bot"/></g>
-    <g id="ic-fries"><g fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="2"><rect x="18" y="8" width="5" height="22" rx="1"/><rect x="25" y="5" width="5" height="25" rx="1"/><rect x="32" y="9" width="5" height="21" rx="1"/></g><path d="M14 24h28l-4 24H18Z" fill="var(--primary-600)" stroke="var(--neutral-950)" stroke-width="2.5"/></g>
-    <g id="ic-rings"><circle cx="22" cy="30" r="11" fill="none" stroke="var(--neutral-950)" stroke-width="9"/><circle cx="22" cy="30" r="11" fill="none" stroke="var(--primary-300)" stroke-width="5"/><circle cx="35" cy="24" r="10" fill="none" stroke="var(--neutral-950)" stroke-width="9"/><circle cx="35" cy="24" r="10" fill="none" stroke="var(--primary-300)" stroke-width="5"/></g>
+    <g id="ic-egg"><g transform="translate(0 -4)"><use href="#bun-top"/></g><ellipse cx="28" cy="26" rx="18" ry="4" fill="var(--neutral-50)" stroke="var(--neutral-950)" stroke-width="2.5"/><circle cx="28" cy="26" r="3.5" fill="var(--secondary-300)" stroke="var(--neutral-950)" stroke-width="1.5"/><rect x="9" y="31" width="38" height="8" rx="4" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><use href="#bun-bot"/></g>
+    <g id="ic-chicken"><use href="#bun-top"/><path d="M8 29c6-3 12 2 20-1s14-1 20 1l-2 7H10Z" fill="var(--secondary-300)" stroke="var(--neutral-950)" stroke-width="2.5"/><use href="#bun-bot"/></g>
+    <g id="ic-veg"><use href="#bun-top"/><rect x="10" y="27" width="36" height="9" rx="4.5" fill="var(--secondary-300)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M12 36h32" stroke="var(--neutral-500)" stroke-width="4"/><use href="#bun-bot"/></g>
+    <g id="ic-fries"><g fill="var(--secondary-300)" stroke="var(--neutral-950)" stroke-width="2"><rect x="18" y="8" width="5" height="22" rx="1"/><rect x="25" y="5" width="5" height="25" rx="1"/><rect x="32" y="9" width="5" height="21" rx="1"/></g><path d="M14 24h28l-4 24H18Z" fill="var(--primary-600)" stroke="var(--neutral-950)" stroke-width="2.5"/></g>
+    <g id="ic-rings"><circle cx="22" cy="30" r="11" fill="none" stroke="var(--neutral-950)" stroke-width="9"/><circle cx="22" cy="30" r="11" fill="none" stroke="var(--secondary-300)" stroke-width="5"/><circle cx="35" cy="24" r="10" fill="none" stroke="var(--neutral-950)" stroke-width="9"/><circle cx="35" cy="24" r="10" fill="none" stroke="var(--secondary-300)" stroke-width="5"/></g>
     <g id="ic-shake"><path d="M18 18h20l-3 30H21Z" fill="var(--primary-200)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M16 18c0-6 6-9 12-9s12 3 12 9Z" fill="var(--neutral-50)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M31 10l5-7" stroke="var(--neutral-950)" stroke-width="2.5"/><circle cx="28" cy="8" r="3" fill="var(--primary-600)" stroke="var(--neutral-950)" stroke-width="2"/></g>
     <g id="ic-glass"><path d="M17 12h22l-3 36H20Z" fill="var(--neutral-100)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M22 20h12M21 27h14" stroke="var(--neutral-500)" stroke-width="3"/><circle cx="36" cy="12" r="5" fill="var(--neutral-400)" stroke="var(--neutral-950)" stroke-width="2"/></g>
   </defs>
@@ -1065,55 +1046,30 @@ if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: 
   });
 }
 
-/* ---------- Booking: table-reservation (WhatsApp request; no live availability yet) ---------- */
+/* ---------- Contact: whatsapp-topics (chips are real links; with JS they also act as a radio group for the preview) ---------- */
 (() => {
-  const f = document.querySelector('[data-res]'); if (!f) return;
-  const done = document.querySelector('[data-res-done]');
-  const kNow = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' }));
-  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  // Real seatings [REPLACE with the restaurant's own]: minutes after midnight; late ones run past midnight.
-  const seats = [13 * 60 + 30, 15 * 60, 19 * 60, 20 * 60, 21 * 60, 22 * 60 + 30, 24 * 60];
-  const label = (m) => { if (m === 24 * 60) return 'Midnight'; const h = Math.floor(m / 60) % 24, mm = m % 60; return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${h >= 12 ? 'pm' : 'am'}`; };
-  const box = f.querySelector('[data-times]');
-  box.innerHTML = seats.map((m, i) => `<label><input type="radio" name="time" value="${m}" ${i === 3 ? 'checked' : ''}><span>${label(m)}</span></label>`).join('');
-  const now = kNow();
-  const dayName = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-  const tmr = new Date(now); tmr.setDate(now.getDate() + 1);
-  f.querySelector('[data-day-label="1"]').textContent = `Tomorrow`;
-  const date = f.querySelector('#r-date'); date.min = iso(now); date.value = iso(tmr);
-  const pick = f.querySelector('[data-pick]');
-  const chosenDate = () => { const v = f.day.value; if (v === 'pick') return new Date(date.value + 'T12:00'); const d = new Date(now); d.setDate(now.getDate() + +v); return d; };
-  const refreshTimes = () => {
-    pick.hidden = f.day.value !== 'pick';
-    const today = f.day.value === '0', mins = now.getHours() * 60 + now.getMinutes();
-    let firstFree = null;
-    box.querySelectorAll('input').forEach((r) => { const past = today && +r.value < mins + 30; r.disabled = past; r.nextElementSibling.title = past ? 'Already passed' : ''; if (!past && firstFree === null) firstFree = r; });
-    const cur = box.querySelector('input:checked');
-    if ((!cur || cur.disabled) && firstFree) firstFree.checked = true;
+  const list = document.querySelector('[data-wt]'); if (!list) return;
+  const chips = [...list.querySelectorAll('a')], text = document.querySelector('[data-wt-text]'), bubble = text.parentElement, go = document.querySelector('[data-wt-go]');
+  list.setAttribute('role', 'radiogroup'); list.querySelectorAll('li').forEach((li) => li.setAttribute('role', 'none'));
+  let cur = 0;
+  const pick = (i, focus) => {
+    cur = i;
+    chips.forEach((c, k) => { c.setAttribute('role', 'radio'); c.setAttribute('aria-checked', k === i); c.tabIndex = k === i ? 0 : -1; });
+    const msg = chips[i].dataset.msg, show = () => { text.textContent = msg ? msg.replace(/: $/, ': …') : 'A blank chat: write whatever you need.'; bubble.classList.remove('is-swap'); };
+    go.href = chips[i].href;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) show(); else { bubble.classList.add('is-swap'); setTimeout(show, 150); }
+    if (focus) chips[i].focus();
   };
-  f.addEventListener('change', (e) => { if (e.target.name === 'day') refreshTimes(); });
-  refreshTimes();
-  const setErr = (inp, msg) => { const id = inp.id + '-err'; document.getElementById(id)?.remove(); inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby');
-    if (!msg) return false; const p = document.createElement('p'); p.className = 'err'; p.id = id; p.textContent = msg; inp.after(p); inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', id); return true; };
-  f.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (f.company.value) return;
-    const name = f.querySelector('#r-name'), tel = f.querySelector('#r-tel');
-    const digits = tel.value.replace(/[\s-]/g, '').replace(/^\+?92/, '0');
-    const bad = [];
-    if (setErr(name, name.value.trim() ? '' : 'Add the name the table is under.')) bad.push(name);
-    if (setErr(tel, /^03\d{9}$/.test(digits) ? '' : 'Add the 11-digit mobile number, for example 0300 1234567.')) bad.push(tel);
-    if (f.day.value === 'pick' && (!date.value || date.value < date.min)) { setErr(date, 'Pick today or a later date.'); bad.push(date); } else setErr(date, '');
-    const t = box.querySelector('input:checked');
-    if (!t) { bad.push(box.querySelector('input:not(:disabled)') || f.querySelector('[name=day]')); }
-    if (bad.length) { bad[0].focus(); return; }
-    const g = f.guests.value, d = dayName(chosenDate()), tm = label(+t.value);
-    const text = `Salaam Smash Bros, I'd like a table for ${g} on ${d} at ${tm}. Name: ${name.value.trim()}. Mobile: ${digits}.`;
-    done.querySelector('[data-res-sum]').textContent = `A table for ${g}, ${d} at ${tm}, under ${name.value.trim()}. Send it on WhatsApp and we confirm within 15 minutes; we hold the table for 15 minutes after that time.`;
-    done.querySelector('[data-res-send]').href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
-    f.hidden = true; done.hidden = false; done.focus();
+  chips.forEach((c, i) => {
+    c.addEventListener('click', (e) => { e.preventDefault(); pick(i); });
+    c.addEventListener('keydown', (e) => {
+      const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (k) { e.preventDefault(); pick((i + k + chips.length) % chips.length, true); }
+      if (e.key === ' ') { e.preventDefault(); pick(i); }
+    });
   });
-  done.querySelector('[data-res-edit]').addEventListener('click', () => { done.hidden = true; f.hidden = false; f.querySelector('#r-name').focus(); });
+  document.querySelectorAll('[data-wt-pick]').forEach((a) => a.addEventListener('click', () => pick(+a.dataset.wtPick)));
+  pick(0);
 })();
 
 /* ---------- Footer: today's row, the pin drops once ---------- */

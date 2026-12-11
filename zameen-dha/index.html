@@ -160,6 +160,8 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; }
 }
 
 /* ---------- Base ---------- */
+b, strong { font-weight: 600; }
+body { font-synthesis: none; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--bar-rail) + 16px); -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -377,7 +379,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
 
 /* ---------- Features: sticky copy, scrolling photos ---------- */
 .feat-grid { display: grid; grid-template-columns: 5fr 1fr 6fr; align-items: start; }
-.feat-sticky { grid-column: 1; position: sticky; top: 20vh; background: color-mix(in oklch, var(--primary-950) 5%, var(--surface)); border-radius: var(--radius-card); padding: 40px; min-height: 340px; display: flex; flex-direction: column; }
+.feat-sticky { grid-column: 1 / 3; margin-right: -8%; z-index: 2; box-shadow: var(--shadow-soft); position: sticky; top: 20vh; background: color-mix(in oklch, var(--primary-950) 5%, var(--surface)); border-radius: var(--radius-card); padding: 40px; min-height: 340px; display: flex; flex-direction: column; }
 .feat-sticky .chip { align-self: flex-start; }
 .feat-sticky .fs-h { font-family: var(--font-body); font-weight: 600; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.12; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 18px; }
 .feat-sticky .fs-p { font-size: 17px; line-height: 1.5; color: var(--neutral-700); max-width: 28em; }
@@ -389,7 +391,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
 .feat-list { grid-column: 3; list-style: none; margin: 0; padding: 0; display: grid; gap: 120px; }
 .feat .ph { aspect-ratio: 4 / 5; border-radius: var(--radius-image); max-height: 80vh; }
 .feat figure { position: relative; margin: 0; }
-.ui-chip { position: absolute; left: 24px; bottom: 24px; z-index: 2; display: flex; align-items: center; gap: 10px; background: var(--neutral-50); color: var(--primary-950); border-radius: 16px; padding: 12px 16px; font-size: 13.5px; font-weight: 500; box-shadow: var(--shadow-soft); max-width: calc(100% - 48px); }
+.ui-chip { position: absolute; right: 24px; bottom: 24px; z-index: 2; display: flex; align-items: center; gap: 10px; background: var(--neutral-50); color: var(--primary-950); border-radius: 16px; padding: 12px 16px; font-size: 13.5px; font-weight: 500; box-shadow: var(--shadow-soft); max-width: calc(100% - 48px); }
 .ui-chip svg { width: 18px; height: 18px; flex: none; }
 .ui-chip span { color: var(--neutral-600); font-weight: 400; }
 .motion-ok .ui-chip.float { animation: float 6s ease-in-out infinite; }
@@ -414,6 +416,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
 .proc-total strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 34px; color: var(--text); line-height: 1.1; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
 .step .ph { aspect-ratio: 3 / 4; border-radius: var(--radius-image); }
+@media (min-width: 1024px) { .step:nth-child(even) { margin-top: 12%; } .proc-head { margin-bottom: 32px; } }
 .step .ph::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(70% 45% at 0% 0%, color-mix(in oklch, var(--primary-950) 55%, transparent), transparent 70%); }
 .step .num { position: absolute; left: 18px; top: 14px; z-index: 2; font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--neutral-50); text-shadow: 0 1px 12px color-mix(in oklch, var(--primary-950) 50%, transparent); }
 .step .when { display: inline-block; font-size: 13px; font-weight: 500; color: var(--neutral-700); margin: 18px 0 4px; }
@@ -481,10 +484,11 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
     @keyframes px-y { from { transform: translateY(-16.6%); } to { transform: translateY(0); } }
   }
 }
-.stamp { position: absolute; right: -28px; bottom: -36px; width: 112px; aspect-ratio: 1; color: var(--primary-700); z-index: 2; }
+.stamp { position: absolute; left: -28px; top: -36px; width: 112px; aspect-ratio: 1; color: var(--primary-700); z-index: 2; }
 .stamp text { font: 600 8.5px var(--font-body); letter-spacing: .12em; text-transform: uppercase; fill: currentColor; }
 .stamp circle { fill: var(--primary-100); stroke: currentColor; stroke-width: 1; }
-.story-text { grid-column: 9 / span 4; }
+.story-text { grid-column: 7 / span 6; grid-row: 1; z-index: 2; margin-top: 22%; background: var(--surface); border-radius: var(--radius-card); padding: clamp(28px, 3vw, 48px); box-shadow: var(--shadow-soft); }
+.story-photo { grid-row: 1; }
 .story-text h2 { margin-bottom: 20px; }
 .story-text p { font-size: 17px; line-height: 1.55; color: var(--neutral-700); }
 .scribble { position: relative; display: inline-block; }
@@ -503,78 +507,68 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
 .guide .avg { font-size: 13px; color: var(--neutral-700); line-height: 1.35; }
 .guide .avg b { display: block; font-weight: 600; color: var(--text); font-size: 14px; }
 @media (max-width: 1023px) {
-  .story-photo, .story-text { grid-column: 1 / -1; }
-  .stamp { right: 12px; bottom: -40px; width: 96px; }
-  .story-text { margin-top: 40px; }
+  .story-photo, .story-text { grid-column: 1 / -1; grid-row: auto; }
+  .stamp { left: auto; right: 12px; top: -40px; width: 96px; }
+  .story-text { margin: -56px 16px 0; }
   .guides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
   .guides::-webkit-scrollbar { display: none; }
   .guide { flex: 0 0 42%; scroll-snap-align: start; }
 }
 
-/* ---------- Team: directory with filters (specialist-directory) ---------- */
-.dir-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; margin-bottom: 40px; }
-.dir-head h2 { max-width: 14em; }
-.dir-head .count { margin: 0; font-size: 15px; color: var(--muted); }
-.dir { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 24px; align-items: start; }
-.dir-tools { grid-column: 1 / span 3; position: sticky; top: calc(var(--bar-rail) + 24px); display: grid; gap: 24px; }
-.chips-sticky { display: grid; gap: 24px; }
-.dir-search { position: relative; }
-.dir-search label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
-.dir-search input { width: 100%; height: var(--input-h); border-radius: var(--radius-input); border: 1px solid var(--border); background: var(--surface); padding: 0 14px 0 40px; font-size: 16px; font-weight: 400; }
-.dir-search svg { position: absolute; left: 14px; bottom: 15px; width: 18px; height: 18px; color: var(--neutral-600); pointer-events: none; }
-.chip-group { border: 0; margin: 0; padding: 0; }
-.chip-group legend { font-size: 13px; font-weight: 500; padding: 0; margin-bottom: 8px; }
-.chip-group .opts { display: flex; flex-wrap: wrap; gap: 6px; }
-.fchip { min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid color-mix(in oklch, var(--text) 20%, transparent); background: transparent; font-size: 14.5px; font-weight: 400; cursor: pointer; white-space: nowrap; transition: background-color .2s var(--ease-ui), color .2s var(--ease-ui), border-color .2s var(--ease-ui); }
-.fchip:hover { border-color: color-mix(in oklch, var(--text) 45%, transparent); }
-.fchip[aria-pressed="true"] { background: var(--text); color: var(--neutral-50); border-color: var(--text); }
-.dir-list { grid-column: 4 / -1; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); transition: opacity .15s var(--ease-ui); }
-.dir-list.fading { opacity: .35; }
-.person { display: grid; grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1fr) 210px; gap: 4px 20px; align-items: center; padding: 14px 8px 14px 0; border-bottom: 1px solid var(--border); }
-.person[hidden] { display: none; }
-.person .ini { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 20px; background: color-mix(in oklch, var(--accent) 9%, var(--surface)); color: var(--primary-900); }
-.person .nm { font-size: 18px; font-weight: 600; line-height: 1.25; display: block; }
-.person .sp { font-size: 14px; color: var(--neutral-700); display: block; }
-.person .ar { font-size: 14px; color: var(--neutral-700); }
-.person .ar small { display: block; font-size: 12.5px; color: var(--muted); }
-.person .act-wrap { justify-self: end; }
-.person .act { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid color-mix(in oklch, var(--text) 22%, transparent); font-size: 14.5px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color .3s var(--ease-ui); }
-.person .act:hover { background: color-mix(in oklch, var(--accent) 8%, transparent); }
-.person .act svg { width: 18px; height: 18px; }
-.dir-foot { grid-column: 4 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 14px; color: var(--muted); }
-.dir-foot p { margin: 0; }
-.dir-more { display: none; }
-.dir-empty { display: none; padding: 24px 0; color: var(--neutral-700); }
-.dir-empty.show { display: block; }
-@media (max-width: 1023px) {
-  .dir-tools, .dir-list, .dir-foot { grid-column: 1 / -1; }
-  .dir-tools { position: static; }
-}
+/* ---------- Team: portrait grid, bios in a sheet (portrait-grid-sheet), initials until real portraits ---------- */
+.tm-head { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 16px 24px; align-items: end; margin-bottom: 48px; }
+.tm-head > div { grid-column: 1 / span 6; }
+.tm-head h2 { font-size: clamp(2.2rem, 3.8vw, 3.4rem); max-width: 13em; }
+.tm-head .who { grid-column: 8 / span 5; margin: 0; font-size: 15.5px; color: var(--neutral-700); }
+.tm-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 48px 24px; }
+.tm-p { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: inherit; border-radius: var(--radius-image); }
+.tm-face { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: var(--radius-input); background: color-mix(in oklch, var(--primary-950) 8%, var(--surface)); color: var(--primary-800); overflow: hidden; margin-bottom: 14px; }
+.tm-face::before { content: ""; position: absolute; inset: 12px; border: 1px solid color-mix(in oklch, var(--primary-800) 18%, transparent); border-radius: var(--radius-input); }
+.tm-face b { font: 400 clamp(56px, 6vw, 88px)/1 var(--font-display); letter-spacing: .02em; }
+.tm-face small { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--neutral-600); }
+.tm-p .nm { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; }
+.tm-p .rl { display: block; font-size: 15px; color: var(--neutral-700); margin-top: 2px; }
+.tm-p:hover .tm-face { background: color-mix(in oklch, var(--primary-950) 14%, var(--surface)); }
+.tm-p .tm-face { transition: background-color .3s var(--ease-ui); }
+.motion-ok .tm-grid li { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-ui), transform .6s var(--ease-ui); transition-delay: calc(var(--i) * 60ms); }
+.motion-ok .tm-grid.is-in li { opacity: 1; transform: none; }
+.tm-foot { margin: 40px 0 0; font-size: 14px; color: var(--muted); max-width: 60em; }
+.tm-more { display: none; }
+/* the bio sheet: from the right on desktop, from the bottom on phones */
+dialog.bio { margin: 0 0 0 auto; height: 100svh; max-height: none; width: min(440px, 100%); max-width: 100%; border: 0; padding: 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow-overlay); overscroll-behavior: contain; }
+dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, transparent); }
+.motion-ok dialog.bio[open] { animation: bio-in .28s var(--ease-ui); }
+@keyframes bio-in { from { transform: translateX(40px); opacity: .4; } }
+.bio-in { padding: 20px 24px calc(28px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+.bio-top { display: flex; justify-content: flex-end; }
+.bio-body { display: grid; gap: 14px; justify-items: start; }
+.bio-body .btn, .bio-body p, .bio-body dl { justify-self: stretch; }
+.bio .tm-face { width: 132px; margin: 0; }
+.bio .tm-face b { font-size: 48px; }
+.bio .tm-face::before { inset: 8px; }
+.bio h2 { font-size: 30px; line-height: 1.1; }
+.bio .rl { margin: -6px 0 0; color: var(--neutral-700); }
+.bio p { margin: 0; font-size: 16px; line-height: 1.55; }
+.bio dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 4px 0; font-size: 15px; }
+.bio dt { color: var(--muted); }
+.bio dd { margin: 0; }
+.bio .btn { width: 100%; }
+.bio .note { font-size: 13px; color: var(--muted); }
+@media (max-width: 1023px) and (min-width: 768px) { .tm-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } .tm-head > div, .tm-head .who { grid-column: 1 / -1; } }
 @media (max-width: 767px) {
-  .dir { gap: 16px; }
-  .dir-search input { height: 52px; }
-  .dir-search svg { bottom: 17px; }
-  .dir-tools { gap: 12px; }
-  .chips-sticky { position: sticky; top: var(--bar-rail); z-index: 4; background: var(--page-bg); margin-inline: calc(-1 * var(--gutter)); padding: 8px var(--gutter); display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .chips-sticky::-webkit-scrollbar { display: none; }
-  .chip-group { display: contents; }
-  .chip-group legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .chip-group .opts { display: contents; }
-  .chip-group + .chip-group .fchip:first-child { display: none; } /* one "All" is enough in the single row */
-  .person { grid-template-columns: 44px minmax(0, 1fr) auto; min-height: 72px; padding: 12px 0; column-gap: 12px; }
-  .person .ini { width: 44px; height: 44px; font-size: 16px; }
-  .person .nm { font-size: 16px; }
-  .person .ar { grid-column: 2; grid-row: 2; font-size: 13px; }
-  .person .ar small { display: inline; }
-  .person .ar small::before { content: " · "; }
-  .person .act-wrap { grid-column: 3; grid-row: 1 / span 2; }
-  .person .act { padding: 0 12px; border: 0; text-decoration: underline; text-underline-offset: .25em; }
-  .person .act .lbl-long { display: none; }
-  .dir-list.collapsed .person.extra { display: none; }
-  .dir-more { display: inline-flex; width: 100%; min-height: 48px; }
-  .dir-more[hidden] { display: none; }
+  .tm-head { margin-bottom: 28px; }
+  .tm-head > div, .tm-head .who { grid-column: 1 / -1; }
+  .tm-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px 14px; }
+  .tm-p .nm { font-size: 16px; }
+  .tm-p .rl { font-size: 14px; }
+  .tm-face b { font-size: 56px; }
+  .tm-face small { bottom: 16px; font-size: 10.5px; }
+  dialog.bio { margin: auto 0 0; height: auto; max-height: 90svh; width: 100%; border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  .motion-ok dialog.bio[open] { animation-name: bio-up; }
+  @keyframes bio-up { from { transform: translateY(40px); opacity: .4; } }
+  .bio-in { position: relative; }
+  .bio-top { position: sticky; top: 0; }
 }
-@media (min-width: 768px) { .person .act .lbl-short { display: none; } }
 
 /* ---------- Pricing: tiers you can see (object-tiers), the one inverted band ---------- */
 .band-green { background: var(--primary-800); color: var(--neutral-50); }
@@ -735,6 +729,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
   .f-group summary::after { content: "+"; font-size: 22px; font-weight: 300; }
   .f-group[open] summary::after { content: "−"; }
   .f-group h3 { margin: 0; font-size: 20px; }
+  .f-keep h3 { min-height: 52px; display: flex; align-items: center; }
   .f-group ul { padding-bottom: 12px; }
   .f-group a { min-height: 44px; }
   .scene-low { display: block; margin: 0 calc(-1 * var(--gutter)); height: 220px; position: relative; }
@@ -786,7 +781,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
     <nav class="bar-utils" aria-label="Contact">
       <a class="tel" href="tel:+923005550188">0300 555 0188</a>
       <button class="icon-btn" type="button" data-open-sheet aria-haspopup="dialog" aria-controls="sheet" aria-label="Search homes and plots"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
-      <a class="btn btn-primary" href="https://wa.me/923005550188?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20viewing%20in%20DHA%20Lahore." target="_blank" rel="noopener">Book<span class="bk-long"> a viewing</span></a>
+      <a class="btn btn-primary" href="https://wa.me/923005550188?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20viewing%20in%20DHA%20Lahore." target="_blank" rel="noopener"><span>Book<span class="bk-long"> a viewing</span></span></a>
     </nav>
   </div>
   <nav class="rail" aria-label="Categories">
@@ -1163,7 +1158,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
         <span class="chip"><span class="no">05</span> Area guides · since 2006</span>
         <h2 id="areas-h">Twenty years of DHA, one phase at a time.</h2>
         <p>Mushtaq Ahmed opened a one-room office in Phase 3 in 2006 with a landline, a Suzuki and a map of every block pinned to the wall, and the family has walked those streets with buyers ever since.</p>
-        <p>We know which lanes flood in August, which blocks are still waiting on possession, and <span class="scribble">which corner plots are worth the premium<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8c40-6 90-7 130-3 22 2 44 1 66-3"/></svg></span>.</p>
+        <p>We know which lanes flood in August, which blocks are still waiting on possession, and <span class="scribble">which corner plots are worth the premium.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8c40-6 90-7 130-3 22 2 44 1 66-3"/></svg></span></p>
       </div>
     </div>
     <div class="guides-h">
@@ -1182,67 +1177,36 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
   </div>
 </section>
 
-<!-- ============ TEAM: specialist-directory ============ -->
+<!-- ============ TEAM: portrait-grid-sheet (initials until real portraits exist) ============ -->
 <section class="section" id="agents" aria-labelledby="agents-h" data-shift="sand">
   <div class="wrap">
-    <div class="dir-head">
+    <div class="tm-head">
       <div>
         <span class="chip"><span class="no">06</span> Agents</span>
-        <h2 id="agents-h">Find the agent who knows your phase</h2>
+        <h2 id="agents-h">Eight agents, one family, one office in Phase 6</h2>
       </div>
-      <p class="count" aria-live="polite"><span data-dir-count>12</span> of 12 people · one office in Phase 6</p>
+      <p class="who">Mushtaq sahib, his son and daughter, and five agents who have been with the family for years. Tap a name for what they handle and how to reach them.</p>
     </div>
-    <!-- [REPLACE] names, roles, areas and card numbers: the agency's real staff list. No portraits until real ones exist: initials only. -->
-    <div class="dir">
-      <div class="dir-tools">
-        <div class="dir-search">
-          <label for="dir-q">Search by name or area</label>
-          <svg aria-hidden="true"><use href="#i-search"/></svg>
-          <input id="dir-q" type="search" placeholder="Bilal, Phase 8, rentals…" autocomplete="off">
-        </div>
-        <div class="chips-sticky">
-          <fieldset class="chip-group" data-key="role">
-            <legend>What you need</legend>
-            <div class="opts">
-              <button class="fchip" type="button" data-v="" aria-pressed="true">Everyone</button>
-              <button class="fchip" type="button" data-v="sales" aria-pressed="false">Buying and selling</button>
-              <button class="fchip" type="button" data-v="rent" aria-pressed="false">Rentals</button>
-              <button class="fchip" type="button" data-v="plots" aria-pressed="false">Plots</button>
-              <button class="fchip" type="button" data-v="files" aria-pressed="false">Files and transfers</button>
-            </div>
-          </fieldset>
-          <fieldset class="chip-group" data-key="area">
-            <legend>Where</legend>
-            <div class="opts">
-              <button class="fchip" type="button" data-v="" aria-pressed="true">Any area</button>
-              <button class="fchip" type="button" data-v="p45" aria-pressed="false">Phase 4 and 5</button>
-              <button class="fchip" type="button" data-v="p67" aria-pressed="false">Phase 6 and 7</button>
-              <button class="fchip" type="button" data-v="p89" aria-pressed="false">Phase 8 and 9 Prism</button>
-              <button class="fchip" type="button" data-v="bahria" aria-pressed="false">Bahria Town</button>
-            </div>
-          </fieldset>
-        </div>
-      </div>
-      <ul class="dir-list collapsed" id="dir-list">
-        <li class="person" data-role="plots files" data-area="p67 p89"><span class="ini" aria-hidden="true">MA</span><div><span class="nm">Mushtaq Ahmed</span><span class="sp">Founder · plots and old files · since 2006</span></div><span class="ar">Phase 7, Phase 9 Prism<small>Agent card 0000</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Mushtaq%20sahib%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Mushtaq sahib</span><span class="lbl-short">Ask</span></a></span></li>
-        <li class="person" data-role="sales" data-area="p67 p89"><span class="ini" aria-hidden="true">BM</span><div><span class="nm">Bilal Mushtaq</span><span class="sp">Houses to buy and sell · since 2011</span></div><span class="ar">Phase 6, Phase 8<small>Agent card 0000</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Bilal%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Bilal</span><span class="lbl-short">Ask</span></a></span></li>
-        <li class="person" data-role="rent" data-area="p45 p67 p89"><span class="ini" aria-hidden="true">SM</span><div><span class="nm">Sana Mushtaq</span><span class="sp">Rentals and owners abroad · since 2016</span></div><span class="ar">All phases<small>Agent card 0000</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Sana%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Sana</span><span class="lbl-short">Ask</span></a></span></li>
-        <li class="person" data-role="sales" data-area="p45"><span class="ini" aria-hidden="true">IA</span><div><span class="nm">Imran Akhtar</span><span class="sp">Houses to buy and sell · field agent</span></div><span class="ar">Phase 4, Phase 5<small>Agent card 0000</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Imran%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Imran</span><span class="lbl-short">Ask</span></a></span></li>
-        <li class="person" data-role="sales plots" data-area="p89"><span class="ini" aria-hidden="true">WH</span><div><span class="nm">Waqas Hussain</span><span class="sp">Houses and plots · field agent</span></div><span class="ar">Phase 8, Phase 9 Prism<small>Agent card 0000</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Waqas%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Waqas</span><span class="lbl-short">Ask</span></a></span></li>
-        <li class="person" data-role="files" data-area="p45 p67 p89"><span class="ini" aria-hidden="true">KM</span><div><span class="nm">Kashif Mehmood</span><span class="sp">File checks, NDC and transfer slots</span></div><span class="ar">DHA transfer office<small>Back office</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Kashif%20about%20a%20file%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Kashif</span><span class="lbl-short">Ask</span></a></span></li>
-        <li class="person extra" data-role="plots" data-area="p67"><span class="ini" aria-hidden="true">HR</span><div><span class="nm">Hamza Rauf</span><span class="sp">Plots for building your own</span></div><span class="ar">Phase 7<small>Agent card 0000</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Hamza%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Hamza</span><span class="lbl-short">Ask</span></a></span></li>
-        <li class="person extra" data-role="rent" data-area="p45 p67"><span class="ini" aria-hidden="true">AK</span><div><span class="nm">Ayesha Kamal</span><span class="sp">Houses and portions to rent</span></div><span class="ar">Phase 5, Phase 6<small>Agent card 0000</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Ayesha%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Ayesha</span><span class="lbl-short">Ask</span></a></span></li>
-        <li class="person extra" data-role="sales" data-area="p89"><span class="ini" aria-hidden="true">UT</span><div><span class="nm">Usman Tariq</span><span class="sp">New builds to buy</span></div><span class="ar">Phase 8, Air Avenue<small>Agent card 0000</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Usman%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Usman</span><span class="lbl-short">Ask</span></a></span></li>
-        <li class="person extra" data-role="rent" data-area="p45 p67 p89"><span class="ini" aria-hidden="true">FN</span><div><span class="nm">Farah Naveed</span><span class="sp">Rent statements for owners abroad</span></div><span class="ar">All phases<small>Back office</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Farah%20about%20my%20rent%20statement%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Farah</span><span class="lbl-short">Ask</span></a></span></li>
-        <li class="person extra" data-role="sales rent" data-area="bahria"><span class="ini" aria-hidden="true">ZA</span><div><span class="nm">Zeeshan Ali</span><span class="sp">Houses to buy and rent</span></div><span class="ar">Bahria Town Lahore<small>Agent card 0000</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Zeeshan%20about%20Bahria%20Town%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Zeeshan</span><span class="lbl-short">Ask</span></a></span></li>
-        <li class="person extra" data-role="plots" data-area="bahria"><span class="ini" aria-hidden="true">RA</span><div><span class="nm">Rabia Asif</span><span class="sp">Plot files and installments</span></div><span class="ar">Bahria Town Lahore<small>Agent card 0000</small></span><span class="act-wrap"><a class="act" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Rabia%20about%20a%20Bahria%20plot%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="lbl-long">Ask for Rabia</span><span class="lbl-short">Ask</span></a></span></li>
-      </ul>
-      <p class="dir-empty" id="dir-empty" role="status">Nobody matches that. Message the office and we'll pass it to the right person.</p>
-      <div class="dir-foot">
-        <button class="btn btn-ghost dir-more" type="button" id="dir-more" aria-controls="dir-list" aria-expanded="false">Show all 12</button>
-        <p>One number for everyone: 0300 555 0188. Say who you'd like and we'll pass it on. Names and card numbers are samples for this demo.</p>
-      </div>
-    </div>
+    <!-- [REPLACE] names, roles, bios and card numbers: the agency's real staff. No faces until real portraits exist, all shot the same way: initials only. -->
+    <ul class="tm-grid" data-tm>
+      <li style="--i:0"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b0"><span class="tm-face" aria-hidden="true"><b>MA</b><small>Portrait to come</small></span><span class="nm">Mushtaq Ahmed</span><span class="rl">Founder · plots and old files</span></button>
+        <template id="b0"><span class="tm-face" aria-hidden="true"><b>MA</b></span><h2 id="bio-h">Mushtaq Ahmed</h2><p class="rl">Founder · plots and old files</p><p>Opened the office in Phase 3 in 2006 with a landline and a map of every block. Still the one to ask about an old allotment file, a corner plot or a block that is waiting on possession.</p><dl><dt>Works in</dt><dd>Phase 7, Phase 9 Prism</dd><dt>With us</dt><dd>Since 2006</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Mushtaq%20sahib%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Mushtaq sahib on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
+      <li style="--i:1"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b1"><span class="tm-face" aria-hidden="true"><b>BM</b><small>Portrait to come</small></span><span class="nm">Bilal Mushtaq</span><span class="rl">Houses to buy and sell</span></button>
+        <template id="b1"><span class="tm-face" aria-hidden="true"><b>BM</b></span><h2 id="bio-h">Bilal Mushtaq</h2><p class="rl">Houses to buy and sell</p><p>Mushtaq sahib's son. Prices a house against what actually sold on the same street, then walks buyers through three of them in one afternoon.</p><dl><dt>Works in</dt><dd>Phase 6, Phase 8</dd><dt>With us</dt><dd>Since 2011</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Bilal%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Bilal on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
+      <li style="--i:2"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b2"><span class="tm-face" aria-hidden="true"><b>SM</b><small>Portrait to come</small></span><span class="nm">Sana Mushtaq</span><span class="rl">Rentals and owners abroad</span></button>
+        <template id="b2"><span class="tm-face" aria-hidden="true"><b>SM</b></span><h2 id="bio-h">Sana Mushtaq</h2><p class="rl">Rentals and owners abroad</p><p>Finds tenants for families who live in Dubai, Toronto or Manchester, collects the rent and sends a monthly statement with photos after every visit.</p><dl><dt>Works in</dt><dd>All phases</dd><dt>With us</dt><dd>Since 2016</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Sana%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Sana on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
+      <li style="--i:3"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b3"><span class="tm-face" aria-hidden="true"><b>IA</b><small>Portrait to come</small></span><span class="nm">Imran Akhtar</span><span class="rl">Houses in Phase 4 and 5</span></button>
+        <template id="b3"><span class="tm-face" aria-hidden="true"><b>IA</b></span><h2 id="bio-h">Imran Akhtar</h2><p class="rl">Houses in Phase 4 and 5</p><p>Knows the older, settled blocks: which houses need a new roof, which lawns flood, which lanes are quiet after Maghrib.</p><dl><dt>Works in</dt><dd>Phase 4, Phase 5</dd><dt>With us</dt><dd>Since 2013</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Imran%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Imran on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
+      <li style="--i:4"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b4"><span class="tm-face" aria-hidden="true"><b>WH</b><small>Portrait to come</small></span><span class="nm">Waqas Hussain</span><span class="rl">Houses and plots, Phase 8 and 9</span></button>
+        <template id="b4"><span class="tm-face" aria-hidden="true"><b>WH</b></span><h2 id="bio-h">Waqas Hussain</h2><p class="rl">Houses and plots, Phase 8 and 9</p><p>Covers the newer phases by the airport and Ring Road, where most plots change hands and new builds go up.</p><dl><dt>Works in</dt><dd>Phase 8, Phase 9 Prism</dd><dt>With us</dt><dd>Since 2017</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Waqas%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Waqas on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
+      <li style="--i:5"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b5"><span class="tm-face" aria-hidden="true"><b>KM</b><small>Portrait to come</small></span><span class="nm">Kashif Mehmood</span><span class="rl">Files, NDC and transfers</span></button>
+        <template id="b5"><span class="tm-face" aria-hidden="true"><b>KM</b></span><h2 id="bio-h">Kashif Mehmood</h2><p class="rl">Files, NDC and transfers</p><p>Checks every file before money moves, books the transfer slot at the DHA office and goes with you on the day.</p><dl><dt>Works in</dt><dd>DHA transfer office</dd><dt>With us</dt><dd>Since 2012</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Kashif%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Kashif on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
+      <li style="--i:6"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b6"><span class="tm-face" aria-hidden="true"><b>AK</b><small>Portrait to come</small></span><span class="nm">Ayesha Kamal</span><span class="rl">Houses and portions to rent</span></button>
+        <template id="b6"><span class="tm-face" aria-hidden="true"><b>AK</b></span><h2 id="bio-h">Ayesha Kamal</h2><p class="rl">Houses and portions to rent</p><p>Handles tenants: viewings, the agreement, police verification and the handover list with meter readings.</p><dl><dt>Works in</dt><dd>Phase 5, Phase 6</dd><dt>With us</dt><dd>Since 2019</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Ayesha%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Ayesha on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
+      <li style="--i:7"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b7"><span class="tm-face" aria-hidden="true"><b>ZA</b><small>Portrait to come</small></span><span class="nm">Zeeshan Ali</span><span class="rl">Bahria Town Lahore</span></button>
+        <template id="b7"><span class="tm-face" aria-hidden="true"><b>ZA</b></span><h2 id="bio-h">Zeeshan Ali</h2><p class="rl">Bahria Town Lahore</p><p>The office's one agent across the river in Bahria Town, for houses to buy or rent and plot files on installments.</p><dl><dt>Works in</dt><dd>Bahria Town Lahore</dd><dt>With us</dt><dd>Since 2018</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Zeeshan%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Zeeshan on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
+    </ul>
+    <p class="tm-foot">Names, bios and agent card numbers are samples for this demo. Portraits replace the initials once the family has them taken, all in one light.</p>
   </div>
 </section>
 
@@ -1400,22 +1364,17 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
     <div class="f-cols">
       <div class="f-brand">
         <a class="logo" href="#main">Bahria &amp; DHA <span class="tone">Homes</span></a>
-        <p>A family-run estate agency in DHA Lahore since 2006. Houses and plots to buy and rent.</p>
-        <div class="f-contact">
-          <a href="https://wa.me/923005550188" target="_blank" rel="noopener">WhatsApp 0300 555 0188</a>
-          <a href="tel:+923005550188">Call 0300 555 0188</a>
-          <a href="https://maps.google.com/?q=DHA+Phase+6+Lahore" target="_blank" rel="noopener">Office in Phase 6, DHA Lahore</a>
-        </div>
+        <p>For families buying, selling or renting a house or plot in DHA Lahore, from one family-run office since 2006.</p>
       </div>
       <nav class="f-cols-nav" aria-label="Footer" style="display:contents">
+        <details class="f-group" open><summary><h3>About</h3></summary><ul>
+          <li><a href="#areas">Our story</a></li><li><a href="#agents">Our agents</a></li><li><a href="#figures">Our figures</a></li><li><a href="#areas">Area guides</a></li></ul></details>
         <details class="f-group" open><summary><h3>Buy</h3></summary><ul>
           <li><a href="#listings" data-cat="type:house">Houses for sale</a></li><li><a href="#listings" data-cat="type:plot">Plots for sale</a></li><li><a href="#viewing">How buying works</a></li><li><a href="#fees">Fees for buyers</a></li></ul></details>
         <details class="f-group" open><summary><h3>Rent</h3></summary><ul>
           <li><a href="#listings" data-cat="purpose:rent">Houses for rent</a></li><li><a href="#contact">Rent out your house</a></li><li><a href="#why">Owners abroad</a></li></ul></details>
-        <details class="f-group" open><summary><h3>Areas</h3></summary><ul>
-          <li><a href="#listings" data-cat="phase:5">Phase 5</a></li><li><a href="#listings" data-cat="phase:6">Phase 6</a></li><li><a href="#listings" data-cat="phase:8">Phase 8</a></li><li><a href="#areas">All area guides</a></li></ul></details>
-        <details class="f-group" open><summary><h3>Office</h3></summary><ul>
-          <li><a href="#agents">Our agents</a></li><li><a href="#figures">Our figures</a></li><li><a href="#contact">Contact</a></li></ul></details>
+        <div class="f-group f-keep"><h3>Contact</h3><ul>
+          <li><a href="https://wa.me/923005550188" target="_blank" rel="noopener">WhatsApp 0300 555 0188</a></li><li><a href="tel:+923005550188">Call 0300 555 0188</a></li><li><a href="https://maps.google.com/?q=DHA+Phase+6+Lahore" target="_blank" rel="noopener">Office in Phase 6, DHA Lahore</a></li><li><a href="https://wa.me/923005550188?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20viewing%20in%20DHA%20Lahore." target="_blank" rel="noopener">Book a viewing</a></li></ul></div>
       </nav>
     </div>
     <figure class="scene-low" aria-hidden="true">
@@ -1437,6 +1396,13 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
   <a class="btn btn-primary grow" href="https://wa.me/923005550188?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20viewing%20in%20DHA%20Lahore." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Book a viewing</a>
   <button class="btn wa" type="button" data-open-sheet aria-haspopup="dialog" aria-controls="sheet" aria-label="Search homes and plots"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
 </div>
+
+<dialog class="bio" id="bio" aria-labelledby="bio-h">
+  <div class="bio-in">
+    <div class="bio-top"><button class="round" type="button" data-bio-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+    <div class="bio-body" data-bio-body></div>
+  </div>
+</dialog>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
   <form class="sheet-in" id="sheet-form" method="dialog">
@@ -1551,30 +1517,17 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
     row.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd); upd();
   });
 
-  /* ---------- Agent directory: search + chips (aria-pressed), live count, 'Show all' on phones ---------- */
-  const dirList = $('#dir-list'); const people = $$('.person', dirList); const dirQ = $('#dir-q'); const more = $('#dir-more');
-  const dirState = { role: '', area: '', q: '' };
-  const dirApply = () => {
-    let n = 0;
-    people.forEach((p) => {
-      const ok = (!dirState.role || p.dataset.role.split(' ').includes(dirState.role)) && (!dirState.area || p.dataset.area.split(' ').includes(dirState.area))
-        && (!dirState.q || dirState.q.split(/\s+/).every((w) => p.textContent.toLowerCase().includes(w)));
-      p.hidden = !ok; if (ok) n++;
-    });
-    const filtered = dirState.role || dirState.area || dirState.q;
-    dirList.classList.toggle('collapsed', !filtered && more.getAttribute('aria-expanded') !== 'true');
-    more.hidden = !!filtered || more.getAttribute('aria-expanded') === 'true';
-    $('[data-dir-count]').textContent = n;
-    $('#dir-empty').classList.toggle('show', n === 0);
-  };
-  const dirRun = () => { if (reduce) return dirApply(); dirList.classList.add('fading'); setTimeout(() => { dirApply(); dirList.classList.remove('fading'); }, 150); };
-  $$('.chip-group').forEach((g) => $$('.fchip', g).forEach((b) => b.addEventListener('click', () => {
-    const key = g.dataset.key; const v = dirState[key] === b.dataset.v ? '' : b.dataset.v; dirState[key] = v;
-    $$('.fchip', g).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === v)));
-    dirRun();
-  })));
-  dirQ.addEventListener('input', () => { dirState.q = dirQ.value.trim().toLowerCase(); dirRun(); });
-  more.addEventListener('click', () => { more.setAttribute('aria-expanded', 'true'); dirApply(); const first = people.find((p) => p.classList.contains('extra')); first && first.querySelector('a').focus(); });
+  /* ---------- Team: a person opens their bio in a sheet (portrait-grid-sheet) ---------- */
+  const bio = $('#bio'); const bioBody = $('[data-bio-body]'); let bioFrom = null;
+  $$('.tm-p').forEach((b) => b.addEventListener('click', () => {
+    bioFrom = b; bioBody.replaceChildren(document.getElementById(b.dataset.bio).content.cloneNode(true));
+    bio.showModal(); document.documentElement.style.overflow = 'hidden'; bio.querySelector('[data-bio-close]').focus();
+  }));
+  bio.addEventListener('close', () => { document.documentElement.style.overflow = ''; bioFrom && bioFrom.focus({ preventScroll: true }); });
+  bio.querySelector('[data-bio-close]').addEventListener('click', () => bio.close());
+  bio.addEventListener('click', (e) => { if (e.target === bio) bio.close(); });
+  const tmGrid = $('[data-tm]');
+  if (tmGrid) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tmGrid.classList.add('is-in'); o.disconnect(); } }, { threshold: .15 }).observe(tmGrid);
 
   /* ---------- Word rise (word-rise-css recipe) ---------- */
   if (document.documentElement.classList.contains('motion-ok')) {

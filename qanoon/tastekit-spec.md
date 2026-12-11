@@ -2,7 +2,7 @@
 
 **Brief:** Qanoon & Co, a law firm in Islamabad for family, property and corporate law, four partners, free first consultation, book a call
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Qanoon & Co, a law firm in Islamabad for family, property and corporate law, four partners, free first consultation, book a call"` (variant 0, engine built from main b54f3ec)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Qanoon & Co, a law firm in Islamabad for family, property and corporate law, four partners, free first consultation, book a call"` (variant 0, engine round two, main ceaa9d2)
 
 ---
 
@@ -56,6 +56,7 @@ Build ONLY from this spec. When something isn't covered, decide in the spirit of
 - Load:
   `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;1,400&family=Geist+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">`
   `<link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500&display=swap" rel="stylesheet"> <!-- Sentient (Fontshare) -->`
+- **Weights loaded:** Host Grotesk 400 · Sentient 400/500 · Geist Mono 400/500. Any other weight named below means the nearest of these (no faux bold).
 
 ### Type system — Full-sentence statement
 Measured from real templates: Agencieos, Koombi, Homvix, Statute, Techio. Its exact CSS is in the Tokens block below — use it as-is.
@@ -66,12 +67,13 @@ Measured from real templates: Agencieos, Koombi, Homvix, Statute, Techio. Its ex
 - Never break the sentence into a slogan.
 - Max-width ~18-22ch per line so it sets as 3-4 lines.
 - Pair with a large (20-24px) intro paragraph rather than a tiny subline.
+- **Size owners:** hero h1 → the Hero block's size (clamp(2.8rem, 6vw, 5.5rem)); every other heading → this system.
 
 ### Section labels — Numbered sections
 01 — / (01) / 001 in body font 14-20px, tabular nums, muted; the section name follows in normal case. (Instead of letter-spaced tiny-caps eyebrows.)
 
-### Emphasis — Small image between words
-A rounded image/video chip at cap height placed between words or before the first word of a big statement.
+### Emphasis — Second line / clause in muted ink
+Whole second line or second sentence in --muted (or --accent), same font, same weight. Never a single word inside a line.
 The ONLY emphasis device in section headlines (the hero follows its recipe, always line-level). Never italicise, recolour or swap the font of a single word inside a sentence.
 
 Optional extra signature (once at most): **Oversized index numerals**.
@@ -79,7 +81,6 @@ Typography rules:
 - Never ship a page whose ONLY families are from the overused list. At least the display face must have overuse 'low' (or 'medium' with a configured variable axis).
 - Use at most 2 families plus 1 optional mono/label accent. A single superfamily (e.g. IBM Plex, Red Hat, Mona/Hubot, Bespoke, EB Garamond) counts as one.
 - Contrast must be on at least two axes between display and body: classification (serif vs sans), width (condensed/extended vs normal), weight (≥300 units apart) or case. Two similar geometric sans faces together is a failure.
-- Type-scale ratio follows personality: calm/editorial/luxury 1.25–1.333; product/SaaS UI 1.2; bold/poster/agency 1.5–1.618 or a 'jump' scale where H1 is ≥4× body. Do not use equal-step scales where H1 is barely bigger than H2.
 - Display sizes use fluid clamp() and come from the spec's Type system (measured from real templates): either one giant moment (12–18vw wordmark) with modest headings everywhere else, or a strict small modular scale. Never every heading at big-slogan size.
 - Tracking scales inversely with size: body 0; 32–64px −0.01 to −0.02em; 64px+ −0.02 to −0.04em (grotesks), −0.01em max for high-contrast serifs (hairlines crowd).
 - Direction's type attitude (applied to THESE fonts): Headlines in the display font at weight 400, never bold. Emphasis is a whole line in muted ink — never one italic word inside a headline.
@@ -226,6 +227,7 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphas
 ```
 
 ### Shades
+- **Text on a filled shade** (bands, chips, buttons; body text needs 4.5:1): primary 50–500 → --text (≥5.6:1); 600 → large type only (best 4.4:1); 700–950 → white (≥7.2:1). Secondary 50–500 → --text (≥5.4:1); 600–950 → white (≥4.7:1).
 - Two brand colours, each with 11 shades: --primary = #256056 (sits on primary-700); --secondary = #724C1E (sits on secondary-700). Greys come from `--neutral-*`.
 - Use shades by step: `--primary-500`, `--primary-100` for a tinted panel, `--neutral-200` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.
 - To re-theme, change only `--primary` / `--secondary`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.
@@ -256,7 +258,7 @@ Accent share of the page: **0-1%** (measured on Poster, Gazette, Relinked, Nexon
 ## Nav — Logo left, links right, one button (`ruled-classic`, One bar, done right)
 Why: made for this kind of business; matches the feel (clear, calm, trustworthy). The classic bar with the slop taken out: the wordmark left, four or five links and one solid button right, a hairline under it, the current page underlined, and the button still there on phones next to the word Menu.
 - **Bar (sticky):** 72–80px tall, content width (the page's container, not edge to edge on wide screens); wordmark in the first columns, links grouped at the right with the button last; sticky, gaining the hairline and a solid background after 8px of scroll.
-- **This brief adds:** the phone number as a tel: link and a Book button.
+- **This brief adds:** a 'Book a call' button (a tel: link joins it once the client gives a number).
 - **Phone (drawer):** closed: Wordmark left; the primary button (36–40px tall, short label like 'Book') and a 'Menu' button right. Open: close button where Menu was → links as 56px rows with the current one marked → a secondary link (sign in, call) → the primary button full width at the bottom. Squeezing five links and the button into 375px; the button disappears into the menu and the bar is just a logo and a hamburger.
 - **Every header:** skip link first; <header><nav aria-label="Main">, aria-current="page" marked by more than colour; menu = <button aria-expanded aria-controls> that turns into Close in place; overlays trap focus, close on Esc, return focus, lock scroll; dropdowns open on click/Enter, never hover-only; 44px targets; the main action stays in the phone bar; scroll-padding-top = bar height.
 Full recipe: `get_nav_catalog({ id: "ruled-classic" })`. Others: `slim-autohide`, `scrollspy-index`.
@@ -298,10 +300,10 @@ One continuous line runs left to right through the headline, passing through 4 s
 
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
-Other heroes that fit (switch with `hero: "<id>"`): **Serif in the sky** (`atmosphere-sky-serif`, Atmospheric centred serif) · **Claim with a ruled number row** (`claim-big-numbers-rule`, Claim with a proof shelf). Browse all 29 in the Hero Lab or with `get_hero_catalog`.
+Other heroes that fit (switch with `hero: "<id>"`): **Serif in the sky** (`atmosphere-sky-serif`, Atmospheric centred serif) · **Object with a three-zone spread** (`object-three-zone`, Object in an editorial grid). Browse all 29 in the Hero Lab or with `get_hero_catalog`.
 
 ## Page composition (landing page, Law firms, consultancies, accountants & finance advisors)
-- Grid: **12-col, text cols 3-10** — 12 cols, 24px gutters, 6vw margins; copy in cols 3-8, images bleed to col 12 or col 1.
+- Grid: **Swiss Editorial's own grid** — 12-column grid with visible structure: section labels sit in columns 1-3, content starts at column 4. The page's one grid rule: every section snaps to it (prose still capped at about 65ch).
 - Rhythm: **Numbered chapters** — Every section opens with a numbered marker (01, ( 05 ), [02.01]) and the nav lists the same chapters; each chapter repeats one module so readers learn it.
 
 1. **nav — Logo left, links right, one button (One bar, done right)** (`ruled-classic`)
@@ -321,6 +323,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Serif in the sky** (`atmos
    Built from the **How it works** block below.
 6. **team — Partner profiles in ruled rows (Credentials first)** (`partner-profiles`)
    Built from the **Team** block below.
+   **Must include for this niche:** named lawyers/advisors with credentials and photos
 7. **case-study — Case study triptych** (`problem-solution-result`)
    Each customer story broken into labelled Problem / Solution / Result with one metric and a named quote; 'Read story' link.
 8. **testimonials — Newspaper columns (Set like print)** (`newspaper-columns`)
@@ -335,7 +338,6 @@ Other heroes that fit (switch with `hero: "<id>"`): **Serif in the sky** (`atmos
    ```
 10. **gallery — Archive table by year, client and service (The index)** (`archive-table`)
    Built from the **Work** block below.
-   **Must include for this niche:** named lawyers/advisors with credentials and photos
 11. **faq — Numbered questions like an index (One list that opens)** (`numbered-index`)
    Built from the **FAQ** block below.
 12. **cta — Same single button repeated** (`cta-repeated-single-button`)
@@ -346,7 +348,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Serif in the sky** (`atmos
 13. **contact-booking — Service, day, time (Book a time)** (`slot-picker`)
    Built from the **Contact** block below.
    **Must include for this niche:** contact / free consultation CTA with phone
-14. **footer — Quote band, then the facts (Visit and hours)** (`visit-quote-band`)
+14. **footer — The email is the headline (One quiet line)** (`quiet-email-headline`)
    Built from the **Footer** block below.
 
 Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one). Leave out sections the brand has no real content for.
@@ -362,7 +364,7 @@ Full recipe: `get_work_catalog({ id: "archive-table" })`. Others: `feature-plus-
 Why: made for this kind of business; matches the feel (minimal, precise, editorial). A small label and a short question as the head, then full-width rows: a number, the service name, three tags in a muted line and an arrow at the far right, each row a link.
 - **Each feature:** One row: number (01) at 15px, name at 20–24px, tags at 13px muted (3 short words), arrow ↗ at the right. **Holds** 3–8. 
 - **Phone (stack):** 1) label 2) head 3) note 4) rows. All: nothing pins or depends on hover; the head and first feature on the first screen; 6+ items swipe (84% cards, scroll-snap, a count) or show 4 + 'Show all'; 48px tab/accordion rows with the visual under the open one; crop UI to the proof, 12px+ inside; numbers fit 320px; photos get a phone crop; bento spans reset to full width.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "service-index-rows" })`. Others: `proof-bars`, `artifact-cards`.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "service-index-rows" })`. Others: `numbered-pillars`, `artifact-cards`.
 
 ## How it works — Step table (`step-table`, Where you are now)
 Why: made for this kind of business; matches the feel (honest, practical, precise). The process as a ruled table: one row per step, columns for what we do, what you do and how long, so the visitor sees their part and the time before they commit.
@@ -374,7 +376,7 @@ Full recipe and phone rules: `get_process_catalog({ id: "step-table" })`. Others
 Why: made for this kind of business; matches the feel (editorial, classic, literary). Three quotes set like a newspaper page: each with its own serif headline taken from the quote, a dateline, and its text in justified columns with rules between, under a masthead line.
 - **Each testimonial:** A serif headline of 3–6 words lifted from the quote ('Nine days instead of two'), a dateline in caps ('KARACHI, MARCH'), 6–10 lines of the quote justified with a drop cap, the name and context in italic. **Holds** 3–4, long quotes. **Needs:** real quotes with names.
 - **Phone (stack):** 1) masthead 2) each article: headline, dateline, quote, name. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "newspaper-columns" })`. Others: `result-cards`, `logo-tabs-panel`.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "newspaper-columns" })`. Others: `result-cards`, `giant-quote`.
 
 ## Team — Partner profiles in ruled rows (`partner-profiles`, Credentials first)
 Why: made for this kind of business; matches the feel (serious, trustworthy, structured). Each partner in a wide ruled row: a sober portrait, name, title, bar enrolment with year, practice areas, education, and direct email and phone; the firm's seniority reads top to bottom.
@@ -395,13 +397,14 @@ Why: the visitor books a time. The service with its length and price, a day from
 - **Phone (date-strip):** head and hours → service as full-width radio rows → day strip that swipes inside itself; 44px+ taps.
 Full recipe: `get_contact_catalog({ id: "slot-picker" })`. Others: `split-form-details`, `viewing-slots`.
 
-## Footer — Quote band, then the facts (`visit-quote-band`, Visit and hours)
-Why: made for this kind of business; matches the feel (calm, natural, quiet). A wide nature photo band carries one short quote; the dark footer under it puts the phone and email in large type opposite the logo, then four columns: about, opening hours, address and social links.
-- **Closing band:** One quote of under 30 words that says what the practice is about, centred in white at 24px, the author under it.
-- **Links:** About (two lines), Open hours (one line per day group), Address (three lines, linked to a map), Follow us (three social links as words). **Bottom row:** Copyright left, Privacy and Terms right.
-- **Colour:** Near-black with a green or warm tint taken from the photo; white text; muted grey for hours and address. **Assets:** Real photos (hot-link free ones per the Imagery plan if the user has none).
-- **Phone (one-column):** 1) photo band with the quote (taller, 320px) 2) logo + description 3) phone and email, large, left-aligned 4) Open hours 5) Address 6) About 7) Follow us 8) bottom row. Phone and email as tel:/mailto: links at 20px with 48px tap height; the address opens a map. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
-Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "visit-quote-band" })`. Others: `quiet-next-page`, `directory-newsletter`.
+## Footer — The email is the headline (`quiet-email-headline`, One quiet line)
+Why: matches the feel (minimal, confident, editorial). The footer is one huge line: the contact email in the display face at the largest size on the page, with an underline that draws in on hover, and a small row of social links and the copyright under it.
+- **Closing band:** The email address itself, preceded by a 3-word label.
+- **Links:** No link groups: 3–4 social links as words in the small row. **Bottom row:** Location, copyright and a credit in one mono row.
+- **Colour:** Text colour on the page colour; the underline in the accent.
+- **Phone (one-column):** 1) label 2) the email, broken at the @ onto two lines 3) availability 4) socials as 44px rows 5) copyright row. The whole email is one mailto: link; on phones it breaks after the @ (a <wbr> or two spans) so it never overflows. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
+Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "quiet-email-headline" })`. Others: `visit-quote-band`, `name-cropped-baseline`.
+- **For this brief:** No email in the brief: use the client's real address (ask for it); never invent one. Social links only for accounts the client names (none in the brief): leave them out or ask.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -426,21 +429,19 @@ Seen on: pudding.cool, itsnicethat.com, acnestudios.com, ableton.com.
 - Reveal 1–3 moments per page, not every section. Above-the-fold content is visible on first paint (animate it on load only if it stays readable, never from opacity 0 waiting for scroll).
 - Hover: change something INSIDE a still frame (label roll, fill sweep, image zoom 1.03–1.1 inside overflow:hidden), not lift + shadow on the card.
 
-Use exactly these patterns (4; each one's "don't use for" comes with its code):
+Use exactly these patterns (3; each one's "don't use for" comes with its code):
 - **Underline draws in, exits the other way** (`link-underline-draw`, subtle) · measured: duration_ms 400 · easing cubic-bezier(.65,0,.35,1) · distance scaleX 0 -> 1, origin left on enter / right on leave
   Reduced motion: Underline appears/disappears instantly.
 - **Sticky media with scrolling captions** (`sticky-media-swap`, subtle) · measured: duration_ms 600 · easing cubic-bezier(.65,0,.35,1) · distance crossfade only · stagger_ms 0
   Reduced motion: Swap is instant (no fade); layout and content are identical.
 - **Header hides on scroll down, returns on scroll up** (`header-hide-on-scroll`, subtle) · measured: duration_ms 300 · easing cubic-bezier(.4,0,.2,1) · distance translateY(-100%) · threshold_px 8
   Reduced motion: Header still hides/shows (functional) but snaps without sliding.
-- **Film grain overlay (static, not animated)** (`film-grain-static`, subtle) · measured: duration_ms 0 · easing none · distance n/a · opacity 0.12 · tile_px 140
-  Reduced motion: Already static.
 
 #### Direction signature: List row hover shift (`row-hover-shift`, subtle)
 Full-width rows (projects, services, articles).
 Code: fetch `row-hover-shift` with `get_motion_recipes` (listed in the fetch line below).
 
-**Get the code before you build:** call `get_motion_recipes` with `ids: ["link-underline-draw", "sticky-media-swap", "header-hide-on-scroll", "film-grain-static", "row-hover-shift"]` (engine: `recipes link-underline-draw sticky-media-swap header-hide-on-scroll film-grain-static row-hover-shift`). Use it as-is; tune only the knobs it names.
+**Get the code before you build:** call `get_motion_recipes` with `ids: ["link-underline-draw", "sticky-media-swap", "header-hide-on-scroll", "row-hover-shift"]` (engine: `recipes link-underline-draw sticky-media-swap header-hide-on-scroll row-hover-shift`). Use it as-is; tune only the knobs it names.
 
 Motion never-do (habits that read as AI-generated):
 - Every section fades up 20-30px with ease-out 0.6s on scroll - uniform reveal on everything means no hierarchy; real sites reveal 1-3 things per page or nothing at all (BIG, Stripe, Pudding reveal no body blocks).
@@ -452,13 +453,14 @@ Motion never-do (habits that read as AI-generated):
 - Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
-## Imagery — 3 images (budget 1–5)
-Measured on real homepages — software: mostly product UI, at most 3 real photos (usually one customer story); trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
+## Imagery — 7 images (budget 1–7)
+Measured on real homepages — software: mostly product UI, at most 3 real photos (usually one customer story); trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo; raised to 7 because the chosen recipes need that many (pick photo-free recipes to stay leaner). More is not better: an image in every card is the AI-template look.
+The chosen recipes need 7 of these (case-study 3, story 4): count them in, never trim them.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
-| case-study | 2 | Real lawyers/advisors in candid, well-lit offices or on-site, not handshake stock | `law firms consultancies accountants finance` | 3:2 wide + one 4:5 detail |
-| story | 1 | Real lawyers/advisors in candid, well-lit offices or on-site, not handshake stock | `law firms consultancies accountants finance` | 3:2 |
+| case-study | 3 | one photo per case or item: the sticky column swaps to it as that item's text scrolls past | `law firms consultancies accountants finance` | 3:2 wide + one 4:5 detail |
+| story | 4 | a small grid of photos of the work itself per chapter | `law firms consultancies accountants finance` | 3:2 |
 
 No photos in: hero, proof, features, process, team, testimonials, gallery, faq, cta, contact-booking. Carry those with type, colour and the graphic language below.
 

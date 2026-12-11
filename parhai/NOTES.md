@@ -2,7 +2,58 @@
 
 Brief: "Parhai Foundation, a nonprofit running 38 girls' schools in rural Sindh since 2011, 6,400 students enrolled, donate monthly or give zakat"
 
-Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, used as is; engine main b54f3ec, output is deterministic). Rebuilt from scratch on the new engine answer; the old page's form, drawer, orbit and marquee code were reused where the new spec still calls for them.
+Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, engine round two, main ceaa9d2). Full answer: `tastekit-spec.md`.
+Round two was a targeted refresh. Direction (Monochrome Ink), fonts, palette, nav, hero, marquee, giving form, story, proof, team, CTA and footer recipes are unchanged and were kept as built in round one (below).
+
+## Round two changes
+
+| What changed in the spec | What changed on the site |
+|---|---|
+| Testimonials `avatar-orbit` → `case-story-panel` (one wide panel per story: photo half, logo, the result as headline, three facts, quote, link; logos above switch stories) | Orbit, rings, quote card, tab row and their JS removed. New "Stories from the schools": a tablist of three districts (Tharparkar, Mirpurkhas, Umerkot; arrow keys, Home/End; the panel cross-fades in 250ms, instant under reduced motion) over a 12-column panel: left half an ink block with the person's initials, right half the district mark, the result as an h3 ("Sindhu finished Class 10 at a Parhai school and is now training as a nurse in Hyderabad"), three facts (mono labels over values), the quote with name, and "Read Sindhu's story in the annual report →". Phones: tabs as a 44px swipe row, the ink block at 16:10, facts stacked. The repeated "Give monthly" stays under it. Three people from round one's six (former student, head teacher, parent) carry the stories; all marked as samples. |
+| Stats `where-it-goes` (dropped in round one: no audited split) → `map-counts` | New ink band after Give: "38 girls' schools in rural Sindh" (total at 96px), "6,400 students enrolled, the first school opened in 2011", then the places as rows in two short columns, and a dot map of Sindh on the right with one pin per district. The map is drawn from the geoBoundaries ADM1 outline of Sindh (gbOpen, PAK ADM1) as a 13px dot matrix in one SVG path (13 KB); district pins sit at the real district headquarters' coordinates; Karachi is a small square for orientation only. **Only 38, 6,400 and 2011 are Parhai's figures.** The split by district (Mirpurkhas 9, Tharparkar 8, Umerkot 7, Sanghar 5, Badin 4, Tando Allahyar 3, Thatta 2 = 38) is a sample, labelled with a visible "Sample split by district" tag, in the list's aria-label, in the map's label and in the source line. Pins drop in once, 60ms apart; static under reduced motion. Phones: total, then the map cropped to 4:3 around the pins (labels off; the list carries them), then the rows (48px). |
+| Features `proof-bars` (built as `service-index-rows` in round one) → `bento-colour-blocks` | "Get involved" is now one bordered panel of six tiles in four tints of the palette (primary-50/100, secondary-100/200, neutral-200), a two-size masonry (three columns of 3+2 row units), no two neighbours the same colour. Each tile is one link: bold title, one line, a mono call to action, and a line drawing in one style (2.5px ink stroke, flat palette fills: a calendar on the 1st, a zakat jar, a slate, a gift, a school van) breaking the tile's bottom-right edge; the "Read the accounts first" tile holds a small document chip instead. Drawings settle from 4° and .96 as each tile enters; static under reduced motion. Phones: one column, tiles 220px+. |
+| Background `tonal-wash` → `paper-grain` | Tonal wash removed. The recipe's grain (ink at 8%, 7% on phones, 180px fractal-noise tile, static) is on every light surface. See deviation 1 for how. |
+| Rhythm: "Stick only stats, story, proof, cta; desktop only; none under reduced motion" | Sticky stack generalised to `[data-stack]`: the stats band and the story stick on desktop when they fit the screen (the stats band's padding was tightened to 787px so it does at 1440×900), and the next section slides over each. Proof and CTA hold links and a form, so they scroll normally (see deviation 2). Off below 1024px and under reduced motion (checked). |
+| Fonts: Schibsted Grotesk now 600/700 | Google Fonts link now loads 400/600/700 (+ italics 600/700); 700 is used for the new tile titles, story headlines and the map total. |
+| Size owners: "footer → quiet-email-headline sizes its own brand block (no giant footer repeat)"; type-scale line and "repeat the giant size as a footer wordmark" removed | Nothing to change: the hero h1 already used the hero recipe's size and the footer email is the one giant moment. Round-one deviation on the h1 size and engine issue 4 are resolved by the engine. |
+| Accent budget (3 places) beats the recipes | Kept to 3: the giving action (nav Donate + form submit), the hero units, the footer underline. The case-story link (recipe: accent) and the map pins (recipe: accent) are ink/paper instead. |
+| Footer: "No email in the brief: use the client's real address; never invent one" | `give@parhai.example` (reserved `.example` domain) now has a visible "Placeholder address" tag under it and a [REPLACE] comment. |
+| Imagery 2 → 1 (story photo dropped) | Nothing to change: round one never put a photo in the story. The Give photo frame is the one image slot (still a placeholder: no stock photo stands in for Parhai's students). |
+
+## Deviations (round two)
+1. **Paper grain is painted on each light surface, not on one fixed `.bg-art` layer.** Every section here is opaque (the sticky stack needs that), so a fixed layer behind them would never show. The same 180px noise tile, with the ink colour and the 8%/7% baked into its colour matrix, is a background image on `body`, each light `.sec`, the marquee and the footer. Same look, still static and under 1 KB; kept off the ink band, the cards and the photo frame.
+2. **Proof and CTA don't stick**, although the rhythm line lists them: Accounts holds a link (Board) and the close holds the newsletter form, and the same line says "hold nothing focusable".
+3. **Case stories have no photo half.** The recipe needs "photos of the customer where it happened", the imagery plan says "No photos in: testimonials", and the brief has no photos of Parhai's girls. The photo half is an ink block with the person's initials and a line saying a portrait comes with consent.
+4. **"Logos as tabs" are district names**: a nonprofit's beneficiaries have no logos. "Read the story" links to the annual report entry in Accounts, because there is no story page.
+5. **Map pins aren't links and the place rows have no link** (the phone plan's "rows, each a link to its place"): there are no school pages.
+6. **The bento panel and tiles keep the direction's 0px radius** (recipe: "one big rounded panel"), and titles are in Schibsted Grotesk 700, the spec's display face, not a rounded face.
+7. **The Give placeholder frame keeps its dot texture**, which the paper-grain recipe says not to stack with grain. It is the spec's own placeholder CSS, shown only until a real photo is given.
+8. **Carried over from round one, still true:** hero numbers at weight 400 (Schibsted has no 300); proof as documents, not partner logos; footer row with on-page links, not invented socials; "Donate" in the header, "Give monthly" in page repeats; give form is an honest demo with sample account details.
+
+## Remaining engine issues (round two)
+1. **`map-counts` picked when the brief gives a total and no places.** "Needs: every place with its count; none to give, drop the section." The brief has 38 schools in "rural Sindh" and nothing per place, so the section can only be built with a sample split (done here, labelled) or a map with no counts. Same class of bug as round one's `where-it-goes` and `annotated-growth`.
+2. **`case-story-panel` picked with no case studies, results, photos or logos.** Its own "Don't use when: there is no written case study to link to" fires on this brief; it also contradicts the imagery plan (no photos in testimonials). Round one's `avatar-orbit` (no faces) had the same problem.
+3. **The `map-counts` recipe wants "pins in the accent"** and `case-story-panel` "the link in the accent", while the spec's own accent budget (3) says the budget beats the recipes. The new budget line helps; the recipes could stop asking.
+4. **Sticky-stack list includes proof and cta**, which here hold a link and a form; the composition picker should check focusables per section, as its own rule says.
+5. **`bento-colour-blocks` "Don't use when: the brand is quiet … or there is no illustration style"** vs a Monochrome Ink direction ("flat ink and paper"); it works here only because the drawings were made in the direction's ink-line style. The engine doesn't hand over an illustration style for it.
+6. **`paper-grain` code assumes transparent sections** (one fixed layer behind the page); with the same spec's sticky stack (opaque sections), it can't show. The recipe could offer the per-surface form.
+7. **Bento "rounded panel" vs direction radius 0** (same class as round one's motif radius issue).
+- Fixed by the engine since round one: hero h1 vs type-system size, the giant footer wordmark vs the email headline, `tonal-wash` "wrong for" this direction, the accent budget (now spelled out), the story photo vs "no card, no avatar", and the `short-heads` note no longer appears.
+
+## Audit (round two)
+`audit parhai/index.html --fonts "Schibsted Grotesk,Newsreader,Martian Mono"`: no findings (0 errors, 0 warnings, 0 notes).
+
+QA with Playwright: no sideways scroll at 320, 375, 768, 1024, 1440; no console or page errors; desktop has no tap target under 44px; phone has only the header Donate (drawn 40px, 46px hit area, as in round one). Story tabs work with arrow keys and End; the drawer opens with focus inside and closes on Esc with focus back on Menu; the map's place rows add up to 38; phones get the 4:3 map crop; reduced motion: no pin drop, no drawing settle, nothing sticks. Sticky stack checked by a mid-scroll screenshot (story sliding over the stuck stats band).
+
+## Sources
+- Sindh outline: geoBoundaries gbOpen, Pakistan ADM1 (`geoBoundaries-PAK-ADM1.geojson`, downloaded via the geoBoundaries API), projected equirectangular at Sindh's mid latitude and sampled into a dot matrix. Pins at district headquarters: Mirpur Khas 25.53N 69.01E, Mithi (Tharparkar) 24.74N 69.80E, Umerkot 25.36N 69.74E, Sanghar 26.05N 68.95E, Badin 24.66N 68.84E, Tando Allahyar 25.46N 68.72E, Thatta 24.75N 67.92E; Karachi 24.86N 67.01E for orientation.
+- No photos were added (the one image slot is still the placeholder frame).
+
+---
+
+# Round one notes (kept for history)
+
+Superseded in round two: everything below about `avatar-orbit`, `where-it-goes` (dropped), `service-index-rows` for features, `tonal-wash`, the story as the only sticky card, and engine issues 4, 8 and 9.
 
 ## What the new engine picked
 - Niche: nonprofit. Goal: donate. Vibe: bold, urgent, confident. Motion: subtle.
