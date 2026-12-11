@@ -34,31 +34,63 @@ button { font: inherit; color: inherit; }
 .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 2px; }
 .u:hover, .u:focus-visible, .u[aria-current="page"] { background-size: 100% 1px; }
 
-/* top bar */
-.bar { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
-  padding: 14px var(--gutter); background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(14px) saturate(1.2);
-  border-bottom: 1px solid transparent; transition: border-color .4s var(--ease); }
-.bar.is-stuck { border-bottom-color: var(--rule); }
-.mark { display: inline-flex; align-items: baseline; gap: 10px; font: 400 27px/1 var(--serif); letter-spacing: -.01em; padding-block: 9px; }
+/* top bar: one calm row (mark, where you are with previous/next, the labs button), and every lab one click away in a panel */
+.bar { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
+  min-height: 64px; padding: 8px var(--gutter); background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid transparent; transition: border-color .4s var(--ease), background .3s; }
+.bar.is-stuck, .bar.is-open { border-bottom-color: var(--rule); }
+.bar.is-open { background: var(--paper); }
+.mark { justify-self: start; display: inline-flex; align-items: baseline; gap: 10px; font: 400 27px/1 var(--serif); letter-spacing: -.01em; padding-block: 9px; }
 .mark sup { font: 500 10px/1 var(--mono); letter-spacing: .06em; color: var(--muted); }
-.nav { display: flex; gap: clamp(14px, 1.9vw, 30px); }
-.nav a { flex: none; font-size: 14px; font-weight: 500; display: inline-flex; gap: 6px; align-items: baseline; padding-block: 12px; }
-.nav a span { font: 500 9.5px/1 var(--mono); color: var(--muted); }
-.bar-end { justify-self: end; display: flex; gap: 22px; align-items: center; color: var(--muted); }
-.bar-end a { color: var(--ink); font-size: 14px; font-weight: 500; padding-block: 12px; }
-.clock { min-width: 11ch; text-align: right; }
-@media (max-width: 2300px) { .clock { display: none; } }
-@media (max-width: 2200px) {
-  .bar { grid-template-columns: 1fr auto; }
-  .nav { gap: 0 clamp(12px, 1vw, 22px); grid-column: 1 / -1; order: 3; flex-wrap: wrap; }
+.here { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.here-step { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 17px; color: var(--muted); transition: background .3s, color .3s; }
+.here-step:hover, .here-step:focus-visible { background: var(--paper-2); color: var(--ink); }
+.here-step[aria-disabled="true"] { opacity: .3; pointer-events: none; }
+.here-now { display: inline-flex; align-items: baseline; gap: 10px; padding: 0 6px; white-space: nowrap; }
+.here-now span { font: 500 10px/1 var(--mono); color: var(--muted); letter-spacing: .04em; }
+.here-now b { font: 400 22px/1 var(--serif); letter-spacing: -.005em; }
+.here-now i { font: 500 10px/1 var(--mono); color: var(--muted); font-style: normal; letter-spacing: .04em; }
+.bar-end { justify-self: end; display: flex; gap: 8px 20px; align-items: center; }
+.bar-end > a { font-size: 14px; font-weight: 500; padding-block: 12px; }
+.labs-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 18px; border: 1px solid var(--rule-strong); border-radius: 999px; background: transparent; cursor: pointer; font-size: 14px; font-weight: 500; transition: background .3s, color .3s, border-color .3s; }
+.labs-btn span { font: 500 10px/1 var(--mono); color: var(--muted); }
+.labs-btn svg { width: 12px; height: 12px; transition: transform .45s var(--ease); }
+.labs-btn:hover { border-color: var(--ink); }
+.bar.is-open .labs-btn { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.bar.is-open .labs-btn span { color: var(--paper-3); }
+.bar.is-open .labs-btn svg { transform: rotate(45deg); }
+.labs-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: 0 30px 60px -30px rgba(21, 19, 15, .35);
+  padding: 28px var(--gutter) 34px; max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
+.labs-panel[hidden] { display: none; }
+.bar.is-open .labs-panel { animation: labs-in .45s var(--ease); }
+@keyframes labs-in { from { opacity: 0; transform: translateY(-8px); } }
+.labs-in { display: grid; grid-template-columns: 200px repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 44px); }
+.labs-intro { display: flex; flex-direction: column; gap: 14px; }
+.labs-intro p { margin: 0; color: var(--muted); font-size: 14px; max-width: 24ch; }
+.labs-intro a { font-size: 14px; font-weight: 500; padding-block: 6px; align-self: start; }
+.labs-intro a[aria-current="page"] { color: var(--accent); }
+.labs-g h3 { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font: 400 21px/1.1 var(--serif); }
+.labs-g h3 em { color: var(--muted); }
+.labs-g a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-items: baseline; padding: 9px 0; min-height: 44px; }
+.labs-g a span { font: 500 10px/1 var(--mono); color: var(--muted); grid-row: span 2; padding-top: 3px; }
+.labs-g a b { font-weight: 500; font-size: 15px; transition: transform .4s var(--ease); }
+.labs-g a small { font: 400 10.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.labs-g a:hover b, .labs-g a:focus-visible b { transform: translateX(5px); }
+.labs-g a[aria-current="page"] b { color: var(--accent); }
+.labs-g a[aria-current="page"] small::after { content: " · you are here"; color: var(--accent); }
+.labs-scrim { position: fixed; inset: 0; z-index: 49; background: rgba(21, 19, 15, .28); opacity: 0; pointer-events: none; transition: opacity .35s var(--ease); }
+.bar.is-open + .labs-scrim { opacity: 1; pointer-events: auto; }
+@media (max-width: 1100px) { .labs-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; } .labs-intro { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; } .labs-intro p { max-width: none; flex-basis: 100%; } }
+@media (max-width: 860px) {
+  .bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .here { display: none; }
+  .bar-end > a { display: none; }
+  .labs-panel { height: calc(100dvh - 64px); padding-bottom: 48px; }
+  .labs-in { grid-template-columns: minmax(0, 1fr); }
+  .labs-intro > a { display: none; }
+  .labs-intro a.labs-all { display: block; }
 }
-@media (max-width: 1680px) { .nav { column-gap: 10px; } .nav a { font-size: 13px; } }
-@media (max-width: 1480px) { .nav { display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; } .nav a { font-size: 13.5px; padding-block: 7px; } }
-@media (max-width: 1100px) { .nav a { font-size: 12.5px; gap: 5px; } }
-@media (max-width: 900px) {
-  .nav a { padding-block: 12px; }
-  .nav { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
-}
+@media (max-width: 400px) { .mark sup { display: none; } }
 
 /* reveal */
 .rv { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
@@ -92,7 +124,7 @@ button { font: inherit; color: inherit; }
 .foot-g + .foot-g { padding-top: 40px; }
 .foot-g h3 { margin: 0 0 6px; font: 400 22px/1.1 var(--serif); }
 .foot-g h3 em { color: var(--night-muted); }
-.foot-g a { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; min-height: 44px; padding-block: 11px; border-bottom: 1px solid var(--night-rule); }
+.foot-g a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 10px; min-height: 44px; padding-block: 11px; border-bottom: 1px solid var(--night-rule); }
 .foot-g a span:first-child { font: 500 10px/1 var(--mono); color: var(--night-muted); }
 .foot-g a b { font-weight: 500; font-size: 15.5px; transition: transform .45s var(--ease), color .3s; }
 .foot-g a small { font: 400 11px/1 var(--mono); color: var(--night-muted); letter-spacing: .02em; }
@@ -695,27 +727,22 @@ button { font: inherit; color: inherit; }
 <div class="grain" aria-hidden="true"></div>
 <header class="bar" id="bar">
   <a class="mark" href="../index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
-  <nav class="nav" aria-label="Sections">
-    <a class="u" href="../index.html#work"><span>01</span>Work</a>
-    <a class="u" href="../nav-lab/index.html"><span>02</span>Nav Lab</a>
-    <a class="u" href="../hero-lab/index.html"><span>03</span>Hero Lab</a>
-    <a class="u" href="../stats-lab/index.html"><span>04</span>Stats Lab</a>
-    <a class="u" href="../gallery-lab/index.html"><span>05</span>Gallery Lab</a>
-    <a class="u" href="../features-lab/index.html"><span>06</span>Features Lab</a>
-    <a class="u" href="../how-it-works-lab/index.html"><span>07</span>How It Works Lab</a>
-    <a class="u" href="../team-lab/index.html"><span>08</span>Team Lab</a>
-    <a class="u" href="../pricing-lab/index.html"><span>09</span>Pricing Lab</a>
-    <a class="u" href="../testimonials-lab/index.html"><span>10</span>Testimonials Lab</a>
-    <a class="u" href="../faq-lab/index.html"><span>11</span>FAQ Lab</a>
-    <a class="u" aria-current="page" href="../contact-lab/index.html"><span>12</span>Contact Lab</a>
-    <a class="u" href="../footer-lab/index.html"><span>13</span>Footer Lab</a>
-    <a class="u" href="../moments-lab/index.html"><span>14</span>Moments Lab</a>
+  <div class="here"><a class="here-step" href="../faq-lab/index.html" aria-label="Previous: FAQ Lab" title="FAQ Lab">←</a><p class="here-now" aria-label="You are on Contact Lab"><b>Contact</b><i>LAB</i></p><a class="here-step" href="../footer-lab/index.html" aria-label="Next: Footer Lab" title="Footer Lab">→</a></div>
+  <div class="bar-end"><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a><button class="labs-btn" type="button" aria-expanded="false" aria-controls="labs-panel" data-labs>All labs <span>13</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></div>
+  <nav class="labs-panel" id="labs-panel" aria-label="All labs, in page order" hidden>
+    <div class="labs-in">
+      <div class="labs-intro"><p>Every section of a page, each a catalog of recipes with a desktop and a phone plan. In page order.</p><a class="u labs-all" href="../index.html#work">All work →</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a></div>
+      <div class="labs-g"><h3>Top of <em>the page</em></h3><a href="../nav-lab/index.html"><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html"><b>Hero Lab</b><small>29 heroes</small></a></div>
+      <div class="labs-g"><h3>What <em>it is</em></h3><a href="../stats-lab/index.html"><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html"><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html"><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html"><b>How It Works Lab</b><small>23 recipes</small></a></div>
+      <div class="labs-g"><h3>Why <em>trust it</em></h3><a href="../team-lab/index.html"><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html"><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html"><b>Testimonials Lab</b><small>23 recipes</small></a></div>
+      <div class="labs-g"><h3>Close <em>the page</em></h3><a href="../faq-lab/index.html"><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html" aria-current="page"><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html"><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html"><b>Moments Lab</b><small>8 moments</small></a></div>
+    </div>
   </nav>
-  <div class="bar-end"><span class="mono clock" data-clock aria-label="Local time in Lahore">LHR --:--:--</span><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a></div>
 </header>
+<div class="labs-scrim" data-labs-close aria-hidden="true"></div>
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 11 · Contact Lab</span><span>23 recipes · 8 families · 8 phone plans</span></p>
+    <p class="hl-k mono rv"><span>Contact Lab</span><span>23 recipes · 8 families · 8 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to be reached, honestly.</em></h1>
     <p class="hl-side rv" style="--d:.15s">A contact section is not a twelve-field form beside '123 Main Street' and a made-up phone number. Each recipe here was studied from 762 Dribbble shots in 25 searches (175 looked at closely) and shaped by what the visitor has come to do: write, call, chat on WhatsApp, book a time, reserve a table, ask about one house or car, brief a project, find the door, RSVP or give. TasteKit reads that from the brief, along with the channels it really has (email, phone, WhatsApp, address, hours, a booking system, branches) and never invents the rest; with none, it is an honest short form with a reply promise. Every form has real labels, the right keyboard, inline errors and a privacy note, and every recipe is rebuilt for a thumb at 375px: tap-to-call and WhatsApp buttons with the number written out, 44px targets, days as a contained swipe row, a sticky button that names the booking, a static map with Open in Maps. Contact usually sits last, just before the footer.</p>
   </section>
@@ -2055,10 +2082,10 @@ node engine/cli.js \
       <p class="mono"><span>The labs, in page order</span><span>13 labs</span></p>
       <div class="foot-page" aria-hidden="true"><i data-k="nav" style="--h:12px"></i><i data-k="heroes" style="--h:60px"></i><i data-k="stats" style="--h:18px"></i><i data-k="gallery" style="--h:40px"></i><i data-k="features" style="--h:44px"></i><i data-k="process" style="--h:28px"></i><i data-k="team" style="--h:28px"></i><i data-k="pricing" style="--h:36px"></i><i data-k="testimonials" style="--h:28px"></i><i data-k="faq" style="--h:24px"></i><i data-k="contact" style="--h:28px" class="on"></i><i data-k="footers" style="--h:24px"></i></div>
       <div class="foot-groups"><div>
-        <div class="foot-g"><h3>Top of <em>the page</em></h3><a href="../nav-lab/index.html" data-k="nav"><span>02</span><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html" data-k="heroes"><span>03</span><b>Hero Lab</b><small>29 heroes</small></a></div>
-        <div class="foot-g"><h3>What <em>it is</em></h3><a href="../stats-lab/index.html" data-k="stats"><span>04</span><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html" data-k="gallery"><span>05</span><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html" data-k="features"><span>06</span><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html" data-k="process"><span>07</span><b>How It Works Lab</b><small>23 recipes</small></a></div></div><div>
-        <div class="foot-g"><h3>Why <em>trust it</em></h3><a href="../team-lab/index.html" data-k="team"><span>08</span><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html" data-k="pricing"><span>09</span><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html" data-k="testimonials"><span>10</span><b>Testimonials Lab</b><small>23 recipes</small></a></div>
-        <div class="foot-g"><h3>Close <em>the page</em></h3><a href="../faq-lab/index.html" data-k="faq"><span>11</span><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html" data-k="contact" aria-current="page"><span>12</span><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html" data-k="footers"><span>13</span><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html" data-k="moments"><span>14</span><b>Moments Lab</b><small>8 moments</small></a></div></div>
+        <div class="foot-g"><h3>Top of <em>the page</em></h3><a href="../nav-lab/index.html" data-k="nav"><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html" data-k="heroes"><b>Hero Lab</b><small>29 heroes</small></a></div>
+        <div class="foot-g"><h3>What <em>it is</em></h3><a href="../stats-lab/index.html" data-k="stats"><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html" data-k="gallery"><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html" data-k="features"><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html" data-k="process"><b>How It Works Lab</b><small>23 recipes</small></a></div></div><div>
+        <div class="foot-g"><h3>Why <em>trust it</em></h3><a href="../team-lab/index.html" data-k="team"><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html" data-k="pricing"><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html" data-k="testimonials"><b>Testimonials Lab</b><small>23 recipes</small></a></div>
+        <div class="foot-g"><h3>Close <em>the page</em></h3><a href="../faq-lab/index.html" data-k="faq"><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html" data-k="contact" aria-current="page"><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html" data-k="footers"><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html" data-k="moments"><b>Moments Lab</b><small>8 moments</small></a></div></div>
       </div>
     </nav>
   </div>
@@ -2071,6 +2098,19 @@ node engine/cli.js \
   const bar = document.getElementById('bar');
   const onScroll = () => bar && bar.classList.toggle('is-stuck', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const btn = document.querySelector('[data-labs]'), panel = document.getElementById('labs-panel');
+  if (btn && panel && bar) {
+    const set = (open, focusBack) => {
+      btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; bar.classList.toggle('is-open', open);
+      document.documentElement.style.overflow = open && matchMedia('(max-width: 860px)').matches ? 'hidden' : '';
+      if (open) { const cur = panel.querySelector('[aria-current="page"]') || panel.querySelector('a'); cur && cur.focus({ preventScroll: true }); }
+      else if (focusBack) btn.focus();
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.querySelectorAll('[data-labs-close]').forEach((x) => x.addEventListener('click', () => set(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) set(false, true); });
+    bar.addEventListener('focusout', (e) => { if (!panel.hidden && e.relatedTarget && !bar.contains(e.relatedTarget)) set(false); });
+  }
   const clock = document.querySelector('[data-clock]');
   if (clock) { const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
     const tick = () => { clock.textContent = 'LHR ' + f.format(new Date()); }; tick(); setInterval(tick, 1000); }

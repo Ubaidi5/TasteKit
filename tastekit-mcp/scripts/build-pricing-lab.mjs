@@ -156,7 +156,7 @@ ${renders.join("\n")}
 ${bar("pricing", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 08 · Pricing Lab</span><span>${FEATURES.length} recipes · ${FEATURE_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
+    <p class="hl-k mono rv"><span>Pricing Lab</span><span>${FEATURES.length} recipes · ${FEATURE_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[FEATURES.length] ?? FEATURES.length} ways</span><em>to show what it costs.</em></h1>
     <p class="hl-side rv" style="--d:.15s">A pricing section is not three equal cards with the middle one raised. Each recipe here was studied from 792 Dribbble shots (about 190 looked at closely) and shaped by how a business really charges: by the shop or the seat, by the project, by size, by the class, by the ticket window, once a year, or as a list of treatments read like a menu. Each names what it needs from the client and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief that has the section; you can also ask for one by name.</p>
   </section>

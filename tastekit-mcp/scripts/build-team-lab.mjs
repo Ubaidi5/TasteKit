@@ -165,7 +165,7 @@ ${renders.join("\n")}
 ${bar("team", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 07 · Team Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
+    <p class="hl-k mono rv"><span>Team Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} ways</span><em>to show who is behind it.</em></h1>
     <p class="hl-side rv" style="--d:.15s">A team section is not a grid of smiling stock faces with 'Our Amazing Team' over it. Each recipe here was studied from 836 Dribbble shots (about 140 looked at closely) and shaped by who is really behind the business: a solo founder who writes, two partners, a clinic whose doctors carry a registration number, a law firm's partners with their bar enrolment, a chef at the pass, a family business across the years, a studio that would rather show its work. Each names what it needs from the client (real names, real roles, real credentials, real photos or none at all), how it works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px. With no photos, TasteKit picks initials, drawn portraits or words, never invented faces. It only adds the section when the brief says who the people are, and picks one; you can also ask for one by name.</p>
   </section>

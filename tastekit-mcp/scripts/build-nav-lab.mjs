@@ -164,7 +164,7 @@ ${renders.join("\n")}
 ${bar("nav", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 01 · Nav Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${MENUS.length} phone menus</span></p>
+    <p class="hl-k mono rv"><span>Nav Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${MENUS.length} phone menus</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} headers</span><em>and the menus they open.</em></h1>
     <p class="hl-side rv" style="--d:.15s">Every page has a header, so TasteKit always picks one, together with the phone menu that pairs with it. Each recipe here was studied from 845 Dribbble shots (about 145 looked at closely) and shaped by what the visitor came to do: a store keeps search and the bag in reach, a clinic keeps the phone number and the Book button there, a studio lets the work fill the screen behind one word, a docs site puts search first, an app-like page puts the menu under the thumb. The renders open and close: click a Menu, a category or a search field.</p>
   </section>
