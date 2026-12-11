@@ -26,6 +26,8 @@ button { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; font-feature-settings: "tnum"; }
 .grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; transform: translateY(-160%); transition: transform .25s var(--ease); }
+.skip-link:focus { transform: none; }
 .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 2px; }
 .u:hover, .u:focus-visible, .u[aria-current="page"] { background-size: 100% 1px; }
 
@@ -117,7 +119,7 @@ button { font: inherit; color: inherit; }
 .foot-cmd code { flex: 1; min-width: 0; font: 400 12.5px/1.4 var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
 .foot-cmd button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--paper); color: var(--night); font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.foot-links a { padding-block: 10px; font-size: 15px; }
+.foot-links a { padding-block: 11px; font-size: 15px; }
 .foot-map { grid-column: 6 / -1; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
 .foot-map > .mono { grid-column: 1 / -1; color: var(--night-muted); display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--night-rule); }
 .foot-page { margin-top: 26px; align-self: start; position: sticky; top: 120px; display: grid; gap: 4px; padding: 10px 8px; border: 1px solid var(--night-rule); border-radius: 12px; }
@@ -141,6 +143,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .foot-intro { display: flex; align-items: stretch; }
   .foot-cmd code { white-space: normal; overflow-wrap: anywhere; }
+  .foot-cmd button { min-height: 44px; padding: 0 14px; }
   .foot-map { grid-template-columns: minmax(0, 1fr); }
   .foot-page { display: none; }
   .foot-groups { grid-template-columns: minmax(0, 1fr); }
@@ -157,7 +160,8 @@ export const bar = (active, base = ".") => {
   const here = cur ? `<div class="here">${step(prev, "prev")}<p class="here-now" aria-label="You are on ${cur.name}"><b>${cur.name.replace(/ Lab$/, "")}</b><i>LAB</i></p>${step(next, "next")}</div>`
     : active === "playground" ? `<div class="here"><a class="here-step" href="${base}/index.html" aria-label="Previous: all work" title="All work">←</a><p class="here-now" aria-label="You are on the Brief Playground"><b>Playground</b><i>LIVE</i></p>${toFirst}</div>`
     : `<div class="here"><p class="here-now"><b>All work</b></p>${toFirst}</div>`;
-  return `<header class="bar" id="bar">
+  return `<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar" id="bar">
   <a class="mark" href="${base}/index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
   ${here}
   <div class="bar-end"><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a><a class="try" href="${base}/playground/index.html"${active === "playground" ? ' aria-current="page"' : ""}>Try a brief <i aria-hidden="true">→</i></a><button class="labs-btn" type="button" aria-expanded="false" aria-controls="labs-panel" data-labs>All labs <span>${all.length}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></div>
@@ -202,7 +206,7 @@ export const foot = (base = ".", active = "") => `<footer class="foot">
       <div>
         <p class="foot-sub"><b>${ALL_LABS.length} labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
       </div>
-      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-copy aria-label="Copy the install command">Copy</button></div></div>
+      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div></div>
       <div class="foot-links"><a class="u" href="${base}/playground/index.html"${active === "playground" ? ' aria-current="page"' : ""}>Try a brief</a><a class="u" href="${base}/index.html#work">All work</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
     </div>
     <nav class="foot-map" aria-label="All labs, in page order">
@@ -244,12 +248,19 @@ export const SHELL_JS = `
     const on = () => block.style.background = 'var(--accent)', off = () => block.style.background = '';
     a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); a.addEventListener('focus', on); a.addEventListener('blur', off);
   });
-  const copy = document.querySelector('[data-copy]'), cmd = document.querySelector('[data-cmd]');
+  const copy = document.querySelector('.foot [data-foot-copy]'), cmd = document.querySelector('.foot [data-cmd]');
   if (copy && cmd) copy.addEventListener('click', () => {
     const done = (t) => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(cmd.textContent).then(() => done('Copied'), () => done('Select it'));
     else done('Select it');
   });
+  const filt = document.querySelector('.hl-filter, .bk-bar');
+  if (filt) {
+    const stick = () => document.documentElement.style.setProperty('--hl-stick', (getComputedStyle(filt).position === 'sticky' ? filt.offsetHeight + 16 : 16) + 'px');
+    stick(); addEventListener('resize', stick);
+    const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) addEventListener('load', () => t.scrollIntoView(), { once: true });
+  }
   const els = document.querySelectorAll('.rv, .rv-clip');
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });

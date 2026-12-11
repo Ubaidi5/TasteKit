@@ -212,6 +212,16 @@ section { border-top: 1px solid var(--border); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* QA 2026-12: bigger tap areas on phones, same look (an invisible hit area around small links and buttons). */
+@media (max-width: 860px) {
+  .logo, .menu-btn { position: relative; }
+  .logo::before, .menu-btn::before { content: ""; position: absolute; inset: -2px 0px; }
+  .foot nav a { position: relative; }
+  .foot nav a::before { content: ""; position: absolute; inset: -11px -2px; }
+  .pick { min-height: 44px; }
+  .booking select { padding-block: 12px; margin-block: -12px; }
+}
 </style>
 </head>
 <body>
@@ -396,8 +406,8 @@ section { border-top: 1px solid var(--border); }
 (() => {
   const el = document.querySelector('.pl'); if (!el) return;
   let seen = false; try { seen = sessionStorage.getItem('pl') === '1'; } catch (e) {}
-  if (seen) { el.remove(); return; }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (seen || reduce) { el.remove(); return; }
   const out = el.querySelector('.pl-num');
   const jobs = [...document.images].filter((i) => i.loading !== 'lazy').map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }));
   jobs.push(document.fonts.ready);

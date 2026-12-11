@@ -218,6 +218,9 @@ p { margin: 0; }
 /* ---------- Collections: the one inverted band ---------- */
 .inv { background: var(--neutral-100); color: var(--neutral-900); --muted: var(--neutral-600); --border: var(--neutral-300); }
 .inv .sec-head h3 { color: var(--neutral-600); }
+/* Section kickers are labels, not headings (QA 2026-12): same look as the h3 they were. */
+.sec-head > .sec-k { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; line-height: 1.25; padding-top: .6em; color: var(--muted); }
+.inv .sec-head > .sec-k { color: var(--neutral-600); }
 .inv .lede { color: var(--neutral-700); }
 .inv :focus-visible { outline-color: var(--neutral-900); }
 .cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); gap: 0 clamp(24px, 4vw, 64px); }
@@ -365,7 +368,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   <section id="weddings" aria-labelledby="weddings-title">
     <div class="sec">
       <div class="sec-head">
-        <h3>Real weddings</h3>
+        <p class="sec-k">Real weddings</p>
         <div class="head-body">
           <h2 id="weddings-title">Five weddings, start to finish</h2>
           <p class="lede">Each story below is one full day we photographed in and around Lahore, from the mehndi courtyard at midnight to the walima stage the next evening, delivered as a 600-photo gallery and a printed album.</p>
@@ -403,7 +406,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 
   <section class="rise" aria-labelledby="story-title">
     <div class="rise-copy">
-      <h3 class="label" id="story-title" style="font-family: var(--font-body); margin-bottom: 32px;">How Hira works</h3>
+      <h2 class="label" id="story-title" style="font-family: var(--font-body); margin-bottom: 32px;">How Hira works</h2>
       <blockquote class="quote">
         <p class="lines">
           <span>I stand at the back</span>
@@ -426,7 +429,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   <section id="portraits" aria-labelledby="portraits-title">
     <div class="sec" style="padding-bottom: 0;">
       <div class="sec-head">
-        <h3>Portraits</h3>
+        <p class="sec-k">Portraits</p>
         <div class="head-body">
           <h2 id="portraits-title">Brides <span class="chip-img" aria-hidden="true"><img src="https://images.unsplash.com/photo-1702378154233-9b870ff8f1b3?w=160&h=80&fit=crop&crop=faces&q=60&auto=format" alt="" width="160" height="80"></span> and families</h2>
           <p class="lede">Bridal and family portraits take 90 minutes in the Gulberg studio or at your house on a weekday morning, with two outfit changes, north light and 40 retouched photos from Rs 65,000.</p><!-- [REPLACE] price -->
@@ -454,7 +457,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 
   <section class="sec" aria-labelledby="words-title">
     <div class="sec-head">
-      <h3>Kind words</h3>
+      <p class="sec-k">Kind words</p>
       <h2 id="words-title">From three of last season's couples</h2>
     </div>
     <div class="words">
@@ -479,7 +482,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 
   <section class="sec inv" id="collections" aria-labelledby="col-title">
     <div class="sec-head">
-      <h3>Collections</h3>
+      <p class="sec-k">Collections</p>
       <div class="head-body">
         <h2 id="col-title">Three collections for 2027</h2>
         <p class="lede">Prices include travel inside Lahore, a private online gallery and every edited photo; destination weddings are quoted separately once we know the city and the number of events.</p>
@@ -526,7 +529,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 
   <section class="sec" aria-labelledby="team-title">
     <div class="sec-head">
-      <h3>Credits</h3>
+      <p class="sec-k">Credits</p>
       <h2 id="team-title">The people on your day</h2>
     </div>
     <dl class="credits">
@@ -541,7 +544,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 
   <section class="sec" id="dates" aria-labelledby="dates-title" style="background: var(--surface); padding-bottom: calc(var(--space-section) + 16px);">
     <div class="sec-head">
-      <h3>Check dates</h3>
+      <p class="sec-k">Check dates</p>
       <div class="head-body">
         <h2 id="dates-title">Open dates for the 2027 season</h2>
         <p class="lede">Pick the main day on the calendar and tell us about the other events; Hira replies herself within two working days with a quote for your exact dates and guest count.</p>

@@ -32,6 +32,8 @@ button { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; font-feature-settings: "tnum"; }
 .grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; transform: translateY(-160%); transition: transform .25s var(--ease); }
+.skip-link:focus { transform: none; }
 .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 2px; }
 .u:hover, .u:focus-visible, .u[aria-current="page"] { background-size: 100% 1px; }
 
@@ -123,7 +125,7 @@ button { font: inherit; color: inherit; }
 .foot-cmd code { flex: 1; min-width: 0; font: 400 12.5px/1.4 var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
 .foot-cmd button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--paper); color: var(--night); font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.foot-links a { padding-block: 10px; font-size: 15px; }
+.foot-links a { padding-block: 11px; font-size: 15px; }
 .foot-map { grid-column: 6 / -1; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
 .foot-map > .mono { grid-column: 1 / -1; color: var(--night-muted); display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--night-rule); }
 .foot-page { margin-top: 26px; align-self: start; position: sticky; top: 120px; display: grid; gap: 4px; padding: 10px 8px; border: 1px solid var(--night-rule); border-radius: 12px; }
@@ -147,6 +149,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .foot-intro { display: flex; align-items: stretch; }
   .foot-cmd code { white-space: normal; overflow-wrap: anywhere; }
+  .foot-cmd button { min-height: 44px; padding: 0 14px; }
   .foot-map { grid-template-columns: minmax(0, 1fr); }
   .foot-page { display: none; }
   .foot-groups { grid-template-columns: minmax(0, 1fr); }
@@ -224,7 +227,7 @@ button { font: inherit; color: inherit; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .hl-select { min-height: 36px; padding: 0 34px 0 14px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2315130f' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; }
 .hl-count { margin-left: auto; color: var(--muted); }
-@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } }
+@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } .chip, .hl-select { min-height: 44px; } .chip { min-width: 44px; } }
 
 .hl-fam { padding: clamp(64px, 8vw, 120px) var(--gutter) 0; }
 .hl-fam[hidden] { display: none; }
@@ -237,6 +240,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) { .hl-fam-head > * { grid-column: 1 / -1 !important; grid-row: auto !important; } }
 .hl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) clamp(24px, 3vw, 48px); }
 .hl-card { min-width: 0; }
+.hl-card, .ms-card, .bk-card { scroll-margin-top: var(--hl-stick, 16px); }
 .hl-card[hidden] { display: none; }
 .hl-card:only-child, .hl-grid .hl-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: end; }
 .hl-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: var(--paper-2); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -44px rgba(21, 19, 15, .5); }
@@ -249,6 +253,7 @@ button { font: inherit; color: inherit; }
 .hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
 .hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .hl-copy.is-done { color: var(--accent); }
+@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -276,7 +281,8 @@ button { font: inherit; color: inherit; }
 .hl-use-body div { border-top: 1px solid var(--night-rule); padding-top: 18px; }
 .hl-use-body p { margin: 0 0 14px; color: var(--night-muted); font-size: 15px; }
 .hl-use-body code { display: block; font: 400 12.5px/1.6 var(--mono); color: var(--paper); background: var(--night-2); padding: 14px 16px; border-radius: 6px; overflow-x: auto; white-space: pre; }
-@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: minmax(0, 1fr); } }
+.hl-use-body > div { min-width: 0; }
 
 .hl-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: rgba(18, 17, 16, .94); color: var(--paper); }
 .hl-dialog::backdrop { background: transparent; }
@@ -284,7 +290,7 @@ button { font: inherit; color: inherit; }
 @keyframes hlIn { from { opacity: 0; } }
 .hl-dhead { display: flex; justify-content: space-between; align-items: center; padding: 16px var(--gutter); border-bottom: 1px solid var(--night-rule); }
 .hl-dhead b { font: 400 26px/1 var(--serif); font-weight: 400; } .hl-dhead .mono { color: var(--night-muted); margin-left: 14px; }
-.hl-close { all: unset; cursor: pointer; padding: 10px 0 10px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
+.hl-close { all: unset; cursor: pointer; padding: 12px 0 12px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
 .hl-dbody { display: flex; gap: 40px; align-items: center; justify-content: center; padding: 20px; min-height: 0; }
 .hl-dshot { flex: none; }
 .hl-dpw { position: relative; flex: none; display: flex; gap: 14px; align-items: flex-start; }
@@ -292,7 +298,7 @@ button { font: inherit; color: inherit; }
 .hl-dphone::-webkit-scrollbar { display: none; }
 .hl-fold { position: relative; flex: none; width: 116px; padding: 7px 0 0 16px; border-top: 1px dashed var(--night-muted); color: var(--night-muted); font-size: 10px; line-height: 1.5; }
 .hl-dview { display: none; gap: 4px; }
-.hl-dview button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
+.hl-dview button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
 .hl-dview button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 .hl-dialog[data-view="desk"] .hl-dpw, .hl-dialog[data-view="phone"] .hl-dshot { display: none; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
@@ -671,6 +677,7 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="bar" id="bar">
   <a class="mark" href="../index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
   <div class="here"><a class="here-step" href="../stats-lab/index.html" aria-label="Previous: Stats Lab" title="Stats Lab">←</a><p class="here-now" aria-label="You are on Gallery Lab"><b>Gallery</b><i>LAB</i></p><a class="here-step" href="../features-lab/index.html" aria-label="Next: Features Lab" title="Features Lab">→</a></div>
@@ -686,7 +693,7 @@ button { font: inherit; color: inherit; }
   </nav>
 </header>
 <div class="labs-scrim" data-labs-close aria-hidden="true"></div>
-<main>
+<main id="main">
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Gallery Lab</span><span>23 recipes · 8 families · 8 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to show the real work.</em></h1>
@@ -738,12 +745,12 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="index-hover-preview" data-carrier="list" data-inter="preview" data-kinds="cases photos videos" data-niches="architecture-studio creative-agency designer-portfolio photographer-portfolio">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk01">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk01">
   <div class="wk-hd wkx-cap"><span>Noor Studio · Selected work, 2016–2025</span><span>(24 projects)</span></div>
   <ol><li class="dim"><b>Haveli Courtyard House</b><span>Private client</span><span>Residential</span><span class="wkx-tn">2024</span></li><li class="on"><b>Gulberg Library</b><span>City library board</span><span>Civic</span><span class="wkx-tn">2023</span></li><li class="dim"><b>Ravi Riverfront Pavilion</b><span>Parks department</span><span>Landscape</span><span class="wkx-tn">2022</span></li><li class="dim"><b>Model Town Clinic</b><span>Shifa Trust</span><span>Healthcare</span><span class="wkx-tn">2021</span></li><li class="dim"><b>F-7 Studio Offices</b><span>Daftar</span><span>Workplace</span><span class="wkx-tn">2020</span></li><li class="dim"><b>Clifton School Wing</b><span>The Learning Trust</span><span>Education</span><span class="wkx-tn">2019</span></li></ol>
   <div class="wk-pv"><img class="wkx-cover" src="https://images.unsplash.com/photo-1574958269340-fa927503f3dd?auto=format&fit=crop&w=800&q=72" alt="Gulberg Library at dusk" loading="lazy" decoding="async"></div><span class="wk-cur">View case →</span>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq01"><div class="wq-hd wqx-cap"><span>Selected work, 2016–2025</span><span>(24)</span></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq01"><div class="wq-hd wqx-cap"><span>Selected work, 2016–2025</span><span>(24)</span></div>
   <ul><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1688850771112-57db075cca0c?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Haveli Courtyard House</b><span>Private client · 2024</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1574958269340-fa927503f3dd?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Gulberg Library</b><span>Library board · 2023</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Ravi Riverfront Pavilion</b><span>Parks department · 2022</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Model Town Clinic</b><span>Shifa Trust · 2021</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>F-7 Studio Offices</b><span>Daftar · 2020</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Clifton School Wing</b><span>The Learning Trust · 2019</span></span><i class="wqx-go">→</i></li></ul>
   <span class="wqx-btn">See the full index · 24</span></div></div>
       <div class="hl-meta">
@@ -789,14 +796,14 @@ Ravi Riverfront Pavilion   Parks dept.      Landscape     2022   └────
       </div>
     </article>
     <article class="hl-card" id="archive-table" data-carrier="list" data-inter="filter" data-kinds="cases photos" data-niches="architecture-studio law-consulting designer-portfolio developer-tool creative-agency">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk02">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk02">
   <div class="wk-top"><h2>Every project since 2004 <span>· 186</span></h2><div class="wk-tools"><span class="wk-s">Search projects, clients, cities…</span><span class="wkx-chip on">Year ↓</span><span class="wkx-chip">Service</span><span class="wkx-chip">City</span></div></div>
   <table><thead><tr><th>Year</th><th></th><th>Project</th><th>Client</th><th>Service</th><th>City</th></tr></thead><tbody>
   <tr><td class="y">2025</td><td class="t"><img class="" src="https://images.unsplash.com/photo-1574958269340-fa927503f3dd?auto=format&fit=crop&w=160&q=72" alt="" loading="lazy" decoding="async"></td><td class="p">Gulberg Library<span class="wk-case">★ CASE</span></td><td class="m">City library board</td><td class="m">Civic</td><td class="m">Lahore</td></tr><tr><td class="y">2024</td><td class="t"></td><td class="p">Textile mill offices</td><td class="m">Private client</td><td class="m">Workplace</td><td class="m">Faisalabad</td></tr><tr><td class="y">2024</td><td class="t"><img class="" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=160&q=72" alt="" loading="lazy" decoding="async"></td><td class="p">DHA Phase 6 house<span class="wk-case">★ CASE</span></td><td class="m">Private client</td><td class="m">Residential</td><td class="m">Lahore</td></tr><tr><td class="y">2023</td><td class="t"></td><td class="p">Clifton school extension</td><td class="m">The Learning Trust</td><td class="m">Education</td><td class="m">Karachi</td></tr><tr><td class="y">2023</td><td class="t"></td><td class="p">Blue Area showroom</td><td class="m">Daftar</td><td class="m">Retail</td><td class="m">Islamabad</td></tr><tr><td class="y">2022</td><td class="t"><img class="" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=160&q=72" alt="" loading="lazy" decoding="async"></td><td class="p">Haveli courtyard restoration<span class="wk-case">★ CASE</span></td><td class="m">Heritage trust</td><td class="m">Heritage</td><td class="m">Lahore</td></tr><tr><td class="y">2022</td><td class="t"></td><td class="p">Ravi riverfront pavilion</td><td class="m">Parks department</td><td class="m">Landscape</td><td class="m">Lahore</td></tr><tr><td class="y">2021</td><td class="t"></td><td class="p">Model Town clinic</td><td class="m">Shifa Trust</td><td class="m">Healthcare</td><td class="m">Lahore</td></tr><tr><td class="y">2021</td><td class="t"></td><td class="p">Multan cold store</td><td class="m">Private client</td><td class="m">Industrial</td><td class="m">Multan</td></tr><tr><td class="y">2020</td><td class="t"><img class="" src="https://images.unsplash.com/photo-1688850771112-57db075cca0c?auto=format&fit=crop&w=160&q=72" alt="" loading="lazy" decoding="async"></td><td class="p">Anarkali haveli survey<span class="wk-case">★ CASE</span></td><td class="m">Heritage trust</td><td class="m">Heritage</td><td class="m">Lahore</td></tr><tr><td class="y">2020</td><td class="t"></td><td class="p">Saddar bookshop</td><td class="m">Private client</td><td class="m">Retail</td><td class="m">Karachi</td></tr>
   </tbody></table>
   <div class="wk-more"><span>Showing 11 of 186 · client names shown with permission</span><span>Show 25 more ↓</span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq02"><h2>Every project since 2004 <span>· 186</span></h2><div class="wq-s">Search projects…</div><div class="wq-t"><span>Sort: Year ↓</span><span>Filter · 0</span></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq02"><h2>Every project since 2004 <span>· 186</span></h2><div class="wq-s">Search projects…</div><div class="wq-t"><span>Sort: Year ↓</span><span>Filter · 0</span></div>
   <ul><li><span class="wq-y">2025</span><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1574958269340-fa927503f3dd?auto=format&fit=crop&w=160&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Gulberg Library<span class="wq-c">CASE</span></b><small>Library board · Civic · Lahore</small></span></li><li><span class="wq-y">2024</span><span><b>Textile mill offices</b><small>Private client · Workplace · Faisalabad</small></span></li><li><span class="wq-y">2024</span><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=160&q=72" alt="" loading="lazy" decoding="async"></span><span><b>DHA Phase 6 house<span class="wq-c">CASE</span></b><small>Private client · Residential · Lahore</small></span></li><li><span class="wq-y">2023</span><span><b>Clifton school extension</b><small>The Learning Trust · Education · Karachi</small></span></li><li><span class="wq-y">2023</span><span><b>Blue Area showroom</b><small>Daftar · Retail · Islamabad</small></span></li><li><span class="wq-y">2022</span><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=160&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Haveli courtyard restoration<span class="wq-c">CASE</span></b><small>Heritage trust · Heritage · Lahore</small></span></li></ul>
   <span class="wqx-btn">Show 20 more</span></div></div>
       <div class="hl-meta">
@@ -841,7 +848,7 @@ YEAR  ·  PROJECT                         CLIENT          SERVICE      CITY
       </div>
     </article>
     <article class="hl-card" id="logo-wall-cases" data-carrier="logos" data-inter="open" data-kinds="cases" data-niches="saas fintech ai-product developer-tool creative-agency">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk03">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk03">
   <div class="wk-hd"><h2>Teams that run their books on Ledgerly.</h2><p>9 of these are written up as cases. Logos shown with each company's permission.</p></div>
   <div class="wk-g">
     <div class="wk-t case"><span class="wk-l" style="font:800 26px Archivo;font-stretch:125%">NOORI TEX</span></div>
@@ -855,7 +862,7 @@ YEAR  ·  PROJECT                         CLIENT          SERVICE      CITY
   </div>
   <div class="wk-ft"><span>Tiles with ↗ open a written case; the rest are clients without one yet.</span><b>All 9 cases →</b></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq03"><h2>Teams that run their books on Ledgerly.</h2><p class="wq-p">9 written up as cases · logos shown with permission</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq03"><h2>Teams that run their books on Ledgerly.</h2><p class="wq-p">9 written up as cases · logos shown with permission</p>
   <div class="wq-g"><a class="wq-t"><span class="wq-l" style="font:800 18px Archivo;font-stretch:125%">NOORI TEX</span><p>Stock counts reconcile daily</p><i>Read the case →</i></a><a class="wq-t"><span class="wq-l" style="font:700 20px 'Bricolage Grotesque'">daftar.</span><p>Month-end close from 9 days to 2</p><i>Read the case →</i></a><a class="wq-t"><span class="wq-l" style="font:italic 600 21px 'Bodoni Moda'">Dawakhana</span><p>Three branches on one ledger</p><i>Read the case →</i></a><a class="wq-t"><span class="wq-l" style="font:700 20px 'Bricolage Grotesque';letter-spacing:-.04em">bakeri.</span><p>GST filing in an afternoon</p><i>Read the case →</i></a></div>
   <div class="wq-pl"><span style="font:300 13px Archivo;letter-spacing:.25em">SAFAR</span><span style="font-weight:700">kitaab.pk</span><span style="font:600 15px Fraunces">Chaiwala</span></div></div></div>
       <div class="hl-meta">
@@ -909,14 +916,14 @@ YEAR  ·  PROJECT                         CLIENT          SERVICE      CITY
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="outcome-cards" data-carrier="cards" data-inter="open" data-kinds="cases" data-niches="creative-agency designer-portfolio saas fintech ai-product nonprofit edtech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk04">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk04">
   <div class="wk-hd"><h2>Brands we grew, and by how much.</h2><a>All 18 projects →</a></div>
   <div class="wk-g">
     <article class="wk-c"><div class="wk-f"><img class="wkx-cover" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1000&q=72" alt="Black and red shopping bags with rope handles, packaging for Noori Textiles" loading="lazy" decoding="async"></div><p class="wkx-cap">Noori Textiles · Identity, packaging, web</p><h3>From a market stall to an online store</h3><div class="wk-o"><b class="wkx-tn">+38%</b><span>online orders in six months<br>Shopify data, Jan–Jun 2025</span></div></article>
     <article class="wk-c"><div class="wk-f"><img class="wkx-cover" src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=72" alt="The Daftar app's dashboard on a phone held over a desk" loading="lazy" decoding="async"></div><p class="wkx-cap">Daftar · Product design</p><h3>An accounts app shop owners finish</h3><div class="wk-o"><b class="wkx-tn">71%</b><span>finish setup on day one<br>was 32% · in-app data</span></div></article>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq04"><h2>Brands we grew, and by how much.</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq04"><h2>Brands we grew, and by how much.</h2>
   <article><div class="wq-f"><img class="wqx-cover" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=700&q=72" alt="Packaging for Noori Textiles" loading="lazy" decoding="async"></div><p class="wqx-cap">Noori Textiles · Identity, web</p><h3>From a market stall to an online store</h3><div class="wq-o"><b class="wqx-tn">+38%</b><span>online orders in six months<br>Shopify data, Jan–Jun 2025</span></div></article>
   <article><div class="wq-f"><img class="wqx-cover" src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=700&q=72" alt="The Daftar app" loading="lazy" decoding="async"></div><p class="wqx-cap">Daftar · Product design</p><h3>An accounts app shop owners finish</h3><div class="wq-o"><b class="wqx-tn">71%</b><span>finish setup on day one<br>was 32% · in-app data</span></div></article>
   <span class="wqx-btn">All 18 projects</span></div></div>
@@ -964,13 +971,13 @@ in six months · Shopify data      42 SKUs, one system</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="fullbleed-stack" data-carrier="cards" data-inter="open" data-kinds="cases photos listings" data-niches="architecture-studio creative-agency real-estate photographer-portfolio hotel-travel">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk05">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk05">
   <div class="wk-p"><img class="wkx-cover" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=72" alt="The DHA Phase 6 house at dusk, timber screens lit from inside" loading="lazy" decoding="async"></div>
   <div class="wk-tx"><p class="wkx-cap">Selected work · Residential</p><h2>DHA Phase 6 House</h2><div class="wk-m"><span>Private client · Lahore · 2024</span><span class="wkx-btn">View project →</span></div></div>
   <span class="wk-n">01 / 05</span>
   <div class="wk-next"><img class="wkx-cover" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=72" alt="" loading="lazy" decoding="async"><span>Haveli Courtyard Restoration</span><i>02 / 05</i></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq05"><a class="wq-p"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=700&q=72" alt="DHA Phase 6 House" loading="lazy" decoding="async"><div class="wq-t"><p class="wqx-cap">Selected work</p><h2>DHA Phase 6 House</h2><div class="wq-m"><span>Private client · Lahore · 2024</span><i>01 / 05</i></div><span class="wqx-btn">View project</span></div></a><a class="wq-p"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=72" alt="Haveli Courtyard Restoration" loading="lazy" decoding="async"><div class="wq-t"><p class="wqx-cap">Selected work</p><h2>Haveli Courtyard Restoration</h2><div class="wq-m"><span>Heritage trust · Lahore · 2022</span><i>02 / 05</i></div></div></a><span class="wqx-btn wq-ix">See all 24 projects</span></div></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq05"><a class="wq-p"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=700&q=72" alt="DHA Phase 6 House" loading="lazy" decoding="async"><div class="wq-t"><p class="wqx-cap">Selected work</p><h2>DHA Phase 6 House</h2><div class="wq-m"><span>Private client · Lahore · 2024</span><i>01 / 05</i></div><span class="wqx-btn">View project</span></div></a><a class="wq-p"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=72" alt="Haveli Courtyard Restoration" loading="lazy" decoding="async"><div class="wq-t"><p class="wqx-cap">Selected work</p><h2>Haveli Courtyard Restoration</h2><div class="wq-m"><span>Heritage trust · Lahore · 2022</span><i>02 / 05</i></div></div></a><span class="wqx-btn wq-ix">See all 24 projects</span></div></div>
       <div class="hl-meta">
         <div class="hl-row mono"><span>R05</span><button class="hl-copy" type="button" data-copy='work: "fullbleed-stack"' aria-label="Copy Work id fullbleed-stack">fullbleed-stack<span aria-hidden="true">⧉</span></button></div>
         <h3 class="hl-name">Full-screen projects that stack</h3>
@@ -1015,11 +1022,11 @@ in six months · Shopify data      42 SKUs, one system</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="feature-plus-list" data-carrier="cards" data-inter="open" data-kinds="cases videos" data-niches="creative-agency designer-portfolio saas ai-product developer-tool music-artist law-consulting">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk06">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk06">
   <article><p class="wkx-cap">Latest work</p><div class="wk-f"><img class="wkx-cover" src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1000&q=72" alt="A plain canvas tote bag hanging on a pale wall" loading="lazy" decoding="async"></div><span class="wk-tag">NEW · 2025</span><h2>Noori Textiles goes online</h2><p class="wk-s">A Faisalabad mill sold only to wholesalers. We named the retail line, drew the identity and built a shop that ships the same fabric to homes across Pakistan. Online orders rose 38% in six months.</p></article>
   <aside><ul><li><img class="" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"><div><b>Bakeri packaging</b><span>Bakeri · Packaging</span></div><i>2025</i></li><li><img class="" src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"><div><b>Daftar app</b><span>Daftar · Product</span></div><i>2024</i></li><li><img class="" src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"><div><b>Ravi FM rebrand</b><span>Ravi FM · Identity</span></div><i>2024</i></li><li><img class="" src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"><div><b>Mimar wayfinding</b><span>Mimar · Signage</span></div><i>2023</i></li></ul><p class="wk-all">All 18 projects →</p></aside>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq06"><p class="wqx-cap">Latest work</p><div class="wq-f"><img class="wqx-cover" src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=72" alt="A canvas tote for Noori Textiles" loading="lazy" decoding="async"></div><span class="wq-tag">NEW · 2025</span><h2>Noori Textiles goes online</h2><p class="wq-s">A Faisalabad mill sold only to wholesalers. We named the retail line, drew the identity and built a shop. Online orders rose 38% in six months.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq06"><p class="wqx-cap">Latest work</p><div class="wq-f"><img class="wqx-cover" src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=72" alt="A canvas tote for Noori Textiles" loading="lazy" decoding="async"></div><span class="wq-tag">NEW · 2025</span><h2>Noori Textiles goes online</h2><p class="wq-s">A Faisalabad mill sold only to wholesalers. We named the retail line, drew the identity and built a shop. Online orders rose 38% in six months.</p>
   <ul><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Bakeri packaging</b><span>Bakeri · 2025</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Daftar app</b><span>Daftar · 2024</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Ravi FM rebrand</b><span>Ravi FM · 2024</span></span><i class="wqx-go">→</i></li></ul></div></div>
       <div class="hl-meta">
         <div class="hl-row mono"><span>R06</span><button class="hl-copy" type="button" data-copy='work: "feature-plus-list"' aria-label="Copy Work id feature-plus-list">feature-plus-list<span aria-hidden="true">⧉</span></button></div>
@@ -1074,12 +1081,12 @@ Three lines: problem, what we made, result.  Read the case →</pre></dd></div>
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="filter-grid" data-carrier="grid" data-inter="filter" data-kinds="cases photos products" data-niches="architecture-studio creative-agency fashion-ecommerce kids-toys edtech developer-tool furniture-home">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk07">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk07">
   <div class="wk-hd"><h2>Interiors, homes and workplaces</h2><span class="wk-n">11 of 34 shown</span></div>
   <div class="wk-f"><span class="wkx-chip">All <i>34</i></span><span class="wkx-chip">Residential <i>14</i></span><span class="wkx-chip">Workplace <i>9</i></span><span class="wkx-chip on">Interiors <i>11</i></span><span class="wkx-chip">Hospitality <i>6</i></span></div>
   <div class="wk-g"><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=72" alt="Model Town living room" loading="lazy" decoding="async"></span><figcaption><b>Model Town living room</b><span>Interiors · 2024</span></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=72" alt="Gulberg dining and stair" loading="lazy" decoding="async"></span><figcaption><b>Gulberg dining and stair</b><span>Interiors · 2024</span></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=700&q=72" alt="Bahria Town kitchen" loading="lazy" decoding="async"></span><figcaption><b>Bahria Town kitchen</b><span>Interiors · 2023</span></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=72" alt="DHA reading corner" loading="lazy" decoding="async"></span><figcaption><b>DHA reading corner</b><span>Interiors · 2023</span></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=72" alt="Clifton guest suite" loading="lazy" decoding="async"></span><figcaption><b>Clifton guest suite</b><span>Interiors · 2022</span></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=700&q=72" alt="F-7 apartment" loading="lazy" decoding="async"></span><figcaption><b>F-7 apartment</b><span>Interiors · 2022</span></figcaption></figure></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq07"><h2>Interiors, homes and workplaces</h2><p class="wq-n">11 of 34 shown</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq07"><h2>Interiors, homes and workplaces</h2><p class="wq-n">11 of 34 shown</p>
   <div class="wqx-chips " data-swipe><span class="wqx-chip on">Interiors <i>11</i></span><span class="wqx-chip">All <i>34</i></span><span class="wqx-chip">Residential <i>14</i></span><span class="wqx-chip">Workplace <i>9</i></span><span class="wqx-chip">Hospitality <i>6</i></span></div>
   <figure><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=72" alt="Model Town living room" loading="lazy" decoding="async"></span><figcaption><b>Model Town living room</b><span>2024</span></figcaption></figure><figure><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=72" alt="Gulberg dining and stair" loading="lazy" decoding="async"></span><figcaption><b>Gulberg dining and stair</b><span>2024</span></figcaption></figure><figure><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=700&q=72" alt="Bahria Town kitchen" loading="lazy" decoding="async"></span><figcaption><b>Bahria Town kitchen</b><span>2023</span></figcaption></figure>
   <span class="wqx-btn">Show 8 more</span></div></div>
@@ -1126,12 +1133,12 @@ Res · 2024 Com · 2023      Int · 2024</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="masonry-gallery" data-carrier="grid" data-inter="open" data-kinds="photos dishes" data-niches="photographer-portfolio wedding event-conference hotel-travel restaurant fitness-gym">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk08">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk08">
   <div class="wk-hd"><h2>Weddings, 2024</h2><span class="wkx-cap">Sana Rauf Photography · 64 photographs</span></div>
   <div class="wk-m"><img style="aspect-ratio:3/4" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:4/3" src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:4/5" src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:3/2" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:2/3" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:1/1" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:4/5" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:3/4" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:3/2" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:1/1" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:4/5" src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:3/2" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=520&q=72" alt="" loading="lazy" decoding="async"></div>
   <div class="wk-fade"><span class="wkx-btn">More photographs</span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq08"><h2>Weddings, 2024</h2><p class="wqx-cap">Sana Rauf Photography · 64 photographs</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq08"><h2>Weddings, 2024</h2><p class="wqx-cap">Sana Rauf Photography · 64 photographs</p>
   <div class="wq-m"><div class="wq-c"><img style="aspect-ratio:3/4" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=360&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:4/5" src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=360&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:1/1" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=360&q=72" alt="" loading="lazy" decoding="async"></div><div class="wq-c"><img style="aspect-ratio:4/3" src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=360&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:2/3" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=360&q=72" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:1/1" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=360&q=72" alt="" loading="lazy" decoding="async"></div></div>
   <span class="wqx-btn">More photographs</span>
   <div class="wq-v" role="dialog" aria-label="Photo viewer"><small>TAP A PHOTO: THE VIEWER</small><span class="wq-x">✕</span><img class="" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=72" alt="Sana and Ali under the balloons at their garden Nikah" loading="lazy" decoding="async"><p><span>Sana &amp; Ali, a garden Nikah</span><span>3 / 64</span></p></div></div></div>
@@ -1178,7 +1185,7 @@ Res · 2024 Com · 2023      Int · 2024</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="bento-mixed" data-carrier="grid" data-inter="open" data-kinds="cases photos products" data-niches="designer-portfolio creative-agency architecture-studio furniture-home ai-product">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk09">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk09">
   <div class="wk-i a"><h2>Hiba Noor,<br>product designer</h2><p>Eight projects from five years: two apps, a dashboard, three identities and a type system.</p></div>
   <a class="b"><img class="wkx-cover" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=72" alt="Lilac and orange wave artwork from the Daftar identity" loading="lazy" decoding="async"><span class="wk-c">Daftar identity · 2024</span></a>
   <a class="c"><img class="wkx-cover" src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=700&q=72" alt="The Ravi FM app on a phone resting on a laptop" loading="lazy" decoding="async"><span class="wk-c">Ravi FM app · 2025</span></a>
@@ -1186,7 +1193,7 @@ Res · 2024 Com · 2023      Int · 2024</pre></dd></div>
   <a class="e"><img class="wkx-cover" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=72" alt="Ledgerly reports dashboard on a laptop" loading="lazy" decoding="async"><span class="wk-c">Ledgerly · 2023</span></a>
   <a class="f"><img class="wkx-cover" src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=72" alt="Colourful bubbles, packaging artwork for Bakeri" loading="lazy" decoding="async"><span class="wk-c">Bakeri packaging · 2022</span></a>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq09"><div class="wq-i"><h2>Hiba Noor, product designer</h2><p>Eight projects from five years: two apps, a dashboard, three identities and a type system.</p></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq09"><div class="wq-i"><h2>Hiba Noor, product designer</h2><p>Eight projects from five years: two apps, a dashboard, three identities and a type system.</p></div>
   <div class="wq-g"><a class="lead"><img class="wqx-cover" src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=600&q=72" alt="Ravi FM app · 2025" loading="lazy" decoding="async"><span class="wq-c">Ravi FM app · 2025</span></a><a class=""><img class="wqx-cover" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=72" alt="Daftar identity" loading="lazy" decoding="async"><span class="wq-c">Daftar identity</span></a><a class=""><img class="wqx-cover" src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=72" alt="Safar illustrations" loading="lazy" decoding="async"><span class="wq-c">Safar illustrations</span></a><a class=""><img class="wqx-cover" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=72" alt="Ledgerly · 2023" loading="lazy" decoding="async"><span class="wq-c">Ledgerly · 2023</span></a><a class=""><img class="wqx-cover" src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=72" alt="Bakeri packaging" loading="lazy" decoding="async"><span class="wq-c">Bakeri packaging</span></a></div>
   <span class="wqx-btn">All eight projects</span></div></div>
       <div class="hl-meta">
@@ -1233,11 +1240,11 @@ Res · 2024 Com · 2023      Int · 2024</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="series-covers" data-carrier="grid" data-inter="open" data-kinds="photos videos products" data-niches="photographer-portfolio wedding music-artist hotel-travel fashion-ecommerce">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk10">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk10">
   <div class="wk-hd"><h2>Stories</h2><span class="wkx-cap">18 series · 1,240 photographs</span></div>
   <div class="wk-g"><a><div class="wk-st"><img class="bk" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=72" alt="" loading="lazy" decoding="async"><img class="bk2" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=72" alt="" loading="lazy" decoding="async"><img class="fr" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=72" alt="Sana and Ali, a garden Nikah" loading="lazy" decoding="async"></div><h3>Sana &amp; Ali, a garden Nikah</h3><p class="wk-m"><span>Lahore · Mar 2024</span><span>48 photographs</span></p></a><a><div class="wk-st"><img class="fr" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=700&q=72" alt="Hunza in October" loading="lazy" decoding="async"></div><h3>Hunza in October</h3><p class="wk-m"><span>Hunza · Oct 2023</span><span>36 photographs</span></p></a><a><div class="wk-st"><img class="fr" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=700&q=72" alt="Mehreen and Omer by the sea" loading="lazy" decoding="async"></div><h3>Mehreen &amp; Omer by the sea</h3><p class="wk-m"><span>Karachi · Dec 2024</span><span>52 photographs</span></p></a></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq10"><h2>Stories</h2><p class="wqx-cap">18 series · 1,240 photographs</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq10"><h2>Stories</h2><p class="wqx-cap">18 series · 1,240 photographs</p>
   <a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=72" alt="Sana and Ali, a garden Nikah" loading="lazy" decoding="async"></span><h3>Sana &amp; Ali, a garden Nikah</h3><p class="wq-m"><span>Lahore · Mar 2024</span><span>48 photographs</span></p></a><a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=700&q=72" alt="Hunza in October" loading="lazy" decoding="async"></span><h3>Hunza in October</h3><p class="wq-m"><span>Hunza · Oct 2023</span><span>36 photographs</span></p></a>
   <span class="wqx-btn">All 18 stories</span></div></div>
       <div class="hl-meta">
@@ -1293,12 +1300,12 @@ Lahore · Mar 2024 Hunza · Oct 2023  Karachi · Dec 2024
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="horizontal-strip" data-carrier="strip" data-inter="swipe" data-kinds="cases photos listings products" data-niches="creative-agency real-estate designer-portfolio hotel-travel music-artist event-conference photographer-portfolio">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk11">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk11">
   <div class="wk-hd"><p class="wkx-cap">Handed over in 2024</p><h2>Seven homes, built and lived in.</h2><p class="wk-p">Every one photographed after the family moved in, not on the day we finished.</p></div>
   <div class="wk-s"><a class="wk-c"><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=72" alt="Bahria Town villa" loading="lazy" decoding="async"></span><b>Bahria Town villa</b><i>1 kanal · handed over May 2024</i></a><a class="wk-c"><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=72" alt="DHA Phase 7 house" loading="lazy" decoding="async"></span><b>DHA Phase 7 house</b><i>2 kanal · handed over Aug 2024</i></a><a class="wk-c"><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=72" alt="Gulberg corner house" loading="lazy" decoding="async"></span><b>Gulberg corner house</b><i>1 kanal · Oct 2024</i></a></div>
   <span class="wk-scr">SCROLL ↓ MOVES THE STRIP →</span><span class="wk-ct">03 / 07</span><div class="wk-bar"><i></i></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq11"><p class="wqx-cap">Handed over in 2024</p><h2>Seven homes, built and lived in.</h2><p class="wq-p">Photographed after the family moved in.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq11"><p class="wqx-cap">Handed over in 2024</p><h2>Seven homes, built and lived in.</h2><p class="wq-p">Photographed after the family moved in.</p>
   <div class="wqx-sw" data-swipe><a class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=72" alt="Bahria Town villa" loading="lazy" decoding="async"></span><b>Bahria Town villa</b><i>1 kanal · May 2024</i></a><a class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=72" alt="DHA Phase 7 house" loading="lazy" decoding="async"></span><b>DHA Phase 7 house</b><i>2 kanal · Aug 2024</i></a><a class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=72" alt="Gulberg corner house" loading="lazy" decoding="async"></span><b>Gulberg corner house</b><i>1 kanal · Oct 2024</i></a></div>
   <div class="wqx-cnt"><span>1 / 7</span><span class="wqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div><span class="wqx-btn">All homes we've built</span></div></div>
       <div class="hl-meta">
@@ -1344,14 +1351,14 @@ Lahore · Mar 2024 Hunza · Oct 2023  Karachi · Dec 2024
       </div>
     </article>
     <article class="hl-card" id="filmstrip-viewer" data-carrier="strip" data-inter="swipe" data-kinds="photos listings products" data-niches="hotel-travel real-estate automotive jewelry photographer-portfolio wedding">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk12">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk12">
   <div><p class="wkx-cap">Rooms · Karimabad Lodge, Hunza</p><h2>The Garden Suite</h2>
     <div class="wk-st"><img class="wkx-cover" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=72" alt="The Garden Suite: king bed facing the terrace doors" loading="lazy" decoding="async"><span class="wk-ar l">‹</span><span class="wk-ar r">›</span></div>
     <div class="wk-cp"><span>King bed facing the terrace doors, morning light</span><span>4 / 12</span></div>
     <div class="wk-fs"><img class="" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"><img class="on" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></div></div>
   <aside><dl><div><dt>Size</dt><dd>42 m²</dd></div><div><dt>Bed</dt><dd>King</dd></div><div><dt>Sleeps</dt><dd>2 + 1 child</dd></div><div><dt>Outside</dt><dd>Garden terrace</dd></div><div><dt>From</dt><dd class="wkx-tn">PKR 38,000 / night</dd></div></dl><span class="wkx-btn">Check dates</span><p class="wk-n">Every photo is this suite. Nothing staged or rendered.</p></aside>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq12"><p class="wqx-cap">Rooms · Karimabad Lodge</p><h2>The Garden Suite</h2><p class="wq-f">42 m² · King bed · Garden terrace</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq12"><p class="wqx-cap">Rooms · Karimabad Lodge</p><h2>The Garden Suite</h2><p class="wq-f">42 m² · King bed · Garden terrace</p>
   <div class="wqx-sw" data-swipe><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"></span><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"></span><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"></span><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"></span></div>
   <div class="wqx-cnt"><span>4 / 12</span><span class="wqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div><p class="wq-cp">King bed facing the terrace doors, morning light</p>
   <dl><div><dt>Sleeps</dt><dd>2 + 1 child</dd></div><div><dt>From</dt><dd class="wqx-tn">PKR 38,000 / night</dd></div></dl><span class="wqx-btn">Check dates</span></div></div>
@@ -1398,14 +1405,14 @@ Lahore · Mar 2024 Hunza · Oct 2023  Karachi · Dec 2024
       </div>
     </article>
     <article class="hl-card" id="reel-grid" data-carrier="grid" data-inter="play" data-kinds="videos" data-niches="music-artist creative-agency event-conference wedding automotive edtech fitness-gym">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk13">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk13">
   <div class="wk-hd"><h2>Films</h2><span class="wkx-cap">Lantern Films, Karachi · captions on every film</span></div>
   <div class="wk-g">
     <a class="wk-v big"><img class="wkx-cover" src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1000&q=72" alt="" loading="lazy" decoding="async"><span class="wkx-play"></span><span class="wk-d">02:10</span><span class="wk-t"><b>Showreel 2025</b><span>Nine clients, two minutes</span></span></a>
     <a class="wk-v"><img class="wkx-cover" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=600&q=72" alt="" loading="lazy" decoding="async"><span class="wkx-play"></span><span class="wk-d">03:05</span><span class="wk-t"><b>Ravi FM live sessions</b><span>Ravi FM · 2025</span></span></a><a class="wk-v"><img class="wkx-cover" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=72" alt="" loading="lazy" decoding="async"><span class="wkx-play"></span><span class="wk-d">00:45</span><span class="wk-t"><b>Behind the shoot</b><span>Bakeri · 2024</span></span></a><a class="wk-v"><img class="wkx-cover" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=600&q=72" alt="" loading="lazy" decoding="async"><span class="wkx-play"></span><span class="wk-d">01:42</span><span class="wk-t"><b>Lahore Music Meet</b><span>LMM · 2024</span></span></a><a class="wk-v"><img class="wkx-cover" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=72" alt="" loading="lazy" decoding="async"><span class="wkx-play"></span><span class="wk-d">00:30</span><span class="wk-t"><b>A voice for Chaiwala</b><span>Chaiwala &amp; Co · 2024</span></span></a><a class="wk-v"><img class="wkx-cover" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=72" alt="" loading="lazy" decoding="async"><span class="wkx-play"></span><span class="wk-d">04:20</span><span class="wk-t"><b>Mehreen &amp; Omer</b><span>Wedding film · 2023</span></span></a>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq13"><h2>Films</h2><p class="wqx-cap">Posters only · tap to play with sound · captions on</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq13"><h2>Films</h2><p class="wqx-cap">Posters only · tap to play with sound · captions on</p>
   <a class="wq-v"><img class="wqx-cover" src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wq-pl" role="img" aria-label="Play Showreel 2025"></span><span class="wq-d">02:10</span></a><p class="wq-t"><b>Showreel 2025</b><span>Nine clients, two minutes</span></p><a class="wq-v"><img class="wqx-cover" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wq-pl" role="img" aria-label="Play Ravi FM live sessions"></span><span class="wq-d">03:05</span></a><p class="wq-t"><b>Ravi FM live sessions</b><span>Ravi FM · 2025</span></p><a class="wq-v"><img class="wqx-cover" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wq-pl" role="img" aria-label="Play Behind the shoot"></span><span class="wq-d">00:45</span></a><p class="wq-t"><b>Behind the shoot</b><span>Bakeri · 2024</span></p>
   <span class="wqx-btn">All 14 films</span></div></div>
       <div class="hl-meta">
@@ -1460,13 +1467,13 @@ Lahore · Mar 2024 Hunza · Oct 2023  Karachi · Dec 2024
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="property-listings" data-carrier="listing" data-inter="filter" data-kinds="listings" data-niches="real-estate automotive hotel-travel furniture-home">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk14">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk14">
   <div class="wk-hd"><h2>Homes for sale in DHA Lahore <span>· 28</span></h2><span style="font-size:15px">Sort: <b>Newest</b></span></div>
   <div class="wk-fb"><span><span><small>Type</small>House</span>▾</span><span><span><small>Area</small>DHA, all phases</span>▾</span><span><span><small>Price</small>PKR 3–10 crore</span>▾</span><span><span><small>Beds</small>3+</span>▾</span><span class="go">Show 28</span></div>
   <div class="wk-g"><article class="wk-c "><div class="wk-ph"><img class="wkx-cover" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wk-st s1">FOR SALE</span><span class="wk-sv">♡</span></div><div class="wk-b"><p class="wk-pr wkx-tn">PKR 9.5 crore</p><p class="wk-fx"><span>5 bd</span><span>·</span><span>6 ba</span><span>·</span><span>1 kanal</span></p><p class="wk-loc">Phase 6, Block C, DHA Lahore</p></div></article><article class="wk-c "><div class="wk-ph"><img class="wkx-cover" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wk-st s2">UNDER OFFER</span><span class="wk-sv">♡</span></div><div class="wk-b"><p class="wk-pr wkx-tn">PKR 6.1 crore</p><p class="wk-fx"><span>4 bd</span><span>·</span><span>5 ba</span><span>·</span><span>1 kanal</span></p><p class="wk-loc">Phase 7, Block U, DHA Lahore</p></div></article><article class="wk-c sold"><div class="wk-ph"><img class="wkx-cover" src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wk-st s3">SOLD</span><span class="wk-sv">♡</span></div><div class="wk-b"><p class="wk-pr wkx-tn">PKR 4.2 crore</p><p class="wk-fx"><span>3 bd</span><span>·</span><span>4 ba</span><span>·</span><span>10 marla</span></p><p class="wk-loc">Phase 8, Air Avenue, DHA Lahore</p></div></article></div>
   <div class="wk-ft"><span>Showing 3 of 28 · prices and status checked this week</span><b>Show more homes</b></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq14"><h2>Homes for sale in DHA Lahore <span>· 28</span></h2><div class="wq-t"><span>Filters · 2</span><span>Sort: Newest</span></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq14"><h2>Homes for sale in DHA Lahore <span>· 28</span></h2><div class="wq-t"><span>Filters · 2</span><span>Sort: Newest</span></div>
   <article><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wq-st s1">FOR SALE</span><span class="wq-sv">♡</span></div><div class="wq-b"><p class="wq-pr wqx-tn">PKR 9.5 crore</p><p class="wq-fx">5 bd · 6 ba · 1 kanal</p><p class="wq-l">Phase 6, Block C, DHA Lahore</p></div></article><article><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wq-st s2">UNDER OFFER</span><span class="wq-sv">♡</span></div><div class="wq-b"><p class="wq-pr wqx-tn">PKR 6.1 crore</p><p class="wq-fx">4 bd · 5 ba · 1 kanal</p><p class="wq-l">Phase 7, Block U, DHA Lahore</p></div></article></div></div>
       <div class="hl-meta">
         <div class="hl-row mono"><span>R14</span><button class="hl-copy" type="button" data-copy='work: "property-listings"' aria-label="Copy Work id property-listings">property-listings<span aria-hidden="true">⧉</span></button></div>
@@ -1511,12 +1518,12 @@ Phase 6, Block C        Phase 8, Air Avenue</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="product-collection" data-carrier="listing" data-inter="shop" data-kinds="products" data-niches="fashion-ecommerce jewelry furniture-home kids-toys beauty-skincare coffee-cafe">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk15">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk15">
   <div class="wk-hd"><h2>New in: Lawn 2025</h2><a>Shop all 64 →</a></div>
   <div class="wk-t"><span class="on">All</span><span>Unstitched</span><span>Ready to wear</span><span>Dupattas</span><span>Kids</span></div>
   <div class="wk-g"><article><div class="wk-ph"><img class="wkx-cover" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=72" alt="Gulnar 3-piece" loading="lazy" decoding="async"><span class="wk-badge">NEW</span></div><p class="wk-n"><span>Gulnar 3-piece</span><span class="wkx-tn">Rs 8,950</span></p><p class="wk-sw"><i style="background:#c9a27e"></i><i style="background:#5b6b4f"></i><i style="background:#e9e2d6"></i></p></article><article><div class="wk-ph"><img class="wkx-cover" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=600&q=72" alt="Zeba printed kurta" loading="lazy" decoding="async"></div><p class="wk-n"><span>Zeba printed kurta</span><span class="wkx-tn">Rs 5,450</span></p><p class="wk-sw"><i style="background:#f1ede6"></i><i style="background:#3a4f74"></i></p></article><article><div class="wk-ph"><img class="wkx-cover" src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=72" alt="Noor knit dupatta" loading="lazy" decoding="async"><span class="wk-badge">SALE</span><span class="wk-q">Quick add · S M L</span></div><p class="wk-n"><span>Noor knit dupatta</span><span class="wkx-tn"><s>Rs 4,000</s><span class="sale">Rs 3,200</span></span></p><p class="wk-sw"><i style="background:#d8c8b0"></i><i style="background:#7c5b47"></i><i style="background:#222"></i></p></article><article><div class="wk-ph"><img class="wkx-cover" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=72" alt="Sehar crochet top" loading="lazy" decoding="async"><span class="wk-badge">LOW STOCK</span></div><p class="wk-n"><span>Sehar crochet top</span><span class="wkx-tn">Rs 4,750</span></p><p class="wk-sw"><i style="background:#efe4cf"></i></p></article></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq15"><h2>New in: Lawn 2025</h2><div class="wqx-chips " data-swipe><span class="wqx-chip on">All</span><span class="wqx-chip">Unstitched</span><span class="wqx-chip">Ready to wear</span><span class="wqx-chip">Dupattas</span><span class="wqx-chip">Kids</span></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq15"><h2>New in: Lawn 2025</h2><div class="wqx-chips " data-swipe><span class="wqx-chip on">All</span><span class="wqx-chip">Unstitched</span><span class="wqx-chip">Ready to wear</span><span class="wqx-chip">Dupattas</span><span class="wqx-chip">Kids</span></div>
   <div class="wq-g"><a><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=400&q=72" alt="Gulnar 3-piece" loading="lazy" decoding="async"><span class="wq-bd">NEW</span><span class="wq-bag" role="img" aria-label="Add Gulnar 3-piece to bag">+</span></div><p class="wq-n">Gulnar 3-piece</p><p class="wq-p wqx-tn">Rs 8,950</p><p class="wq-c">+2 colours</p></a><a><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=400&q=72" alt="Zeba printed kurta" loading="lazy" decoding="async"><span class="wq-bag" role="img" aria-label="Add Zeba printed kurta to bag">+</span></div><p class="wq-n">Zeba printed kurta</p><p class="wq-p wqx-tn">Rs 5,450</p><p class="wq-c">+1 colour</p></a><a><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=72" alt="Noor knit dupatta" loading="lazy" decoding="async"><span class="wq-bd">SALE</span><span class="wq-bag" role="img" aria-label="Add Noor knit dupatta to bag">+</span></div><p class="wq-n">Noor knit dupatta</p><p class="wq-p wqx-tn"><s>Rs 4,000</s><span class="sale">Rs 3,200</span></p><p class="wq-c">+2 colours</p></a><a><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=400&q=72" alt="Sehar crochet top" loading="lazy" decoding="async"><span class="wq-bd">LOW STOCK</span><span class="wq-bag" role="img" aria-label="Add Sehar crochet top to bag">+</span></div><p class="wq-n">Sehar crochet top</p><p class="wq-p wqx-tn">Rs 4,750</p><p class="wq-c">1 colour</p></a></div>
   <span class="wqx-btn">Shop all 64</span></div></div>
       <div class="hl-meta">
@@ -1563,13 +1570,13 @@ Gulnar 3-pc  Rs 8,950   Zeba kurta Rs 5,450   …
       </div>
     </article>
     <article class="hl-card" id="lookbook-shop" data-carrier="listing" data-inter="shop" data-kinds="products" data-niches="fashion-ecommerce furniture-home jewelry beauty-skincare">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk16">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk16">
   <div class="wk-ph"><img class="wkx-cover" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=72" alt="A woman in a long floral wrap dress and woven bag on a beach path" loading="lazy" decoding="async"><span class="wk-mk" style="left:52%;top:30%">1</span><span class="wk-mk" style="left:40%;top:56%">2</span><span class="wk-mk" style="left:64%;top:66%">3</span><span class="wk-mk" style="left:44%;top:86%">4</span></div>
   <div class="wk-tx"><p class="wkx-cap">Look 03 of 08</p><h2>Summer by the sea,<em>SS25</em></h2>
   <ol><li><i>1</i><span>Gul wrap dress, printed lawn</span><span class="wkx-tn">Rs 9,800</span><span>→</span></li><li><i>2</i><span>Linen shoulder tie</span><span class="wkx-tn">Rs 1,900</span><span>→</span></li><li class="on"><i>3</i><span>Woven palm tote</span><span class="wkx-tn">Rs 4,200</span><span>→</span></li><li><i>4</i><span>Kolhapuri flats, tan</span><span class="wkx-tn">Rs 5,600</span><span>→</span></li></ol>
   <span class="wkx-btn">Shop the look · Rs 21,500</span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq16"><p class="wqx-cap">Look 03 of 08</p><h2>Summer by the sea, SS25</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq16"><p class="wqx-cap">Look 03 of 08</p><h2>Summer by the sea, SS25</h2>
   <div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=72" alt="A woman in a floral wrap dress on a beach path" loading="lazy" decoding="async"><span class="wq-mk" data-n="1" style="left:52%;top:30%"></span><span class="wq-mk" data-n="2" style="left:40%;top:56%"></span><span class="wq-mk" data-n="3" style="left:66%;top:68%"></span><span class="wq-mk" data-n="4" style="left:44%;top:88%"></span></div>
   <ol><li><i>1</i><span>Gul wrap dress</span><span class="wqx-tn">Rs 9,800 →</span></li><li><i>2</i><span>Linen shoulder tie</span><span class="wqx-tn">Rs 1,900 →</span></li><li><i>3</i><span>Woven palm tote</span><span class="wqx-tn">Rs 4,200 →</span></li><li><i>4</i><span>Kolhapuri flats</span><span class="wqx-tn">Rs 5,600 →</span></li></ol>
   <span class="wqx-btn">Shop the look · Rs 21,500</span></div></div>
@@ -1625,14 +1632,14 @@ Gulnar 3-pc  Rs 8,950   Zeba kurta Rs 5,450   …
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="before-after-slider" data-carrier="compare" data-inter="drag" data-kinds="beforeAfter" data-niches="health-clinic beauty-skincare furniture-home architecture-studio fitness-gym automotive">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk17">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk17">
   <div><div class="wk-tabs"><span class="wkx-chip on">Bathroom</span><span class="wkx-chip">Kitchen</span><span class="wkx-chip">Roof terrace</span></div>
     <div class="wk-cmp"><img class="wkx-cover" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=72" alt="After: walk-in shower, grey porcelain floor, timber vanity" loading="lazy" decoding="async"><div class="wk-bf"><img class="wkx-cover" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=72" alt="Before: the old bathroom with a pedestal basin" loading="lazy" decoding="async"></div><span class="wk-dv"></span><span class="wk-h" role="slider" aria-label="Before and after" aria-valuenow="52">◀▶</span><span class="wk-lb l">BEFORE</span><span class="wk-lb r">AFTER</span></div></div>
   <aside><p class="wkx-cap">Ghar Studio · Renovations</p><h2>A bathroom in Model Town, six weeks</h2>
     <dl><div><dt>What we did</dt><dd>Stripped to brick, new drainage, walk-in shower, porcelain floor, timber vanity.</dd></div><div><dt>Time</dt><dd>Six weeks, family living at home</dd></div><div><dt>Cost band</dt><dd class="wkx-tn">Rs 9–11 lakh</dd></div></dl>
     <p class="wk-cs">Shown with the owners' written consent. Both photos from the same corner, same lens, not retouched. Every house is different; so is every result.</p></aside>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq17"><p class="wqx-cap">Ghar Studio · Renovations</p><h2>A bathroom in Model Town, six weeks</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq17"><p class="wqx-cap">Ghar Studio · Renovations</p><h2>A bathroom in Model Town, six weeks</h2>
   <div class="wqx-chips " data-swipe><span class="wqx-chip on">Bathroom</span><span class="wqx-chip">Kitchen</span><span class="wqx-chip">Roof terrace</span></div><div style="height:12px"></div>
   <div class="wq-c"><img class="wqx-cover" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=72" alt="After: walk-in shower and timber vanity" loading="lazy" decoding="async"><div class="wq-bf"><img class="wqx-cover" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=700&q=72" alt="Before: the old bathroom" loading="lazy" decoding="async"></div><span class="wq-dv"></span><span class="wq-h" role="slider" aria-label="Before and after" aria-valuenow="55">◀▶</span><span class="wq-lb l">BEFORE</span><span class="wq-lb r">AFTER</span></div>
   <div class="wq-tg"><span>Before</span><span class="on">After</span></div>
@@ -1681,13 +1688,13 @@ Gulnar 3-pc  Rs 8,950   Zeba kurta Rs 5,450   …
       </div>
     </article>
     <article class="hl-card" id="results-pairs" data-carrier="compare" data-inter="filter" data-kinds="beforeAfter" data-niches="health-clinic beauty-skincare fitness-gym furniture-home automotive">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk18">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk18">
   <h2>Results, shown with consent</h2><p class="wk-sub">Same corner, same lens, same time of day, not retouched. Every house is different.</p>
   <div class="wk-f"><span class="wkx-chip on">All 14</span><span class="wkx-chip">Kitchens 5</span><span class="wkx-chip">Bathrooms 4</span><span class="wkx-chip">Living rooms 5</span></div>
   <div class="wk-g"><figure><div class="wk-pr"><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=420&q=72" alt="Before: Living room, Johar Town" loading="lazy" decoding="async"><b>BEFORE</b></span><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=420&q=72" alt="After: Living room, Johar Town" loading="lazy" decoding="async"><b>AFTER</b></span></div><figcaption><strong>Living room, Johar Town</strong><span>4 weeks between photos<span class="wk-ok">✓ consent on file</span></span></figcaption></figure><figure><div class="wk-pr"><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=420&q=72" alt="Before: Kitchen refit, Cantt" loading="lazy" decoding="async"><b>BEFORE</b></span><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=420&q=72" alt="After: Kitchen refit, Cantt" loading="lazy" decoding="async"><b>AFTER</b></span></div><figcaption><strong>Kitchen refit, Cantt</strong><span>8 weeks between photos<span class="wk-ok">✓ consent on file</span></span></figcaption></figure><figure><div class="wk-pr"><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=420&q=72" alt="Before: Bathroom, Model Town" loading="lazy" decoding="async"><b>BEFORE</b></span><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=420&q=72" alt="After: Bathroom, Model Town" loading="lazy" decoding="async"><b>AFTER</b></span></div><figcaption><strong>Bathroom, Model Town</strong><span>6 weeks between photos<span class="wk-ok">✓ consent on file</span></span></figcaption></figure></div>
   <p class="wk-n">Placeholder pairs: on the real site both photos of a pair come from the same room, shot the same way.</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq18"><h2>Results, shown with consent</h2><p class="wq-s">Same corner, same lens, not retouched.</p><div class="wqx-chips " data-swipe><span class="wqx-chip on">All 14</span><span class="wqx-chip">Kitchens 5</span><span class="wqx-chip">Bathrooms 4</span><span class="wqx-chip">Living rooms 5</span></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq18"><h2>Results, shown with consent</h2><p class="wq-s">Same corner, same lens, not retouched.</p><div class="wqx-chips " data-swipe><span class="wqx-chip on">All 14</span><span class="wqx-chip">Kitchens 5</span><span class="wqx-chip">Bathrooms 4</span><span class="wqx-chip">Living rooms 5</span></div>
   <figure><div class="wq-pr"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=360&q=72" alt="Before: Living room, Johar Town" loading="lazy" decoding="async"><b>BEFORE</b></span><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=360&q=72" alt="After: Living room, Johar Town" loading="lazy" decoding="async"><b>AFTER</b></span></div><figcaption><strong>Living room, Johar Town</strong><span>4 weeks between photos<span class="wq-ok">✓ consent</span></span></figcaption></figure><figure><div class="wq-pr"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=360&q=72" alt="Before: Kitchen refit, Cantt" loading="lazy" decoding="async"><b>BEFORE</b></span><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=360&q=72" alt="After: Kitchen refit, Cantt" loading="lazy" decoding="async"><b>AFTER</b></span></div><figcaption><strong>Kitchen refit, Cantt</strong><span>8 weeks between photos<span class="wq-ok">✓ consent</span></span></figcaption></figure>
   <span class="wqx-btn">More results</span></div></div>
       <div class="hl-meta">
@@ -1733,11 +1740,11 @@ Kitchen refit  Bathroom       Living room
       </div>
     </article>
     <article class="hl-card" id="renovation-progress" data-carrier="strip" data-inter="static" data-kinds="beforeAfter cases" data-niches="architecture-studio nonprofit real-estate furniture-home">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk19">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk19">
   <p class="wkx-cap">Taleem Foundation · School 14 of 20</p><h2>Clifton school: eleven months from slab to first class.</h2>
   <div class="wk-tl"><div class="wk-s"><time>Mar 2024</time><h3>Site</h3><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=500&q=72" alt="Site stage" loading="lazy" decoding="async"></span><p>Slab poured after soil tests; steel from a Karachi mill.</p></div><div class="wk-s"><time>Jun 2024</time><h3>Frame</h3><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=500&q=72" alt="Frame stage" loading="lazy" decoding="async"></span><p>Roof on before the monsoon, two weeks late after a steel delay.</p></div><div class="wk-s"><time>Oct 2024</time><h3>Finishing</h3><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=500&q=72" alt="Finishing stage" loading="lazy" decoding="async"></span><p>Plaster, floors and paint; solar panels fitted on the roof.</p></div><div class="wk-s last"><time>Feb 2025</time><h3>Open</h3><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=500&q=72" alt="Open stage" loading="lazy" decoding="async"></span><p>320 pupils on the first day, six classrooms and a library.</p></div></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq19"><p class="wqx-cap">Taleem Foundation · School 14</p><h2>Clifton school: eleven months, slab to first class.</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq19"><p class="wqx-cap">Taleem Foundation · School 14</p><h2>Clifton school: eleven months, slab to first class.</h2>
   <ol><li><time>MAR 2024</time><h3>Site</h3><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=72" alt="Site stage" loading="lazy" decoding="async"></span><p>Slab poured after soil tests.</p></li><li><time>JUN 2024</time><h3>Frame</h3><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=72" alt="Frame stage" loading="lazy" decoding="async"></span><p>Roof on before the monsoon, two weeks late.</p></li><li class="last"><time>FEB 2025</time><h3>Open</h3><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=72" alt="Open stage" loading="lazy" decoding="async"></span><p>320 pupils on the first day.</p></li></ol>
   <span class="wqx-btn">Read the full build</span></div></div>
       <div class="hl-meta">
@@ -1792,12 +1799,12 @@ soil tested.       the monsoon.      solar fitted.     first day.</pre></dd></di
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="dish-gallery" data-carrier="grid" data-inter="filter" data-kinds="dishes" data-niches="restaurant coffee-cafe hotel-travel">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk20">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk20">
   <div class="wk-hd"><h2>From the kitchen</h2><a>Full menu →</a></div>
   <div class="wk-t"><span class="wkx-chip">Small plates</span><span class="wkx-chip on">Karahi &amp; curries</span><span class="wkx-chip">From the tandoor</span><span class="wkx-chip">Sweet</span></div>
   <div class="wk-g"><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=72" alt="Chicken karahi" loading="lazy" decoding="async"></span><figcaption><p class="wk-n"><span>Chicken karahi</span><i class="wkx-tn">Rs 2,450</i></p><p class="wk-d">Tomato, ginger, green chilli<span class="wk-m">SPICY</span></p></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=500&q=72" alt="Paneer makhni" loading="lazy" decoding="async"></span><figcaption><p class="wk-n"><span>Paneer makhni</span><i class="wkx-tn">Rs 1,650</i></p><p class="wk-d">Butter, cream, fenugreek<span class="wk-m">V</span></p></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=500&q=72" alt="Mutton handi" loading="lazy" decoding="async"></span><figcaption><p class="wk-n"><span>Mutton handi</span><i class="wkx-tn">Rs 2,950</i></p><p class="wk-d">Slow-cooked in clay</p></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=500&q=72" alt="Dal and roti thali" loading="lazy" decoding="async"></span><figcaption><p class="wk-n"><span>Dal and roti thali</span><i class="wkx-tn">Rs 1,100</i></p><p class="wk-d">Daal, sabzi, raita, two rotis<span class="wk-m">V</span></p></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=72" alt="Sindhi biryani" loading="lazy" decoding="async"></span><figcaption><p class="wk-n"><span>Sindhi biryani</span><i class="wkx-tn">Rs 1,350</i></p><p class="wk-d">Potato, plum, fried onion<span class="wk-m">SPICY</span></p></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=500&q=72" alt="Chicken pulao" loading="lazy" decoding="async"></span><figcaption><p class="wk-n"><span>Chicken pulao</span><i class="wkx-tn">Rs 1,250</i></p><p class="wk-d">Yakhni rice, a whole leg</p></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=500&q=72" alt="Pav bhaji" loading="lazy" decoding="async"></span><figcaption><p class="wk-n"><span>Pav bhaji</span><i class="wkx-tn">Rs 850</i></p><p class="wk-d">Butter pav, mashed sabzi<span class="wk-m">V</span></p></figcaption></figure><figure><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=72" alt="Samosa chaat" loading="lazy" decoding="async"></span><figcaption><p class="wk-n"><span>Samosa chaat</span><i class="wkx-tn">Rs 650</i></p><p class="wk-d">Chickpeas, tamarind, yoghurt<span class="wk-m">V</span></p></figcaption></figure></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq20"><h2>From the kitchen</h2><div class="wqx-chips " data-swipe><span class="wqx-chip on">Karahi &amp; curries</span><span class="wqx-chip">Small plates</span><span class="wqx-chip">From the tandoor</span><span class="wqx-chip">Sweet</span></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq20"><h2>From the kitchen</h2><div class="wqx-chips " data-swipe><span class="wqx-chip on">Karahi &amp; curries</span><span class="wqx-chip">Small plates</span><span class="wqx-chip">From the tandoor</span><span class="wqx-chip">Sweet</span></div>
   <div class="wq-g"><a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=400&q=72" alt="Chicken karahi" loading="lazy" decoding="async"></span><p class="wq-n">Chicken karahi</p><p class="wq-p wqx-tn">Rs 2,450<span class="wq-m">SPICY</span></p></a><a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=400&q=72" alt="Paneer makhni" loading="lazy" decoding="async"></span><p class="wq-n">Paneer makhni</p><p class="wq-p wqx-tn">Rs 1,650<span class="wq-m">V</span></p></a><a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=400&q=72" alt="Mutton handi" loading="lazy" decoding="async"></span><p class="wq-n">Mutton handi</p><p class="wq-p wqx-tn">Rs 2,950</p></a><a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=72" alt="Dal and roti thali" loading="lazy" decoding="async"></span><p class="wq-n">Dal and roti thali</p><p class="wq-p wqx-tn">Rs 1,100<span class="wq-m">V</span></p></a></div>
   <span class="wqx-btn">Full menu</span></div></div>
       <div class="hl-meta">
@@ -1843,11 +1850,11 @@ Tomato, ginger, green chilli  Four skewers, mint chutney</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="signature-dishes" data-carrier="cards" data-inter="static" data-kinds="dishes" data-niches="restaurant coffee-cafe hotel-travel">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk21">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk21">
   <p class="wkx-cap">Signature dishes · Dera Nihari, Gawalmandi</p><h2>What people come back for</h2>
   <div class="wk-g"><article class="wk-c"><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=600&q=72" alt="Tandoori tikka" loading="lazy" decoding="async"></span><h3>Tandoori tikka</h3><p>Marinated overnight in yoghurt and our own masala, charred in the tandoor.</p><b class="wkx-tn">Rs 1,450</b></article><article class="wk-c"><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=72" alt="Nihari" loading="lazy" decoding="async"></span><h3>Nihari</h3><p>Slow overnight on a low flame, bone marrow on request, since 1974.</p><b class="wkx-tn">Rs 1,650</b></article><article class="wk-c"><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=72" alt="Seekh kebab" loading="lazy" decoding="async"></span><h3>Seekh kebab</h3><p>Four hand-pressed skewers with mint chutney and onions.</p><b class="wkx-tn">Rs 1,350</b></article></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq21"><p class="wqx-cap">Signature dishes · Dera Nihari</p><h2>What people come back for</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq21"><p class="wqx-cap">Signature dishes · Dera Nihari</p><h2>What people come back for</h2>
   <div class="wqx-sw" data-swipe><article class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=72" alt="Nihari" loading="lazy" decoding="async"></span><h3>Nihari</h3><p>Slow overnight on a low flame, since 1974.</p><b class="wqx-tn">Rs 1,650</b></article><article class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=500&q=72" alt="Tandoori tikka" loading="lazy" decoding="async"></span><h3>Tandoori tikka</h3><p>Marinated overnight, charred in the tandoor.</p><b class="wqx-tn">Rs 1,450</b></article><article class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&q=72" alt="Seekh kebab" loading="lazy" decoding="async"></span><h3>Seekh kebab</h3><p>Four hand-pressed skewers, mint chutney.</p><b class="wqx-tn">Rs 1,350</b></article></div>
   <div class="wqx-cnt"><span>1 / 3</span><span class="wqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div><div class="wq-bt"><span class="wqx-btn">Book a table</span><span class="wqx-btn">See the full menu</span></div></div></div>
       <div class="hl-meta">
@@ -1905,7 +1912,7 @@ Rs 2,450  bone marrow   Rs 1,350
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="project-map" data-carrier="map" data-inter="open" data-kinds="cases listings photos" data-niches="architecture-studio real-estate nonprofit hotel-travel">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk22">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk22">
   <h2>Where our buildings stand</h2><p class="wk-ct"><span>LAHORE 24</span><span>KARACHI 11</span><span>ISLAMABAD 6</span><span>· 41 BUILT</span></p>
   <div class="wk-map"><svg viewBox="0 0 600 520" fill="none" aria-hidden="true">
 <path d="M330 20l60 30 40-10 50 40-20 60 30 40-40 50 10 60-60 40-30 70-70 40-60-20-70 30-50-50 10-60-60-40 30-60 70-20 40-70 60-30 20-60z" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>
@@ -1915,7 +1922,7 @@ Rs 2,450  bone marrow   Rs 1,350
     <div class="wk-card"><span><img class="wkx-cover" src="https://images.unsplash.com/photo-1574958269340-fa927503f3dd?auto=format&fit=crop&w=500&q=72" alt="Gulberg Library" loading="lazy" decoding="async"></span><div><b>Gulberg Library</b><small>Lahore · 2023 · Civic</small></div></div></div>
   <aside><h3>LAHORE</h3><ul><li class="on">Gulberg Library<span>2023</span></li><li>DHA Phase 6 house<span>2024</span></li><li>Haveli courtyard<span>2022</span></li><li>Model Town clinic<span>2021</span></li></ul><h3>KARACHI</h3><ul><li>Clifton school wing<span>2025</span></li><li>Korangi warehouse<span>2022</span></li><li>Saddar bookshop<span>2020</span></li></ul><h3>ISLAMABAD</h3><ul><li>F-7 studio offices<span>2022</span></li><li>Margalla house<span>2019</span></li></ul></aside>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq22"><h2>Where our buildings stand</h2><p class="wq-ct">LAHORE 24 · KARACHI 11 · ISLAMABAD 6</p><div class="wq-tg"><span class="on">List</span><span>Map</span></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq22"><h2>Where our buildings stand</h2><p class="wq-ct">LAHORE 24 · KARACHI 11 · ISLAMABAD 6</p><div class="wq-tg"><span class="on">List</span><span>Map</span></div>
   <h3>LAHORE</h3><ul><li>Gulberg Library<span>2023 →</span></li><li>DHA Phase 6 house<span>2024 →</span></li><li>Haveli courtyard<span>2022 →</span></li></ul><h3>KARACHI</h3><ul><li>Clifton school wing<span>2025 →</span></li></ul>
   <p class="wq-nt" style="margin-top:20px">WITH MAP ON:</p><div class="wq-map"><svg viewBox="0 0 600 520" fill="none" aria-hidden="true">
 <path d="M330 20l60 30 40-10 50 40-20 60 30 40-40 50 10 60-60 40-30 70-70 40-60-20-70 30-50-50 10-60-60-40 30-60 70-20 40-70 60-30 20-60z" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>
@@ -1965,7 +1972,7 @@ Rs 2,450  bone marrow   Rs 1,350
       </div>
     </article>
     <article class="hl-card" id="drawing-sheet" data-carrier="cards" data-inter="open" data-kinds="cases" data-niches="architecture-studio real-estate furniture-home">
-      <div class="hl-shot rv-clip" data-shot><div class="stage wk23">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage wk23">
   <div class="wk-tabs"><span class="on">01 Gulberg house</span><span>02 Haveli courtyard</span><span>03 Clifton school</span><span>04 F-7 offices</span></div>
   <div class="wk-sh"><div class="wk-ph"><img class="wkx-cover" src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=900&q=72" alt="The Gulberg house: white walls, a stair window and a lawn" loading="lazy" decoding="async"></div>
     <div class="wk-dr"><svg viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1977,7 +1984,7 @@ Rs 2,450  bone marrow   Rs 1,350
     <div class="wk-fx"><h2>Gulberg house</h2><dl><div><dt>SITE</dt><dd>Gulberg III, Lahore</dd></div><div><dt>AREA</dt><dd class="wkx-tn">520 m² · 5,600 sq ft</dd></div><div><dt>YEAR</dt><dd>2023</dd></div><div><dt>TEAM</dt><dd>Noor Studio with Hamid Engineers</dd></div><div><dt>STATUS</dt><dd>Built</dd></div></dl><a>Full case →</a></div>
     <div class="wk-tb"><span>Noor Studio</span><span>Project 01 / 06</span><span>Drawn 2023</span><span style="margin-left:auto">Sheet A-101</span></div></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph wq23"><div class="wqx-chips " data-swipe><span class="wqx-chip on">01 Gulberg house</span><span class="wqx-chip">02 Haveli courtyard</span><span class="wqx-chip">03 Clifton school</span></div><h2>Gulberg house</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq23"><div class="wqx-chips " data-swipe><span class="wqx-chip on">01 Gulberg house</span><span class="wqx-chip">02 Haveli courtyard</span><span class="wqx-chip">03 Clifton school</span></div><h2>Gulberg house</h2>
   <div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=700&q=72" alt="The Gulberg house from the lawn" loading="lazy" decoding="async"></div>
   <div class="wq-dr"><svg viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 <rect x="20" y="20" width="260" height="260" stroke-width="5"/><path d="M20 130h110M130 20v240M130 190h150M200 190v90M20 200h70" stroke-width="3"/>
@@ -2064,7 +2071,7 @@ node engine/cli.js   work dish-gallery</code></div>
       <div>
         <p class="foot-sub"><b>15 labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
       </div>
-      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-copy aria-label="Copy the install command">Copy</button></div></div>
+      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div></div>
       <div class="foot-links"><a class="u" href="../playground/index.html">Try a brief</a><a class="u" href="../index.html#work">All work</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
     </div>
     <nav class="foot-map" aria-label="All labs, in page order">
@@ -2109,12 +2116,19 @@ node engine/cli.js   work dish-gallery</code></div>
     const on = () => block.style.background = 'var(--accent)', off = () => block.style.background = '';
     a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); a.addEventListener('focus', on); a.addEventListener('blur', off);
   });
-  const copy = document.querySelector('[data-copy]'), cmd = document.querySelector('[data-cmd]');
+  const copy = document.querySelector('.foot [data-foot-copy]'), cmd = document.querySelector('.foot [data-cmd]');
   if (copy && cmd) copy.addEventListener('click', () => {
     const done = (t) => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(cmd.textContent).then(() => done('Copied'), () => done('Select it'));
     else done('Select it');
   });
+  const filt = document.querySelector('.hl-filter, .bk-bar');
+  if (filt) {
+    const stick = () => document.documentElement.style.setProperty('--hl-stick', (getComputedStyle(filt).position === 'sticky' ? filt.offsetHeight + 16 : 16) + 'px');
+    stick(); addEventListener('resize', stick);
+    const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) addEventListener('load', () => t.scrollIntoView(), { once: true });
+  }
   const els = document.querySelectorAll('.rv, .rv-clip');
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -2122,6 +2136,23 @@ node engine/cli.js   work dish-gallery</code></div>
 })();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
+
+  document.querySelectorAll('[data-shot], [data-pshot]').forEach((b) => b.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]').forEach((e) => {
+    if (e.tabIndex < 0) return; e.dataset.tkTab = e.getAttribute('tabindex') ?? ''; e.setAttribute('tabindex', '-1');
+  }));
+  const tkRetab = (box) => {
+    box.querySelectorAll('[data-tk-tab]').forEach((e) => { const t = e.dataset.tkTab; t ? e.setAttribute('tabindex', t) : e.removeAttribute('tabindex'); e.removeAttribute('data-tk-tab'); });
+    // The copy gets ids of its own, so its gradients and aria references don't resolve to the card (which may be hidden).
+    const map = {}; box.querySelectorAll('[id]').forEach((e) => { map[e.id] = e.id + '--' + box.id; e.id = map[e.id]; });
+    if (!Object.keys(map).length) return;
+    const REF = ['aria-controls', 'aria-labelledby', 'aria-describedby', 'for'];
+    box.querySelectorAll('*').forEach((e) => [...e.attributes].forEach((a) => {
+      let v = a.value.replace(/url\(#([^)]+)\)/g, (m, i) => map[i] ? 'url(#' + map[i] + ')' : m);
+      if (REF.includes(a.name)) v = v.split(/\s+/).map((t) => map[t] || t).join(' ');
+      else if ((a.name === 'href' || a.name === 'xlink:href') && v[0] === '#' && map[v.slice(1)]) v = '#' + map[v.slice(1)];
+      if (v !== a.value) e.setAttribute(a.name, v);
+    }));
+  };
   const shots = document.querySelectorAll('[data-shot]');
   const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
   shots.forEach((b) => { fit(b); ro.observe(b); });
@@ -2177,7 +2208,7 @@ node engine/cli.js   work dish-gallery</code></div>
     const c = document.getElementById(b.dataset.open);
     opener = b;
     dshot.innerHTML = c.querySelector('[data-shot]').innerHTML;
-    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0;
+    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0; tkRetab(dshot); tkRetab(dphone);
     document.getElementById('hl-dname').textContent = c.querySelector('.hl-name').textContent;
     document.getElementById('hl-did').textContent = b.dataset.open;
     dlg.showModal(); size();

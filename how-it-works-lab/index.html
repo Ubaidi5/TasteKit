@@ -32,6 +32,8 @@ button { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; font-feature-settings: "tnum"; }
 .grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; transform: translateY(-160%); transition: transform .25s var(--ease); }
+.skip-link:focus { transform: none; }
 .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 2px; }
 .u:hover, .u:focus-visible, .u[aria-current="page"] { background-size: 100% 1px; }
 
@@ -123,7 +125,7 @@ button { font: inherit; color: inherit; }
 .foot-cmd code { flex: 1; min-width: 0; font: 400 12.5px/1.4 var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
 .foot-cmd button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--paper); color: var(--night); font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.foot-links a { padding-block: 10px; font-size: 15px; }
+.foot-links a { padding-block: 11px; font-size: 15px; }
 .foot-map { grid-column: 6 / -1; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
 .foot-map > .mono { grid-column: 1 / -1; color: var(--night-muted); display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--night-rule); }
 .foot-page { margin-top: 26px; align-self: start; position: sticky; top: 120px; display: grid; gap: 4px; padding: 10px 8px; border: 1px solid var(--night-rule); border-radius: 12px; }
@@ -147,6 +149,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .foot-intro { display: flex; align-items: stretch; }
   .foot-cmd code { white-space: normal; overflow-wrap: anywhere; }
+  .foot-cmd button { min-height: 44px; padding: 0 14px; }
   .foot-map { grid-template-columns: minmax(0, 1fr); }
   .foot-page { display: none; }
   .foot-groups { grid-template-columns: minmax(0, 1fr); }
@@ -224,7 +227,7 @@ button { font: inherit; color: inherit; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .hl-select { min-height: 36px; padding: 0 34px 0 14px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2315130f' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; }
 .hl-count { margin-left: auto; color: var(--muted); }
-@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } }
+@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } .chip, .hl-select { min-height: 44px; } .chip { min-width: 44px; } }
 
 .hl-fam { padding: clamp(64px, 8vw, 120px) var(--gutter) 0; }
 .hl-fam[hidden] { display: none; }
@@ -237,6 +240,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) { .hl-fam-head > * { grid-column: 1 / -1 !important; grid-row: auto !important; } }
 .hl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) clamp(24px, 3vw, 48px); }
 .hl-card { min-width: 0; }
+.hl-card, .ms-card, .bk-card { scroll-margin-top: var(--hl-stick, 16px); }
 .hl-card[hidden] { display: none; }
 .hl-card:only-child, .hl-grid .hl-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: end; }
 .hl-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: var(--paper-2); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -44px rgba(21, 19, 15, .5); }
@@ -249,6 +253,7 @@ button { font: inherit; color: inherit; }
 .hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
 .hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .hl-copy.is-done { color: var(--accent); }
+@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -276,7 +281,8 @@ button { font: inherit; color: inherit; }
 .hl-use-body div { border-top: 1px solid var(--night-rule); padding-top: 18px; }
 .hl-use-body p { margin: 0 0 14px; color: var(--night-muted); font-size: 15px; }
 .hl-use-body code { display: block; font: 400 12.5px/1.6 var(--mono); color: var(--paper); background: var(--night-2); padding: 14px 16px; border-radius: 6px; overflow-x: auto; white-space: pre; }
-@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: minmax(0, 1fr); } }
+.hl-use-body > div { min-width: 0; }
 
 .hl-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: rgba(18, 17, 16, .94); color: var(--paper); }
 .hl-dialog::backdrop { background: transparent; }
@@ -284,7 +290,7 @@ button { font: inherit; color: inherit; }
 @keyframes hlIn { from { opacity: 0; } }
 .hl-dhead { display: flex; justify-content: space-between; align-items: center; padding: 16px var(--gutter); border-bottom: 1px solid var(--night-rule); }
 .hl-dhead b { font: 400 26px/1 var(--serif); font-weight: 400; } .hl-dhead .mono { color: var(--night-muted); margin-left: 14px; }
-.hl-close { all: unset; cursor: pointer; padding: 10px 0 10px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
+.hl-close { all: unset; cursor: pointer; padding: 12px 0 12px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
 .hl-dbody { display: flex; gap: 40px; align-items: center; justify-content: center; padding: 20px; min-height: 0; }
 .hl-dshot { flex: none; }
 .hl-dpw { position: relative; flex: none; display: flex; gap: 14px; align-items: flex-start; }
@@ -292,7 +298,7 @@ button { font: inherit; color: inherit; }
 .hl-dphone::-webkit-scrollbar { display: none; }
 .hl-fold { position: relative; flex: none; width: 116px; padding: 7px 0 0 16px; border-top: 1px dashed var(--night-muted); color: var(--night-muted); font-size: 10px; line-height: 1.5; }
 .hl-dview { display: none; gap: 4px; }
-.hl-dview button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
+.hl-dview button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
 .hl-dview button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 .hl-dialog[data-view="desk"] .hl-dpw, .hl-dialog[data-view="phone"] .hl-dshot { display: none; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
@@ -878,6 +884,7 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="bar" id="bar">
   <a class="mark" href="../index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
   <div class="here"><a class="here-step" href="../features-lab/index.html" aria-label="Previous: Features Lab" title="Features Lab">←</a><p class="here-now" aria-label="You are on How It Works Lab"><b>How It Works</b><i>LAB</i></p><a class="here-step" href="../team-lab/index.html" aria-label="Next: Team Lab" title="Team Lab">→</a></div>
@@ -893,7 +900,7 @@ button { font: inherit; color: inherit; }
   </nav>
 </header>
 <div class="labs-scrim" data-labs-close aria-hidden="true"></div>
-<main>
+<main id="main">
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>How It Works Lab</span><span>23 recipes · 7 families · 5 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to show what happens next.</em></h1>
@@ -939,7 +946,7 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="index-rows" data-carrier="type" data-inter="static" data-niches="creative-agency designer-portfolio architecture-studio law-consulting developer-tool saas ai-product photographer-portfolio">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k1">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k1">
   <div class="hd"><h2>Four phases, about eight weeks.</h2><span class="go">Book a call <span aria-hidden="true">→</span></span></div>
   <ol class="rows">
     <li class="rw"><div><span class="n">01</span><span class="tg cap">Define</span></div><h3>Get a clear path to more enquiries</h3><p class="sb"><span>Six interviews with your customers</span><span>A scan of three competitors' sites</span><span>A sitemap you sign off</span></p><span class="wk cap">Wk 1–2</span></li>
@@ -948,7 +955,7 @@ button { font: inherit; color: inherit; }
     <li class="rw"><div><span class="n">04</span><span class="tg cap">Launch</span></div><h3>Go live and train your team to run it</h3><p class="sb"><span>Redirects from the old site</span><span>A 60-minute handover, recorded</span></p><span class="wk cap">Wk 8</span></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y1"><h2>Four phases, about eight weeks.</h2><ol>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y1"><h2>Four phases, about eight weeks.</h2><ol>
   <li><div class="tp"><span class="n">01</span><span class="cap">Define</span><span class="cap wk">Wk 1–2</span></div><h3>Get a clear path to more enquiries</h3><p class="sb"><span>Six interviews with your customers</span><span>A sitemap you sign off</span></p></li>
   <li><div class="tp"><span class="n">02</span><span class="cap">Design</span><span class="cap wk">Wk 3–5</span></div><h3>Design the pages people actually use</h3><p class="sb"><span>Wireframes for every template</span><span>Two review rounds</span></p></li>
   <li><div class="tp"><span class="n">03</span><span class="cap">Build</span><span class="cap wk">Wk 6–7</span></div><h3>Build it so your team can edit it</h3><p class="sb"><span>Tested on nine phones and browsers</span></p></li>
@@ -996,14 +1003,14 @@ DESIGN  people actually use    · visual design
       </div>
     </article>
     <article class="hl-card" id="giant-numeral-slider" data-carrier="photo" data-inter="switch" data-niches="health-clinic beauty-skincare automotive fitness-gym hotel-travel real-estate wedding">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k2"><img class="bg" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=72" alt="A bright treatment room with a dental chair" loading="lazy" decoding="async"><img class="pk" src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=80&q=72&h=900" alt="" loading="lazy" decoding="async"><div class="sh"></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k2"><img class="bg" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=72" alt="A bright treatment room with a dental chair" loading="lazy" decoding="async"><img class="pk" src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=80&q=72&h=900" alt="" loading="lazy" decoding="async"><div class="sh"></div>
   <div class="lb cap"><span>Your first visit, step by step</span><span>Smile Studio · DHA Lahore</span></div>
   <span class="num tn" aria-hidden="true">01</span>
   <div class="tx"><h3>Consultation &amp; X-rays</h3><p>We look, take two low-dose X-rays and show you the plan on the screen before anything is decided.</p><p class="mt cap">45 minutes · no charge if you go ahead</p></div>
   <div class="ctl"><span class="cap">01 / 04</span><b aria-hidden="true">←</b><b aria-hidden="true">→</b></div>
   <div class="sg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y2"><div class="hd"><p class="cap">Your first visit, step by step</p><h2>Four steps at Smile Studio</h2></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y2"><div class="hd"><p class="cap">Your first visit, step by step</p><h2>Four steps at Smile Studio</h2></div>
   <ol class="sw">
     <li><div class="fr"><img class="" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=72&h=875" alt="A bright treatment room with a dental chair" loading="lazy" decoding="async"><b>01</b><h3>Consultation &amp; X-rays</h3></div><p>We look, take two low-dose X-rays and show you the plan.</p><span class="cap">45 minutes</span></li>
     <li><div class="fr"><img class="" src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=72&h=875" alt="A dentist checking teeth with a mirror" loading="lazy" decoding="async"><b>02</b><h3>Cleaning</h3></div><p>A gentle scale and polish before any other work.</p><span class="cap">40 minutes</span></li>
@@ -1051,7 +1058,7 @@ DESIGN  people actually use    · visual design
       </div>
     </article>
     <article class="hl-card" id="serif-steps-photo" data-carrier="photo" data-inter="static" data-niches="law-consulting architecture-studio health-clinic real-estate jewelry wedding furniture-home nonprofit">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k3"><img class="pic" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1000&q=72&h=1500" alt="Floor-to-ceiling shelves of old leather-bound books" loading="lazy" decoding="async">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k3"><img class="pic" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1000&q=72&h=1500" alt="Floor-to-ceiling shelves of old leather-bound books" loading="lazy" decoding="async">
   <div class="bd"><p class="lb cap">How it works</p><h2>From first enquiry to hearing</h2>
   <ol>
     <li><span class="no cap">01</span><div><h3>Confidential enquiry</h3><p>Send a short outline of the dispute. You'll hear back within one working day.</p></div><span class="tm cap">1 day</span></li>
@@ -1060,7 +1067,7 @@ DESIGN  people actually use    · visual design
   </ol></div>
   <p class="sig"><b>Ayesha Mirza</b>, Advocate High Court · Called to the Bar in 2011</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y3"><p class="lb cap">How it works</p><h2>From first enquiry to hearing</h2><img class="pic" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=72&h=500" alt="Shelves of old leather-bound books" loading="lazy" decoding="async">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y3"><p class="lb cap">How it works</p><h2>From first enquiry to hearing</h2><img class="pic" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=72&h=500" alt="Shelves of old leather-bound books" loading="lazy" decoding="async">
   <ol><li><span class="no cap">01</span><div><h3>Confidential enquiry</h3><p>Send a short outline. You'll hear back within a working day.</p><span class="cap">1 day</span></div></li>
   <li><span class="no cap">02</span><div><h3>Initial review</h3><p>A plain view of your options and the likely cost.</p><span class="cap">About a week</span></div></li>
   <li><span class="no cap">03</span><div><h3>Advice and representation</h3><p>Written advice, drafting, and every hearing.</p><span class="cap">As needed</span></div></li></ol>
@@ -1116,12 +1123,12 @@ DESIGN  people actually use    · visual design
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="stepper-line" data-carrier="object" data-inter="switch" data-niches="beauty-skincare coffee-cafe kids-toys fashion-ecommerce edtech saas fintech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k4"><h2>How to brew it at home</h2><p class="sb">Four steps, about six minutes, one pour-over cone.</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k4"><h2>How to brew it at home</h2><p class="sb">Four steps, about six minutes, one pour-over cone.</p>
   <img class="pic" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=72&h=700" alt="Hot water poured from a kettle into a pour-over cone" loading="lazy" decoding="async">
   <div class="ln" aria-hidden="true"><i></i><span class="nd dn" style="left:0">1</span><span class="nd on" style="left:33.3%"><em>2</em>Grind</span><span class="nd" style="left:66.6%">3</span><span class="nd" style="left:100%">4</span></div>
   <p class="tx">18 g, medium-fine, like coarse sand. Grind it just before you brew.</p><p class="mt cap">Step 2 of 4 · 30 seconds</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y4"><h2>How to brew it at home</h2><p class="sb">Four steps, about six minutes.</p><img class="pic" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=72&h=875" alt="Hot water poured into a pour-over cone" loading="lazy" decoding="async">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y4"><h2>How to brew it at home</h2><p class="sb">Four steps, about six minutes.</p><img class="pic" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=72&h=875" alt="Hot water poured into a pour-over cone" loading="lazy" decoding="async">
   <div class="nds" role="tablist" aria-label="Steps"><button class="dn" type="button" role="tab" aria-selected="false" aria-label="Step 1: Heat">1</button><button class="on" type="button" role="tab" aria-selected="true" aria-label="Step 2: Grind">2</button><button type="button" role="tab" aria-selected="false" aria-label="Step 3: Bloom">3</button><button type="button" role="tab" aria-selected="false" aria-label="Step 4: Pour">4</button></div>
   <h3>Grind</h3><p class="tx">18 g, medium-fine, like coarse sand. Grind it just before you brew.</p><p class="mt cap">Step 2 of 4 · 30 seconds</p></div></div>
       <div class="hl-meta">
@@ -1165,7 +1172,7 @@ DESIGN  people actually use    · visual design
       </div>
     </article>
     <article class="hl-card" id="drawn-path" data-carrier="drawing" data-inter="static" data-niches="kids-toys furniture-home edtech coffee-cafe nonprofit restaurant event-conference">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k5"><h2>Our three-step process</h2><p class="sb">From the first visit to the sofa in your living room: about five weeks.</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k5"><h2>Our three-step process</h2><p class="sb">From the first visit to the sofa in your living room: about five weeks.</p>
   <svg class="pth" viewBox="0 0 1440 900" aria-hidden="true"><path d="M-10 470 C 120 470 170 330 270 330 S 520 470 720 420 S 1010 300 1170 330 S 1380 470 1450 440" fill="none" stroke="#d4572a" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 11"/></svg>
   <span class="sp" style="left:270px;top:400px"><svg viewBox="0 0 100 100" width="110" height="110" fill="none" stroke="#2b2118" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 52 50 26l32 26"/><path d="M26 46v34h48V46"/><path d="M44 80V62h12v18"/><path d="M14 90h72"/><path d="M20 90v-5M30 90v-3M40 90v-5M50 90v-3M60 90v-5M70 90v-3M80 90v-5"/></svg></span>
   <span class="sp" style="left:720px;top:490px"><svg viewBox="0 0 100 100" width="110" height="110" fill="none" stroke="#2b2118" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 18v44"/><path d="M34 22c10-2 22-2 30 0v20H34"/><path d="M30 62h40"/><path d="M34 62l-4 24M66 62l4 24"/><path d="M66 42v20"/><path d="M14 30l10 8M18 26l10 8"/><path d="M76 74l10-6"/></svg></span>
@@ -1177,7 +1184,7 @@ DESIGN  people actually use    · visual design
   </ol>
   <span class="go">Book a home visit</span>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y5"><h2>Our three-step process</h2><p class="sb">From the first visit to the sofa in your living room: about five weeks.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y5"><h2>Our three-step process</h2><p class="sb">From the first visit to the sofa in your living room: about five weeks.</p>
   <div class="wv"><svg class="ln" viewBox="0 0 72 400" preserveAspectRatio="none" aria-hidden="true"><path d="M36 30 C 10 90 62 130 36 200 S 10 310 36 370" fill="none" stroke="#d4572a" stroke-width="2.5" stroke-dasharray="1 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
   <ol>
     <li><span class="sp"><svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke="#2b2118" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 52 50 26l32 26"/><path d="M26 46v34h48V46"/><path d="M44 80V62h12v18"/><path d="M14 90h72"/><path d="M20 90v-5M30 90v-3M40 90v-5M50 90v-3M60 90v-5M70 90v-3M80 90v-5"/></svg></span><div><h3>Home visit &amp; 3D design</h3><p>We measure the room and show you the piece in 3D.</p><span class="cap">Week 1</span></div></li>
@@ -1224,7 +1231,7 @@ DESIGN  people actually use    · visual design
       </div>
     </article>
     <article class="hl-card" id="centre-timeline" data-carrier="ui" data-inter="scroll" data-niches="saas fintech health-clinic real-estate nonprofit edtech event-conference">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k6"><h2>Get paid in three steps</h2><p class="sb">About ten minutes to set up, then two working days to your first payout.</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k6"><h2>Get paid in three steps</h2><p class="sb">About ten minutes to set up, then two working days to your first payout.</p>
   <div class="ax" aria-hidden="true"><i></i></div>
   <span class="dt on" style="top:262px">1</span><span class="dt on" style="top:492px">2</span><span class="dt" style="top:722px">3</span>
   <ol>
@@ -1236,7 +1243,7 @@ DESIGN  people actually use    · visual design
   <div class="ui l" style="top:440px" aria-hidden="true"><b>Payout account</b><div class="fl">PK36 •••• •••• 4471<span>IBAN</span></div><p style="margin-top:12px"><span class="ok"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1f6f5c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Verified with Rs 1</span></p></div>
   <div class="ui r" style="top:650px" aria-hidden="true"><b>Payout sent · Tue 14 Oct</b><p class="big tn">Rs 184,500</p><div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:70%"></i><i style="height:60%"></i><i style="height:100%"></i></div></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y6"><h2>Get paid in three steps</h2><p class="sb">About ten minutes to set up, then two days to your first payout.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y6"><h2>Get paid in three steps</h2><p class="sb">About ten minutes to set up, then two days to your first payout.</p>
   <ol class="rail">
     <li><span class="dt on">1</span><h3>Create your account</h3><p>Your name, CNIC and phone number.</p><span class="cap">2 minutes</span><div class="ui" aria-hidden="true"><b>Create your account</b><div class="fl">Sana Iqbal<span>Name</span></div></div></li>
     <li><span class="dt on">2</span><h3>Connect your bank</h3><p>We check it with a Rs 1 test deposit.</p><span class="cap">5 minutes</span><div class="ui" aria-hidden="true"><b>Payout account</b><div class="fl">PK36 •••• 4471<span><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1f6f5c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></li>
@@ -1284,7 +1291,7 @@ DESIGN  people actually use    · visual design
       </div>
     </article>
     <article class="hl-card" id="arc-steps" data-carrier="photo" data-inter="static" data-niches="beauty-skincare health-clinic architecture-studio coffee-cafe hotel-travel jewelry ai-product">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k7"><div class="hd"><h2>Your facial, in three steps</h2><p>About 75 minutes, start to finish, at our Gulberg studio.</p><span class="go">Book a facial</span></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k7"><div class="hd"><h2>Your facial, in three steps</h2><p>About 75 minutes, start to finish, at our Gulberg studio.</p><span class="go">Book a facial</span></div>
   <img class="ci" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=72&h=800" alt="A woman lying back with a clay mask being brushed on" loading="lazy" decoding="async">
   <svg class="arc" viewBox="0 0 1440 900" aria-hidden="true"><path d="M820 180 A 270 270 0 0 1 820 720" fill="none" stroke="#c9a99a" stroke-width="1.5"/></svg>
   <span class="pt" style="left:955px;top:216px">1</span><span class="pt" style="left:1090px;top:450px">2</span><span class="pt" style="left:955px;top:684px">3</span>
@@ -1294,7 +1301,7 @@ DESIGN  people actually use    · visual design
   <li class="st" style="left:992px;top:654px"><h3>Your routine</h3><p>A written morning and night routine to take home.</p><span class="cap">15 min</span></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y7"><h2>Your facial, in three steps</h2><p class="sb">About 75 minutes at our Gulberg studio.</p><img class="ci" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=72&h=500" alt="A clay mask being brushed on" loading="lazy" decoding="async">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y7"><h2>Your facial, in three steps</h2><p class="sb">About 75 minutes at our Gulberg studio.</p><img class="ci" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=72&h=500" alt="A clay mask being brushed on" loading="lazy" decoding="async">
   <ol class="rail"><li><span class="dt">1</span><h3>Skin consultation</h3><p>We look under a lamp and ask what your skin has been doing.</p><span class="cap">15 min</span></li>
   <li><span class="dt">2</span><h3>Cleanse &amp; treat</h3><p>An enzyme peel and a mask chosen for you.</p><span class="cap">45 min</span></li>
   <li><span class="dt">3</span><h3>Your routine</h3><p>A written routine to take home.</p><span class="cap">15 min</span></li></ol><span class="full">Book a facial</span></div></div>
@@ -1348,7 +1355,7 @@ in minutes.          ╱
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="list-and-visual" data-carrier="ui" data-inter="scroll" data-niches="saas ai-product fintech developer-tool edtech health-clinic">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k8"><h2>From sign-up to your first payroll, without the paperwork</h2>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k8"><h2>From sign-up to your first payroll, without the paperwork</h2>
   <ol>
     <li><h3><span>01</span>Create your company account</h3></li>
     <li class="on"><h3><span>02</span>Add your team in one go</h3><p>Drop in the spreadsheet you already keep. We match CNICs and bank details and flag what's missing.</p><span class="cap">About 5 minutes for 40 people</span></li>
@@ -1368,7 +1375,7 @@ in minutes.          ╱
     <tr><td>Ali Haider</td><td class="tn">37405-•••••-2</td><td class="tn">Rs 120,000</td><td><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2d6a4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr></table>
   </div></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y8"><h2>From sign-up to your first payroll, without the paperwork</h2><ol>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y8"><h2>From sign-up to your first payroll, without the paperwork</h2><ol>
   <li><h3><span>01</span>Create your company account</h3><p>Your NTN and one admin. About two minutes.</p><div class="vs" aria-hidden="true"><div class="sc"><b>Company details</b><div class="rw"><span>NTN</span><span class="tn">4410922-7</span></div><div class="rw"><span>Admin</span><span>Rabia Khan</span></div></div></div></li>
   <li><h3><span>02</span>Add your team in one go</h3><p>Drop in your spreadsheet. We flag what's missing.</p><div class="vs" aria-hidden="true"><div class="sc"><b>Import your team</b><div class="bn"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2d6a4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 38 of 40 matched</div><div class="rw"><span>Usman Ghani</span><span class="wr">CNIC missing</span></div></div></div></li>
   <li><h3><span>03</span>Approve the month's payroll</h3><p>One screen, one button, by the 28th.</p></li>
@@ -1414,14 +1421,14 @@ in minutes.          ╱
       </div>
     </article>
     <article class="hl-card" id="screen-cards" data-carrier="ui" data-inter="static" data-niches="saas ai-product fintech edtech developer-tool">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k9"><div class="hd"><h2>Start investing in three steps</h2><p>Most people place their first order the same afternoon they sign up.</p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k9"><div class="hd"><h2>Start investing in three steps</h2><p>Most people place their first order the same afternoon they sign up.</p></div>
   <ol>
     <li><div class="pn" style="background:#e3ebfb"><div class="ui" aria-hidden="true"><b>Verify it's you</b><div class="fl tn">35202-•••••••-3<span>CNIC</span></div><div class="fl tn">0321 ••• 4410<span>Phone</span></div><div class="bt">Send code</div></div></div><div class="tx"><span class="cap">Step 1 · 4 min</span><h3>Open your account</h3><p>Your CNIC and a selfie. We confirm it while you wait.</p></div></li>
     <li><div class="pn" style="background:#e2f2e7"><div class="ui" aria-hidden="true"><b>Add money</b><p class="bg2 tn">Rs 25,000</p><div class="op on"><i></i>Bank transfer · instant</div><div class="op"><i></i>Debit card · 1.5% fee</div></div></div><div class="tx"><span class="cap">Step 2 · 2 min</span><h3>Fund your wallet</h3><p>Transfer from any Pakistani bank. It shows up in seconds.</p></div></li>
     <li><div class="pn" style="background:#fbeedd"><div class="ui" aria-hidden="true"><b>Buy · limit order</b><svg viewBox="0 0 240 50" width="100%" height="50" style="margin-top:10px"><path d="M0 40 L30 34 L60 38 L90 24 L120 28 L150 16 L180 20 L210 8 L240 12" fill="none" stroke="#c46a17" stroke-width="2"/></svg><div class="fl tn">Rs 212.50<span>Price</span></div><div class="fl tn">40<span>Shares</span></div><div class="bt">Place order · Rs 8,500</div></div></div><div class="tx"><span class="cap">Step 3 · 1 min</span><h3>Place your first order</h3><p>Pick a price and a quantity. It fills when the market gets there.</p></div></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y9"><div class="hd"><h2>Start investing in three steps</h2><p>Most people place their first order the same afternoon.</p></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y9"><div class="hd"><h2>Start investing in three steps</h2><p>Most people place their first order the same afternoon.</p></div>
   <ol class="sw">
     <li><div class="pnl" style="background:#e3ebfb"><div class="ui" aria-hidden="true"><b>Verify it's you</b><div class="fl tn">35202-•••-3<span>CNIC</span></div><div class="bt">Send code</div></div></div><div class="tx"><span class="cap">Step 1 · 4 min</span><h3>Open your account</h3><p>Your CNIC and a selfie, checked while you wait.</p></div></li>
     <li><div class="pnl" style="background:#e2f2e7"><div class="ui" aria-hidden="true"><b>Add money</b><div class="fl tn">Rs 25,000<span>Amount</span></div><div class="bt">Bank transfer</div></div></div><div class="tx"><span class="cap">Step 2 · 2 min</span><h3>Fund your wallet</h3><p>From any Pakistani bank, in seconds.</p></div></li>
@@ -1468,14 +1475,14 @@ in minutes.          ╱
       </div>
     </article>
     <article class="hl-card" id="changing-object" data-carrier="object" data-inter="hover" data-niches="jewelry fashion-ecommerce coffee-cafe furniture-home fintech automotive beauty-skincare">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k10"><h2>Your ring, from sketch to your finger</h2><p class="sb">Three steps, about four weeks, made at our workshop in Anarkali.</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k10"><h2>Your ring, from sketch to your finger</h2><p class="sb">Three steps, about four weeks, made at our workshop in Anarkali.</p>
   <ol>
     <li class="cd" style="left:214px;transform:rotate(-4deg)"><div class="ob pp"><svg viewBox="0 0 220 220" width="230" height="230" fill="none" stroke="#4a4540" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><ellipse cx="110" cy="132" rx="66" ry="56"/><ellipse cx="111" cy="133" rx="52" ry="43" stroke-dasharray="3 5"/><ellipse cx="108" cy="130" rx="68" ry="58" opacity=".45"/><path d="M90 70l20-26 20 26-20 14z"/><path d="M90 70h40M110 44v40" opacity=".5"/><path d="M150 40l30-14M156 52l34-6" opacity=".6"/><text x="150" y="196" font-family="Caveat" font-size="20" fill="#4a4540" stroke="none">size 14 · 2.1 mm</text></svg></div><span class="no cap" style="color:#6b6255">01</span><div class="tx"><h3>Sketch &amp; approve</h3><p>We draw it with you at the studio, then send two versions to choose from.</p><span class="cap">Week 1</span></div></li>
     <li class="cd" style="left:550px;top:212px"><div class="ob"><svg viewBox="0 0 220 220" width="230" height="230" aria-hidden="true"><ellipse cx="110" cy="132" rx="66" ry="56" fill="none" stroke="#6a5bb8" stroke-width="16"/><ellipse cx="110" cy="126" rx="66" ry="56" fill="none" stroke="#8a7ed6" stroke-width="5" opacity=".7"/><path d="M90 70l20-26 20 26-20 14z" fill="#7b6dcc"/><path d="M110 44v40M90 70h40" stroke="#5a4ca6" stroke-width="2"/></svg></div><span class="no cap">02</span><div class="tx"><h3>Carved, cast and set</h3><p>A wax model you can hold, cast in 18k gold, the stone set by hand.</p><span class="cap">Weeks 2–3</span></div></li>
     <li class="cd" style="left:886px;transform:rotate(4deg)"><div class="ob"><svg viewBox="0 0 220 220" width="230" height="230" aria-hidden="true"><defs><linearGradient id="gold-230" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d58f"/><stop offset=".55" stop-color="#c8963e"/><stop offset="1" stop-color="#8a6224"/></linearGradient></defs><ellipse cx="110" cy="132" rx="66" ry="56" fill="none" stroke="url(#gold-230)" stroke-width="14"/><path d="M92 72l18-24 18 24-18 13z" fill="#eef4f7" stroke="#b9c8d0" stroke-width="1.2"/><path d="M92 72h36M110 48v37M101 72l9-24 9 24" stroke="#c9d6dd" stroke-width="1" fill="none"/><circle cx="150" cy="104" r="2.5" fill="#fff"/></svg></div><span class="no cap">03</span><div class="tx"><h3>Fitted &amp; delivered</h3><p>Sized on your finger, polished, boxed, and insured on the way home.</p><span class="cap">Week 4</span></div></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y10"><div class="hd"><h2>Your ring, from sketch to your finger</h2><p>Three steps, about four weeks.</p></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y10"><div class="hd"><h2>Your ring, from sketch to your finger</h2><p>Three steps, about four weeks.</p></div>
   <ol class="sw">
     <li><div class="ob pp"><span class="cap">01</span><svg viewBox="0 0 220 220" width="200" height="200" fill="none" stroke="#4a4540" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><ellipse cx="110" cy="132" rx="66" ry="56"/><ellipse cx="111" cy="133" rx="52" ry="43" stroke-dasharray="3 5"/><ellipse cx="108" cy="130" rx="68" ry="58" opacity=".45"/><path d="M90 70l20-26 20 26-20 14z"/><path d="M90 70h40M110 44v40" opacity=".5"/><path d="M150 40l30-14M156 52l34-6" opacity=".6"/><text x="150" y="196" font-family="Caveat" font-size="20" fill="#4a4540" stroke="none">size 14 · 2.1 mm</text></svg></div><div class="tx"><h3>Sketch &amp; approve</h3><p>We draw it with you, then send two versions.</p><span class="cap">Week 1</span></div></li>
     <li><div class="ob"><span class="cap">02</span><svg viewBox="0 0 220 220" width="200" height="200" aria-hidden="true"><ellipse cx="110" cy="132" rx="66" ry="56" fill="none" stroke="#6a5bb8" stroke-width="16"/><ellipse cx="110" cy="126" rx="66" ry="56" fill="none" stroke="#8a7ed6" stroke-width="5" opacity=".7"/><path d="M90 70l20-26 20 26-20 14z" fill="#7b6dcc"/><path d="M110 44v40M90 70h40" stroke="#5a4ca6" stroke-width="2"/></svg></div><div class="tx"><h3>Carved, cast and set</h3><p>A wax model, cast in 18k gold, set by hand.</p><span class="cap">Weeks 2–3</span></div></li>
@@ -1522,7 +1529,7 @@ in minutes.          ╱
       </div>
     </article>
     <article class="hl-card" id="terminal-run" data-carrier="ui" data-inter="static" data-niches="developer-tool ai-product saas">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k11"><h2>From zero to deployed in about a minute.</h2><p class="sb">Three commands. Works with any repo that has a Dockerfile.</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k11"><h2>From zero to deployed in about a minute.</h2><p class="sb">Three commands. Works with any repo that has a Dockerfile.</p>
   <div class="tm"><div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>~/shop — zsh</span></div>
   <div class="bdy">
     <div class="blk"><span class="gn">1</span><pre><code><span class="pr">$</span> npm i -g pipeyard
@@ -1540,7 +1547,7 @@ in minutes.          ╱
   <li class="nt" style="top:596px"><span class="cap">03</span><h3>Ship it</h3><p>After this, every push to main deploys again.</p></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y11"><h2>From zero to deployed in about a minute.</h2><p class="sb">Three commands, any repo with a Dockerfile.</p><ol>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y11"><h2>From zero to deployed in about a minute.</h2><p class="sb">Three commands, any repo with a Dockerfile.</p><ol>
   <li><span class="cap">01</span><h3>Install the CLI</h3><p>One global package, no daemon.</p><div class="cb"><pre><code><span class="pr">$</span> npm i -g pipeyard
 <span class="dm">added 1 package in 3s</span></code></pre><button class="cp" type="button" aria-label="Copy step 1 command"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="10" height="11" rx="2"/><path d="M4 13V4a1 1 0 011-1h8"/></svg></button></div></li>
   <li><span class="cap">02</span><h3>Link the repo</h3><p>It reads your Dockerfile.</p><div class="cb"><pre><code><span class="pr">$</span> pipeyard init
@@ -1598,7 +1605,7 @@ in minutes.          ╱
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="day-schedule" data-carrier="type" data-inter="static" data-niches="wedding event-conference health-clinic furniture-home automotive photographer-portfolio fitness-gym beauty-skincare">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k12"><div class="hd"><h2>Ten hours with you on the day</h2><p>A typical Lahore wedding day: what we shoot, and when.</p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k12"><div class="hd"><h2>Ten hours with you on the day</h2><p>A typical Lahore wedding day: what we shoot, and when.</p></div>
   <div class="rl" aria-hidden="true"><i style="left:0"></i><i style="left:25.6%"></i><i style="left:51.2%"></i><i style="left:76.8%"></i><b style="left:25.6%"></b></div>
   <ol>
     <li><time class="t" datetime="14:00">2:00<small>pm</small></time><h3>Getting ready</h3><p>The details, the dupatta, and your family crowding the room.</p><img class="im" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=600&q=72&h=600" alt="A bride's embroidered veil, close up" loading="lazy" decoding="async"></li>
@@ -1607,7 +1614,7 @@ in minutes.          ╱
     <li><time class="t" datetime="23:30">11:30<small>pm</small></time><h3>Rukhsati</h3><p>The goodbye, shot quietly from a distance.</p><p class="nt">No flash and no stage lights. We stay at the back.</p></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y12"><h2>Ten hours with you on the day</h2><p class="sb">What we shoot at a Lahore wedding, and when.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y12"><h2>Ten hours with you on the day</h2><p class="sb">What we shoot at a Lahore wedding, and when.</p>
   <ol class="rail">
     <li><time class="t tn" datetime="14:00">2:00<small>PM</small></time><div><h3>Getting ready</h3><p>The details, the dupatta, your family in the room.</p><img class="im" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=600&q=72&h=375" alt="An embroidered veil, close up" loading="lazy" decoding="async"></div></li>
     <li><time class="t tn" datetime="16:30">4:30<small>PM</small></time><div><h3>Portraits, just you two</h3><p>Forty minutes before the guests arrive.</p><img class="im" src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=600&q=72&h=375&crop=focalpoint&fp-y=.3" alt="A bride in red" loading="lazy" decoding="async"></div></li>
@@ -1654,7 +1661,7 @@ in minutes.          ╱
       </div>
     </article>
     <article class="hl-card" id="week-gantt" data-carrier="diagram" data-inter="hover" data-niches="creative-agency architecture-studio developer-tool saas law-consulting real-estate designer-portfolio">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k13"><div class="hd"><h2>Your website, live in eight weeks.</h2><p class="cap">Kaarkhana · web studio, Karachi</p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k13"><div class="hd"><h2>Your website, live in eight weeks.</h2><p class="cap">Kaarkhana · web studio, Karachi</p></div>
   <div class="ch"><div class="wk" aria-hidden="true"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span></div>
     <div class="rw" style="top:36px"><b>Analyse</b><span class="br" style="left:200px;width:262px">Interviews &amp; sitemap</span><span class="ms" style="left:462px">Sitemap signed off<i></i></span></div>
     <div class="rw" style="top:110px"><b>Design</b><span class="br" style="left:331px;width:524px">Wireframes, then two design rounds</span><span class="ms" style="left:855px;top:-10px"><i></i>Designs approved</span></div>
@@ -1666,7 +1673,7 @@ in minutes.          ╱
   </div>
   <p class="ft cap">Hover a phase to see what you get at the end of it</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y13"><h2>Your website, live in eight weeks.</h2><p class="sb cap">Kaarkhana · web studio</p><ol>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y13"><h2>Your website, live in eight weeks.</h2><p class="sb cap">Kaarkhana · web studio</p><ol>
   <li><div class="tp"><b>Analyse</b><span class="cap">Weeks 1–2</span></div><p>Interviews and a sitemap you sign off.</p><div class="sp" aria-hidden="true"><i style="left:0;width:25%"></i></div></li>
   <li><div class="tp"><b>Design</b><span class="cap">Weeks 2–5</span></div><p>Wireframes, then two design rounds.</p><div class="sp" aria-hidden="true"><i style="left:12.5%;width:50%"></i></div></li>
   <li><div class="tp"><b>Content · you</b><span class="cap">Weeks 4–6</span></div><p>Your final copy and photos, by the end of week 5.</p><div class="sp" aria-hidden="true"><i class="you" style="left:37.5%;width:37.5%"></i></div></li>
@@ -1712,7 +1719,7 @@ LAUNCH                                ███ ⚑ Handover</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="season-ribbon" data-carrier="diagram" data-inter="hover" data-niches="hotel-travel coffee-cafe restaurant wedding edtech nonprofit event-conference music-artist">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k14"><h2>The best months to come</h2><p class="sb cap">Hunza Heights guesthouse · Karimabad · 7 rooms</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k14"><h2>The best months to come</h2><p class="sb cap">Hunza Heights guesthouse · Karimabad · 7 rooms</p>
   <div class="rb" role="group" aria-label="Months">
     <span style="background:#dcdad4">JAN<small>−8°</small></span><span style="background:#dcdad4">FEB<small>−8°</small></span><span style="background:#f5c9d6">MAR<small>14°</small></span><span style="background:#f5c9d6" class="on" aria-pressed="true">APR<small>14°</small></span><span style="background:#e4ead9">MAY<small>20°</small></span><span style="background:#b9dcc0">JUN<small>27°</small></span><span style="background:#b9dcc0">JUL<small>27°</small></span><span style="background:#b9dcc0">AUG<small>27°</small></span><span style="background:#b9dcc0">SEP<small>27°</small></span><span style="background:#f0cf8a">OCT<small>17°</small></span><span style="background:#f0cf8a">NOV<small>17°</small></span><span style="background:#dcdad4">DEC<small>−8°</small></span>
   </div>
@@ -1725,7 +1732,7 @@ LAUNCH                                ███ ⚑ Handover</pre></dd></div>
   <div class="dc" aria-live="polite"><img class="" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=72&h=800" alt="Snowy peaks above a green valley" loading="lazy" decoding="async">
     <div class="tx"><p class="cap">April · apricot blossom</p><h3>Mild days, cold nights, and a pink valley for about two weeks.</h3><ul><li>Days around 14°C, nights near 5°C</li><li>Book six weeks ahead; we fill up first</li><li>Bring a warm layer for the evenings</li></ul><span class="go">Check April dates</span></div></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y14"><h2>The best months to come</h2><p class="sb cap">Hunza Heights · Karimabad</p><img class="pic" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=72&h=440" alt="Snowy peaks above a green valley" loading="lazy" decoding="async">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y14"><h2>The best months to come</h2><p class="sb cap">Hunza Heights · Karimabad</p><img class="pic" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=72&h=440" alt="Snowy peaks above a green valley" loading="lazy" decoding="async">
   <details class="ac" open><summary><span><em style="background:#f5c9d6"></em>Apricot blossom <small>Mar–Apr</small></span><i aria-hidden="true"></i></summary><div class="ab"><p>Mild days, cold nights, and a pink valley for about two weeks.</p><ul><li>Nights near 5°C</li><li>Book six weeks ahead</li></ul></div></details>
   <details class="ac"><summary><span><em style="background:#b9dcc0"></em>High season <small>Jun–Sep</small></span><i aria-hidden="true"></i></summary><div class="ab"><p>Warm days, every road open, and the guesthouse full. Book two months ahead.</p></div></details>
   <details class="ac"><summary><span><em style="background:#f0cf8a"></em>Gold <small>Oct–Nov</small></span><i aria-hidden="true"></i></summary><div class="ab"><p>Poplars turn yellow, the crowds leave, nights drop below zero.</p></div></details>
@@ -1782,7 +1789,7 @@ LAUNCH                                ███ ⚑ Handover</pre></dd></div>
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="flow-chart" data-carrier="diagram" data-inter="static" data-niches="ai-product developer-tool saas fintech law-consulting nonprofit">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k15"><div class="hd"><h2>What happens after you send the brief</h2><p class="lg"><span><i></i>The usual path</span><span><i class="b"></i>If you want changes</span></p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k15"><div class="hd"><h2>What happens after you send the brief</h2><p class="lg"><span><i></i>The usual path</span><span><i class="b"></i>If you want changes</span></p></div>
   <svg viewBox="0 0 1440 900" aria-hidden="true" fill="none">
     <path d="M336 352 H 368 V 432 H 400" stroke="#3550c9" stroke-width="2.5"/><path d="M640 432 H 700" stroke="#3550c9" stroke-width="2.5"/><path d="M828 432 H 900 V 512 H 960" stroke="#3550c9" stroke-width="2.5"/>
     <path d="M764 496 V 640" stroke="#9aa0ac" stroke-width="2" stroke-dasharray="6 6"/><path d="M640 706 H 520 V 500" stroke="#9aa0ac" stroke-width="2" stroke-dasharray="6 6"/>
@@ -1797,7 +1804,7 @@ LAUNCH                                ███ ⚑ Handover</pre></dd></div>
   </ol>
   <span class="yn" style="left:846px;top:410px">YES</span><span class="yn" style="left:776px;top:560px">NO</span>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y15"><h2>What happens after you send the brief</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y15"><h2>What happens after you send the brief</h2>
   <ol class="rail">
     <li><span class="dt">1</span><div class="bx"><span class="cap">Trigger</span><h3>Your brief comes in</h3><p>Six questions about the deal.</p><span class="wh">You · 10 min</span></div></li>
     <li><span class="dt">2</span><div class="bx"><span class="cap">Step</span><h3>A lawyer drafts it</h3><p>A first draft in plain English.</p><span class="wh">Us · 2 days</span></div></li>
@@ -1845,7 +1852,7 @@ LAUNCH                                ███ ⚑ Handover</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="blueprint-callouts" data-carrier="drawing" data-inter="hover" data-niches="architecture-studio automotive furniture-home beauty-skincare health-clinic jewelry real-estate">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k16"><h2>From survey to keys, part by part</h2>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k16"><h2>From survey to keys, part by part</h2>
   <ol>
     <li><span class="tg">1</span><div><h3>Survey &amp; soil test</h3><p>We map the plot and test the ground before drawing a line.</p><span class="cap">Week 1</span></div></li>
     <li class="on"><span class="tg">2</span><div><h3>Foundation &amp; frame</h3><p>Raft foundation and an RCC frame, checked by our engineer each pour.</p><span class="cap">Weeks 2–8</span></div></li>
@@ -1869,7 +1876,7 @@ LAUNCH                                ███ ⚑ Handover</pre></dd></div>
   <span class="pin" style="left:690px;top:668px">1</span><span class="pin" style="left:760px;top:520px">2</span><span class="pin" style="left:1000px;top:225px">3</span><span class="pin" style="left:1110px;top:610px">4</span>
   <div class="tb" aria-hidden="true"><span>MITTI ARCHITECTS</span><span>HOUSE 14, DHA</span><span>SECTION A–A</span><span>1:50</span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y16"><h2>From survey to keys, part by part</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y16"><h2>From survey to keys, part by part</h2>
   <div class="dw"><svg viewBox="0 0 760 570" fill="none" stroke="#e8eef8" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M20 520 H 740"/><path d="M120 520 V 480 H 640 V 520" stroke="#ff8a3d" fill="rgba(255,138,61,.22)"/><path d="M140 480 V 220 M620 480 V 220 M140 350 H 620 M140 220 H 620" stroke="#ff8a3d"/><path d="M100 220 L 380 50 L 660 220"/><path d="M200 260 H 300 V 330 H 200 Z M460 260 H 580 V 330 H 460 Z M200 390 H 300 V 460 H 200 Z"/><path d="M440 480 V 390 H 520 V 480"/></svg>
   <span class="pin" style="left:88%;top:93%">1</span><span class="pin" style="left:14%;top:72%">2</span><span class="pin" style="left:60%;top:16%">3</span><span class="pin" style="left:62%;top:76%">4</span></div>
   <ol><li><span class="tg">1</span><div><h3>Survey &amp; soil test</h3><p>We map the plot and test the ground.</p><span class="cap">Week 1</span></div></li>
@@ -1916,7 +1923,7 @@ part by part                   │   ①──┐           │
       </div>
     </article>
     <article class="hl-card" id="system-map" data-carrier="diagram" data-inter="static" data-niches="fintech ai-product saas nonprofit developer-tool law-consulting">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k17"><h2>Where your money goes, step by step</h2><p class="sb">One six-month crop cycle with Zameen. Your money sits in one field you can visit.</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k17"><h2>Where your money goes, step by step</h2><p class="sb">One six-month crop cycle with Zameen. Your money sits in one field you can visit.</p>
   <svg viewBox="0 0 1440 900" aria-hidden="true" fill="none" stroke="#5d7a1f" stroke-width="2.2">
     <path d="M390 340 C 470 290 520 290 580 340"/><path d="M570 330l12 10-15 4"/>
     <path d="M860 340 C 940 290 990 290 1050 340"/><path d="M1040 330l12 10-15 4"/>
@@ -1935,7 +1942,7 @@ part by part                   │   ①──┐           │
     <li><i>4</i><div><span class="cap">Month 6</span><p>Your Rs 40,000 back plus 9%, to your bank account.</p></div></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y17"><h2>Where your money goes, step by step</h2><p class="sb">One six-month crop cycle.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y17"><h2>Where your money goes, step by step</h2><p class="sb">One six-month crop cycle.</p>
   <div class="ch">
     <div class="pt me"><span class="cap">You</span><b>Rs 40,000</b><p>Funds one acre for one season.</p></div>
     <p class="ar"><i>1</i><span><b>Rs 40,000 to Zameen</b>Day 1 · held until sowing</span></p>
@@ -1994,7 +2001,7 @@ part by part                   │   ①──┐           │
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="photo-columns" data-carrier="photo" data-inter="static" data-niches="hotel-travel restaurant nonprofit fitness-gym real-estate wedding coffee-cafe automotive music-artist">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k18"><div class="hd"><h2>Your trip, from Islamabad to Hunza</h2><p class="cap">6 days · 5 nights · up to 6 people</p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k18"><div class="hd"><h2>Your trip, from Islamabad to Hunza</h2><p class="cap">6 days · 5 nights · up to 6 people</p></div>
   <ol>
     <li><div class="fr"><img class="" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=72&h=900" alt="A paper map with a camera, notebook and bag laid on it" loading="lazy" decoding="async"><b>01</b></div><span class="cap d">Two weeks before</span><h3>Plan the route with us</h3><p>A call about pace, food and who gets carsick on mountain roads.</p></li>
     <li><div class="fr"><img class="" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=72&h=900" alt="Snowy peaks above a wide green valley" loading="lazy" decoding="async"><b>02</b></div><span class="cap d">Days 1–2</span><h3>Over the Babusar pass</h3><p>Eight hours in a Land Cruiser with stops at Naran and Chilas.</p></li>
@@ -2002,7 +2009,7 @@ part by part                   │   ①──┐           │
     <li><div class="fr"><img class="" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=72&h=900" alt="A turquoise mountain lake with a rowing boat" loading="lazy" decoding="async"><b>04</b></div><span class="cap d">Day 4</span><h3>A day on the water</h3><p>Boats on the lake, lunch on the shore, back by four.</p></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y18"><div class="hd"><h2>Your trip, from Islamabad to Hunza</h2><span class="cap">6 days · 5 nights</span></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y18"><div class="hd"><h2>Your trip, from Islamabad to Hunza</h2><span class="cap">6 days · 5 nights</span></div>
   <ol class="sw">
     <li><div class="fr"><img class="" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=72&h=750" alt="A map with a camera and notebook" loading="lazy" decoding="async"><b>01</b></div><span class="cap d">Two weeks before</span><h3>Plan the route with us</h3><p>Pace, food, and who gets carsick.</p></li>
     <li><div class="fr"><img class="" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=72&h=750" alt="Snowy peaks above a valley" loading="lazy" decoding="async"><b>02</b></div><span class="cap d">Days 1–2</span><h3>Over the Babusar pass</h3><p>Stops at Naran and Chilas.</p></li>
@@ -2051,7 +2058,7 @@ arrivals Babusar   in Karimabad lake day</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="illustrated-chapters" data-carrier="drawing" data-inter="static" data-niches="real-estate wedding nonprofit edtech law-consulting health-clinic kids-toys">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k19"><div class="hd"><h2>Buying a home takes four chapters</h2><p>About ten weeks from the first viewing to the keys.</p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k19"><div class="hd"><h2>Buying a home takes four chapters</h2><p>About ten weeks from the first viewing to the keys.</p></div>
   <ol>
     <li><div class="dr"><svg viewBox="0 0 200 160" width="220" height="176" fill="none" stroke="#2a2420" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 120V76l34-26 34 26v44z"/><path d="M44 120V96h20v24"/><path d="M104 120V88l26-20 26 20v32z"/><path d="M122 120v-16h14v16"/><circle cx="150" cy="58" r="20"/><path d="M164 72l18 18"/><path d="M10 120h180"/></svg></div><span class="cap">Chapter 1</span><h3>The search</h3><p>Six to ten viewings, chosen from a list we cut down with you on a call.</p><span class="sg">WEEKS 1–3</span></li>
     <li><div class="dr"><svg viewBox="0 0 200 160" width="220" height="176" fill="none" stroke="#2a2420" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M48 26h84v112H48z"/><path d="M62 46h56M62 58h56M62 70h44M62 82h50"/><path d="M62 112c8-10 14 6 22-4s10 4 18-2"/><path d="M146 40l22 22-48 48-26 6 6-26z"/><path d="M140 46l22 22"/></svg></div><span class="cap">Chapter 2</span><h3>The offer</h3><p>We negotiate, check the title at the registry and draft the agreement.</p><span class="sg">WEEKS 4–5</span></li>
@@ -2059,7 +2066,7 @@ arrivals Babusar   in Karimabad lake day</pre></dd></div>
     <li><div class="dr"><svg viewBox="0 0 200 160" width="220" height="176" fill="none" stroke="#2a2420" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 118v-30h96v30"/><path d="M24 100h96"/><path d="M34 88V74h76v14"/><path d="M28 118v10M116 118v10"/><path d="M150 128V54"/><path d="M134 54h32l-6-22h-20z"/><path d="M136 128h28"/><path d="M40 22h50v40H40z"/><path d="M65 22v40M40 42h50"/><path d="M76 32a6 6 0 1 0 6 8 5 5 0 0 1-6-8z"/></svg></div><span class="cap">Chapter 4</span><h3>The first night</h3><p>A movers' list, a plumber and an electrician we trust, on one page.</p><span class="sg">WEEK 10</span></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y19"><div class="hd"><h2>Buying a home takes four chapters</h2><p>About ten weeks to the keys.</p></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y19"><div class="hd"><h2>Buying a home takes four chapters</h2><p>About ten weeks to the keys.</p></div>
   <ol class="sw">
     <li><div class="dr"><svg viewBox="0 0 200 160" width="190" height="152" fill="none" stroke="#2a2420" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 120V76l34-26 34 26v44z"/><path d="M44 120V96h20v24"/><path d="M104 120V88l26-20 26 20v32z"/><path d="M122 120v-16h14v16"/><circle cx="150" cy="58" r="20"/><path d="M164 72l18 18"/><path d="M10 120h180"/></svg></div><span class="cap">Chapter 1</span><h3>The search</h3><p>Six to ten viewings from a list we cut down with you.</p><span class="sg">WEEKS 1–3</span></li>
     <li><div class="dr"><svg viewBox="0 0 200 160" width="190" height="152" fill="none" stroke="#2a2420" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M48 26h84v112H48z"/><path d="M62 46h56M62 58h56M62 70h44M62 82h50"/><path d="M62 112c8-10 14 6 22-4s10 4 18-2"/><path d="M146 40l22 22-48 48-26 6 6-26z"/><path d="M140 46l22 22"/></svg></div><span class="cap">Chapter 2</span><h3>The offer</h3><p>We negotiate and check the title at the registry.</p><span class="sg">WEEKS 4–5</span></li>
@@ -2107,7 +2114,7 @@ arrivals Babusar   in Karimabad lake day</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="pinned-notes" data-carrier="object" data-inter="hover" data-niches="creative-agency designer-portfolio kids-toys edtech coffee-cafe music-artist event-conference">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k20"><h2>We tidied up the messy part.</h2><p class="sb">Four steps from your notes to a published article. About a week.</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k20"><h2>We tidied up the messy part.</h2><p class="sb">Four steps from your notes to a published article. About a week.</p>
   <svg viewBox="0 0 1440 900" aria-hidden="true" fill="none" stroke="#e9e2d6" stroke-width="2.2" stroke-linecap="round" opacity=".75"><path d="M372 420 C 400 380 420 380 440 400"/><path d="M430 388l12 13-17 2"/><path d="M700 470 C 730 500 750 500 770 470"/><path d="M757 476l14-7 2 16"/><path d="M1030 410 C 1060 380 1080 380 1100 410"/><path d="M1086 404l15 6-12 12"/></svg>
   <ol>
     <li class="nt" style="left:96px;top:280px;background:#fff1a6;transform:rotate(-3deg)"><b>1</b><p>Send us your notes, voice memos, half a draft, anything.</p><span class="cap">You · 10 minutes</span></li>
@@ -2116,7 +2123,7 @@ arrivals Babusar   in Karimabad lake day</pre></dd></div>
     <li class="nt" style="left:1098px;top:320px;background:#d6f3c6;transform:rotate(3deg)"><b>4</b><p>It goes live on your blog, with a photo and a meta line.</p><span class="cap">Us · same day</span></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y20"><div class="hd"><h2>We tidied up the messy part.</h2><p>From your notes to a published article in about a week.</p></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y20"><div class="hd"><h2>We tidied up the messy part.</h2><p>From your notes to a published article in about a week.</p></div>
   <ol class="sw">
     <li class="nt" style="background:#fff1a6;transform:rotate(-1.5deg)"><b>1</b><p>Send us your notes, voice memos, anything.</p><span class="cap">You · 10 minutes</span></li>
     <li class="nt" style="background:#ffd2dd;transform:rotate(1.5deg)"><b>2</b><p>We write the first version as a doc.</p><span class="cap">Us · 2 days</span></li>
@@ -2172,7 +2179,7 @@ arrivals Babusar   in Karimabad lake day</pre></dd></div>
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="status-tracker" data-carrier="ui" data-inter="switch" data-niches="fintech real-estate law-consulting health-clinic furniture-home automotive fashion-ecommerce jewelry">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k21"><div class="hd"><h2>You'll always know where your application is.</h2><p>The same tracker you see after you apply: every step has a date and a person's name.</p><span class="go">Check your eligibility</span></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k21"><div class="hd"><h2>You'll always know where your application is.</h2><p>The same tracker you see after you apply: every step has a date and a person's name.</p><span class="go">Check your eligibility</span></div>
   <div class="pn"><div class="tp cap"><b>Application HF-20431</b><span>House in Bahria Town, Phase 8</span></div>
     <ol class="ls">
       <li><b>Application</b><span class="ch d"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2f7d52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Done</span><small>2 March</small></li>
@@ -2186,7 +2193,7 @@ arrivals Babusar   in Karimabad lake day</pre></dd></div>
       <div class="nd"><b>What we need from you</b>Someone at the house to let him in, and the seller's latest utility bill.</div></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y21"><h2>You'll always know where your application is.</h2><p class="sb">Every step has a date and a person's name.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y21"><h2>You'll always know where your application is.</h2><p class="sb">Every step has a date and a person's name.</p>
   <div class="tkr"><p class="tp">Application HF-20431</p><ol>
     <li class="rw"><span>Application<small>2 March</small></span><span class="ch d"><svg viewBox="0 0 20 20" width="11" height="11" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2f7d52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Done</span></li>
     <li class="rw"><span>Documents<small>4 March</small></span><span class="ch d"><svg viewBox="0 0 20 20" width="11" height="11" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2f7d52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Done</span></li>
@@ -2236,7 +2243,7 @@ is.                         │ Documents    ✓ Done   4 Mar   │
       </div>
     </article>
     <article class="hl-card" id="setup-checklist" data-carrier="ui" data-inter="switch" data-niches="saas ai-product developer-tool edtech fintech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k22"><div class="hd"><h2>Five things, about ten minutes, and you're sending invoices.</h2><p>This is the checklist you'll see on your first login. Most people finish it before their tea goes cold.</p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k22"><div class="hd"><h2>Five things, about ten minutes, and you're sending invoices.</h2><p>This is the checklist you'll see on your first login. Most people finish it before their tea goes cold.</p></div>
   <div class="cd"><div class="tp"><b>Getting started</b><span>2 of 5 done</span></div><progress value="2" max="5" aria-label="Setup progress">2 of 5</progress><p class="lf">About 8 minutes left</p>
     <ul>
       <li class="dn"><span class="ck"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Create your account</span><small>1 min</small></li>
@@ -2246,7 +2253,7 @@ is.                         │ Documents    ✓ Done   4 Mar   │
       <li><span class="ck"></span><span>Send your first invoice</span><small>2 min</small></li>
     </ul></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y22"><h2>Five things, about ten minutes, and you're sending invoices.</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y22"><h2>Five things, about ten minutes, and you're sending invoices.</h2>
   <div class="cd"><div class="tp"><b>Getting started</b><span>2 of 5</span></div><progress value="2" max="5" aria-label="Setup progress">2 of 5</progress><p class="lf">About 8 minutes left</p><ul>
     <li class="dn"><span class="ck"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Create your account</span><small>1 min</small></li>
     <li class="dn"><span class="ck"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Add your logo</span><small>1 min</small></li>
@@ -2295,7 +2302,7 @@ sending invoices.          │ ██████░░░░░░░░  ~8 mi
       </div>
     </article>
     <article class="hl-card" id="step-table" data-carrier="type" data-inter="static" data-niches="law-consulting automotive health-clinic architecture-studio real-estate fintech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage k23"><div class="hd"><h2>How we rebuild your car, step by step</h2><p><b>About 9 working days</b>Rawal Motor Works · Rawalpindi</p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage k23"><div class="hd"><h2>How we rebuild your car, step by step</h2><p><b>About 9 working days</b>Rawal Motor Works · Rawalpindi</p></div>
   <table><thead><tr><th scope="col">Step</th><th scope="col">Name</th><th scope="col">We do</th><th scope="col">You do</th><th scope="col">Time</th></tr></thead>
   <tbody>
     <tr><td>Step 1</td><td>Book a slot</td><td>Call you back the same day to confirm</td><td>Pick a day that suits you</td><td>5 min</td></tr>
@@ -2305,7 +2312,7 @@ sending invoices.          │ ██████░░░░░░░░  ~8 mi
     <tr><td>Step 5</td><td>Handover</td><td>Wash, a 20 km road test and a printed report</td><td>Collect it and the old parts, if you want them</td><td>1 hour</td></tr>
   </tbody><tfoot><tr><td>Total</td><td></td><td></td><td>Two decisions</td><td>~9 days</td></tr></tfoot></table>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y23"><h2>How we rebuild your car, step by step</h2><p class="sb"><b>About 9 working days</b> · Rawal Motor Works</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y23"><h2>How we rebuild your car, step by step</h2><p class="sb"><b>About 9 working days</b> · Rawal Motor Works</p>
   <div class="ls">
     <details class="ac" open><summary><span><small>1</small>Book a slot</span><em>5 min</em><i aria-hidden="true"></i></summary><div class="ab"><dl><div><dt>WE DO</dt><dd>Call you back the same day to confirm.</dd></div><div class="you"><dt>YOU DO</dt><dd>Pick a day that suits you.</dd></div></dl></div></details>
     <details class="ac"><summary><span><small>2</small>Diagnosis</span><em>1 day</em><i aria-hidden="true"></i></summary><div class="ab"><dl><div><dt>WE DO</dt><dd>A full check with a photo of every fault.</dd></div><div class="you"><dt>YOU DO</dt><dd>Approve the written quote.</dd></div></dl></div></details>
@@ -2387,7 +2394,7 @@ node engine/cli.js   process status-tracker</code></div>
       <div>
         <p class="foot-sub"><b>15 labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
       </div>
-      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-copy aria-label="Copy the install command">Copy</button></div></div>
+      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div></div>
       <div class="foot-links"><a class="u" href="../playground/index.html">Try a brief</a><a class="u" href="../index.html#work">All work</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
     </div>
     <nav class="foot-map" aria-label="All labs, in page order">
@@ -2432,12 +2439,19 @@ node engine/cli.js   process status-tracker</code></div>
     const on = () => block.style.background = 'var(--accent)', off = () => block.style.background = '';
     a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); a.addEventListener('focus', on); a.addEventListener('blur', off);
   });
-  const copy = document.querySelector('[data-copy]'), cmd = document.querySelector('[data-cmd]');
+  const copy = document.querySelector('.foot [data-foot-copy]'), cmd = document.querySelector('.foot [data-cmd]');
   if (copy && cmd) copy.addEventListener('click', () => {
     const done = (t) => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(cmd.textContent).then(() => done('Copied'), () => done('Select it'));
     else done('Select it');
   });
+  const filt = document.querySelector('.hl-filter, .bk-bar');
+  if (filt) {
+    const stick = () => document.documentElement.style.setProperty('--hl-stick', (getComputedStyle(filt).position === 'sticky' ? filt.offsetHeight + 16 : 16) + 'px');
+    stick(); addEventListener('resize', stick);
+    const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) addEventListener('load', () => t.scrollIntoView(), { once: true });
+  }
   const els = document.querySelectorAll('.rv, .rv-clip');
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -2445,6 +2459,23 @@ node engine/cli.js   process status-tracker</code></div>
 })();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
+
+  document.querySelectorAll('[data-shot], [data-pshot]').forEach((b) => b.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]').forEach((e) => {
+    if (e.tabIndex < 0) return; e.dataset.tkTab = e.getAttribute('tabindex') ?? ''; e.setAttribute('tabindex', '-1');
+  }));
+  const tkRetab = (box) => {
+    box.querySelectorAll('[data-tk-tab]').forEach((e) => { const t = e.dataset.tkTab; t ? e.setAttribute('tabindex', t) : e.removeAttribute('tabindex'); e.removeAttribute('data-tk-tab'); });
+    // The copy gets ids of its own, so its gradients and aria references don't resolve to the card (which may be hidden).
+    const map = {}; box.querySelectorAll('[id]').forEach((e) => { map[e.id] = e.id + '--' + box.id; e.id = map[e.id]; });
+    if (!Object.keys(map).length) return;
+    const REF = ['aria-controls', 'aria-labelledby', 'aria-describedby', 'for'];
+    box.querySelectorAll('*').forEach((e) => [...e.attributes].forEach((a) => {
+      let v = a.value.replace(/url\(#([^)]+)\)/g, (m, i) => map[i] ? 'url(#' + map[i] + ')' : m);
+      if (REF.includes(a.name)) v = v.split(/\s+/).map((t) => map[t] || t).join(' ');
+      else if ((a.name === 'href' || a.name === 'xlink:href') && v[0] === '#' && map[v.slice(1)]) v = '#' + map[v.slice(1)];
+      if (v !== a.value) e.setAttribute(a.name, v);
+    }));
+  };
   const shots = document.querySelectorAll('[data-shot]');
   const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
   shots.forEach((b) => { fit(b); ro.observe(b); });
@@ -2500,7 +2531,7 @@ node engine/cli.js   process status-tracker</code></div>
     const c = document.getElementById(b.dataset.open);
     opener = b;
     dshot.innerHTML = c.querySelector('[data-shot]').innerHTML;
-    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0;
+    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0; tkRetab(dshot); tkRetab(dphone);
     document.getElementById('hl-dname').textContent = c.querySelector('.hl-name').textContent;
     document.getElementById('hl-did').textContent = b.dataset.open;
     dlg.showModal(); size();

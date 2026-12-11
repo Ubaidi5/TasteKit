@@ -39,7 +39,7 @@ a { color: inherit; }
 /* Grid: 12 cols, labels in 1-3, content from 4 */
 .wrap { padding-inline: var(--gutter); }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
-.chapter { padding-block: var(--space-section); border-top: 1px solid var(--border); }
+.chapter { padding-block: var(--space-section); border-top: 1px solid var(--border); overflow-x: clip; }
 .label { grid-column: 1 / 4; align-self: start; }
 .content { grid-column: 4 / 13; }
 @media (max-width: 1023px) { .label, .content { grid-column: 1 / -1; } .label { margin-bottom: 32px; } .chapter { padding-block: var(--space-section-sm); } }
@@ -233,6 +233,13 @@ a { color: inherit; }
 @media (max-width: 479px) { .head-cta .long { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* QA 2026-12: bigger tap areas on phones, same look (an invisible hit area around small links and buttons). */
+@media (max-width: 860px) {
+  .visit dd a { position: relative; }
+  .visit dd a::before { content: ""; position: absolute; inset: -12px -2px; }
+  .foot nav a::before { content: ""; position: absolute; inset: 0 -9px; }
 }
 </style>
 </head>

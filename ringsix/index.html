@@ -215,6 +215,7 @@ img { max-width: 100%; }
 /* ---------- Price: single statement ---------- */
 .price { font: 800 clamp(3.4rem, 9vw, 6rem)/.9 var(--font-display); margin-top: 32px; }
 .price small { font: 500 1rem/1 var(--font-accent); color: var(--muted); margin-left: .4em; }
+@media (max-width: 374px) { .overhang { font-size: 17.5vw; } .price { font-size: 3rem; } }
 .incl { columns: 2; column-gap: 48px; list-style: none; padding: 0; margin: 32px 0; max-width: 760px; }
 .incl li { break-inside: avoid; padding: .6rem 0; border-top: 1px solid var(--border); }
 
@@ -252,6 +253,22 @@ footer { border-top: 1px solid var(--border); padding-top: 48px; overflow: hidde
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* QA 2026-12: bigger tap areas on phones, same look (an invisible hit area around small links and buttons). */
+@media (max-width: 860px) {
+  .mark { position: relative; }
+  .mark::before { content: ""; position: absolute; inset: -14px -4px; }
+  .foot-links a { position: relative; }
+  .foot-links a::before { content: ""; position: absolute; inset: -12px -7px; }
+  .coach a.book { position: relative; }
+  .coach a.book::before { content: ""; position: absolute; inset: -11px 0px; }
+  .faq summary { position: relative; }
+  .faq summary::before { content: ""; position: absolute; inset: -9px 0px; }
+  .foot-mail a { position: relative; }
+  .foot-mail a::before { content: ""; position: absolute; inset: -7px 0px; }
+  .menu-btn { position: relative; }
+  .menu-btn::before { content: ""; position: absolute; inset: -3px 0px; }
 }
 </style>
 </head>

@@ -12,17 +12,17 @@ const P = {
 export const FPHOTO = (k, w, extra) => U(P[k], w, extra);
 
 // One drawn horizon (sun, hills, skyline, a path with walkers), shared by the desktop and phone renders.
-export const horizonSVG = (cls = "") => `<svg class="${cls}" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><linearGradient id="hzW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c9a6"/><stop offset="1" stop-color="#8fa0e6"/></linearGradient>
-  <linearGradient id="hzP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde6cf"/><stop offset="1" stop-color="#f8d3b6"/></linearGradient></defs>
+export const horizonSVG = (cls = "", id = "hz") => `<svg class="${cls}" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="${id}W" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c9a6"/><stop offset="1" stop-color="#8fa0e6"/></linearGradient>
+  <linearGradient id="${id}P" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde6cf"/><stop offset="1" stop-color="#f8d3b6"/></linearGradient></defs>
   <circle cx="720" cy="170" r="128" fill="#f7b98a"/>
   <path d="M0 250 L120 205 L210 232 L330 180 L460 238 L560 214 L640 250 Z" fill="#c9a0c4"/>
   <path d="M800 250 L900 210 L1010 236 L1120 176 L1240 226 L1340 198 L1440 232 L1440 250 Z" fill="#c9a0c4"/>
   <path d="M0 262 L170 226 L300 250 L420 222 L560 262 Z M900 262 L1050 228 L1200 254 L1330 220 L1440 248 L1440 262 Z" fill="#8f8fd0"/>
   <g fill="#7d86d4">${[[560, 200, 18], [584, 176, 22], [612, 214, 16], [632, 150, 20], [656, 120, 14], [674, 188, 24], [702, 206, 18], [724, 172, 20], [748, 196, 16], [768, 140, 22], [794, 186, 18], [816, 206, 20], [840, 164, 16], [860, 198, 22]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="${262 - y}"/>`).join("")}</g>
-  <rect y="262" width="1440" height="118" fill="url(#hzW)"/>
+  <rect y="262" width="1440" height="118" fill="url(#${id}W)"/>
   <g stroke="#fff" stroke-opacity=".35">${[280, 296, 316, 340].map((y, i) => `<line x1="${60 + i * 30}" y1="${y}" x2="${560 - i * 40}" y2="${y}"/><line x1="${880 + i * 40}" y1="${y}" x2="${1380 - i * 30}" y2="${y}"/>`).join("")}</g>
-  <path d="M708 262 L732 262 L900 380 L540 380 Z" fill="url(#hzP)"/>
+  <path d="M708 262 L732 262 L900 380 L540 380 Z" fill="url(#${id}P)"/>
   <path d="M708 262 L540 380 L520 380 L704 262 Z M732 262 L900 380 L920 380 L736 262 Z" fill="#6f7fd6"/>
   <g fill="#36407a">${[[716, 280, .5], [742, 296, .62], [690, 318, .8], [760, 336, .95], [668, 352, 1.1]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><circle cx="0" cy="-22" r="5"/><rect x="-5" y="-16" width="10" height="20" rx="4"/><rect x="-4" y="3" width="3.5" height="14"/><rect x="0.5" y="3" width="3.5" height="14"/></g>`).join("")}</g>
 </svg>`;

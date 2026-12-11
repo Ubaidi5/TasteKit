@@ -172,7 +172,7 @@ ${LAB_CSS}
 @media (max-width: 860px) { .bk-bar { position: static; } .bk-tools .hl-count { margin-left: 0; } }
 
 .bk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(56px, 6vw, 96px) clamp(24px, 3vw, 48px); }
-.bk-card { min-width: 0; scroll-margin-top: 190px; }
+.bk-card { min-width: 0; }
 .bk-card[hidden] { display: none; }
 .bk-grid > .bk-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .bk-grid > .bk-card:last-child:nth-child(odd) .bk-frame { aspect-ratio: 21 / 9; }
@@ -203,6 +203,7 @@ ${LAB_CSS}
 .bk-pre pre { margin: 0; max-height: 420px; overflow: auto; font: 400 11.5px/1.55 var(--mono); white-space: pre; background: var(--night); color: var(--paper); padding: 50px 18px 18px; border-radius: 8px; }
 .bk-cp { position: absolute; right: 10px; top: 10px; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--night-rule); background: var(--night-2); color: var(--paper); font-size: 12.5px; cursor: pointer; }
 .bk-cp.is-done { background: var(--accent); border-color: var(--accent); }
+@media (max-width: 860px) { .bk-cp { min-height: 44px; top: 6px; right: 6px; } .bk-pre pre { padding-top: 58px; } }
 .bk-open { float: none; display: block; }
 .bk-runtime { padding: 0 var(--gutter) clamp(40px, 6vw, 80px); }
 .bk-runtime pre { margin: 0 0 14px; font: 400 12px/1.55 var(--mono); white-space: pre; overflow-x: auto; background: var(--paper-2); padding: 14px 16px; border-radius: 6px; max-height: 520px; }
@@ -229,7 +230,7 @@ ${RECIPES.map((r) => r.css).join("\n")}
 <body>
 <div class="grain" aria-hidden="true"></div>
 ${bar("backgrounds", "..")}
-<main>
+<main id="main">
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Backgrounds Lab</span><span>${RECIPES.length} surfaces · ${FAMILIES.length} families · ${living} living</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} surfaces</span><em>a section sits on.</em></h1>

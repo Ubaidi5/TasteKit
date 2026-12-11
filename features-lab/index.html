@@ -31,6 +31,8 @@ button { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; font-feature-settings: "tnum"; }
 .grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; transform: translateY(-160%); transition: transform .25s var(--ease); }
+.skip-link:focus { transform: none; }
 .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 2px; }
 .u:hover, .u:focus-visible, .u[aria-current="page"] { background-size: 100% 1px; }
 
@@ -122,7 +124,7 @@ button { font: inherit; color: inherit; }
 .foot-cmd code { flex: 1; min-width: 0; font: 400 12.5px/1.4 var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
 .foot-cmd button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--paper); color: var(--night); font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.foot-links a { padding-block: 10px; font-size: 15px; }
+.foot-links a { padding-block: 11px; font-size: 15px; }
 .foot-map { grid-column: 6 / -1; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
 .foot-map > .mono { grid-column: 1 / -1; color: var(--night-muted); display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--night-rule); }
 .foot-page { margin-top: 26px; align-self: start; position: sticky; top: 120px; display: grid; gap: 4px; padding: 10px 8px; border: 1px solid var(--night-rule); border-radius: 12px; }
@@ -146,6 +148,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .foot-intro { display: flex; align-items: stretch; }
   .foot-cmd code { white-space: normal; overflow-wrap: anywhere; }
+  .foot-cmd button { min-height: 44px; padding: 0 14px; }
   .foot-map { grid-template-columns: minmax(0, 1fr); }
   .foot-page { display: none; }
   .foot-groups { grid-template-columns: minmax(0, 1fr); }
@@ -223,7 +226,7 @@ button { font: inherit; color: inherit; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .hl-select { min-height: 36px; padding: 0 34px 0 14px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2315130f' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; }
 .hl-count { margin-left: auto; color: var(--muted); }
-@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } }
+@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } .chip, .hl-select { min-height: 44px; } .chip { min-width: 44px; } }
 
 .hl-fam { padding: clamp(64px, 8vw, 120px) var(--gutter) 0; }
 .hl-fam[hidden] { display: none; }
@@ -236,6 +239,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) { .hl-fam-head > * { grid-column: 1 / -1 !important; grid-row: auto !important; } }
 .hl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) clamp(24px, 3vw, 48px); }
 .hl-card { min-width: 0; }
+.hl-card, .ms-card, .bk-card { scroll-margin-top: var(--hl-stick, 16px); }
 .hl-card[hidden] { display: none; }
 .hl-card:only-child, .hl-grid .hl-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: end; }
 .hl-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: var(--paper-2); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -44px rgba(21, 19, 15, .5); }
@@ -248,6 +252,7 @@ button { font: inherit; color: inherit; }
 .hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
 .hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .hl-copy.is-done { color: var(--accent); }
+@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -275,7 +280,8 @@ button { font: inherit; color: inherit; }
 .hl-use-body div { border-top: 1px solid var(--night-rule); padding-top: 18px; }
 .hl-use-body p { margin: 0 0 14px; color: var(--night-muted); font-size: 15px; }
 .hl-use-body code { display: block; font: 400 12.5px/1.6 var(--mono); color: var(--paper); background: var(--night-2); padding: 14px 16px; border-radius: 6px; overflow-x: auto; white-space: pre; }
-@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: minmax(0, 1fr); } }
+.hl-use-body > div { min-width: 0; }
 
 .hl-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: rgba(18, 17, 16, .94); color: var(--paper); }
 .hl-dialog::backdrop { background: transparent; }
@@ -283,7 +289,7 @@ button { font: inherit; color: inherit; }
 @keyframes hlIn { from { opacity: 0; } }
 .hl-dhead { display: flex; justify-content: space-between; align-items: center; padding: 16px var(--gutter); border-bottom: 1px solid var(--night-rule); }
 .hl-dhead b { font: 400 26px/1 var(--serif); font-weight: 400; } .hl-dhead .mono { color: var(--night-muted); margin-left: 14px; }
-.hl-close { all: unset; cursor: pointer; padding: 10px 0 10px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
+.hl-close { all: unset; cursor: pointer; padding: 12px 0 12px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
 .hl-dbody { display: flex; gap: 40px; align-items: center; justify-content: center; padding: 20px; min-height: 0; }
 .hl-dshot { flex: none; }
 .hl-dpw { position: relative; flex: none; display: flex; gap: 14px; align-items: flex-start; }
@@ -291,7 +297,7 @@ button { font: inherit; color: inherit; }
 .hl-dphone::-webkit-scrollbar { display: none; }
 .hl-fold { position: relative; flex: none; width: 116px; padding: 7px 0 0 16px; border-top: 1px dashed var(--night-muted); color: var(--night-muted); font-size: 10px; line-height: 1.5; }
 .hl-dview { display: none; gap: 4px; }
-.hl-dview button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
+.hl-dview button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
 .hl-dview button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 .hl-dialog[data-view="desk"] .hl-dpw, .hl-dialog[data-view="phone"] .hl-dshot { display: none; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
@@ -734,6 +740,7 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="bar" id="bar">
   <a class="mark" href="../index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
   <div class="here"><a class="here-step" href="../gallery-lab/index.html" aria-label="Previous: Gallery Lab" title="Gallery Lab">←</a><p class="here-now" aria-label="You are on Features Lab"><b>Features</b><i>LAB</i></p><a class="here-step" href="../how-it-works-lab/index.html" aria-label="Next: How It Works Lab" title="How It Works Lab">→</a></div>
@@ -749,7 +756,7 @@ button { font: inherit; color: inherit; }
   </nav>
 </header>
 <div class="labs-scrim" data-labs-close aria-hidden="true"></div>
-<main>
+<main id="main">
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Features Lab</span><span>20 recipes · 7 families · 5 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty ways</span><em>to show what you get.</em></h1>
@@ -795,7 +802,7 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="bento-proof-tiles" data-carrier="ui" data-inter="static" data-niches="saas fintech ai-product developer-tool edtech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x1">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x1">
   <h2>Send an invoice today, see the money by Friday.<span>Every invoice, payout and card in one place.</span></h2>
   <div class="grid">
     <div class="tile t1"><div class="cd"><b>Ledgerly · Business</b><span>•••• 4821</span></div>
@@ -808,7 +815,7 @@ button { font: inherit; color: inherit; }
     <div class="tile t5"><span class="orb"><i style="left:-17px;top:40px">QB</i><i style="right:-17px;top:24px">X</i><i style="left:58px;bottom:-17px">Z</i><i class="c">L</i></span><div class="tt"><b>Syncs with your books</b></div></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y1">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y1">
   <h2>Send an invoice today, see the money by Friday.<span>Invoices, payouts and cards in one place.</span></h2>
   <div class="g">
     <div class="t"><p class="big">4.2<small>days</small></p><b>Average time to get paid</b><span>With a pay link on every invoice. Down from 31 days.</span></div>
@@ -860,7 +867,7 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="bento-colour-blocks" data-carrier="illustration" data-inter="static" data-niches="kids-toys edtech fintech nonprofit event-conference coffee-cafe">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x2"><div class="panel">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x2"><div class="panel">
   <div class="tile a"><b>Five-minute<br>lessons</b><span>Short enough for the school run, built around the Punjab Textbook Board syllabus.</span>
     <svg viewBox="0 0 220 220" style="right:-20px;bottom:-24px;width:300px"><circle cx="110" cy="110" r="88" fill="#fff" stroke="#1d1a33" stroke-width="5"/><path d="M110 110V52M110 110l40 24" stroke="#1d1a33" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="110" r="9" fill="#7b5cff"/><path d="M110 22v14M110 184v14M22 110h14M184 110h14" stroke="#1d1a33" stroke-width="5" stroke-linecap="round"/><circle cx="186" cy="40" r="18" fill="#ff8fab"/></svg></div>
   <div class="tile b"><b>Streaks</b><span>A star for every day in a row.</span><svg viewBox="0 0 120 120" style="right:18px;bottom:6px;width:120px"><path transform="translate(0 18) scale(.5)" d="M60 8l14 30 32 4-24 22 6 32-28-16-28 16 6-32L14 42l32-4z" fill="#ffb703" stroke="#1d1a33" stroke-width="5" stroke-linejoin="round"/><path transform="translate(30 10) scale(.5)" d="M60 8l14 30 32 4-24 22 6 32-28-16-28 16 6-32L14 42l32-4z" fill="#ff8fab" stroke="#1d1a33" stroke-width="5" stroke-linejoin="round"/><path transform="translate(60 2) scale(.5)" d="M60 8l14 30 32 4-24 22 6 32-28-16-28 16 6-32L14 42l32-4z" fill="#7b5cff" stroke="#1d1a33" stroke-width="5" stroke-linejoin="round"/></svg></div>
@@ -869,7 +876,7 @@ button { font: inherit; color: inherit; }
   <div class="tile e"><b>Read aloud</b><span>Every question in Urdu or English.</span><svg viewBox="0 0 120 120" style="right:22px;bottom:16px;width:100px"><path d="M20 48h18l26-22v68L38 72H20z" fill="#fff" stroke="#1d1a33" stroke-width="5" stroke-linejoin="round"/><path d="M80 44c8 8 8 24 0 32M92 32c16 16 16 40 0 56" stroke="#1d1a33" stroke-width="5" stroke-linecap="round" fill="none"/></svg></div>
   <div class="tile f"><b>A tutor on call</b><span>Stuck after school? A real teacher answers within 10 minutes, 4 to 9 pm.</span><svg viewBox="0 0 260 120" style="right:30px;bottom:14px;width:230px"><circle cx="70" cy="58" r="38" fill="#ffd9c0" stroke="#1d1a33" stroke-width="5"/><path d="M40 44c6-26 54-30 62 0" fill="#1d1a33"/><circle cx="58" cy="60" r="4" fill="#1d1a33"/><circle cx="84" cy="60" r="4" fill="#1d1a33"/><path d="M60 76c6 5 16 5 22 0" stroke="#1d1a33" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="126" y="22" width="110" height="52" rx="18" fill="#fff" stroke="#1d1a33" stroke-width="5"/><path d="M146 48h66" stroke="#7b5cff" stroke-width="7" stroke-linecap="round"/><path d="M140 72l-12 18 26-14" fill="#fff" stroke="#1d1a33" stroke-width="5" stroke-linejoin="round"/></svg></div>
 </div></div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y2">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y2">
   <h2>Lessons for Class 1 to 8</h2>
   <div class="t" style="background:#e5dcff;min-height:250px"><b>Five-minute lessons</b><span>Short enough for the school run.</span><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="88" fill="#fff" stroke="#1d1a33" stroke-width="6"/><path d="M110 110V52M110 110l40 24" stroke="#1d1a33" stroke-width="8" stroke-linecap="round"/><circle cx="110" cy="110" r="10" fill="#7b5cff"/></svg></div>
   <div class="t" style="background:#d4f0dc"><b>Works offline</b><span>A week of lessons, downloaded on Wi-Fi.</span><svg viewBox="0 0 260 120"><rect x="60" y="28" width="140" height="60" rx="16" fill="#ffd166" stroke="#1d1a33" stroke-width="6"/><circle cx="92" cy="96" r="16" fill="#fff" stroke="#1d1a33" stroke-width="6"/><circle cx="170" cy="96" r="16" fill="#fff" stroke="#1d1a33" stroke-width="6"/></svg></div>
@@ -918,7 +925,7 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="bento-photo-mosaic" data-carrier="photo" data-inter="static" data-niches="beauty-skincare furniture-home fashion-ecommerce coffee-cafe hotel-travel fitness-gym restaurant nonprofit">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x3"><div class="panel"></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x3"><div class="panel"></div>
   <h2>Treatments, tea<br>and a warm pool</h2>
   <p class="note">A cedar-panelled spa on MM Alam Road with eight treatment rooms, a tea bar that never closes and oils we press ourselves.</p>
   <div class="txt"><div><b>Tea bar, all day</b><span>Kashmiri chai and cardamom tisanes.</span><u>See the menu</u></div><div><b>Saturday workshops</b><span>Face massage you can do at home.</span><u>Book a seat</u></div><div><b>Gift sets</b><span>Boxed oils, delivered in Lahore.</span><u>Shop gifts</u></div></div>
@@ -926,7 +933,7 @@ button { font: inherit; color: inherit; }
   <div class="ph" style="left:886px;top:248px;width:442px;height:268px"><img class="" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=72" alt="" loading="lazy" decoding="async"><p>Clay facial for dry winter skin</p><i>↗</i></div>
   <div class="ph" style="left:440px;top:532px;width:888px;height:288px"><img class="" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=72&h=600" alt="" loading="lazy" decoding="async"><i class="play">▶</i><p style="font-size:26px;right:120px">Book a slow Sunday: massage, steam, lunch by the pool, three hours.</p><i>↗</i></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y3">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y3">
   <h2>Treatments, tea and a warm pool</h2>
   <p class="note">A cedar-panelled spa on MM Alam Road, eight treatment rooms and a tea bar that never closes.</p>
   <div class="w"><img class="" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=72" alt="" loading="lazy" decoding="async"><p>Book a slow Sunday: massage, steam, lunch by the pool.</p></div>
@@ -985,7 +992,7 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="artifact-cards" data-carrier="ui" data-inter="static" data-niches="saas fintech ai-product law-consulting developer-tool">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x4">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x4">
   <h2>Catch it before the regulator does.</h2>
   <p class="sub">Clearwell reads every ad, campaign and review your team ships, and flags the risky ones.</p>
   <div class="row">
@@ -1000,7 +1007,7 @@ button { font: inherit; color: inherit; }
       <p class="body">Angry reviews reach a person within an hour, with a draft reply that doesn't promise refunds you can't give.</p></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y4">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y4">
   <h2>Catch it before the regulator does.</h2>
   <p class="sub">Clearwell reads every ad, campaign and review your team ships.</p>
   <div class="swipe">
@@ -1050,7 +1057,7 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="visual-band-captions" data-carrier="ui" data-inter="static" data-niches="ai-product developer-tool music-artist automotive saas">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x5">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x5">
   <h2>Turning voice notes<br>into structured data.</h2>
   <p class="lede">Murmur takes the raw audio your users record (noisy, mixed Urdu and English, three people talking at once) and returns clean text, speakers and timestamps over one API call.</p>
   <div class="band"><svg viewBox="0 0 1248 410" aria-hidden="true">
@@ -1061,7 +1068,7 @@ button { font: inherit; color: inherit; }
   </svg></div>
   <div class="caps"><div><b>Noise removal in real time</b><span>Traffic, fans and generators stripped before transcription, in under 300ms.</span></div><div><b>A label for every voice</b><span>Up to 8 speakers told apart and named, even when they talk over each other.</span></div><div><b>Search the whole archive</b><span>Every word timestamped and indexed, so a 2-hour call opens at the right second.</span></div></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y5">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y5">
   <h2>Turning voice notes into structured data.</h2>
   <p class="lede">Murmur takes noisy, mixed Urdu and English audio and returns clean text, speakers and timestamps.</p>
   <div class="band"><svg viewBox="0 0 375 190" aria-hidden="true"><rect x="-60" y="40" width="500" height="110" rx="55" fill="#2b4cff"/><circle cx="188" cy="95" r="70" fill="#0c0d10"/><circle cx="188" cy="95" r="56" fill="none" stroke="#2a2d35" stroke-width="2"/><circle cx="188" cy="95" r="40" fill="none" stroke="#2a2d35" stroke-width="2"/><circle cx="188" cy="95" r="24" fill="none" stroke="#2a2d35" stroke-width="2"/><circle cx="188" cy="95" r="9" fill="#2b4cff"/></svg></div>
@@ -1118,7 +1125,7 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="accordion-visual" data-carrier="ui" data-inter="switch" data-niches="saas fintech health-clinic edtech creative-agency real-estate">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x6"><div class="panel"></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x6"><div class="panel"></div>
   <h2>Core features</h2>
   <div class="list"><div class="it on">Spending by shop<span>See where the month went: every card payment grouped by shop, with the five that grew fastest.</span></div><div class="it">Wallet sync with JazzCash and Easypaisa</div><div class="it">Save-up rules</div><div class="it">Bill reminders three days early</div></div>
   <div class="vis"><img class="" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=72" alt="" loading="lazy" decoding="async"><div class="ui">
@@ -1126,7 +1133,7 @@ button { font: inherit; color: inherit; }
     <div><i style="background:#e8743b"><svg class="ico" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M2 9h16"/></svg></i><span>Fuel<small>PSO, Shell</small></span><b>PKR 18,600</b></div>
     <div><i style="background:#6a52d8"><svg class="ico" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="2" y="4" width="16" height="11" rx="1.5"/><path d="M7 18h6"/></svg></i><span>Subscriptions<small>4 active</small></span><b>PKR 6,150</b></div></div></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y6">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y6">
   <h2>Core features</h2>
   <details class="acc" open><summary>Spending by shop<i aria-hidden="true"></i></summary><div class="ab"><p>Every card payment grouped by shop, with the five that grew fastest.</p><div class="vis"><img class="" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><div class="ui"><div><span>Groceries</span><b>PKR 41,200</b></div><div><span>Fuel</span><b>PKR 18,600</b></div></div></div></div></details>
   <details class="acc"><summary>Wallet sync with JazzCash<i aria-hidden="true"></i></summary><div class="ab"><p>Wallet payments land in the same list as your card.</p></div></details>
@@ -1174,14 +1181,14 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="index-preview" data-carrier="photo" data-inter="hover" data-niches="health-clinic creative-agency architecture-studio law-consulting designer-portfolio photographer-portfolio restaurant">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x7">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x7">
   <h2>Dentistry built on<br>the right equipment.</h2>
   <p class="cnt">03<small>/ 05</small></p>
   <div class="fr"><img class="" src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=72" alt="A dentist reading a patient's digital X-ray on a lightbox" loading="lazy" decoding="async"><span class="tg">Digital X-ray · 90% less radiation</span></div>
   <p class="lab">TECHNOLOGY</p>
   <ul class="idx"><li>Intra-oral camera<i>↗</i></li><li>Soft-tissue laser<i>↗</i></li><li class="on">Digital X-ray<i>↗</i></li><li>Same-day crowns<i>↗</i></li><li>3D jaw scans<i>↗</i></li></ul>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y7">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y7">
   <h2>Dentistry built on the right equipment.</h2>
   <span class="mono">Technology</span>
   <details class="acc" open><summary>Digital X-ray<i aria-hidden="true"></i></summary><div class="ab"><img class="" src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=72" alt="A dentist reading a digital X-ray" loading="lazy" decoding="async"><p>90% less radiation than film, and the image is on screen in four seconds.</p><span class="tl">How it works</span></div></details>
@@ -1230,13 +1237,13 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="tabbed-photo-panel" data-carrier="photo" data-inter="switch" data-niches="health-clinic beauty-skincare fitness-gym hotel-travel automotive wedding">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x8">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x8">
   <img class="bg" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1800&q=72" alt="" loading="lazy" decoding="async"><span class="sh"></span>
   <h2>Hormone care built<br>around your stage.</h2>
   <div class="tabs"><div class="tb">Cycle</div><div class="tb">Pregnancy</div>
     <div class="tb on"><b>Perimenopause</b><p>Log hot flushes, sleep and mood in ten seconds a day; after four weeks you see what makes them worse, and a gynaecologist reviews it with you.</p><span class="go">Start a free month</span></div></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y8">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y8">
   <div class="top"><img class="" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=72" alt="" loading="lazy" decoding="async"><h2>Hormone care built around your stage.</h2></div>
   <div class="tabs">
     <details class="acc tb" open><summary>Perimenopause<i aria-hidden="true"></i></summary><div class="ab"><p>Log hot flushes, sleep and mood in ten seconds a day; a gynaecologist reviews it with you after four weeks.</p><span class="pb">Start a free month</span></div></details>
@@ -1294,13 +1301,13 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="sticky-copy-photos" data-carrier="photo" data-inter="scroll" data-niches="fintech hotel-travel real-estate nonprofit wedding fitness-gym">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x9">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x9">
   <span class="stk">STICKS WHILE THE PHOTOS SCROLL ↓</span>
   <div class="card"><h2>Spend abroad<br>in rupees</h2><p>Pay in euros, lira or dirhams straight from your rupee balance at the rate you saw this morning. No card fee, no bank calling to ask if it was you.</p><span class="dots"><i></i><i></i><i></i><i></i></span></div>
   <div class="pic" style="top:96px;height:560px"><img class="" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=72" alt="" loading="lazy" decoding="async"><div class="chip2"><i>✓</i><span><b>Paid in Lisbon</b><small>Café A Brasileira · today 10:41</small></span><em>€4.20</em></div></div>
   <div class="pic" style="top:690px;height:400px"><img class="" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=72" alt="" loading="lazy" decoding="async"></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y9">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y9">
   <div class="f"><div class="pic"><img class="" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><div class="chip"><i>✓</i><span><b>Paid in Lisbon</b><br>today 10:41</span><em>€4.20</em></div></div><h2>Spend abroad in rupees</h2><p>Pay in euros, lira or dirhams straight from your rupee balance at the rate you saw this morning.</p></div>
   <div class="f"><div class="pic"><img class="" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"></div><h2>Freeze a card from anywhere</h2><p>Freeze a card from the beach; unfreeze it at the airport.</p></div>
 </div></div>
@@ -1345,14 +1352,14 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="sticky-device-steps" data-carrier="ui" data-inter="scroll" data-niches="fintech saas edtech ai-product">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x10">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x10">
   <div class="phone"><div class="scr"><span class="isl"></span><p class="top"><span>Add money</span><span>✕</span></p><p class="amt">$100.00<small>≈ PKR 27,880</small></p><p class="from">From USD ▾</p><div class="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>·</span><span>0</span><span>⌫</span></div><span class="cont">Continue</span></div></div>
   <h2>Fund it in<br>any currency.</h2>
   <p class="ln">Top up from a dollar salary, a pound refund or a dirham transfer; it lands in rupees.</p>
   <div class="pic"><img class="" src="https://images.unsplash.com/photo-1738511980236-c670a95a3970?auto=format&fit=crop&w=1200&q=72" alt="" loading="lazy" decoding="async"></div>
   <p class="nx">Split a bill in one tap.</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y10">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y10">
   <h2>Fund it in any currency.</h2>
   <p class="ln">Top up from a dollar salary or a dirham transfer; it lands in rupees.</p>
   <div class="fr"><div class="scr"><p class="amt">$100.00<small>≈ PKR 27,880</small></p><span class="cont">Continue</span></div></div>
@@ -1399,7 +1406,7 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="card-shuffle" data-carrier="photo" data-inter="scroll" data-niches="creative-agency designer-portfolio photographer-portfolio wedding music-artist">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x11">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x11">
   <p class="lbl"><i></i>OUR SERVICES</p>
   <span class="rail"><i class="on" style="top:24px"></i><i style="top:140px"></i><i style="top:256px"></i><i style="top:372px"></i></span>
   <p class="num">01</p>
@@ -1411,7 +1418,7 @@ button { font: inherit; color: inherit; }
   <div class="cd" style="left:830px;top:180px;transform:rotate(0)"><img class="" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=72" alt="" loading="lazy" decoding="async"></div>
   <div class="cd front" style="left:780px;top:200px;transform:rotate(-5deg)"><b>N.</b><p>Nashr Studio<br>Identity system · 2026</p></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y11">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y11">
   <span class="mono">Our services</span>
   <div class="swipe">
     <div class="c"><img class="" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=72" alt="" loading="lazy" decoding="async"><div><em>01</em><h3>Brand identity</h3><p>Marks, type and colour that still look right in ten years.</p><span class="tl">Learn more</span></div></div>
@@ -1470,7 +1477,7 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="big-numeral-tiles" data-carrier="number" data-inter="static" data-niches="saas ai-product edtech event-conference developer-tool kids-toys">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x12"><div class="panel"></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x12"><div class="panel"></div>
   <p class="lbl"><span>Likho for WhatsApp</span></p>
   <h2>Why it beats typing out<br>a voice note yourself.</h2>
   <p class="sub">Forward a voice note to Likho; the text is back before you finish your chai.</p>
@@ -1483,7 +1490,7 @@ button { font: inherit; color: inherit; }
   </div>
   <p class="go"><span>Try it on a voice note</span></p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y12">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y12">
   <h2>Why it beats typing out a voice note yourself.</h2>
   <p class="sub">Forward a voice note to Likho; the text is back before you finish your chai.</p>
   <div class="t"><span class="n">1</span><div><b>Accurate in Urdu and English</b><span>Including both in one sentence.</span></div></div>
@@ -1532,7 +1539,7 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="proof-bars" data-carrier="number" data-inter="static" data-niches="health-clinic nonprofit edtech law-consulting fitness-gym">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x13"><div class="wrap"></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x13"><div class="wrap"></div>
   <div class="bars">
     <div class="tr"><div class="br" style="width:98%"><p>of clients said they felt heard and understood in their first session.</p><b>98%</b></div></div>
     <div class="tr"><div class="br" style="width:88%"><p>noticed they felt better within the first six weeks.</p><b>88%</b></div></div>
@@ -1543,7 +1550,7 @@ button { font: inherit; color: inherit; }
   <p class="rp"><i>→</i>READ THE 2026 REPORT</p>
   <p class="src">Survey of 2,412 clients, Jan–Dec 2025.</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y13">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y13">
   <h2>How 2,400 clients found their footing in therapy</h2>
   <div class="bars">
     <div class="tr"><div class="br" style="width:98%"><b>98%</b><p>felt heard in their first session.</p></div></div>
@@ -1594,7 +1601,7 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="numbered-pillars" data-carrier="number" data-inter="hover" data-niches="law-consulting health-clinic hotel-travel real-estate architecture-studio jewelry">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x14">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x14">
   <p class="lbl">WHERE WE WORK</p>
   <h2>Four ways to see us.</h2>
   <div class="cols">
@@ -1605,7 +1612,7 @@ button { font: inherit; color: inherit; }
   </div>
   <p class="pg"><span>MEHR DENTAL GROUP</span><span>HOVER A PANEL</span></p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y14">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y14">
   <span class="mono">Where we work</span><h2>Four ways to see us.</h2>
   <div class="pl"><img class="" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=72" alt="" loading="lazy" decoding="async"><b>01</b><svg width="50" height="12" viewBox="0 0 60 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h22M38 6h22"/><path d="M30 1c-3 2-5 4-8 5 3 1 5 3 8 5 3-2 5-4 8-5-3-1-5-3-8-5z"/></svg><h3>Private clinic</h3><p>Gulberg III, open until 9 pm.</p></div>
   <div class="pl" style="background:#5d1a39"><img class="" src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=600&q=72" alt="" loading="lazy" decoding="async"><b>02</b><svg width="50" height="12" viewBox="0 0 60 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h22M38 6h22"/><path d="M30 1c-3 2-5 4-8 5 3 1 5 3 8 5 3-2 5-4 8-5-3-1-5-3-8-5z"/></svg><h3>Visiting patients</h3><p>We plan the visit around one week.</p></div>
@@ -1661,7 +1668,7 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="service-index-rows" data-carrier="type" data-inter="static" data-niches="creative-agency designer-portfolio architecture-studio law-consulting photographer-portfolio music-artist">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x15">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x15">
   <p class="lbl">SERVICES</p>
   <h2>What we build for clients</h2>
   <p class="note">Kora is four people in Islamabad. We take two projects a month, so the person you brief is the person who builds it.</p>
@@ -1672,7 +1679,7 @@ button { font: inherit; color: inherit; }
     <div class="rw"><span>04</span><b>Brand refresh</b><small>Logo, type, colour</small><i>↗</i></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y15">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y15">
   <p class="mono">Services</p><h2>What we build for clients</h2>
   <p class="note">Four people in Islamabad, two projects a month.</p>
   <div class="rw"><span>01</span><b>Websites and builds</b><i>↗</i><small>Strategy, UX, Webflow</small></div>
@@ -1722,7 +1729,7 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="photo-numbered-list" data-carrier="photo" data-inter="static" data-niches="fitness-gym beauty-skincare wedding coffee-cafe restaurant music-artist">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x16">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x16">
   <svg class="bot abs" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M200 390C200 260 190 160 140 40"/><path d="M180 100c-50-10-90 0-120 30 40 10 80 0 120-30z"/><path d="M190 70c40-30 90-40 130-25-30 30-80 40-130 25z"/><path d="M174 150c-50-10-90 0-120 30 40 10 80 0 120-30z"/><path d="M184 120c40-30 90-40 130-25-30 30-80 40-130 25z"/><path d="M168 200c-50-10-90 0-120 30 40 10 80 0 120-30z"/><path d="M178 170c40-30 90-40 130-25-30 30-80 40-130 25z"/><path d="M162 250c-50-10-90 0-120 30 40 10 80 0 120-30z"/><path d="M172 220c40-30 90-40 130-25-30 30-80 40-130 25z"/><path d="M156 300c-50-10-90 0-120 30 40 10 80 0 120-30z"/><path d="M166 270c40-30 90-40 130-25-30 30-80 40-130 25z"/></svg>
   <div class="ph"><img class="" src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=900&q=72" alt="A woman holding a deep side stretch on a mat by a window" loading="lazy" decoding="async"></div>
   <h2>Why yoga, why here</h2>
@@ -1734,7 +1741,7 @@ button { font: inherit; color: inherit; }
     <li><b>05.</b><h3>A calmer week</h3><p>Three classes a week, booked from your phone, never more than 14 people.</p></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y16">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y16">
   <svg class="bot" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M200 390C200 260 190 160 140 40"/><path d="M180 100c-50-10-90 0-120 30 40 10 80 0 120-30z"/><path d="M190 70c40-30 90-40 130-25-30 30-80 40-130 25z"/><path d="M174 150c-50-10-90 0-120 30 40 10 80 0 120-30z"/><path d="M184 120c40-30 90-40 130-25-30 30-80 40-130 25z"/><path d="M168 200c-50-10-90 0-120 30 40 10 80 0 120-30z"/><path d="M178 170c40-30 90-40 130-25-30 30-80 40-130 25z"/><path d="M162 250c-50-10-90 0-120 30 40 10 80 0 120-30z"/><path d="M172 220c40-30 90-40 130-25-30 30-80 40-130 25z"/><path d="M156 300c-50-10-90 0-120 30 40 10 80 0 120-30z"/><path d="M166 270c40-30 90-40 130-25-30 30-80 40-130 25z"/></svg>
   <h2>Why yoga, why here</h2>
   <div class="pic"><img class="" src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=700&q=72" alt="A woman holding a deep side stretch" loading="lazy" decoding="async"></div>
@@ -1780,7 +1787,7 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="hairline-spec-grid" data-carrier="type" data-inter="static" data-niches="developer-tool saas creative-agency automotive architecture-studio law-consulting">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x17">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x17">
   <p class="lbl">DESIGN SERVICES</p>
   <h2>Design for what<br>you actually sell.</h2>
   <p class="par">Tarz is a product and brand studio in Lahore. We start with your sales calls and your support inbox, then design the pages that answer them.</p>
@@ -1796,7 +1803,7 @@ button { font: inherit; color: inherit; }
     <div class="c"><svg class="ico" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 10a6 6 0 0110-4.5L16 7"/><path d="M16 3v4h-4"/><path d="M16 10a6 6 0 01-10 4.5L4 13"/><path d="M4 17v-4h4"/></svg><b>Ongoing support</b><span>Twelve hours a month after launch, rolled over if unused.</span></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y17">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y17">
   <p class="mono">Design services</p><h2>Design for what you actually sell.</h2>
   <p class="par">Tarz starts with your sales calls and your support inbox, then designs the pages that answer them.</p>
   <span class="pb">Book a 20-minute call</span>
@@ -1850,7 +1857,7 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="amenity-ledger" data-carrier="type" data-inter="static" data-niches="hotel-travel real-estate fitness-gym event-conference restaurant coffee-cafe">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x18">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x18">
   <h2>Amenities</h2>
   <p class="par">Guests at Sea Breeze start the day with a swim before the heat, eat grilled hamour on the roof at sunset, and fall asleep to the sea through the shutters. Here is everything on the property.</p>
   <div class="cols">
@@ -1861,7 +1868,7 @@ button { font: inherit; color: inherit; }
   <p class="more">See the full list of 26 amenities →</p>
   <div class="ph"><img class="" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=72" alt="The resort pool at dusk with palms along the edge" loading="lazy" decoding="async"></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y18">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y18">
   <h2>Amenities</h2>
   <p class="par">Guests at Sea Breeze swim before the heat and eat grilled hamour on the roof at sunset.</p>
   <div class="pic"><img class="" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=700&q=72" alt="The resort pool at dusk" loading="lazy" decoding="async"></div>
@@ -1918,7 +1925,7 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="product-spec-sheet" data-carrier="product" data-inter="static" data-niches="jewelry automotive furniture-home fashion-ecommerce coffee-cafe beauty-skincare">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x19">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x19">
   <img class="pr" src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1400&q=72" alt="A pre-owned automatic watch with a white dial and a brown leather strap" loading="lazy" decoding="async">
   <p class="nm">WAQT · CERTIFIED PRE-OWNED</p>
   <p class="lb">THE SERVICE</p>
@@ -1927,7 +1934,7 @@ button { font: inherit; color: inherit; }
   <dl><div><dt>SERVICED</dt><dd>Full service, March 2026</dd></div><div><dt>ACCURACY</dt><dd>+3 seconds a day</dd></div><div><dt>BOX AND PAPERS</dt><dd>Both, with the 2019 receipt</dd></div><div><dt>WARRANTY</dt><dd>Two years, from us</dd></div></dl>
   <div class="ix"><span>01</span><span class="on">02</span><span>03</span><span>04</span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y19">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y19">
   <p class="mono">The service</p><h2>Opened, cleaned and timed by hand</h2>
   <div class="pic"><img class="" src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=72" alt="A pre-owned automatic watch with a white dial" loading="lazy" decoding="async"></div>
   <p class="par">Taken apart by our watchmaker before it goes on the site. It now gains three seconds a day.</p>
@@ -1973,7 +1980,7 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="photo-scatter-statement" data-carrier="photo" data-inter="static" data-niches="hotel-travel real-estate restaurant wedding furniture-home">
-      <div class="hl-shot rv-clip" data-shot><div class="stage x20">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage x20">
   <p class="brand">RAS VILLAS</p>
   <div class="ph" style="left:130px;top:80px;width:350px;height:230px"><img class="" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=72" alt="" loading="lazy" decoding="async"></div><p class="cp" style="left:130px;top:326px">The pool deck<small>Heated, open from 7 am</small></p>
   <div class="ph" style="right:150px;top:130px;width:330px;height:220px"><img class="" src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=72" alt="" loading="lazy" decoding="async"></div><p class="cp" style="right:150px;top:86px;text-align:right">Sea terrace<small>Over the cliff, west-facing</small></p>
@@ -1981,7 +1988,7 @@ button { font: inherit; color: inherit; }
   <div class="ph" style="left:200px;top:540px;width:330px;height:220px"><img class="" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=72" alt="" loading="lazy" decoding="async"></div><p class="cp" style="left:200px;top:776px">The suites<small>Six of them, each with a terrace</small></p>
   <div class="ph" style="right:120px;top:520px;width:360px;height:240px"><img class="" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=72" alt="" loading="lazy" decoding="async"></div><p class="cp" style="right:120px;top:776px;text-align:right">The dining room<small>Seafood from the morning boats</small></p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph y20">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph y20">
   <h2>Six suites on a cliff above the Arabian Sea</h2>
   <div class="g">
     <div><img class="" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=72" alt="" loading="lazy" decoding="async"><p>The pool deck<small>Open from 7 am</small></p></div>
@@ -2063,7 +2070,7 @@ node engine/cli.js features switcher</code></div>
       <div>
         <p class="foot-sub"><b>15 labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
       </div>
-      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-copy aria-label="Copy the install command">Copy</button></div></div>
+      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div></div>
       <div class="foot-links"><a class="u" href="../playground/index.html">Try a brief</a><a class="u" href="../index.html#work">All work</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
     </div>
     <nav class="foot-map" aria-label="All labs, in page order">
@@ -2108,12 +2115,19 @@ node engine/cli.js features switcher</code></div>
     const on = () => block.style.background = 'var(--accent)', off = () => block.style.background = '';
     a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); a.addEventListener('focus', on); a.addEventListener('blur', off);
   });
-  const copy = document.querySelector('[data-copy]'), cmd = document.querySelector('[data-cmd]');
+  const copy = document.querySelector('.foot [data-foot-copy]'), cmd = document.querySelector('.foot [data-cmd]');
   if (copy && cmd) copy.addEventListener('click', () => {
     const done = (t) => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(cmd.textContent).then(() => done('Copied'), () => done('Select it'));
     else done('Select it');
   });
+  const filt = document.querySelector('.hl-filter, .bk-bar');
+  if (filt) {
+    const stick = () => document.documentElement.style.setProperty('--hl-stick', (getComputedStyle(filt).position === 'sticky' ? filt.offsetHeight + 16 : 16) + 'px');
+    stick(); addEventListener('resize', stick);
+    const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) addEventListener('load', () => t.scrollIntoView(), { once: true });
+  }
   const els = document.querySelectorAll('.rv, .rv-clip');
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -2121,6 +2135,23 @@ node engine/cli.js features switcher</code></div>
 })();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
+
+  document.querySelectorAll('[data-shot], [data-pshot]').forEach((b) => b.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]').forEach((e) => {
+    if (e.tabIndex < 0) return; e.dataset.tkTab = e.getAttribute('tabindex') ?? ''; e.setAttribute('tabindex', '-1');
+  }));
+  const tkRetab = (box) => {
+    box.querySelectorAll('[data-tk-tab]').forEach((e) => { const t = e.dataset.tkTab; t ? e.setAttribute('tabindex', t) : e.removeAttribute('tabindex'); e.removeAttribute('data-tk-tab'); });
+    // The copy gets ids of its own, so its gradients and aria references don't resolve to the card (which may be hidden).
+    const map = {}; box.querySelectorAll('[id]').forEach((e) => { map[e.id] = e.id + '--' + box.id; e.id = map[e.id]; });
+    if (!Object.keys(map).length) return;
+    const REF = ['aria-controls', 'aria-labelledby', 'aria-describedby', 'for'];
+    box.querySelectorAll('*').forEach((e) => [...e.attributes].forEach((a) => {
+      let v = a.value.replace(/url\(#([^)]+)\)/g, (m, i) => map[i] ? 'url(#' + map[i] + ')' : m);
+      if (REF.includes(a.name)) v = v.split(/\s+/).map((t) => map[t] || t).join(' ');
+      else if ((a.name === 'href' || a.name === 'xlink:href') && v[0] === '#' && map[v.slice(1)]) v = '#' + map[v.slice(1)];
+      if (v !== a.value) e.setAttribute(a.name, v);
+    }));
+  };
   const shots = document.querySelectorAll('[data-shot]');
   const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
   shots.forEach((b) => { fit(b); ro.observe(b); });
@@ -2176,7 +2207,7 @@ node engine/cli.js features switcher</code></div>
     const c = document.getElementById(b.dataset.open);
     opener = b;
     dshot.innerHTML = c.querySelector('[data-shot]').innerHTML;
-    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0;
+    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0; tkRetab(dshot); tkRetab(dphone);
     document.getElementById('hl-dname').textContent = c.querySelector('.hl-name').textContent;
     document.getElementById('hl-did').textContent = b.dataset.open;
     dlg.showModal(); size();

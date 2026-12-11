@@ -32,6 +32,8 @@ button { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; font-feature-settings: "tnum"; }
 .grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; transform: translateY(-160%); transition: transform .25s var(--ease); }
+.skip-link:focus { transform: none; }
 .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 2px; }
 .u:hover, .u:focus-visible, .u[aria-current="page"] { background-size: 100% 1px; }
 
@@ -123,7 +125,7 @@ button { font: inherit; color: inherit; }
 .foot-cmd code { flex: 1; min-width: 0; font: 400 12.5px/1.4 var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
 .foot-cmd button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--paper); color: var(--night); font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.foot-links a { padding-block: 10px; font-size: 15px; }
+.foot-links a { padding-block: 11px; font-size: 15px; }
 .foot-map { grid-column: 6 / -1; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
 .foot-map > .mono { grid-column: 1 / -1; color: var(--night-muted); display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--night-rule); }
 .foot-page { margin-top: 26px; align-self: start; position: sticky; top: 120px; display: grid; gap: 4px; padding: 10px 8px; border: 1px solid var(--night-rule); border-radius: 12px; }
@@ -147,6 +149,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .foot-intro { display: flex; align-items: stretch; }
   .foot-cmd code { white-space: normal; overflow-wrap: anywhere; }
+  .foot-cmd button { min-height: 44px; padding: 0 14px; }
   .foot-map { grid-template-columns: minmax(0, 1fr); }
   .foot-page { display: none; }
   .foot-groups { grid-template-columns: minmax(0, 1fr); }
@@ -224,7 +227,7 @@ button { font: inherit; color: inherit; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .hl-select { min-height: 36px; padding: 0 34px 0 14px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2315130f' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; }
 .hl-count { margin-left: auto; color: var(--muted); }
-@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } }
+@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } .chip, .hl-select { min-height: 44px; } .chip { min-width: 44px; } }
 
 .hl-fam { padding: clamp(64px, 8vw, 120px) var(--gutter) 0; }
 .hl-fam[hidden] { display: none; }
@@ -237,6 +240,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) { .hl-fam-head > * { grid-column: 1 / -1 !important; grid-row: auto !important; } }
 .hl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) clamp(24px, 3vw, 48px); }
 .hl-card { min-width: 0; }
+.hl-card, .ms-card, .bk-card { scroll-margin-top: var(--hl-stick, 16px); }
 .hl-card[hidden] { display: none; }
 .hl-card:only-child, .hl-grid .hl-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: end; }
 .hl-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: var(--paper-2); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -44px rgba(21, 19, 15, .5); }
@@ -249,6 +253,7 @@ button { font: inherit; color: inherit; }
 .hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
 .hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .hl-copy.is-done { color: var(--accent); }
+@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -276,7 +281,8 @@ button { font: inherit; color: inherit; }
 .hl-use-body div { border-top: 1px solid var(--night-rule); padding-top: 18px; }
 .hl-use-body p { margin: 0 0 14px; color: var(--night-muted); font-size: 15px; }
 .hl-use-body code { display: block; font: 400 12.5px/1.6 var(--mono); color: var(--paper); background: var(--night-2); padding: 14px 16px; border-radius: 6px; overflow-x: auto; white-space: pre; }
-@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: minmax(0, 1fr); } }
+.hl-use-body > div { min-width: 0; }
 
 .hl-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: rgba(18, 17, 16, .94); color: var(--paper); }
 .hl-dialog::backdrop { background: transparent; }
@@ -284,7 +290,7 @@ button { font: inherit; color: inherit; }
 @keyframes hlIn { from { opacity: 0; } }
 .hl-dhead { display: flex; justify-content: space-between; align-items: center; padding: 16px var(--gutter); border-bottom: 1px solid var(--night-rule); }
 .hl-dhead b { font: 400 26px/1 var(--serif); font-weight: 400; } .hl-dhead .mono { color: var(--night-muted); margin-left: 14px; }
-.hl-close { all: unset; cursor: pointer; padding: 10px 0 10px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
+.hl-close { all: unset; cursor: pointer; padding: 12px 0 12px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
 .hl-dbody { display: flex; gap: 40px; align-items: center; justify-content: center; padding: 20px; min-height: 0; }
 .hl-dshot { flex: none; }
 .hl-dpw { position: relative; flex: none; display: flex; gap: 14px; align-items: flex-start; }
@@ -292,7 +298,7 @@ button { font: inherit; color: inherit; }
 .hl-dphone::-webkit-scrollbar { display: none; }
 .hl-fold { position: relative; flex: none; width: 116px; padding: 7px 0 0 16px; border-top: 1px dashed var(--night-muted); color: var(--night-muted); font-size: 10px; line-height: 1.5; }
 .hl-dview { display: none; gap: 4px; }
-.hl-dview button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
+.hl-dview button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
 .hl-dview button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 .hl-dialog[data-view="desk"] .hl-dpw, .hl-dialog[data-view="phone"] .hl-dshot { display: none; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
@@ -683,6 +689,7 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="bar" id="bar">
   <a class="mark" href="../index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
   <div class="here"><a class="here-step" href="../testimonials-lab/index.html" aria-label="Previous: Testimonials Lab" title="Testimonials Lab">←</a><p class="here-now" aria-label="You are on FAQ Lab"><b>FAQ</b><i>LAB</i></p><a class="here-step" href="../contact-lab/index.html" aria-label="Next: Contact Lab" title="Contact Lab">→</a></div>
@@ -698,7 +705,7 @@ button { font: inherit; color: inherit; }
   </nav>
 </header>
 <div class="labs-scrim" data-labs-close aria-hidden="true"></div>
-<main>
+<main id="main">
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>FAQ Lab</span><span>23 recipes · 8 families · 8 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to answer before they ask.</em></h1>
@@ -750,7 +757,7 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="ruled-accordion" data-carrier="accordion" data-inter="toggle" data-niches="health-clinic law-consulting architecture-studio real-estate beauty-skincare wedding photographer-portfolio designer-portfolio">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq01">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq01">
   <div class="fq-hd"><p class="fqx-cap">Shifa Dental · questions</p><h2>Before your first visit.</h2><p class="fq-p">The six things patients ask the front desk most. Anything else, Amna on the desk answers by phone, Monday to Saturday.</p><a>Call 042 3571 8800</a></div>
   <div class="fq-l">
     <div class="fq-r on"><h3 class="fqx-q"><span>Do you take insurance?</span><i class="fqx-pm" aria-hidden="true"></i></h3><div class="fq-a"><b>Yes: Saya Health, Noor Takaful and Indus Care panels.</b> Bring your insurance card; we bill the insurer directly and you pay only what your plan doesn't cover.</div></div>
@@ -761,7 +768,7 @@ button { font: inherit; color: inherit; }
     <div class="fq-r"><h3 class="fqx-q"><span>Is parking available at the Gulberg clinic?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp01"><p class="qpx-cap">Shifa Dental · questions</p><h2>Before your first visit.</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp01"><p class="qpx-cap">Shifa Dental · questions</p><h2>Before your first visit.</h2>
   <div class="qp-l"><div class="qpx-r on"><h3 class="qpx-q"><span>Do you take insurance?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a"><b>Yes: Saya Health, Noor Takaful and Indus Care panels.</b> Bring your card; we bill the insurer directly.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>Does a scale and polish hurt?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I bring my child to my own appointment?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>How early should I arrive for the first visit?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>What if I need to cancel?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div>
   <p class="qp-ask">Still unsure? Amna on the front desk answers Mon–Sat, 9–7.</p><span class="qpx-btn">Call 042 3571 8800</span></div></div>
       <div class="hl-meta">
@@ -808,13 +815,13 @@ front desk → 042 3571 88  ─────────────────�
       </div>
     </article>
     <article class="hl-card" id="numbered-index" data-carrier="accordion" data-inter="toggle" data-niches="creative-agency designer-portfolio saas ai-product architecture-studio law-consulting developer-tool">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq02">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq02">
   <div class="fq-hd"><h2><span>07</span> things people ask<br>before they sign</h2><p>Kaarkhana is a branding studio in Lahore. These come straight from our last forty first calls.</p></div>
   <ol class="fq-l">
     <li class="fq-r"><span class="fq-n">01 / 07</span><h3 class="fqx-q"><span>How long does a brand identity take?</span><i class="fqx-pm" aria-hidden="true"></i></h3></li><li class="fq-r on"><span class="fq-n">02 / 07</span><h3 class="fqx-q"><span>What do you need from us before we start?</span><i class="fqx-pm" aria-hidden="true"></i></h3><p class="fq-a">A one-page brief, your current files and one person who can sign off within 48 hours. That last one saves more weeks than anything else.</p></li><li class="fq-r"><span class="fq-n">03 / 07</span><h3 class="fqx-q"><span>Can we pay in two parts?</span><i class="fqx-pm" aria-hidden="true"></i></h3></li><li class="fq-r"><span class="fq-n">04 / 07</span><h3 class="fqx-q"><span>Do you write the copy too?</span><i class="fqx-pm" aria-hidden="true"></i></h3></li><li class="fq-r"><span class="fq-n">05 / 07</span><h3 class="fqx-q"><span>Who owns the files when we're done?</span><i class="fqx-pm" aria-hidden="true"></i></h3></li><li class="fq-r"><span class="fq-n">06 / 07</span><h3 class="fqx-q"><span>What if we don't like the first round?</span><i class="fqx-pm" aria-hidden="true"></i></h3></li>
   </ol>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp02"><h2><span>07</span> things people ask before they sign</h2><p class="qp-p">From our last forty first calls at Kaarkhana.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp02"><h2><span>07</span> things people ask before they sign</h2><p class="qp-p">From our last forty first calls at Kaarkhana.</p>
   <ol class="qp-l"><li class="qpx-r"><span class="qp-n">01 / 07</span><h3 class="qpx-q"><span>How long does a brand identity take?</span><i class="qpx-pm" aria-hidden="true"></i></h3></li><li class="qpx-r on"><span class="qp-n">02 / 07</span><h3 class="qpx-q"><span>What do you need from us before we start?</span><i class="qpx-pm" aria-hidden="true"></i></h3><p class="qpx-a">A one-page brief, your current files and one person who can sign off within 48 hours.</p></li><li class="qpx-r"><span class="qp-n">03 / 07</span><h3 class="qpx-q"><span>Can we pay in two parts?</span><i class="qpx-pm" aria-hidden="true"></i></h3></li><li class="qpx-r"><span class="qp-n">04 / 07</span><h3 class="qpx-q"><span>Do you write the copy too?</span><i class="qpx-pm" aria-hidden="true"></i></h3></li><li class="qpx-r"><span class="qp-n">05 / 07</span><h3 class="qpx-q"><span>Who owns the files when we're done?</span><i class="qpx-pm" aria-hidden="true"></i></h3></li></ol></div></div>
       <div class="hl-meta">
         <div class="hl-row mono"><span>R02</span><button class="hl-copy" type="button" data-copy='faq: "numbered-index"' aria-label="Copy FAQ id numbered-index">numbered-index<span aria-hidden="true">⧉</span></button></div>
@@ -860,14 +867,14 @@ front desk → 042 3571 88  ─────────────────�
       </div>
     </article>
     <article class="hl-card" id="two-column-accordion" data-carrier="accordion" data-inter="toggle" data-niches="edtech saas ai-product fitness-gym kids-toys event-conference fintech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq03">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq03">
   <div class="fq-hd"><p class="fqx-cap">Rahnuma · CAT prep</p><h2>Let's clear a few things up.</h2><p>Plain answers, no fine print.</p></div>
   <div class="fq-cols">
     <div class="fq-col"><div class="fq-r on"><h3 class="fqx-q"><span>Is this a recorded course?</span><i class="fqx-pm" aria-hidden="true"></i></h3><div class="fq-a">No. Every class is live with a mentor; recordings stay up for 30 days if you miss one.</div></div><div class="fq-r"><h3 class="fqx-q"><span>Can I actually talk to my mentor?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div><div class="fq-r"><h3 class="fqx-q"><span>How big is each batch?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div><div class="fq-r"><h3 class="fqx-q"><span>What happens if I miss a mock exam?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div></div>
     <div class="fq-col"><div class="fq-r"><h3 class="fqx-q"><span>Who mentors me?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div><div class="fq-r"><h3 class="fqx-q"><span>Is it for repeaters as well as first-timers?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div><div class="fq-r"><h3 class="fqx-q"><span>What's included in the mock exams?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div><div class="fq-r"><h3 class="fqx-q"><span>Can I pay the fee in two parts?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp03"><p class="qpx-cap">Rahnuma · CAT prep</p><h2>Let's clear a few things up.</h2><p class="qp-p">Plain answers, no fine print.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp03"><p class="qpx-cap">Rahnuma · CAT prep</p><h2>Let's clear a few things up.</h2><p class="qp-p">Plain answers, no fine print.</p>
   <div class="qp-l"><div class="qpx-r on"><h3 class="qpx-q"><span>Is this a recorded course?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">No. Every class is live with a mentor; recordings stay up for 30 days.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I actually talk to my mentor?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>How big is each batch?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>What happens if I miss a mock exam?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Who mentors me?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Is it for repeaters too?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div></div></div>
       <div class="hl-meta">
         <div class="hl-row mono"><span>R03</span><button class="hl-copy" type="button" data-copy='faq: "two-column-accordion"' aria-label="Copy FAQ id two-column-accordion">two-column-accordion<span aria-hidden="true">⧉</span></button></div>
@@ -913,7 +920,7 @@ front desk → 042 3571 88  ─────────────────�
       </div>
     </article>
     <article class="hl-card" id="photo-beside" data-carrier="accordion" data-inter="toggle" data-niches="real-estate restaurant hotel-travel wedding furniture-home coffee-cafe beauty-skincare">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq04">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq04">
   <img class="fq-ph" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1300&q=72" alt="A white two-storey villa with a pool in DHA Phase 6" loading="lazy" decoding="async">
   <span class="fq-tag">FOR SALE · DHA PHASE 6</span>
   <span class="fq-chip"><i>S</i>Talk to Sana, the agent for this home →</span>
@@ -925,7 +932,7 @@ front desk → 042 3571 88  ─────────────────�
     <div class="fq-r"><h3 class="fqx-q"><span>Are the solar panels part of the sale?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp04"><div class="qp-hd"><h2>Questions before <em>a viewing</em></h2><p class="qp-sub">Haris &amp; Sons · 1 kanal, 5 bed, Rs 14.5 crore</p></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp04"><div class="qp-hd"><h2>Questions before <em>a viewing</em></h2><p class="qp-sub">Haris &amp; Sons · 1 kanal, 5 bed, Rs 14.5 crore</p></div>
   <div class="qp-ph"><img class="" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=72" alt="A white villa with a pool in DHA Phase 6" loading="lazy" decoding="async"><span class="qp-tag">FOR SALE · DHA 6</span><span class="qp-chip">Talk to Sana, the agent →</span></div>
   <div class="qp-l"><div class="qpx-r"><h3 class="qpx-q"><span>What's included in the price?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r on"><h3 class="qpx-q"><span>How much is the deposit?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">10% on signing; the rest at transfer, usually 45 days later.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I view it on a Sunday?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Who pays the transfer tax?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div>
   <span class="qpx-btn">Book a viewing</span></div></div>
@@ -981,7 +988,7 @@ front desk → 042 3571 88  ─────────────────�
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="open-two-column" data-carrier="open" data-inter="static" data-niches="saas developer-tool fintech ai-product nonprofit music-artist coffee-cafe">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq05">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq05">
   <div class="fq-hd"><p class="fqx-cap" style="color:#0b7a53">Ledgerly · accounting for shops</p><h2 style="margin-top:16px">Good to know</h2><p>Nine short answers. Anything else? Write to <a>hello@ledgerly.pk</a>; a person replies the same working day.</p></div>
   <dl>
     <div><dt>Is there a free trial?</dt><dd>Yes, 14 days on any plan. No card needed.</dd></div>
@@ -995,7 +1002,7 @@ front desk → 042 3571 88  ─────────────────�
     <div><dt>What if I stop paying?</dt><dd>Your books stay readable for a year and you can export them all.</dd></div>
   </dl>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp05"><p class="qpx-cap">Ledgerly · accounting for shops</p><h2>Good to know</h2><p class="qp-p">Anything else? Write to <a>hello@ledgerly.pk</a>; a person replies the same working day.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp05"><p class="qpx-cap">Ledgerly · accounting for shops</p><h2>Good to know</h2><p class="qp-p">Anything else? Write to <a>hello@ledgerly.pk</a>; a person replies the same working day.</p>
   <dl><div><dt>Is there a free trial?</dt><dd>Yes, 14 days on any plan. No card needed.</dd></div><div><dt>Do invoices work with FBR?</dt><dd>Yes, with your NTN, STRN and the FBR invoice number.</dd></div><div><dt>Can I change plans later?</dt><dd>Any time, from Settings. We prorate to the day.</dd></div><div><dt>Who can see my books?</dt><dd>Only people you invite.</dd></div><div><dt>Does it work offline?</dt><dd>The phone app does; it syncs when you're back online.</dd></div><div><dt>What if I stop paying?</dt><dd>Your books stay readable for a year.</dd></div></dl>
   <a class="qpx-link">All 9 answers →</a></div></div>
       <div class="hl-meta">
@@ -1040,14 +1047,14 @@ hello@ledgerly.pk →                                     to the day.
       </div>
     </article>
     <article class="hl-card" id="question-margin" data-carrier="open" data-inter="static" data-niches="law-consulting health-clinic fintech architecture-studio nonprofit jewelry">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq06">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq06">
   <div class="fq-hd"><h2>Everything you should know before you instruct us</h2><p class="fq-by">REVIEWED BY AYESHA MALIK, ADVOCATE HIGH COURT · MARCH 2026</p></div>
   <div class="fq-l">
     <div class="fq-p"><h3>How are your fees worked out?</h3><div class="fq-ans"><p>We quote a fixed fee for each stage after the first meeting: filing, hearings, judgment. You pay stage by stage, never by the hour, and nothing changes without your signature.</p><p>The first meeting is Rs 15,000 and comes off the first stage's fee if you instruct us.</p></div></div>
     <div class="fq-p"><h3>What if we lose?</h3><div class="fq-ans"><p>You pay for the stages already done, nothing more. No lawyer can honestly promise you an outcome, and we won't; we will tell you, in writing, how strong we think your case is before you spend anything.</p></div></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp06"><h2>Everything you should know before you instruct us</h2><p class="qp-by">REVIEWED BY AYESHA MALIK, ADVOCATE HIGH COURT · MARCH 2026</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp06"><h2>Everything you should know before you instruct us</h2><p class="qp-by">REVIEWED BY AYESHA MALIK, ADVOCATE HIGH COURT · MARCH 2026</p>
   <nav class="qp-jump" aria-label="Questions on this page"><a>How are your fees worked out?</a><a>What if we lose?</a><a>How long will my case take?</a></nav>
   <div class="qp-p"><h3>How are your fees worked out?</h3><p>We quote a fixed fee for each stage after the first meeting: filing, hearings, judgment. You pay stage by stage, never by the hour.</p><p>The first meeting is Rs 15,000 and comes off the first stage's fee.</p></div>
   <div class="qp-p"><h3>What if we lose?</h3><p>You pay for the stages already done, nothing more. No lawyer can honestly promise you an outcome, and we won't.</p></div></div></div>
@@ -1095,7 +1102,7 @@ What if we lose?      You pay for the stages already done, nothing
       </div>
     </article>
     <article class="hl-card" id="master-detail" data-carrier="tabs" data-inter="switch" data-niches="creative-agency saas ai-product developer-tool fintech automotive">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq07">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq07">
   <h2>Still have questions?</h2>
   <div class="fq-l">
     <span class="fq-q on">What if my project doesn't fit a package?<i aria-hidden="true">→</i></span>
@@ -1108,7 +1115,7 @@ What if we lose?      You pay for the stages already done, nothing
     <ul><li>what you need live in the next eight weeks</li><li>who on your side signs things off</li><li>one fixed price, in writing, with what's not included</li></ul>
     <a>Book the 30-minute call</a></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp07"><h2>Still have questions?</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp07"><h2>Still have questions?</h2>
   <div class="qpx-r on"><h3 class="qpx-q"><span>What if my project doesn't fit a package?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">We quote from one 30-minute call, in writing within two days:<ul><li>what you need live in 8 weeks</li><li>who signs off on your side</li><li>one fixed price</li></ul></div></div><div class="qpx-r"><h3 class="qpx-q"><span>Can you work alongside our in-house team?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Do you work with early-stage startups?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>How do you price a website?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>What happens after launch?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div>
   <span class="qpx-btn">Book the 30-minute call</span></div></div>
       <div class="hl-meta">
@@ -1166,7 +1173,7 @@ What if we lose?      You pay for the stages already done, nothing
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="topic-tabs" data-carrier="tabs" data-inter="switch" data-niches="health-clinic fintech edtech event-conference fashion-ecommerce saas hotel-travel furniture-home">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq08">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq08">
   <div class="fq-w"><p class="fqx-cap" style="color:#1d5bd8">Kinara Bank · help</p><h2 style="margin-top:14px">Questions, by topic</h2><p class="fq-sub">27 answers, checked by our customer team every month.</p>
     <div class="fq-tabs" role="tablist" aria-label="Topics"><span class="fq-t">Accounts <b>6</b></span><span class="fq-t on">Cards <b>7</b></span><span class="fq-t">Transfers <b>8</b></span><span class="fq-t">Security <b>6</b></span></div>
     <div class="fq-r on"><h3 class="fqx-q"><span>How do I freeze my debit card?</span><i class="fqx-pm" aria-hidden="true"></i></h3><div class="fq-a"><b>In the app: Cards, then Freeze.</b> It takes effect at once and you can unfreeze it the same way. Lost it for good? Call 111 546 272 to block and replace it.</div></div>
@@ -1176,7 +1183,7 @@ What if we lose?      You pay for the stages already done, nothing
     <div class="fq-r"><h3 class="fqx-q"><span>Is there a fee for a replacement card?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp08"><p class="qpx-cap">Kinara Bank · help</p><h2>Questions, by topic</h2><p class="qp-p">27 answers, checked every month.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp08"><p class="qpx-cap">Kinara Bank · help</p><h2>Questions, by topic</h2><p class="qp-p">27 answers, checked every month.</p>
   <div class="qp-stick"><div class="qpx-chips" role="tablist" aria-label="Topics"><span role="tab" aria-selected="true" class="on">Cards <b>7</b></span><span role="tab" aria-selected="false">Accounts <b>6</b></span><span role="tab" aria-selected="false">Transfers <b>8</b></span><span role="tab" aria-selected="false">Security <b>6</b></span></div></div>
   <div class="qpx-r on"><h3 class="qpx-q"><span>How do I freeze my debit card?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a"><b>In the app: Cards, then Freeze.</b> It takes effect at once. Lost it for good? Call 111 546 272.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I use my card abroad?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>What's the daily ATM limit?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>How long does a new card take to arrive?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Is there a fee for a replacement card?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div></div>
       <div class="hl-meta">
@@ -1222,7 +1229,7 @@ Do you take cards?                                           +</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="sidebar-topics" data-carrier="open" data-inter="static" data-niches="fashion-ecommerce furniture-home saas developer-tool fintech edtech jewelry kids-toys">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq09">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq09">
   <h2>Help</h2><span class="fq-srch">⌕ Search orders, sizes, returns…</span>
   <nav class="fq-side" aria-label="FAQ topics"><a class="on">Orders <b>6</b></a><a>Delivery <b>8</b></a><a>Returns <b>5</b></a><a>Sizes <b>4</b></a><a>Payment <b>7</b></a><a>Care <b>3</b></a></nav>
   <div class="fq-main">
@@ -1236,7 +1243,7 @@ Do you take cards?                                           +</pre></dd></div>
     <div class="fq-r"><h3 class="fqx-q"><span>Do you deliver outside Pakistan?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp09"><h2>Help</h2><span class="qp-s">⌕ Search orders, sizes, returns…</span>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp09"><h2>Help</h2><span class="qp-s">⌕ Search orders, sizes, returns…</span>
   <div class="qp-stick"><div class="qpx-chips" role="tablist" aria-label="Topics"><span role="tab" aria-selected="false">Orders</span><span role="tab" aria-selected="true" class="on">Delivery</span><span role="tab" aria-selected="false">Returns</span><span role="tab" aria-selected="false">Sizes</span><span role="tab" aria-selected="false">Payment</span><span role="tab" aria-selected="false">Care</span></div></div>
   <h3 class="qp-g">Delivery</h3><div class="qpx-r on"><h3 class="qpx-q"><span>How long does delivery take to Karachi?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">2–3 working days by courier; Rs 250, free over Rs 6,000.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>Do you deliver outside Pakistan?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I pick up from the Lahore store?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div>
   <h3 class="qp-g">Returns</h3><div class="qpx-r"><h3 class="qpx-q"><span>How do I return something?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I return unstitched fabric?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div></div>
@@ -1285,13 +1292,13 @@ Do you take cards?                                           +</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="topic-cards" data-carrier="cards" data-inter="static" data-niches="real-estate fintech saas fashion-ecommerce edtech hotel-travel automotive">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq10">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq10">
   <h2>How can we help?</h2><span class="fq-srch">⌕ Search questions about buying and renting…</span>
   <div class="fq-g">
     <section class="fq-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg><h3>Buying vs renting</h3><a>Is a 5-marla house a good first buy?</a><a>Can I rent before I buy?</a><a>What does a token payment mean?</a><a class="fq-all">All 9 →</a></section><section class="fq-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><h3>Fees & tax</h3><a>What's the advance tax on transfer?</a><a>Who pays the CVT?</a><a>Do you charge the buyer a fee?</a><a class="fq-all">All 6 →</a></section><section class="fq-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13l2 2 4-4"/></svg><h3>Paperwork</h3><a>What's an NOC and who issues it?</a><a>How long does a transfer take?</a><a>Can I buy on a power of attorney?</a><a class="fq-all">All 7 →</a></section><section class="fq-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><h3>Moving in</h3><a>When do I get the keys?</a><a>Who settles the old bills?</a><a>Can I renovate before transfer?</a><a class="fq-all">All 5 →</a></section><section class="fq-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><h3>Home loans</h3><a>Which banks finance in DHA?</a><a>How much deposit do banks ask?</a><a>Can overseas Pakistanis apply?</a><a class="fq-all">All 8 →</a></section><section class="fq-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><h3>Landlords</h3><a>How do you vet tenants?</a><a>What goes in the lease?</a><a>Who handles repairs?</a><a class="fq-all">All 6 →</a></section>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp10"><h2>How can we help?</h2><span class="qp-s">⌕ Search buying and renting…</span>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp10"><h2>How can we help?</h2><span class="qp-s">⌕ Search buying and renting…</span>
   <div class="qp-l"><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>Buying vs renting<b>9</b><i aria-hidden="true">›</i></a><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Fees & tax<b>6</b><i aria-hidden="true">›</i></a><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13l2 2 4-4"/></svg>Paperwork<b>7</b><i aria-hidden="true">›</i></a><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg>Moving in<b>5</b><i aria-hidden="true">›</i></a><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Home loans<b>8</b><i aria-hidden="true">›</i></a><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Landlords<b>6</b><i aria-hidden="true">›</i></a></div>
   <p class="qp-ask">Not here? Our desk answers in under an hour.</p><span class="qpx-btn">WhatsApp Basera Homes</span></div></div>
       <div class="hl-meta">
@@ -1345,7 +1352,7 @@ Do you take cards?                                           +</pre></dd></div>
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="search-hero" data-carrier="search" data-inter="filter" data-niches="fashion-ecommerce saas fintech hotel-travel edtech developer-tool kids-toys furniture-home">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq11">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq11">
   <div class="fq-band"><p class="fqx-cap" style="color:#bcd3c4">Lakri · furniture made in Chiniot</p><h2 style="margin-top:14px">What do you want to know?</h2>
     <div class="fq-f" role="search"><i aria-hidden="true">⌕</i><span>refund</span><i aria-hidden="true">×</i></div>
     <div class="fq-ch"><span>Delivery to my city</span><span>Assembly</span><span>Wood care</span><span>Custom sizes</span></div></div>
@@ -1355,7 +1362,7 @@ Do you take cards?                                           +</pre></dd></div>
     <div class="fq-r"><h3 class="fqx-q"><span>Can I get a <mark>refund</mark> instead of a replacement?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp11"><div class="qp-b"><p class="qpx-cap" style="color:#bcd3c4">Lakri · furniture</p><h2 style="margin-top:8px">What do you want to know?</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp11"><div class="qp-b"><p class="qpx-cap" style="color:#bcd3c4">Lakri · furniture</p><h2 style="margin-top:8px">What do you want to know?</h2>
   <div class="qp-f" role="search"><i aria-hidden="true">⌕</i><span>refund</span><i aria-hidden="true">×</i></div><div class="qpx-chips" role="tablist" aria-label="Topics"><span role="tab" aria-selected="false">Delivery to my city</span><span role="tab" aria-selected="false">Assembly</span><span role="tab" aria-selected="false">Wood care</span><span role="tab" aria-selected="false">Custom sizes</span></div></div>
   <div class="qp-res"><p class="qp-ct" aria-live="polite">3 OF 41 MATCH</p><div class="qpx-r on"><h3 class="qpx-q"><span>How do I get a <mark>refund</mark> for a cancelled order?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">Cancel within 48 hours for a full <mark>refund</mark> in 5–7 working days.</div></div><div class="qpx-r"><h3 class="qpx-q"><span><mark>Refund</mark>s for damaged deliveries: how long?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I get a <mark>refund</mark> instead of a replacement?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div>
   <p class="qp-no">Not what you meant?</p><span class="qpx-btn">Ask the Lakri team</span></div></div>
@@ -1404,7 +1411,7 @@ Do you take cards?                                           +</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="ask-assistant" data-carrier="search" data-inter="type" data-niches="ai-product saas developer-tool fintech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq12">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq12">
   <div class="fq-pn"><label>Ask about plans, data or setup · Draftly</label>
     <div class="fq-f"><span>can my editor see my drafts but not publish?</span><i aria-hidden="true">↵</i></div>
     <div class="fq-ch"><span>Free plan limits</span><span>Export to Word</span><span>Is my writing used for training?</span></div>
@@ -1413,7 +1420,7 @@ Do you take cards?                                           +</pre></dd></div>
       <p class="fq-pp">Not quite it? <a>Talk to a person</a>, weekdays 9–6.</p></div></div>
   <div class="fq-more"><h3 class="fq-h">ALL 46 QUESTIONS, WRITTEN BY OUR TEAM ↓</h3><div class="fq-r"><h3 class="fqx-q"><span>Is my writing used to train the model?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div><div class="fq-r"><h3 class="fqx-q"><span>Can I cancel any time?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp12"><label>Ask about plans, data or setup · Draftly</label>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp12"><label>Ask about plans, data or setup · Draftly</label>
   <div class="qp-f"><span>can my editor see drafts but not publish?</span><i aria-hidden="true">↵</i></div><div class="qpx-chips" role="tablist" aria-label="Topics"><span role="tab" aria-selected="false">Free plan limits</span><span role="tab" aria-selected="false">Export to Word</span><span role="tab" aria-selected="false">Training on my writing?</span></div>
   <div class="qp-ans" aria-live="polite"><p>Yes. Invite them as a <b>Reviewer</b>: they read and comment on every draft, but can't publish, delete or change billing.</p><div class="qp-src"><a>Roles and permissions</a><a>Who can publish?</a></div><a class="qpx-link">Talk to a person →</a></div>
   <h3 class="qp-h">ALL 46 QUESTIONS ↓</h3><div class="qpx-r"><h3 class="qpx-q"><span>Is my writing used to train the model?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I cancel any time?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div></div>
@@ -1472,7 +1479,7 @@ All questions ↓</pre></dd></div>
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="chat-bubbles" data-carrier="chat" data-inter="toggle" data-niches="photographer-portfolio wedding beauty-skincare kids-toys coffee-cafe designer-portfolio fitness-gym">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq13">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq13">
   <div class="fq-hd"><p class="fqx-cap" style="color:#b3542d">Noor Photography · Lahore</p><h2 style="margin-top:16px">Ask us <em>anything.</em></h2>
     <div class="fq-who"><img class="" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=160&q=72&h=160&crop=faces" alt="Hina, studio manager" loading="lazy" decoding="async"><span>Hina, studio manager<small>answers on WhatsApp within an hour, 10am–8pm</small></span></div></div>
   <div class="fq-th">
@@ -1483,7 +1490,7 @@ All questions ↓</pre></dd></div>
     <div class="fq-chips"><span>What should we wear?</span><span>Do you shoot newborns?</span><span>How do we pay?</span></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp13"><h2>Ask us <em>anything.</em></h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp13"><h2>Ask us <em>anything.</em></h2>
   <div class="qp-who"><img class="" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=72&h=120&crop=faces" alt="Hina, studio manager" loading="lazy" decoding="async"><span>Hina, studio manager<small>answers within an hour, 10am–8pm</small></span></div>
   <div class="qp-t"><p class="me">How much does a family shoot cost?</p><div class="qp-r"><img class="" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=60&q=72&h=60&crop=faces" alt="" loading="lazy" decoding="async"><p class="her">From Rs 45,000 for two hours at one place, 40 edited photos in 10 days.</p></div><p class="me">Can we pick where it happens?</p><div class="qp-r"><img class="" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=60&q=72&h=60&crop=faces" alt="" loading="lazy" decoding="async"><p class="her">Yes! Most families choose Jilani Park or home.</p></div></div>
   <div class="qp-c"><span>What should we wear?</span><span>Newborns?</span><span>How do we pay?</span></div>
@@ -1532,7 +1539,7 @@ All questions ↓</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="signed-answers" data-carrier="accordion" data-inter="toggle" data-niches="health-clinic law-consulting fintech beauty-skincare nonprofit">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq14">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq14">
   <div class="fq-hd"><p class="fqx-cap" style="color:#127a6a">Clear Skin Clinic · Karachi</p><h2 style="margin-top:14px">Your questions, answered by your dermatologist.</h2>
     <img class="fq-pt" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=72" alt="Dr Omar Farooq in a white coat" loading="lazy" decoding="async"><p class="fq-cr">Dr Omar Farooq<small>MBBS, FCPS Dermatology · PMDC 00000-D</small></p></div>
   <div class="fq-l">
@@ -1543,7 +1550,7 @@ All questions ↓</pre></dd></div>
     <div class="fq-r"><h3 class="fqx-q"><span>Do you see children for eczema?</span><i class="fqx-pm" aria-hidden="true"></i></h3></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp14"><p class="qpx-cap">Clear Skin Clinic · Karachi</p><h2>Your questions, answered by your dermatologist.</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp14"><p class="qpx-cap">Clear Skin Clinic · Karachi</p><h2>Your questions, answered by your dermatologist.</h2>
   <div class="qp-dr"><img class="" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=160&q=72&h=160&crop=faces" alt="Dr Omar Farooq" loading="lazy" decoding="async"><span>Dr Omar Farooq<small>FCPS Dermatology · PMDC 00000-D<br>reviewed 12 March 2026</small></span></div>
   <div class="qp-l"><div class="qpx-r on"><h3 class="qpx-q"><span>Is laser hair removal safe for darker skin?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a"><b>Yes, with the right laser.</b> We use a long-pulse Nd:YAG for skin types IV–VI and test a small patch first.<span class="qp-sig">Dr Omar Farooq · reviewed 12 Mar 2026</span></div></div><div class="qpx-r"><h3 class="qpx-q"><span>How many sessions for acne scars?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I use retinol while pregnant?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Will a chemical peel make me peel for days?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div>
   <span class="qpx-btn">Book a consultation</span></div></div>
@@ -1591,7 +1598,7 @@ How long does a root canal take?                    +</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="buyer-questions" data-carrier="form" data-inter="toggle" data-niches="real-estate automotive furniture-home fashion-ecommerce jewelry kids-toys">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq15">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq15">
   <div class="fq-side"><p class="fqx-cap" style="color:#e8590c">Motorhub Lahore · listing 2219</p><h2 style="margin-top:12px">Questions about this Toyota Corolla Altis 1.6, 2021 (pre-owned)</h2><p>14 questions from buyers, answered by the showroom.</p>
     <span class="fq-ask">Ask a question</span><span class="fq-srch">⌕ Search these questions</span><p class="fq-sort">Sort: <b>Most useful</b> · Newest</p></div>
   <div class="fq-l">
@@ -1600,7 +1607,7 @@ How long does a root canal take?                    +</pre></dd></div>
     <article><h3>Can I bring my own mechanic to check it?</h3><p class="fq-m">Asked by Usman · 20 Oct 2026</p></article>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp15"><p class="qpx-cap" style="color:#e8590c">Motorhub · listing 2219</p><h2>Questions about this Corolla Altis 1.6, 2021 (pre-owned)</h2><p class="qp-m">14 questions, answered by the showroom</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp15"><p class="qpx-cap" style="color:#e8590c">Motorhub · listing 2219</p><h2>Questions about this Corolla Altis 1.6, 2021 (pre-owned)</h2><p class="qp-m">14 questions, answered by the showroom</p>
   <span class="qpx-btn">Ask a question</span>
   <article><h3>Is it first owner, with original documents?</h3><p class="qp-m">Bilal · 3 Nov 2026</p><div class="qp-ans"><p>Yes, first owner, Lahore registered. Original file, both keys and the service book.</p><p class="qp-m"><b>◆ Motorhub</b> · 4 Nov</p><span class="qp-u">Useful (12)</span></div></article>
   <article><h3>Any paint or accident repair?</h3><p class="qp-m">Sadia · 28 Oct 2026</p><div class="qp-ans"><p>Rear bumper repainted after a parking scrape in 2023; the rest is factory paint.</p><p class="qp-m"><b>◆ Motorhub</b> · 28 Oct</p></div></article>
@@ -1648,7 +1655,7 @@ Can the basement be rented separately?</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="contact-handoff" data-carrier="accordion" data-inter="toggle" data-niches="creative-agency wedding law-consulting architecture-studio photographer-portfolio music-artist designer-portfolio hotel-travel">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq16">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq16">
   <h2>Questions? Most are below. <em>The rest, ask Sara.</em></h2>
   <div class="fq-l">
     <div class="fq-r on"><h3 class="fqx-q"><span>Do you work with early-stage startups?</span><i class="fqx-pm" aria-hidden="true"></i></h3><div class="fq-a">Yes, from the first logo. A third of our clients last year hadn't raised money yet; we have a smaller starter scope for them.</div></div>
@@ -1660,7 +1667,7 @@ Can the basement be rented separately?</pre></dd></div>
     <p class="fq-hr"><span>MON–SAT 10–7</span><span>REPLIES IN 2 HOURS</span></p>
     <div class="fq-b"><span class="p">Book a 15-minute call</span><span class="s">WhatsApp Sara</span></div></aside>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp16"><h2>Questions? Most are below. <em>The rest, ask Sara.</em></h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp16"><h2>Questions? Most are below. <em>The rest, ask Sara.</em></h2>
   <div class="qp-l"><div class="qpx-r on"><h3 class="qpx-q"><span>Do you work with early-stage startups?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">Yes, from the first logo; there's a smaller starter scope.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>How long does a typical website take?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can you work with our developers?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Do you sign an NDA first?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div>
   <aside class="qp-pn"><div class="qp-p"><img class="" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=160&q=72&h=160&crop=faces" alt="Sara Ahmed" loading="lazy" decoding="async"><div><h3>Sara Ahmed</h3><small>Client lead, Studio Rang</small></div></div><p class="qp-hr">MON–SAT 10–7 · REPLIES IN 2 HOURS</p><span class="qpx-btn a">Call Sara on 0300 1234567</span><span class="qpx-btn b">WhatsApp Sara</span></aside></div></div>
       <div class="hl-meta">
@@ -1716,7 +1723,7 @@ Can you work with our in-house team?   + │ [ Book a 15-min call]│
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="pricing-objections" data-carrier="open" data-inter="static" data-niches="saas ai-product developer-tool fitness-gym edtech fintech event-conference">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq17">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq17">
   <h2 class="fq-ph2">Shelf · plans for shops</h2>
   <div class="fq-pl">
     <div class="fq-c"><h3>Starter</h3><p class="fq-pr fqx-tn">Rs 2,500 <small>/ month</small></p><p>One shop, up to 500 items.</p></div>
@@ -1733,7 +1740,7 @@ Can you work with our in-house team?   + │ [ Book a 15-min call]│
       <div><dt>Is there a yearly price?</dt><dd>Pay yearly and get two months free.</dd></div>
     </dl></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp17">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp17">
   <div class="qp-c"><h3>Business</h3><p class="qp-pr">Rs 6,500 <small>/ month</small></p><p>Three shops, unlimited items, staff logins.</p><em>MOST SHOPS WITH STAFF PICK THIS</em><span class="qpx-btn">Start 14 days free</span></div>
   <div class="qp-o"><span>Starter · one shop</span><b>Rs 2,500</b></div><div class="qp-o"><span>Chain · ten shops</span><b>Rs 14,000</b></div>
   <h2>Before you pick a plan</h2>
@@ -1781,7 +1788,7 @@ access to the end of the month.</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="myth-fact" data-carrier="open" data-inter="static" data-niches="health-clinic law-consulting nonprofit fintech beauty-skincare fitness-gym">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq18">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq18">
   <div class="fq-hd"><h2>Things people believe about braces</h2><p class="fq-by">SMILE LINE ORTHODONTICS<br>REVIEWED BY DR AISHA KHAN, BDS, MORTH</p></div>
   <div class="fq-l">
     <div class="fq-p"><p class="fq-my"><small>MYTH</small>"Braces are only for children."</p><p class="fq-fa"><small>FACT</small><br><b>A third of our patients are over 25.</b> Teeth move at any age if the gums are healthy; adults often take a few months longer.</p></div>
@@ -1789,7 +1796,7 @@ access to the end of the month.</pre></dd></div>
     <div class="fq-p"><p class="fq-my"><small>MYTH</small>"Braces hurt the whole time."</p><p class="fq-fa"><small>FACT</small><br><b>Most people feel sore for 2–3 days after each adjustment.</b> Paracetamol and soft food are usually enough.</p></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp18"><h2>Things people believe about braces</h2><p class="qp-by">SMILE LINE ORTHODONTICS · REVIEWED BY DR AISHA KHAN</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp18"><h2>Things people believe about braces</h2><p class="qp-by">SMILE LINE ORTHODONTICS · REVIEWED BY DR AISHA KHAN</p>
   <div class="qp-p"><p class="qp-my"><small>MYTH</small>"Braces are only for children."</p><p class="qp-fa"><small>FACT</small><br><b>A third of our patients are over 25.</b> Teeth move at any age if the gums are healthy.</p></div>
   <div class="qp-p"><p class="qp-my"><small>MYTH</small>"Clear aligners don't really work."</p><p class="qp-fa"><small>FACT</small><br><b>They do for mild to moderate crowding.</b> For big bite problems we'll say braces are better.</p></div>
   <div class="qp-p"><p class="qp-my"><small>MYTH</small>"Braces hurt the whole time."</p><p class="qp-fa"><small>FACT</small><br><b>Most people are sore for 2–3 days after each adjustment.</b></p></div>
@@ -1836,14 +1843,14 @@ access to the end of the month.</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="fit-check" data-carrier="open" data-inter="static" data-niches="edtech creative-agency fitness-gym saas law-consulting designer-portfolio ai-product">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq19">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq19">
   <h2>Is this bootcamp for you?</h2><p class="fq-sub">Codebase Lahore · 16 weeks, evenings and Saturdays</p>
   <div class="fq-g">
     <section class="fq-c"><h3>A good fit if</h3><ul><li><i aria-hidden="true">✓</i>You can give it 12 hours a week for 16 weeks</li><li><i aria-hidden="true">✓</i>You've written a little HTML or Excel formulas before</li><li><i aria-hidden="true">✓</i>You want a mentor who reviews your code, not videos</li><li><i aria-hidden="true">✓</i>You want a job or freelance work, and a portfolio to show for it</li></ul></section>
     <section class="fq-c no"><h3>Not the right fit if</h3><ul><li><i aria-hidden="true">–</i>You need a job within a month</li><li><i aria-hidden="true">–</i>You can only study on your phone</li><li><i aria-hidden="true">–</i>You want a university degree; this is a certificate</li></ul><p class="fq-alt">Not sure? Try the free intro week first →</p></section>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp19"><h2>Is this bootcamp for you?</h2><p class="qp-sub">Codebase Lahore · 16 weeks, evenings and Saturdays</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp19"><h2>Is this bootcamp for you?</h2><p class="qp-sub">Codebase Lahore · 16 weeks, evenings and Saturdays</p>
   <section class="qp-c"><h3>A good fit if</h3><ul><li><i aria-hidden="true">✓</i>You can give it 12 hours a week</li><li><i aria-hidden="true">✓</i>You've written a little HTML or Excel formulas</li><li><i aria-hidden="true">✓</i>You want a mentor who reviews your code</li></ul></section>
   <section class="qp-c no"><h3>Not the right fit if</h3><ul><li><i aria-hidden="true">–</i>You need a job within a month</li><li><i aria-hidden="true">–</i>You can only study on your phone</li></ul><a class="qpx-link">Try the free intro week →</a></section>
   <span class="qpx-btn">Apply for the March batch</span></div></div>
@@ -1897,7 +1904,7 @@ A good fit if                       Not the right fit if
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="before-you-visit" data-carrier="cards" data-inter="static" data-niches="fitness-gym event-conference health-clinic restaurant hotel-travel music-artist wedding coffee-cafe">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq20">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq20">
   <div class="fq-hd"><h2>Before your<br><span>first class</span></h2><address><b>Iron Yard</b>, 42 MM Alam Road, Gulberg III, Lahore<br>Mon–Sat 6am–10pm · Sun 8am–2pm<br><a>Directions</a></address></div>
   <div class="fq-g">
     <section class="fq-m"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>BEFORE</h3><dl><div><dt>Do I need to book?</dt><dd>Yes, online. Your first class is free.</dd></div><div><dt>Injured or pregnant?</dt><dd>Tell the coach before class; we'll adapt it.</dd></div></dl></section>
@@ -1906,7 +1913,7 @@ A good fit if                       Not the right fit if
     <section class="fq-m"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 21V3h12v18M3 21h18"/><circle cx="14.5" cy="12" r=".8" fill="currentColor"/></svg>AFTER</h3><dl><div><dt>Showers?</dt><dd>Yes, with lockers. Bring a padlock.</dd></div><div><dt>Can't make it?</dt><dd>Cancel by 2pm or the class counts as used.</dd></div></dl></section>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp20"><h2>Before your <span>first class</span></h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp20"><h2>Before your <span>first class</span></h2>
   <address><b>Iron Yard</b>, 42 MM Alam Road, Gulberg III, Lahore · Mon–Sat 6am–10pm</address>
   <div class="qp-a"><span class="qpx-btn d">Directions</span><span class="qpx-btn c">Call</span></div>
   <div class="qp-l">
@@ -1957,7 +1964,7 @@ the coach.       stop, 4 min walk.  Mats provided.    or lose a credit.</pre></d
       </div>
     </article>
     <article class="hl-card" id="photo-cards" data-carrier="cards" data-inter="static" data-niches="restaurant event-conference hotel-travel music-artist wedding coffee-cafe">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq21">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq21">
   <div class="fq-hd"><div><p class="fqx-cap" style="color:#e2a35b">Kahwa House · MM Alam Road</p><h2 style="margin-top:14px">Good to know <em>before you come</em></h2></div><div class="fq-nv" aria-hidden="true"><span>←</span><span>→</span></div></div>
   <div class="fq-g">
     <figure><img class="" src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=700&q=72" alt="The café counter with hanging lights" loading="lazy" decoding="async"><figcaption><h3>Can I work on a laptop?</h3><p>Yes, at the long table; sockets and wifi until 6pm.</p></figcaption></figure>
@@ -1966,7 +1973,7 @@ the coach.       stop, 4 min walk.  Mats provided.    or lose a credit.</pre></d
     <figure><img class="" src="https://images.unsplash.com/photo-1561986810-4f3ba2f46ceb?auto=format&fit=crop&w=700&q=72" alt="Coffee beans cooling in the roaster" loading="lazy" decoding="async"><figcaption><h3>Beans to take home?</h3><p>Yes, roasted here on Tuesdays. Rs 2,400 for 250g.</p></figcaption></figure>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp21"><div class="qp-hd"><p class="qpx-cap" style="color:#e2a35b">Kahwa House</p><h2>Good to know <em>before you come</em></h2></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp21"><div class="qp-hd"><p class="qpx-cap" style="color:#e2a35b">Kahwa House</p><h2>Good to know <em>before you come</em></h2></div>
   <div class="qpx-sw" aria-label="Questions, swipe for more">
     <figure><img class="" src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=600&q=72" alt="The café counter" loading="lazy" decoding="async"><figcaption><h3>Can I work on a laptop?</h3><p>Yes, at the long table; sockets and wifi until 6pm.</p></figcaption></figure>
     <figure><img class="" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=72" alt="Two lattes" loading="lazy" decoding="async"><figcaption><h3>Oat or almond milk?</h3><p>Both, Rs 150 extra.</p></figcaption></figure>
@@ -2025,7 +2032,7 @@ the coach.       stop, 4 min walk.  Mats provided.    or lose a credit.</pre></d
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="policy-table" data-carrier="table" data-inter="static" data-niches="health-clinic law-consulting fintech hotel-travel edtech automotive event-conference">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq22">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq22">
   <div class="fq-hd"><div><p class="fqx-cap" style="color:#127a5a">Mehr Dental Clinic · Karachi</p><h2 style="margin-top:12px">Insurance, fees and cancellations</h2></div><p class="fq-up">UPDATED 1 NOV 2026<br><a>Full policy (PDF, 2 pages)</a></p></div>
   <table><caption class="fq-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Clinic policies</caption>
     <thead><tr><th scope="col">QUESTION</th><th scope="col">ANSWER</th><th scope="col">WHEN IT CHANGES</th></tr></thead>
@@ -2040,7 +2047,7 @@ the coach.       stop, 4 min walk.  Mats provided.    or lose a credit.</pre></d
       <tr><td>Can I pay in instalments?</td><td class="fqx-tn">3 months</td><td>Treatments over Rs 60,000, no interest, signed plan.</td></tr>
     </tbody></table>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp22"><p class="qpx-cap">Mehr Dental Clinic · Karachi</p><h2>Insurance, fees and cancellations</h2><p class="qp-up">UPDATED 1 NOV 2026</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp22"><p class="qpx-cap">Mehr Dental Clinic · Karachi</p><h2>Insurance, fees and cancellations</h2><p class="qp-up">UPDATED 1 NOV 2026</p>
   <h3 class="qp-g">INSURANCE</h3>
   <dl class="qp-r"><dt>Do you take Saya Health insurance?</dt><dd class="s y">Covered</dd><dd class="c">Consultations and X-rays. Implants need pre-approval, about 5 working days.</dd></dl>
   <dl class="qp-r"><dt>Do you take Noor Takaful?</dt><dd class="s y">Covered</dd><dd class="c">Corporate panel plans only.</dd></dl>
@@ -2091,7 +2098,7 @@ Payment plans?                   3 months      Treatments over Rs 60,000.</pre><
       </div>
     </article>
     <article class="hl-card" id="eligibility-check" data-carrier="form" data-inter="check" data-niches="fintech edtech law-consulting nonprofit real-estate health-clinic">
-      <div class="hl-shot rv-clip" data-shot><div class="stage fq23">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage fq23">
   <div class="fq-hd"><p class="fqx-cap" style="color:#1f6b47">Qarz · personal loans</p><h2 style="margin-top:12px">Can I apply?</h2><p>Three questions, 20 seconds. We don't save your answers.</p></div>
   <div class="fq-pn">
     <fieldset><legend>Are you 21 or older?</legend><div class="fq-yn"><span class="on">Yes</span><span>No</span></div></fieldset>
@@ -2101,7 +2108,7 @@ Payment plans?                   3 months      Treatments over Rs 60,000.</pre><
   </div>
   <p class="fq-more">The full rules, in writing (9 questions) ↓</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph qp23"><p class="qpx-cap">Qarz · personal loans</p><h2>Can I apply?</h2><p class="qp-p">Three questions, 20 seconds. We don't save your answers.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp23"><p class="qpx-cap">Qarz · personal loans</p><h2>Can I apply?</h2><p class="qp-p">Three questions, 20 seconds. We don't save your answers.</p>
   <div class="qp-pn">
     <fieldset><legend>Are you 21 or older?</legend><div class="qp-yn"><span class="on">Yes</span><span>No</span></div></fieldset>
     <fieldset><legend>Do you live in Lahore, Karachi or Islamabad?</legend><div class="qp-yn"><span class="on">Yes</span><span>No</span></div></fieldset>
@@ -2187,7 +2194,7 @@ node engine/cli.js   faq topic-tabs</code></div>
       <div>
         <p class="foot-sub"><b>15 labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
       </div>
-      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-copy aria-label="Copy the install command">Copy</button></div></div>
+      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div></div>
       <div class="foot-links"><a class="u" href="../playground/index.html">Try a brief</a><a class="u" href="../index.html#work">All work</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
     </div>
     <nav class="foot-map" aria-label="All labs, in page order">
@@ -2232,12 +2239,19 @@ node engine/cli.js   faq topic-tabs</code></div>
     const on = () => block.style.background = 'var(--accent)', off = () => block.style.background = '';
     a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); a.addEventListener('focus', on); a.addEventListener('blur', off);
   });
-  const copy = document.querySelector('[data-copy]'), cmd = document.querySelector('[data-cmd]');
+  const copy = document.querySelector('.foot [data-foot-copy]'), cmd = document.querySelector('.foot [data-cmd]');
   if (copy && cmd) copy.addEventListener('click', () => {
     const done = (t) => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(cmd.textContent).then(() => done('Copied'), () => done('Select it'));
     else done('Select it');
   });
+  const filt = document.querySelector('.hl-filter, .bk-bar');
+  if (filt) {
+    const stick = () => document.documentElement.style.setProperty('--hl-stick', (getComputedStyle(filt).position === 'sticky' ? filt.offsetHeight + 16 : 16) + 'px');
+    stick(); addEventListener('resize', stick);
+    const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) addEventListener('load', () => t.scrollIntoView(), { once: true });
+  }
   const els = document.querySelectorAll('.rv, .rv-clip');
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -2245,6 +2259,23 @@ node engine/cli.js   faq topic-tabs</code></div>
 })();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
+
+  document.querySelectorAll('[data-shot], [data-pshot]').forEach((b) => b.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]').forEach((e) => {
+    if (e.tabIndex < 0) return; e.dataset.tkTab = e.getAttribute('tabindex') ?? ''; e.setAttribute('tabindex', '-1');
+  }));
+  const tkRetab = (box) => {
+    box.querySelectorAll('[data-tk-tab]').forEach((e) => { const t = e.dataset.tkTab; t ? e.setAttribute('tabindex', t) : e.removeAttribute('tabindex'); e.removeAttribute('data-tk-tab'); });
+    // The copy gets ids of its own, so its gradients and aria references don't resolve to the card (which may be hidden).
+    const map = {}; box.querySelectorAll('[id]').forEach((e) => { map[e.id] = e.id + '--' + box.id; e.id = map[e.id]; });
+    if (!Object.keys(map).length) return;
+    const REF = ['aria-controls', 'aria-labelledby', 'aria-describedby', 'for'];
+    box.querySelectorAll('*').forEach((e) => [...e.attributes].forEach((a) => {
+      let v = a.value.replace(/url\(#([^)]+)\)/g, (m, i) => map[i] ? 'url(#' + map[i] + ')' : m);
+      if (REF.includes(a.name)) v = v.split(/\s+/).map((t) => map[t] || t).join(' ');
+      else if ((a.name === 'href' || a.name === 'xlink:href') && v[0] === '#' && map[v.slice(1)]) v = '#' + map[v.slice(1)];
+      if (v !== a.value) e.setAttribute(a.name, v);
+    }));
+  };
   const shots = document.querySelectorAll('[data-shot]');
   const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
   shots.forEach((b) => { fit(b); ro.observe(b); });
@@ -2300,7 +2331,7 @@ node engine/cli.js   faq topic-tabs</code></div>
     const c = document.getElementById(b.dataset.open);
     opener = b;
     dshot.innerHTML = c.querySelector('[data-shot]').innerHTML;
-    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0;
+    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0; tkRetab(dshot); tkRetab(dphone);
     document.getElementById('hl-dname').textContent = c.querySelector('.hl-name').textContent;
     document.getElementById('hl-did').textContent = b.dataset.open;
     dlg.showModal(); size();

@@ -63,6 +63,7 @@ a { color: inherit; }
 .head { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px var(--gutter); background: var(--primary-800); color: var(--neutral-50); border-bottom: 2.5px solid var(--ink); }
 .logo { font-family: var(--font-display); font-size: 1.75rem; line-height: 1; text-decoration: none; letter-spacing: -0.03em; padding-block: 8px; white-space: nowrap; }
 .head-right { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 374px) { .head { gap: 8px; padding-inline: 14px; } .head-right { gap: 8px; } .logo { font-size: 1.4rem; } .head .btn-sm { padding: 0 10px; font-size: 13px; } }
 .open-now { display: none; align-items: center; gap: 8px; font: 500 13px/1 var(--font-mono); text-transform: uppercase; }
 .open-now i { width: 10px; height: 10px; border-radius: 50%; background: var(--secondary-300); border: 1.5px solid var(--ink); }
 .open-now.is-closed i { background: var(--neutral-600); }
@@ -150,6 +151,7 @@ a { color: inherit; }
 .rail-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; padding: 0 var(--gutter) 2rem; }
 .rail-head p.label { margin-bottom: 12px; }
 .rail-count { font: 500 1.25rem/1 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 374px) { .rail-head { flex-wrap: wrap; } }
 .rail-track { display: flex; align-items: flex-start; gap: var(--rail-gap); margin: 0; padding: 8px var(--gutter) 12px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; }
 .rail-track::-webkit-scrollbar { display: none; }
 .rail-item { flex: 0 0 min(84vw, 420px); scroll-snap-align: start; }
@@ -221,6 +223,16 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* QA 2026-12: bigger tap areas on phones, same look (an invisible hit area around small links and buttons). */
+@media (max-width: 860px) {
+  .visit dd a { position: relative; }
+  .visit dd a::before { content: ""; position: absolute; inset: -7px 0px; }
+  .logo { position: relative; }
+  .logo::before { content: ""; position: absolute; inset: -3px 0px; }
+  .foot-links a { position: relative; }
+  .foot-links a::before { content: ""; position: absolute; inset: 0px -2px; }
 }
 </style>
 </head>

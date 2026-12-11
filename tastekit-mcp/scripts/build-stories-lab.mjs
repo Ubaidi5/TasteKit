@@ -164,7 +164,7 @@ ${LAB_CSS}
 .ms-runtime h3 { font: 500 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 10px; }
 
 .ms-list { display: grid; gap: clamp(72px, 9vw, 140px); }
-.ms-card { min-width: 0; scroll-margin-top: 150px; }
+.ms-card { min-width: 0; }
 .ms-card[hidden] { display: none; }
 .ms-stages { display: grid; grid-template-columns: minmax(0, 3.413fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 28px); align-items: start; }
 .sx-fit { position: relative; overflow: hidden; border-radius: 12px; background: var(--paper-2); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -44px rgba(21, 19, 15, .5); }
@@ -191,6 +191,7 @@ ${LAB_CSS}
 .ms-pre { position: relative; }
 .ms-pre pre { margin: 0; max-height: 360px; overflow: auto; font: 400 12px/1.6 var(--mono); white-space: pre-wrap; background: var(--night); color: var(--paper); padding: 46px 18px 18px; border-radius: 8px; }
 .ms-cp { position: absolute; right: 10px; top: 10px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--night-rule); background: var(--night-2); color: var(--paper); font-size: 12.5px; cursor: pointer; }
+@media (max-width: 860px) { .ms-play, .ms-range input { min-height: 44px; } .ms-cp { min-height: 44px; top: 6px; right: 6px; } .ms-pre pre { padding-top: 58px; } }
 .ms-cp.is-done { background: var(--accent); border-color: var(--accent); }
 .ms-assets { margin: 14px 0 16px; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
 .ms-assets li { margin-bottom: 4px; }
@@ -228,7 +229,7 @@ ${RECIPES.map((r) => DEMOS[r.id].css).join("\n")}
 <body>
 <div class="grain" aria-hidden="true"></div>
 ${bar("stories", "..")}
-<main>
+<main id="main">
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Motion Stories Lab</span><span>${RECIPES.length} stories · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} stories</span><em>the scroll tells.</em></h1>

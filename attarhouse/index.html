@@ -662,6 +662,12 @@ html.is-locked { overflow: hidden; }
 .toast.is-on { opacity: 1; }
 .story-pin, .vessel { will-change: auto; }
 .after-story { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* QA 2026-12: bigger tap areas on phones, same look (an invisible hit area around small links and buttons). */
+@media (max-width: 860px) {
+  footer nav[aria-label="Legal"] a { position: relative; }
+  footer nav[aria-label="Legal"] a::before { content: ""; position: absolute; inset: 0px -2px; }
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[

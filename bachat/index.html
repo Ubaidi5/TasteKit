@@ -384,6 +384,14 @@ footer.site a:hover { color: var(--page-fg); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   body { transition: none; }
 }
+
+/* QA 2026-12: bigger tap areas on phones, same look (an invisible hit area around small links and buttons). */
+@media (max-width: 860px) {
+  .logo { position: relative; }
+  .logo::before { content: ""; position: absolute; inset: -8px -2px; }
+  footer.site nav a { position: relative; }
+  footer.site nav a::before { content: ""; position: absolute; inset: 0px -3px; }
+}
 </style>
 </head>
 <body>
@@ -444,7 +452,7 @@ footer.site a:hover { color: var(--page-fg); }
         <div class="result" aria-live="polite">
           <span class="cap">Your balance at the end</span>
           <span class="big num" id="total">Rs 56,940</span>
-          <div class="split"><span>You put in <b class="num" id="put">Rs 54,750</b></span><span>Profit <b class="num" id="profit">Rs 2,190</b></span></div>
+          <div class="split"><span>You put in <b class="num" id="put">Rs 54,750</b></span><span>Profit <b class="num" id="profit-amt">Rs 2,190</b></span></div>
         </div>
         <!-- [REPLACE] real expected profit rate; keep the "not guaranteed" line -->
         <p class="fine">Illustration at an expected 8% yearly profit rate, paid monthly. Profit on Islamic savings is not guaranteed and can change.</p>
@@ -666,7 +674,7 @@ footer.site a:hover { color: var(--page-fg); }
     document.getElementById('monthsOut').textContent = m + ' months';
     document.getElementById('total').textContent = fmt(bal);
     document.getElementById('put').textContent = fmt(put);
-    document.getElementById('profit').textContent = fmt(bal - put);
+    document.getElementById('profit-amt').textContent = fmt(bal - put);
   }
   daily.addEventListener('input', calc); months.addEventListener('input', calc); calc();
 

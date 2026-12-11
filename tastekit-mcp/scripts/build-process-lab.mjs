@@ -11,7 +11,7 @@ import { PROC_BASE_CSS as FEAT_BASE_CSS, RENDERS } from "./process-renders.mjs";
 import { TESTI_FONTS } from "./testimonials-renders.mjs";
 import { PHONE_CSS } from "./hero-phone-renders.mjs";
 import { BASE_CSS, LAB_FONTS } from "./hero-renders.mjs";
-import { LAB_CSS } from "./lab-shared.mjs";
+import { LAB_CSS, PREVIEW_JS } from "./lab-shared.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "../../how-it-works-lab/index.html");
@@ -62,8 +62,8 @@ const card = (f) => {
   const m = f.mobile;
   const row = (k, v) => (v ? `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>` : "");
   return `<article class="hl-card" id="${f.id}" data-carrier="${f.visual}" data-inter="${f.interaction}" data-niches="${esc(f.bestFor.join(" "))}">
-      <div class="hl-shot rv-clip" data-shot>${r ? r.html : `<div class="stage"></div>`}</div>
-      <div class="hl-pshot fl-pshot" data-pshot>${p ? p.html : ""}</div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true">${r ? r.html : `<div class="stage"></div>`}</div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true">${p ? p.html : ""}</div>
       <div class="hl-meta">
         <div class="hl-row mono"><span>P${pad(n)}</span><button class="hl-copy" type="button" data-copy='process: "${f.id}"' aria-label="Copy process id ${f.id}">${f.id}<span aria-hidden="true">⧉</span></button></div>
         <h3 class="hl-name">${esc(f.name)}</h3>
@@ -154,7 +154,7 @@ ${renders.join("\n")}
 <body>
 <div class="grain" aria-hidden="true"></div>
 ${bar("process", "..")}
-<main>
+<main id="main">
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>How It Works Lab</span><span>${FEATURES.length} recipes · ${FEATURE_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[FEATURES.length] ?? FEATURES.length} ways</span><em>to show what happens next.</em></h1>
@@ -215,6 +215,7 @@ ${foot("..", "process")}
 ${SHELL_JS}
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
+${PREVIEW_JS}
   const shots = document.querySelectorAll('[data-shot]');
   const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
   shots.forEach((b) => { fit(b); ro.observe(b); });
@@ -270,7 +271,7 @@ ${SHELL_JS}
     const c = document.getElementById(b.dataset.open);
     opener = b;
     dshot.innerHTML = c.querySelector('[data-shot]').innerHTML;
-    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0;
+    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0; tkRetab(dshot); tkRetab(dphone);
     document.getElementById('hl-dname').textContent = c.querySelector('.hl-name').textContent;
     document.getElementById('hl-did').textContent = b.dataset.open;
     dlg.showModal(); size();

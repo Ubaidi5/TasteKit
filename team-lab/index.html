@@ -32,6 +32,8 @@ button { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; font-feature-settings: "tnum"; }
 .grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; transform: translateY(-160%); transition: transform .25s var(--ease); }
+.skip-link:focus { transform: none; }
 .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 2px; }
 .u:hover, .u:focus-visible, .u[aria-current="page"] { background-size: 100% 1px; }
 
@@ -123,7 +125,7 @@ button { font: inherit; color: inherit; }
 .foot-cmd code { flex: 1; min-width: 0; font: 400 12.5px/1.4 var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
 .foot-cmd button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--paper); color: var(--night); font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.foot-links a { padding-block: 10px; font-size: 15px; }
+.foot-links a { padding-block: 11px; font-size: 15px; }
 .foot-map { grid-column: 6 / -1; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
 .foot-map > .mono { grid-column: 1 / -1; color: var(--night-muted); display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--night-rule); }
 .foot-page { margin-top: 26px; align-self: start; position: sticky; top: 120px; display: grid; gap: 4px; padding: 10px 8px; border: 1px solid var(--night-rule); border-radius: 12px; }
@@ -147,6 +149,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .foot-intro { display: flex; align-items: stretch; }
   .foot-cmd code { white-space: normal; overflow-wrap: anywhere; }
+  .foot-cmd button { min-height: 44px; padding: 0 14px; }
   .foot-map { grid-template-columns: minmax(0, 1fr); }
   .foot-page { display: none; }
   .foot-groups { grid-template-columns: minmax(0, 1fr); }
@@ -224,7 +227,7 @@ button { font: inherit; color: inherit; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .hl-select { min-height: 36px; padding: 0 34px 0 14px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2315130f' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; }
 .hl-count { margin-left: auto; color: var(--muted); }
-@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } }
+@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } .chip, .hl-select { min-height: 44px; } .chip { min-width: 44px; } }
 
 .hl-fam { padding: clamp(64px, 8vw, 120px) var(--gutter) 0; }
 .hl-fam[hidden] { display: none; }
@@ -237,6 +240,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) { .hl-fam-head > * { grid-column: 1 / -1 !important; grid-row: auto !important; } }
 .hl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) clamp(24px, 3vw, 48px); }
 .hl-card { min-width: 0; }
+.hl-card, .ms-card, .bk-card { scroll-margin-top: var(--hl-stick, 16px); }
 .hl-card[hidden] { display: none; }
 .hl-card:only-child, .hl-grid .hl-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: end; }
 .hl-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: var(--paper-2); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -44px rgba(21, 19, 15, .5); }
@@ -249,6 +253,7 @@ button { font: inherit; color: inherit; }
 .hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
 .hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .hl-copy.is-done { color: var(--accent); }
+@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -276,7 +281,8 @@ button { font: inherit; color: inherit; }
 .hl-use-body div { border-top: 1px solid var(--night-rule); padding-top: 18px; }
 .hl-use-body p { margin: 0 0 14px; color: var(--night-muted); font-size: 15px; }
 .hl-use-body code { display: block; font: 400 12.5px/1.6 var(--mono); color: var(--paper); background: var(--night-2); padding: 14px 16px; border-radius: 6px; overflow-x: auto; white-space: pre; }
-@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: minmax(0, 1fr); } }
+.hl-use-body > div { min-width: 0; }
 
 .hl-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: rgba(18, 17, 16, .94); color: var(--paper); }
 .hl-dialog::backdrop { background: transparent; }
@@ -284,7 +290,7 @@ button { font: inherit; color: inherit; }
 @keyframes hlIn { from { opacity: 0; } }
 .hl-dhead { display: flex; justify-content: space-between; align-items: center; padding: 16px var(--gutter); border-bottom: 1px solid var(--night-rule); }
 .hl-dhead b { font: 400 26px/1 var(--serif); font-weight: 400; } .hl-dhead .mono { color: var(--night-muted); margin-left: 14px; }
-.hl-close { all: unset; cursor: pointer; padding: 10px 0 10px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
+.hl-close { all: unset; cursor: pointer; padding: 12px 0 12px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
 .hl-dbody { display: flex; gap: 40px; align-items: center; justify-content: center; padding: 20px; min-height: 0; }
 .hl-dshot { flex: none; }
 .hl-dpw { position: relative; flex: none; display: flex; gap: 14px; align-items: flex-start; }
@@ -292,7 +298,7 @@ button { font: inherit; color: inherit; }
 .hl-dphone::-webkit-scrollbar { display: none; }
 .hl-fold { position: relative; flex: none; width: 116px; padding: 7px 0 0 16px; border-top: 1px dashed var(--night-muted); color: var(--night-muted); font-size: 10px; line-height: 1.5; }
 .hl-dview { display: none; gap: 4px; }
-.hl-dview button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
+.hl-dview button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
 .hl-dview button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 .hl-dialog[data-view="desk"] .hl-dpw, .hl-dialog[data-view="phone"] .hl-dshot { display: none; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
@@ -701,6 +707,7 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="bar" id="bar">
   <a class="mark" href="../index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
   <div class="here"><a class="here-step" href="../how-it-works-lab/index.html" aria-label="Previous: How It Works Lab" title="How It Works Lab">←</a><p class="here-now" aria-label="You are on Team Lab"><b>Team</b><i>LAB</i></p><a class="here-step" href="../pricing-lab/index.html" aria-label="Next: Pricing Lab" title="Pricing Lab">→</a></div>
@@ -716,7 +723,7 @@ button { font: inherit; color: inherit; }
   </nav>
 </header>
 <div class="labs-scrim" data-labs-close aria-hidden="true"></div>
-<main>
+<main id="main">
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Team Lab</span><span>23 recipes · 7 families · 8 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to show who is behind it.</em></h1>
@@ -768,7 +775,7 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="portrait-grid-sheet" data-carrier="portraits" data-inter="open" data-photo="needs" data-niches="saas developer-tool fintech real-estate edtech event-conference fitness-gym ai-product">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt01">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt01">
   <div class="kt-hd"><p class="ktx-cap">The team · Ledgerly</p><h2>The twelve people<br>who ship Ledgerly.</h2></div>
   <p class="kt-sub">Lahore and remote, since 2019. Click anyone to read what they do for you.</p>
   <div class="kt-g">
@@ -779,7 +786,7 @@ button { font: inherit; color: inherit; }
     <p class="kt-b">Answers every bank-reconciliation ticket himself before it reaches an engineer. Spent six years on the help desk at a Lahore bank, so he knows what your statement looks like.</p>
     <dl><div><dt>Joined</dt><dd>2020</dd></div><div><dt>Speaks</dt><dd>Urdu, English, Punjabi</dd></div><div><dt>Reach him</dt><dd>support@ledgerly.pk</dd></div></dl></aside>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq01"><p class="kqx-cap">The team · Ledgerly</p><h2>The twelve people who ship Ledgerly.</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq01"><p class="kqx-cap">The team · Ledgerly</p><h2>The twelve people who ship Ledgerly.</h2>
   <div class="kq-g"><figure class="on"><span class="kq-f"><img class="" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Hamza Qureshi" loading="lazy" decoding="async"></span><b>Hamza Qureshi</b><span>Head of support</span></figure><figure><span class="kq-f"><img class="" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Mehwish Anjum" loading="lazy" decoding="async"></span><b>Mehwish Anjum</b><span>Product lead</span></figure><figure><span class="kq-f"><img class="" src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Bilal Raza" loading="lazy" decoding="async"></span><b>Bilal Raza</b><span>Backend</span></figure><figure><span class="kq-f"><img class="" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Zara Khan" loading="lazy" decoding="async"></span><b>Zara Khan</b><span>Design</span></figure><figure><span class="kq-f"><img class="" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Saad Malik" loading="lazy" decoding="async"></span><b>Saad Malik</b><span>Payments</span></figure><figure><span class="kq-f"><img class="" src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Sana Iqbal" loading="lazy" decoding="async"></span><b>Sana Iqbal</b><span>Onboarding</span></figure></div>
   <span class="kqx-btn kq-all">Show all 12</span>
   <div class="kqx-sheet" role="dialog" aria-label="Hamza Qureshi"><span class="kqx-x">✕</span><div class="kq-sh"><span class="kq-f"><img class="" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=160&q=72&h=200&crop=faces" alt="" loading="lazy" decoding="async"></span><div><h3>Hamza Qureshi</h3><p>Head of support · Lahore</p></div></div><p class="kq-b">Answers every bank-reconciliation ticket himself before it reaches an engineer. Six years on a Lahore bank's help desk.</p></div></div></div>
@@ -826,12 +833,12 @@ support   lead       engineer            │ reconciliation...  │</pre></dd></
       </div>
     </article>
     <article class="hl-card" id="offset-portrait-wall" data-carrier="portraits" data-inter="static" data-photo="needs" data-niches="creative-agency architecture-studio music-artist designer-portfolio">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt02">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt02">
   <h2>Nine people, one table, <em>no account managers.</em></h2>
   <p class="kt-l">Kaarkhana is a branding studio in Lahore. Whoever you meet on the first call is who designs your work.<br><a>Studio and careers →</a></p>
   <div class="kt-c" style="left:560px;top:70px"><figure><img class="" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=460&q=72&h=575&crop=faces" alt="Omer Khalid, Motion" loading="lazy" decoding="async"><figcaption>Omer Khalid<span>Motion</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=460&q=72&h=575&crop=faces" alt="Hiba Noor, Design" loading="lazy" decoding="async"><figcaption>Hiba Noor<span>Design</span></figcaption></figure></div><div class="kt-c" style="left:820px;top:210px"><figure><img class="" src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=460&q=72&h=575&crop=faces" alt="Sana Mirza, Writing" loading="lazy" decoding="async"><figcaption>Sana Mirza<span>Writing</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=460&q=72&h=575&crop=faces" alt="Fawad Ali, Type" loading="lazy" decoding="async"><figcaption>Fawad Ali<span>Type</span></figcaption></figure></div><div class="kt-c" style="left:1080px;top:0px"><figure><img class="" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=460&q=72&h=575&crop=faces" alt="Ali Raza, Identity" loading="lazy" decoding="async"><figcaption>Ali Raza<span>Identity</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=460&q=72&h=575&crop=faces" alt="Amna Riaz, Studio lead" loading="lazy" decoding="async"><figcaption>Amna Riaz<span>Studio lead</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=460&q=72&h=575&crop=faces" alt="Daniyal S., Producer" loading="lazy" decoding="async"><figcaption>Daniyal S.<span>Producer</span></figcaption></figure></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq02"><h2>Nine people, one table, <em>no account managers.</em></h2><p class="kq-p">Whoever you meet on the first call is who designs your work.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq02"><h2>Nine people, one table, <em>no account managers.</em></h2><p class="kq-p">Whoever you meet on the first call is who designs your work.</p>
   <div class="kq-g"><div class="kq-col"><figure><img class="" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Omer Khalid, Motion" loading="lazy" decoding="async"><figcaption>Omer Khalid<span>Motion</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Sana Mirza, Writing" loading="lazy" decoding="async"><figcaption>Sana Mirza<span>Writing</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Amna Riaz, Studio lead" loading="lazy" decoding="async"><figcaption>Amna Riaz<span>Studio lead</span></figcaption></figure></div><div class="kq-col"><figure><img class="" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Ali Raza, Identity" loading="lazy" decoding="async"><figcaption>Ali Raza<span>Identity</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Hiba Noor, Design" loading="lazy" decoding="async"><figcaption>Hiba Noor<span>Design</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Fawad Ali, Type" loading="lazy" decoding="async"><figcaption>Fawad Ali<span>Type</span></figcaption></figure></div></div>
   <span class="kqx-btn">Studio and careers</span></div></div>
       <div class="hl-meta">
@@ -876,11 +883,11 @@ no account managers.     ┌────┐  │    │  ┌────┐
       </div>
     </article>
     <article class="hl-card" id="hover-name-list" data-carrier="list" data-inter="reveal" data-photo="optional" data-niches="creative-agency architecture-studio designer-portfolio law-consulting">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt03"><p class="ktx-cap">Kaarkhana · people</p><h2>Who you'll work with</h2>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt03"><p class="ktx-cap">Kaarkhana · people</p><h2>Who you'll work with</h2>
   <div class="kt-l"><div class="kt-r"><b>Sana Mirza</b><span>Writer</span><span>Lahore</span></div><div class="kt-r on"><b>Ali Raza</b><span>Identity</span><span>Karachi</span></div><div class="kt-r"><b>Omer Khalid</b><span>Motion</span><span>Lahore</span></div><div class="kt-r"><b>Hiba Noor</b><span>Design</span><span>Lahore</span></div><div class="kt-r"><b>Fawad Ali</b><span>Type</span><span>Islamabad</span></div><div class="kt-r"><b>Amna Riaz</b><span>Studio lead</span><span>Lahore</span></div></div>
   <div class="kt-pic"><img class="" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=660&q=72&h=825&crop=faces" alt="Ali Raza" loading="lazy" decoding="async"><p>Ali leads identity work. Twelve years of logos, from a Karachi bakery to a national bank.</p></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq03"><p class="kqx-cap">Kaarkhana · people</p><h2>Who you'll work with</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq03"><p class="kqx-cap">Kaarkhana · people</p><h2>Who you'll work with</h2>
   <div class="kq-l"><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Sana Mirza</b><span>Writer · Lahore</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Ali Raza</b><span>Identity · Karachi</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Omer Khalid</b><span>Motion · Lahore</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Hiba Noor</b><span>Design · Lahore</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Fawad Ali</b><span>Type · Islamabad</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Amna Riaz</b><span>Studio lead · Lahore</span></div><span class="kqx-go">›</span></div></div></div></div>
       <div class="hl-meta">
         <div class="hl-row mono"><span>R03</span><button class="hl-copy" type="button" data-copy='team: "hover-name-list"' aria-label="Copy Team id hover-name-list">hover-name-list<span aria-hidden="true">⧉</span></button></div>
@@ -924,14 +931,14 @@ Omer Khalid             MOTION    LAHORE    Ali leads identity.</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="spotlight-slider" data-carrier="portraits" data-inter="switch" data-photo="needs" data-niches="health-clinic law-consulting beauty-skincare edtech real-estate">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt04"><p class="ktx-cap">Shifa Dental · people</p><h2>The people behind Shifa.</h2>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt04"><p class="ktx-cap">Shifa Dental · people</p><h2>The people behind Shifa.</h2>
   <ol class="kt-l"><li class="on"><span>01</span>Dr Ayesha Malik</li><li><span>02</span>Dr Imran Bashir</li><li><span>03</span>Dr Sara Iqbal</li><li><span>04</span>Usman Shah</li></ol>
   <div class="kt-ar"><span>←</span><span>→</span></div>
   <img class="kt-ph" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=800&q=72&h=1000&crop=faces" alt="Dr Ayesha Malik" loading="lazy" decoding="async">
   <div class="kt-t"><h3>Dr Ayesha Malik</h3><p class="kt-cr"><b>Orthodontist</b><br>BDS (KEMU), FCPS Orthodontics<br>PMDC 00000-D · at Shifa since 2014</p>
     <blockquote>"Most adults think braces are for teenagers. Half my patients are over thirty, and nobody at their office has noticed."</blockquote><span class="ktx-btn">Book with Dr Ayesha →</span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq04"><div class="kq-hd"><p class="kqx-cap">Shifa Dental · people</p><h2>The people behind Shifa.</h2></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq04"><div class="kq-hd"><p class="kqx-cap">Shifa Dental · people</p><h2>The people behind Shifa.</h2></div>
   <div class="kqx-sw" data-swipe><article><img class="" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Dr Ayesha Malik" loading="lazy" decoding="async"><div class="kq-b"><h3>Dr Ayesha Malik</h3><p class="kq-cr">Orthodontist · BDS, FCPS<br>PMDC 00000-D</p><blockquote>"Half my braces patients are over thirty."</blockquote><span class="kqx-btn">Book with Dr Ayesha</span></div></article><article><img class="" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Dr Imran Bashir" loading="lazy" decoding="async"><div class="kq-b"><h3>Dr Imran Bashir</h3><p class="kq-cr">Implantologist · BDS, MSc<br>PMDC 00000-D</p><blockquote>"An implant is a small operation. I explain every step."</blockquote><span class="kqx-btn">Book with Dr Imran</span></div></article><article><img class="" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Dr Sara Iqbal" loading="lazy" decoding="async"><div class="kq-b"><h3>Dr Sara Iqbal</h3><p class="kq-cr">Periodontist · BDS, MDS<br>PMDC 00000-D</p><blockquote>"Most gum disease is caught too late."</blockquote><span class="kqx-btn">Book with Dr Sara</span></div></article></div>
   <div class="kqx-cnt"><span>1 / 4</span><span class="kqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div></div></div>
       <div class="hl-meta">
@@ -975,13 +982,13 @@ Omer Khalid             MOTION    LAHORE    Ali leads identity.</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="speaker-lineup" data-carrier="type" data-inter="static" data-photo="optional" data-niches="event-conference music-artist edtech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt05"><div class="kt-hd"><span>LINE-UP · DEVFEST LAHORE</span><span>14–15 MARCH · EXPO CENTRE</span></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt05"><div class="kt-hd"><span>LINE-UP · DEVFEST LAHORE</span><span>14–15 MARCH · EXPO CENTRE</span></div>
   <div class="kt-h"><div><span class="kt-w"><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=300&q=72&h=375&crop=faces" alt="Amna Riaz" loading="lazy" decoding="async"></span><div><b>Amna<br>Riaz</b><p>Building payments for the next 100 million · Day 1, 10:00</p></div></div><div><span class="kt-w"><img class="" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=72&h=375&crop=faces" alt="Daniyal Sheikh" loading="lazy" decoding="async"></span><div><b>Daniyal<br>Sheikh</b><p>Shipping a design system with four people · Day 2, 10:00</p></div></div></div>
   <div class="kt-2"><div><span>Day 1</span><b>Hira Lodhi</b><p>Postgres at 10k writes a second</p></div><div><span>Day 1</span><b>Fawad Ali</b><p>Urdu type on the web, properly</p></div><div><span>Day 2</span><b>Sadia Khan</b><p>Hiring your first five engineers</p></div><div><span>Day 2</span><b>Talha Aziz</b><p>Offline-first apps for bad networks</p></div></div>
   <p class="kt-3">Maryam Tariq<i>·</i>Usman Ghani<i>·</i>Rabia Noor<i>·</i>Saad Haroon<i>·</i>Nimra Ali<i>·</i>Bilal Ch.<i>·</i>Zainab M.<i>·</i>and 14 more</p>
   <span class="kt-s">Full schedule →</span>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq05"><p class="kqx-cap">Line-up · Devfest Lahore · 14–15 March</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq05"><p class="kqx-cap">Line-up · Devfest Lahore · 14–15 March</p>
   <div class="kq-h"><div><span class="kq-w"><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=200&q=72&h=250&crop=faces" alt="Amna Riaz" loading="lazy" decoding="async"></span><div><b>Amna Riaz</b><p>Building payments for the next 100 million · Day 1</p></div></div><div><span class="kq-w"><img class="" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=72&h=250&crop=faces" alt="Daniyal Sheikh" loading="lazy" decoding="async"></span><div><b>Daniyal Sheikh</b><p>Shipping a design system with four people · Day 2</p></div></div></div>
   <div class="kq-2"><div><b>Hira Lodhi <i>· Day 1</i></b><span>Postgres at 10k writes a second</span></div><div><b>Fawad Ali <i>· Day 1</i></b><span>Urdu type on the web, properly</span></div><div><b>Sadia Khan <i>· Day 2</i></b><span>Hiring your first five engineers</span></div></div>
   <p class="kq-3">Maryam Tariq · Usman Ghani · Rabia Noor · Saad Haroon · Nimra Ali · and 14 more</p>
@@ -1036,11 +1043,11 @@ Talha · Maryam · Usman · Rabia · Saad · Nimra · and 14 more</pre></dd></di
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="clinician-cards" data-carrier="cards" data-inter="book" data-photo="optional" data-niches="health-clinic beauty-skincare">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt06"><div class="kt-hd"><div><p class="ktx-cap">Shifa Dental · your dentists</p><h2>Three dentists, one chair each.</h2></div><p class="kt-lic">Punjab Healthcare Commission<br>licence R-04412</p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt06"><div class="kt-hd"><div><p class="ktx-cap">Shifa Dental · your dentists</p><h2>Three dentists, one chair each.</h2></div><p class="kt-lic">Punjab Healthcare Commission<br>licence R-04412</p></div>
   <div class="kt-cs"><article class="kt-c"><div class="kt-top"><img class="" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=200&q=72&h=250&crop=faces" alt="Dr Ayesha Malik" loading="lazy" decoding="async"><div><h3>Dr Ayesha Malik</h3><p class="kt-q">BDS (KEMU), FCPS Orthodontics</p></div></div><p class="kt-reg">PMDC 00000-D</p><div class="kt-chips"><span class="ktx-chip">Braces</span><span class="ktx-chip">Clear aligners</span></div><p class="kt-meta"><b>Speaks</b> Urdu, English, Punjabi<br><b>Sees patients</b> Mon, Wed, Sat · 4–8 pm</p><span class="ktx-btn">Book with Dr Ayesha</span></article><article class="kt-c"><div class="kt-top"><span class="ktx-ini" aria-hidden="true">AN</span><div><h3>Dr Ahmed Nawaz</h3><p class="kt-q">BDS, MSc Endodontics (UK)</p></div></div><p class="kt-reg">PMDC 00000-D</p><div class="kt-chips"><span class="ktx-chip">Root canals</span><span class="ktx-chip">Re-treatment</span></div><p class="kt-meta"><b>Speaks</b> Urdu, English<br><b>Sees patients</b> Tue, Thu · 10 am–2 pm</p><span class="ktx-btn">Book with Dr Ahmed</span></article><article class="kt-c"><div class="kt-top"><img class="" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=72&h=250&crop=faces" alt="Dr Sara Iqbal" loading="lazy" decoding="async"><div><h3>Dr Sara Iqbal</h3><p class="kt-q">BDS, MDS Periodontology</p></div></div><p class="kt-reg">PMDC 00000-D</p><div class="kt-chips"><span class="ktx-chip">Gum care</span><span class="ktx-chip">Implants</span></div><p class="kt-meta"><b>Speaks</b> Urdu, English, Pashto<br><b>Sees patients</b> Fri, Sat · 11 am–5 pm</p><span class="ktx-btn">Book with Dr Sara</span></article></div>
   <p class="kt-chk"><b>Check us:</b> every registration number above can be looked up on the PMDC register. Two hygienists and the front desk are on the care team page.</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq06"><p class="kqx-cap">Shifa Dental · your dentists</p><h2>Three dentists, one chair each.</h2><p class="kq-lic">Punjab Healthcare Commission licence R-04412</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq06"><p class="kqx-cap">Shifa Dental · your dentists</p><h2>Three dentists, one chair each.</h2><p class="kq-lic">Punjab Healthcare Commission licence R-04412</p>
   <article class="kq-c"><div class="kq-top"><img class="" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=160&q=72&h=200&crop=faces" alt="Dr Ayesha Malik" loading="lazy" decoding="async"><div><h3>Dr Ayesha Malik</h3><p class="kq-q">BDS (KEMU), FCPS Orthodontics</p></div></div><p class="kq-reg">PMDC 00000-D</p><div class="kq-chips"><span class="kqx-chip">Braces</span><span class="kqx-chip">Clear aligners</span></div><p class="kq-meta"><b>Speaks</b> Urdu, English, Punjabi<br><b>Sees patients</b> Mon, Wed, Sat · 4–8 pm</p><span class="kqx-btn">Book with Dr Ayesha</span></article><article class="kq-c"><div class="kq-top"><span class="kqx-ini" style="background:#cfe5df;color:#1f6b5d" aria-hidden="true">AN</span><div><h3>Dr Ahmed Nawaz</h3><p class="kq-q">BDS, MSc Endodontics (UK)</p></div></div><p class="kq-reg">PMDC 00000-D</p><div class="kq-chips"><span class="kqx-chip">Root canals</span><span class="kqx-chip">Re-treatment</span></div><p class="kq-meta"><b>Speaks</b> Urdu, English<br><b>Sees patients</b> Tue, Thu · 10 am–2 pm</p><span class="kqx-btn">Book with Dr Ahmed</span></article>
   <span class="kq-call">All three dentists · call 042 3571 8800</span></div></div>
       <div class="hl-meta">
@@ -1086,10 +1093,10 @@ Talha · Maryam · Usman · Rabia · Saad · Nimra · and 14 more</pre></dd></di
       </div>
     </article>
     <article class="hl-card" id="partner-profiles" data-carrier="list" data-inter="open" data-photo="optional" data-niches="law-consulting fintech architecture-studio">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt07"><div class="kt-hd"><h2>The partners</h2><p>Rehman Kazmi &amp; Co · Karachi · Lahore · since 1998</p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt07"><div class="kt-hd"><h2>The partners</h2><p>Rehman Kazmi &amp; Co · Karachi · Lahore · since 1998</p></div>
   <div class="kt-l"><article class="kt-r"><img class="" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=72&h=375&crop=faces" alt="Saad Rehman" loading="lazy" decoding="async"><div><h3>Saad Rehman</h3><p class="kt-t">Senior Partner</p></div><div><span class="kt-lab">Enrolment</span>Advocate, Supreme Court of Pakistan · enrolled 2004<br><span class="kt-lab" style="margin-top:12px">Education</span>LLB (Punjab), LLM (UCL)</div><div><span class="kt-lab">Leads on</span>Banking disputes<br>Arbitration<br>Debt recovery</div><div class="kt-ct"><span class="kt-lab">Direct</span><a>saad@rkco.pk</a><a class="ktx-tn">021 3587 2210</a><a class="kt-more">Full profile →</a></div></article><article class="kt-r"><span class="ktx-ini" aria-hidden="true">NK</span><div><h3>Nadia Kazmi</h3><p class="kt-t">Partner</p></div><div><span class="kt-lab">Enrolment</span>Advocate, High Court (Sindh) · enrolled 2011<br><span class="kt-lab" style="margin-top:12px">Education</span>LLB (SM Law College), BCL (Oxford)</div><div><span class="kt-lab">Leads on</span>Family law<br>Inheritance<br>Guardianship</div><div class="kt-ct"><span class="kt-lab">Direct</span><a>nadia@rkco.pk</a><a class="ktx-tn">021 3587 2214</a><a class="kt-more">Full profile →</a></div></article><article class="kt-r"><img class="" src="https://images.unsplash.com/photo-1618077360395-f3068be8e001?auto=format&fit=crop&w=300&q=72&h=375&crop=faces" alt="Tariq Hassan" loading="lazy" decoding="async"><div><h3>Tariq Hassan</h3><p class="kt-t">Partner</p></div><div><span class="kt-lab">Enrolment</span>Advocate, High Court (Lahore) · enrolled 1996<br><span class="kt-lab" style="margin-top:12px">Education</span>LLB (Punjab), Barrister (Lincoln's Inn)</div><div><span class="kt-lab">Leads on</span>Property<br>Land revenue<br>Tenancy</div><div class="kt-ct"><span class="kt-lab">Direct</span><a>tariq@rkco.pk</a><a class="ktx-tn">042 3576 1180</a><a class="kt-more">Full profile →</a></div></article></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq07"><h2>The partners</h2><p class="kq-sub">Rehman Kazmi &amp; Co · since 1998</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq07"><h2>The partners</h2><p class="kq-sub">Rehman Kazmi &amp; Co · since 1998</p>
   <div class="kq-l"><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Saad Rehman</b><span>Senior Partner · Advocate Supreme Court · 2004</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><span class="kqx-ini" style="background:#e2ddd2;color:#6d2a2a" aria-hidden="true">NK</span><div><b>Nadia Kazmi</b><span>Partner · Advocate High Court · 2011</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1618077360395-f3068be8e001?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Tariq Hassan</b><span>Partner · Advocate High Court · 1996</span></div><span class="kqx-go">›</span></div></div>
   <div class="kqx-sheet" role="dialog" aria-label="Saad Rehman"><span class="kqx-x">✕</span><div class="kq-sh"><img class="" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=72&h=250&crop=faces" alt="Saad Rehman" loading="lazy" decoding="async"><div><h3>Saad Rehman</h3><p>Senior Partner<br>Advocate, Supreme Court · enrolled 2004</p></div></div>
     <dl><dt>Leads on</dt><dd>Banking disputes, arbitration, debt recovery</dd><dt>Education</dt><dd>LLB (Punjab), LLM (UCL)</dd></dl>
@@ -1137,13 +1144,13 @@ Talha · Maryam · Usman · Rabia · Saad · Nimra · and 14 more</pre></dd></di
       </div>
     </article>
     <article class="hl-card" id="specialist-directory" data-carrier="list" data-inter="filter" data-photo="optional" data-niches="health-clinic real-estate law-consulting automotive edtech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt08"><div class="kt-hd"><h2>Find a specialist</h2><p class="kt-n ktx-tn">46 consultants · 3 hospitals · Lahore and Islamabad</p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt08"><div class="kt-hd"><h2>Find a specialist</h2><p class="kt-n ktx-tn">46 consultants · 3 hospitals · Lahore and Islamabad</p></div>
   <div class="kt-s">⌕ <span>Search by name or condition (knee pain, asthma, braces)</span></div>
   <div class="kt-ch"><span class="on">All 46</span><span>Cardiology</span><span>Paediatrics</span><span>Orthopaedics</span><span>Dermatology</span><span>ENT</span><i></i><span>Lahore</span><span>Islamabad</span></div>
   <div class="kt-l"><div class="kt-r"><img class="" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=160&q=72&h=200&crop=faces" alt="Dr Imran Bashir" loading="lazy" decoding="async"><div><b>Dr Imran Bashir</b></div><span class="kt-sp">Consultant cardiologist · FCPS, FRCP (Edin)</span><span class="kt-sp">Lahore · Gulberg · Mon–Thu</span><span class="kt-bk">Book</span></div><div class="kt-r"><span class="ktx-ini" aria-hidden="true">RS</span><div><b>Dr Rabia Saeed</b></div><span class="kt-sp">Paediatrician · MRCPCH (UK)</span><span class="kt-sp">Islamabad · F-8 · Daily</span><span class="kt-bk">Book</span></div><div class="kt-r"><img class="" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=160&q=72&h=200&crop=faces" alt="Dr Hina Javed" loading="lazy" decoding="async"><div><b>Dr Hina Javed</b></div><span class="kt-sp">Dermatologist · FCPS Dermatology</span><span class="kt-sp">Lahore · DHA · Tue, Fri</span><span class="kt-bk">Book</span></div><div class="kt-r"><span class="ktx-ini" aria-hidden="true">KY</span><div><b>Dr Kamran Yousaf</b></div><span class="kt-sp">Orthopaedic surgeon · FRCS (Glasgow)</span><span class="kt-sp">Lahore · Gulberg · Wed, Sat</span><span class="kt-bk">Book</span></div><div class="kt-r"><img class="" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=160&q=72&h=200&crop=faces" alt="Dr Usman Ghani" loading="lazy" decoding="async"><div><b>Dr Usman Ghani</b></div><span class="kt-sp">ENT surgeon · FCPS ENT</span><span class="kt-sp">Islamabad · F-8 · Mon, Thu</span><span class="kt-bk">Book</span></div></div>
   <div class="kt-ft"><span>Showing 5 of 46</span><span>Show more</span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq08"><div class="kq-hd"><h2>Find a specialist</h2><p class="kq-n">46 consultants · 3 hospitals</p></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq08"><div class="kq-hd"><h2>Find a specialist</h2><p class="kq-n">46 consultants · 3 hospitals</p></div>
   <div class="kq-s">⌕ Search by name or condition</div>
   <div class="kq-chips" data-swipe><span class="on">All 46</span><span>Cardiology</span><span>Paediatrics</span><span>Orthopaedics</span><span>Lahore</span><span>Islamabad</span></div>
   <div class="kq-l"><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Dr Imran Bashir</b><span>Cardiologist · FCPS · Lahore</span></div><span class="kq-bk">Book</span></div><div class="kqx-row"><span class="kqx-ini" style="background:#e3e9f6;color:#2a4a9a" aria-hidden="true">RS</span><div><b>Dr Rabia Saeed</b><span>Paediatrician · MRCPCH · Isb</span></div><span class="kq-bk">Book</span></div><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Dr Hina Javed</b><span>Dermatologist · FCPS · Lahore</span></div><span class="kq-bk">Book</span></div><div class="kqx-row"><span class="kqx-ini" style="background:#e3e9f6;color:#2a4a9a" aria-hidden="true">KY</span><div><b>Dr Kamran Yousaf</b><span>Orthopaedics · FRCS · Lahore</span></div><span class="kq-bk">Book</span></div></div>
@@ -1190,14 +1197,14 @@ Talha · Maryam · Usman · Rabia · Saad · Nimra · and 14 more</pre></dd></di
       </div>
     </article>
     <article class="hl-card" id="care-team-by-role" data-carrier="portraits" data-inter="static" data-photo="optional" data-niches="health-clinic nonprofit fitness-gym edtech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt09"><p class="ktx-cap">Shifa Dental · care team</p><h2>Who looks after you</h2><p class="kt-sub">From the voice on the phone to the hands at the chair: eight people, each named.</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt09"><p class="ktx-cap">Shifa Dental · care team</p><h2>Who looks after you</h2><p class="kt-sub">From the voice on the phone to the hands at the chair: eight people, each named.</p>
   <div class="kt-g">
     <div class="kt-row"><h3>Dentists<span>3 · PMDC registered</span></h3><div class="kt-ps"><div class="kt-p"><img class="" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=160&q=72&h=200&crop=faces" alt="Dr Ayesha Malik" loading="lazy" decoding="async"><div><b>Dr Ayesha Malik</b><span>Orthodontist · FCPS</span></div></div><div class="kt-p"><span class="ktx-ini" aria-hidden="true">AN</span><div><b>Dr Ahmed Nawaz</b><span>Endodontist · MSc</span></div></div><div class="kt-p"><img class="" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=160&q=72&h=200&crop=faces" alt="Dr Sara Iqbal" loading="lazy" decoding="async"><div><b>Dr Sara Iqbal</b><span>Periodontist · MDS</span></div></div></div></div>
     <div class="kt-row"><h3>Hygienists<span>2</span></h3><div class="kt-ps"><div class="kt-p"><img class="" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=160&q=72&h=200&crop=faces" alt="Usman Shah" loading="lazy" decoding="async"><div><b>Usman Shah</b><span>Dental hygienist · 9 years</span></div></div><div class="kt-p"><span class="ktx-ini" aria-hidden="true">MB</span><div><b>Mariam Butt</b><span>Dental hygienist · 4 years</span></div></div></div></div>
     <div class="kt-row"><h3>Front desk<span>3</span></h3><div class="kt-ps"><div class="kt-p"><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=160&q=72&h=200&crop=faces" alt="Amna Yousaf" loading="lazy" decoding="async"><div><b>Amna Yousaf</b><span>Answers 042 3571 8800</span></div></div><div class="kt-p"><span class="ktx-ini" aria-hidden="true">FA</span><div><b>Faisal Ali</b><span>Insurance and billing</span></div></div><div class="kt-p"><span class="ktx-ini" aria-hidden="true">IS</span><div><b>Iqra Shah</b><span>Saturday desk</span></div></div></div></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq09"><p class="kqx-cap">Shifa Dental · care team</p><h2>Who looks after you</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq09"><p class="kqx-cap">Shifa Dental · care team</p><h2>Who looks after you</h2>
   <h3>Dentists<span>3</span></h3><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Dr Ayesha Malik</b><span>Orthodontist · FCPS</span></div></div><div class="kqx-row"><span class="kqx-ini" style="background:#f3d6c3;color:#9a4423" aria-hidden="true">AN</span><div><b>Dr Ahmed Nawaz</b><span>Endodontist · MSc</span></div></div><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Dr Sara Iqbal</b><span>Periodontist · MDS</span></div></div><h3>Hygienists<span>2</span></h3><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Usman Shah</b><span>Dental hygienist · 9 years</span></div></div><div class="kqx-row"><span class="kqx-ini" style="background:#f3d6c3;color:#9a4423" aria-hidden="true">MB</span><div><b>Mariam Butt</b><span>Dental hygienist · 4 years</span></div></div><h3>Front desk<span>3</span></h3><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Amna Yousaf</b><span>Answers 042 3571 8800</span></div></div><div class="kqx-row"><span class="kqx-ini" style="background:#f3d6c3;color:#9a4423" aria-hidden="true">FA</span><div><b>Faisal Ali</b><span>Insurance and billing</span></div></div>
   <span class="kqx-btn">Book an appointment</span></div></div>
       <div class="hl-meta">
@@ -1252,7 +1259,7 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="founder-letter" data-carrier="letter" data-inter="static" data-photo="optional" data-niches="designer-portfolio photographer-portfolio beauty-skincare fashion-ecommerce kids-toys jewelry furniture-home coffee-cafe ai-product nonprofit wedding health-clinic">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt10"><img class="kt-ph" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=680&q=72&h=850&crop=faces" alt="Hina Javed in her studio" loading="lazy" decoding="async"><p class="kt-pc">Hina at the first press, Garden Town, 2017</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt10"><img class="kt-ph" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=680&q=72&h=850&crop=faces" alt="Hina Javed in her studio" loading="lazy" decoding="async"><p class="kt-pc">Hina at the first press, Garden Town, 2017</p>
   <div class="kt-l"><p class="ktx-cap">A note from Hina</p>
     <p>Dear reader,</p>
     <p>I started Kaghaz in my mother's garage in 2017 with one screen printer, a borrowed table and a list of forty Lahore cafés that I thought deserved better menus. Eleven of them said yes that first year.</p>
@@ -1260,7 +1267,7 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
     <p class="kt-sig">Hina Javed</p><p class="kt-by">Hina Javed, founder · Lahore, March 2025</p>
     <p class="kt-ps">P.S. I read every email myself: <a>hina@kaghaz.pk</a></p></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq10"><p class="kqx-cap">A note from Hina</p><img class="" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=72&h=875&crop=faces" alt="Hina Javed" loading="lazy" decoding="async">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq10"><p class="kqx-cap">A note from Hina</p><img class="" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=72&h=875&crop=faces" alt="Hina Javed" loading="lazy" decoding="async">
   <div class="kq-l"><p>Dear reader,</p><p>I started Kaghaz in my mother's garage in 2017 with one screen printer and a list of forty Lahore cafés that I thought deserved better menus. Eleven said yes that first year.</p><p>We are six people now, and we still print every order in Lahore. If a card arrives smudged, I want to hear it from you.</p></div>
   <p class="kq-sig">Hina Javed</p><p class="kq-by">Founder · Lahore, March 2025</p><p class="kq-ps">P.S. I read every email: <a>hina@kaghaz.pk</a></p></div></div>
       <div class="hl-meta">
@@ -1306,12 +1313,12 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="small-team-photo" data-carrier="photo" data-inter="static" data-photo="needs" data-niches="coffee-cafe restaurant wedding architecture-studio hotel-travel automotive kids-toys fitness-gym fashion-ecommerce beauty-skincare">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt11"><p class="kt-t">The four of us at the roastery, <em>Gulberg III.</em></p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt11"><p class="kt-t">The four of us at the roastery, <em>Gulberg III.</em></p>
   <div class="kt-ph"><img class="" src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1400&q=72&h=560" alt="The GoofyJin team around the cupping table: Zain, Mahnoor, Faisal and Iqra, left to right" loading="lazy" decoding="async"><span class="kt-pin" style="left:21%;top:9%">1</span><span class="kt-pin" style="left:40%;top:6%">2</span><span class="kt-pin" style="left:71%;top:5%">3</span><span class="kt-pin" style="left:90%;top:14%">4</span></div>
   <div class="kt-n"><p><i>01</i><b>Zain</b><span>roasts every batch, 6 am</span></p><p><i>02</i><b>Mahnoor</b><span>front of house and the menu</span></p><p><i>03</i><b>Faisal</b><span>pastry, from his nani's recipes</span></p><p><i>04</i><b>Iqra</b><span>barista, Latte art champion 2024</span></p></div>
   <p class="kt-note">And Hassan, who does the deliveries and took this photo.</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq11"><p class="kq-t">The four of us at the roastery, <em>Gulberg III.</em></p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq11"><p class="kq-t">The four of us at the roastery, <em>Gulberg III.</em></p>
   <div class="kq-ph"><img class="" src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=72&h=600" alt="The GoofyJin team around the cupping table: Zain, Mahnoor, Faisal and Iqra, left to right" loading="lazy" decoding="async"><span class="kq-pin" style="left:16%;top:8%">1</span><span class="kq-pin" style="left:38%;top:6%">2</span><span class="kq-pin" style="left:68%;top:5%">3</span><span class="kq-pin" style="left:88%;top:16%">4</span></div>
   <ol><li><i>01</i><p><b>Zain</b>, <span>roasts every batch, 6 am</span></p></li><li><i>02</i><p><b>Mahnoor</b>, <span>front of house</span></p></li><li><i>03</i><p><b>Faisal</b>, <span>pastry, his nani's recipes</span></p></li><li><i>04</i><p><b>Iqra</b>, <span>barista</span></p></li></ol>
   <p class="kq-note">And Hassan, who does the deliveries and took this photo.</p></div></div>
@@ -1357,14 +1364,14 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="duo-portrait-note" data-carrier="photo" data-inter="static" data-photo="needs" data-niches="wedding photographer-portfolio architecture-studio designer-portfolio">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt12"><img class="kt-a" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Ali Raza" loading="lazy" decoding="async"><img class="kt-b" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=560&q=72&h=700&crop=faces" alt="Sana Raza" loading="lazy" decoding="async">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt12"><img class="kt-a" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Ali Raza" loading="lazy" decoding="async"><img class="kt-b" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=560&q=72&h=700&crop=faces" alt="Sana Raza" loading="lazy" decoding="async">
   <p class="kt-w"><img class="" src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=300&q=72&h=200" alt="A couple walking under a palm tree, photographed by Ali and Sana" loading="lazy" decoding="async">Their work · Bhurban, 2024</p>
   <div class="kt-t"><h2>We're Ali <em>&amp; Sana.</em></h2>
     <p class="kt-p">We've photographed 140 weddings across Punjab since 2016, always the two of us, never a second team. We met on a shoot in Murree and have argued about light ever since.</p>
     <div class="kt-who"><p><b>Ali</b> shoots: the baraat, the portraits, the dance floor.</p><p><b>Sana</b> plans your day with you, then edits every frame herself.</p></div>
     <span class="ktx-btn">Check our 2025 dates</span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq12"><h2>We're Ali <em>&amp; Sana.</em></h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq12"><h2>We're Ali <em>&amp; Sana.</em></h2>
   <div class="kq-ph"><img class="" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=360&q=72&h=450&crop=faces" alt="Ali Raza" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=360&q=72&h=450&crop=faces" alt="Sana Raza" loading="lazy" decoding="async"></div>
   <p class="kq-p">We've photographed 140 weddings across Punjab since 2016, always the two of us, never a second team.</p>
   <div class="kq-who"><p><b>Ali</b> shoots the baraat, portraits and dance floor.</p><p><b>Sana</b> plans your day, then edits every frame.</p></div>
@@ -1419,13 +1426,13 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="kitchen-story" data-carrier="story" data-inter="static" data-photo="needs" data-niches="restaurant coffee-cafe hotel-travel furniture-home">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt13"><img class="kt-ph" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1100&q=72&h=1500" alt="Chef Usman Tariq at the flame in the Waris kitchen" loading="lazy" decoding="async">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt13"><img class="kt-ph" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1100&q=72&h=1500" alt="Chef Usman Tariq at the flame in the Waris kitchen" loading="lazy" decoding="async">
   <div class="kt-t"><p class="ktx-cap">The kitchen · Waris Nihari, Gowalmandi</p><h2>Chef Usman Tariq,<br>at the pot since 2014.</h2>
     <p class="kt-p">Usman trained on the line at a Lahore hotel, then spent three years at his uncle's dhaba in Peshawar learning what a slow fire does to bone marrow. He came back with one recipe and has changed nothing since.</p>
     <blockquote>"Nihari is a night's work. We light the fire at 11 pm and open the pot at 7."</blockquote></div>
   <div class="kt-s"><figure><img class="" src="https://images.unsplash.com/photo-1622021142947-da7dedc7c39a?auto=format&fit=crop&w=400&q=72&h=300" alt="Bilal at the prep line, 6 am" loading="lazy" decoding="async"><figcaption>Bilal at the prep line, 6 am</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=400&q=72&h=300" alt="Hamid plating the nalli" loading="lazy" decoding="async"><figcaption>Hamid plating the nalli</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=400&q=72&h=300" alt="Staff meal before service" loading="lazy" decoding="async"><figcaption>Staff meal before service</figcaption></figure></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq13"><div class="kq-in"><p class="kqx-cap">The kitchen · Waris Nihari</p><h2>Chef Usman Tariq, at the pot since 2014.</h2></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq13"><div class="kq-in"><p class="kqx-cap">The kitchen · Waris Nihari</p><h2>Chef Usman Tariq, at the pot since 2014.</h2></div>
   <img class="kq-ph" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=800&q=72&h=1000" alt="Chef Usman Tariq at the flame" loading="lazy" decoding="async">
   <div class="kq-in"><p class="kq-p">Usman trained on a Lahore hotel line, then spent three years at his uncle's dhaba in Peshawar. He came back with one recipe and has changed nothing since.</p>
   <blockquote>"Nihari is a night's work. We light the fire at 11 pm."</blockquote></div>
@@ -1472,7 +1479,7 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="work-collage" data-carrier="photo" data-inter="static" data-photo="needs" data-niches="creative-agency saas ai-product nonprofit furniture-home jewelry fashion-ecommerce developer-tool">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt14"><div class="kt-g">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt14"><div class="kt-g">
   <figure style="grid-column:1/7;grid-row:1/3"><img class="" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1000&q=72" alt="Sana mapping a client workshop on the whiteboard" loading="lazy" decoding="async"><figcaption>Sana mapping the Haveli workshop, Oct 2024</figcaption></figure>
   <figure style="grid-column:7/10;grid-row:1"><img class="" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=72" alt="Hiba sorting research notes on a wall" loading="lazy" decoding="async"><figcaption>Hiba sorting interview notes</figcaption></figure>
   <figure style="grid-column:10/13;grid-row:1"><img class="" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=72" alt="Omer drafting packaging dielines" loading="lazy" decoding="async"><figcaption>Omer on the dielines</figcaption></figure>
@@ -1482,7 +1489,7 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
   <figure style="grid-column:4/8;grid-row:3"><img class="" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=72" alt="The team at a long dinner table" loading="lazy" decoding="async"><figcaption>Launch dinner for Rozgar</figcaption></figure>
   <figure style="grid-column:8/13;grid-row:3"><img class="" src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=72" alt="A client call around the studio table" loading="lazy" decoding="async"><figcaption>First call with a new client</figcaption></figure>
 </div></div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq14"><h2>How a Tuesday looks at Kaarkhana.</h2><p class="kq-p">Nine people, one floor in Gulberg. Every photo is from this year.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq14"><h2>How a Tuesday looks at Kaarkhana.</h2><p class="kq-p">Nine people, one floor in Gulberg. Every photo is from this year.</p>
   <div class="kq-g"><figure class="kq-wide"><img class="" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=760&q=72&h=570" alt="Sana mapping a client workshop" loading="lazy" decoding="async"><figcaption>Sana mapping the Haveli workshop, Oct 2024</figcaption></figure>
   <figure><img class="" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=380&q=72&h=380" alt="Hiba sorting interview notes" loading="lazy" decoding="async"><figcaption>Hiba sorting interview notes</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=380&q=72&h=380" alt="Omer on the dielines" loading="lazy" decoding="async"><figcaption>Omer on the dielines</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=380&q=72&h=380" alt="Zoya, heads down" loading="lazy" decoding="async"><figcaption>Zoya, heads down</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=380&q=72&h=380" alt="Launch dinner for Rozgar" loading="lazy" decoding="async"><figcaption>Launch dinner for Rozgar</figcaption></figure></div></div></div>
       <div class="hl-meta">
@@ -1527,10 +1534,10 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="trainer-cards" data-carrier="cards" data-inter="swipe" data-photo="needs" data-niches="fitness-gym edtech beauty-skincare">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt15"><div class="kt-hd"><div><h2>Meet your <span>coaches</span></h2><p>Six coaches, all certified. Book the class, or book the person.</p></div><div class="kt-ar"><span>←</span><span>→</span>&nbsp;1 / 6</div></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt15"><div class="kt-hd"><div><h2>Meet your <span>coaches</span></h2><p>Six coaches, all certified. Book the class, or book the person.</p></div><div class="kt-ar"><span>←</span><span>→</span>&nbsp;1 / 6</div></div>
   <div class="kt-row"><article class="kt-c"><img class="" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=72&h=520" alt="Ali Khan coaching" loading="lazy" decoding="async"><div class="kt-b"><h3>Ali Khan</h3><div class="kt-chips"><span class="ktx-chip">Strength</span><span class="ktx-chip">Powerlifting</span></div><p class="kt-cert">REPs Level 3 · 8 years</p><p class="kt-cls">Strength · Mon 7 am<br>Lifting 101 · Thu 6 pm</p><span class="ktx-btn">Train with Ali</span></div></article><article class="kt-c"><img class="" src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=600&q=72&h=520" alt="Hira Shah coaching" loading="lazy" decoding="async"><div class="kt-b"><h3>Hira Shah</h3><div class="kt-chips"><span class="ktx-chip">Conditioning</span><span class="ktx-chip">Core</span></div><p class="kt-cert">NASM CPT · 5 years</p><p class="kt-cls">HIIT · Tue 6 pm<br>Core · Sat 9 am</p><span class="ktx-btn">Train with Hira</span></div></article><article class="kt-c"><img class="" src="https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=600&q=72&h=520" alt="Saad Javed coaching" loading="lazy" decoding="async"><div class="kt-b"><h3>Saad Javed</h3><div class="kt-chips"><span class="ktx-chip">Boxing</span><span class="ktx-chip">Pads</span></div><p class="kt-cert">PBF coach · 6 years</p><p class="kt-cls">Boxing · Wed 8 pm<br>Pads 1:1 · by booking</p><span class="ktx-btn">Train with Saad</span></div></article><article class="kt-c"><img class="" src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=600&q=72&h=520" alt="Mina Rauf coaching" loading="lazy" decoding="async"><div class="kt-b"><h3>Mina Rauf</h3><div class="kt-chips"><span class="ktx-chip">Yoga</span><span class="ktx-chip">Mobility</span></div><p class="kt-cert">RYT 200 · 4 years</p><p class="kt-cls">Mobility · Mon 8 am<br>Vinyasa · Fri 7 pm</p><span class="ktx-btn">Train with Mina</span></div></article><article class="kt-c"><img class="" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=72&h=520" alt="Omar Ch. coaching" loading="lazy" decoding="async"><div class="kt-b"><h3>Omar Ch.</h3><div class="kt-chips"><span class="ktx-chip">Strength</span></div><p class="kt-cert">REPs Level 2</p><p class="kt-cls">Open gym · daily</p><span class="ktx-btn">Train with Omar</span></div></article></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq15"><div class="kq-hd"><h2>Meet your <span>coaches</span></h2><p>Six coaches, all certified.</p></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq15"><div class="kq-hd"><h2>Meet your <span>coaches</span></h2><p>Six coaches, all certified.</p></div>
   <div class="kqx-sw" data-swipe><article><img class="" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=72&h=510" alt="Ali Khan coaching" loading="lazy" decoding="async"><div class="kq-b"><h3>Ali Khan</h3><div class="kq-ch"><span class="kqx-chip">Strength</span><span class="kqx-chip">Powerlifting</span></div><p class="kq-cert">REPs Level 3 · 8 years</p><p class="kq-cls">Strength · Mon 7 am<br>Lifting 101 · Thu 6 pm</p><span class="kqx-btn">Train with Ali</span></div></article><article><img class="" src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=600&q=72&h=510" alt="Hira Shah coaching" loading="lazy" decoding="async"><div class="kq-b"><h3>Hira Shah</h3><div class="kq-ch"><span class="kqx-chip">Conditioning</span><span class="kqx-chip">Core</span></div><p class="kq-cert">NASM CPT · 5 years</p><p class="kq-cls">HIIT · Tue 6 pm<br>Core · Sat 9 am</p><span class="kqx-btn">Train with Hira</span></div></article><article><img class="" src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=600&q=72&h=510" alt="Mina Rauf coaching" loading="lazy" decoding="async"><div class="kq-b"><h3>Mina Rauf</h3><div class="kq-ch"><span class="kqx-chip">Yoga</span><span class="kqx-chip">Mobility</span></div><p class="kq-cert">RYT 200 · 4 years</p><p class="kq-cls">Mobility · Mon 8 am<br>Vinyasa · Fri 7 pm</p><span class="kqx-btn">Train with Mina</span></div></article></div>
   <div class="kqx-cnt"><span>1 / 6</span><span class="kqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div></div></div>
       <div class="hl-meta">
@@ -1586,7 +1593,7 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="company-timeline" data-carrier="story" data-inter="swipe" data-photo="optional" data-niches="jewelry restaurant furniture-home law-consulting automotive hotel-travel nonprofit real-estate coffee-cafe">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt16"><p class="ktx-cap">Rauf Jewellers · Anarkali</p><h2>Since 1962, <em>three generations.</em></h2><div class="kt-ar"><span>←</span><span>→</span></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt16"><p class="ktx-cap">Rauf Jewellers · Anarkali</p><h2>Since 1962, <em>three generations.</em></h2><div class="kt-ar"><span>←</span><span>→</span></div>
   <div class="kt-rail"></div>
   <div class="kt-ys">
     <div class="kt-y"><i></i><b>1962</b><img class="kt-old" src="https://images.unsplash.com/photo-1618077360395-f3068be8e001?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Haji Abdul Rauf, about 1965" loading="lazy" decoding="async"><p><strong>Haji Abdul Rauf</strong> opens a two-metre counter in Anarkali with one balance and a box of silver.</p></div>
@@ -1595,7 +1602,7 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
     <div class="kt-y on"><i></i><b>2024</b><img class="" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Hamza Rauf today" loading="lazy" decoding="async"><p><strong>Hamza Rauf</strong> takes orders online; the same karigars, now six of them, make every piece.</p></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq16"><p class="kqx-cap">Rauf Jewellers · Anarkali</p><h2>Since 1962, <em>three generations.</em></h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq16"><p class="kqx-cap">Rauf Jewellers · Anarkali</p><h2>Since 1962, <em>three generations.</em></h2>
   <ol><li><b>1962</b><p><strong>Haji Abdul Rauf</strong> opens a two-metre counter in Anarkali with one balance and a box of silver.</p><img class="kq-old" src="https://images.unsplash.com/photo-1618077360395-f3068be8e001?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Haji Abdul Rauf, about 1965" loading="lazy" decoding="async"></li>
   <li><b>1988</b><p><strong>Tariq Rauf</strong> adds gold and the first kundan work, made upstairs by two karigars.</p></li>
   <li><b>2009</b><p>The <strong>Gulberg branch</strong> opens. The Anarkali counter stays where it was.</p></li>
@@ -1641,11 +1648,11 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="values-and-team" data-carrier="type" data-inter="static" data-photo="optional" data-niches="creative-agency architecture-studio saas nonprofit designer-portfolio">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt17"><h2>We'd rather do eight projects a year, properly.</h2>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt17"><h2>We'd rather do eight projects a year, properly.</h2>
   <ol class="kt-l"><li class="kt-r"><span>01</span><b>A partner on every project</b><p>From the brief to the launch. Nobody hands you over to a junior after the pitch.</p></li><li class="kt-r"><span>02</span><b>We publish our prices</b><p>On this site, in rupees, for every kind of project we take.</p></li><li class="kt-r"><span>03</span><b>We say no</b><p>To work we can't do well; last year that was 31 enquiries.</p></li><li class="kt-r"><span>04</span><b>We teach what we know</b><p>Every Thursday, free, for anyone studying design in Lahore.</p></li></ol>
   <div class="kt-team"><div class="kt-fs"><img class="" src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=140&q=72&h=175&crop=faces" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=140&q=72&h=175&crop=faces" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=140&q=72&h=175&crop=faces" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=140&q=72&h=175&crop=faces" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=140&q=72&h=175&crop=faces" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=140&q=72&h=175&crop=faces" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=140&q=72&h=175&crop=faces" alt="" loading="lazy" decoding="async"></div><p><b>Sana, Ali, Omer, Hiba, Zoya, Fawad and Amna.</b><br>Seven people in Lahore, two in Karachi.</p><a>Meet everyone →</a></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq17"><h2>We'd rather do eight projects a year, properly.</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq17"><h2>We'd rather do eight projects a year, properly.</h2>
   <ol><li><span>01</span><b>A partner on every project</b><p>From the brief to the launch; no hand-off after the pitch.</p></li><li><span>02</span><b>We publish our prices</b><p>On this site, in rupees.</p></li><li><span>03</span><b>We say no</b><p>To work we can't do well; last year, 31 times.</p></li></ol>
   <div class="kqx-sw" data-swipe><span><img class="" src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Sana</span><span><img class="" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Ali</span><span><img class="" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Omer</span><span><img class="" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Hiba</span><span><img class="" src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Zoya</span><span><img class="" src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Fawad</span><span><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Amna</span></div>
   <span class="kqx-btn">Meet everyone</span></div></div>
@@ -1700,10 +1707,10 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="credits-roster" data-carrier="type" data-inter="static" data-photo="none" data-niches="creative-agency music-artist wedding designer-portfolio photographer-portfolio architecture-studio law-consulting">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt18"><p class="kt-hd">KAARKHANA · THE STUDIO · 2025</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt18"><p class="kt-hd">KAARKHANA · THE STUDIO · 2025</p>
   <dl class="kt-l"><dt>Direction</dt><dd>Amna Riaz</dd><dt>Identity</dt><dd>Ali Raza<br>Hiba Noor</dd><dt>Writing</dt><dd>Sana Mirza</dd><dt>Motion</dt><dd>Omer Khalid</dd><dt>Type</dt><dd>Fawad Ali</dd><dt>Production</dt><dd>Daniyal Sheikh</dd><dt>Studio</dt><dd>Zoya Ahmed</dd><dt>With</dt><dd>Raza Haider <span>(photography, freelance)</span></dd></dl>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq18"><p class="kq-hd">KAARKHANA · THE STUDIO · 2025</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq18"><p class="kq-hd">KAARKHANA · THE STUDIO · 2025</p>
   <dl><dt>Direction</dt><dd>Amna Riaz</dd><dt>Identity</dt><dd>Ali Raza<br>Hiba Noor</dd><dt>Writing</dt><dd>Sana Mirza</dd><dt>Motion</dt><dd>Omer Khalid</dd><dt>Type</dt><dd>Fawad Ali</dd><dt>Production</dt><dd>Daniyal Sheikh</dd><dt>With</dt><dd>Raza Haider<span>photography, freelance</span></dd></dl></div></div>
       <div class="hl-meta">
         <div class="hl-row mono"><span>R18</span><button class="hl-copy" type="button" data-copy='team: "credits-roster"' aria-label="Copy Team id credits-roster">credits-roster<span aria-hidden="true">⧉</span></button></div>
@@ -1747,10 +1754,10 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="initials-monograms" data-carrier="cards" data-inter="open" data-photo="none" data-niches="saas developer-tool ai-product fintech nonprofit edtech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt19"><div class="kt-hd"><div><p class="ktx-cap">The team · Ledgerly</p><h2>Nine people, Lahore and remote.</h2></div><p>No photoshoot yet, so no faces: just who does what. Real portraits replace these all at once.</p></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt19"><div class="kt-hd"><div><p class="ktx-cap">The team · Ledgerly</p><h2>Nine people, Lahore and remote.</h2></div><p>No photoshoot yet, so no faces: just who does what. Real portraits replace these all at once.</p></div>
   <div class="kt-g"><div class="kt-p"><span class="kt-t ktx-ini" style="background:#dfe9f7;color:#244a86" aria-hidden="true">HQ</span><b>Hamza Qureshi</b><span>Head of support</span><p>Answers every reconciliation ticket first.</p></div><div class="kt-p"><span class="kt-t ktx-ini" style="background:#f6e3d3;color:#9a4a1c" aria-hidden="true">MA</span><b>Mehwish Anjum</b><span>Product lead</span><p>Talks to ten customers a week.</p></div><div class="kt-p"><span class="kt-t ktx-ini" style="background:#e1efe2;color:#2c6a37" aria-hidden="true">BR</span><b>Bilal Raza</b><span>Backend</span><p>Owns the bank feeds.</p></div><div class="kt-p"><span class="kt-t ktx-ini" style="background:#efe3f1;color:#743a7c" aria-hidden="true">ZK</span><b>Zara Khan</b><span>Design</span><p>Draws every screen twice.</p></div><div class="kt-p"><span class="kt-t ktx-ini" style="background:#f6e3d3;color:#9a4a1c" aria-hidden="true">SM</span><b>Saad Malik</b><span>Payments</span><p>Keeps Raast payouts on time.</p></div><div class="kt-p"><span class="kt-t ktx-ini" style="background:#e1efe2;color:#2c6a37" aria-hidden="true">SI</span><b>Sana Iqbal</b><span>Onboarding</span><p>Sets up your first month.</p></div><div class="kt-p"><span class="kt-t ktx-ini" style="background:#efe3f1;color:#743a7c" aria-hidden="true">AH</span><b>Ali Haider</b><span>Frontend</span><p>Makes it fast on old phones.</p></div><div class="kt-p"><span class="kt-t ktx-ini" style="background:#dfe9f7;color:#244a86" aria-hidden="true">ZA</span><b>Zoya Ahmed</b><span>Finance ops</span><p>Closes our own books first.</p></div></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq19"><p class="kqx-cap">The team · Ledgerly</p><h2>Nine people, Lahore and remote.</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq19"><p class="kqx-cap">The team · Ledgerly</p><h2>Nine people, Lahore and remote.</h2>
   <div class="kq-g"><div class="kq-p" role="button"><span class="kqx-ini kq-t" style="background:#dfe9f7;color:#244a86" aria-hidden="true">HQ</span><b>Hamza Qureshi</b><span>Support</span></div><div class="kq-p" role="button"><span class="kqx-ini kq-t" style="background:#f6e3d3;color:#9a4a1c" aria-hidden="true">MA</span><b>Mehwish Anjum</b><span>Product</span></div><div class="kq-p" role="button"><span class="kqx-ini kq-t" style="background:#e1efe2;color:#2c6a37" aria-hidden="true">BR</span><b>Bilal Raza</b><span>Backend</span></div><div class="kq-p" role="button"><span class="kqx-ini kq-t" style="background:#efe3f1;color:#743a7c" aria-hidden="true">ZK</span><b>Zara Khan</b><span>Design</span></div></div>
   <div class="kqx-sheet" role="dialog" aria-label="Hamza Qureshi"><span class="kqx-x">✕</span><div class="kq-sh"><span class="kqx-ini" style="background:#dfe9f7;color:#244a86" aria-hidden="true">HQ</span><div><h3>Hamza Qureshi</h3><p>Head of support · Lahore</p></div></div><p class="kq-bio">Answers every reconciliation ticket before it reaches an engineer.</p></div></div></div>
       <div class="hl-meta">
@@ -1794,7 +1801,7 @@ Support   Product    Backend  Design</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="drawn-portraits" data-carrier="portraits" data-inter="static" data-photo="none" data-niches="kids-toys edtech event-conference designer-portfolio saas">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt20"><div class="kt-hd"><p class="ktx-cap">Khel Khilona · Lahore</p><h2>Who's behind the toys</h2></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt20"><div class="kt-hd"><p class="ktx-cap">Khel Khilona · Lahore</p><h2>Who's behind the toys</h2></div>
   <div class="kt-g"><div><span class="kt-d" style="background:#ff9f7a"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M28 118c2-20 14-30 32-30s30 10 32 30"/><path d="M50 86l-2 10M70 86l2 10"/>
 <ellipse cx="60" cy="56" rx="22" ry="27"/>
@@ -1826,7 +1833,7 @@ Support   Product    Backend  Design</pre></dd></div>
 </svg></span><b>Junaid Shah</b><span class="kt-r">Deliveries</span><p class="kt-f">Knows every lane in Lahore</p></div></div>
   <p class="kt-by">All four drawn by Maham Zaidi, who draws our boxes too. No photos needed, no stock faces.</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq20"><p class="kqx-cap">Khel Khilona · Lahore</p><h2>Who's behind the toys</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq20"><p class="kqx-cap">Khel Khilona · Lahore</p><h2>Who's behind the toys</h2>
   <div class="kqx-sw" data-swipe><div><span class="kq-d" style="background:#ff9f7a"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M28 118c2-20 14-30 32-30s30 10 32 30"/><path d="M50 86l-2 10M70 86l2 10"/>
 <ellipse cx="60" cy="56" rx="22" ry="27"/>
@@ -1906,7 +1913,7 @@ Support   Product    Backend  Design</pre></dd></div>
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="backers-row" data-carrier="logos" data-inter="static" data-photo="none" data-niches="saas fintech ai-product developer-tool nonprofit">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt21"><div class="kt-hd"><b>Backed by</b><span>SEED ROUND · AUGUST 2024</span></div>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt21"><div class="kt-hd"><b>Backed by</b><span>SEED ROUND · AUGUST 2024</span></div>
   <div class="kt-lg"><span>Indus Ventures</span><span>Ravi Capital</span><span>Margalla Fund</span><span>karachi.angels</span></div>
   <div class="kt-cols">
     <div><h3>Angel investors</h3><div class="kt-p"><div><b>Aisha Chaudhry</b><span>founded a hiring marketplace used by 2 million job seekers</span></div></div><div class="kt-p"><div><b>Omar Siddiqui</b><span>former CTO of a ride-hailing app in Pakistan</span></div></div><div class="kt-p"><div><b>Farah Naqvi</b><span>ran merchant payments at a large Pakistani bank</span></div></div></div>
@@ -1914,7 +1921,7 @@ Support   Product    Backend  Design</pre></dd></div>
   </div>
   <p class="kt-note">Every name here agreed to be listed. Fund names are placeholders for the lab.</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq21"><div class="kq-hd"><b>Backed by</b><span>SEED · AUG 2024</span></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq21"><div class="kq-hd"><b>Backed by</b><span>SEED · AUG 2024</span></div>
   <div class="kq-lg"><span>Indus Ventures</span><span style="font:400 18px/1 'Instrument Serif'">Ravi Capital</span><span style="font:800 14px/1 Archivo;font-stretch:75%;letter-spacing:.06em">MARGALLA FUND</span><span style="font:500 13px/1 'JetBrains Mono'">karachi.angels</span></div>
   <h3>Angel investors</h3><p class="kq-p"><b>Aisha Chaudhry</b>founded a hiring marketplace</p><p class="kq-p"><b>Omar Siddiqui</b>former CTO of a ride-hailing app</p>
   <h3>Advisors</h3><p class="kq-p"><b>Dr Faisal Khan</b>14 years on payment systems at the State Bank</p><p class="kq-p"><b>Nida Rauf</b>fintech compliance lawyer</p></div></div>
@@ -1957,14 +1964,14 @@ Omar Siddiqui, CTO of a ride-hailing app   Nida Rauf, fintech compliance lawyer<
       </div>
     </article>
     <article class="hl-card" id="board-directory" data-carrier="list" data-inter="open" data-photo="optional" data-niches="nonprofit fintech law-consulting health-clinic edtech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt22"><p class="ktx-cap">Roshni Schools Trust · governance</p><h2>Our people</h2><p class="kt-sub">A board of seven trustees, elected for three-year terms · 42 staff in 4 districts of Sindh.</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt22"><p class="ktx-cap">Roshni Schools Trust · governance</p><h2>Our people</h2><p class="kt-sub">A board of seven trustees, elected for three-year terms · 42 staff in 4 districts of Sindh.</p>
   <div class="kt-l">
     <div class="kt-g"><p class="kt-gh">Board of trustees<span>−</span></p><div class="kt-rows"><div class="kt-r"><img class="" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="Justice (r) Shahida Parveen" loading="lazy" decoding="async"><div><b>Justice (r) Shahida Parveen</b><span>Chair</span></div><em>since 2019</em></div><div class="kt-r"><span class="ktx-ini" aria-hidden="true">KL</span><div><b>Kamran Lodhi</b><span>Treasurer · ACCA</span></div><em>since 2021</em></div><div class="kt-r"><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="Dr Mehreen Baig" loading="lazy" decoding="async"><div><b>Dr Mehreen Baig</b><span>Trustee · education researcher</span></div><em>since 2020</em></div><div class="kt-r"><span class="ktx-ini" aria-hidden="true">AM</span><div><b>Asad Memon</b><span>Trustee · founder, Memon Textiles</span></div><em>since 2022</em></div><div class="kt-r"><img class="" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="Haris Jamil" loading="lazy" decoding="async"><div><b>Haris Jamil</b><span>Trustee · civil engineer</span></div><em>since 2023</em></div><div class="kt-r"><span class="ktx-ini" aria-hidden="true">SK</span><div><b>Sobia Khatri</b><span>Trustee · teacher, 22 years</span></div><em>since 2019</em></div></div></div>
     <div class="kt-g"><p class="kt-gh">Leadership<small>4 PEOPLE</small><span>+</span></p></div>
     <div class="kt-g"><p class="kt-gh">Field staff<small>34 TEACHERS AND COORDINATORS</small><span>+</span></p></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq22"><p class="kqx-cap">Roshni Schools Trust</p><h2>Our people</h2><p class="kq-sub">Seven trustees on three-year terms · 42 staff in 4 districts of Sindh.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq22"><p class="kqx-cap">Roshni Schools Trust</p><h2>Our people</h2><p class="kq-sub">Seven trustees on three-year terms · 42 staff in 4 districts of Sindh.</p>
   <p class="kq-gh" role="button" aria-expanded="true">Board of trustees<span>−</span></p>
   <div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Justice (r) Shahida Parveen</b><span>Chair · since 2019</span></div></div><div class="kqx-row"><span class="kqx-ini" style="background:#dde8df;color:#3d7a55" aria-hidden="true">KL</span><div><b>Kamran Lodhi</b><span>Treasurer, ACCA · since 2021</span></div></div><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Dr Mehreen Baig</b><span>Trustee · since 2020</span></div></div><div class="kqx-row"><span class="kqx-ini" style="background:#dde8df;color:#3d7a55" aria-hidden="true">AM</span><div><b>Asad Memon</b><span>Trustee · since 2022</span></div></div>
   <p class="kq-gh" role="button" aria-expanded="false"><span style="width:auto;text-align:left;font:400 21px/1.1 Fraunces">Leadership<small>4 PEOPLE</small></span><span>+</span></p>
@@ -2010,12 +2017,12 @@ FIELD STAFF (34)   +</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="careers-teaser" data-carrier="list" data-inter="static" data-photo="optional" data-niches="saas developer-tool ai-product creative-agency fintech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage kt23"><div class="kt-a"><p class="ktx-cap">We're hiring · 3 open roles</p><h2>Small team,<br>real ownership.</h2><p class="kt-p">Twelve of us ship Ledgerly. You'd own a whole part of it from your first month, and talk to the shopkeepers who use it.</p>
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage kt23"><div class="kt-a"><p class="ktx-cap">We're hiring · 3 open roles</p><h2>Small team,<br>real ownership.</h2><p class="kt-p">Twelve of us ship Ledgerly. You'd own a whole part of it from your first month, and talk to the shopkeepers who use it.</p>
     <div class="kt-s"><figure><img class="" src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&w=300&q=72&h=300" alt="Friday demo" loading="lazy" decoding="async"><figcaption>Friday demo</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=300&q=72&h=300" alt="Launch dinner" loading="lazy" decoding="async"><figcaption>Launch dinner</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=300&q=72&h=300" alt="Zara, Tuesday" loading="lazy" decoding="async"><figcaption>Zara, Tuesday</figcaption></figure></div></div>
   <div class="kt-l"><div class="kt-r"><div><b>Senior backend engineer</b><p>Payments · Lahore · Full-time</p></div><span aria-hidden="true">→</span></div><div class="kt-r"><div><b>Product designer</b><p>Core app · Remote (Pakistan) · Full-time</p></div><span aria-hidden="true">→</span></div><div class="kt-r"><div><b>Support lead, Urdu and English</b><p>Support · Karachi · Full-time</p></div><span aria-hidden="true">→</span></div></div>
   <span class="kt-all">See all roles and how we hire</span>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph kq23"><p class="kqx-cap">We're hiring · 3 open roles</p><h2>Small team, real ownership.</h2><p class="kq-p">You'd own a whole part of Ledgerly from your first month.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq23"><p class="kqx-cap">We're hiring · 3 open roles</p><h2>Small team, real ownership.</h2><p class="kq-p">You'd own a whole part of Ledgerly from your first month.</p>
   <div class="kq-s"><img class="" src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&w=240&q=72&h=240" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=240&q=72&h=240" alt="" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=240&q=72&h=240" alt="" loading="lazy" decoding="async"></div>
   <div class="kq-l"><div class="kq-r"><div><b>Senior backend engineer</b><span>Payments · Lahore · Full-time</span></div><i aria-hidden="true">→</i></div><div class="kq-r"><div><b>Product designer</b><span>Core app · Remote (PK) · Full-time</span></div><i aria-hidden="true">→</i></div><div class="kq-r"><div><b>Support lead, Urdu and English</b><span>Support · Karachi · Full-time</span></div><i aria-hidden="true">→</i></div></div>
   <span class="kqx-btn">See all roles</span></div></div>
@@ -2091,7 +2098,7 @@ node engine/cli.js   team clinician-cards</code></div>
       <div>
         <p class="foot-sub"><b>15 labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
       </div>
-      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-copy aria-label="Copy the install command">Copy</button></div></div>
+      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div></div>
       <div class="foot-links"><a class="u" href="../playground/index.html">Try a brief</a><a class="u" href="../index.html#work">All work</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
     </div>
     <nav class="foot-map" aria-label="All labs, in page order">
@@ -2136,12 +2143,19 @@ node engine/cli.js   team clinician-cards</code></div>
     const on = () => block.style.background = 'var(--accent)', off = () => block.style.background = '';
     a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); a.addEventListener('focus', on); a.addEventListener('blur', off);
   });
-  const copy = document.querySelector('[data-copy]'), cmd = document.querySelector('[data-cmd]');
+  const copy = document.querySelector('.foot [data-foot-copy]'), cmd = document.querySelector('.foot [data-cmd]');
   if (copy && cmd) copy.addEventListener('click', () => {
     const done = (t) => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(cmd.textContent).then(() => done('Copied'), () => done('Select it'));
     else done('Select it');
   });
+  const filt = document.querySelector('.hl-filter, .bk-bar');
+  if (filt) {
+    const stick = () => document.documentElement.style.setProperty('--hl-stick', (getComputedStyle(filt).position === 'sticky' ? filt.offsetHeight + 16 : 16) + 'px');
+    stick(); addEventListener('resize', stick);
+    const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) addEventListener('load', () => t.scrollIntoView(), { once: true });
+  }
   const els = document.querySelectorAll('.rv, .rv-clip');
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -2149,6 +2163,23 @@ node engine/cli.js   team clinician-cards</code></div>
 })();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
+
+  document.querySelectorAll('[data-shot], [data-pshot]').forEach((b) => b.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]').forEach((e) => {
+    if (e.tabIndex < 0) return; e.dataset.tkTab = e.getAttribute('tabindex') ?? ''; e.setAttribute('tabindex', '-1');
+  }));
+  const tkRetab = (box) => {
+    box.querySelectorAll('[data-tk-tab]').forEach((e) => { const t = e.dataset.tkTab; t ? e.setAttribute('tabindex', t) : e.removeAttribute('tabindex'); e.removeAttribute('data-tk-tab'); });
+    // The copy gets ids of its own, so its gradients and aria references don't resolve to the card (which may be hidden).
+    const map = {}; box.querySelectorAll('[id]').forEach((e) => { map[e.id] = e.id + '--' + box.id; e.id = map[e.id]; });
+    if (!Object.keys(map).length) return;
+    const REF = ['aria-controls', 'aria-labelledby', 'aria-describedby', 'for'];
+    box.querySelectorAll('*').forEach((e) => [...e.attributes].forEach((a) => {
+      let v = a.value.replace(/url\(#([^)]+)\)/g, (m, i) => map[i] ? 'url(#' + map[i] + ')' : m);
+      if (REF.includes(a.name)) v = v.split(/\s+/).map((t) => map[t] || t).join(' ');
+      else if ((a.name === 'href' || a.name === 'xlink:href') && v[0] === '#' && map[v.slice(1)]) v = '#' + map[v.slice(1)];
+      if (v !== a.value) e.setAttribute(a.name, v);
+    }));
+  };
   const shots = document.querySelectorAll('[data-shot]');
   const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
   shots.forEach((b) => { fit(b); ro.observe(b); });
@@ -2204,7 +2235,7 @@ node engine/cli.js   team clinician-cards</code></div>
     const c = document.getElementById(b.dataset.open);
     opener = b;
     dshot.innerHTML = c.querySelector('[data-shot]').innerHTML;
-    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0;
+    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0; tkRetab(dshot); tkRetab(dphone);
     document.getElementById('hl-dname').textContent = c.querySelector('.hl-name').textContent;
     document.getElementById('hl-did').textContent = b.dataset.open;
     dlg.showModal(); size();

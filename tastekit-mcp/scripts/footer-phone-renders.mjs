@@ -40,7 +40,7 @@ export const PHONES = {
   <div class="brand"><span class="logo">Tidewell</span><p class="tag">The calm operating system for small teams.</p></div>
   <div class="g2">${grp("Product", ["Features", "Planner", "Pricing"])}${grp("Company", ["About", "Careers", "Contact"])}${grp("Help", ["Help centre", "Guides", "API"])}${grp("Legal", ["Privacy", "Terms"])}</div>
   <div class="bt"><span>© 2026 Tidewell Labs</span>${soc(["X", "in", "ig", "yt"])}</div>
-  ${horizonSVG("sv")}
+  ${horizonSVG("sv", "hzp")}
 </div>`,
   }),
   "scene-photo-sky": () => ({
