@@ -367,6 +367,12 @@ img { display: block; }
   @view-transition { navigation: none; }
   .ph.t-mono > img { transition: none; }
 }
+
+/* QA 2026-12: bigger tap areas on phones, same look (an invisible hit area around small links and buttons). */
+@media (max-width: 860px) {
+  .filters button { position: relative; }
+  .filters button::before { content: ""; position: absolute; inset: 0px -3px; }
+}
 </style>
 </head>
 <body>

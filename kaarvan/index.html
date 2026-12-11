@@ -406,6 +406,16 @@ footer.site nav a:hover { color: var(--page-fg); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   body { transition: none; }
 }
+
+/* QA 2026-12: bigger tap areas on phones, same look (an invisible hit area around small links and buttons). */
+@media (max-width: 860px) {
+  .wordmark { position: relative; }
+  .wordmark::before { content: ""; position: absolute; inset: -8px -2px; }
+  .card .name a { position: relative; }
+  .card .name a::before { content: ""; position: absolute; inset: -10px 0px; }
+  footer.site nav a { position: relative; }
+  footer.site nav a::before { content: ""; position: absolute; inset: 0px -7px; }
+}
 </style>
 </head>
 <body>

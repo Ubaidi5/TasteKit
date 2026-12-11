@@ -578,6 +578,12 @@ html.is-locked { overflow: hidden; }
   .vf-links ul { flex-direction: column; }
 }
 .after-story { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* QA 2026-12: bigger tap areas on phones, same look (an invisible hit area around small links and buttons). */
+@media (max-width: 860px) {
+  footer.vf li a { position: relative; }
+  footer.vf li a::before { content: ""; position: absolute; inset: 0px -2px; }
+}
 </style>
 </head>
 <body class="bg bg--page bg-paper-grain">

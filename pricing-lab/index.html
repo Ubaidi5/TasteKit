@@ -32,6 +32,8 @@ button { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; font-feature-settings: "tnum"; }
 .grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; transform: translateY(-160%); transition: transform .25s var(--ease); }
+.skip-link:focus { transform: none; }
 .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 2px; }
 .u:hover, .u:focus-visible, .u[aria-current="page"] { background-size: 100% 1px; }
 
@@ -123,7 +125,7 @@ button { font: inherit; color: inherit; }
 .foot-cmd code { flex: 1; min-width: 0; font: 400 12.5px/1.4 var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
 .foot-cmd button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--paper); color: var(--night); font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.foot-links a { padding-block: 10px; font-size: 15px; }
+.foot-links a { padding-block: 11px; font-size: 15px; }
 .foot-map { grid-column: 6 / -1; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
 .foot-map > .mono { grid-column: 1 / -1; color: var(--night-muted); display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--night-rule); }
 .foot-page { margin-top: 26px; align-self: start; position: sticky; top: 120px; display: grid; gap: 4px; padding: 10px 8px; border: 1px solid var(--night-rule); border-radius: 12px; }
@@ -147,6 +149,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .foot-intro { display: flex; align-items: stretch; }
   .foot-cmd code { white-space: normal; overflow-wrap: anywhere; }
+  .foot-cmd button { min-height: 44px; padding: 0 14px; }
   .foot-map { grid-template-columns: minmax(0, 1fr); }
   .foot-page { display: none; }
   .foot-groups { grid-template-columns: minmax(0, 1fr); }
@@ -224,7 +227,7 @@ button { font: inherit; color: inherit; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .hl-select { min-height: 36px; padding: 0 34px 0 14px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2315130f' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; }
 .hl-count { margin-left: auto; color: var(--muted); }
-@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } }
+@media (max-width: 860px) { .hl-filter { position: static; } .hl-count { margin-left: 0; } .chip, .hl-select { min-height: 44px; } .chip { min-width: 44px; } }
 
 .hl-fam { padding: clamp(64px, 8vw, 120px) var(--gutter) 0; }
 .hl-fam[hidden] { display: none; }
@@ -237,6 +240,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) { .hl-fam-head > * { grid-column: 1 / -1 !important; grid-row: auto !important; } }
 .hl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) clamp(24px, 3vw, 48px); }
 .hl-card { min-width: 0; }
+.hl-card, .ms-card, .bk-card { scroll-margin-top: var(--hl-stick, 16px); }
 .hl-card[hidden] { display: none; }
 .hl-card:only-child, .hl-grid .hl-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: end; }
 .hl-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: var(--paper-2); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -44px rgba(21, 19, 15, .5); }
@@ -249,6 +253,7 @@ button { font: inherit; color: inherit; }
 .hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
 .hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .hl-copy.is-done { color: var(--accent); }
+@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -276,7 +281,8 @@ button { font: inherit; color: inherit; }
 .hl-use-body div { border-top: 1px solid var(--night-rule); padding-top: 18px; }
 .hl-use-body p { margin: 0 0 14px; color: var(--night-muted); font-size: 15px; }
 .hl-use-body code { display: block; font: 400 12.5px/1.6 var(--mono); color: var(--paper); background: var(--night-2); padding: 14px 16px; border-radius: 6px; overflow-x: auto; white-space: pre; }
-@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .hl-use > * { grid-column: 1 / -1 !important; } .hl-use-body { grid-template-columns: minmax(0, 1fr); } }
+.hl-use-body > div { min-width: 0; }
 
 .hl-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: rgba(18, 17, 16, .94); color: var(--paper); }
 .hl-dialog::backdrop { background: transparent; }
@@ -284,7 +290,7 @@ button { font: inherit; color: inherit; }
 @keyframes hlIn { from { opacity: 0; } }
 .hl-dhead { display: flex; justify-content: space-between; align-items: center; padding: 16px var(--gutter); border-bottom: 1px solid var(--night-rule); }
 .hl-dhead b { font: 400 26px/1 var(--serif); font-weight: 400; } .hl-dhead .mono { color: var(--night-muted); margin-left: 14px; }
-.hl-close { all: unset; cursor: pointer; padding: 10px 0 10px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
+.hl-close { all: unset; cursor: pointer; padding: 12px 0 12px 20px; font-size: 14px; } .hl-close:focus-visible { outline: 1.5px solid var(--accent); }
 .hl-dbody { display: flex; gap: 40px; align-items: center; justify-content: center; padding: 20px; min-height: 0; }
 .hl-dshot { flex: none; }
 .hl-dpw { position: relative; flex: none; display: flex; gap: 14px; align-items: flex-start; }
@@ -292,7 +298,7 @@ button { font: inherit; color: inherit; }
 .hl-dphone::-webkit-scrollbar { display: none; }
 .hl-fold { position: relative; flex: none; width: 116px; padding: 7px 0 0 16px; border-top: 1px dashed var(--night-muted); color: var(--night-muted); font-size: 10px; line-height: 1.5; }
 .hl-dview { display: none; gap: 4px; }
-.hl-dview button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
+.hl-dview button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--night-rule); background: transparent; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
 .hl-dview button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 .hl-dialog[data-view="desk"] .hl-dpw, .hl-dialog[data-view="phone"] .hl-dshot { display: none; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
@@ -765,6 +771,7 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="bar" id="bar">
   <a class="mark" href="../index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
   <div class="here"><a class="here-step" href="../team-lab/index.html" aria-label="Previous: Team Lab" title="Team Lab">←</a><p class="here-now" aria-label="You are on Pricing Lab"><b>Pricing</b><i>LAB</i></p><a class="here-step" href="../testimonials-lab/index.html" aria-label="Next: Testimonials Lab" title="Testimonials Lab">→</a></div>
@@ -780,7 +787,7 @@ button { font: inherit; color: inherit; }
   </nav>
 </header>
 <div class="labs-scrim" data-labs-close aria-hidden="true"></div>
-<main>
+<main id="main">
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Pricing Lab</span><span>24 recipes · 7 families · 5 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-four ways</span><em>to show what it costs.</em></h1>
@@ -826,7 +833,7 @@ button { font: inherit; color: inherit; }
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="unit-headline" data-carrier="type" data-inter="switch" data-niches="saas fintech ai-product developer-tool edtech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q1">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q1">
   <div class="hd"><h2>You pay per shop,<span>and every user on it is free.</span></h2><div class="sw" role="group" aria-label="Billing"><b>Monthly</b><b>Yearly <em>save 20%</em></b></div></div>
   <div class="pnl">
     <div class="col"><h3>Ek Dukaan</h3><p class="wh">One shop, the owner and staff</p><p class="pr"><b class="tn">Rs 0</b><span>for ever</span></p><span class="bt">Start Ek Dukaan</span><ul class="ls"><p>What you get</p><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sales and stock for 1 shop</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Udhaar book with SMS reminders</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Daily cash report</li></ul></div>
@@ -835,7 +842,7 @@ button { font: inherit; color: inherit; }
   </div>
   <p class="ft">Every plan: unlimited users, Urdu and English, your data exported any time. Prices exclude sales tax.</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z1"><h2>You pay per shop,<span>and every user on it is free.</span></h2><div class="sg" role="tablist" aria-label="Billing"><span role="tab" aria-selected="false">Monthly</span><span role="tab" aria-selected="true" class="on">Yearly <em>−20%</em></span></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z1"><h2>You pay per shop,<span>and every user on it is free.</span></h2><div class="sg" role="tablist" aria-label="Billing"><span role="tab" aria-selected="false">Monthly</span><span role="tab" aria-selected="true" class="on">Yearly <em>−20%</em></span></div>
   <div class="pl pk"><p class="cap">Most shops with 2–19 branches</p><h3>Bazaar</h3><p class="pr"><b class="tn">Rs 2,400</b><span>per shop a month</span></p><ul class="ls"><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Stock synced across shops</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Supplier bills and payables</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> FBR-ready tax report</li></ul><span class="full">Start Bazaar</span></div>
   <div class="pl"><h3>Ek Dukaan</h3><p class="pr"><b class="tn">Rs 0</b><span>for ever</span></p><ul class="ls"><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sales and stock for 1 shop</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Udhaar book</li></ul><span class="full">Start Ek Dukaan</span></div>
   <div class="pl"><h3>Chain</h3><p class="pr"><b>Let's talk</b><span>20+ shops</span></p><span class="full">Call our team</span></div>
@@ -883,7 +890,7 @@ button { font: inherit; color: inherit; }
       </div>
     </article>
     <article class="hl-card" id="ruled-columns" data-carrier="type" data-inter="static" data-niches="saas ai-product edtech designer-portfolio photographer-portfolio beauty-skincare">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q2">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q2">
   <div class="hd"><h2>Pricing for every stage of your writing</h2><p>Every plan has your own domain, no ads on your pages, and an export of everything you've written, any time.</p></div>
   <div class="cols">
     <div class="cl"><p class="lb cap"><span>Reader</span></p><p class="pr"><b class="tn">0</b><span>rupees</span></p><p class="wh">Read, save and follow writers.</p><ul><li>3 drafts</li><li>Highlights and notes</li><li>The weekly digest</li></ul><span class="go">Start reading →</span></div>
@@ -891,7 +898,7 @@ button { font: inherit; color: inherit; }
     <div class="cl"><p class="lb cap"><span>Publisher</span></p><p class="pr"><b class="tn">3,400</b><s>4,200</s><span>a month</span></p><p class="wh">Run a magazine with editors.</p><ul><li>5 editor seats</li><li>Issues and sections</li><li>Contributor payouts</li></ul><span class="go">Start a magazine →</span></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z2"><h2>Pricing for every stage of your writing</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z2"><h2>Pricing for every stage of your writing</h2>
   <div class="sw">
     <div class="cl"><p class="lb cap"><span>Writer</span><i>Most writers</i></p><p class="pr"><b class="tn">1,200</b><s>1,800</s><span>a month</span></p><p class="wh">Publish weekly, get paid by readers.</p><ul><li>Unlimited drafts and posts</li><li>Paid posts and members</li><li>Your own domain</li></ul><span class="full">Start writing</span></div>
     <div class="cl"><p class="lb cap"><span>Publisher</span></p><p class="pr"><b class="tn">3,400</b><s>4,200</s><span>a month</span></p><p class="wh">Run a magazine with editors.</p><ul><li>5 editor seats</li><li>Issues and sections</li></ul><span class="full">Start a magazine</span></div>
@@ -938,7 +945,7 @@ of your writing.               no ads, export any time.
       </div>
     </article>
     <article class="hl-card" id="split-two" data-carrier="cards" data-inter="switch" data-niches="creative-agency designer-portfolio developer-tool saas law-consulting">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q3">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q3">
   <div class="hd"><h2>Design on subscription.<br>Pause or cancel any month.</h2><p>Both plans include a senior designer, Figma and Webflow files, and a 48-hour turnaround on most requests.</p></div>
   <div class="two">
     <div class="pl"><div class="nm"><h3>Standard</h3></div><p class="pr"><b class="tn">Rs 450,000</b><span>a month</span></p><p class="hw">One request at a time</p><ul><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Unlimited requests in the queue</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Brand, web and social design</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> A weekly call on Mondays</li></ul><span class="bt">Start Standard</span></div>
@@ -946,7 +953,7 @@ of your writing.               no ads, export any time.
   </div>
   <p class="nt">Prices exclude sales tax. Pause any month; your queue waits for you.</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z3"><h2>Design on subscription. Pause or cancel any month.</h2><p class="sb">Both include a senior designer and a 48-hour turnaround on most requests.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z3"><h2>Design on subscription. Pause or cancel any month.</h2><p class="sb">Both include a senior designer and a 48-hour turnaround on most requests.</p>
   <div class="pl dk"><p class="cap">For teams shipping weekly</p><h3>Pro</h3><p class="pr"><b class="tn">Rs 750,000</b><span>a month</span></p><p class="hw">Two requests at a time</p><ul><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Webflow development included</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> A shared Slack channel</li></ul><span class="full">Start Pro</span></div>
   <div class="pl"><h3>Standard</h3><p class="pr"><b class="tn">Rs 450,000</b><span>a month</span></p><p class="hw">One request at a time</p><ul><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Brand, web and social design</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> A weekly call on Mondays</li></ul><span class="full">Start Standard</span></div>
   <p class="nt">Prices exclude sales tax.</p></div></div>
@@ -993,7 +1000,7 @@ Prices exclude sales tax.</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="plans-to-table" data-carrier="table" data-inter="switch" data-niches="saas ai-product developer-tool edtech fintech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q4">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q4">
   <div class="hd"><h2>Plans for every size of clinic</h2><div class="sw" role="group" aria-label="Billing"><b>Monthly</b><b>Yearly · 2 months free</b></div></div>
   <table><thead><tr><th scope="col"></th><th scope="col" class="c1"><h3>Solo</h3><p class="pr tn">Rs 6,000<span> /month</span></p><span class="bt">Start Solo</span></th><th scope="col" class="c2"><h3>Practice</h3><p class="pr tn">Rs 14,000<span> /month</span></p><span class="bt">Start Practice</span></th><th scope="col" class="c3"><h3>Group</h3><p class="pr tn">Rs 32,000<span> /month</span></p><span class="bt">Start Group</span></th></tr></thead>
   <tbody>
@@ -1006,7 +1013,7 @@ Prices exclude sales tax.</pre></dd></div>
     <tr><th scope="row">X-ray and photo storage</th><td class="c1 tn">20 GB</td><td class="c2 tn">200 GB</td><td class="c3 tn">2 TB</td></tr>
   </tbody></table>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z4"><h2>Plans for every size of clinic</h2><p class="sb">Monthly prices · yearly gets 2 months free</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z4"><h2>Plans for every size of clinic</h2><p class="sb">Monthly prices · yearly gets 2 months free</p>
   <div class="sg" role="tablist" aria-label="Plan"><span role="tab" aria-selected="false">Solo</span><span role="tab" aria-selected="true" class="on">Practice</span><span role="tab" aria-selected="false">Group</span></div>
   <div class="hd"><p class="cap">Most clinics</p><p class="pr tn">Rs 14,000<span> /month</span></p><span class="full">Start Practice</span></div>
   <div class="gs"><details class="ac" open><summary>Appointments<i aria-hidden="true"></i></summary><div class="ab"><div><span>Online booking page</span><b>Included</b></div><div><span>Rooms and chairs</span><b class="tn">5</b></div><div><span>SMS and WhatsApp reminders</span><b>Included</b></div></div></details><details class="ac"><summary>Records<i aria-hidden="true"></i></summary><div class="ab"><div><span>Patient history kept</span><b>10 years</b></div><div><span>X-ray storage</span><b class="tn">200 GB</b></div></div></details><details class="ac"><summary>Billing<i aria-hidden="true"></i></summary><div class="ab"><div><span>Invoices and receipts</span><b>Included</b></div></div></details></div></div></div>
@@ -1060,7 +1067,7 @@ SMS reminders │ —         │ ✓          │ ✓          │</pre></dd></
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="radio-chooser" data-carrier="control" data-inter="switch" data-niches="health-clinic saas fintech ai-product edtech automotive">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q5">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q5">
   <h2>Choose the check-up that fits</h2><p class="sb">Results in 48 hours, explained by a doctor on a call. Shifa Labs, Gulberg.</p>
   <div class="rows" role="radiogroup" aria-label="Check-ups">
     <div class="rw"><i></i><div><h3>Essential</h3><p>Under 35, feeling fine</p></div><b class="tn">Rs 9,500</b></div>
@@ -1070,7 +1077,7 @@ SMS reminders │ —         │ ✓          │ ✓          │</pre></dd></
   </div>
   <div class="cd" aria-live="polite"><p class="cap">The one most people over 35 book</p><h3>Complete check-up</h3><p class="pr"><b class="tn">Rs 18,000</b><span>· about 3 hours</span></p><ul><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2f7d57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 42 blood markers, fasting</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2f7d57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ECG and abdominal ultrasound</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2f7d57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Eye and dental screening</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2f7d57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 20-minute call with a physician</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2f7d57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Breakfast after the blood draw</li></ul><span class="bt">Book the Complete check-up</span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z5"><h2>Choose the check-up that fits</h2><p class="sb">Results in 48 hours, explained by a doctor.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z5"><h2>Choose the check-up that fits</h2><p class="sb">Results in 48 hours, explained by a doctor.</p>
   <div class="rows" role="radiogroup" aria-label="Check-ups">
     <div class="rw"><i></i><div><h3>Essential</h3><p>Under 35</p></div><b class="tn">Rs 9,500</b></div>
     <div class="rw on"><i></i><div><h3>Complete</h3><p>35 to 55</p></div><b class="tn">Rs 18,000</b></div>
@@ -1119,7 +1126,7 @@ SMS reminders │ —         │ ✓          │ ✓          │</pre></dd></
       </div>
     </article>
     <article class="hl-card" id="billing-cards" data-carrier="control" data-inter="switch" data-niches="ai-product saas edtech beauty-skincare coffee-cafe fitness-gym fashion-ecommerce kids-toys">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q6">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q6">
   <div class="lt"><h2>Everything in Qalam, one price.</h2><p>No tiers to compare: every feature, on every device, for one price a month.</p><ul><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Unlimited notes and notebooks</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Works offline</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sync on 3 devices</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Urdu and English search</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Export to Word and PDF</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Shared notebooks</li></ul></div>
   <div class="rt" role="radiogroup" aria-label="How to pay">
     <div class="bc on"><i></i><div><h3>Yearly</h3><p>Rs 14,400 billed once a year<br>14-day free trial</p><em>Save Rs 7,200 a year</em></div><b class="tn">Rs 1,200<small>a month</small></b></div>
@@ -1128,7 +1135,7 @@ SMS reminders │ —         │ ✓          │ ✓          │</pre></dd></
     <p class="gu">Not for you? A full refund in the first 30 days.</p>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z6"><h2>Everything in Qalam, one price.</h2><p class="sb">Every feature, on every device.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z6"><h2>Everything in Qalam, one price.</h2><p class="sb">Every feature, on every device.</p>
   <div class="bc on"><i></i><div><h3>Yearly</h3><p>Rs 14,400 a year · 14-day trial</p><em>Save Rs 7,200</em></div><b class="tn">Rs 1,200<small>a month</small></b></div>
   <div class="bc"><i></i><div><h3>Monthly</h3><p>7-day trial</p></div><b class="tn">Rs 1,800<small>a month</small></b></div>
   <span class="full">Start the yearly trial</span><p class="gu">A full refund in the first 30 days.</p>
@@ -1184,14 +1191,14 @@ one price.                        │     Rs 14,400 billed yearly    │
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="usage-slider" data-carrier="control" data-inter="slider" data-niches="saas fintech developer-tool ai-product real-estate">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q7">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q7">
   <div class="hd"><h2>Rs 450 per property, less as you grow.</h2><p>Rent reminders, receipts and repairs for every flat you manage. No setup fee; change any month.</p></div>
   <div class="pnl">
     <div class="lf"><h3>Properties you manage</h3><div class="val"><i aria-hidden="true">−</i><b class="tn">100 properties</b><i aria-hidden="true">+</i></div><div class="tr" role="slider" aria-valuetext="100 properties, 38,000 rupees a month"><span></span></div><div class="tk cap tn"><span>10</span><span>50</span><span>100</span><span>250</span><span>500+</span></div></div>
     <div class="rt" aria-live="polite"><p class="cap">Your price</p><p class="pr tn">Rs 38,000<span> /month</span></p><p class="ea tn">Rs 380 a property</p><p class="pl">You'd be on <b>Portfolio</b>: owner statements and a tenant app.</p><span class="bt">Start a 30-day trial</span></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z7"><h2>Rs 450 per property, less as you grow.</h2><p class="sb">Rent reminders, receipts and repairs for every flat you manage.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z7"><h2>Rs 450 per property, less as you grow.</h2><p class="sb">Rent reminders, receipts and repairs for every flat you manage.</p>
   <p class="q">Properties you manage</p>
   <div class="val"><i aria-hidden="true">−</i><b class="tn">100 properties</b><i aria-hidden="true">+</i></div>
   <div class="tr" role="slider" aria-valuetext="100 properties, 38,000 rupees a month"><span></span></div><div class="tk cap tn"><span>10</span><span>50</span><span>100</span><span>250</span><span>500+</span></div>
@@ -1237,7 +1244,7 @@ one price.                        │     Rs 14,400 billed yearly    │
       </div>
     </article>
     <article class="hl-card" id="quote-builder" data-carrier="control" data-inter="switch" data-niches="furniture-home architecture-studio creative-agency automotive wedding event-conference">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q8">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q8">
   <h2>Your kitchen, priced in a minute</h2><p class="sb">Within 10% of the final quote, or we match this number. Lakri Kitchens, Lahore.</p>
   <div class="qs">
     <fieldset class="q" style="border:0;margin:0;padding:0"><h3>Size of the kitchen</h3><div class="op"><span>Small<small>up to 8 ft</small></span><span class="on">Medium<small>8–14 ft</small></span><span>Large<small>14 ft +</small></span></div></fieldset>
@@ -1247,7 +1254,7 @@ one price.                        │     Rs 14,400 billed yearly    │
   </div>
   <div class="es" aria-live="polite"><p class="cap">Your estimate</p><dl><div><dt>Cabinets, medium</dt><dd class="tn">Rs 620,000</dd></div><div><dt>Granite worktop</dt><dd class="tn">Rs 180,000</dd></div><div><dt>Fitting by our team</dt><dd class="tn">Rs 90,000</dd></div></dl><div class="tt"><b class="tn">Rs 890,000</b><p>Ready in about 6 weeks · tax included</p></div><span class="bt">Send me this quote</span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z8"><h2>Your kitchen, priced in a minute</h2><p class="sb">Within 10% of the final quote.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z8"><h2>Your kitchen, priced in a minute</h2><p class="sb">Within 10% of the final quote.</p>
   <fieldset class="q" style="border:0;margin:22px 0 0;padding:0"><h3>Size</h3><div class="op"><span>Small<small>to 8 ft</small></span><span class="on">Medium<small>8–14 ft</small></span><span>Large<small>14 ft +</small></span></div></fieldset>
   <fieldset class="q" style="border:0;margin:22px 0 0;padding:0"><h3>Worktop</h3><div class="op"><span>Laminate<small>included</small></span><span class="on">Granite<small>+ 180,000</small></span><span>Quartz<small>+ 310,000</small></span></div></fieldset>
   <fieldset class="q" style="border:0;margin:22px 0 0;padding:0"><h3>Fitting</h3><div class="op"><span class="on">We fit it<small>+ 90,000</small></span><span>Your carpenter<small>—</small></span></div></fieldset>
@@ -1293,7 +1300,7 @@ Timing   ( 6 weeks● | 3 weeks +10% )      │ Rs 890,000          │
       </div>
     </article>
     <article class="hl-card" id="bill-preview" data-carrier="control" data-inter="slider" data-niches="developer-tool saas ai-product fintech">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q9">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q9">
   <h2>Here's your first bill,<br>before you get it.</h2><p class="sb">Build minutes are counted to the second. Move the sliders to your team's numbers.</p>
   <div class="sl">
     <div><h3>Builds a month<b class="tn">1,200<small>× ~5 min</small></b></h3><div class="tr"><i style="width:48%"></i><span style="left:48%"></span></div></div>
@@ -1308,7 +1315,7 @@ Timing   ( 6 weeks● | 3 weeks +10% )      │ Rs 890,000          │
     <tr><td>Free minutes<small>first 3,000</small></td><td class="tn">−$9.00</td></tr>
     <tr class="hr tt"><td>Total</td><td class="tn">$38.00</td></tr></table><p class="ft">No card needed to start · cancel any time</p></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z9"><h2>Here's your first bill, before you get it.</h2><p class="sb">Build minutes are counted to the second.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z9"><h2>Here's your first bill, before you get it.</h2><p class="sb">Build minutes are counted to the second.</p>
   <div class="sl"><div><h3>Builds a month<b class="tn">1,200</b></h3><div class="row"><i aria-hidden="true">−</i><div class="tr"><u style="width:48%"></u><span style="left:48%"></span></div><i aria-hidden="true">+</i></div></div>
   <div><h3>Seats<b class="tn">4</b></h3><div class="row"><i aria-hidden="true">−</i><div class="tr"><u style="width:18%"></u><span style="left:18%"></span></div><i aria-hidden="true">+</i></div></div></div>
   <div class="rc"><p class="tp">PIPEYARD</p><table><tr><td>Team plan</td><td class="tn">$20.00</td></tr><tr><td>Build minutes<small>6,000 × $0.003</small></td><td class="tn">$18.00</td></tr><tr><td>Extra seat</td><td class="tn">$5.00</td></tr><tr><td>Cache 40 GB</td><td class="tn">$4.00</td></tr><tr><td>Free minutes</td><td class="tn">−$9.00</td></tr><tr class="hr"><td>Total</td><td class="tn">$38.00</td></tr></table></div>
@@ -1355,7 +1362,7 @@ Storage (GB)     ●━━○───── 40   │ Free tier       −$10  �
       </div>
     </article>
     <article class="hl-card" id="fee-versus-bars" data-carrier="control" data-inter="slider" data-niches="fintech saas real-estate law-consulting">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q10">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q10">
   <h2>Send <u class="tn">Rs 100,000</u> home for Rs 290.</h2><p class="sb">From Dubai to any bank or JazzCash wallet in Pakistan, usually in minutes. The rate is the mid-market rate; the fee is the only cost.</p>
   <div class="ch" role="group" aria-label="Amount"><span>Rs 50,000</span><span class="on">Rs 100,000</span><span>Rs 250,000</span></div>
   <div class="bars">
@@ -1366,7 +1373,7 @@ Storage (GB)     ●━━○───── 40   │ Free tier       −$10  �
     <div class="sv"><b class="tn">You keep Rs 1,560 more</b><span>Send money</span></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z10"><h2>Send Rs 100,000 home for Rs 290.</h2><p class="sb">Dubai to any bank or JazzCash wallet, usually in minutes.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z10"><h2>Send Rs 100,000 home for Rs 290.</h2><p class="sb">Dubai to any bank or JazzCash wallet, usually in minutes.</p>
   <div class="in tn">100,000<small>PKR</small></div><div class="ch" role="group" aria-label="Amount"><span>50k</span><span class="on">100k</span><span>250k</span></div>
   <div class="bars"><div class="br"><h3>Bank wire<b class="tn">Rs 1,850</b></h3><div style="width:100%"></div></div><div class="br"><h3>Card transfer<b class="tn">Rs 1,200</b></h3><div style="width:65%"></div></div><div class="br"><h3>Exchange shop<b class="tn">Rs 760</b></h3><div style="width:41%"></div></div><div class="br us"><h3>Sarraf<b class="tn">Rs 290</b></h3><div style="width:16%"></div></div></div>
   <p class="sv tn">You keep Rs 1,560 more</p><span class="full">Send money</span></div></div>
@@ -1419,7 +1426,7 @@ Sarraf         ███                       Rs 290   ← you save Rs 1,560
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="service-menu" data-carrier="type" data-inter="static" data-niches="beauty-skincare health-clinic fitness-gym automotive photographer-portfolio coffee-cafe">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q11">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q11">
   <img class="ph1" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=72" alt="A facial treatment in a quiet room" loading="lazy" decoding="async">
   <div class="bd"><h2>Treatments and prices</h2><p class="sb">Consultation included in every treatment. Prices include tax. Noor Skin Studio, Gulberg III.</p>
   <div class="gs">
@@ -1430,7 +1437,7 @@ Sarraf         ███                       Rs 290   ← you save Rs 1,560
   </div></div>
   <span class="bt">Book a treatment</span>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z11"><img class="bn" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=750&q=72" alt="A facial treatment in a quiet room" loading="lazy" decoding="async">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z11"><img class="bn" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=750&q=72" alt="A facial treatment in a quiet room" loading="lazy" decoding="async">
   <div class="bd"><h2>Treatments and prices</h2><p class="sb">Consultation included. Prices include tax.</p>
   <div class="ls2"><details class="ac" open><summary>Facials<i aria-hidden="true"></i></summary><div class="ab"><ul><li><span>Classic facial<small>60 min</small></span><b class="tn">6,500</b></li><li><span>Hydra glow<small>75 min</small></span><b class="tn">9,800</b></li><li><span>Acne clear<small>60 min</small></span><b class="tn">7,200</b></li><li><span>Bridal glow<small>90 min</small></span><b class="tn">14,000</b></li></ul></div></details><details class="ac"><summary>Hands and feet<i aria-hidden="true"></i></summary><div class="ab"><ul><li><span>Manicure<small>40 min</small></span><b class="tn">2,800</b></li><li><span>Pedicure<small>50 min</small></span><b class="tn">3,500</b></li></ul></div></details><details class="ac"><summary>Massage<i aria-hidden="true"></i></summary><div class="ab"><ul><li><span>Full body<small>60 min</small></span><b class="tn">7,500</b></li></ul></div></details><details class="ac"><summary>Brows and lashes<i aria-hidden="true"></i></summary><div class="ab"><ul><li><span>Lash lift<small>45 min</small></span><b class="tn">5,500</b></li></ul></div></details></div>
   <span class="full">Book a treatment</span></div></div></div>
@@ -1474,7 +1481,7 @@ HYDRA GLOW · 75 min ......... 9,800   GEL MANICURE · 60 min ..... 4,200
       </div>
     </article>
     <article class="hl-card" id="price-matrix" data-carrier="table" data-inter="hover" data-niches="automotive beauty-skincare furniture-home hotel-travel real-estate">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q12">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q12">
   <h2>Priced by the size of your car</h2><p class="sb">Every detail includes a hand wash, tyre shine and a photo report. Rawal Motor Works, Karachi.</p>
   <table><thead><tr><th scope="col"></th><th scope="col" class="cap"><svg viewBox="0 0 120 44" width="96" height="35.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32h108M10 32c0-6 4-9 10-9l14-9h36l18 9h14c6 0 10 3 10 9"/><path d="M38 23h44M58 14v9"/><circle cx="30" cy="33" r="6"/><circle cx="92" cy="33" r="6"/></svg>Sedan</th><th scope="col" class="cap hc"><svg viewBox="0 0 120 44" width="96" height="35.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32h108M8 32V22l8-12h58l20 12h12c4 0 6 3 6 10"/><path d="M18 22h76M50 10v12M74 10v12"/><circle cx="30" cy="33" r="7"/><circle cx="92" cy="33" r="7"/></svg>SUV</th><th scope="col" class="cap"><svg viewBox="0 0 120 44" width="96" height="35.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32h108M8 32V8h70l20 12h10c4 0 6 4 6 12"/><path d="M78 8v12h30M30 8v24M54 8v24"/><circle cx="28" cy="33" r="7"/><circle cx="94" cy="33" r="7"/></svg>Van</th></tr></thead>
   <tbody>
@@ -1486,7 +1493,7 @@ HYDRA GLOW · 75 min ......... 9,800   GEL MANICURE · 60 min ..... 4,200
   </tbody></table>
   <div class="ad"><span class="cap">Add-ons</span><span>Pet hair <b class="tn">1,500</b></span><span>Engine bay <b class="tn">2,000</b></span><span>Headlight restore <b class="tn">3,000</b></span><span>Pick-up in Clifton and DHA <b>free</b></span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z12"><h2>Priced by the size of your car</h2><p class="sb">Hand wash, tyre shine and a photo report in every detail.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z12"><h2>Priced by the size of your car</h2><p class="sb">Hand wash, tyre shine and a photo report in every detail.</p>
   <div class="tb" role="tablist" aria-label="Car size"><span role="tab" aria-selected="false"><svg viewBox="0 0 120 44" width="96" height="35.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32h108M10 32c0-6 4-9 10-9l14-9h36l18 9h14c6 0 10 3 10 9"/><path d="M38 23h44M58 14v9"/><circle cx="30" cy="33" r="6"/><circle cx="92" cy="33" r="6"/></svg>Sedan</span><span role="tab" aria-selected="true" class="on"><svg viewBox="0 0 120 44" width="96" height="35.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32h108M8 32V22l8-12h58l20 12h12c4 0 6 3 6 10"/><path d="M18 22h76M50 10v12M74 10v12"/><circle cx="30" cy="33" r="7"/><circle cx="92" cy="33" r="7"/></svg>SUV</span><span role="tab" aria-selected="false"><svg viewBox="0 0 120 44" width="96" height="35.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32h108M8 32V8h70l20 12h10c4 0 6 4 6 12"/><path d="M78 8v12h30M30 8v24M54 8v24"/><circle cx="28" cy="33" r="7"/><circle cx="94" cy="33" r="7"/></svg>Van</span></div>
   <ul><li><span>Exterior wash<small>Foam, hand wash, dry</small></span><b class="tn">3,200</b></li><li><span>Interior detail<small>Seats, vents, mats</small></span><b class="tn">8,000</b></li><li><span>Full detail<small>Clay bar and wax</small></span><b class="tn">15,000</b></li><li><span>Paint correction<small>Two-stage polish</small></span><b class="tn">34,000</b></li><li><span>Ceramic coat<small>3-year warranty</small></span><b class="tn">55,000</b></li></ul>
   <p class="ad"><span class="cap">Add-ons</span>Pet hair 1,500 · Engine bay 2,000 · Headlights 3,000</p><span class="full">Book a detail</span></div></div>
@@ -1531,7 +1538,7 @@ ADD-ONS  Pet hair 1,500 · Engine bay 2,000</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="fee-schedule" data-carrier="type" data-inter="static" data-niches="law-consulting fintech real-estate health-clinic architecture-studio">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q13">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q13">
   <h2>What we charge, and when</h2><p class="sb">Agreed in writing before we start. Haider &amp; Co, Advocates, Karachi.</p>
   <div class="rows">
     <div class="rw"><div><h3>First consultation</h3><p>One hour on your options, in person or on a call.</p></div><span class="cap">On booking</span><b class="tn">Rs 15,000</b></div>
@@ -1542,7 +1549,7 @@ ADD-ONS  Pet hair 1,500 · Engine bay 2,000</pre></dd></div>
   <div class="inc"><div><h3>Included</h3><ul><li>Drafts and revisions until you sign</li><li>Calls and WhatsApp with your lawyer</li><li>Travel within Karachi</li></ul></div><div class="no"><h3>Not included</h3><ul><li>Court fees and stamp duty, at cost</li><li>Translations and certified copies</li><li>Experts' fees, if a case needs one</li></ul></div></div>
   <p class="fp">Fees exclude sales tax on services (Sindh, 13%).</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z13"><h2>What we charge, and when</h2><p class="sb">Agreed in writing before we start.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z13"><h2>What we charge, and when</h2><p class="sb">Agreed in writing before we start.</p>
   <div class="rows"><div class="rw"><div class="tp"><h3>First consultation</h3><b class="tn">Rs 15,000</b></div><span class="cap">On booking</span><p>One hour on your options.</p></div>
   <div class="rw"><div class="tp"><h3>Drafting and filing</h3><b class="tn">Rs 150,000</b></div><span class="cap">On signing</span><p>Petition, affidavits, filing.</p></div>
   <div class="rw"><div class="tp"><h3>Court appearances</h3><b class="tn">Rs 40,000</b></div><span class="cap">Per hearing</span><p>In Karachi; others quoted first.</p></div></div>
@@ -1599,7 +1606,7 @@ Included: drafts, calls, travel in Lahore   Not included: court fees, stamp duty
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="photo-packages" data-carrier="photo" data-inter="hover" data-niches="photographer-portfolio wedding hotel-travel fitness-gym beauty-skincare event-conference restaurant">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q14">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q14">
   <h2>Three ways to photograph your wedding</h2><p class="sb">Every package: an edited gallery within six weeks and every photo in full size. Dastaan Studio, Lahore.</p>
   <div class="row">
     <div class="pk"><figure><img class="" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=700&q=72" alt="A bride under a sheer veil" loading="lazy" decoding="async"><div class="tx"><p class="cap">4 hours</p><h3>The Nikah</h3><p class="pr tn">Rs 180,000</p></div></figure><ul><li>One photographer</li><li>300 edited photos</li><li>Family portraits</li></ul><span class="go">Book the Nikah</span></div>
@@ -1607,7 +1614,7 @@ Included: drafts, calls, travel in Lahore   Not included: court fees, stamp duty
     <div class="pk"><figure><img class="" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=72" alt="A reception hall set for dinner" loading="lazy" decoding="async"><div class="tx"><p class="cap">Mehndi, baraat, walima</p><h3>Three days</h3><p class="pr tn">Rs 950,000</p></div></figure><ul><li>Two photographers and a filmmaker</li><li>Every event, start to finish</li><li>Two albums for the families</li></ul><span class="go">Book three days</span></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z14"><div class="hd"><h2>Three ways to photograph your wedding</h2><p class="sb">An edited gallery within six weeks, every time.</p></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z14"><div class="hd"><h2>Three ways to photograph your wedding</h2><p class="sb">An edited gallery within six weeks, every time.</p></div>
   <div class="sw">
     <div><figure><img class="" src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=600&q=72" alt="A bride in red at her baraat" loading="lazy" decoding="async"><div class="tx"><p class="cap">Most couples · 12 hours</p><h3>The full day</h3><b class="tn">Rs 420,000</b></div></figure><ul><li>Two photographers</li><li>700 photos and an album</li><li>A 3-minute film</li></ul><span class="full">Book the full day</span></div>
     <div><figure><img class="" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=600&q=72" alt="A bride under a sheer veil" loading="lazy" decoding="async"><div class="tx"><p class="cap">4 hours</p><h3>The Nikah</h3><b class="tn">Rs 180,000</b></div></figure><ul><li>One photographer</li><li>300 edited photos</li></ul><span class="full">Book the Nikah</span></div>
@@ -1655,7 +1662,7 @@ Included: drafts, calls, travel in Lahore   Not included: court fees, stamp duty
       </div>
     </article>
     <article class="hl-card" id="collection-bands" data-carrier="type" data-inter="static" data-niches="wedding photographer-portfolio jewelry hotel-travel architecture-studio event-conference restaurant music-artist">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q15">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q15">
   <div class="hd"><p class="cap">Collections · Haveli Raas, Lahore</p><h2>Every wedding begins with a conversation</h2></div>
   <div class="bands">
     <div class="bd"><div class="ln"><h3>THE NIKAH</h3><i></i><b class="tn"><small>from</small>Rs 1.2M</b></div><p class="in"><span>Courtyard · 150 guests · Hi-tea · Floral mandap</span><span>Enquire</span></p></div>
@@ -1663,7 +1670,7 @@ Included: drafts, calls, travel in Lahore   Not included: court fees, stamp duty
     <div class="bd"><div class="ln"><h3>THE BARAAT</h3><i></i><b class="tn"><small>from</small>Rs 4.8M</b></div><p class="in"><span>The whole haveli · 600 guests · Two dinners · Bridal suite</span><span>Enquire</span></p></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z15"><p class="cap">Collections · Haveli Raas</p><h2>Every wedding begins with a conversation</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z15"><p class="cap">Collections · Haveli Raas</p><h2>Every wedding begins with a conversation</h2>
   <div class="bd"><h3>THE NIKAH</h3><i></i><b class="tn"><small>from</small>Rs 1.2M</b><p>Courtyard · 150 guests · Hi-tea · Floral mandap</p><span class="full">Enquire</span></div>
   <div class="bd"><h3>THE MEHNDI</h3><i></i><b class="tn"><small>from</small>Rs 2.4M</b><p>Lantern garden · 300 guests · Dinner · Dhol</p><span class="full">Enquire</span></div>
   <div class="bd"><h3>THE BARAAT</h3><i></i><b class="tn"><small>from</small>Rs 4.8M</b><p>The whole haveli · 600 guests · Bridal suite</p><span class="full">Enquire</span></div></div></div>
@@ -1709,7 +1716,7 @@ TWO DAYS · TWO PHOTOGRAPHERS · FILM · ALBUM           Enquire</pre></dd></div
       </div>
     </article>
     <article class="hl-card" id="object-tiers" data-carrier="drawing" data-inter="hover" data-niches="coffee-cafe kids-toys jewelry nonprofit edtech beauty-skincare fashion-ecommerce">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q16">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q16">
   <h2>Coffee club sizes and prices</h2><p class="sb">Roasted on Monday, at your door by Wednesday, every two weeks. Bean Saaz, Islamabad.</p>
   <div class="shelf"><svg viewBox="0 0 62 100" width="68" height="110" fill="none" stroke="#2a1d14" stroke-width="1.6363636363636362" stroke-linejoin="round" aria-hidden="true"><path d="M8 16h46l4 80H4z" fill="none"/><path d="M8 16l4-10h38l4 10"/><path d="M22 6v10M40 6v10"/><circle cx="31" cy="52" r="11"/><path d="M27 46c6 3 2 9 8 12"/></svg><svg viewBox="0 0 62 100" width="105" height="170" fill="none" stroke="#2a1d14" stroke-width="1.0588235294117647" stroke-linejoin="round" aria-hidden="true"><path d="M8 16h46l4 80H4z" fill="#f4a261"/><path d="M8 16l4-10h38l4 10"/><path d="M22 6v10M40 6v10"/><circle cx="31" cy="52" r="11"/><path d="M27 46c6 3 2 9 8 12"/></svg><svg viewBox="0 0 62 100" width="149" height="240" fill="none" stroke="#2a1d14" stroke-width="0.75" stroke-linejoin="round" aria-hidden="true"><path d="M8 16h46l4 80H4z" fill="none"/><path d="M8 16l4-10h38l4 10"/><path d="M22 6v10M40 6v10"/><circle cx="31" cy="52" r="11"/><path d="M27 46c6 3 2 9 8 12"/></svg></div>
   <div class="tiers">
@@ -1718,7 +1725,7 @@ TWO DAYS · TWO PHOTOGRAPHERS · FILM · ALBUM           Enquire</pre></dd></div
     <div><h3>Office</h3><p class="pr tn">Rs 8,800<span> a delivery</span></p><p>2 kg · beans or ground</p><span class="bt">Start Office</span></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z16"><div class="hd"><h2>Coffee club sizes and prices</h2><p class="sb">Roasted Monday, at your door Wednesday.</p></div>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z16"><div class="hd"><h2>Coffee club sizes and prices</h2><p class="sb">Roasted Monday, at your door Wednesday.</p></div>
   <div class="sw">
     <div class="tr on"><div class="art"><svg viewBox="0 0 62 100" width="62" height="100" fill="none" stroke="#2a1d14" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 16h46l4 80H4z" fill="#f4a261"/><path d="M8 16l4-10h38l4 10"/><path d="M22 6v10M40 6v10"/><circle cx="31" cy="52" r="11"/><path d="M27 46c6 3 2 9 8 12"/></svg></div><h3>Regular</h3><p class="pr tn">Rs 3,400<span> a delivery</span></p><p>500 g · two origins</p><span class="full">Start Regular</span></div>
     <div class="tr"><div class="art"><svg viewBox="0 0 62 100" width="40" height="64" fill="none" stroke="#2a1d14" stroke-width="2.8125" stroke-linejoin="round" aria-hidden="true"><path d="M8 16h46l4 80H4z" fill="none"/><path d="M8 16l4-10h38l4 10"/><path d="M22 6v10M40 6v10"/><circle cx="31" cy="52" r="11"/><path d="M27 46c6 3 2 9 8 12"/></svg></div><h3>Taster</h3><p class="pr tn">Rs 1,900<span> a delivery</span></p><p>250 g · one origin</p><span class="full">Start Taster</span></div>
@@ -1766,7 +1773,7 @@ TWO DAYS · TWO PHOTOGRAPHERS · FILM · ALBUM           Enquire</pre></dd></div
       </div>
     </article>
     <article class="hl-card" id="project-prices" data-carrier="type" data-inter="hover" data-niches="creative-agency designer-portfolio developer-tool architecture-studio photographer-portfolio">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q17">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q17">
   <h2>Clear prices.<br>Fixed before we start.</h2>
   <div class="rows">
     <div class="rw"><h3>Landing page</h3><p>One page, the copy written with you, built in Webflow</p><div class="du"><i style="width:60px"></i><span class="cap">3 weeks</span></div><b class="tn"><small>FROM</small>Rs 350,000</b></div>
@@ -1775,7 +1782,7 @@ TWO DAYS · TWO PHOTOGRAPHERS · FILM · ALBUM           Enquire</pre></dd></div
   </div>
   <div class="nt"><span>Every project starts with a paid two-day workshop (Rs 120,000), credited to the project. Prices exclude tax.</span><span>Book a workshop</span></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z17"><h2>Clear prices. Fixed before we start.</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z17"><h2>Clear prices. Fixed before we start.</h2>
   <div class="rows"><a class="rw"><h3>Landing page</h3><b class="tn"><small>FROM</small>Rs 350,000</b><div class="du"><i style="width:40px"></i><span class="cap">3 weeks</span></div><p>One page, copy written with you, Webflow</p></a>
   <a class="rw"><h3>Marketing site</h3><b class="tn"><small>FROM</small>Rs 900,000</b><div class="du"><i style="width:80px"></i><span class="cap">6 weeks</span></div><p>Up to 12 pages and a CMS your team edits</p></a>
   <a class="rw"><h3>Online shop</h3><b class="tn"><small>FROM</small>Rs 1.8M</b><div class="du"><i style="width:106px"></i><span class="cap">8 weeks</span></div><p>Catalogue, JazzCash and card payments</p></a></div>
@@ -1830,13 +1837,13 @@ Every project starts with a paid two-day workshop (Rs 120,000).</pre></dd></div>
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="one-price" data-carrier="type" data-inter="static" data-niches="fitness-gym health-clinic saas edtech coffee-cafe nonprofit">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q18">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q18">
   <p class="pr tn">Rs 69,000<span>a year.</span></p>
   <p class="ln">Everything on the right is included. No joining fee, no locker fee, no "premium" classes.</p>
   <span class="bt">Become a member</span><p class="cn">Freeze up to 2 months. Cancel any time after 3 months.</p>
   <ul><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Unlimited classes</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> All 3 branches</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Open 5am to midnight</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sauna and steam</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 2 guest passes a month</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Towels and lockers</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> A body scan every quarter</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> The Iron House app</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> One PT session to start</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Women-only hours daily</li></ul>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z18"><p class="pr tn">Rs 69,000<span>a year.</span></p><p class="ln">Everything below is included. No joining fee.</p><span class="full">Become a member</span><p class="cn">Freeze 2 months. Cancel any time after 3.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z18"><p class="pr tn">Rs 69,000<span>a year.</span></p><p class="ln">Everything below is included. No joining fee.</p><span class="full">Become a member</span><p class="cn">Freeze 2 months. Cancel any time after 3.</p>
   <ul><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Unlimited classes</li><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> All 3 branches</li><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Open 5am to midnight</li><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sauna and steam</li><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 2 guest passes a month</li><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Towels and lockers</li></ul></div></div>
       <div class="hl-meta">
         <div class="hl-row mono"><span>R18</span><button class="hl-copy" type="button" data-copy='pricing: "one-price"' aria-label="Copy pricing id one-price">one-price<span aria-hidden="true">⧉</span></button></div>
@@ -1877,7 +1884,7 @@ Cancel any time after 3 months.</pre></dd></div>
       </div>
     </article>
     <article class="hl-card" id="philosophy-then-plans" data-carrier="type" data-inter="static" data-niches="saas fintech creative-agency developer-tool law-consulting ai-product">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q19">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q19">
   <h2 class="ph2">Adding one more person to look at the numbers shouldn't cost you a bigger plan. <span>So every plan has unlimited seats, and you pay for the number of companies whose books we keep.</span></h2>
   <div class="pls">
     <div class="pl"><h3>Starter <b class="tn">Rs 0</b></h3><p>One company, up to 300 transactions a month</p><span class="go">Start free →</span></div>
@@ -1886,7 +1893,7 @@ Cancel any time after 3 months.</pre></dd></div>
   </div>
   <span class="cmp">Compare every feature</span>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z19"><h2 class="ph4">Adding one more person to look at the numbers shouldn't cost you a bigger plan. <span>So every plan has unlimited seats; you pay for the companies whose books we keep.</span></h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z19"><h2 class="ph4">Adding one more person to look at the numbers shouldn't cost you a bigger plan. <span>So every plan has unlimited seats; you pay for the companies whose books we keep.</span></h2>
   <div class="pls"><a class="pl"><h3>Growing <b class="tn">Rs 9,000<small> /mo</small></b></h3><p>Up to 5 companies, payroll and FBR returns</p></a><a class="pl"><h3>Starter <b class="tn">Rs 0</b></h3><p>One company, 300 transactions a month</p></a><a class="pl"><h3>Firm <b class="tn">Rs 24,000<small> /mo</small></b></h3><p>Unlimited companies, for accountants</p></a></div>
   <span class="cmp">Compare every feature</span></div></div>
       <div class="hl-meta">
@@ -1930,7 +1937,7 @@ Start →             │ Start →              │ Talk to us →</pre></dd></
       </div>
     </article>
     <article class="hl-card" id="starting-at" data-carrier="drawing" data-inter="hover" data-niches="architecture-studio real-estate wedding law-consulting furniture-home creative-agency">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q20">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q20">
   <h2>Most homes we design cost Rs 9–14 million to build. Our fee is 8–10% of that, agreed before the first drawing.</h2>
   <div class="rg" aria-hidden="true"><div class="ln"><i></i></div><span class="mk"></span><p class="tp">Typical: <b>a 10-marla house, Rs 11.5M</b></p><span class="lo tn">Rs 9M</span><span class="hi tn">Rs 14M</span></div>
   <div class="fx">
@@ -1940,7 +1947,7 @@ Start →             │ Start →              │ Talk to us →</pre></dd></
   </div>
   <span class="bt">Get a quote for your plot</span>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z20"><h2>Most homes we design cost Rs 9–14 million to build. Our fee is 8–10% of that.</h2>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z20"><h2>Most homes we design cost Rs 9–14 million to build. Our fee is 8–10% of that.</h2>
   <div class="rg" aria-hidden="true"><p class="tp">Typical: <b>10 marla, Rs 11.5M</b></p><div class="ln"><i></i></div><span class="mk"></span><span class="lo tn">Rs 9M</span><span class="hi tn">Rs 14M</span></div>
   <div class="fx"><div><h3>Size of the plot <b>↑ up to 25%</b></h3><p>1 kanal needs more structure than 10 marla.</p></div><div><h3>The finish you pick <b>↑ up to 20%</b></h3><p>Imported stone and joinery move it most.</p></div><div><h3>A plain, level site <b>↓ about 5%</b></h3><p>No basement, no slope.</p></div></div>
   <span class="full">Get a quote for your plot</span></div></div>
@@ -1995,7 +2002,7 @@ A plain site        ↓ around 5%
     </header>
     <div class="hl-grid">
     <article class="hl-card" id="pass-ladder" data-carrier="type" data-inter="static" data-niches="fitness-gym edtech beauty-skincare coffee-cafe event-conference">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q21">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q21">
   <h2>Come once, or come every day</h2><p class="sb">Mats, blocks and towels at every class. Sukoon Yoga, DHA Phase 6.</p>
   <div class="lad">
     <div class="ps"><h3>One class</h3><p class="pr tn">2,500</p><p class="ea tn">Rs 2,500 a class</p><p class="va">Any class, this week</p><span class="bt">Book one class</span></div>
@@ -2004,7 +2011,7 @@ A plain site        ↓ around 5%
     <div class="ps"><h3>Unlimited</h3><p class="pr tn">14,500<small> /month</small></p><p class="ea tn">about Rs 900 a class at 4 a week</p><p class="va">Every class, every branch</p><span class="bt">Go unlimited</span></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z21"><h2>Come once, or come every day</h2><p class="sb">Mats, blocks and towels at every class.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z21"><h2>Come once, or come every day</h2><p class="sb">Mats, blocks and towels at every class.</p>
   <ol><li><h3>Unlimited</h3><b class="tn">14,500<small> /mo</small></b><p>Every class, every branch</p><em class="tn">~Rs 900 a class</em></li>
   <li><h3>10-class pass</h3><b class="tn">18,000</b><p>Use within 3 months</p><em class="tn">Rs 1,800 a class</em></li>
   <li><h3>5-class pass</h3><b class="tn">10,500</b><p>Use within 6 weeks</p><em class="tn">Rs 2,100 a class</em></li>
@@ -2049,7 +2056,7 @@ A plain site        ↓ around 5%
       </div>
     </article>
     <article class="hl-card" id="ticket-windows" data-carrier="drawing" data-inter="static" data-niches="event-conference nonprofit edtech music-artist">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q22">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q22">
   <div class="hd"><p class="cap">Lahore Design Week · 8–9 March · Alhamra</p><h2>Prices go up as<br>the day gets closer.</h2><p class="sb">A ticket covers both days, all 24 talks, lunch and the closing party.</p></div>
   <div class="tl"><i></i></div><div class="dots"><span style="left:96px"></span><span class="nw" style="left:574px"></span><span style="left:1040px"></span></div>
   <ol class="ws">
@@ -2059,7 +2066,7 @@ A plain site        ↓ around 5%
   </ol>
   <p class="ty">Students Rs 4,500 with a valid card · Groups of 5 or more get one ticket free.</p>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z22"><p class="cap">Lahore Design Week · 8–9 March</p><h2>Prices go up as the day gets closer.</h2><p class="sb">Both days, 24 talks, lunch and the party.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z22"><p class="cap">Lahore Design Week · 8–9 March</p><h2>Prices go up as the day gets closer.</h2><p class="sb">Both days, 24 talks, lunch and the party.</p>
   <div class="now" aria-current="true"><p class="cap">Regular · on sale now</p><p class="pr tn">Rs 9,000</p><p>Until 14 February · <b>140 left</b></p><span class="full">Buy a ticket</span></div>
   <ol class="ot"><li><span>Final<small>From 15 February</small></span><b class="tn">Rs 12,000</b></li><li class="past"><span>Early bird<small>Sold out</small></span><b class="tn"><s>Rs 6,000</s></b></li></ol></div></div>
       <div class="hl-meta">
@@ -2104,14 +2111,14 @@ Sold out            until 14 Feb       from 15 Feb
       </div>
     </article>
     <article class="hl-card" id="donation-amounts" data-carrier="control" data-inter="switch" data-niches="nonprofit">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q23">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q23">
   <img class="ph3" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=72" alt="A teacher at the whiteboard and pupils at shared desks (stand-in photo)" loading="lazy" decoding="async">
   <div class="gv"><h2>Keep a girl in school this year</h2><p class="sb">Parho Pakistan runs 38 schools for girls in South Punjab.</p>
   <div class="sw" role="radiogroup" aria-label="How often"><b>Once</b><b>Monthly</b></div>
   <div class="am" role="radiogroup" aria-label="Amount"><span><b class="tn">Rs 2,000</b><small>Books and a uniform for one term</small></span><span class="on"><b class="tn">Rs 5,000</b><small>A month of school for one girl</small></span><span><b class="tn">Rs 12,000</b><small>A teacher's training for a term</small></span><span><b>Any amount</b><small>Every rupee goes to the schools</small></span></div>
   <span class="bt">Give Rs 5,000 monthly</span><p class="wh">92% goes straight to the schools. Audited every year by an outside firm.</p></div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z23"><div class="hd"><h2>Keep a girl in school this year</h2></div><img class="bn" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=750&q=72" alt="A teacher at the whiteboard and pupils at shared desks (stand-in photo)" loading="lazy" decoding="async">
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z23"><div class="hd"><h2>Keep a girl in school this year</h2></div><img class="bn" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=750&q=72" alt="A teacher at the whiteboard and pupils at shared desks (stand-in photo)" loading="lazy" decoding="async">
   <div class="bd"><div class="sg" role="tablist" aria-label="How often"><span role="tab" aria-selected="false">Once</span><span role="tab" aria-selected="true" class="on">Monthly</span></div>
   <div class="am" role="radiogroup" aria-label="Amount"><span><b class="tn">Rs 2,000</b><small>Books and a uniform</small></span><span class="on"><b class="tn">Rs 5,000</b><small>A month of school</small></span><span><b class="tn">Rs 12,000</b><small>A teacher's training</small></span><span><b>Any</b><small>Every rupee counts</small></span></div>
   <span class="full">Give Rs 5,000 monthly</span><p class="wh">92% goes straight to the schools. Audited yearly.</p></div></div></div>
@@ -2156,7 +2163,7 @@ Sold out            until 14 Feb       from 15 Feb
       </div>
     </article>
     <article class="hl-card" id="buy-or-finance" data-carrier="control" data-inter="slider" data-niches="automotive furniture-home real-estate jewelry fitness-gym">
-      <div class="hl-shot rv-clip" data-shot><div class="stage q24">
+      <div class="hl-shot rv-clip" data-shot aria-hidden="true"><div class="stage q24">
   <div class="hd"><h2>The Orient 3-seater · Rs 345,000</h2><p>Sheesham frame, linen covers you can wash. Pay it now, or over 12 months.</p></div>
   <div class="art"><svg viewBox="0 0 300 140" width="500" height="233" fill="none" stroke="#2b2520" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 72V34c0-10 6-16 16-16h180c10 0 16 6 16 16v38"/><path d="M150 18v58"/><path d="M98 18v58M202 18v58" opacity=".35"/><path d="M20 70c0-8 6-12 14-12s14 4 14 12v42H20z"/><path d="M252 70c0-8 6-12 14-12s14 4 14 12v42h-28z"/><path d="M48 80h204v32H48z"/><path d="M150 80v32"/><path d="M30 112l-4 16M270 112l4 16M60 112v10M240 112v10"/></svg></div>
   <div class="two">
@@ -2167,7 +2174,7 @@ Sold out            until 14 Feb       from 15 Feb
       <p class="fp">Deposit Rs 34,500 · 0% markup · total Rs 345,000 · with Meezan or HBL cards</p><span class="bt">Apply in 2 minutes</span></div>
   </div>
 </div></div>
-      <div class="hl-pshot fl-pshot" data-pshot><div class="ph z24"><h2>The Orient 3-seater · Rs 345,000</h2><p class="sb">Sheesham frame, washable linen covers.</p>
+      <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z24"><h2>The Orient 3-seater · Rs 345,000</h2><p class="sb">Sheesham frame, washable linen covers.</p>
   <div class="art"><svg viewBox="0 0 300 140" width="300" height="140" fill="none" stroke="#2b2520" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 72V34c0-10 6-16 16-16h180c10 0 16 6 16 16v38"/><path d="M150 18v58"/><path d="M98 18v58M202 18v58" opacity=".35"/><path d="M20 70c0-8 6-12 14-12s14 4 14 12v42H20z"/><path d="M252 70c0-8 6-12 14-12s14 4 14 12v42h-28z"/><path d="M48 80h204v32H48z"/><path d="M150 80v32"/><path d="M30 112l-4 16M270 112l4 16M60 112v10M240 112v10"/></svg></div><div class="sg" role="tablist" aria-label="How to pay"><span role="tab" aria-selected="false">Buy it</span><span role="tab" aria-selected="true" class="on">Pay monthly</span></div>
   <div class="pn2" aria-live="polite"><p class="pr tn">Rs 25,900<small> a month · 12 months</small></p>
   <div class="op"><em>Deposit</em><span class="on">10%</span><span>20%</span><span>30%</span></div><div class="op"><em>Months</em><span>6</span><span class="on">12</span><span>24</span></div>
@@ -2248,7 +2255,7 @@ node engine/cli.js   pricing quote-builder</code></div>
       <div>
         <p class="foot-sub"><b>15 labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
       </div>
-      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-copy aria-label="Copy the install command">Copy</button></div></div>
+      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div></div>
       <div class="foot-links"><a class="u" href="../playground/index.html">Try a brief</a><a class="u" href="../index.html#work">All work</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
     </div>
     <nav class="foot-map" aria-label="All labs, in page order">
@@ -2293,12 +2300,19 @@ node engine/cli.js   pricing quote-builder</code></div>
     const on = () => block.style.background = 'var(--accent)', off = () => block.style.background = '';
     a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); a.addEventListener('focus', on); a.addEventListener('blur', off);
   });
-  const copy = document.querySelector('[data-copy]'), cmd = document.querySelector('[data-cmd]');
+  const copy = document.querySelector('.foot [data-foot-copy]'), cmd = document.querySelector('.foot [data-cmd]');
   if (copy && cmd) copy.addEventListener('click', () => {
     const done = (t) => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(cmd.textContent).then(() => done('Copied'), () => done('Select it'));
     else done('Select it');
   });
+  const filt = document.querySelector('.hl-filter, .bk-bar');
+  if (filt) {
+    const stick = () => document.documentElement.style.setProperty('--hl-stick', (getComputedStyle(filt).position === 'sticky' ? filt.offsetHeight + 16 : 16) + 'px');
+    stick(); addEventListener('resize', stick);
+    const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) addEventListener('load', () => t.scrollIntoView(), { once: true });
+  }
   const els = document.querySelectorAll('.rv, .rv-clip');
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -2306,6 +2320,23 @@ node engine/cli.js   pricing quote-builder</code></div>
 })();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
+
+  document.querySelectorAll('[data-shot], [data-pshot]').forEach((b) => b.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]').forEach((e) => {
+    if (e.tabIndex < 0) return; e.dataset.tkTab = e.getAttribute('tabindex') ?? ''; e.setAttribute('tabindex', '-1');
+  }));
+  const tkRetab = (box) => {
+    box.querySelectorAll('[data-tk-tab]').forEach((e) => { const t = e.dataset.tkTab; t ? e.setAttribute('tabindex', t) : e.removeAttribute('tabindex'); e.removeAttribute('data-tk-tab'); });
+    // The copy gets ids of its own, so its gradients and aria references don't resolve to the card (which may be hidden).
+    const map = {}; box.querySelectorAll('[id]').forEach((e) => { map[e.id] = e.id + '--' + box.id; e.id = map[e.id]; });
+    if (!Object.keys(map).length) return;
+    const REF = ['aria-controls', 'aria-labelledby', 'aria-describedby', 'for'];
+    box.querySelectorAll('*').forEach((e) => [...e.attributes].forEach((a) => {
+      let v = a.value.replace(/url\(#([^)]+)\)/g, (m, i) => map[i] ? 'url(#' + map[i] + ')' : m);
+      if (REF.includes(a.name)) v = v.split(/\s+/).map((t) => map[t] || t).join(' ');
+      else if ((a.name === 'href' || a.name === 'xlink:href') && v[0] === '#' && map[v.slice(1)]) v = '#' + map[v.slice(1)];
+      if (v !== a.value) e.setAttribute(a.name, v);
+    }));
+  };
   const shots = document.querySelectorAll('[data-shot]');
   const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
   shots.forEach((b) => { fit(b); ro.observe(b); });
@@ -2361,7 +2392,7 @@ node engine/cli.js   pricing quote-builder</code></div>
     const c = document.getElementById(b.dataset.open);
     opener = b;
     dshot.innerHTML = c.querySelector('[data-shot]').innerHTML;
-    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0;
+    dphone.innerHTML = c.querySelector('[data-pshot]').innerHTML; dphone.scrollTop = 0; tkRetab(dshot); tkRetab(dphone);
     document.getElementById('hl-dname').textContent = c.querySelector('.hl-name').textContent;
     document.getElementById('hl-did').textContent = b.dataset.open;
     dlg.showModal(); size();

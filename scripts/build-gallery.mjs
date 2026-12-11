@@ -254,6 +254,7 @@ ${SHELL_CSS}
 .specs { margin: 24px 0 0; border-top: 1px solid var(--rule); }
 .specs div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 46px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .specs dt { color: var(--muted); } .specs dd { margin: 0; font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
+.specs dd a { position: relative; } .specs dd a::after { content: ""; position: absolute; inset: -12px -2px; }
 .font { font-size: 18px; } .sep { color: var(--muted); margin: 0 9px; }
 .sw { display: flex; align-items: center; min-width: 0; }
 .swatch { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(21, 19, 15, .16), 0 0 0 2px var(--paper); margin-right: -5px; transition: margin .5s var(--ease); }
@@ -265,7 +266,7 @@ ${SHELL_CSS}
 <body>
 <div class="grain" aria-hidden="true"></div>
 ${bar("work")}
-<main>
+<main id="main">
   <section class="intro" aria-labelledby="intro-title">
     <p class="intro-k mono rv"><span>Index of work</span><span>${new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span></p>
     <h1 id="intro-title" class="rv"><span>${WORDS[work.length] ?? work.length} websites,</span><span>each designed</span><em>from a single sentence.</em></h1>
@@ -291,7 +292,7 @@ ${playground ? `
   </section>` : ""}
 ${labs.length ? `
   <section class="labs" aria-labelledby="labs-title">
-    <div class="sec-head"><p class="mono rv">Laboratory</p><h2 id="labs-title" class="rv">The parts, <em>taken apart.</em></h2><p class="rv">Fourteen working rooms where every header and its phone menu, every hero, every scroll-driven product story, every stats section, every work and gallery section, every features section, every how-it-works section, every team section, every pricing section, every testimonials section, every FAQ, every contact and booking section, every footer and every scroll moment can be seen on its own before it goes into a site.</p></div>
+    <div class="sec-head"><p class="mono rv">Laboratory</p><h2 id="labs-title" class="rv">The parts, <em>taken apart.</em></h2><p class="rv">${WORDS[labs.length] ?? labs.length} working rooms where every header and its phone menu, every hero, every scroll-driven product story, every stats section, every work and gallery section, every features section, every how-it-works section, every team section, every pricing section, every testimonials section, every FAQ, every contact and booking section, every footer and every scroll moment can be seen on its own before it goes into a site.</p></div>
     ${labs.map(labCard).join("\n    ")}
   </section>` : ""}
 

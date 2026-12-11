@@ -631,6 +631,12 @@ dialog { color: var(--text); }
   .fbrand, .fcontact { grid-column: 1 / -1; }
   .fcols ul a { min-height: 44px; }
 }
+
+/* QA 2026-12: bigger tap areas on phones, same look (an invisible hit area around small links and buttons). */
+@media (max-width: 860px) {
+  footer.foot nav li a { position: relative; }
+  footer.foot nav li a::before { content: ""; position: absolute; inset: 0px -6px; }
+}
 </style>
 </head>
 <body>

@@ -301,6 +301,16 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* QA 2026-12: bigger tap areas on phones, same look (an invisible hit area around small links and buttons). */
+@media (max-width: 860px) {
+  .wordmark, .visit dd a, dd a, .site-footer nav a { position: relative; }
+  .wordmark::before, .visit dd a::before, dd a::before, .site-footer nav a::before { content: ""; position: absolute; inset: -12px -8px; }
+  .text-btn { position: relative; }
+  .text-btn::before { content: ""; position: absolute; inset: -9px -6px; }
+  .cta { position: relative; }
+  .cta::before { content: ""; position: absolute; inset: -6px 0px; }
+}
 </style>
 </head>
 <body class="grain">

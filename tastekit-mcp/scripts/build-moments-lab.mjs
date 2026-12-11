@@ -31,7 +31,7 @@ const demos = {
 </section>`,
   "zoom-through-hero": `<section class="zoom" aria-labelledby="zoom-title">
   <div class="zoom-stage">
-    <div class="zoom-copy"><h1 id="zoom-title" style="font-size:clamp(2.5rem,7vw,6rem);max-width:14ch">Zoom-through hero</h1></div>
+    <div class="zoom-copy"><h2 id="zoom-title" style="font-size:clamp(2.5rem,7vw,6rem);max-width:14ch;margin:0">Zoom-through hero</h2></div>
     <div class="zoom-frame"><img src="${photo("haveli", "", [16, 9])}" alt="A haveli courtyard at dusk"></div>
   </div>
 </section>`,
@@ -143,7 +143,7 @@ ${MOMENTS.map((m) => `/* ---- ${m.id} ---- */\n${m.css}`).join("\n")}
 <body>
 <div class="grain" aria-hidden="true"></div>
 ${bar("moments", "..")}
-<main>
+<main id="main">
   <section class="ml-intro" aria-labelledby="ml-title">
     <p class="ml-k mono rv"><span>Moments Lab</span><span>${MOMENTS.length} moments · ${pinned} pin the screen</span></p>
     <h1 id="ml-title" class="rv"><span>${WORDS[MOMENTS.length] ?? MOMENTS.length} moments</span><em>worth scrolling for.</em></h1>
@@ -155,7 +155,7 @@ ${bar("moments", "..")}
       <li class="rv" style="--d:${(i * 0.04).toFixed(2)}s"><a href="#${m.id}"><span class="mono">M${pad(i + 1)}</span><span class="ml-name">${esc(m.name)}</span><span class="mono"><i class="ml-dot${m.pins ? "" : " off"}"></i>${m.pins ? "Pins" : "Scrolls freely"}</span><span class="mono">${esc(m.minLevel)}</span><span class="mono">${needs(m)}</span><span class="ml-go" aria-hidden="true">↓</span></a></li>`).join("")}
     </ol>
   </nav>
-${MOMENTS.map((m, i) => `${intro(m, i)}\n${demos[m.id]}\n<div class="spacer"></div>`).join("\n")}
+${MOMENTS.map((m, i) => `${intro(m, i)}\n${demos[m.id].replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"')}\n<div class="spacer"></div>`).join("\n")}
 </main>
 ${foot("..", "moments")}
 <script>
