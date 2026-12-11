@@ -23,6 +23,9 @@ export const EXCLUDE_WHY = {
     "serious-reading": "the brand is serious and text-heavy (it would cost small-text legibility)",
     "few-pages": "the site has fewer than about 15 pages",
     "one-page": "it is a one-page site",
+    "no-reviews": "the brief names no reviews (no score, count or source to cite)",
+    "no-case-studies": "the brief has no written case studies to tell or link to",
+    "no-places": "the brief names no places with their own figures (a total is not a map)",
 };
 /** How many people the brief says there are ("a team of 14", "40 staff", "four partners"), if it says. */
 const NUM_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
@@ -33,7 +36,7 @@ export function teamSize(text) {
     return /^\d+$/.test(m[1]) ? +m[1] : NUM_WORDS[m[1].toLowerCase()];
 }
 const MANY_PEOPLE = /\b(?:directory|find a (?:doctor|lawyer|agent|specialist)|hospitals?|branches|offices in|across \d+ (?:cities|offices|branches))\b/i;
-const FACES = /\b(?:photos? of (?:the |our )?(?:team|staff|doctors?|people|founders?|chefs?|trainers?|partners|us|customers|clients|guests|students|patients|donors|families|members)|(?:team|staff|customer|client|guest|member) photos?|group photo|headshots?|portraits?|photoshoot|photo ?shoot|video testimonials?)\b/i;
+const FACES = /\b(?:photos? of (?:the |our )?(?:team|staff|doctors?|people|founders?|chefs?|trainers?|partners|us|customers|clients|guests|students|patients|donors|families|members)|(?:team|staff|customer|client|guest|member) photos?|group photo|headshots?|portraits?|photoshoot|photo ?shoot|video testimonials?|real photos|we have photos)\b/i;
 const NO_FACES = /\b(?:no (?:team |staff |real )?(?:photos?|headshots?|portraits?|pictures|faces)|without (?:photos?|headshots?|faces)|faceless)\b/i;
 const SPLIT = /\b(?:where (?:the|your) (?:money|donations?|gift) goes|(?:of )?every (?:rupee|dollar|pound|euro)|overheads?|spending (?:split|breakdown)|cost breakdown|audited (?:accounts|split|spending)|\d+\s?% (?:(?:goes|go|went) )?(?:to|on|into) (?:programmes|programs|schools|the field|running costs|admin))\b/i;
 const INDIVIDUALS = /\b(?:freelancers?|individuals|self-employed|creators|solo (?:workers|founders)|households?|homeowners|parents|students|patients|donors|diners|shoppers|families)\b/i;
@@ -68,6 +71,12 @@ const CLASS_NICHES = new Set(["fitness-gym", "edtech"]);
 const ONLINE_ONLY = /\b(?:online[- ]only|no (?:shop|store|office|premises)|fully online|remote[- ]first|100% online)\b/i;
 const PREMISES = /\b(?:visit us|walk[- ]?in|our (?:shop|store|office|clinic|branch|showroom|studio)|opening hours|open (?:daily|from)|address|located (?:at|in))\b/i;
 const MANY_PLACES = /\b(?:branches|outlets|(?:two|three|four|five|six|\d+)\s+(?:offices|branches|locations|cities|outlets|stores|shops|clinics|campuses)|offices in \w+ (?:and|&) \w+|locations in)\b/i;
+const REVIEWS = /\b(?:reviews?|rated|ratings?|\d(?:\.\d)?\s?(?:stars?|★)|google rating|tripadvisor|trustpilot|yelp|daraz|app store rating|play store rating)\b/i;
+const CASES = /\b(?:case stud(?:y|ies)|client stories|customer stories|success stories|stories from (?:our )?(?:clients|customers)|results for|clients? (?:like|include)|worked with)\b/i;
+const QUOTES = /\b(?:testimonials?|quotes? from|reviews?|what (?:our )?(?:clients|customers|guests|parents|students|patients|donors) say|kind words|feedback from)\b/i;
+const NUM = "(?:\\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)";
+const PLACES = new RegExp(`\\b(?:${NUM}\\s+(?:cities|towns|districts|provinces|regions|countries|branches|outlets|locations|campuses|offices)|(?:branches|outlets|offices|locations|campuses|clinics|schools|stores|shops) (?:in|across) [A-Z][a-z]+(?:,\\s*[A-Z][a-z]+)*,?\\s+(?:and|&)\\s+[A-Z][a-z]+|nationwide|chain of|across ${NUM} (?:cities|districts|provinces|countries))\\b`);
+const EMAIL = /\b[\w.+-]+@[\w-]+\.\w|\be-?mail\b/i;
 const PHONE = /(?:\+?\d[\d\s-]{8,}\d)|\b(?:call us|call now|phone|tel(?:ephone)?|landline|helpline|hotline|uan|whatsapp)\b/i;
 export function briefFacts(b, nicheId) {
     const text = [b.product, b.goal, b.content, b.references, b.pageType].filter(Boolean).join(" ");
@@ -93,6 +102,12 @@ export function briefFacts(b, nicheId) {
         individuals: aud !== "b2b" && (aud === "consumer" || INDIVIDUALS.test([b.product, b.audience].filter(Boolean).join(" "))),
         pages: pageCount(text, nicheId),
         serious: (!!nicheId && SERIOUS_NICHES.has(nicheId) && !PLAYFUL_FEEL.test(b.vibe ?? "")) || SERIOUS_FEEL.test(b.vibe ?? ""),
+        reviews: REVIEWS.test(text),
+        cases: CASES.test(text),
+        quotes: QUOTES.test(text),
+        places: PLACES.test(text) || MANY_PLACES.test(text),
+        ownPhotos: PHOTO_WORDS.test(text),
+        email: EMAIL.test([b.product, b.goal, b.content, b.nav].filter(Boolean).join(" ")),
     };
 }
 /** The first rule of a recipe that holds for this brief (the recipe is then out), or undefined. */
@@ -114,7 +129,10 @@ export function excludedBy(rules, f) {
                                                             : r === "serious-reading" ? f.serious
                                                                 : r === "few-pages" ? f.pages < 15
                                                                     : r === "one-page" ? f.pages <= 1
-                                                                        : false);
+                                                                        : r === "no-reviews" ? !f.reviews
+                                                                            : r === "no-case-studies" ? !f.cases
+                                                                                : r === "no-places" ? !f.places
+                                                                                    : false);
 }
 /** Take recipes whose own rules hold out of a picker's scored list (asked recipes are picked before this runs). */
 export function enforceExclusions(scored, rulesOf, f) {

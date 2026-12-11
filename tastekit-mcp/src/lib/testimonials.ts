@@ -5,7 +5,7 @@ import type { FeatureRecipe } from "../data/features.js";
 import type { FooterRecipe } from "../data/footers.js";
 import { TESTIMONIAL_FAMILIES, TESTIMONIAL_PHONE_LAYOUTS, TESTIMONIAL_PHONE_RULES, TESTIMONIAL_PHONE_SUMMARY, TESTIMONIALS, getTestimonial, testimonialFamilyOf, type TestimonialNeed, type TestimonialRecipe } from "../data/testimonials.js";
 import { type Brief } from "./brief-utils.js";
-import { briefFacts, enforceExclusions } from "./exclusions.js";
+import { briefFacts, enforceExclusions, type BriefFacts } from "./exclusions.js";
 import type { SectionPattern } from "./library.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
@@ -180,13 +180,26 @@ ${TESTIMONIAL_PHONE_LAYOUTS[m.layout]}
 - **Every testimonials section on phones:** ${TESTIMONIAL_PHONE_RULES.join(" ")}`;
 }
 
+/**
+ * What the brief can't supply for this recipe (no quotes, no review score, no written case studies): the section is
+ * built with placeholders that say they are samples, never with invented customers, scores or results shown as real.
+ */
+export function sampleLine(t: TestimonialRecipe, f: BriefFacts): string {
+  const parts = [
+    !f.quotes ? (t.quotes[0] >= 9 ? `no quotes: a wall of samples is still samples, so write the wall's minimum (${t.quotes[0]} short ones) and put no count in the head until real ones exist` : `no quotes: write ${Math.min(t.quotes[1], Math.max(t.quotes[0], 3))} believable samples`) : "",
+    t.needs.includes("ratings") && !f.reviews ? "no review score: the score, count and source are a labelled placeholder ('Rating to come'), never a number" : "",
+    t.needs.includes("results") && !f.cases ? "no case studies: each result and fact is a labelled sample and the 'Read the story' link waits for a written story" : "",
+  ].filter(Boolean);
+  return parts.length ? `\n- **Sample content:** ${parts.join("; ")}. Each one carries a visible "Sample" label and \`data-replace\`; never present a sample as a real customer.` : "";
+}
+
 /** The compact testimonials block that goes into the build spec (the full recipe is one call away). */
-export function testimonialsBlock(td: TestimonialsDNA): string {
+export function testimonialsBlock(td: TestimonialsDNA, f?: BriefFacts): string {
   const t = td.recipe;
   const m = t.mobile;
   return `## Testimonials — ${t.name} (\`${t.id}\`, ${testimonialFamilyOf(t).name})
 ${td.asked ? "You asked for it." : `Why: ${td.why.join("; ")}.`} ${t.summary}
-- **Each testimonial:** ${t.quote} **Holds** ${t.quotes[0]}–${t.quotes[1]}, ${t.length} quotes. **Needs:** ${t.needs.map((n) => NEED_NOTE[n]).join("; ")}.
+- **Each testimonial:** ${t.quote} **Holds** ${t.quotes[0]}–${t.quotes[1]}, ${t.length} quotes. **Needs:** ${t.needs.map((n) => NEED_NOTE[n]).join("; ")}.${f ? sampleLine(t, f) : ""}
 - **Phone (${m.layout}):** ${m.order.map((o, i) => `${i + 1}) ${o}`).join(" ")}. All: ${TESTIMONIAL_PHONE_SUMMARY}
 Full recipe (layers, grid, type, wireframe, phone plan): \`get_testimonials_catalog({ id: "${t.id}" })\`. Others: ${td.alternatives.map((a) => `\`${a.id}\``).join(", ")}.`;
 }

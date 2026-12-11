@@ -130,7 +130,8 @@ export function localFooter(text: string, nicheId: string | undefined, brief: Br
       .replace(/Phone and email as tel:\/mailto: links/g, email ? "The action as a button and the email as a mailto: link" : "The action as a button");
     if (t !== before) notes.push("No phone in the brief: the big contact slot carries the main action; never invent a number.");
   }
-  if (!EMAIL_IN.test(said) && /\bThe email address itself\b|\bthe contact email\b/i.test(t)) notes.push("No email in the brief: use the client's real address (ask for it); never invent one.");
+  if (!EMAIL_IN.test(said) && /\bThe email address itself\b/.test(t)) notes.push(`No email in the brief, and this footer's headline IS the email: set a placeholder at the same size (\`[REPLACE] hello@your-domain\`, with \`data-replace\`) until the client gives the real address, never a made-up address that looks real; the phone's full-width button is '${pageAction(nicheId, brief)}'.`);
+  else if (!EMAIL_IN.test(said) && /\bthe contact email\b/i.test(t)) notes.push("No email in the brief: use the client's real address (ask for it); never invent one.");
   if (!SOCIAL_IN.test(said) && /\bsocial\b|Follow us/i.test(t)) notes.push("Social links only for accounts the client names (none in the brief): leave them out or ask.");
   return notes.length ? `${t}\n- **For this brief:** ${notes.join(" ")}` : t;
 }

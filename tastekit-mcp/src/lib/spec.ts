@@ -3,11 +3,11 @@ import { MOTION, REDUCED_MOTION_BASE, REVEAL_OBSERVER, type MotionRecipe } from 
 import { PAGE_STRUCTURES } from "../data/brief.js";
 import { type Brief, motionLevel, statedPrices, themeChoice, type MotionLevel } from "./brief-utils.js";
 import { type DesignDNA, paletteSummary } from "./compose.js";
-import { library, type MotionPattern } from "./library.js";
+import { library, type MotionPattern, type SectionPattern } from "./library.js";
 import { systemCss } from "./systems.js";
 import { colorCss, shadeGuide, STEPS } from "./color.js";
 import { styleBlock } from "./styles.js";
-import { imageryBlock } from "./imagery.js";
+import { imageryBlock, standInLine } from "./imagery.js";
 import { footerBlock } from "./footer.js";
 import { featuresBlock } from "./features.js";
 import { testimonialsBlock } from "./testimonials.js";
@@ -23,7 +23,8 @@ import { backgroundBlock } from "./backgrounds.js";
 import { navBlock } from "./nav.js";
 import { heroBlock } from "./hero.js";
 import { localFooter, localSeals, localize, nicheCautions } from "./wording.js";
-import { bansLine, directionBans } from "./consistency.js";
+import { accentAskers, accentBudget, bansLine, directionBans, heroSurfaceLayer, opaqueSections, ROUNDED, sharpUi } from "./consistency.js";
+import { briefFacts, type BriefFacts } from "./exclusions.js";
 import { copyBlock } from "./copy.js";
 import { MOMENTS, type Moment } from "../data/moments.js";
 import { lineHeightFor, pickUiSystem, trackingFor, uiCssVars, uiResponsiveBlock, uiShapeBlock, uiTheme } from "./ui-system.js";
@@ -232,6 +233,20 @@ Use \`motion-reduce:\` variants (or the global reduced-motion block) on every an
 
   const list = (xs: string[]) => xs.map((x) => `- ${x}`).join("\n");
 
+  // The section recipes, built first: the page-level lines above them (accent budget, radius, surface) read them.
+  const facts = dna ? briefFacts(brief, dna.niche?.id) : undefined;
+  const surface = dna?.background && (dna.background.slot === "hero" || dna.background.slot === "page") ? heroSurfaceLayer(dna.hero.recipe.layers) : undefined;
+  const heroText = dna ? uprightHero(heroBlock(dna.hero) + bansLine(bans, heroBlock(dna.hero)), noItalic) + (surface ? `\n- **One surface:** layer 1 (${surface}) gives way to the page's \`${dna.background!.recipe.id}\` background; never a second texture or grid over it.` : "") : "";
+  const sectionText = dna ? [dna.story && storyBlock(dna.story), dna.stats && statsBlock(dna.stats), dna.work && workBlock(dna.work), dna.features && featuresBlock(dna.features), dna.process && processBlock(dna.process), dna.testimonials && testimonialsBlock(dna.testimonials, facts), dna.team && teamBlock(dna.team), dna.pricing && pricingBlock(dna.pricing), dna.faq && faqBlock(dna.faq), dna.contact && contactBlock(dna.contact)].filter(Boolean).map((b) => `\n${b}\n`).join("") : "";
+  const footerText = dna ? localFooter(footerBlock(dna.footer), dna.niche?.id, brief) + bansLine(bans, footerBlock(dna.footer)) : "";
+  const pageText = dna ? localize(navBlock(dna.nav) + "\n\n" + heroText + "\n\n" + layoutBlock(structure, dna, facts), dna.niche?.id, brief) : layoutBlock(structure, dna);
+  const asks = accentAskers(`\n${pageText}\n${sectionText}\n${footerText}`);
+  const sharp = !!dna && sharpUi(dna) && ROUNDED.test(`${pageText}${sectionText}${footerText}${dna.imagery.motifs.primary.css}${dna.imagery.motifs.accent?.css ?? ""}`);
+  const opaque = dna?.background?.slot === "page" ? opaqueSections(d, dna) : "";
+  const standIn = dna && facts && !facts.ownPhotos ? standInLine(dna.imagery) : "";
+  // Under a 0px direction the motif and placeholder CSS lose their small radii too (pills and circles stay).
+  const square = (t: string) => (sharp ? t.replace(/border-radius:\s*[1-9]\d?px/g, "border-radius: 0") : t);
+
   return `# Design spec — ${d.name}${dna?.niche ? ` × ${dna.niche.name}` : ""}
 > ${d.tagline}
 > Feeling to aim for: ${d.reference}
@@ -265,14 +280,14 @@ Accent share of the page: **${dna.colorSystem.accentShare}** (measured on ${dna.
 ${list(dna.colorSystem.rules)}
 - Muted text = the text colour at 60–80% opacity (or --muted). Separate sections with 1px hairlines / close tones; ${d.layout.some((l) => /inversion as the main rhythm/i.test(l)) ? "black/white inversion is this direction's rhythm, so inverted bands may repeat, but never two in a row and never more than one section in three" : dna?.layout.rhythm?.id === "rhythm-dark-light-switch" ? "the page rhythm inverts the hero and the closing section: those two are the page's only inverted bands" : "at most ONE inverted band"}.` : ""}
 
-${uiShapeBlock(ui)}
+${uiShapeBlock(ui)}${sharp ? "\n- **0px wins over the recipes:** this direction is square, so every recipe or motif below that rounds a panel, card, frame or tile (or gives a radius in px) is square here; only the pill for tags and true circles (avatars, dots, pins) stay round." : ""}
 
 ${dna?.style ? styleBlock(dna.style, dna.color, theme) + "\n" : ""}
 ## Layout
-${list(d.layout)}${accentBudgetLine(d)}
+${list(d.layout)}${accentBudgetLine(d, dna, asks)}
 
-${dna ? localize(navBlock(dna.nav) + "\n\n" + uprightHero(heroBlock(dna.hero) + bansLine(bans, heroBlock(dna.hero)), noItalic) + "\n\n" + layoutBlock(structure, dna), dna.niche?.id, brief) : layoutBlock(structure, dna)}
-${dna?.story ? "\n" + storyBlock(dna.story) + "\n" : ""}${dna?.stats ? "\n" + statsBlock(dna.stats) + "\n" : ""}${dna?.work ? "\n" + workBlock(dna.work) + "\n" : ""}${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna?.team ? "\n" + teamBlock(dna.team) + "\n" : ""}${dna?.pricing ? "\n" + pricingBlock(dna.pricing) + "\n" : ""}${dna?.faq ? "\n" + faqBlock(dna.faq) + "\n" : ""}${dna?.contact ? "\n" + contactBlock(dna.contact) + "\n" : ""}${dna ? "\n" + localFooter(footerBlock(dna.footer), dna.niche?.id, brief) + bansLine(bans, footerBlock(dna.footer)) + "\n" : ""}
+${pageText}
+${sectionText}${dna ? "\n" + footerText + "\n" : ""}
 
 ${uiResponsiveBlock(ui, !!dna?.nav)}
 
@@ -282,7 +297,7 @@ ${list(d.components)}
 ## Motion — ${level}
 ${level === "none" ? "No animation beyond 150ms colour/opacity hover transitions." : dna?.motion ? motionBlock(dna.motion, level, recipes) : `Personality: ${d.motion.personality}\nEasing: \`${d.motion.easing}\` · Durations: ${d.motion.durations}\n${recipeBlocks}`}
 
-${dna ? imageryBlock(dna.imagery, "", dna.background?.from === "motif" ? dna.background.recipe.id : undefined, false) + (dna.background ? `\n\n${backgroundBlock(dna.background)}` : "") + `\n\nDirection notes on imagery:\n${list(d.imagery)}` : `## Imagery\n${list(d.imagery)}`}
+${dna ? square(imageryBlock(dna.imagery, standIn, dna.background?.from === "motif" ? dna.background.recipe.id : undefined, false)) + (dna.background ? `\n\n${backgroundBlock(dna.background, opaque)}` : "") + `\n\nDirection notes on imagery:\n${list(d.imagery)}` : `## Imagery\n${list(d.imagery)}`}
 
 ${dna ? copyBlock(dna.copy, { niche: dna.niche, headlineRule: ty?.system?.type.headlineCopy, content: brief.content, fetch: COPY_FETCH }) + `\n\nDirection notes on copy:\n${list(d.copy)}` : `## Copy\n${list(d.copy)}\n${brief.content ? `\nUse the user's real content:\n> ${brief.content.slice(0, 2000)}` : "\nNo content was provided: write specific, believable copy for THIS product and mark anything invented with [REPLACE]."}`}
 
@@ -313,12 +328,16 @@ function stickyStackLine(slots: string[]): string {
     : " No section on this page fits one screen without a form, grid or list, so apply it nowhere and let the page scroll normally.";
 }
 
-/** A direction that caps the accent ("max 3 places") outranks recipes that each ask for it. */
-function accentBudgetLine(d: Direction): string {
-  const rule = d.layout.find((l) => /\baccent\b[^.]*\b(?:max|at most|exactly)\s+(\w+)\s+places\b/i.test(l));
-  if (!rule) return "";
-  const n = rule.match(/\b(?:max|at most|exactly)\s+(\w+)\s+places\b/i)![1];
-  return `\n- **Accent budget (${n} places) beats the recipes:** recipes below that each ask for the accent (a nav button, units, rings, arrows, underlines) share these ${n}. Spend them on the main action first, then the one or two things the page is about; everything else uses ink or a primary shade.`;
+/** A direction that caps the accent ("max 3 places"), or a colour system that gives it one job, outranks recipes that
+ *  each ask for it: the direction's cap is always printed; one job only when the chosen recipes ask past it. */
+function accentBudgetLine(d: Direction, dna: DesignDNA | undefined, asks: string[]): string {
+  const b = accentBudget(d, dna);
+  if (!b) return "";
+  if (b.why === "direction") {
+    const n = d.layout.find((l) => /\baccent\b[^.]*\bplaces\b/i.test(l))!.match(/\b(?:max|at most|exactly)\s+(\w+)\s+places\b/i)![1];
+    return `\n- **Accent budget (${n} places) beats the recipes:** recipes below that each ask for the accent (a nav button, units, rings, arrows, underlines) share these ${n}. Spend them on the main action first, then the one or two things the page is about; everything else uses ink or a primary shade.`;
+  }
+  return asks.length > b.n ? `\n- **Accent budget (one job) beats the recipes:** ${asks.join(", ")} each ask for the accent; it does one job here, the main action's button. Every other accent they name (units, rings, links, underlines, glows) uses ink or a primary shade.` : "";
 }
 
 /** The weights the links load: anything a direction, recipe or system names outside them snaps to the nearest. */
@@ -543,7 +562,10 @@ The ONLY emphasis device in section headlines (the hero follows its recipe, alwa
 ${library().typeRules.treatments.length ? `\nOptional extra signature (once at most): **${library().typeRules.treatments.find((x) => x.personality.some((q) => t.personality.includes(q)))?.name ?? library().typeRules.treatments[0].name}**.` : ""}`;
 }
 
-function layoutBlock(structure: { key: string; sections: string[]; antiTemplate: string }, dna?: DesignDNA): string {
+/** A layout pattern that prints a review score, count or sources. */
+const SCORE_PATTERN = /\b(?:aggregate rating|review count|rating with|star rating|score at \d)/i;
+
+function layoutBlock(structure: { key: string; sections: string[]; antiTemplate: string }, dna?: DesignDNA, facts?: BriefFacts): string {
   if (!dna || !dna.layout.sections.length) {
     return `## Page structure (${structure.key})
 ${structure.sections.map((s, i) => `${i + 1}. ${s}`).join("\n")}
@@ -551,10 +573,13 @@ ${structure.sections.map((s, i) => `${i + 1}. ${s}`).join("\n")}
 **Anti-template:** ${structure.antiTemplate}`;
   }
   const L = dna.layout;
+  // A niche's own pattern whose full recipe (wireframe, phone plan) lives in the layout catalog prints from there.
+  const full = (slot: string, p: SectionPattern) => (p.wireframe ? p : library().layout.sections[slot]?.find((x) => x.id === p.id)) ?? p;
   const secs = L.sections
+    .map((s) => ({ ...s, pattern: full(s.slot, s.pattern) }))
     .map(
       (s, i) =>
-        `${i + 1}. **${s.slot} — ${s.pattern.name}** (\`${s.pattern.id}\`)\n   ${s.pattern.id === dna.hero?.recipe.id ? "Full recipe in the **Hero** block below." : s.pattern.description}${s.mustHave?.length ? `\n   **Must include for this niche:** ${s.mustHave.join("; ")}` : ""}${s.pattern.wireframe ? `\n   \`\`\`\n${s.pattern.wireframe
+        `${i + 1}. **${s.slot} — ${s.pattern.name}** (\`${s.pattern.id}\`)\n   ${s.pattern.id === dna.hero?.recipe.id ? "Full recipe in the **Hero** block below." : s.pattern.description}${s.mustHave?.length ? `\n   **Must include for this niche:** ${s.mustHave.join("; ")}` : ""}${facts && !facts.reviews && SCORE_PATTERN.test(`${s.pattern.name} ${s.pattern.description}`) ? "\n   **No reviews in the brief:** the score, count and sources are a labelled sample (`data-replace`) until the real ones are given; never a rating shown as real." : ""}${s.pattern.wireframe ? `\n   \`\`\`\n${s.pattern.wireframe
           .split("\n")
           .map((l) => "   " + l)
           .join("\n")}\n   \`\`\`` : ""}`,

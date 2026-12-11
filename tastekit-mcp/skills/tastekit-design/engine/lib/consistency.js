@@ -3,7 +3,7 @@
 // drifting gradient). Plus the page-level rules that keep a spec from contradicting itself (one history section).
 import { contrast, hexToRgb, rgbToOklch } from "./color.js";
 import { briefFacts, excludedBy, patternExcluded } from "./exclusions.js";
-import { PER_ITEM, RECIPE_IMAGES } from "./imagery.js";
+import { OWN_PLACE_SHOT, PER_ITEM, RECIPE_IMAGES } from "./imagery.js";
 import { statedPrices } from "./brief-utils.js";
 /** Hue words in a never-do line, as OKLCH hue ranges. */
 const HUE_BANS = [
@@ -47,6 +47,44 @@ export function bansLine(b, text) {
 export const DIRECTION_GRID = /\b\d+-column grid\b|\bcolumns? \d+\s*[-–]\s*\d+\b|\bmulti-column\b|\bcompact sidebar\b|^bento grid\b/i;
 /** Sections that tell the business's history. A page gets one; three in a row repeat each other. */
 export const HISTORY_IDS = new Set(["milestone-line", "since-year", "company-timeline", "story-heritage-block-thumb-row", "story-timeline-alternating-years"]);
+// ---------- page-level rules a recipe can't see on its own ----------
+/** The catalog blocks of a spec (one per section recipe), by their "## Name — " heading. */
+const RECIPE_BLOCKS = /^(?:Nav|Hero|Motion story|Stats|Work|Features|How it works|Testimonials|Team|Pricing|FAQ|Contact|Footer) — /;
+/** The section recipes whose block asks for the accent (a button, units, a ring, an underline, a pin). */
+export function accentAskers(spec) {
+    return spec.split("\n## ").filter((b) => RECIPE_BLOCKS.test(b) && /\baccent\b(?![-_])/i.test(b)).map((b) => b.slice(0, b.indexOf(" — ")));
+}
+/** How many places the page may spend the accent: the direction's cap ("max 3 places") or a colour system that gives
+ *  it one job. A recipe that asks for it past that number gets ink or a primary shade instead. */
+export function accentBudget(d, dna) {
+    const rule = d.layout.find((l) => /\baccent\b[^.]*\b(?:max|at most|exactly)\s+(\w+)\s+places\b/i.test(l));
+    if (rule) {
+        const w = rule.match(/\b(?:max|at most|exactly)\s+(\w+)\s+places\b/i)[1];
+        return { n: Number(w) || { one: 1, two: 2, three: 3, four: 4, five: 5 }[w.toLowerCase()] || 3, why: "direction" };
+    }
+    if (dna?.colorSystem?.id === "one-job-accent")
+        return { n: 1, why: "one-job" };
+    return undefined;
+}
+/** Why this page's sections are opaque (so a fixed page layer behind them never shows), or "". */
+export function opaqueSections(d, dna) {
+    if (dna.layout.rhythm?.id === "rhythm-sticky-stack" || dna.motion?.moments.some((m) => m.moment.id === "stacked-sticky-sections"))
+        return "the sticky stack needs opaque sections";
+    if (dna.layout.rhythm?.id === "rhythm-colour-chapters")
+        return "each section is its own full-bleed colour";
+    if (d.layout.some((l) => /\bsolid colou?r backgrounds\b/i.test(l)))
+        return "the direction fills its sections with solid colour";
+    return "";
+}
+/** The hero recipe's back layer when it is a surface of its own (a grid, a texture, a glow, a gradient canvas). */
+export function heroSurfaceLayer(layers) {
+    const l = layers[0] ?? "";
+    return /\b(?:grid|texture|grain|noise|glow|gradient|dots|halftone|swoosh)\b/i.test(l) ? l : undefined;
+}
+/** The UI is square everywhere (a 0px direction): recipe radii give way to it. */
+export const sharpUi = (dna) => dna.ui.radius.button === 0 && dna.ui.radius.card === 0 && dna.ui.radius.image === 0;
+/** A recipe or motif that still rounds something (a radius in px under 100, a "rounded" panel or frame). */
+export const ROUNDED = /border-radius:\s*[1-9]\d?px|\brounded (?:panel|card|frame|corners|tiles?|hero frame)\b|\bone big rounded\b|\d+px corners\b/i;
 /**
  * Every class of contradiction the showcase builds found inside one spec: italic asked of a face with no italic,
  * gradients under a direction that bans them, count-ups from 0 against the anti-slop rule, "one inverted band" against
@@ -216,6 +254,28 @@ export function specConflicts(d, brief, dna, spec) {
         add("footer", "a star rating in the footer for a brief with no reviews");
     if (/\b[Pp]hone and email (?:in large type|at \d)/.test(footerBlockText) && !/(?:\+?\d[\d\s-]{8,}\d)|\b(?:call us|call now|phone|tel(?:ephone)?|landline|helpline|hotline|uan|whatsapp)\b/i.test(said))
         add("footer", "the footer's big slot is a phone number the brief doesn't have");
+    // Round three: content the brief doesn't have is a labelled sample, and page-level rules outrank the recipes.
+    const testi = block("Testimonials — ");
+    const t = dna.testimonials?.recipe;
+    if (t && (!facts.quotes || (t.needs.includes("ratings") && !facts.reviews) || (t.needs.includes("results") && !facts.cases)) && !/\*\*Sample content:\*\*/.test(testi))
+        add("sample", `${t.id} is built on quotes, scores or results the brief doesn't give, and the spec never says to label them as samples`);
+    if (/The email address itself/.test(dna.footer.recipe.closingBand) && !facts.email && !/\[REPLACE\] hello@/.test(footerBlockText))
+        add("footer", `${dna.footer.recipe.id}'s headline is an email the brief doesn't give, with no placeholder`);
+    if (!facts.ownPhotos && dna.imagery.shots.some((x) => x.of !== "tile" && OWN_PLACE_SHOT.test(x.subject)) && !/\*\*No photos from the client/.test(spec))
+        add("imagery", "the plan asks for photos of this business's own place, work or people, which the brief doesn't have");
+    for (const x of dna.imagery.shots)
+        if (/all photos or all drawn/i.test(x.subject) && /\ba row without one\b/i.test(x.subject))
+            add("imagery", `${x.slot}: ${x.count} photos under an all-or-none rule that lets rows go without one`);
+    const budget = accentBudget(d, dna);
+    const asks = accentAskers(spec);
+    if (budget && asks.length > budget.n && !/\*\*Accent budget \([^)]*\) beats the recipes:\*\*/.test(spec))
+        add("accent", `${asks.join(", ")} ask for the accent; the page allows ${budget.n}`);
+    if (dna.background?.slot === "page" && opaqueSections(d, dna) && !/\*\*Opaque sections\*\*/.test(block("Background — ")))
+        add("background", `${dna.background.recipe.id} is a fixed layer behind sections that are opaque (${opaqueSections(d, dna)})`);
+    if (dna.background && ["hero", "page"].includes(dna.background.slot) && heroSurfaceLayer(dna.hero.recipe.layers) && !/\*\*One surface:\*\*/.test(hero))
+        add("background", `the hero draws its own surface (${heroSurfaceLayer(dna.hero.recipe.layers)}) under the ${dna.background.recipe.id} background`);
+    if (sharpUi(dna) && ROUNDED.test(spec.slice(spec.indexOf("\n## Layout"), spec.indexOf("\n## Never do"))) && !/\*\*0px wins over the recipes:\*\*/.test(spec))
+        add("radius", `${d.id} is 0px but a recipe or motif still rounds something`);
     if (statedPrices([brief.product, brief.content].filter(Boolean).join(" ")).length && (!/\*\*Stated price:\*\*/.test(spec) || !dna.layout.sections.some((s) => s.slot === "pricing" || s.slot === "menu-list" || s.slot === "product-grid")))
         add("price", "the brief states a price the page has no place for");
     return out;

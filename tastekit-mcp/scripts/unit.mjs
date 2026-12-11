@@ -60,9 +60,10 @@ import { moodFitsDirection } from "../dist/lib/compose.js";
 import { statedPrices } from "../dist/lib/brief-utils.js";
 import { EXCLUDE_WHY, PATTERN_EXCLUDE, briefFacts, excludedBy, patternExcluded } from "../dist/lib/exclusions.js";
 import { localFooter, localSeals, localize, nicheCautions, pageAction } from "../dist/lib/wording.js";
-import { HISTORY_IDS, bannedHue, decorativeGradient, directionBans, frosted, specConflicts } from "../dist/lib/consistency.js";
-import { PER_ITEM, RECIPE_IMAGES, planShots } from "../dist/lib/imagery.js";
+import { HISTORY_IDS, ROUNDED, accentAskers, accentBudget, bannedHue, decorativeGradient, directionBans, frosted, heroSurfaceLayer, opaqueSections, sharpUi, specConflicts } from "../dist/lib/consistency.js";
+import { PER_ITEM, RECIPE_IMAGES, planShots, standInLine } from "../dist/lib/imagery.js";
 import { textOnShades } from "../dist/lib/color.js";
+import { BriefSchema } from "../dist/lib/brief.js";
 import { navContext, navExtras } from "../dist/lib/nav.js";
 import { typographyReport } from "../dist/lib/reports.js";
 
@@ -2024,7 +2025,7 @@ t("backgrounds: the spec carries one compact Background block (≤ 500 chars) an
     const block = backgroundBlock(b);
     max = Math.max(max, block.length);
     assert.ok(block.length <= 500, `${q} v${v}: ${block.length} chars`);
-    assert.ok(spec.includes(block), `${q} v${v}: the spec carries the block`);
+    assert.ok(spec.includes(backgroundBlock(b, b.slot === "page" ? opaqueSections(d.direction, dna) : "")), `${q} v${v}: the spec carries the block`);
     assert.match(block, /4\.5:1/); assert.match(block, /get_background_catalog/);
     if (b.from === "motif") assert.ok(spec.includes(`build it from the **Background** block below (\`${b.recipe.id}\`)`), `${q} v${v}: motif CSS not written twice`);
     assert.equal((spec.match(/## Background — /g) ?? []).length, 1);
@@ -2237,7 +2238,7 @@ t("exclusions: a recipe is never picked against its own structured 'don't use wh
   assert.equal(excludedBy(["single-location"], f("offices in Lahore and Karachi", "law-consulting")), undefined);
   assert.equal(excludedBy(["no-phone"], f("book a call", "law-consulting")), "no-phone", "'book a call' is not a phone number");
   assert.equal(excludedBy(["no-phone"], f("WhatsApp 0300 5550188", "real-estate")), undefined);
-  assert.equal(Object.keys(EXCLUDE_WHY).length, 17);
+  assert.equal(Object.keys(EXCLUDE_WHY).length, 20);
   // the showcase picks the notes flagged
   assert.notEqual(SHOW.smashbros.dna.contact?.recipe.id, "availability-bar");
   assert.notEqual(SHOW.parhai.dna.stats?.recipe.id, "annotated-growth");
@@ -2610,6 +2611,136 @@ t("round two, self-check: specConflicts finds nothing over 30+ briefs × 3 varia
   const h = SHOW["hisaab-ai"];
   const pinned = { ...h.dna, motion: { ...h.dna.motion, moments: [...(h.dna.motion?.moments ?? []), { slot: "proof", moment: MOMENTS.find((m) => m.id === "stacked-sticky-sections") }, { slot: "story", moment: MOMENTS.find((m) => m.pins) }] } };
   assert.ok(specConflicts(h.d.direction, h.d.brief, pinned, h.spec).some((c) => c.rule === "pins"));
+});
+
+// ---------- round three: the showcase notes the round-two rebuilds left open ----------
+t("round three, picks: no staff photos → no portrait recipe; no places → no map; the new facts", () => {
+  const f = (b, n) => briefFacts({ product: b }, n);
+  // the facts
+  assert.equal(excludedBy(["no-places"], f(SHOWCASE.parhai, "nonprofit")), "no-places", "38 schools in rural Sindh is a total, not a map");
+  for (const b of ["a chain of 14 clinics in 6 cities", "branches in Lahore, Karachi and Multan", "schools in Thatta, Badin and Tharparkar", "offices in Lahore and Karachi"])
+    assert.equal(excludedBy(["no-places"], f(b, "health-clinic")), undefined, b);
+  assert.equal(excludedBy(["no-faces"], f(SHOWCASE["zameen-dha"], "real-estate")), "no-faces");
+  assert.equal(excludedBy(["no-faces"], f("an estate agency, we have real photos of the team", "real-estate")), undefined);
+  assert.equal(f(SHOWCASE.attarhouse, "beauty-skincare").reviews, false);
+  assert.equal(f("attar shop, 4.9 on Google from 320 reviews", "beauty-skincare").reviews, true);
+  assert.equal(f(SHOWCASE.parhai, "nonprofit").cases, false);
+  assert.equal(f("agency, case studies for Daraz and Jazz", "creative-agency").cases, true);
+  assert.equal(f(SHOWCASE.qanoon, "law-consulting").email, false);
+  assert.equal(f("law firm, write to hello@qanoon.pk", "law-consulting").email, true);
+  assert.equal(f(SHOWCASE["zameen-dha"], "real-estate").ownPhotos, false);
+  for (const r of ["no-reviews", "no-case-studies", "no-places"]) assert.ok(EXCLUDE_WHY[r], `${r} explained`);
+  // the data carries the rules
+  assert.ok(STATS_RECIPES.find((x) => x.id === "map-counts").excludeWhen?.includes("no-places"));
+  for (const p of TEAM_RECIPES.filter((x) => x.photo === "needs" && x.needs.includes("photos"))) assert.ok(p.excludeWhen?.includes("no-faces"), `${p.id} is built on portraits`);
+  // the showcase picks the notes flagged, every variant
+  for (const v of [0, 1, 2]) {
+    const pick = (b) => { const d = decide(b, {}, v); return composeDNA(d.brief, d.direction, v); };
+    const zameen = pick(SHOWCASE["zameen-dha"]), parhai = pick(SHOWCASE.parhai), gold = pick("fintech app for saving in gold, B2C, Rs 500 to start");
+    assert.ok(zameen.team?.recipe.photo !== "needs", `v${v}: ${zameen.team?.recipe.id} needs portraits the brief doesn't have`);
+    assert.notEqual(parhai.stats?.recipe.id, "map-counts", `v${v}`);
+    assert.notEqual(gold.stats?.recipe.id, "map-counts", `v${v}: an app with no places gets no map`);
+    for (const dna of [zameen, pick("a bold, playful website for my gym"), pick("yoga studio in Karachi, class passes")])
+      assert.ok(!dna.team || dna.team.recipe.photo !== "needs" || dna.team.photos, `v${v}: ${dna.team?.recipe.id} without staff photos`);
+  }
+  // asked by name still wins, and a brief with places can have the map
+  assert.equal(pickStats({ brief: { product: "a clinic", stats: "map-counts" }, nicheId: "health-clinic", rand: rng(1) }).recipe.id, "map-counts");
+  assert.equal(pickTeam({ brief: { product: "an estate agency", team: "portrait-grid-sheet" }, nicheId: "real-estate", rand: rng(1) }).recipe.id, "portrait-grid-sheet");
+  const maps = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickStats({ brief: { product: "a chain of 14 dental clinics in 6 cities across Pakistan" }, nicheId: "health-clinic", rand: rng(i) }).recipe.id);
+  assert.ok(maps.includes("map-counts"), `a brief that names its places can get the map: ${maps}`);
+});
+
+t("round three, honest content: samples are labelled, the email headline is a placeholder, stand-in photos, all-or-none menus", () => {
+  const has = (k, rule, x = {}) => specConflicts(SHOW[k].d.direction, SHOW[k].d.brief, x.dna ?? SHOW[k].dna, x.spec ?? SHOW[k].spec).some((c) => c.rule === rule);
+  // 1. reviews and case studies the brief doesn't give are labelled samples (rating-summary for Attar House, case stories for Parhai, a wall for Hisaab AI)
+  const block = (k, head) => { const s = SHOW[k].spec; const i = s.indexOf(`\n## ${head}`); return i < 0 ? "" : s.slice(i, s.indexOf("\n## ", i + 4)); };
+  for (const k of ["attarhouse", "parhai", "hisaab-ai", "qanoon"]) if (SHOW[k].dna.testimonials) {
+    assert.match(block(k, "Testimonials — "), /\*\*Sample content:\*\*[^\n]*"Sample" label/, k);
+    assert.ok(has(k, "sample", { spec: SHOW[k].spec.replace(/\n- \*\*Sample content:\*\*[^\n]*/, "") }), `${k}: no sample line is a conflict`);
+  }
+  if (SHOW.attarhouse.dna.testimonials?.recipe.id === "rating-summary") assert.match(block("attarhouse", "Testimonials — "), /no review score: the score, count and source are a labelled placeholder/);
+  if (SHOW.parhai.dna.testimonials?.recipe.needs.includes("results")) assert.match(block("parhai", "Testimonials — "), /no case studies: each result and fact is a labelled sample/);
+  if (SHOW["hisaab-ai"].dna.testimonials?.recipe.id === "drifting-rows") assert.match(block("hisaab-ai", "Testimonials — "), /no count in the head until real ones exist/);
+  const real = testimonialsBlock(SHOW.attarhouse.dna.testimonials, briefFacts({ product: "attar shop, 4.9 on Google from 320 reviews, testimonials from customers" }, "beauty-skincare"));
+  assert.doesNotMatch(real, /Sample content/, "real reviews in the brief: no sample line");
+  if (SHOW.smashbros.dna.layout.sections.some((s) => s.pattern.id === "proof-guest-rating-breakdown")) assert.match(SHOW.smashbros.spec, /\*\*No reviews in the brief:\*\* the score, count and sources are a labelled sample/);
+  // 4. a footer whose headline is the email, for a brief with no email: a placeholder at the same size, and the phone button is the main action
+  for (const k of ["qanoon", "parhai"]) if (SHOW[k].dna.footer.recipe.id === "quiet-email-headline") {
+    assert.match(block(k, "Footer — "), /\[REPLACE\] hello@your-domain/, k);
+    assert.ok(has(k, "footer", { spec: SHOW[k].spec.replace(/\[REPLACE\] hello@your-domain/g, "hello@") }), `${k}: an email headline with no address is a conflict`);
+  }
+  assert.match(block("qanoon", "Footer — "), /full-width button is 'Book a call'/);
+  // 5. photos of the business's own place, work or people when the brief has none: honest stand-ins
+  for (const k of ["zameen-dha", "qanoon", "attarhouse"]) {
+    assert.match(SHOW[k].spec, /\*\*No photos from the client \(none in the brief\):\*\*[^\n]*never a stock interior/, k);
+    assert.ok(has(k, "imagery", { spec: SHOW[k].spec.replace(/\n- \*\*No photos from the client[^\n]*/, "") }), `${k}: no stand-in line is a conflict`);
+  }
+  assert.equal(standInLine({ ...SHOW["zameen-dha"].dna.imagery, shots: [] }), "");
+  // 6. menu photos: all or none, and the count is one per row
+  const sm = SHOW.smashbros;
+  const menu = sm.dna.imagery.shots.find((s) => s.slot === "menu-list");
+  if (menu) {
+    assert.match(menu.subject, /all photos or all drawn, never a mix/);
+    assert.doesNotMatch(menu.subject, /a row without one/);
+    const old = { ...sm.dna, imagery: { ...sm.dna.imagery, shots: sm.dna.imagery.shots.map((s) => (s === menu ? { ...s, subject: "one round photo per menu row (a row without one gets a drawn thumb in the palette: all photos or all drawn, never three photos among twelve rows)" } : s)) } };
+    assert.ok(has("smashbros", "imagery", { dna: old }), "the old budget-vs-rule text is a conflict");
+  }
+});
+
+t("round three, page rules beat recipes: the accent budget, opaque sections under a page surface, 0px radius, one surface under the hero", () => {
+  const has = (k, rule, x = {}) => specConflicts(SHOW[k].d.direction, SHOW[k].d.brief, x.dna ?? SHOW[k].dna, x.spec ?? SHOW[k].spec).some((c) => c.rule === rule);
+  // 7. a colour system that gives the accent one job, with two recipes asking for it (Hisaab AI: hero and footer)
+  const h = SHOW["hisaab-ai"];
+  const budget = accentBudget(h.d.direction, h.dna), asks = accentAskers(h.spec);
+  if (budget && asks.length > budget.n) {
+    assert.match(h.spec, /\*\*Accent budget \(one job\) beats the recipes:\*\*/);
+    assert.ok(has("hisaab-ai", "accent", { spec: h.spec.replace(/\n- \*\*Accent budget \(one job\)[^\n]*/, "") }));
+  }
+  assert.deepEqual(accentAskers("\n## Hero — x\n- the accent pill\n## Imagery — y\nthe accent\n## Footer — z\nink only"), ["Hero"]);
+  assert.equal(accentBudget(getDirection("monochrome-ink"))?.n, 3);
+  // 8. a fixed page surface behind opaque sections (Parhai: paper grain + a sticky stack)
+  const p = SHOW.parhai;
+  if (p.dna.background?.slot === "page" && opaqueSections(p.d.direction, p.dna)) {
+    assert.match(p.spec, /\*\*Opaque sections\*\* \([^)]+\): a fixed layer behind them never shows; paint it on each light section instead/);
+    assert.ok(has("parhai", "background", { spec: p.spec.replace(/\n- \*\*Opaque sections\*\*[^\n]*/, "") }));
+  }
+  assert.equal(opaqueSections(p.d.direction, { ...p.dna, layout: { ...p.dna.layout, rhythm: { id: "rhythm-sticky-stack" } } }), "the sticky stack needs opaque sections");
+  // 9. a 0px direction: recipe radii give way (Parhai: the bento's rounded panel and the outlined-cards motif)
+  assert.ok(sharpUi(p.dna), "monochrome ink is square");
+  assert.match(p.spec, /\*\*0px wins over the recipes:\*\*/);
+  assert.doesNotMatch(p.spec.slice(p.spec.indexOf("## Graphic language")), /border-radius:\s*[1-9]\d?px/, "the motif CSS is square too");
+  assert.ok(has("parhai", "radius", { spec: p.spec.replace(/\n- \*\*0px wins over the recipes:\*\*[^\n]*/, "") }));
+  assert.ok(ROUNDED.test("set inside one rounded panel") && !ROUNDED.test("--radius-pill: 999px; border-radius: 0;"));
+  // 10. the hero draws its own grid under the page's WebGL background (Hisaab AI: theatre-isometric-object + silk-folds)
+  if (h.dna.background && heroSurfaceLayer(h.dna.hero.recipe.layers)) {
+    assert.match(h.spec, /\*\*One surface:\*\* layer 1 \(paper with a faint square grid\) gives way to the page's `silk-folds` background/);
+    assert.ok(has("hisaab-ai", "background", { spec: h.spec.replace(/\n- \*\*One surface:\*\*[^\n]*/, "") }));
+  }
+  assert.equal(heroSurfaceLayer(["paper"]), undefined);
+  // every generated spec obeys the new rules (34 briefs × 3 variants)
+  for (const { b, v, d, dna, spec } of R2) for (const c of specConflicts(d.direction, d.brief, dna, spec)) assert.fail(`${b} v${v}: ${c.rule} — ${c.detail}`);
+});
+
+t("round three, catalog and CLI: changelog-on-homepage has a full recipe, the help lists every catalog, the niche field names a real tool", () => {
+  // 11. the changelog pattern has a full layout recipe (wireframe, phone plan, when to leave it out) and the spec prints it
+  const full = library().layout.sections.proof.find((p) => p.id === "changelog-on-homepage");
+  assert.ok(full && full.wireframe && /375px/.test(full.description) && /leave it out/.test(full.description) && full.personality.length, "a recipe like its neighbours");
+  for (const k of ["id", "name", "wireframe", "description", "personality", "bestFor", "generic", "seenOn"]) assert.ok(k in full, k);
+  const h = SHOW["hisaab-ai"];
+  if (h.dna.layout.sections.some((s) => s.pattern.id === "changelog-on-homepage")) assert.match(h.spec, /\(`changelog-on-homepage`\)\n {3}A short dated list[^\n]*375px[\s\S]{0,400}View all releases ->/);
+  // it competes once: the niche's own pattern, never twice
+  for (const v of [0, 1, 2]) { const d = decide("Invoicing SaaS with release notes every week, free trial", {}, v); const dna = composeDNA(d.brief, d.direction, v); assert.ok(dna.layout.sections.filter((s) => s.pattern.id === "changelog-on-homepage").length <= 1); }
+  // 12. the CLI help lists every catalog command cli.ts accepts
+  const help = spawnSync("node", ["dist/cli.js", "--help"], { encoding: "utf8" }).stdout;
+  for (const c of ["nav", "hero", "story", "features", "process", "stats", "work", "team", "pricing", "testimonials", "faq", "contact", "footer", "backgrounds"]) {
+    assert.match(help, new RegExp(`\\n  ${c} \\[`), `help lists ${c}`);
+    assert.equal(spawnSync("node", ["dist/cli.js", c], { encoding: "utf8" }).status, 0, `${c} runs`);
+  }
+  // 13. the niche field points at the tool that lists niches (there is no list_niches)
+  const niche = BriefSchema.shape.niche.description;
+  assert.doesNotMatch(niche, /list_niches/);
+  assert.match(niche, /get_niche_playbook with no arguments/);
+  assert.doesNotMatch(readFileSync(new URL("../skills/tastekit-design/engine/lib/brief.js", import.meta.url), "utf8"), /list_niches/, "the skill's engine copy is rebuilt");
 });
 
 // ---------- headroom: moving spec text behind fetch calls and trimming the bundle change no decision ----------
