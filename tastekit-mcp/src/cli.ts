@@ -18,6 +18,7 @@ import { testimonialsCatalog } from "./lib/testimonials.js";
 import { processCatalog } from "./lib/process.js";
 import { pricingCatalog } from "./lib/pricing.js";
 import { statsCatalog } from "./lib/stats.js";
+import { faqCatalog } from "./lib/faq.js";
 import { heroCatalog } from "./lib/hero.js";
 import { readFileSync } from "node:fs";
 import { DIRECTIONS, getDirection } from "./data/directions.js";
@@ -82,6 +83,7 @@ const brief = (): Brief => ({
   process: flags.process,
   pricing: flags.pricing,
   stats: flags.stats,
+  faq: flags.faq,
 });
 
 switch (cmd) {
@@ -205,6 +207,12 @@ switch (cmd) {
   case "numbers":
   case "figures": {
     out(statsCatalog(pos.join(" ") || undefined));
+    break;
+  }
+  case "faq":
+  case "faqs":
+  case "questions": {
+    out(faqCatalog(pos.join(" ") || undefined));
     break;
   }
   case "footers":

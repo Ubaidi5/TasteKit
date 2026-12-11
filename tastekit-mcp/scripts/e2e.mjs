@@ -33,7 +33,7 @@ const GOOD = `<html><head><meta name="viewport" content="width=device-width, ini
 
 async function exercise(client, label) {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_copy_guide", "get_design_spec", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_niche_playbook", "get_pricing_catalog", "get_process_catalog", "get_stats_catalog", "get_testimonials_catalog", "get_typography", "get_visual_style", "list_directions", "recommend_directions", "start_design_brief"]);
+  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_copy_guide", "get_design_spec", "get_faq_catalog", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_niche_playbook", "get_pricing_catalog", "get_process_catalog", "get_stats_catalog", "get_testimonials_catalog", "get_typography", "get_visual_style", "list_directions", "recommend_directions", "start_design_brief"]);
   const prompts = (await client.listPrompts()).prompts.map((p) => p.name);
   assert.ok(prompts.includes("design"));
 
@@ -66,6 +66,14 @@ async function exercise(client, label) {
   assert.match(gym, /## Pricing — /, "decide_design carries the pricing block");
   const dental = await call("decide_design", { request: "a dental clinic in Lahore, 12,000 patients since 2009" });
   assert.match(dental, /## Stats — /, "decide_design carries the stats block when the brief has numbers");
+  const law = await call("decide_design", { request: "a law firm in Karachi, fixed fees, free first consultation" });
+  assert.match(law, /## FAQ — /, "decide_design carries the FAQ block when the niche or brief has real questions");
+  const fq = await call("get_faq_catalog", { id: "policy-table" });
+  assert.match(fq, /## FAQ — Table with the short answer in its own column/);
+  assert.match(fq, /Every FAQ on phones:/);
+  assert.match(fq, /aria-expanded/);
+  assert.match(await call("get_faq_catalog", {}), /# FAQ catalog — \d+ recipes in \d+ families/);
+  assert.match(await call("get_faq_catalog", { id: "topics" }), /topic-tabs/);
   const st = await call("get_stats_catalog", { id: "goal-progress" });
   assert.match(st, /## Stats — How close the goal is/);
   assert.match(st, /Every stats section on phones:/);
@@ -166,7 +174,7 @@ async function exercise(client, label) {
   const badDir = await client.callTool({ name: "get_design_spec", arguments: { directionId: "nope", product: "x", vibe: "y" } });
   assert.ok(badDir.isError);
 
-  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, features, testimonials, process, pricing, stats, footers, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
+  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, features, testimonials, process, pricing, stats, faq, footers, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
   return spec;
 }
 

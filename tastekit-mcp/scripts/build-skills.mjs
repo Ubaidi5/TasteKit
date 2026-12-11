@@ -27,6 +27,8 @@ const { pricingCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/prici
 const { PRICING_RECIPES, PRICING_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/pricing.js")).href);
 const { statsCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/stats.js")).href);
 const { STATS_RECIPES, STATS_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/stats.js")).href);
+const { faqCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/faq.js")).href);
+const { FAQ_RECIPES, FAQ_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/faq.js")).href);
 const write = (rel, text) => {
   const p = join(SK, rel);
   mkdirSync(dirname(p), { recursive: true });
@@ -367,6 +369,12 @@ console.error(`skills built: ${readdirSync(SK).map((d) => `${d} (${count(d)} md)
   let md = banner + statsCatalog() + "\n\n# Every stats section on phones\n" + STATS_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
   for (const p of STATS_RECIPES) md += "\n" + statsCatalog(p.id).replace(/^- \*\*Every stats section on phones:\*\*.*\n?/m, "").replace(/^- \*\*Every stats section stays honest:\*\*.*\n?/m, "") + "\n";
   write("tastekit-layout/references/stats.md", md);
+}
+// ---------- FAQ catalog ----------
+{
+  let md = banner + faqCatalog() + "\n\n# Every FAQ on phones\n" + FAQ_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
+  for (const p of FAQ_RECIPES) md += "\n" + faqCatalog(p.id).replace(/^- \*\*Every FAQ on phones:\*\*.*\n?/m, "").replace(/^- \*\*Every FAQ earns its place and works for everyone:\*\*.*\n?/m, "") + "\n";
+  write("tastekit-layout/references/faq.md", md);
 }
 
 
