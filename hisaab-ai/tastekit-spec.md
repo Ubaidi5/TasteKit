@@ -8,7 +8,7 @@
 node tastekit-mcp/dist/cli.js decide "Hisaab AI, an AI bookkeeping app for Pakistani freelancers, reads bank SMS and invoices, files your tax summary, free trial then Rs 1,500 a month, bold and futuristic"
 ```
 
-Engine round two (main ceaa9d2). The engine answer follows verbatim.
+Engine rounds three and four (main 8c18af3). The engine answer follows verbatim.
 
 ---
 
@@ -82,12 +82,7 @@ Line 1 flush left, line 2 flush right (or indented ~40%).
 The ONLY emphasis device in section headlines (the hero follows its recipe, always line-level). Never italicise, recolour or swap the font of a single word inside a sentence.
 
 Optional extra signature (once at most): **Oversized index numerals**.
-Typography rules:
-- Never ship a page whose ONLY families are from the overused list. At least the display face must have overuse 'low' (or 'medium' with a configured variable axis).
-- Use at most 2 families plus 1 optional mono/label accent. A single superfamily (e.g. IBM Plex, Red Hat, Mona/Hubot, Bespoke, EB Garamond) counts as one.
-- Contrast must be on at least two axes between display and body: classification (serif vs sans), width (condensed/extended vs normal), weight (≥300 units apart) or case. Two similar geometric sans faces together is a failure.
-- Display sizes use fluid clamp() and come from the spec's Type system (measured from real templates): either one giant moment (12–18vw wordmark) with modest headings everywhere else, or a strict small modular scale. Never every heading at big-slogan size.
-- Tracking scales inversely with size: body 0; 32–64px −0.01 to −0.02em; 64px+ −0.02 to −0.04em (grotesks), −0.01em max for high-contrast serifs (hairlines crowd).
+Typography rules: this pairing and the Type system already follow them (overused faces, family count, contrast axes, clamp sizes, tracking). Swapping fonts? `get_typography` with this brief's `product`, `vibe` and `directionId: "dev-noir"` lists them (engine: `typography --product … --vibe … --direction dev-noir`).
 - Direction's type attitude (applied to THESE fonts): Headlines in the display font 500 (not 700), tracking -0.04em, often with the second line in --muted.
 
 If the user dislikes the fonts, offer these alternatives: Panchang + Supreme · Melodrama + Panchang (or call get_design_spec with a new `variant`).
@@ -256,6 +251,7 @@ Accent share of the page: **1-3%** (measured on Koombi, Mova, Agencieos, Digest 
 - Hero shows the real product: a terminal, code block or app screenshot, not an illustration.
 - Sections are framed by a faint grid or dotted background pattern at low opacity.
 - Feature sections alternate copy with real UI fragments (a config file, a log stream, a diff).
+- **Accent budget (one job) beats the recipes:** Hero, Footer each ask for the accent; it does one job here, the main action's button. Every other accent they name (units, rings, links, underlines, glows) uses ink or a primary shade.
 
 ## Nav — Products menu with descriptions (`mega-products`, Big menus for big sites)
 Why: made for this kind of business; matches the feel (clear, organised, technical); there are several products to explain. A software header whose Product and Solutions links open a panel of items, each an icon, a name and a one-line description, with a featured card (a new release, a customer story) on the right.
@@ -303,6 +299,7 @@ B2B business            [  open box  ]
 Hero rules that make this work: two sizes only inside the hero (display + small text, 5–10× apart); the headline's width is tied to the image; the type colour is sampled from the image; a subject may cover only part of a name or brand, never the message line.
 
 Other heroes that fit (switch with `hero: "<id>"`): **Light headline beside glass art** (`abstract-glass-column`, Abstract art split) · **Flow line through the headline** (`diagram-flow-line`, Connected diagram). Browse all 29 in the Hero Lab or with `get_hero_catalog`.
+- **One surface:** layer 1 (paper with a faint square grid) gives way to the page's `silk-folds` background; never a second texture or grid over it.
 
 ## Page composition (landing page, SaaS (B2B / B2C software products))
 - Grid: **Fixed sidebar + fluid** — 200px sticky left rail; content fluid max 1200.
@@ -311,11 +308,17 @@ Other heroes that fit (switch with `hero: "<id>"`): **Light headline beside glas
 1. **nav — Products menu with descriptions (Big menus for big sites)** (`mega-products`)
    Built from the **Nav** block (above the hero).
 2. **hero — Isometric object with UI cards (Product theatre)** (`theatre-isometric-object`)
-   Headline left with a 'New' announcement chip; right, a light isometric 3D object (box, building, device) with two UI cards floating out of it and a brand-coloured badge. Full recipe in the **Hero** block below.
+   Full recipe in the **Hero** block below.
    **Must include for this niche:** hero with real product screenshot or live UI
 3. **proof — Changelog as proof of velocity** (`changelog-on-homepage`)
-   A short dated list of recent releases with links and a 'View all' link replaces generic feature lists.
+   A short dated list of the last 4-6 releases, newest first, in place of a generic feature list: each row a date in mono (13px), a version or tag pill, a one-line title (17px, semibold) and one plain sentence on what changed, linking to its full note; 'View all releases' closes the list. Head 4 columns left with one line on how often the product ships; the list 8 columns right, rows ruled by hairlines, 20px apart. Only real releases with real dates: leave it out when there are fewer than four, or the newest is older than three months (a stale changelog says the opposite). 375px: one column, head first; each row puts date and pill on one line, title and sentence under it; 'View all' is a 48px row.
    **Must include for this niche:** social proof (customer logos or quotes with name+role)
+   ```
+   Shipped this month              View all releases ->
+   12 Dec  [v2.4]  Reads bank SMS              one line ->
+   03 Dec  [v2.3]  Tax summary as a PDF        one line ->
+   21 Nov  [v2.2]  Invoice reminders           one line ->
+   ```
 4. **features — One visual, three captions (Cards that show)** (`visual-band-captions`)
    Built from the **Features** block below.
    **Must include for this niche:** feature blocks each with a product visual; security/integrations or changelog signal
@@ -341,6 +344,7 @@ Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({
 ## Testimonials — Drifting rows (`drifting-rows`, A wall of many)
 Why: made for this kind of business; matches the feel (energetic, modern, technical). Two or three rows of short quote chips that drift slowly sideways in opposite directions, pausing when hovered or focused, under a one-line head; the volume reads at a glance.
 - **Each testimonial:** A chip: 28px avatar, name and handle on one line, then 1–2 lines of quote at 15px; max 360px wide. **Holds** 10–24, short quotes. **Needs:** real quotes with names.
+- **Sample content:** no quotes: a wall of samples is still samples, so write the wall's minimum (10 short ones) and put no count in the head until real ones exist. Each one carries a visible "Sample" label and `data-replace`; never present a sample as a real customer.
 - **Phone (swipe-row):** 1) head 2) one row of chips as a swipe row 3) a count (1 / 12) 4) the link to the full wall. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
 Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "drifting-rows" })`. Others: `result-cards`, `giant-quote`.
 
@@ -397,17 +401,12 @@ Code: fetch `stacked-sticky-sections` with `get_motion_recipes` (listed in the f
 Knobs: 3–5 panels. Alternate `--bg` / `--surface` (or one `--primary-100` panel) so each new panel reads as a new card. · Each panel's content must fit one screen; taller panels automatically scroll normally.
 Mobile: Works on phones; panels taller than the screen fall back to normal scrolling.
 Reduced motion: Panels sit one after another with no sticking.
-Don't use for: Long-form text sections, more than 5 panels, or content that needs side-by-side comparison.
 
-Use exactly these patterns (4; each one's "don't use for" comes with its code):
+Use exactly these patterns (4; each one's reduced-motion plan and "don't use for" come with its code):
 - **Drawer / bottom sheet with iOS-style curve** (`drawer-sheet`, subtle) · measured: duration_ms 500 · easing cubic-bezier(.32,.72,0,1) · distance translateY 100% -> 0
-  Reduced motion: Dialog opens/closes instantly. Browsers without @starting-style / allow-discrete also open instantly (graceful).
 - **Popover/dropdown: short directional slide + fade** (`dropdown-slide-fade`, subtle) · measured: duration_ms 180 · easing cubic-bezier(.16,1,.3,1) · distance 4px toward the trigger side · close_ms 120
-  Reduced motion: Popover appears instantly (opacity only would also be acceptable).
 - **Press feedback (active state), not hover lift** (`press-feedback`, subtle) · measured: duration_ms 150 · easing cubic-bezier(.4,0,.2,1) · distance scale .97 on :active
-  Reduced motion: No scale; colour change still confirms the press.
 - **Shared-element morph (card -> detail)** (`view-transition-shared-element`, expressive) · measured: duration_ms 600 · easing cubic-bezier(.19,1,.22,1) · distance element bounding-box morph
-  Reduced motion: startViewTransition is skipped; the dialog opens/closes instantly.
 
 #### Direction signature: Terminal typewriter (`typewriter-terminal`, expressive)
 Developer tool heroes: type a command, then stream output lines.
@@ -415,14 +414,9 @@ Code: fetch `typewriter-terminal` with `get_motion_recipes` (listed in the fetch
 
 **Get the code before you build:** call `get_motion_recipes` with `ids: ["stacked-sticky-sections", "drawer-sheet", "dropdown-slide-fade", "press-feedback", "view-transition-shared-element", "typewriter-terminal"]` (engine: `recipes stacked-sticky-sections drawer-sheet dropdown-slide-fade press-feedback view-transition-shared-element typewriter-terminal`). Use it as-is; tune only the knobs it names.
 
-Motion never-do (habits that read as AI-generated):
-- Every section fades up 20-30px with ease-out 0.6s on scroll - uniform reveal on everything means no hierarchy; real sites reveal 1-3 things per page or nothing at all (BIG, Stripe, Pudding reveal no body blocks).
-- Animating above-the-fold content from opacity 0 - hides the LCP, delays first read, and is the clearest 'template' signal.
-- Cards that scale(1.05) + lift + shadow on hover - real sites scale the image inside a fixed frame by ~1.04 (or change colour) and leave the card still.
+Motion never-do (habits that read as AI-generated; the full list comes with that call): the system rules above, and
 - Numbers that count up from 0 on every stat - pros keep the real value in the HTML, use tabular-nums, and either do not animate or ease from ~80%.
 - Floating gradient blobs (purple/blue) drifting behind the hero - no measured award site in this sweep used them; ambient motion there is static grain (Lemaire) or one slow linear shine (Mercury).
-- One generic easing (ease / ease-out) at 0.3-0.6s for everything - real systems pick a signature curve (BIG .45,0,.55,1; Stripe .25,1,.5,1; Lusion .35,0,0,1) and two or three durations.
-- Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
 ## Imagery — 1 image (budget 1–5)
@@ -503,7 +497,7 @@ No content was provided: write specific, believable copy for THIS brand and mark
 
 ### Shape (measured on real sites)
 - **Section heads:** median 4 words, not 2. About 39% are full sentences (argument sections: what it does, why, proof); the rest are plain labels for utility sections (Menu, Pricing, FAQ, Visit us). Vary the length from section to section.
-- **Headline system:** Hero = 2-4 words split over two lines (word or short phrase per line).
+- **Headline system:** the Type system's **Headline copy** rule (Typography, above).
 - **Name things:** at least one head names the brand or product; heads carry a number, place or proper noun where one is true.
 - **Body:** each section has one long sentence (20–30 words) that lists the real parts — who, where, how many — next to short ones. Every section carries at least one concrete specific: a number with its unit, a name, a place, a time, a price, a material.
 - **Em dashes:** about one per page (real median 0.09 per 100 words). Use a full stop or a comma.
@@ -519,17 +513,8 @@ No content was provided: write specific, believable copy for THIS brand and mark
 - **let-sentences-run-long** — Real body copy keeps about one sentence in nine at 20+ words (median 11% of sentences) and mixes in 1-6 word lines; the AI sample has about half as many long sentences (6.5%). Template: `One explanatory sentence of 20-30 words per section that lists the real parts (who, where, how many), then a short follow-up.` _(seen on Basecamp, Monmouth Coffee, AutoCamp)_
 
 ### Structural tells — never write these
-- **'For people who...' audience framing** (e.g. "People who finally kept going") → Name the audience directly and concretely: 'Students in Gulberg', 'First-time lifters', 'Couples planning a 2027 wedding'; or let the nav/CTA segment them ('I'm a learner').
-- **Insider-phrase section heads** (e.g. "Before you order") → Use the label the visitor is scanning for: 'What to bring', 'Shipping & returns', 'Classes', 'Trips by difficulty'. Real equivalents: 'What to Expect in Your First Workout' (Barry's) - literal, and longer.
-- **Short fragment with full stop** (e.g. "Money that grows clean.") → Drop the full stop on labels ('Savings', 'Our shops'), or extend to a sentence that says something checkable ('Earn 1.5% cashback on credit spend').
-- **Mirrored pair / antithesis headline** (e.g. "Save the change. Keep the plan.") → Break the symmetry: say the thing once. Real pairs that survive anchor each half in a fact ('Build in a weekend / Scale to millions', '25 schools built. 5,127 farms supported.').
-- **', not X' antithesis** (e.g. "Your savings sit in a Shariah-compliant account with our partner bank and…") → Allow one per page. Replace the rest with the positive fact alone ('Roasted on Tuesday, delivered Thursday').
-- **Stacked fragment headline** (e.g. "Save the change. Keep the plan.") → Write one complete sentence or a plain label. If a two-beat line is earned, use it once (the hero or the sign-off) and make one half carry a fact (Kotn: a school count and a farm count).
-- **Rhetorical question headline** (e.g. "What could you have by next year?") → Use a question only when the next element is the answer or an offer (quiz, demo, calculator). Otherwise state the answer as the head.
-- **'Questions, answered' comma headline** (e.g. "Questions, answered") → Use the plain noun the visitor scans for: 'FAQ', 'Questions', or a real question as the head ('Is my money safe?' is fine only if the section answers it with facts).
-- **Cute self-aware closer** (e.g. "Okay, that's enough scrolling.") → End with the actual offer and its terms ('Your first class is free. Book it for Monday 7am.').
-- **'Your X, your Y, or your Z' comic triad** (e.g. "Bring your laptop, your best friend, or your worst opinions.") → One joke per page, written as a single specific detail rather than the third beat of a list.
-- **Aphoristic 'future self' line** (e.g. "You won't miss it.") → Replace with the arithmetic: 'Rs 20 a day is Rs 7,300 by next December.'
+- **'For people who...' audience framing** ("People who finally kept going") · **Insider-phrase section heads** ("Before you order") · **Short fragment with full stop** ("Money that grows clean.") · **Mirrored pair / antithesis headline** ("Save the change. Keep the plan.") · **', not X' antithesis** · **Stacked fragment headline** ("Save the change. Keep the plan.") · **Rhetorical question headline** ("What could you have by next year?") · **'Questions, answered' comma headline** ("Questions, answered") · **Cute self-aware closer** ("Okay, that's enough scrolling.") · **'Your X, your Y, or your Z' comic triad** · **Aphoristic 'future self' line** ("You won't miss it.").
+- Each one's real example and fix: `get_copy_guide` with this brief's `product` and `vibe` (engine: `copy --product … --vibe …`).
 - Also keep out: buzzwords (unlock, elevate, seamless…), "Whether you're A or B", "Meet X", "Trusted by thousands", "From X to Y" taglines, exclamation marks in heads.
 - SaaS (B2B / B2C software products) clichés: 'Supercharge', 'unlock', 'seamless', 'revolutionize'; 'All-in-one platform for modern teams'; Three-word taglines with commas
 
@@ -567,7 +552,7 @@ Direction notes on copy:
 - One primary accent colour used with restraint. Colours come ONLY from the tokens and the primary / secondary / neutral shades below.
 - Every animation must have a prefers-reduced-motion fallback. Never `transition: all`.
 - Real hierarchy: one dominant element per section. Big type contrast between headline and body.
-- Never style ONE word differently inside a headline sentence (an italic/serif word, a coloured word, a highlighted word). 0 of 30 professional templates do it; it is the #1 AI tell. Emphasis applies to a whole line set on its own line (a serif second line in italic), a whole clause, a brand or product name split into two tones, or an attached object (number, image, index).
+- Never style ONE word differently inside a headline sentence (italic, serif, colour, highlight): the #1 AI tell (0 of 30 professional templates). Use the Emphasis device above.
 - No 4–6 word slogan headlines on every section. Follow the Type system's headline-copy rule (a name/label, or a full sentence with a full stop).
 - Accessible: 4.5:1 text contrast, visible focus states, alt text, semantic HTML landmarks.
 

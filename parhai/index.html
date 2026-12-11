@@ -238,7 +238,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cpanel { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); min-height: 520px; border: 2px solid var(--text); background: var(--surface); transition: opacity .25s cubic-bezier(.35,0,0,1); }
 .cpanel[hidden] { display: grid; visibility: hidden; opacity: 0; }
 .cp-face { grid-column: 1 / 7; background: var(--primary-950); color: var(--neutral-100); display: grid; align-content: space-between; padding: 28px; margin: -2px 0 -2px -2px; }
-.cp-face .ini { font: 700 clamp(7rem, 14vw, 13rem)/.8 var(--font-display); letter-spacing: -0.06em; color: var(--neutral-50); }
+.cp-face .ini { width: auto; height: auto; border: 0; background: none; display: block; font: 700 clamp(7rem, 14vw, 13rem)/.8 var(--font-display); letter-spacing: -0.06em; color: var(--neutral-50); }
 .cp-face p { font: 400 .75rem/1.5 var(--font-mono); color: var(--neutral-300); max-width: 34ch; }
 .cp-face p b { display: block; font: 500 .8125rem/1.4 var(--font-mono); color: var(--neutral-50); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
 .cp-body { grid-column: 7 / 13; padding: 32px 32px 32px 8px; display: grid; align-content: start; gap: 22px; }
@@ -252,6 +252,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cp-body blockquote { margin: 0; font: 400 1.0625rem/1.5 var(--font-body); max-width: 40rem; }
 .cp-body figcaption { margin-top: 10px; font: 600 .9375rem/1.3 var(--font-display); }
 .cp-body figcaption span { font: 400 .9375rem/1.3 var(--font-body); color: var(--muted); }
+.cp-wait { font: 400 .8125rem/1.5 var(--font-mono); color: var(--muted); }
+.cp-mark .smp { margin-left: 4px; }
 .cp-link { display: inline-flex; align-items: center; min-height: 44px; font: 600 1rem/1.2 var(--font-display); text-underline-offset: .25em; text-decoration-thickness: 2px; justify-self: start; }
 .cases .note { margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) { .cpanel { transition: none; } }
@@ -343,43 +345,30 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
   .pay dd { margin-bottom: 8px; }
 }
 
-/* ---------- Stats: map-counts on the ink band ---------- */
-.sites { background: var(--primary-950); color: var(--neutral-100); border-top: 0; padding-block: clamp(56px, 7vh, 72px); }
-.sites .grid { align-items: start; row-gap: 32px; }
-.where-text { grid-column: 1 / 6; }
-.sites h2 { color: var(--neutral-50); font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; max-width: 14ch; }
-.sites h2 .n { display: block; font: 700 clamp(4.5rem, 7vw, 6rem)/.85 var(--font-display); letter-spacing: -0.05em; margin-bottom: 14px; }
-.sites .lede { margin-top: 14px; font-size: 1.0625rem; color: var(--neutral-200); max-width: 30rem; }
-.places { margin: 28px 0 0; padding: 0; list-style: none; columns: 2; column-gap: var(--gutter); border-top: 1px solid color-mix(in oklch, var(--neutral-50) 30%, transparent); }
-.places li { break-inside: avoid; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-height: 44px; padding-block: 10px; border-bottom: 1px solid color-mix(in oklch, var(--neutral-50) 18%, transparent); font-size: 1rem; }
-.places li span { font: 500 .875rem/1 var(--font-mono); color: var(--neutral-50); font-variant-numeric: tabular-nums; }
-.sites .tag { background: none; display: inline-block; margin-top: 16px; padding: 4px 10px; border: 1px solid var(--neutral-300); border-radius: var(--radius-pill); font: 500 .6875rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--neutral-200); }
-.sites .src { margin-top: 10px; font: 400 .75rem/1.5 var(--font-mono); color: var(--neutral-300); max-width: 34rem; }
-.map { grid-column: 6 / 13; justify-self: end; width: min(100%, 560px); margin: 0; }
-.map svg { display: block; width: 100%; height: auto; overflow: hidden; }
-.map .dots { fill: none; stroke: color-mix(in oklch, var(--neutral-50) 22%, transparent); stroke-width: 4.6; stroke-linecap: round; }
-.map .pin circle.c { fill: var(--neutral-50); }
-.map .pin circle.r { fill: none; stroke: var(--neutral-50); stroke-width: 1.5; }
-.map .pin text { font: 500 15px/1 var(--font-body); fill: var(--neutral-50); }
-.map .pin text tspan { font: 500 13px/1 var(--font-mono); fill: var(--neutral-300); }
-.map .ref rect { fill: var(--neutral-300); }
-.map .ref text { font: 400 12px/1 var(--font-mono); fill: var(--neutral-300); letter-spacing: .04em; }
-@media (prefers-reduced-motion: no-preference) {
-  .sites.is-armed .pin { opacity: 0; transform: translateY(-14px); transition: opacity .35s cubic-bezier(.35,0,0,1), transform .5s cubic-bezier(.35,0,0,1); transition-delay: calc(var(--i) * 60ms); }
-  .sites.is-armed.is-in .pin { opacity: 1; transform: none; }
-}
-@media (max-width: 1023px) { .where-text { grid-column: 1 / -1; } .map { grid-column: 1 / -1; justify-self: center; } }
+/* ---------- Stats: sentence-figures, on the page's one ink band ----------
+   A paragraph that carries the brief's three figures, each with a footnote mark; the footnotes (source and date) as a ruled ordered list.
+   Numbers are set in the same face and colour as the words around them; only the marks do the work. */
+.figs { background: var(--primary-950); color: var(--neutral-100); border-top: 0; padding-block: clamp(64px, 9vh, 96px); }
+.figs h2 { grid-column: 1 / -1; color: var(--neutral-50); }
+.figs-p { grid-column: 1 / span 9; margin: 28px 0 0; font: 400 clamp(1.625rem, 3.4vw, 3.25rem)/1.15 var(--font-body); letter-spacing: -0.01em; color: var(--neutral-50); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.figs-p sup { font-size: .42em; line-height: 0; vertical-align: .95em; margin-left: .06em; }
+.figs-p sup a { position: relative; display: inline-block; padding: 0 .15em; font: 500 1em/1 var(--font-mono); color: var(--neutral-300); text-decoration: none; }
+.figs-p sup a::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+.figs-p sup a:hover { color: var(--neutral-50); text-decoration: underline; }
+.figs-p sup a:focus-visible { outline-color: var(--neutral-50); }
+.figure-notes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); margin: 48px 0 0; padding: 18px 0 0; border-top: 1px solid color-mix(in oklch, var(--neutral-50) 40%, transparent); list-style: none; counter-reset: fn; }
+.figure-notes li { counter-increment: fn; position: relative; padding-left: 1.6em; font: 400 .8125rem/1.55 var(--font-mono); color: var(--neutral-200); scroll-margin-top: calc(var(--bar-h) + 24px); }
+.figure-notes li::before { content: counter(fn); position: absolute; left: 0; top: 0; color: var(--neutral-50); }
+.figure-notes li:target { color: var(--neutral-50); }
+.figure-notes b { display: block; font-weight: 500; color: var(--neutral-50); }
+.figure-notes .tag { display: block; width: fit-content; margin-top: 8px; background: none; border-color: var(--neutral-300); color: var(--neutral-200); }
+@media (max-width: 1023px) { .figs-p { grid-column: 1 / -1; } .figure-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; } }
 @media (max-width: 767px) {
-  .sites .grid { row-gap: 0; }
-  /* phones: total, then the map (4:3 crop), then the places as rows */
-  .where-text { display: contents; }
-  .where-text > *, .map { grid-column: 1 / -1; }
-  .sites h2 { order: 1; } .sites .lede { order: 2; } .map { order: 3; margin-top: 24px; } .sites .tag { order: 4; justify-self: start; margin-top: 24px; } .places { order: 5; margin-top: 16px; } .sites .src { order: 6; margin-top: 14px; }
-  .map { width: 100%; }
-  .map .pin text, .map .ref { display: none; }
-  .map .pin circle.c { r: 6px; } .map .pin circle.r { r: 12px; }
-  .places { columns: 1; }
-  .places li { min-height: 48px; }
+  .figs { padding-block: var(--space-section-sm); }
+  .figs-p { margin-top: 20px; font-size: clamp(1.5rem, 7.2vw, 1.75rem); line-height: 1.2; letter-spacing: 0; }
+  .figure-notes { grid-template-columns: minmax(0, 1fr); margin-top: 32px; row-gap: 0; padding-top: 0; }
+  .figure-notes li { padding-block: 14px; border-bottom: 1px solid color-mix(in oklch, var(--neutral-50) 22%, transparent); }
+  .figure-notes li::before { top: 14px; }
 }
 
 /* ---------- Sticky stack: stats and story stick on desktop when they fit one screen and hold nothing focusable ---------- */
@@ -504,7 +493,8 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
 .foot-mail:hover::after, .foot-mail:focus-visible::after { transform: scaleX(1); transform-origin: 0 50%; }
 .foot-avail { margin-top: 22px; font-size: 1.125rem; max-width: 40rem; }
 .foot-ph { margin-top: 14px; font: 400 .8125rem/1.5 var(--font-mono); color: var(--muted); }
-.foot-ph mark { background: var(--primary-100); color: var(--primary-900); padding: 2px 6px; }
+.foot-label mark { margin-left: 8px; background: var(--primary-100); color: var(--primary-900); padding: 2px 6px; }
+.foot-donate { display: none; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 40px; padding: 0; list-style: none; }
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; font: 500 1rem/1 var(--font-body); }
 .foot-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--text); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font: 400 .75rem/1.7 var(--font-mono); color: var(--muted); }
@@ -513,13 +503,14 @@ legend { padding: 0; margin-bottom: 10px; font: 500 .75rem/1.3 var(--font-mono);
   .foot { padding-top: 64px; }
   .foot-mail { font-size: 13.5vw; line-height: 1; }
   .foot-mail span { display: block; }
+  .foot-donate { display: flex; width: 100%; margin-top: 28px; }
   .foot-links { flex-direction: column; margin-top: 28px; }
   .foot-links li { border-bottom: 1px solid color-mix(in oklch, var(--text) 20%, transparent); }
   .foot-links a { min-height: 48px; width: 100%; }
 }
 
 /* paper-grain on every light surface (see the Background note) */
-body, .sec:not(.sites), .mq, .mq-pause, .foot, .bar.is-scrolled { background-image: var(--grain); background-size: 180px 180px; }
+body, .sec:not(.figs), .mq, .mq-pause, .foot, .bar.is-scrolled { background-image: var(--grain); background-size: 180px 180px; }
 </style>
 </head>
 <body class="bg bg--page bg-paper-grain">
@@ -554,7 +545,7 @@ body, .sec:not(.sites), .mq, .mq-pause, .foot, .bar.is-scrolled { background-ima
       <li><a href="#people">People</a></li>
     </ul>
     <div class="drawer-foot">
-      <a class="mail" href="mailto:give@parhai.example">Email donor care · give@parhai.example</a>
+      <a class="mail" href="#contact">Email donor care</a>
       <a class="bfs bfs--accent" href="#give">Donate</a>
     </div>
   </div>
@@ -587,7 +578,7 @@ body, .sec:not(.sites), .mq, .mq-pause, .foot, .bar.is-scrolled { background-ima
     <button class="mq-pause" type="button" aria-pressed="false">Pause</button>
   </div>
 
-  <!-- TESTIMONIALS · case-story-panel. Three sample stories with named people; names, quotes and details are placeholders. [REPLACE] -->
+  <!-- TESTIMONIALS · case-story-panel. Three SAMPLE stories (spec "Sample content": visible Sample label + data-replace on each; no "Read the story" link until a story is written). [REPLACE] -->
   <section class="sec cases wrap" aria-labelledby="h-voices">
     <div class="cases-head">
       <div>
@@ -597,34 +588,34 @@ body, .sec:not(.sites), .mq, .mq-pause, .foot, .bar.is-scrolled { background-ima
       <div class="ctabs" role="tablist" aria-label="Choose a story"><button role="tab" id="ct-tharparkar" aria-controls="cp-tharparkar" aria-selected="true" tabindex="0" type="button">Tharparkar</button><button role="tab" id="ct-mirpurkhas" aria-controls="cp-mirpurkhas" aria-selected="false" tabindex="-1" type="button">Mirpurkhas</button><button role="tab" id="ct-umerkot" aria-controls="cp-umerkot" aria-selected="false" tabindex="-1" type="button">Umerkot</button></div>
     </div>
     <div class="cpanels">
-        <div class="cpanel" role="tabpanel" id="cp-tharparkar" aria-labelledby="ct-tharparkar" tabindex="0">
+        <div class="cpanel" data-replace="testimonials: a real story, cleared with the family" role="tabpanel" id="cp-tharparkar" aria-labelledby="ct-tharparkar" tabindex="0">
           <div class="cp-face"><span class="ini" aria-hidden="true">SK</span><p><b>Sindhu Kolhi · Former student</b>Initials stand in until a portrait is taken at the school, with consent.</p></div>
           <div class="cp-body">
-            <p class="cp-mark">Parhai school · Tharparkar</p>
+            <p class="cp-mark">Parhai school · Tharparkar <span class="tag smp">Sample</span></p>
             <h3>Sindhu finished Class 10 at a Parhai school and is now training as a nurse in Hyderabad</h3>
             <dl class="cp-facts"><div><dt>District</dt><dd>Tharparkar</dd></div><div><dt>At Parhai</dt><dd>Class 1 to Class 10</dd></div><div><dt>Now</dt><dd>Nursing student</dd></div></dl>
             <figure><blockquote>I was in one of the first classes to finish. I am training as a nurse in Hyderabad, and my sister is in the school I went to.</blockquote><figcaption>Sindhu Kolhi, <span>former student, Tharparkar</span></figcaption></figure>
-            <a class="cp-link" href="#accounts">Read Sindhu's story in the annual report →</a>
+            <p class="cp-wait">Sindhu's full story is written once the family has read and approved it.</p>
           </div>
         </div>
-        <div class="cpanel" role="tabpanel" id="cp-mirpurkhas" aria-labelledby="ct-mirpurkhas" tabindex="0" hidden>
+        <div class="cpanel" data-replace="testimonials: a real story, cleared with the family" role="tabpanel" id="cp-mirpurkhas" aria-labelledby="ct-mirpurkhas" tabindex="0" hidden>
           <div class="cp-face"><span class="ini" aria-hidden="true">RM</span><p><b>Rukhsana Memon · Head teacher</b>Initials stand in until a portrait is taken at the school, with consent.</p></div>
           <div class="cp-body">
-            <p class="cp-mark">Parhai school · Mirpurkhas</p>
+            <p class="cp-mark">Parhai school · Mirpurkhas <span class="tag smp">Sample</span></p>
             <h3>Rukhsana's shy readers answer aloud now, in Sindhi first and then in Urdu</h3>
             <dl class="cp-facts"><div><dt>District</dt><dd>Mirpurkhas</dd></div><div><dt>Role</dt><dd>Head teacher</dd></div><div><dt>Training</dt><dd>Saturday training days</dd></div></dl>
             <figure><blockquote>The training days changed how I teach reading. We read aloud in Sindhi first, then Urdu, and the shy girls answer now.</blockquote><figcaption>Rukhsana Memon, <span>head teacher, Mirpurkhas district</span></figcaption></figure>
-            <a class="cp-link" href="#accounts">Read Rukhsana's story in the annual report →</a>
+            <p class="cp-wait">Rukhsana's full story is written once the family has read and approved it.</p>
           </div>
         </div>
-        <div class="cpanel" role="tabpanel" id="cp-umerkot" aria-labelledby="ct-umerkot" tabindex="0" hidden>
+        <div class="cpanel" data-replace="testimonials: a real story, cleared with the family" role="tabpanel" id="cp-umerkot" aria-labelledby="ct-umerkot" tabindex="0" hidden>
           <div class="cp-face"><span class="ini" aria-hidden="true">AS</span><p><b>Amina Soomro · Parent</b>Initials stand in until a portrait is taken at the school, with consent.</p></div>
           <div class="cp-body">
-            <p class="cp-mark">Parhai school · Umerkot</p>
+            <p class="cp-mark">Parhai school · Umerkot <span class="tag smp">Sample</span></p>
             <h3>Amina's daughter, once walked to the gate by her father, now walks her two cousins to school</h3>
             <dl class="cp-facts"><div><dt>District</dt><dd>Umerkot</dd></div><div><dt>Family</dt><dd>Three girls enrolled</dd></div><div><dt>Getting there</dt><dd>On foot, 20 minutes</dd></div></dl>
             <figure><blockquote>My husband walked her to the gate every morning for the first term. Now she walks her two cousins, and he waits at home.</blockquote><figcaption>Amina Soomro, <span>parent, Umerkot district</span></figcaption></figure>
-            <a class="cp-link" href="#accounts">Read Amina's story in the annual report →</a>
+            <p class="cp-wait">Amina's full story is written once the family has read and approved it.</p>
           </div>
         </div>
     </div>
@@ -684,25 +675,22 @@ body, .sec:not(.sites), .mq, .mq-pause, .foot, .bar.is-scrolled { background-ima
               <dl><dt>Mobile account</dt><dd>0300 0000000 (sample)</dd><dt>Reference</dt><dd id="ref2">PRH-GEN-M-3000</dd></dl>
             </div>
           </div>
-          <p class="where">Email the transfer slip to <a href="mailto:give@parhai.example">give@parhai.example</a> with the reference and donor care sends a receipt.</p>
+          <p class="where">Email the transfer slip to donor care (the address is at the <a href="#contact">foot of this page</a>) with the reference and donor care sends a receipt.</p>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- STATS · map-counts. Total from the brief (38 schools, 6,400 students, since 2011). The split by district is a SAMPLE for Parhai to replace. [REPLACE] -->
-  <section class="sec sites wrap" id="schools" aria-labelledby="h-where" data-stack>
+  <!-- STATS · sentence-figures. Only the brief's figures (38 schools, rural Sindh, since 2011, 6,400 students); each footnote names its source. Dates of the counts are placeholders. [REPLACE] -->
+  <section class="sec figs wrap" id="schools" aria-labelledby="h-where" data-stack>
     <div class="grid">
-      <div class="where-text">
-        <h2 id="h-where"><span class="n">38</span> girls' schools in rural Sindh</h2>
-        <p class="lede">6,400 students enrolled, the first school opened in 2011, every one within walking distance of the girls who attend.</p>
-        <span class="tag">Sample split by district</span>
-        <ul class="places" aria-label="Schools by district (sample)"><li>Mirpurkhas<span>9 schools</span></li><li>Tharparkar<span>8 schools</span></li><li>Umerkot<span>7 schools</span></li><li>Sanghar<span>5 schools</span></li><li>Badin<span>4 schools</span></li><li>Tando Allahyar<span>3 schools</span></li><li>Thatta<span>2 schools</span></li></ul>
-        <p class="src">Total and enrolment as reported by Parhai Foundation, 2026. The district split is a sample for this demo; Parhai's school list replaces it.</p>
-      </div>
-      <figure class="map" role="img" aria-label="Dot map of Sindh with pins in seven districts in the south-east of the province, around Mirpurkhas, Tharparkar and Umerkot (sample split of the 38 schools).">
-        <svg viewBox="0 0 592 699" data-phone-viewbox="40 300 480 360" aria-hidden="true" focusable="false"><path class="dots" d="M276 29h0M289 29h0M302 29h0M315 29h0M328 29h0M341 29h0M354 29h0M367 29h0M380 29h0M393 29h0M406 29h0M250 42h0M263 42h0M276 42h0M289 42h0M302 42h0M315 42h0M328 42h0M341 42h0M354 42h0M367 42h0M380 42h0M393 42h0M406 42h0M224 55h0M237 55h0M250 55h0M263 55h0M276 55h0M289 55h0M302 55h0M315 55h0M328 55h0M341 55h0M354 55h0M367 55h0M380 55h0M393 55h0M406 55h0M211 68h0M224 68h0M237 68h0M250 68h0M263 68h0M276 68h0M289 68h0M302 68h0M315 68h0M328 68h0M341 68h0M354 68h0M367 68h0M380 68h0M393 68h0M406 68h0M198 81h0M211 81h0M224 81h0M237 81h0M250 81h0M263 81h0M276 81h0M289 81h0M302 81h0M315 81h0M328 81h0M341 81h0M354 81h0M367 81h0M380 81h0M393 81h0M406 81h0M419 81h0M172 94h0M185 94h0M198 94h0M211 94h0M224 94h0M237 94h0M250 94h0M263 94h0M276 94h0M289 94h0M302 94h0M315 94h0M328 94h0M341 94h0M354 94h0M367 94h0M380 94h0M393 94h0M406 94h0M419 94h0M432 94h0M120 107h0M133 107h0M146 107h0M159 107h0M172 107h0M185 107h0M198 107h0M211 107h0M224 107h0M237 107h0M250 107h0M263 107h0M276 107h0M289 107h0M302 107h0M315 107h0M328 107h0M341 107h0M354 107h0M367 107h0M380 107h0M393 107h0M406 107h0M419 107h0M432 107h0M445 107h0M120 120h0M133 120h0M146 120h0M159 120h0M172 120h0M185 120h0M198 120h0M211 120h0M224 120h0M237 120h0M250 120h0M263 120h0M276 120h0M289 120h0M302 120h0M315 120h0M328 120h0M341 120h0M354 120h0M367 120h0M380 120h0M393 120h0M406 120h0M419 120h0M432 120h0M107 133h0M120 133h0M133 133h0M146 133h0M159 133h0M172 133h0M185 133h0M198 133h0M211 133h0M224 133h0M237 133h0M250 133h0M263 133h0M276 133h0M289 133h0M302 133h0M315 133h0M328 133h0M341 133h0M354 133h0M367 133h0M380 133h0M393 133h0M406 133h0M419 133h0M432 133h0M107 146h0M120 146h0M133 146h0M146 146h0M159 146h0M172 146h0M185 146h0M198 146h0M211 146h0M224 146h0M237 146h0M250 146h0M263 146h0M276 146h0M289 146h0M302 146h0M315 146h0M328 146h0M341 146h0M354 146h0M367 146h0M380 146h0M393 146h0M406 146h0M419 146h0M94 159h0M107 159h0M120 159h0M133 159h0M146 159h0M159 159h0M172 159h0M185 159h0M198 159h0M211 159h0M224 159h0M237 159h0M250 159h0M263 159h0M276 159h0M289 159h0M302 159h0M315 159h0M328 159h0M341 159h0M354 159h0M367 159h0M380 159h0M393 159h0M406 159h0M94 172h0M107 172h0M120 172h0M133 172h0M146 172h0M159 172h0M172 172h0M185 172h0M198 172h0M211 172h0M224 172h0M237 172h0M250 172h0M263 172h0M276 172h0M289 172h0M302 172h0M315 172h0M328 172h0M341 172h0M354 172h0M367 172h0M380 172h0M393 172h0M94 185h0M107 185h0M120 185h0M133 185h0M146 185h0M159 185h0M172 185h0M185 185h0M198 185h0M211 185h0M224 185h0M237 185h0M250 185h0M263 185h0M276 185h0M289 185h0M302 185h0M315 185h0M328 185h0M341 185h0M354 185h0M367 185h0M380 185h0M94 198h0M107 198h0M120 198h0M133 198h0M146 198h0M159 198h0M172 198h0M185 198h0M198 198h0M211 198h0M224 198h0M237 198h0M250 198h0M263 198h0M276 198h0M289 198h0M302 198h0M315 198h0M328 198h0M341 198h0M354 198h0M367 198h0M94 211h0M107 211h0M120 211h0M133 211h0M146 211h0M159 211h0M172 211h0M185 211h0M198 211h0M211 211h0M224 211h0M237 211h0M250 211h0M263 211h0M276 211h0M289 211h0M302 211h0M315 211h0M328 211h0M341 211h0M354 211h0M367 211h0M94 224h0M107 224h0M120 224h0M133 224h0M146 224h0M159 224h0M172 224h0M185 224h0M198 224h0M211 224h0M224 224h0M237 224h0M250 224h0M263 224h0M276 224h0M289 224h0M302 224h0M315 224h0M328 224h0M341 224h0M354 224h0M367 224h0M94 237h0M107 237h0M120 237h0M133 237h0M146 237h0M159 237h0M172 237h0M185 237h0M198 237h0M211 237h0M224 237h0M237 237h0M250 237h0M263 237h0M276 237h0M289 237h0M302 237h0M315 237h0M328 237h0M341 237h0M354 237h0M367 237h0M94 250h0M107 250h0M120 250h0M133 250h0M146 250h0M159 250h0M172 250h0M185 250h0M198 250h0M211 250h0M224 250h0M237 250h0M250 250h0M263 250h0M276 250h0M289 250h0M302 250h0M315 250h0M328 250h0M341 250h0M354 250h0M367 250h0M94 263h0M107 263h0M120 263h0M133 263h0M146 263h0M159 263h0M172 263h0M185 263h0M198 263h0M211 263h0M224 263h0M237 263h0M250 263h0M263 263h0M276 263h0M289 263h0M302 263h0M315 263h0M328 263h0M341 263h0M354 263h0M367 263h0M81 276h0M94 276h0M107 276h0M120 276h0M133 276h0M146 276h0M159 276h0M172 276h0M185 276h0M198 276h0M211 276h0M224 276h0M237 276h0M250 276h0M263 276h0M276 276h0M289 276h0M302 276h0M315 276h0M328 276h0M341 276h0M354 276h0M367 276h0M380 276h0M393 276h0M94 289h0M107 289h0M120 289h0M133 289h0M146 289h0M159 289h0M172 289h0M185 289h0M198 289h0M211 289h0M224 289h0M237 289h0M250 289h0M263 289h0M276 289h0M289 289h0M302 289h0M315 289h0M328 289h0M341 289h0M354 289h0M367 289h0M380 289h0M393 289h0M406 289h0M419 289h0M432 289h0M445 289h0M94 302h0M107 302h0M120 302h0M133 302h0M146 302h0M159 302h0M172 302h0M185 302h0M198 302h0M211 302h0M224 302h0M237 302h0M250 302h0M263 302h0M276 302h0M289 302h0M302 302h0M315 302h0M328 302h0M341 302h0M354 302h0M367 302h0M380 302h0M393 302h0M406 302h0M419 302h0M432 302h0M445 302h0M94 315h0M107 315h0M120 315h0M133 315h0M146 315h0M159 315h0M172 315h0M185 315h0M198 315h0M211 315h0M224 315h0M237 315h0M250 315h0M263 315h0M276 315h0M289 315h0M302 315h0M315 315h0M328 315h0M341 315h0M354 315h0M367 315h0M380 315h0M393 315h0M406 315h0M419 315h0M432 315h0M445 315h0M107 328h0M120 328h0M133 328h0M146 328h0M159 328h0M172 328h0M185 328h0M198 328h0M211 328h0M224 328h0M237 328h0M250 328h0M263 328h0M276 328h0M289 328h0M302 328h0M315 328h0M328 328h0M341 328h0M354 328h0M367 328h0M380 328h0M393 328h0M406 328h0M419 328h0M432 328h0M445 328h0M107 341h0M120 341h0M133 341h0M146 341h0M159 341h0M172 341h0M185 341h0M198 341h0M211 341h0M224 341h0M237 341h0M250 341h0M263 341h0M276 341h0M289 341h0M302 341h0M315 341h0M328 341h0M341 341h0M354 341h0M367 341h0M380 341h0M393 341h0M406 341h0M419 341h0M432 341h0M445 341h0M120 354h0M133 354h0M146 354h0M159 354h0M172 354h0M185 354h0M198 354h0M211 354h0M224 354h0M237 354h0M250 354h0M263 354h0M276 354h0M289 354h0M302 354h0M315 354h0M328 354h0M341 354h0M354 354h0M367 354h0M380 354h0M393 354h0M406 354h0M419 354h0M432 354h0M120 367h0M133 367h0M146 367h0M159 367h0M172 367h0M185 367h0M198 367h0M211 367h0M224 367h0M237 367h0M250 367h0M263 367h0M276 367h0M289 367h0M302 367h0M315 367h0M328 367h0M341 367h0M354 367h0M367 367h0M380 367h0M393 367h0M406 367h0M419 367h0M432 367h0M120 380h0M133 380h0M146 380h0M159 380h0M172 380h0M185 380h0M198 380h0M211 380h0M224 380h0M237 380h0M250 380h0M263 380h0M276 380h0M289 380h0M302 380h0M315 380h0M328 380h0M341 380h0M354 380h0M367 380h0M380 380h0M393 380h0M406 380h0M419 380h0M432 380h0M445 380h0M120 393h0M133 393h0M146 393h0M159 393h0M172 393h0M185 393h0M198 393h0M211 393h0M224 393h0M237 393h0M250 393h0M263 393h0M276 393h0M289 393h0M302 393h0M315 393h0M328 393h0M341 393h0M354 393h0M367 393h0M380 393h0M393 393h0M406 393h0M419 393h0M432 393h0M445 393h0M458 393h0M120 406h0M133 406h0M146 406h0M159 406h0M172 406h0M185 406h0M198 406h0M211 406h0M224 406h0M237 406h0M250 406h0M263 406h0M276 406h0M289 406h0M302 406h0M315 406h0M328 406h0M341 406h0M354 406h0M367 406h0M380 406h0M393 406h0M406 406h0M419 406h0M432 406h0M445 406h0M458 406h0M510 406h0M107 419h0M120 419h0M133 419h0M146 419h0M159 419h0M172 419h0M185 419h0M198 419h0M211 419h0M224 419h0M237 419h0M250 419h0M263 419h0M276 419h0M289 419h0M302 419h0M315 419h0M328 419h0M341 419h0M354 419h0M367 419h0M380 419h0M393 419h0M406 419h0M419 419h0M432 419h0M445 419h0M458 419h0M471 419h0M484 419h0M497 419h0M510 419h0M94 432h0M107 432h0M120 432h0M133 432h0M146 432h0M159 432h0M172 432h0M185 432h0M198 432h0M211 432h0M224 432h0M237 432h0M250 432h0M263 432h0M276 432h0M289 432h0M302 432h0M315 432h0M328 432h0M341 432h0M354 432h0M367 432h0M380 432h0M393 432h0M406 432h0M419 432h0M432 432h0M445 432h0M458 432h0M471 432h0M484 432h0M497 432h0M510 432h0M94 445h0M107 445h0M120 445h0M133 445h0M146 445h0M159 445h0M172 445h0M185 445h0M198 445h0M211 445h0M224 445h0M237 445h0M250 445h0M263 445h0M276 445h0M289 445h0M302 445h0M315 445h0M328 445h0M341 445h0M354 445h0M367 445h0M380 445h0M393 445h0M406 445h0M419 445h0M432 445h0M445 445h0M458 445h0M471 445h0M484 445h0M497 445h0M510 445h0M81 458h0M94 458h0M107 458h0M120 458h0M133 458h0M146 458h0M159 458h0M172 458h0M185 458h0M198 458h0M211 458h0M224 458h0M237 458h0M250 458h0M263 458h0M276 458h0M289 458h0M302 458h0M315 458h0M328 458h0M341 458h0M354 458h0M367 458h0M380 458h0M393 458h0M406 458h0M419 458h0M432 458h0M445 458h0M458 458h0M471 458h0M484 458h0M497 458h0M510 458h0M523 458h0M81 471h0M94 471h0M107 471h0M120 471h0M133 471h0M146 471h0M159 471h0M172 471h0M185 471h0M198 471h0M211 471h0M224 471h0M237 471h0M250 471h0M263 471h0M276 471h0M289 471h0M302 471h0M315 471h0M328 471h0M341 471h0M354 471h0M367 471h0M380 471h0M393 471h0M406 471h0M419 471h0M432 471h0M445 471h0M458 471h0M471 471h0M484 471h0M497 471h0M510 471h0M523 471h0M68 484h0M81 484h0M94 484h0M107 484h0M120 484h0M133 484h0M146 484h0M159 484h0M172 484h0M185 484h0M198 484h0M211 484h0M224 484h0M237 484h0M250 484h0M263 484h0M276 484h0M289 484h0M302 484h0M315 484h0M328 484h0M341 484h0M354 484h0M367 484h0M380 484h0M393 484h0M406 484h0M419 484h0M432 484h0M445 484h0M458 484h0M471 484h0M484 484h0M497 484h0M510 484h0M523 484h0M536 484h0M68 497h0M81 497h0M94 497h0M107 497h0M120 497h0M133 497h0M146 497h0M159 497h0M172 497h0M185 497h0M198 497h0M211 497h0M224 497h0M237 497h0M250 497h0M263 497h0M276 497h0M289 497h0M302 497h0M315 497h0M328 497h0M341 497h0M354 497h0M367 497h0M380 497h0M393 497h0M406 497h0M419 497h0M432 497h0M445 497h0M458 497h0M471 497h0M484 497h0M497 497h0M510 497h0M523 497h0M536 497h0M42 510h0M55 510h0M68 510h0M81 510h0M94 510h0M107 510h0M120 510h0M133 510h0M146 510h0M159 510h0M172 510h0M185 510h0M198 510h0M211 510h0M224 510h0M237 510h0M250 510h0M263 510h0M276 510h0M289 510h0M302 510h0M315 510h0M328 510h0M341 510h0M354 510h0M367 510h0M380 510h0M393 510h0M406 510h0M419 510h0M432 510h0M445 510h0M458 510h0M471 510h0M484 510h0M497 510h0M510 510h0M523 510h0M536 510h0M549 510h0M29 523h0M42 523h0M55 523h0M68 523h0M81 523h0M94 523h0M107 523h0M120 523h0M133 523h0M146 523h0M159 523h0M172 523h0M185 523h0M198 523h0M211 523h0M224 523h0M237 523h0M250 523h0M263 523h0M276 523h0M289 523h0M302 523h0M315 523h0M328 523h0M341 523h0M354 523h0M367 523h0M380 523h0M393 523h0M406 523h0M419 523h0M432 523h0M445 523h0M458 523h0M471 523h0M484 523h0M497 523h0M510 523h0M523 523h0M536 523h0M549 523h0M81 536h0M94 536h0M107 536h0M120 536h0M133 536h0M146 536h0M159 536h0M172 536h0M185 536h0M198 536h0M211 536h0M224 536h0M237 536h0M250 536h0M263 536h0M276 536h0M289 536h0M302 536h0M315 536h0M328 536h0M341 536h0M354 536h0M367 536h0M380 536h0M393 536h0M406 536h0M419 536h0M432 536h0M445 536h0M458 536h0M471 536h0M484 536h0M497 536h0M510 536h0M523 536h0M536 536h0M549 536h0M562 536h0M81 549h0M94 549h0M107 549h0M120 549h0M133 549h0M146 549h0M159 549h0M172 549h0M185 549h0M198 549h0M211 549h0M224 549h0M237 549h0M250 549h0M263 549h0M276 549h0M289 549h0M302 549h0M315 549h0M328 549h0M341 549h0M354 549h0M367 549h0M380 549h0M393 549h0M406 549h0M419 549h0M432 549h0M445 549h0M458 549h0M471 549h0M484 549h0M497 549h0M510 549h0M523 549h0M536 549h0M549 549h0M562 549h0M81 562h0M94 562h0M107 562h0M120 562h0M133 562h0M146 562h0M159 562h0M172 562h0M185 562h0M198 562h0M211 562h0M224 562h0M237 562h0M250 562h0M263 562h0M276 562h0M289 562h0M302 562h0M315 562h0M328 562h0M341 562h0M354 562h0M367 562h0M380 562h0M393 562h0M406 562h0M419 562h0M432 562h0M445 562h0M458 562h0M471 562h0M484 562h0M497 562h0M510 562h0M523 562h0M536 562h0M549 562h0M562 562h0M94 575h0M107 575h0M120 575h0M133 575h0M146 575h0M159 575h0M172 575h0M185 575h0M198 575h0M211 575h0M224 575h0M237 575h0M250 575h0M263 575h0M276 575h0M289 575h0M302 575h0M315 575h0M328 575h0M341 575h0M354 575h0M367 575h0M380 575h0M393 575h0M406 575h0M419 575h0M432 575h0M445 575h0M458 575h0M471 575h0M484 575h0M497 575h0M510 575h0M523 575h0M536 575h0M549 575h0M94 588h0M107 588h0M120 588h0M133 588h0M146 588h0M159 588h0M172 588h0M185 588h0M198 588h0M211 588h0M224 588h0M237 588h0M250 588h0M263 588h0M276 588h0M289 588h0M302 588h0M315 588h0M328 588h0M341 588h0M354 588h0M367 588h0M380 588h0M393 588h0M406 588h0M419 588h0M432 588h0M445 588h0M458 588h0M471 588h0M484 588h0M497 588h0M510 588h0M523 588h0M536 588h0M549 588h0M562 588h0M575 588h0M107 601h0M120 601h0M133 601h0M146 601h0M159 601h0M172 601h0M185 601h0M198 601h0M211 601h0M224 601h0M237 601h0M250 601h0M263 601h0M276 601h0M289 601h0M302 601h0M315 601h0M328 601h0M341 601h0M354 601h0M367 601h0M380 601h0M393 601h0M406 601h0M419 601h0M432 601h0M445 601h0M458 601h0M510 601h0M523 601h0M536 601h0M549 601h0M107 614h0M120 614h0M133 614h0M146 614h0M159 614h0M172 614h0M185 614h0M198 614h0M211 614h0M224 614h0M237 614h0M250 614h0M263 614h0M276 614h0M393 614h0M406 614h0M419 614h0M432 614h0M445 614h0M523 614h0M536 614h0M107 627h0M120 627h0M133 627h0M146 627h0M159 627h0M172 627h0M185 627h0M198 627h0M211 627h0M224 627h0M237 627h0M250 627h0M263 627h0M276 627h0M107 640h0M120 640h0M133 640h0M146 640h0M159 640h0M172 640h0M185 640h0M198 640h0M211 640h0M224 640h0M237 640h0M250 640h0M263 640h0M276 640h0M120 653h0M133 653h0M146 653h0M159 653h0M172 653h0M185 653h0M198 653h0M211 653h0M224 653h0M237 653h0M133 666h0M146 666h0M159 666h0M172 666h0M185 666h0M198 666h0M185 679h0"/><g class="ref"><rect x="55.7" y="520.6" width="6" height="6"/><text x="68.7" y="527.6">Karachi</text></g><g class="pin" style="--i:0"><circle class="r" cx="311.2" cy="429.4" r="9"/><circle class="c" cx="311.2" cy="429.4" r="4.5"/><text x="325.2" y="434.4" text-anchor="start">Mirpurkhas <tspan>9</tspan></text></g><g class="pin" style="--i:1"><circle class="r" cx="410.9" cy="540.4" r="9"/><circle class="c" cx="410.9" cy="540.4" r="4.5"/><text x="424.9" y="545.4" text-anchor="start">Tharparkar <tspan>8</tspan></text></g><g class="pin" style="--i:2"><circle class="r" cx="403.3" cy="453.3" r="9"/><circle class="c" cx="403.3" cy="453.3" r="4.5"/><text x="417.3" y="458.3" text-anchor="start">Umerkot <tspan>7</tspan></text></g><g class="pin" style="--i:3"><circle class="r" cx="303.6" cy="356.3" r="9"/><circle class="c" cx="303.6" cy="356.3" r="4.5"/><text x="317.6" y="361.3" text-anchor="start">Sanghar <tspan>5</tspan></text></g><g class="pin" style="--i:4"><circle class="r" cx="289.7" cy="551.7" r="9"/><circle class="c" cx="289.7" cy="551.7" r="4.5"/><text x="275.7" y="556.7" text-anchor="end">Badin <tspan>4</tspan></text></g><g class="pin" style="--i:5"><circle class="r" cx="274.5" cy="439.2" r="9"/><circle class="c" cx="274.5" cy="439.2" r="4.5"/><text x="260.5" y="444.2" text-anchor="end">Tando Allahyar <tspan>3</tspan></text></g><g class="pin" style="--i:6"><circle class="r" cx="173.6" cy="539.0" r="9"/><circle class="c" cx="173.6" cy="539.0" r="4.5"/><text x="159.6" y="544.0" text-anchor="end">Thatta <tspan>2</tspan></text></g></svg>
-      </figure>
+      <h2 id="h-where">The schools</h2>
+      <p class="figs-p">Parhai Foundation opened its first girls' school in rural Sindh in 2011<sup><a href="#fn-1" id="fr-1" aria-label="Note 1" aria-describedby="fn-1">1</a></sup>. Today it runs 38 schools<sup><a href="#fn-2" id="fr-2" aria-label="Note 2" aria-describedby="fn-2">2</a></sup> in the province's villages, and 6,400 students<sup><a href="#fn-3" id="fr-3" aria-label="Note 3" aria-describedby="fn-3">3</a></sup> are enrolled in them.</p>
+      <ol class="figure-notes" aria-label="Notes on the figures">
+        <li id="fn-1"><b>First school, 2011.</b> Parhai Foundation's own record of its founding year.</li>
+        <li id="fn-2"><b>38 girls' schools open.</b> Parhai Foundation's school list, rural Sindh. <span class="tag" data-replace="stats: date of the school list">Date of the list to come</span></li>
+        <li id="fn-3"><b>6,400 students enrolled.</b> Parhai Foundation's enrolment count across the 38 schools. <span class="tag" data-replace="stats: term and date of the enrolment count">Term of the count to come</span></li>
+      </ol>
     </div>
   </section>
 
@@ -765,7 +753,7 @@ body, .sec:not(.sites), .mq, .mq-pause, .foot, .bar.is-scrolled { background-ima
         <li class="person"><span class="ini" aria-hidden="true">HP</span><div><b>Hina Pathan</b><span>Zakat officer; checks eligibility for every zakat-funded place</span></div></li>
       </ul></div>
       <div class="group"><h3 id="g4">Donor care</h3><ul aria-labelledby="g4">
-        <li class="person"><span class="ini" aria-hidden="true">MA</span><div><b>Mehwish Ali</b><span>Answers <a href="mailto:give@parhai.example">give@parhai.example</a>, Monday to Saturday</span></div></li>
+        <li class="person"><span class="ini" aria-hidden="true">MA</span><div><b>Mehwish Ali</b><span>Answers <a href="#contact">donor-care email</a>, Monday to Saturday</span></div></li>
       </ul></div>
     </div>
     <p class="note">People and credentials are samples for this demo; registration and membership numbers are placeholders in the form the issuing body uses. Initials until real portraits are given.</p>
@@ -790,12 +778,13 @@ body, .sec:not(.sites), .mq, .mq-pause, .foot, .bar.is-scrolled { background-ima
 </main>
 
 <!-- FOOTER · quiet-email-headline -->
-<footer class="foot">
-  <p class="foot-label">Questions about giving</p>
-  <!-- [REPLACE] Parhai's real email. give@parhai.example is a reserved .example address that cannot receive mail. -->
-  <a class="foot-mail" href="mailto:give@parhai.example"><span>give@</span><span>parhai.example</span></a>
+<footer class="foot" id="contact">
+  <p class="foot-label">Questions about giving <mark>[REPLACE]</mark></p>
+  <!-- [REPLACE] hello@your-domain: the brief gives no email. Set Parhai's real donor-care address here (same size), never a made-up one. -->
+  <a class="foot-mail" href="mailto:hello@your-domain" data-replace="footer: Parhai's real donor-care email"><span>hello@</span><span>your-domain</span></a>
   <p class="foot-avail">Receipts, standing orders and zakat questions, answered by donor care from Monday to Saturday.</p>
-  <p class="foot-ph"><mark>Placeholder address</mark> the brief gives no email; Parhai's real donor-care address goes here before launch.</p>
+  <p class="foot-ph">Placeholder: the brief gives no email, so Parhai's real donor-care address replaces hello@your-domain before launch.</p>
+  <a class="bfs foot-donate" href="#give">Donate</a>
   <ul class="foot-links" aria-label="Footer">
     <li><a href="#give">Give</a></li>
     <li><a href="#zakat">Zakat</a></li>
@@ -883,15 +872,6 @@ body, .sec:not(.sites), .mq, .mq-pause, .foot, .bar.is-scrolled { background-ima
       if (e.key === 'End') { e.preventDefault(); sel(ctabs[ctabs.length - 1], true); }
     });
   });
-
-  // Map: pins drop in once (60ms apart) when the band comes into view; phones get a 4:3 crop around the places.
-  const where = $('#schools'), mapSvg = $('.map svg'), fullVB = mapSvg.getAttribute('viewBox');
-  const crop = () => mapSvg.setAttribute('viewBox', innerWidth < 768 ? mapSvg.dataset.phoneViewbox : fullVB);
-  addEventListener('resize', crop); crop();
-  if (!reduce && 'IntersectionObserver' in window) {
-    where.classList.add('is-armed');
-    new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { where.classList.add('is-in'); o.disconnect(); } }), { threshold: .3 }).observe(where);
-  }
 
   // Bento: each drawing settles (4 degrees, from .96) as its tile enters.
   const bento = $('.bento');

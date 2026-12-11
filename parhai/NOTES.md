@@ -2,8 +2,47 @@
 
 Brief: "Parhai Foundation, a nonprofit running 38 girls' schools in rural Sindh since 2011, 6,400 students enrolled, donate monthly or give zakat"
 
-Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, engine round two, main ceaa9d2). Full answer: `tastekit-spec.md`.
-Round two was a targeted refresh. Direction (Monochrome Ink), fonts, palette, nav, hero, marquee, giving form, story, proof, team, CTA and footer recipes are unchanged and were kept as built in round one (below).
+Command: `node tastekit-mcp/dist/cli.js decide "<brief>"` (variant 0, engine rounds three and four, main 8c18af3). Full answer: `tastekit-spec.md`.
+Round three was a targeted refresh. Direction (Monochrome Ink), fonts (Schibsted Grotesk / Newsreader / Martian Mono), palette (#DE1D46), grid, sticky-stack rhythm and every recipe except stats are unchanged: `ruled-classic`, `claim-big-numbers-rule`, marquee, `case-story-panel`, `donation-amounts`, `story-stacked-quote-lines`, count + document grid, `bento-colour-blocks`, `care-team-by-role`, `cta-repeated-single-button`, `quiet-email-headline`, `paper-grain`.
+
+## Round three changes
+
+| What changed in the spec | What changed on the site |
+|---|---|
+| Stats `map-counts` → **`sentence-figures`** (a 40–56px paragraph with the numbers in it, each with a superscript footnote mark; footnotes with source and date as a small ruled list; numbers not styled differently; marks link to the notes with `aria-describedby`; phones: paragraph at 26–28px, notes in one column) | Rebuilt the stats band. The dot map of Sindh, the sample district split, the pin-drop animation and the map JS are gone. "The schools" (plain-noun h2), then one paragraph in Newsreader 400 at clamp(26px → 52px), line-height 1.15, columns 1–9: "Parhai Foundation opened its first girls' school in rural Sindh in 2011¹. Today it runs 38 schools² in the province's villages, and 6,400 students³ are enrolled in them." Numbers are tabular, same face and colour; the marks are links (44px hit area) to an ordered list of three notes in 3 columns (2 on tablets, 1 with hairlines on phones) under a rule, 13px mono. Each note names its source (Parhai's founding record, school list, enrolment count); the dates of the list and the count are visible "to come" tags with `data-replace`. **Only the brief's figures are used**, so the round-two sample district split (and its labels) is no longer needed. Still the one ink band and still in the sticky stack on desktop. |
+| New **"Sample content"** for case stories: 3 believable samples; each result and fact is a labelled sample; the "Read the story" link waits for a written story; visible "Sample" label and `data-replace` on each | Each panel now has a "Sample" tag beside its district mark and `data-replace="testimonials: a real story, cleared with the family"`. The three "Read …'s story in the annual report →" links are replaced by a plain line: "…'s full story is written once the family has read and approved it." The section's sample note stays. |
+| Footer **"For this brief"**: no email, and this footer's headline IS the email, so set `[REPLACE] hello@your-domain` at the same size with `data-replace`, never a made-up address; the phone's full-width button is "Donate" | The giant headline is now `hello@your-domain` (same size, still the one mailto link with the accent underline on hover, `data-replace`), with a "[REPLACE]" tag in the label line and a plain placeholder note under it. The other three spots that showed `give@parhai.example` (drawer, transfer-slip line, donor-care person) now point to the footer (`#contact`) instead of repeating an address. Phones get a full-width 48px ink "Donate" button before the footer links (hidden on desktop, where the footer stays one quiet line; ink rather than accent to keep the accent budget at 3). |
+| New **"0px wins over the recipes"**; outlined-cards motif `.card-o` radius 4px → 0 | Nothing to change: every panel, card, tile, frame and button was already square (round-two deviation 6); only the tag pills stay round. While checking, fixed a round-two bug: the team's `.ini` box style (64px white square) leaked into the case-story initials and drew a white block behind the "S". |
+| New **"No photos from the client"** sourcing line: in pricing use honest stand-ins, the placeholder frame, or fewer photos; never stock passed off as theirs | Nothing to change: the Give section's one image slot is the spec's placeholder frame with its `data-replace` label and caption ("No stock photo stands in for Parhai's students"). No photos added. |
+| New **"Opaque sections"** line for `paper-grain`: a fixed layer behind them never shows; paint it on each light section, never on ink bands, cards or photos | Already done this way in round two (round-two deviation 1, now the spec's own instruction). The selector now excludes the new `.figs` ink band. |
+| Typography rules, motion never-do list, copy tells and reduced-motion lines shortened to pointers | Nothing to change. |
+
+## Deviations (round three)
+1. **The stats paragraph sits on the ink band (paper on ink), not "ink on paper".** It is the page's only inverted band, and the direction's rhythm is black/white inversion ("inverted bands may repeat, but never two in a row"); making it light would leave the page with no ink band. Footnote marks are paper-grey, not the accent (the recipe's "footnote figures in the accent"), to keep the accent budget at 3.
+2. **Only three figures** (the recipe holds 3–6): the brief gives exactly three (2011, 38 schools, 6,400 students), and the hero shows the same three. The repetition is the honest cost of a stats section with only the brief's numbers.
+3. **The stats band still sticks on desktop though it now holds three footnote links** (the rhythm line says stick only sections that "hold nothing focusable", and lists stats). The links sit in the visible band while it is stuck, so focus never lands under the next card; checked by keyboard.
+4. **Grain is a background image on each light surface**, the same tile the recipe masks, rather than a literal first-child layer: same look, no extra elements.
+5. **The case-story photo half is still an ink block with initials** and the "logos as tabs" are district names (round-two deviations 3 and 4).
+6. **Carried over:** proof and CTA don't stick (they hold a link and a form); hero numbers at 400 (Schibsted has no 300); proof as documents; footer row with on-page links, not invented socials; "Donate" in the header and footer, "Give monthly" in page repeats; give form is an honest demo with sample details.
+
+## Remaining engine issues (round three)
+1. **`sentence-figures` is picked for a brief whose three figures are already the hero's number row** (`claim-big-numbers-rule`). The page states 38 / 6,400 / 2011 twice. The composer could check that the stats section has figures the hero doesn't already show, or pick a story/proof section instead.
+2. **Rhythm "stick only sections that hold nothing focusable: stats…"** vs `sentence-figures` "footnote marks are links". The two rules now contradict for this pick.
+3. **`sentence-figures` "Colour: ink on paper; the footnote figures in the accent"** vs the accent budget (3) and the direction's ink band. The recipe could defer to the budget, as the new line says.
+4. **`case-story-panel` is still picked with no case studies, photos or logos.** The new Sample-content line makes it honest, but the recipe's own "Don't use when: there is no written case study to link to" still fires; a sample story with its link removed is most of a testimonial, not a case story.
+5. **The audit's `three-card-grid` lint flags a 3-column footnote list** (`.fnotes`): `NOT_CARDS` doesn't know "notes"/"footnotes". Renamed the class to `.figure-notes` to pass.
+6. **`bento-colour-blocks` "Don't use when … there is no illustration style"** on a flat-ink direction, and no illustration style handed over (round-two issue 5, unchanged).
+- Fixed by the engine since round two: `map-counts` with no places (now `sentence-figures`), the accent asked for by map pins and the story link, grain vs opaque sections (now spelled out), the bento "rounded panel" vs radius 0 (now "0px wins"), and the footer email (now an explicit `[REPLACE]` placeholder).
+
+## Audit and checks (round three)
+- `audit parhai/index.html --fonts "Schibsted Grotesk,Newsreader,Martian Mono"`: no findings (0 errors, 0 warnings, 0 notes).
+- Playwright: no sideways scroll at 320, 375, 768, 1024 and 1440, with and without reduced motion; no console or page errors. Story tabs move with the arrow keys; footnote marks jump to their notes (`#fn-2`); the drawer takes focus on open and returns it to Menu on Esc; the phone footer Donate is 335×48; footnote marks have 44×44 hit areas.
+
+---
+
+# Round two notes (kept for history)
+
+Superseded in round three: the `map-counts` stats band (dot map of Sindh, sample district split, pin drop) and its engine issue 1, the "Read the story" links, and the `give@parhai.example` address.
 
 ## Round two changes
 

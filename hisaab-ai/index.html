@@ -111,13 +111,13 @@ button { font: inherit; color: inherit; }
 .fig { font: 500 .75rem/1.2 var(--font-mono, ui-monospace, monospace); letter-spacing: .04em; color: var(--neutral-500); font-variant-numeric: tabular-nums; }
 .fig b { font-weight: 500; color: var(--neutral-300); }
 
-/* buttons: primary = inverse of the background; second action = ghost */
+/* buttons: the accent's one job is the main action's button (spec: "Accent budget (one job) beats the recipes"); second action = ghost */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--control-md); padding: 0 var(--control-px); border-radius: var(--radius-button); border: 1px solid transparent; font: 500 15px/1 var(--font-body); text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: background-color .3s cubic-bezier(.25,1,.5,1), border-color .3s cubic-bezier(.25,1,.5,1), transform .15s cubic-bezier(.4,0,.2,1); }
 .btn:active { transform: scale(.97); transition-duration: .05s; }
 @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
-.btn-primary { background: var(--neutral-50); color: var(--neutral-950); }
-.btn-primary:hover { background: var(--neutral-200); }
+.btn-primary { background: var(--accent); color: var(--accent-text); }
+.btn-primary:hover { background: var(--primary-200); }
 .btn-ghost { background: transparent; border-color: var(--neutral-700); color: var(--text); }
 .btn-ghost:hover { background: var(--neutral-900); border-color: var(--neutral-600); }
 .btn-lg { min-height: var(--control-lg); padding: 0 24px; font-size: 16px; }
@@ -244,20 +244,18 @@ dialog { color: var(--text); }
 .hero h1 span { display: block; }
 .hero-sub { margin-top: 24px; max-width: 44ch; font-size: 18px; line-height: 1.5; color: color-mix(in oklch, var(--neutral-50) 82%, transparent); }
 .hero-act { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.btn-glow { min-height: 52px; padding: 0 28px; border-radius: var(--radius-pill); background: var(--neutral-50); color: var(--neutral-950); font-size: 16px;
-  box-shadow: 0 0 0 1px color-mix(in oklch, var(--primary-300) 40%, transparent), 0 0 32px -4px color-mix(in oklch, var(--primary-300) 55%, transparent); }
-.btn-glow:hover { background: var(--primary-50); }
+.btn-glow { min-height: 52px; padding: 0 28px; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-text); font-size: 16px;
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--primary-50) 70%, transparent), inset 0 -10px 18px -10px color-mix(in oklch, var(--primary-600) 60%, transparent); }
+.btn-glow:hover { background: var(--primary-200); }
 .quiet-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--neutral-50); font-size: 15px; font-weight: 500; text-underline-offset: .3em; text-decoration-color: color-mix(in oklch, var(--neutral-50) 40%, transparent); }
 .quiet-link:hover { text-decoration-color: currentColor; }
 .price-note { margin-top: 14px; font-size: 14px; color: color-mix(in oklch, var(--neutral-50) 78%, transparent); }
 .price-note b { font-weight: 500; color: var(--neutral-50); }
 
-/* the object: a phone lying flat, drawn in isometric SVG, in greys; two UI cards float out of it; one brand-colour badge */
+/* the object: a phone lying flat, drawn in isometric SVG, in greys; two UI cards float out of it; one badge in a dark primary shade.
+   No square-grid layer: the spec's "One surface" rule gives layer 1 to the silk-folds background. */
 .iso { position: relative; width: 100%; max-width: 600px; justify-self: end; aspect-ratio: 600 / 520; container-type: inline-size;
   --iso-side-dark: var(--neutral-800); --iso-side: var(--neutral-700); --iso-top: var(--neutral-700); --iso-edge: var(--neutral-600); --iso-screen: var(--neutral-950); --iso-row: var(--neutral-900); --iso-line: var(--neutral-700); --iso-pos: var(--neutral-400); }
-.iso::before { content: ""; position: absolute; inset: -4% -6%; pointer-events: none; border-radius: 24px;
-  background-image: linear-gradient(color-mix(in oklch, var(--neutral-50) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--neutral-50) 7%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px; -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent); mask-image: radial-gradient(closest-side, #000 40%, transparent); }
 .iso-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .iso-svg text { font-family: var(--font-mono); fill: var(--neutral-400); }
 .iso-svg .iso-t1 { font-size: 11px; }
@@ -272,7 +270,7 @@ dialog { color: var(--text); }
 .iso-led .row b { font-weight: 500; }
 .iso-led .amt { font: 500 max(11px, 2.6cqw)/1 var(--font-body); color: var(--primary-700); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .iso-led .ok { color: var(--primary-700); }
-.iso-badge { position: absolute; left: 0; top: 77%; display: grid; gap: .25em; padding: 1.9cqw 2.8cqw; border-radius: 2cqw; background: var(--primary-300); color: var(--neutral-950); box-shadow: 0 0 0 1px color-mix(in oklch, var(--primary-300) 40%, transparent), 0 16px 40px -12px color-mix(in oklch, var(--primary-300) 55%, transparent); }
+.iso-badge { position: absolute; left: 0; top: 77%; display: grid; gap: .25em; padding: 1.9cqw 2.8cqw; border-radius: 2cqw; background: var(--primary-800); color: var(--neutral-50); box-shadow: 0 0 0 1px var(--primary-600), 0 16px 40px -12px rgb(0 0 0 / .6); }
 .iso-badge span { font: 500 max(9.5px, 1.85cqw)/1.2 var(--font-mono); letter-spacing: .03em; }
 .iso-badge b { font: 500 max(12px, 2.7cqw)/1.1 var(--font-body); }
 @media (prefers-reduced-motion: no-preference) {
@@ -339,26 +337,34 @@ dialog { color: var(--text); }
 }
 
 /* ===== Proof: changelog-on-homepage ===== */
-.changelog { padding: var(--space-section) clamp(20px, 5vw, 72px); }
-.cl-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
-.cl-head h2 { margin-top: 14px; max-width: 18ch; }
-.cl-head p { margin-top: 14px; color: var(--muted); max-width: 46ch; }
-.cl-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--neutral-50); font-weight: 500; font-size: 15px; text-underline-offset: .3em; }
-.cl-list { margin-top: 40px; border-top: 1px solid var(--border); }
-.cl-list li { display: grid; grid-template-columns: 150px 84px minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--border); }
-.cl-list time { font: 500 13px/1.4 var(--font-mono); color: var(--neutral-300); font-variant-numeric: tabular-nums; }
+.changelog { padding: var(--space-section) clamp(20px, 5vw, 72px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+/* head 4 columns left, with one line on how often the product ships; the list 8 columns right */
+.cl-head { grid-column: 1 / span 4; align-self: start; position: sticky; top: calc(var(--bar) + 32px); }
+.cl-head h2 { margin-top: 14px; max-width: 12ch; }
+.cl-head p { margin-top: 16px; color: var(--muted); max-width: 34ch; }
+.cl-body { grid-column: 5 / -1; }
+.cl-list { border-top: 1px solid var(--border); }
+/* each row: date in mono 13px, a version pill, a one-line title 17px semibold, one plain sentence, a link; rows ruled by hairlines, 20px apart */
+.cl-list li { display: grid; grid-template-columns: 96px 64px minmax(0, 1fr) auto; gap: 6px 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.cl-list time { font: 500 13px/1.4 var(--font-mono); color: var(--neutral-300); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cl-list .ver { justify-self: start; padding: 3px 8px; border-radius: var(--radius-pill); border: 1px solid var(--neutral-700); font: 500 12px/1.2 var(--font-mono); color: var(--neutral-300); }
-.cl-list h3 { font: 500 clamp(18px, 1.6vw, 21px)/1.3 var(--font-body); letter-spacing: -0.01em; color: var(--neutral-50); }
-.cl-list p { margin-top: 6px; color: var(--muted); max-width: 62ch; font-size: 15px; }
-.cl-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--neutral-100); font-size: 14px; white-space: nowrap; text-underline-offset: .3em; }
+.cl-list h3 { font: 500 17px/1.35 var(--font-body); color: var(--neutral-50); }
+.cl-list p { margin-top: 4px; color: var(--muted); max-width: 58ch; font-size: 15px; }
+.cl-list li > a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-block: -12px; color: var(--neutral-100); font-size: 14px; white-space: nowrap; text-underline-offset: .3em; }
+.cl-all { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-bottom: 1px solid var(--border); color: var(--neutral-50); font-weight: 500; font-size: 15px; text-decoration: none; }
+.cl-all:hover span:first-child { text-decoration: underline; text-underline-offset: .3em; }
 .cl-note { margin-top: 16px; font-size: 13px; color: var(--neutral-500); }
+@media (max-width: 1023px) {
+  .cl-head { grid-column: 1 / -1; position: static; margin-bottom: 32px; }
+  .cl-head h2 { max-width: none; }
+  .cl-body { grid-column: 1 / -1; }
+}
 @media (max-width: 767px) {
   .changelog { padding: var(--space-section-sm) var(--pad); }
-  .cl-head { grid-template-columns: 1fr; gap: 4px; }
-  .cl-list li { grid-template-columns: auto 1fr; gap: 6px 12px; padding: 18px 0; }
+  .cl-head { margin-bottom: 24px; }
+  .cl-list li { grid-template-columns: auto 1fr; gap: 6px 12px; padding: 20px 0; }
   .cl-list li > div { grid-column: 1 / -1; }
-  .cl-list li > a { grid-column: 1 / -1; min-height: 44px; justify-self: start; }
-  .cl-list .ver { justify-self: end; }
+  .cl-list li > a { grid-column: 1 / -1; justify-self: start; margin-block: 0 -10px; }
 }
 
 /* ===== Features: visual-band-captions inside stacked-sticky-sections ===== */
@@ -393,13 +399,13 @@ dialog { color: var(--text); }
 .lline > div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 6px; border-bottom: 1px dashed var(--neutral-800); opacity: .18; transition: opacity .3s var(--ease); }
 .lline > div.on { opacity: 1; }
 .lline span:first-child { color: var(--muted); }
-.amt-pos { color: var(--accent); font-variant-numeric: tabular-nums; }
+.amt-pos { color: var(--primary-200); font-variant-numeric: tabular-nums; }
 .tsum .big { font: 500 1.7rem/1 var(--font-body); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .tsum .sub { font-size: 13px; color: var(--muted); }
 .tsum .bar-t { height: 6px; border-radius: 2px; background: var(--neutral-800); overflow: hidden; }
 .tsum .bar-t i { display: block; height: 100%; width: var(--w, 74%); background: var(--neutral-300); transition: width .9s var(--ease); }
 .wire { position: relative; height: 1px; background: var(--neutral-700); }
-.wire i { position: absolute; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0; }
+.wire i { position: absolute; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--neutral-50); opacity: 0; }
 .band.flow-1 .w1 i, .band.flow-2 .w2 i { animation: travel .9s var(--ease) forwards; }
 @keyframes travel { 0% { left: 0; opacity: 1; } 100% { left: calc(100% - 7px); opacity: 1; } }
 .band-ctl { position: absolute; right: 10px; bottom: 10px; z-index: 1; min-height: 44px; padding: 0 12px; border: 1px solid var(--neutral-700); background: var(--neutral-950); border-radius: var(--radius-button); font: 500 12px/1 var(--font-mono); color: var(--neutral-300); cursor: pointer; }
@@ -452,7 +458,7 @@ dialog { color: var(--text); }
 .log { padding: 16px; font: 400 12.5px/1.75 var(--font-mono); color: var(--neutral-300); overflow-x: auto; }
 .log .p { color: var(--neutral-500); }
 .log .k { display: inline-block; min-width: 11ch; color: var(--neutral-500); }
-.log .ok { color: var(--accent); }
+.log .ok { color: var(--primary-200); }
 
 /* Ledger panel */
 .ledger { width: 100%; }
@@ -482,7 +488,7 @@ dialog { color: var(--text); }
 .tax { padding: 20px; display: grid; gap: 4px; }
 .tax .ty { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
 .tax .ty b { font: 500 1.25rem/1.2 var(--font-body); }
-.tax .status { font: 500 12px/1 var(--font-mono); padding: 6px 8px; border-radius: var(--radius-button); border: 1px solid color-mix(in oklch, var(--accent) 45%, transparent); color: var(--accent); white-space: nowrap; }
+.tax .status { font: 500 12px/1 var(--font-mono); padding: 6px 8px; border-radius: var(--radius-button); border: 1px solid color-mix(in oklch, var(--primary-200) 45%, transparent); color: var(--primary-200); white-space: nowrap; }
 .trow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14.5px; }
 .trow span:first-child { color: var(--neutral-200); }
 .trow span:first-child small { display: block; color: var(--muted); font-size: 12.5px; }
@@ -509,7 +515,6 @@ dialog { color: var(--text); }
 .voices > .fig { display: block; text-align: center; }
 .v-head { margin: 14px auto 0; padding-inline: clamp(20px, 5vw, 72px); display: grid; justify-items: center; gap: 16px; text-align: center; }
 .voices h2 { max-width: 24ch; font-size: clamp(2rem, 3.2vw, 2.5rem); }
-.voices h2 .count { color: var(--accent); }
 .v-pause { min-height: 44px; padding: 0 18px; border-radius: var(--radius-pill); border: 1px solid var(--neutral-700); background: none; color: var(--neutral-200); font: 500 13px/1 var(--font-mono); cursor: pointer; }
 .v-pause:hover { border-color: var(--neutral-500); }
 .drift { margin-top: 36px; display: grid; gap: 16px; }
@@ -522,6 +527,9 @@ dialog { color: var(--text); }
 .chip .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 28px; font-size: 14px; line-height: 1.3; }
 .chip .who b { font-weight: 500; color: var(--neutral-50); }
 .chip .who span { color: var(--neutral-400); font-size: 13px; }
+.chip { position: relative; }
+.chip .who { padding-right: 62px; }
+.chip .smp { position: absolute; top: 14px; right: 14px; padding: 2px 7px; border: 1px solid var(--neutral-700); border-radius: var(--radius-pill); font: 500 11px/1.3 var(--font-mono); font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: var(--neutral-300); }
 .chip .q { clear: both; margin: 10px 0 0; font-size: 15px; line-height: 1.45; color: var(--neutral-100); }
 .chip .q p { margin: 0; }
 @media (prefers-reduced-motion: no-preference) {
@@ -572,7 +580,7 @@ dialog { color: var(--text); }
 .p-cancel { margin-top: 18px; font-size: 14px; color: var(--muted); max-width: 52ch; }
 .incl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; padding-top: 8px; }
 .incl li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.4; }
-.incl svg { width: 16px; height: 16px; margin-top: 3px; color: var(--accent); }
+.incl svg { width: 16px; height: 16px; margin-top: 3px; color: var(--neutral-300); }
 .incl-h { grid-column: 1 / -1; font: 500 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--neutral-500); padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 .objections { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
 .objections h3 { font: 500 17px/1.3 var(--font-body); color: var(--neutral-50); }
@@ -598,13 +606,13 @@ dialog { color: var(--text); }
 
 /* ===== Footer: statement-glow-panel ===== */
 .foot { padding: var(--space-section) var(--pad) calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border);
-  background: radial-gradient(50% 40% at 50% 0%, color-mix(in oklch, var(--primary-300) 9%, transparent), transparent 70%), var(--bg); }
+  background: radial-gradient(50% 40% at 50% 0%, color-mix(in oklch, var(--primary-700) 14%, transparent), transparent 70%), var(--bg); }
 .glow { position: relative; max-width: 1200px; margin-inline: auto; border-radius: 20px; overflow: hidden; text-align: center; padding: clamp(56px, 9vw, 112px) clamp(20px, 5vw, 64px);
-  background: radial-gradient(60% 70% at 50% 110%, color-mix(in oklch, var(--primary-300) 16%, transparent), transparent 70%), color-mix(in oklch, var(--neutral-950) 70%, var(--primary-950));
-  border: 1px solid color-mix(in oklch, var(--primary-300) 18%, var(--border)); }
-.glow .accbar { position: absolute; top: -1px; left: 50%; width: 120px; height: 2px; transform: translateX(-50%); background: var(--accent); border-radius: 2px; box-shadow: 0 0 24px 2px color-mix(in oklch, var(--accent) 60%, transparent); }
+  background: radial-gradient(60% 70% at 50% 110%, color-mix(in oklch, var(--primary-600) 30%, transparent), transparent 70%), color-mix(in oklch, var(--neutral-950) 70%, var(--primary-950));
+  border: 1px solid color-mix(in oklch, var(--primary-700) 40%, var(--border)); }
+.glow .accbar { position: absolute; top: -1px; left: 50%; width: 120px; height: 2px; transform: translateX(-50%); background: var(--primary-500); border-radius: 2px; box-shadow: 0 0 24px 2px color-mix(in oklch, var(--primary-600) 70%, transparent); }
 .glow svg.curves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.glow .spot { fill: var(--accent); animation: pulse 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.glow .spot { fill: var(--neutral-200); animation: pulse 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes pulse { 50% { opacity: .35; transform: scale(.7); } }
 @media (prefers-reduced-motion: reduce) { .glow .spot { animation: none; } }
 .glow h2 { position: relative; font-size: clamp(2.2rem, 4.4vw, 3.6rem); max-width: 18ch; margin-inline: auto; color: var(--neutral-50); line-height: 1.02; }
@@ -617,7 +625,7 @@ dialog { color: var(--text); }
 .fcols ul a:hover { color: var(--neutral-50); text-decoration: underline; text-underline-offset: 3px; }
 .fbrand p { margin-top: 12px; max-width: 34ch; color: var(--muted); font-size: 15px; }
 .contact li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: center; min-height: 44px; font-size: 16px; color: var(--neutral-200); }
-.contact svg { width: 16px; height: 16px; color: var(--accent); }
+.contact svg { width: 16px; height: 16px; color: var(--neutral-400); }
 .contact a { min-height: 44px; }
 .fbottom { max-width: 1200px; margin: 48px auto 0; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 13.5px; color: var(--muted); display: grid; gap: 6px; }
 .fbottom a { color: var(--neutral-300); text-underline-offset: 3px; display: inline-block; padding: 13px 2px; margin-block: -10px; }
@@ -840,28 +848,28 @@ dialog { color: var(--text); }
       <!-- PROOF: changelog-on-homepage. Sample release notes for the demo product. [REPLACE] -->
       <section class="changelog" id="changelog" aria-labelledby="h-cl">
         <div class="cl-head">
-          <div>
-            <span class="fig"><b>Fig. 01</b> · Changelog</span>
-            <h2 id="h-cl">Shipped this autumn</h2>
-            <p>Bank formats change and tax years turn over. Every release is dated here, newest first.</p>
-          </div>
-          <a class="cl-all" href="https://hisaab.example/changelog">View all releases <span aria-hidden="true">→</span></a>
+          <span class="fig"><b>Fig. 01</b> · Changelog</span>
+          <h2 id="h-cl">Shipped this autumn</h2>
+          <p>Hisaab ships a release every two weeks, because bank SMS formats change without notice. The last four are here, newest first.</p>
         </div>
-        <ol class="cl-list">
-          <li><time datetime="2026-12-04">4 Dec 2026</time><span class="ver">v2.14</span>
-            <div><h3>Zindigi alerts, and NayaPay's new wording</h3><p>Hisaab now reads Zindigi credit alerts and the format NayaPay switched to in November. Lines it missed were re-read for you.</p></div>
-            <a href="#banks">Bank coverage</a></li>
-          <li><time datetime="2026-11-20">20 Nov 2026</time><span class="ver">v2.13</span>
-            <div><h3>Tax summary for the 2025–26 return</h3><p>The year from July 2025 to June 2026, totalled in the order the IRIS return asks for it, with each figure linked to its ledger lines.</p></div>
-            <a href="#tax">Tax summary</a></li>
-          <li><time datetime="2026-11-06">6 Nov 2026</time><span class="ver">v2.12</span>
-            <div><h3>Payoneer fees split out of payouts</h3><p>A payout that lands short of its invoice now matches anyway, and the difference is booked as a fee, not lost income.</p></div>
-            <a href="#ledger">Invoice matching</a></li>
-          <li><time datetime="2026-10-22">22 Oct 2026</time><span class="ver">v2.11</span>
-            <div><h3>Roman Urdu notes on JazzCash payments</h3><p>"Logo ka kaam, Oct" now becomes the line's description instead of a blank.</p></div>
-            <a href="#sms">SMS ledger</a></li>
-        </ol>
-        <p class="cl-note">Sample release notes for this demo site; dates and versions are placeholders.</p>
+        <div class="cl-body">
+          <ol class="cl-list">
+            <li><time datetime="2026-12-04">4 Dec 2026</time><span class="ver">v2.14</span>
+              <div><h3>Zindigi alerts, and NayaPay's new wording</h3><p>Hisaab now reads Zindigi credit alerts and the format NayaPay switched to in November. Lines it missed were re-read for you.</p></div>
+              <a href="#banks">Bank coverage <span aria-hidden="true">→</span></a></li>
+            <li><time datetime="2026-11-20">20 Nov 2026</time><span class="ver">v2.13</span>
+              <div><h3>Tax summary for the 2025–26 return</h3><p>The year from July 2025 to June 2026, totalled in the order the IRIS return asks for it, with each figure linked to its ledger lines.</p></div>
+              <a href="#tax">Tax summary <span aria-hidden="true">→</span></a></li>
+            <li><time datetime="2026-11-06">6 Nov 2026</time><span class="ver">v2.12</span>
+              <div><h3>Payoneer fees split out of payouts</h3><p>A payout that lands short of its invoice now matches anyway, and the difference is booked as a fee instead of lost income.</p></div>
+              <a href="#ledger">Invoice matching <span aria-hidden="true">→</span></a></li>
+            <li><time datetime="2026-10-22">22 Oct 2026</time><span class="ver">v2.11</span>
+              <div><h3>Roman Urdu notes on JazzCash payments</h3><p>"Logo ka kaam, Oct" now becomes the line's description instead of a blank.</p></div>
+              <a href="#sms">SMS ledger <span aria-hidden="true">→</span></a></li>
+          </ol>
+          <a class="cl-all" href="https://hisaab.example/changelog"><span>View all releases</span><span aria-hidden="true">→</span></a>
+          <p class="cl-note">Sample release notes for this demo site; dates and versions are placeholders.</p>
+        </div>
       </section>
 
       <!-- FEATURES: visual-band-captions, carried by stacked-sticky-sections -->
@@ -988,16 +996,16 @@ dialog { color: var(--text); }
         </section>
       </div>
 
-      <!-- TESTIMONIALS: drifting-rows. Twelve sample voices for this demo; names and details are placeholders. [REPLACE] -->
+      <!-- TESTIMONIALS: drifting-rows. Twelve SAMPLE voices (spec: "Sample content": each carries a visible Sample label and data-replace; no count in the head until real ones exist). [REPLACE] -->
       <section class="voices" id="freelancers" aria-labelledby="h-voices">
         <span class="fig"><b>Fig. 06</b> · Freelancers</span>
         <div class="v-head">
-          <h2 id="h-voices"><span class="count">12</span> freelancers on their first tax season with Hisaab</h2>
+          <h2 id="h-voices">Freelancers on their first tax season with Hisaab</h2>
           <button class="v-pause" type="button" aria-pressed="false">Pause</button>
         </div>
         <div class="drift" id="drift" aria-label="Quotes from freelancers" role="region">
-          <div class="drow left"><ul class="track"><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">SI</span><figcaption class="who"><b>Sana Iqbal</b><span>Flutter developer, Lahore</span></figcaption><blockquote class="q"><p>The summary was ready on 2 August. I changed three categories and that was my tax season.</p></blockquote></figure></li><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">BA</span><figcaption class="who"><b>Bilal Ahmed</b><span>Brand designer, Karachi</span></figcaption><blockquote class="q"><p>Payoneer's fee used to break every match. 41 of my 44 invoices paired on their own.</p></blockquote></figure></li><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">MR</span><figcaption class="who"><b>Mahnoor Raza</b><span>Content writer, Islamabad</span></figcaption><blockquote class="q"><p>Clients pay me on JazzCash with notes in Roman Urdu. Hisaab reads those too.</p></blockquote></figure></li><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">UF</span><figcaption class="who"><b>Umar Farooq</b><span>Backend engineer, Peshawar</span></figcaption><blockquote class="q"><p>It found Rs 38,900 of withholding tax I had never claimed.</p></blockquote></figure></li><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">HS</span><figcaption class="who"><b>Hira Shah</b><span>UI designer, Hyderabad</span></figcaption><blockquote class="q"><p>I forward invoices from WhatsApp and they land against the right payment.</p></blockquote></figure></li><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">DM</span><figcaption class="who"><b>Danish Malik</b><span>Video editor, Rawalpindi</span></figcaption><blockquote class="q"><p>Dollars, pounds and dirhams in one ledger, converted on the day each one landed.</p></blockquote></figure></li><li class="chip" aria-hidden="true"><span class="av">SI</span><p class="who"><b>Sana Iqbal</b><span>Flutter developer, Lahore</span></p><p class="q">The summary was ready on 2 August. I changed three categories and that was my tax season.</p></li><li class="chip" aria-hidden="true"><span class="av">BA</span><p class="who"><b>Bilal Ahmed</b><span>Brand designer, Karachi</span></p><p class="q">Payoneer's fee used to break every match. 41 of my 44 invoices paired on their own.</p></li><li class="chip" aria-hidden="true"><span class="av">MR</span><p class="who"><b>Mahnoor Raza</b><span>Content writer, Islamabad</span></p><p class="q">Clients pay me on JazzCash with notes in Roman Urdu. Hisaab reads those too.</p></li><li class="chip" aria-hidden="true"><span class="av">UF</span><p class="who"><b>Umar Farooq</b><span>Backend engineer, Peshawar</span></p><p class="q">It found Rs 38,900 of withholding tax I had never claimed.</p></li><li class="chip" aria-hidden="true"><span class="av">HS</span><p class="who"><b>Hira Shah</b><span>UI designer, Hyderabad</span></p><p class="q">I forward invoices from WhatsApp and they land against the right payment.</p></li><li class="chip" aria-hidden="true"><span class="av">DM</span><p class="who"><b>Danish Malik</b><span>Video editor, Rawalpindi</span></p><p class="q">Dollars, pounds and dirhams in one ledger, converted on the day each one landed.</p></li></ul></div>
-          <div class="drow right"><ul class="track"><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">AK</span><figcaption class="who"><b>Ayesha Khan</b><span>Translator, Multan</span></figcaption><blockquote class="q"><p>My accountant gets a view-only link now instead of forty screenshots.</p></blockquote></figure></li><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">ZA</span><figcaption class="who"><b>Zain Ali</b><span>WordPress developer, Faisalabad</span></figcaption><blockquote class="q"><p>My Sunday check takes six minutes: approve the new lines and close the app.</p></blockquote></figure></li><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">RN</span><figcaption class="who"><b>Rabia Noor</b><span>Illustrator, Quetta</span></figcaption><blockquote class="q"><p>It skips OTPs and personal messages. That is why I let it read my SMS at all.</p></blockquote></figure></li><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">HS</span><figcaption class="who"><b>Hamza Siddiqui</b><span>Data analyst, Sialkot</span></figcaption><blockquote class="q"><p>Salary through Wise, side projects through Payoneer, both in one place.</p></blockquote></figure></li><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">MJ</span><figcaption class="who"><b>Maria Javed</b><span>Copywriter, Gujranwala</span></figcaption><blockquote class="q"><p>First year I filed before September instead of paying a late fee.</p></blockquote></figure></li><li class="chip" tabindex="0"><figure><span class="av" aria-hidden="true">FQ</span><figcaption class="who"><b>Fahad Qureshi</b><span>Mobile developer, Abbottabad</span></figcaption><blockquote class="q"><p>Asked a question on WhatsApp in Urdu on a Saturday and had an answer in ten minutes.</p></blockquote></figure></li><li class="chip" aria-hidden="true"><span class="av">AK</span><p class="who"><b>Ayesha Khan</b><span>Translator, Multan</span></p><p class="q">My accountant gets a view-only link now instead of forty screenshots.</p></li><li class="chip" aria-hidden="true"><span class="av">ZA</span><p class="who"><b>Zain Ali</b><span>WordPress developer, Faisalabad</span></p><p class="q">My Sunday check takes six minutes: approve the new lines and close the app.</p></li><li class="chip" aria-hidden="true"><span class="av">RN</span><p class="who"><b>Rabia Noor</b><span>Illustrator, Quetta</span></p><p class="q">It skips OTPs and personal messages. That is why I let it read my SMS at all.</p></li><li class="chip" aria-hidden="true"><span class="av">HS</span><p class="who"><b>Hamza Siddiqui</b><span>Data analyst, Sialkot</span></p><p class="q">Salary through Wise, side projects through Payoneer, both in one place.</p></li><li class="chip" aria-hidden="true"><span class="av">MJ</span><p class="who"><b>Maria Javed</b><span>Copywriter, Gujranwala</span></p><p class="q">First year I filed before September instead of paying a late fee.</p></li><li class="chip" aria-hidden="true"><span class="av">FQ</span><p class="who"><b>Fahad Qureshi</b><span>Mobile developer, Abbottabad</span></p><p class="q">Asked a question on WhatsApp in Urdu on a Saturday and had an answer in ten minutes.</p></li></ul></div>
+          <div class="drow left"><ul class="track"><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">SI</span><figcaption class="who"><b>Sana Iqbal</b><span>Flutter developer, Lahore</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>The summary was ready on 2 August. I changed three categories and that was my tax season.</p></blockquote></figure></li><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">BA</span><figcaption class="who"><b>Bilal Ahmed</b><span>Brand designer, Karachi</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>Payoneer's fee used to break every match. 41 of my 44 invoices paired on their own.</p></blockquote></figure></li><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">MR</span><figcaption class="who"><b>Mahnoor Raza</b><span>Content writer, Islamabad</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>Clients pay me on JazzCash with notes in Roman Urdu. Hisaab reads those too.</p></blockquote></figure></li><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">UF</span><figcaption class="who"><b>Umar Farooq</b><span>Backend engineer, Peshawar</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>It found Rs 38,900 of withholding tax I had never claimed.</p></blockquote></figure></li><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">HS</span><figcaption class="who"><b>Hira Shah</b><span>UI designer, Hyderabad</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>I forward invoices from WhatsApp and they land against the right payment.</p></blockquote></figure></li><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">DM</span><figcaption class="who"><b>Danish Malik</b><span>Video editor, Rawalpindi</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>Dollars, pounds and dirhams in one ledger, converted on the day each one landed.</p></blockquote></figure></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">SI</span><p class="who"><b>Sana Iqbal</b><span>Flutter developer, Lahore</span><em class="smp">Sample</em></p><p class="q">The summary was ready on 2 August. I changed three categories and that was my tax season.</p></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">BA</span><p class="who"><b>Bilal Ahmed</b><span>Brand designer, Karachi</span><em class="smp">Sample</em></p><p class="q">Payoneer's fee used to break every match. 41 of my 44 invoices paired on their own.</p></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">MR</span><p class="who"><b>Mahnoor Raza</b><span>Content writer, Islamabad</span><em class="smp">Sample</em></p><p class="q">Clients pay me on JazzCash with notes in Roman Urdu. Hisaab reads those too.</p></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">UF</span><p class="who"><b>Umar Farooq</b><span>Backend engineer, Peshawar</span><em class="smp">Sample</em></p><p class="q">It found Rs 38,900 of withholding tax I had never claimed.</p></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">HS</span><p class="who"><b>Hira Shah</b><span>UI designer, Hyderabad</span><em class="smp">Sample</em></p><p class="q">I forward invoices from WhatsApp and they land against the right payment.</p></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">DM</span><p class="who"><b>Danish Malik</b><span>Video editor, Rawalpindi</span><em class="smp">Sample</em></p><p class="q">Dollars, pounds and dirhams in one ledger, converted on the day each one landed.</p></li></ul></div>
+          <div class="drow right"><ul class="track"><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">AK</span><figcaption class="who"><b>Ayesha Khan</b><span>Translator, Multan</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>My accountant gets a view-only link now instead of forty screenshots.</p></blockquote></figure></li><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">ZA</span><figcaption class="who"><b>Zain Ali</b><span>WordPress developer, Faisalabad</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>My Sunday check takes six minutes: approve the new lines and close the app.</p></blockquote></figure></li><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">RN</span><figcaption class="who"><b>Rabia Noor</b><span>Illustrator, Quetta</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>It skips OTPs and personal messages. That is why I let it read my SMS at all.</p></blockquote></figure></li><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">HS</span><figcaption class="who"><b>Hamza Siddiqui</b><span>Data analyst, Sialkot</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>Salary through Wise, side projects through Payoneer, both in one place.</p></blockquote></figure></li><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">MJ</span><figcaption class="who"><b>Maria Javed</b><span>Copywriter, Gujranwala</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>First year I filed before September instead of paying a late fee.</p></blockquote></figure></li><li class="chip" tabindex="0" data-replace="testimonials: a real customer quote with name, work and city"><figure><span class="av" aria-hidden="true">FQ</span><figcaption class="who"><b>Fahad Qureshi</b><span>Mobile developer, Abbottabad</span><em class="smp">Sample</em></figcaption><blockquote class="q"><p>Asked a question on WhatsApp in Urdu on a Saturday and had an answer in ten minutes.</p></blockquote></figure></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">AK</span><p class="who"><b>Ayesha Khan</b><span>Translator, Multan</span><em class="smp">Sample</em></p><p class="q">My accountant gets a view-only link now instead of forty screenshots.</p></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">ZA</span><p class="who"><b>Zain Ali</b><span>WordPress developer, Faisalabad</span><em class="smp">Sample</em></p><p class="q">My Sunday check takes six minutes: approve the new lines and close the app.</p></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">RN</span><p class="who"><b>Rabia Noor</b><span>Illustrator, Quetta</span><em class="smp">Sample</em></p><p class="q">It skips OTPs and personal messages. That is why I let it read my SMS at all.</p></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">HS</span><p class="who"><b>Hamza Siddiqui</b><span>Data analyst, Sialkot</span><em class="smp">Sample</em></p><p class="q">Salary through Wise, side projects through Payoneer, both in one place.</p></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">MJ</span><p class="who"><b>Maria Javed</b><span>Copywriter, Gujranwala</span><em class="smp">Sample</em></p><p class="q">First year I filed before September instead of paying a late fee.</p></li><li class="chip" aria-hidden="true" data-replace="testimonials: a real customer quote with name, work and city"><span class="av">FQ</span><p class="who"><b>Fahad Qureshi</b><span>Mobile developer, Abbottabad</span><em class="smp">Sample</em></p><p class="q">Asked a question on WhatsApp in Urdu on a Saturday and had an answer in ten minutes.</p></li></ul></div>
         </div>
         <div class="v-ctrl" aria-hidden="false">
           <button class="v-prev" type="button" aria-label="Previous quote" aria-controls="drift">←</button>
@@ -1054,8 +1062,8 @@ dialog { color: var(--text); }
   <div class="glow">
     <span class="accbar" aria-hidden="true"></span>
     <svg class="curves" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M-40 560C120 420 220 300 330 260" fill="none" stroke="var(--accent)" stroke-opacity=".4" stroke-width="1" vector-effect="non-scaling-stroke"/>
-      <path d="M1240 560C1080 420 980 300 870 260" fill="none" stroke="var(--accent)" stroke-opacity=".4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <path d="M-40 560C120 420 220 300 330 260" fill="none" stroke="var(--primary-500)" stroke-opacity=".55" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <path d="M1240 560C1080 420 980 300 870 260" fill="none" stroke="var(--primary-500)" stroke-opacity=".55" stroke-width="1" vector-effect="non-scaling-stroke"/>
       <circle class="spot" cx="330" cy="260" r="3"/><circle class="spot" cx="870" cy="260" r="3" style="animation-delay:-2s"/>
     </svg>
     <h2><span>Tax season, handled</span><span>for Rs 1,500 a month</span></h2>
@@ -1069,7 +1077,7 @@ dialog { color: var(--text); }
       <p>Bookkeeping for Pakistani freelancers, built from the bank SMS and invoices already on your phone. Made in Lahore.</p>
     </div>
     <nav aria-labelledby="f-prod"><h3 id="f-prod">Product</h3><ul><li><a href="#sms">SMS ledger</a></li><li><a href="#ledger">Invoice matching</a></li><li><a href="#tax">Tax summary</a></li></ul></nav>
-    <nav aria-labelledby="f-res"><h3 id="f-res">Resources</h3><ul><li><a href="#banks">Bank coverage</a></li><li><a href="#faq">Trial and billing</a></li><li><a href="#pricing">Price</a></li><li><a href="#freelancers">Freelancer stories</a></li><li><a href="tastekit-spec.md">Design spec</a></li></ul></nav>
+    <nav aria-labelledby="f-res"><h3 id="f-res">Resources</h3><ul><li><a href="#banks">Bank coverage</a></li><li><a href="#faq">Trial and billing</a></li><li><a href="#pricing">Price</a></li><li><a href="#freelancers">Sample quotes</a></li><li><a href="tastekit-spec.md">Design spec</a></li></ul></nav>
     <div class="fcontact">
       <h3>Get in touch</h3>
       <ul class="contact">
