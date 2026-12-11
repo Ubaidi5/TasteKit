@@ -21,6 +21,7 @@ import { pricingCatalog } from "./lib/pricing.js";
 import { statsCatalog } from "./lib/stats.js";
 import { faqCatalog } from "./lib/faq.js";
 import { teamCatalog } from "./lib/team.js";
+import { workCatalog } from "./lib/work.js";
 import { navCatalog } from "./lib/nav.js";
 import { heroCatalog } from "./lib/hero.js";
 import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
@@ -34,7 +35,7 @@ Whenever the user asks you to design or build a UI (page, site, landing page, po
 3. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself at phone and desktop widths. A clean lint is not proof of good design.
 4. Show the result with TasteKit's decision table; the user steers in plain words ("calmer", "darker", "more playful") or asks for another take (variant).
 Use start_design_brief + recommend_directions + get_design_spec only when the user explicitly wants to choose the direction themselves.
-Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_team_catalog, get_faq_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
+Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_work_catalog, get_team_catalog, get_faq_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
 Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -293,6 +294,17 @@ export function createServer(): McpServer {
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'ruled-row'), family id (e.g. 'charts') or niche id (e.g. 'nonprofit')") },
     },
     async ({ id }) => text(statsCatalog(id)),
+  );
+
+  server.registerTool(
+    "get_work_catalog",
+    {
+      title: "Get work catalog",
+      description:
+        "The work (portfolio, selected work, projects, case studies, gallery, listings, collection, lookbook, menu photos, before and after, films) catalog: complete recipes for the section that shows what the business has actually made, sold, built or served: index rows with a preview on focus, an archive table by year, client and service, client logos that open their cases, big cards that lead with the outcome, full-screen projects that stack, one featured case with a list, a grid filtered by category, a masonry wall of photographs, a bento of mixed sizes, series behind their covers, a horizontal strip that pins on desktop and swipes in a contained row on phones, one large image with a filmstrip, a grid of short films, listing cards with price, status and facts, a collection grid with tabs and quick add, a lookbook that shops its pieces, a before and after slider, pairs of results with what was done, a build in stages, dishes by course with prices, three signature plates, a map of projects with the list beside it, one project as photo, drawing and facts. Each names what carries the work, what kind of work it can show (cases, photos, products, listings, dishes, beforeAfter, videos), what it needs from the client (real work only, outcomes with their source, logos with permission, before and after only with written consent), a phone plan (hover previews become thumbnails, filters a chip row or sheet, masonry two columns, lazy-loaded images, no sideways page scroll: strips are contained scroll-snap rows), motion and accessibility. 23 recipes in 8 families, studied from 888 Dribbble shots. No args: list all. `id`: one recipe in full, with its wireframe. A family id, a niche id or a kind filters the list. decide_design already picks one when the page shows its work; use this to read the full recipe or when the user wants another (then pass `work` to decide_design / get_design_spec).",
+      inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'index-hover-preview'), family id (e.g. 'grids'), niche id (e.g. 'architecture-studio') or kind (e.g. 'beforeAfter')") },
+    },
+    async ({ id }) => text(workCatalog(id)),
   );
 
   server.registerTool(

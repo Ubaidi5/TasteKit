@@ -12,6 +12,7 @@ import { STATS_ASK, briefFigures, pickStats, statsAsPattern, type StatsDNA } fro
 import { FAQ_ASK, FAQ_NO, FAQ_SIGNAL, faqAsPattern, pickFaq, type FaqDNA } from "./faq.js";
 import { heroAsPattern, pickHero, type HeroDNA } from "./hero.js";
 import { navAsPattern, pickNav, type NavDNA } from "./nav.js";
+import { WORK_ASK, WORK_NO, pickWork, workAsPattern, workKind, workSlot, workSlotFor, type WorkDNA } from "./work.js";
 import { TEAM_ASK, TEAM_NAMED, TEAM_NO, TEAM_SIGNAL, pickTeam, teamAsPattern, type TeamDNA } from "./team.js";
 import { pickUiSystem, type UiSystem } from "./ui-system.js";
 import { type Direction, type Palette } from "../data/directions.js";
@@ -74,6 +75,8 @@ export interface DesignDNA {
   faq?: FaqDNA;
   /** the team recipe from the team catalog (when the page has a team / about section) */
   team?: TeamDNA;
+  /** the work recipe from the work catalog (when the page shows its work: portfolio, gallery, listings, collection) */
+  work?: WorkDNA;
   /** the header and its phone menu from the nav catalog (every page has one) */
   nav: NavDNA;
   layout: {
@@ -458,6 +461,21 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
     const at = after !== undefined ? after + 1 : (["testimonials", "pricing", "faq", "cta", "contact-booking", "footer"].map((x) => order.indexOf(x)).find((i) => i > 0) ?? order.length);
     order = [...order.slice(0, at), "team", ...order.slice(at)];
   }
+  // A work section (portfolio, gallery, case studies, listings, collection, dishes, before and after): the niche's
+  // showcase slot carries it (a studio's work index, a photographer's gallery, a shop's product grid), or it is added
+  // when the brief asks for one, after the features (or the menu, the stats, the hero). A brief that says there is
+  // nothing to show yet loses the niche's slot.
+  const workText = [brief?.product, brief?.goal, brief?.content, brief?.pageType, brief?.work].filter(Boolean).join(" ");
+  const workHere = workSlot(order, workKind(workText, niche?.id));
+  if (!slots && WORK_NO.test(workText) && workHere) {
+    order = order.filter((x) => x !== workHere);
+    statsDrop.push({ slot: workHere, why: "the brief says there is no work to show yet; add it back when there are real projects, photos or items, with permission to show them" });
+  } else if (!slots && !workHere && !WORK_NO.test(workText) && (WORK_ASK.test(workText) || !!brief?.work)) {
+    const slot = workSlotFor(workKind(workText, niche?.id));
+    const after = ["features", "menu-list", "stats", "hero"].map((x) => order.indexOf(x)).find((i) => i >= 0);
+    const at = after !== undefined ? after + 1 : Math.min(2, order.length);
+    if (!order.includes(slot)) order = [...order.slice(0, at), slot, ...order.slice(at)];
+  }
   const offer = slots ? { order, leftOut: [] } : dropUnofferedSections(order, niche?.id, brief);
   order = offer.order;
   offer.leftOut.push(...statsDrop);
@@ -673,11 +691,21 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
     layout.sections[teamAt] = { ...layout.sections[teamAt], pattern };
     for (const m of motion?.moments ?? []) if (m.slot === "team") m.pattern = pattern;
   }
+  // The work comes from the work catalog when the page has a showcase slot; it only shows the kind of work the brief has.
+  const workText = [brief.product, brief.goal, brief.content, brief.pageType, brief.work].filter(Boolean).join(" ");
+  const workSlotId = workSlot(layout.sections.map((s) => s.slot), workKind(workText, niche?.id));
+  const workAt = workSlotId ? layout.sections.findIndex((s) => s.slot === workSlotId) : -1;
+  const work = workAt >= 0 ? pickWork({ brief, nicheId: niche?.id, directionWords: primary, slot: workSlotId, rand: rng(seedFrom(seed, "work")) }) : undefined;
+  if (work) {
+    const pattern = workAsPattern(work);
+    layout.sections[workAt] = { ...layout.sections[workAt], pattern };
+    for (const m of motion?.moments ?? []) if (m.slot === workSlotId) m.pattern = pattern;
+  }
   const style = styleRequest(brief).picked ?? null;
   const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
   const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
   const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, nav, layout };
+  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, work, nav, layout };
 }
 
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */

@@ -14,6 +14,7 @@ import { pricingBlock } from "./pricing.js";
 import { statsBlock } from "./stats.js";
 import { faqBlock } from "./faq.js";
 import { teamBlock } from "./team.js";
+import { workBlock } from "./work.js";
 import { navBlock } from "./nav.js";
 import { heroBlock } from "./hero.js";
 import { copyBlock } from "./copy.js";
@@ -215,7 +216,7 @@ ${dna?.style ? styleBlock(dna.style, dna.color, theme) + "\n" : ""}
 ${list(d.layout)}
 
 ${dna ? navBlock(dna.nav) + "\n\n" + heroBlock(dna.hero) + "\n\n" : ""}${layoutBlock(structure, dna)}
-${dna?.stats ? "\n" + statsBlock(dna.stats) + "\n" : ""}${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna?.team ? "\n" + teamBlock(dna.team) + "\n" : ""}${dna?.pricing ? "\n" + pricingBlock(dna.pricing) + "\n" : ""}${dna?.faq ? "\n" + faqBlock(dna.faq) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + "\n" : ""}
+${dna?.stats ? "\n" + statsBlock(dna.stats) + "\n" : ""}${dna?.work ? "\n" + workBlock(dna.work) + "\n" : ""}${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna?.team ? "\n" + teamBlock(dna.team) + "\n" : ""}${dna?.pricing ? "\n" + pricingBlock(dna.pricing) + "\n" : ""}${dna?.faq ? "\n" + faqBlock(dna.faq) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + "\n" : ""}
 
 ${uiResponsiveBlock(ui, !!dna?.nav)}
 

@@ -156,7 +156,7 @@ ${renders.join("\n")}
 ${bar("process", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 05 · How It Works Lab</span><span>${FEATURES.length} recipes · ${FEATURE_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
+    <p class="hl-k mono rv"><span>Lab 06 · How It Works Lab</span><span>${FEATURES.length} recipes · ${FEATURE_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[FEATURES.length] ?? FEATURES.length} ways</span><em>to show what happens next.</em></h1>
     <p class="hl-side rv" style="--d:.15s">A how-it-works section is not three icon circles joined by a dotted line. Each recipe here was studied from 813 Dribbble shots (about 310 looked at closely): what carries each step (the number set large, a line to follow, the product at that step, the clock or the calendar, a diagram, photos or drawings, a tracker), what it needs from the client, and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief that has the section; you can also ask for one by name.</p>
   </section>
