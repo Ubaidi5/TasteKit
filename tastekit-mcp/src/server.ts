@@ -4,7 +4,7 @@ import { BRIEF_QUESTIONS, INTERVIEW_RULES } from "./data/brief.js";
 import { DIRECTIONS, getDirection } from "./data/directions.js";
 import { briefShape, BriefSchema } from "./lib/brief.js";
 import { recommend } from "./lib/recommend.js";
-import { decide, formatDecisions } from "./lib/decide.js";
+import { decide, focusedDNA, formatDecisions } from "./lib/decide.js";
 import { buildSpec, motionCatalog, motionRecipeDoc } from "./lib/spec.js";
 import { audit, formatAudit } from "./lib/audit.js";
 import { composeDNA, brandHexes, diverseDNAs, paletteSummary } from "./lib/compose.js";
@@ -190,7 +190,7 @@ export function createServer(): McpServer {
     },
     async ({ product, vibe, audience, brand, directionId, variant }) => {
       const brief = BriefSchema.parse({ product, vibe, audience, brand });
-      const dna = composeDNA(brief, directionId ? getDirection(directionId) : undefined, variant ?? 0);
+      const dna = focusedDNA(brief, directionId ? getDirection(directionId) : undefined, variant ?? 0);
       if (!dna.typography) return { ...text("Typography library is empty."), isError: true };
       return text(typographyReport(dna.typography, dna.niche));
     },
@@ -438,7 +438,7 @@ export function createServer(): McpServer {
         if (!forced) return { ...text(`Unknown mood "${mood}". Valid: ${MOODS.map((x) => x.id).join(", ")}`), isError: true };
         return text(paletteReport(buildPalette(forced, brandHexes(brief)), product ? detectNiche(product) : undefined));
       }
-      const dna = composeDNA(brief, directionId ? getDirection(directionId) : undefined, variant ?? 0);
+      const dna = brief.product ? focusedDNA(brief, directionId ? getDirection(directionId) : undefined, variant ?? 0) : composeDNA(brief, directionId ? getDirection(directionId) : undefined, variant ?? 0);
       return text(paletteReport(dna.color, dna.niche, dna.colorSystem));
     },
   );

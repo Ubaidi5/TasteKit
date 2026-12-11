@@ -1,6 +1,8 @@
 // Picks the page's pricing section from the pricing catalog: a full recipe (what carries the prices, how they are
 // arranged, what moves, what it needs from the client, a phone plan), plus two alternatives from other families.
 import { PRICING_FAMILIES, PRICING_PHONE_LAYOUTS, PRICING_PHONE_RULES, PRICING_RECIPES, getPricing, pricingFamilyOf } from "../data/pricing.js";
+import { statedPrices } from "./brief-utils.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
@@ -153,6 +155,8 @@ export function pricingContext(b, opts) {
     const text = [b.product, b.goal, b.content, b.references, b.pageType, b.pricing].filter(Boolean).join(" ");
     const n = opts.nicheId;
     const inSet = (s) => (n ? s.has(n) : false);
+    // One stated money price ("free trial then Rs 1,500 a month") is one plan: one price set large, not three tiers.
+    const oneStated = statedPrices(text).filter((p) => /\d/.test(p)).length === 1 && !COUNT_WORDS.test(text);
     return {
         nicheId: n, vibe: b.vibe, directionWords: opts.directionWords, still: opts.still, features: opts.features, process: opts.process,
         has: {
@@ -168,7 +172,7 @@ export function pricingContext(b, opts) {
             rival: (n === "fintech" && /\b(?:send|transfer|remit\w*|fees?|rates?|exchange)\b/i.test(text)) || RIVAL_WORDS.test(text),
             donate: n === "nonprofit" || DONATE_WORDS.test(text),
             project: inSet(PROJECT_NICHES) || PROJECT_WORDS.test(text),
-            single: SINGLE_WORDS.test(text),
+            single: SINGLE_WORDS.test(text) || oneStated,
         },
         said: {
             prices: true,
@@ -183,7 +187,7 @@ export function pricingContext(b, opts) {
             rival: RIVAL_WORDS.test(text) || (n === "fintech" && /\b(?:send|transfer|remit\w*|fees?|rates?|exchange)\b/i.test(text)),
             donate: DONATE_WORDS.test(text) || n === "nonprofit",
             project: PROJECT_WORDS.test(text),
-            single: SINGLE_WORDS.test(text),
+            single: SINGLE_WORDS.test(text) || oneStated,
         },
         dark: b.theme ? DARK_WORDS.test(b.theme) : undefined,
         count: ((m) => (m ? NUM[m[1].toLowerCase()] : undefined))(text.match(COUNT_WORDS)),
@@ -194,10 +198,10 @@ export function pricingContext(b, opts) {
 export function pickPricing(opts) {
     const b = opts.brief;
     const ctx = pricingContext(b, opts);
-    const scored = PRICING_RECIPES.map((p) => ({ p, ...scorePricing(p, ctx) }));
+    const scored = enforceExclusions(PRICING_RECIPES.map((p) => ({ p, ...scorePricing(p, ctx) })), (x) => x.p.excludeWhen, briefFacts(opts.brief, opts.nicheId));
     const asked = b.pricing ? askedPricing(b.pricing) : undefined;
     const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.p, score: x.score })), opts.rand, 5, 2);
-    const ranked = scored.filter((x) => x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+    const ranked = scored.filter((x) => x.score > -Infinity && x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
     const alternatives = [];
     for (const x of ranked) {
         if (alternatives.length >= 2)
@@ -217,6 +221,7 @@ export function pricingAsPattern(p) {
         personality: p.personality,
         bestFor: p.bestFor,
         images: p.images,
+        photoCarried: !!p.excludeWhen?.includes("no-photos"),
     };
 }
 const NEED_NOTE = {

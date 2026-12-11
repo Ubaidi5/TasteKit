@@ -4,6 +4,7 @@
 
 import { FAQ_FAMILIES, FAQ_PHONE_LAYOUTS, FAQ_PHONE_RULES, FAQ_RECIPES, FAQ_WRITING_RULES, faqFamilyOf, getFaq, type FaqNeed, type FaqRecipe } from "../data/faq.js";
 import { type Brief } from "./brief-utils.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import type { SectionPattern } from "./library.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
@@ -194,10 +195,10 @@ export function faqContext(b: Brief, opts: { nicheId?: string; directionWords?: 
 export function pickFaq(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; pricing?: boolean; rand: () => number }): FaqDNA {
   const b = opts.brief;
   const ctx = faqContext(b, opts);
-  const scored = FAQ_RECIPES.map((p) => ({ p, ...scoreFaq(p, ctx) }));
+  const scored = enforceExclusions(FAQ_RECIPES.map((p) => ({ p, ...scoreFaq(p, ctx) })), (x) => x.p.excludeWhen, briefFacts(opts.brief, opts.nicheId));
   const asked = b.faq ? askedFaq(b.faq) : undefined;
   const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.p, score: x.score })), opts.rand, 5, 2)!;
-  const ranked = scored.filter((x) => x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+  const ranked = scored.filter((x) => x.score > -Infinity && x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
   const alternatives: FaqRecipe[] = [];
   for (const x of ranked) {
     if (alternatives.length >= 2) break;
@@ -216,6 +217,7 @@ export function faqAsPattern(p: FaqRecipe): SectionPattern & { images: number } 
     personality: p.personality,
     bestFor: p.bestFor,
     images: p.images,
+    photoCarried: !!p.excludeWhen?.includes("no-photos"),
   };
 }
 

@@ -543,7 +543,7 @@ export const RENDERS = {
 .q23 .bt { margin-top: 18px; height: 56px; border-radius: 14px; background: #c2410c; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
 .q23 .wh { margin-top: 14px; font-size: 13.5px; color: #6d6558; }`,
     html: `<div class="stage q23">
-  ${img("classroom", "ph3", 1000, "", "Girls in a classroom, hands raised")}
+  ${img("classroom", "ph3", 1000, "", "A teacher at the whiteboard and pupils at shared desks (stand-in photo)")}
   <div class="gv"><h2>Keep a girl in school this year</h2><p class="sb">Parho Pakistan runs 38 schools for girls in South Punjab.</p>
   <div class="sw" role="radiogroup" aria-label="How often"><b>Once</b><b>Monthly</b></div>
   <div class="am" role="radiogroup" aria-label="Amount"><span><b class="tn">Rs 2,000</b><small>Books and a uniform for one term</small></span><span class="on"><b class="tn">Rs 5,000</b><small>A month of school for one girl</small></span><span><b class="tn">Rs 12,000</b><small>A teacher's training for a term</small></span><span><b>Any amount</b><small>Every rupee goes to the schools</small></span></div>

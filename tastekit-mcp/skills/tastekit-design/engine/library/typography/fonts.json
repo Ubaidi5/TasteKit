@@ -8749,7 +8749,8 @@
    "event-conference"
   ],
   "overuse": "low",
-  "notes": "Two styles: Moonlight (light, mapped to 300) and Bold (700). Odd, sharp details; 48px+ only. Self-host with @font-face (woff2).",
+  "notes": "Two styles: Moonlight (light, mapped to 300) and Bold (700). Odd, sharp details; 48px+ only. Self-host with @font-face (woff2). Its uncial capital A reads as a lowercase a, so \"AI\" reads \"aI\": avoid it for names with AI or other all-caps acronyms.",
+  "capsCaution": "uncial capital A: \"AI\" reads \"aI\"",
   "verified": true
  },
  {

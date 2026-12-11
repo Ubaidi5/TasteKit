@@ -66,7 +66,7 @@ Figures other people gave: review scores with their platform and count, grades f
 - The source and date sit right under the figures in 13px, still readable; never dropped on phones to save space.
 - Charts are redrawn for the portrait frame: fewer gridlines, direct labels instead of a legend, the key value written out as text under the chart.
 - Tabs, switches and map pins are 44px+ targets; tooltips become taps that open a line of text, never hover-only.
-- Count-ups run once when the figure is half on screen and finish within 1.2s; with reduced motion the final number shows at once.
+- Count-ups run once when the figure is half on screen, start from ~80% of the value (never from 0) and finish within 1.2s; with reduced motion the final number shows at once.
 - Nothing scrolls sideways unless it is a deliberate swipe row with the next tile peeking and a count.
 - Big numbers use tabular figures and the display face; labels stay 14–15px, never shrunk to fit beside the number.
 
@@ -95,7 +95,7 @@ SINCE 2009          Four clinics, one standard of care.
 - **Type:** Numbers in the display face, light or regular weight, tabular figures, tight tracking (−0.04em); labels 15–16px; sources 13px.
 - **Colour:** Ink on paper; rules at 20% ink; the accent only on the footnote marks or not at all.
 - **Honesty:** Each footnote names the source and date; a count that keeps growing says 'to March 2026'.
-- **Motion:** Numbers count up once (900ms, ease-out) when the row is half on screen; the rules draw left to right first.
+- **Motion:** Numbers ease up once from ~80% of their value (900ms, ease-out, never from 0) when the row is half on screen; the rules draw left to right first.
 - **Accessibility:** A <dl> with each figure as <dt> label / <dd> number, or each number in its own <p> with the label after it; the count-up only changes text after it has been read once (aria-hidden on the animating copy, the real value in a visually-hidden span).
 - **Don't use when:** The numbers are small or ordinary ('3 doctors'); set in 120px type they look like filler.
 
@@ -258,7 +258,7 @@ eaten at a school desk.        Kitchen logs, to 30 Nov 2026
 - **Type:** Display face at its lightest or heaviest weight (not regular); the sentence in the body face.
 - **Colour:** Paper number on ink, or ink on a strong brand colour; nothing else on the band.
 - **Honesty:** One number carries the page, so it must be the truest one: say what was counted and to what date.
-- **Motion:** The number counts up once over 1.2s as the band enters; or, with digits that roll like an odometer, digit by digit.
+- **Motion:** The number eases up once from ~80% of its value over 1.2s as the band enters (never from 0); or, with digits that roll like an odometer, digit by digit.
 - **Accessibility:** The number is in an <h2> with its label read first ('Meals served since 2011: one million, two hundred eighty-four thousand').
 - **Don't use when:** No single number is big or meaningful enough to carry a whole band.
 
@@ -869,7 +869,7 @@ WLTP combined · manufacturer figures, 2026 model
 - **Type:** Specs in a wide or condensed display face, tabular; labels mono.
 - **Colour:** Paper on near-black; rules at 20% paper; one spec may sit in the accent.
 - **Honesty:** Each spec names its test (WLTP, manufacturer, measured) and the version; no 'up to' without the condition.
-- **Motion:** Specs count up once as the product settles (the product rises 20px).
+- **Motion:** Specs ease up once from ~80% of their value as the product settles (the product rises 20px).
 - **Accessibility:** A <dl>; units read in full ('kilometres'); the photo's alt names the model.
 - **Don't use when:** There is no product to photograph or the specs don't matter to the buyer.
 

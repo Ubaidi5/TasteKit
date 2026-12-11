@@ -1,7 +1,7 @@
 import { type Direction, type Palette } from "../data/directions.js";
 import { MOTION, REDUCED_MOTION_BASE, REVEAL_OBSERVER, type MotionRecipe } from "../data/motion.js";
 import { PAGE_STRUCTURES } from "../data/brief.js";
-import { type Brief, motionLevel, themeChoice, type MotionLevel } from "./brief-utils.js";
+import { type Brief, motionLevel, statedPrices, themeChoice, type MotionLevel } from "./brief-utils.js";
 import { type DesignDNA, paletteSummary } from "./compose.js";
 import { library, type MotionPattern } from "./library.js";
 import { systemCss } from "./systems.js";
@@ -22,6 +22,8 @@ import { storyBlock } from "./stories.js";
 import { backgroundBlock } from "./backgrounds.js";
 import { navBlock } from "./nav.js";
 import { heroBlock } from "./hero.js";
+import { localSeals, localize, nicheCautions } from "./wording.js";
+import { bansLine, directionBans } from "./consistency.js";
 import { copyBlock } from "./copy.js";
 import { MOMENTS, type Moment } from "../data/moments.js";
 import { lineHeightFor, pickUiSystem, trackingFor, uiCssVars, uiResponsiveBlock, uiShapeBlock, uiTheme } from "./ui-system.js";
@@ -114,7 +116,35 @@ function structureFor(brief: Brief, nicheId?: string) {
 const fallbackStack = (category: string) =>
   category === "serif" ? "Georgia, serif" : category === "mono" ? "ui-monospace, monospace" : category === "script" ? "cursive" : "system-ui, sans-serif";
 
+/** Rewrite a hero recipe's italic emphasis into an upright one when the face or the rules have no italic. */
+export function uprightHero(block: string, reason: string): string {
+  if (!reason) return block;
+  return block
+    .replace(/(\*\*Emphasis:\*\* )([^\n]*?italic[^\n]*?)(\. Line-level only)/i, `$1Second line in muted ink, upright (no italic: ${reason})$3`)
+    .replace(/\b(an|its|the) italic second line\b/gi, (_, a: string) => `${a === "an" ? "a" : a} muted second line`)
+    .replace(/\bitalic second line\b/gi, "muted second line")
+    .replace(/\(italic\)/g, "(muted)")
+    .replace(/\bin italic\b/gi, "in muted ink");
+}
+
+/** The price the brief states, and where it goes: it is content, never dropped. */
+function statedPriceLine(brief: Brief, dna?: DesignDNA): string {
+  const prices = statedPrices([brief.product, brief.content, brief.goal].filter(Boolean).join(" "));
+  if (!prices.length) return "";
+  const slots = dna?.layout.sections.map((s) => s.slot) ?? [];
+  const where = slots.includes("pricing")
+    ? "in the Pricing section (the plan, what it includes, and the trial or first step), and once more beside the hero's main button"
+    : slots.includes("menu-list")
+      ? "on the dish's menu row and in the hero beside the order button (\"Order the Double · Rs 1,450\" shape)"
+      : "in the hero beside the main button and again in the closing call to action";
+  return `- **Stated price:** ${prices.join(" · ")} — show it ${where}. A price the client gave is content: never drop it or round it.`;
+}
+
 export function buildSpec(d: Direction, brief: Brief, dna?: DesignDNA): string {
+  return localSeals(specText(d, brief, dna), dna?.niche?.id, brief);
+}
+
+function specText(d: Direction, brief: Brief, dna?: DesignDNA): string {
   const level = motionLevel(brief);
   const theme = themeChoice(brief, d.defaultTheme);
   const light = dna ? dna.color.light : applyBrand(d.palette.light, brief.brand);
@@ -126,6 +156,9 @@ export function buildSpec(d: Direction, brief: Brief, dna?: DesignDNA): string {
   const stack = (brief.stack ?? "").toLowerCase();
   const tailwind = /tailwind|react|next|vue|nuxt|svelte/.test(stack);
   const ui = dna?.ui ?? pickUiSystem({ direction: d, rand: rng(seedFrom(d.id, brief.product, "ui")) });
+  const bans = directionBans(d);
+  // Italic emphasis needs a display face that has an italic, and a type system and direction that allow one.
+  const noItalic = !ty ? "" : !ty.display.italics ? `${ty.display.family} has no italic` : bans.italic ? `${d.name} never italicises the display face` : [...(ty.system?.type.rules ?? []), ty.system?.type.headlineCopy ?? ""].some((r) => /never italici|no italics/i.test(r)) ? "the type system never italicises the serif" : "";
 
   const tokens = [
     dna ? colorCss(dna.color, theme) : "",
@@ -200,7 +233,7 @@ Use \`motion-reduce:\` variants (or the global reduced-motion block) on every an
 > ${d.tagline}
 > Feeling to aim for: ${d.reference}
 ${dna ? `> Design DNA #${dna.seed.toString(36)}: fonts, colour mood and section patterns were chosen for THIS brand (seeded by product + brand), so another ${dna.niche?.name.toLowerCase() ?? "brand"} gets a different combination. Pass \`variant: 1, 2…\` to re-roll.` : ""}
-${dna?.niche ? `\n## Niche: ${dna.niche.name}\n${dna.niche.audienceExpectations}\n- Must have: ${dna.niche.sections.mustHave.join(", ")}\n- Niche components: ${dna.niche.components.slice(0, 6).join("; ")}\n- What converts: ${dna.niche.conversion.slice(0, 4).join("; ")}\n` : ""}
+${dna?.niche ? `\n## Niche: ${dna.niche.name}\n${dna.niche.audienceExpectations}\n- Must have: ${dna.niche.sections.mustHave.join(", ")}\n- Niche components: ${dna.niche.components.slice(0, 6).join("; ")}\n- What converts: ${dna.niche.conversion.slice(0, 4).join("; ")}\n${nicheCautions(dna.niche.id, brief).map((c) => `- **Caution:** ${c}\n`).join("")}` : ""}
 Build ONLY from this spec. When something isn't covered, decide in the spirit of the direction, not from habit.
 
 ## Brief
@@ -209,6 +242,7 @@ Build ONLY from this spec. When something isn't covered, decide in the spirit of
 - **Goal:** ${brief.goal ?? "—"}
 - **Feel:** ${brief.vibe}
 - **Theme:** ${theme} · **Motion:** ${level} · **Stack:** ${brief.stack ?? "single HTML file"}
+${statedPriceLine(brief, dna)}
 ${brief.references ? `- **References:** ${brief.references}` : ""}
 ${brief.brand ? `- **Brand (overrides defaults):** ${brief.brand}` : ""}
 
@@ -226,7 +260,7 @@ ${dna?.colorSystem ? `
 ### Colour system — ${dna.colorSystem.name}
 Accent share of the page: **${dna.colorSystem.accentShare}** (measured on ${dna.colorSystem.from.slice(0, 4).join(", ")}).
 ${list(dna.colorSystem.rules)}
-- Muted text = the text colour at 60–80% opacity (or --muted). Separate sections with 1px hairlines / close tones; at most ONE inverted band.` : ""}
+- Muted text = the text colour at 60–80% opacity (or --muted). Separate sections with 1px hairlines / close tones; ${d.layout.some((l) => /inversion as the main rhythm/i.test(l)) ? "black/white inversion is this direction's rhythm, so inverted bands may repeat, but never two in a row and never more than one section in three" : dna?.layout.rhythm?.id === "rhythm-dark-light-switch" ? "the page rhythm inverts the hero and the closing section: those two are the page's only inverted bands" : "at most ONE inverted band"}.` : ""}
 
 ${uiShapeBlock(ui)}
 
@@ -234,8 +268,8 @@ ${dna?.style ? styleBlock(dna.style, dna.color, theme) + "\n" : ""}
 ## Layout
 ${list(d.layout)}
 
-${dna ? navBlock(dna.nav) + "\n\n" + heroBlock(dna.hero) + "\n\n" : ""}${layoutBlock(structure, dna)}
-${dna?.story ? "\n" + storyBlock(dna.story) + "\n" : ""}${dna?.stats ? "\n" + statsBlock(dna.stats) + "\n" : ""}${dna?.work ? "\n" + workBlock(dna.work) + "\n" : ""}${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna?.team ? "\n" + teamBlock(dna.team) + "\n" : ""}${dna?.pricing ? "\n" + pricingBlock(dna.pricing) + "\n" : ""}${dna?.faq ? "\n" + faqBlock(dna.faq) + "\n" : ""}${dna?.contact ? "\n" + contactBlock(dna.contact) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + "\n" : ""}
+${dna ? localize(navBlock(dna.nav) + "\n\n" + uprightHero(heroBlock(dna.hero) + bansLine(bans, heroBlock(dna.hero)), noItalic) + "\n\n" + layoutBlock(structure, dna), dna.niche?.id, brief) : layoutBlock(structure, dna)}
+${dna?.story ? "\n" + storyBlock(dna.story) + "\n" : ""}${dna?.stats ? "\n" + statsBlock(dna.stats) + "\n" : ""}${dna?.work ? "\n" + workBlock(dna.work) + "\n" : ""}${dna?.features ? "\n" + featuresBlock(dna.features) + "\n" : ""}${dna?.process ? "\n" + processBlock(dna.process) + "\n" : ""}${dna?.testimonials ? "\n" + testimonialsBlock(dna.testimonials) + "\n" : ""}${dna?.team ? "\n" + teamBlock(dna.team) + "\n" : ""}${dna?.pricing ? "\n" + pricingBlock(dna.pricing) + "\n" : ""}${dna?.faq ? "\n" + faqBlock(dna.faq) + "\n" : ""}${dna?.contact ? "\n" + contactBlock(dna.contact) + "\n" : ""}${dna ? "\n" + footerBlock(dna.footer) + bansLine(bans, footerBlock(dna.footer)) + "\n" : ""}
 
 ${uiResponsiveBlock(ui, !!dna?.nav)}
 

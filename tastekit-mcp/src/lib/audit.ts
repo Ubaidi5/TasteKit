@@ -153,7 +153,7 @@ export function audit(rawCode: string, directionId?: string, fonts?: string[]) {
   else if (tells.score)
     add({ rule: "copy-shape", severity: "info", message: `Copy tells: ${tells.findings.map((f) => `${f.name} ("${f.evidence}")`).join("; ")}. One or two also occur on real sites; three or more reads as AI.`, fix: tells.findings[0].fix });
   const cs = copyStats(code);
-  if (cs.heads >= 5 && cs.medianWords <= 2 && cs.sentenceShare === 0)
+  if (cs.heads >= 5 && cs.medianWords <= 2 && cs.sentenceShare === 0 && cs.subheadShare < 0.6)
     add({ rule: "short-heads", severity: "info", message: `Section heads are all short labels (median ${cs.medianWords} words, no full sentences). Real homepages: median 4 words, ~39% full sentences.`, fix: "Keep labels for utility sections (Menu, FAQ, Visit); write argument sections (what, why, proof) as full sentences that name the brand or a number." });
   const fakeNames = text.match(/\b(?:John Doe|Jane Doe|Jane Smith|John Smith|Acme(?: Inc| Corp)?|Company Name|Your Company)\b/g);
   if (fakeNames)
@@ -212,7 +212,7 @@ export function audit(rawCode: string, directionId?: string, fonts?: string[]) {
   const classAttrs = code.match(/\bclass(?:Name)?\s*=\s*(?:"[^"]*"|'[^']*'|\{`[^`]*`\})/g) ?? [];
   // Three equal columns are only the AI tell when they hold feature/service cards. Photo walls (counter-scrolling
   // columns, galleries), pricing collections the spec prescribes, stats rows and footers are not that.
-  const NOT_CARDS = /drift|gallery|photo|image|img|masonry|price|pricing|plan|tier|collection|package|stats?\b|metric|footer|credits?|logo|calendar|month/i;
+  const NOT_CARDS = /drift|gallery|photo|image|img|masonry|price|pricing|plan|tier|collection|package|stats?\b|metric|footer|credits?|logo|calendar|month|slots?\b|times?\b|hours|days?\b|dates?\b|week|schedule|\bdl\b|\bdt\b|\bdd\b|definition|quick|actions?\b|toolbar|dock/i;
   const cssThree = [...code.matchAll(/([^{}]{0,200})\{[^{}]*grid-template-columns\s*:\s*repeat\(\s*3\s*,/g)].filter((m) => !NOT_CARDS.test(m[1])).length;
   const threeCols = classAttrs.filter((c) => /(?:^|[\s"'`:])(?:\w+:)?grid-cols-3\b/.test(c) && !NOT_CARDS.test(c)).length + cssThree;
   const iconCircles = classAttrs.filter((c) => /\brounded-full\b/.test(c) && /\bbg-[a-z]+-(?:50|100)\b/.test(c)).length;

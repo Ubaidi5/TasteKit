@@ -17,6 +17,7 @@
 //  - The last step ends somewhere the visitor wants to be (the keys, the first payout, the album), followed by the
 //    action that starts step one.
 
+import type { ExcludeRule } from "../lib/exclusions.js";
 export type ProcessVisual = "type" | "ui" | "photo" | "drawing" | "object" | "diagram";
 export type ProcessInteraction = "static" | "switch" | "scroll" | "hover";
 export type ProcessStage = "light" | "dark" | "brand" | "photo";
@@ -111,6 +112,8 @@ export interface ProcessRecipe {
   bestFor: string[];
   personality: string[];
   avoidWhen: string;
+  /** the checkable part of avoidWhen: rules the picker enforces from the brief (see lib/exclusions.ts) */
+  excludeWhen?: ExcludeRule[];
   studiedFrom: string;
 }
 
@@ -212,6 +215,7 @@ DESIGN  people actually use    · visual design
     bestFor: ["health-clinic", "beauty-skincare", "automotive", "fitness-gym", "hotel-travel", "real-estate", "wedding"],
     personality: ["cinematic", "bold", "premium", "calm", "confident"],
     avoidWhen: "There's no real photo of each step; four stock photos in a slider is a brochure.",
+    excludeWhen: ["no-photos"],
     studiedFrom: "A dental clinic's treatment slider with a giant 01 over the consultation photo; a slider with a huge cropped 02 and 'Ongoing support'; car-care steps with big numbers on dark photos.",
   },
   {
@@ -910,6 +914,7 @@ arrivals Babusar   in Karimabad lake day`,
     bestFor: ["hotel-travel", "restaurant", "nonprofit", "fitness-gym", "real-estate", "wedding", "coffee-cafe", "automotive", "music-artist"],
     personality: ["warm", "human", "documentary", "grounded", "honest"],
     avoidWhen: "There's no real photo of each step; stock photos make every step look the same.",
+    excludeWhen: ["no-photos"],
     studiedFrom: "A forest-carbon site's process as photo columns; four real-people photo cards 'Get qualified help in 4 steps'; car-care steps on dark photos.",
   },
   {

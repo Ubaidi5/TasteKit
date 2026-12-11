@@ -7,6 +7,7 @@
 // WhatsApp block without a WhatsApp number, no slot picker without a calendar to read slots from, no map without an
 // address. With no channel at all it falls back to a short form with a reply promise.
 import { CONTACT_FAMILIES, CONTACT_FORM_RULES, CONTACT_PHONE_LAYOUTS, CONTACT_PHONE_RULES, CONTACT_RECIPES, contactFamilyOf, getContact } from "../data/contact.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
@@ -230,10 +231,10 @@ export function contactContext(b, opts) {
 export function pickContact(opts) {
     const b = opts.brief;
     const ctx = contactContext(b, opts);
-    const scored = CONTACT_RECIPES.map((p) => ({ p, ...scoreContact(p, ctx) }));
+    const scored = enforceExclusions(CONTACT_RECIPES.map((p) => ({ p, ...scoreContact(p, ctx) })), (x) => x.p.excludeWhen, briefFacts(opts.brief, opts.nicheId));
     const asked = b.contact ? askedContact(b.contact) : undefined;
     const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.p, score: x.score })), opts.rand, 4, 2);
-    const ranked = scored.filter((x) => x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+    const ranked = scored.filter((x) => x.score > -Infinity && x.p.family !== chosen.family).sort((a, b2) => b2.score - a.score);
     const alternatives = [];
     for (const x of ranked) {
         if (alternatives.length >= 2)

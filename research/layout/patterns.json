@@ -1026,8 +1026,8 @@
    {
     "id": "proof-accreditation-badges",
     "name": "Accreditation badges in footer zone",
-    "wireframe": "[Candid][Charity Navigator][BBB][Charity Watch]",
-    "description": "Four monochrome badges 64px high in one row above legal text, each linking to its rating page; only real ones. 375px: 2x2 wrap.",
+    "wireframe": "[Registration no.][Regulator][Rating body][Membership]",
+    "description": "Four monochrome badges 64px high in one row above legal text, each linking to its own page; only real ones that apply to this business in its own country (a bar enrolment, a medical council or charity registration, a regulator licence, a real rating). Never borrowed US charity seals. 375px: 2x2 wrap.",
     "personality": [
      "practical",
      "calm"
@@ -3734,9 +3734,9 @@
    },
    {
     "id": "cta-self-aware-sign-off",
-    "name": "Self-aware sign-off",
-    "wireframe": "Okay, that's enough website.\n[Let's Talk]  email",
-    "description": "One witty line at 7vw, one button, one email link; hours may sit in header. 375px: 11vw.",
+    "name": "Big plain sign-off",
+    "wireframe": "Your first order ships free.\n[Order now]  email",
+    "description": "One plain closing line at 7vw that states the actual offer and its terms, one button, one email link; hours may sit in header. Never a self-aware joke about the website or scrolling (a copy tell). 375px: 11vw.",
     "personality": [
      "playful",
      "warm"
@@ -3763,7 +3763,7 @@
    {
     "id": "cta-repeated-single-button",
     "name": "Same single button repeated",
-    "wireframe": "[GIVE NOW] after each section",
+    "wireframe": "[Main action] after each section",
     "description": "One high-contrast button repeated at 3-4 points in the page, same label every time, never a secondary. 375px: full width.",
     "personality": [
      "bold",

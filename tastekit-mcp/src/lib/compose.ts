@@ -18,9 +18,10 @@ import { pickStory, storyAsPattern, storySkipReason, type StoryDNA } from "./sto
 import { WEBGL_SURFACE, pickBackground, type BackgroundDNA } from "./backgrounds.js";
 import { TEAM_ASK, TEAM_NAMED, TEAM_NO, TEAM_SIGNAL, pickTeam, teamAsPattern, type TeamDNA } from "./team.js";
 import { pickUiSystem, type UiSystem } from "./ui-system.js";
+import { HISTORY_IDS, directionBans } from "./consistency.js";
 import { type Direction, type Palette } from "../data/directions.js";
-import { type Brief, motionLevel, themeChoice, tokenize } from "./brief-utils.js";
-import { buildPalette, resolveRoles, type RoleMap, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch, type ColorMood, type PaletteResult } from "./color.js";
+import { type Brief, motionLevel, statedPrices, themeChoice, tokenize } from "./brief-utils.js";
+import { buildPalette, contrast, resolveRoles, type RoleMap, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch, type ColorMood, type PaletteResult } from "./color.js";
 import { pickColorSystem, pickSystems, type PickedSystems } from "./systems.js";
 import { pickMotion, type MotionDNA } from "./motion-pick.js";
 import { styleRequest, type PickedStyle } from "./styles.js";
@@ -200,6 +201,8 @@ export function pickTypography(brief: Brief, words: string[], niche: Niche | und
   const vibeTags = expandVibe(brief.vibe);
   const groups = vibeGroups(brief.vibe);
   const dirTags = direction ? expandVibe(direction.keywords.join(" ")) : [];
+  // The brand name carries an all-caps acronym (AI, DHA, PK): display faces with odd capitals are out.
+  const acronym = /\b[A-Z]{2,4}\b/.test(brandKeyRaw(brief));
   const scored = lib.pairings
     .map((p) => {
       const d = getFont(p.display);
@@ -221,6 +224,8 @@ export function pickTypography(brief: Brief, words: string[], niche: Niche | und
         if (niche && f.bestFor.includes(niche.id)) s += 0.5;
         if (f.verified === false) s -= 20;
       }
+      // A display face whose capitals read as other letters can't set a name with an acronym ("Hisaab AI" → "aI").
+      if (d.capsCaution && acronym) s -= 12;
       return { item: p, score: s, clash };
     })
     .filter((x) => x.score > -Infinity);
@@ -331,18 +336,72 @@ export function pickTypography(brief: Brief, words: string[], niche: Niche | und
   };
 }
 
-export function pickMood(words: string[], niche: Niche | undefined, rand: () => number): ColorMood {
+/**
+ * How each direction uses colour, so the mood answers the direction and not only the niche: a neo-brutalist page
+ * IS the colour (a loud block, never an ink-only or earthy one), quiet luxury never shouts, monochrome ink is ink plus
+ * at most one hard accent. Scores are added to the mood's fit.
+ */
+const DIRECTION_COLOUR: Record<string, { strategy: Partial<Record<ColorMood["strategy"], number>>; chroma?: "high" | "low" | "ink-or-high" }> = {
+  "neo-brutalist": { strategy: { "colour-block": 5, "single-accent": 1, "two-tone": -2, "ink-only": -6 }, chroma: "high" },
+  "retro-future": { strategy: { "colour-block": 4, "single-accent": 1, "ink-only": -5 }, chroma: "high" },
+  "handmade-collage": { strategy: { "colour-block": 3, "two-tone": 1, "ink-only": -4 }, chroma: "high" },
+  "kinetic-studio": { strategy: { "colour-block": 3, "single-accent": 1, "ink-only": -2 }, chroma: "high" },
+  "monochrome-ink": { strategy: { "ink-only": 3, "single-accent": 2, "two-tone": -4, "colour-block": -1 }, chroma: "ink-or-high" },
+  "swiss-editorial": { strategy: { "single-accent": 2, "ink-only": 2, "two-tone": -1 } },
+  newsprint: { strategy: { "single-accent": 2, "ink-only": 2, "colour-block": -2 } },
+  "quiet-luxury": { strategy: { "ink-only": 3, "two-tone": 1, "colour-block": -5 }, chroma: "low" },
+  "cinematic-dark": { strategy: { "two-tone": 1, "ink-only": 1, "single-accent": 1, "colour-block": -3 } },
+  "warm-organic": { strategy: { "single-accent": 1, "two-tone": 1, "colour-block": -2 }, chroma: "low" },
+  "soft-product": { strategy: { "single-accent": 2, "two-tone": 1, "ink-only": -2 } },
+  "bento-grid": { strategy: { "single-accent": 2, "colour-block": 1, "ink-only": -1 } },
+  "data-terminal": { strategy: { "single-accent": 2, "colour-block": -2 } },
+  "dev-noir": { strategy: { "single-accent": 2, "ink-only": 1, "colour-block": -1 } },
+};
+
+/** Moods a direction can never wear: an ink-only mood on a direction that IS colour, a loud block on quiet luxury. */
+export function moodFitsDirection(m: ColorMood, directionId?: string): boolean {
+  const d = directionId ? DIRECTION_COLOUR[directionId] : undefined;
+  if (!d) return true;
+  if ((d.strategy[m.strategy] ?? 0) <= -4) return false;
+  if (d.chroma === "high" && m.accent.c < 0.12) return false;
+  if (d.chroma === "low" && m.accent.c > 0.18) return false;
+  // black and white plus, at most, one hard accent: a soft sage or olive is neither
+  if (d.chroma === "ink-or-high" && m.strategy !== "ink-only" && m.accent.c < 0.12) return false;
+  return true;
+}
+
+export function pickMood(words: string[], niche: Niche | undefined, rand: () => number, direction?: Direction, product = ""): ColorMood {
   const nicheWords = niche ? [niche.id, ...niche.copyVoice.tones, ...niche.color.observedPalettes.map((p) => p.mood ?? "")] : [];
   const observed = niche ? [...niche.color.observedPalettes.flatMap((p) => p.colors), ...niche.references.flatMap((r) => r.palette ?? [])] : [];
-  const scored = MOODS.map((m) => ({
+  const dc = direction ? DIRECTION_COLOUR[direction.id] : undefined;
+  // The direction's own accent and highlight hues: a mood near them keeps the direction's colour idea.
+  const dirHues = direction ? [direction.palette.light.accent, direction.palette.light.highlight] : [];
+  const productWords = tokenize(product);
+  const scored = MOODS.filter((m) => moodFitsDirection(m, direction?.id)).map((m) => ({
     item: m,
     score:
       moodScore(m, words) * 3 +
+      moodScore(m, productWords) * 2 +
       moodScore(m, tokenize(nicheWords.join(" "))) +
       (niche && m.bestFor.includes(niche.id) ? 5 : 0) +
-      paletteAffinity(m, observed) * 2,
+      paletteAffinity(m, observed) * 2 +
+      paletteAffinity(m, dirHues) * 2 +
+      (dc?.strategy[m.strategy] ?? 0) +
+      (dc?.chroma === "high" || dc?.chroma === "ink-or-high" ? (m.accent.c >= 0.17 ? 2 : 0) : dc?.chroma === "low" ? (m.accent.c <= 0.1 ? 1 : 0) : 0),
   }));
-  return pickWeighted(scored, rand, 4) ?? MOODS[0];
+  return pickWeighted(scored, rand, 3, 3) ?? MOODS[0];
+}
+
+/**
+ * The brand's own take on its mood: the accent turns a few degrees and its chroma and lightness move a little,
+ * seeded by the brand, so two brands that land on one mood still get two palettes. Ink-only moods stay ink.
+ */
+export function brandMood(m: ColorMood, rand: () => number): ColorMood {
+  if (m.accent.c < 0.03) return m;
+  const dh = Math.round((rand() * 2 - 1) * 14);
+  const kc = 0.88 + rand() * 0.24;
+  const dl = (rand() * 2 - 1) * 0.035;
+  return { ...m, accent: { l: Math.min(0.92, Math.max(0.2, m.accent.l + dl)), c: +(m.accent.c * kc).toFixed(4), h: (m.accent.h + dh + 360) % 360 }, highlightShift: m.highlightShift ? m.highlightShift + Math.round((rand() * 2 - 1) * 10) : 0 };
 }
 
 /** Who the page is for: businesses/teams (B2B) or individual people (consumer). */
@@ -425,7 +484,10 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
   // niche's usual order has none.
   if (!slots && !order.includes("pricing")) {
     const asked = [brief?.product, brief?.goal, brief?.content, brief?.pageType, brief?.pricing].filter(Boolean).join(" ");
-    if (/\b(?:pric(?:es|ing|ed)|plans and prices|packages|rates|membership (?:tiers|plans|prices)|tickets|fees|how much)\b/i.test(asked) || !!brief?.pricing) {
+    // A price the brief states ("free trial then Rs 1,500 a month") is content: it gets a pricing section, except on a
+    // menu page, where a dish's price sits on its menu row and in the hero (see the Brief block's stated price).
+    const stated = statedPrices(asked).length > 0 && !order.includes("menu-list");
+    if (stated || /\b(?:pric(?:es|ing|ed)|plans and prices|packages|rates|membership (?:tiers|plans|prices)|tickets|fees|how much)\b/i.test(asked) || !!brief?.pricing) {
       const at = ["faq", "cta", "contact-booking", "footer"].map((x) => order.indexOf(x)).find((i) => i > 0) ?? order.length;
       order = [...order.slice(0, at), "pricing", ...order.slice(at)];
     }
@@ -434,7 +496,10 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
   // uptime, money raised) or asks for them, and the niche's usual order has none. A niche that usually has one
   // (a clinic's stats bar) loses it when the brief is a new business with no figures yet.
   const statsText = [brief?.product, brief?.goal, brief?.content, brief?.pageType, brief?.stats].filter(Boolean).join(" ");
-  const figures = briefFigures(statsText).filter((f) => !/^(?:[1-9]|1[0-2])\s?(?:days?|hours?|minutes?)$/.test(f));
+  // A price is not a track record: "Rs 1,500 a month" asks for a pricing section, not a stats band (money raised,
+  // saved or paid out still counts).
+  const prices = /\b(?:raised|donated|saved|disbursed|funded|paid out|turnover|revenue|gmv)\b/i.test(statsText) ? [] : statedPrices(statsText).map((p) => p.toLowerCase());
+  const figures = briefFigures(statsText).filter((f) => !/^(?:[1-9]|1[0-2])\s?(?:days?|hours?|minutes?)$/.test(f) && !prices.some((p) => p.startsWith(f.replace(/[,.\s]+$/, ""))));
   const statsDrop: Array<{ slot: string; why: string }> = [];
   if (!slots && !order.includes("stats") && (figures.length >= 2 || figures.some((f) => /%|rs|pkr|\$|£|€|since|founded|establish|est\.|\d{3}|million|billion|bn|crore|lakh|years?|decades?/.test(f)) || STATS_ASK.test(statsText) || !!brief?.stats)) {
     const story = order.indexOf("story"), hero = order.indexOf("hero");
@@ -599,6 +664,12 @@ export function brandHexes(brief: Brief): string[] {
   );
 }
 
+/** The brand name as written (case kept), for checks on its letters. */
+function brandKeyRaw(brief: Brief): string {
+  const p = (brief.product ?? "").trim();
+  return p.match(/^([^—–:|,.]{2,40}?)\s*(?:—|–|:|\||,| - | is | ka | ki )/i)?.[1] ?? p.split(/\s+/).slice(0, 4).join(" ");
+}
+
 /** Stable brand identity for seeding: the brand name if one is given ("GoofyJin — a coffee shop…"), else the product text. */
 export function brandKey(brief: Brief): string {
   const p = (brief.product ?? "").trim();
@@ -618,14 +689,17 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
     if (prev) shown.add(prev);
   }
   const typography = pickTypography(brief, words, niche, rand, direction, shown);
-  const mood = pickMood(words, niche, rand);
+  const mood = brandMood(pickMood(words, niche, rand, direction, brief.product), rng(seedFrom(seed, "tint")));
   const hexes = brandHexes(brief);
   const colorSystem = pickColorSystem({ vibe: brief.vibe, directionWords: direction ? direction.keywords : [], words, nicheId: niche?.id, hasBrandColour: hexes.length > 0, rand });
-  const color = applyColorSystem(buildPalette(mood, hexes), colorSystem);
+  const color = inkBorders(applyColorSystem(buildPalette(mood, hexes), colorSystem), direction);
   const primary = [...tokenize(brief.vibe ?? ""), ...(direction ? direction.keywords : [])];
   const layout = pickLayout(words, niche, rand, undefined, primary, brief);
   // The hero comes from the hero catalog (a full recipe), on its own seed so other layers don't shift it.
-  const hero = pickHero({ brief, nicheId: niche?.id, directionWords: primary, displayCategory: typography ? getFont(typography.pairing.display)?.category : undefined, rand: rng(seedFrom(seed, "hero")) });
+  // What the direction forbids (gradients, soft glass) keeps recipes whose look is exactly that out of the running.
+  const bans = directionBans(direction);
+  const bannedLook = (looks: Array<"gradient" | "glass"> = []) => (bans.gradients && looks.includes("gradient")) || (bans.softness && looks.includes("glass"));
+  const hero = pickHero({ brief, nicheId: niche?.id, directionWords: primary, displayCategory: typography ? getFont(typography.pairing.display)?.category : undefined, rand: rng(seedFrom(seed, "hero")), exclude: (h) => bannedLook(h.looks) });
   const heroAt = layout.sections.findIndex((s) => s.slot === "hero");
   const heroSection = { slot: "hero", pattern: heroAsPattern(hero.recipe), mustHave: heroAt >= 0 ? layout.sections[heroAt].mustHave : [] };
   if (heroAt >= 0) layout.sections[heroAt] = heroSection;
@@ -639,7 +713,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   else layout.sections.unshift(navSection);
   // The footer comes from the footer catalog too. When its closing band is the page's last ask, the separate
   // closing CTA section goes: two calls to action stacked at the bottom read as one too many.
-  const footer = pickFooter({ brief, nicheId: niche?.id, directionWords: primary, hero: hero.recipe, rand: rng(seedFrom(seed, "footer")) });
+  const footer = pickFooter({ brief, nicheId: niche?.id, directionWords: primary, hero: hero.recipe, rand: rng(seedFrom(seed, "footer")), exclude: (f) => bannedLook(f.looks) });
   const footerSection = { slot: "footer", pattern: footerAsPattern(footer.recipe), mustHave: layout.sections.find((s) => s.slot === "footer")?.mustHave ?? [] };
   const footAt = layout.sections.findIndex((s) => s.slot === "footer");
   if (footAt >= 0) layout.sections[footAt] = footerSection;
@@ -673,6 +747,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
     askText,
     sections: layout.sections,
     story: story ? { pins: story.pins } : undefined,
+    pageType: brief.pageType,
   });
   // Only one section sticks to the screen: a features recipe that pins gives way to a pinned scroll moment, or to
   // any moment that runs on the features section itself.
@@ -712,7 +787,10 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   // The stats section comes from the stats catalog when the page has one (the brief has numbers, or the niche
   // calls for them).
   const statsAt = layout.sections.findIndex((s) => s.slot === "stats");
-  const stats = statsAt >= 0 ? pickStats({ brief, nicheId: niche?.id, directionWords: primary, still, hero: hero.recipe, testimonials: testimonials?.recipe, rand: rng(seedFrom(seed, "stats")) }) : undefined;
+  // One history section per page: a heritage story, a line of years and a company timeline say the same thing three
+  // times. The story keeps it when it tells the history; the stats and the team then tell something else.
+  const historyStory = layout.sections.some((x) => x.slot === "story" && HISTORY_IDS.has(x.pattern.id));
+  const stats = statsAt >= 0 ? pickStats({ brief, nicheId: niche?.id, directionWords: primary, still, hero: hero.recipe, testimonials: testimonials?.recipe, rand: rng(seedFrom(seed, "stats")), exclude: historyStory ? (p) => HISTORY_IDS.has(p.id) : undefined }) : undefined;
   if (stats) {
     const pattern = statsAsPattern(stats.recipe);
     layout.sections[statsAt] = { ...layout.sections[statsAt], pattern };
@@ -728,7 +806,8 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   }
   // The team comes from the team catalog when the page has one; with no real photos of the people it uses no faces.
   const teamAt = layout.sections.findIndex((s) => s.slot === "team");
-  const team = teamAt >= 0 ? pickTeam({ brief, nicheId: niche?.id, directionWords: primary, rand: rng(seedFrom(seed, "team")) }) : undefined;
+  const historyTaken = historyStory || (!!stats && HISTORY_IDS.has(stats.recipe.id));
+  const team = teamAt >= 0 ? pickTeam({ brief, nicheId: niche?.id, directionWords: primary, rand: rng(seedFrom(seed, "team")), exclude: historyTaken ? (p) => HISTORY_IDS.has(p.id) : undefined }) : undefined;
   if (team) {
     const pattern = teamAsPattern(team);
     layout.sections[teamAt] = { ...layout.sections[teamAt], pattern };
@@ -752,6 +831,15 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
     layout.sections[contactAt] = { ...layout.sections[contactAt], pattern };
     for (const m of motion?.moments ?? []) if (m.slot === "contact-booking") m.pattern = pattern;
   }
+  // The page rhythm can't contradict the page it ended up with: no "sections stick and overlap" when a section already
+  // pins, no "everything within 2 viewports" on a page of eight or more sections.
+  const pins = !!(features?.recipe.pins || story?.pins || process?.recipe.pins || motion?.moments.some((m) => m.moment.pins));
+  const rhythmClash = (r?: { id: string }) => !!r && ((pins && r.id === "rhythm-sticky-stack") || (layout.sections.length >= 8 && r.id === "rhythm-compact-utility"));
+  if (rhythmClash(layout.rhythm)) {
+    const pool = library().layout.pageRhythms.filter((r) => !rhythmClash(r) && !/sticky|horizontal|uniform|compact/i.test(r.id));
+    const rr = rng(seedFrom(seed, "rhythm"));
+    layout.rhythm = pool[Math.floor(rr() * pool.length)] ?? layout.rhythm;
+  }
   const style = styleRequest(brief).picked ?? null;
   const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
   const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
@@ -760,12 +848,13 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   // motif, else a quiet surface for this niche, feel and palette. One per page, so never two living ones; a living one
   // never shares the hero with a WebGL signature or a hero moment, and never takes the story's section.
   const heroMoment = !!motion?.moments.some((m) => m.slot === "hero");
-  const surface = motion?.webgl ? WEBGL_SURFACE[motion.webgl.id] : undefined;
+  // A WebGL layer's page surface is a gradient field (liquid-gradient, silk): not on a direction that bans gradients.
+  const surface = motion?.webgl && !(bans.gradients && /gradient|aurora|glow|rays|silk/i.test(WEBGL_SURFACE[motion.webgl.id] ?? "")) ? WEBGL_SURFACE[motion.webgl.id] : undefined;
   const background = pickBackground({
     brief, nicheId: niche?.id, directionWords: primary, level: motionLevel(brief),
     theme: themeChoice(brief, direction?.defaultTheme ?? "light"),
     inkOnly: colorSystem?.accentMode === "ink" || rgbToOklch(hexToRgb(color.scales.primary.source)).c < 0.04,
-    styleId: style?.style.id, motifId: imagery.motifs.primary.id, heroPhoto: heroIsPhoto(hero.recipe),
+    styleId: style?.style.id, motifId: imagery.motifs.primary.id, heroPhoto: heroIsPhoto(hero.recipe), bansGradients: bans.gradients,
     heroBusy: (!!motion?.webgl && !surface) || heroMoment, webgl: !!motion?.webgl && !surface, webglSurface: surface,
     slots: layout.sections.map((s) => s.slot), momentSlots: (motion?.moments ?? []).map((m) => m.slot),
     rand: rng(seedFrom(seed, "background")),
@@ -773,6 +862,16 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   // A WebGL surface shader from the motion layer gives way to the living background (one living surface per page).
   if (motion?.webgl && surface && background?.recipe.kind === "living") motion.webgl = undefined;
   return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, work, contact, story, background, nav, layout };
+}
+
+/**
+ * Directions drawn in ink outlines (neo-brutalist, monochrome ink: their own border is the ink) keep that border:
+ * the mood's pale neutral-200 hairline would quietly turn a hard-edged direction soft.
+ */
+function inkBorders(p: PaletteResult, d?: Direction): PaletteResult {
+  if (!d || contrast(d.palette.light.border, d.palette.light.bg) < 3) return p;
+  const roles = { light: { ...p.roles.light, border: p.roles.light.text }, dark: { ...p.roles.dark, border: p.roles.dark.text } };
+  return { ...p, roles, light: resolveRoles(p.scales, roles.light), dark: resolveRoles(p.scales, roles.dark), notes: [...p.notes, `--border is the ink (${d.name} draws in ink outlines, not pale hairlines).`] };
 }
 
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */

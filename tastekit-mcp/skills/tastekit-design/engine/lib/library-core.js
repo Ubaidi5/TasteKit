@@ -34,15 +34,29 @@ export function getNiche(id) {
  */
 export function nicheOf(brief) {
     if (brief.niche) {
-        const n = library().niches.find((x) => x.id === brief.niche);
+        const n = resolveNiche(brief.niche);
         if (n)
             return n;
     }
     return detectNiche(brief.product ?? "") ?? detectNiche([brief.product, brief.audience, brief.pageType].filter(Boolean).join(" "));
 }
-export function detectNiche(text) {
+/**
+ * Words that say the thing being sold is software (an app, a subscription, a sign-up), not a firm or a venue.
+ * "AI" alone is not one: an AI-assisted law firm is still a law firm.
+ */
+export const PRODUCT_SHAPE = /\b(?:apps?|saas|software|platform|web ?app|free trial|(?:per|a|\/)\s?(?:month|mo|year)\b|monthly (?:plan|subscription)|subscriptions?|sign[- ]?ups?|download(?:s|able)?|ios|android|app store|play store|chrome extension|plugin)\b/i;
+/** Niches that sell a service done by people (a firm, a studio): their topic words (tax, bookkeeping, legal, design)
+ *  also describe software for the same job, so with a product shape in the brief they give way to a product niche. */
+export const SERVICE_FIRMS = new Set(["law-consulting", "creative-agency", "architecture-studio"]);
+/** Niches whose product is software (or is usually sold as an app): the ones a service firm gives way to. */
+export const PRODUCT_NICHES = new Set(["saas", "ai-product", "fintech", "developer-tool", "edtech"]);
+/** Aliases so generic they only lean ("app" is any software, and also a gym's or a bank's app). */
+const LEANING_TERMS = new Set(["app"]);
+/** Every niche's score for a text, highest first (the reasons behind detectNiche, for tests and the CLI). */
+export function nicheScores(text) {
     const t = ` ${text.toLowerCase()} `;
-    let best;
+    const product = PRODUCT_SHAPE.test(t);
+    const out = [];
     for (const n of library().niches) {
         const terms = [...new Set([n.id.replace(/-/g, " "), n.name, ...(n.aliases ?? [])].map((x) => x.toLowerCase()))];
         let s = 0;
@@ -52,15 +66,38 @@ export function detectNiche(text) {
             const re = new RegExp(`(?<!\\w)${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:s|es)?(?![\\w-])`, "i");
             // Specific multi-word phrases ("recruitment agency") beat single generic words ("agency").
             if (re.test(t))
-                s += term.split(" ").length * 2 + 1;
+                s += LEANING_TERMS.has(term) ? 1 : term.split(" ").length * 2 + 1;
         }
         // Tie-break on the id's own words ("wedding photographer portfolio" → photographer-portfolio).
         if (s)
             for (const w of n.id.split("-"))
                 if (w.length > 3 && new RegExp(`\\b${w}(?:s|es)?\\b`).test(t))
                     s += 1;
-        if (s && (!best || s > best.s))
-            best = { n, s };
+        out.push({ n, s });
     }
-    return best?.n;
+    if (product) {
+        // "an AI bookkeeping app, free trial then Rs 1,500 a month": bookkeeping and tax are the app's topic, the app is
+        // the product. A service firm's topic words count a quarter once a product niche scored, and a brief that is
+        // software and nothing more specific is SaaS. ("Tax consultant, download our checklist" names no product niche,
+        // so the firm keeps its score.)
+        const other = out.some((x) => x.s > 0 && PRODUCT_NICHES.has(x.n.id));
+        for (const x of out) {
+            if (other && SERVICE_FIRMS.has(x.n.id))
+                x.s *= 0.25;
+            if (x.n.id === "saas" && x.s > 0)
+                x.s += 1;
+        }
+    }
+    return out.filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => ({ id: x.n.id, score: x.s }));
+}
+export function detectNiche(text) {
+    const top = nicheScores(text)[0];
+    return top ? getNiche(top.id) : undefined;
+}
+/** A niche the user named: an id ("saas"), a name, or words that detect one. */
+export function resolveNiche(q) {
+    const s = (q ?? "").trim();
+    if (!s || /^you decide$/i.test(s))
+        return undefined;
+    return getNiche(s.toLowerCase()) ?? library().niches.find((n) => n.name.toLowerCase() === s.toLowerCase()) ?? detectNiche(s);
 }

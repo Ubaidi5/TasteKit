@@ -17,6 +17,7 @@
 //  - The button names the plan or the thing ("Start Studio", "Book the 10-class pass", "Get this quote").
 //  - When the price depends on something (seats, size, distance, date), show how; a "from" price says what moves it.
 
+import type { ExcludeRule } from "../lib/exclusions.js";
 export type PricingShow = "type" | "cards" | "control" | "photo" | "drawing" | "table";
 export type PricingInteraction = "static" | "switch" | "slider" | "hover";
 export type PricingStage = "light" | "dark" | "brand" | "photo";
@@ -109,6 +110,8 @@ export interface PricingRecipe {
   bestFor: string[];
   personality: string[];
   avoidWhen: string;
+  /** the checkable part of avoidWhen: rules the picker enforces from the brief (see lib/exclusions.ts) */
+  excludeWhen?: ExcludeRule[];
   studiedFrom: string;
 }
 
@@ -719,6 +722,7 @@ Included: drafts, calls, travel in Lahore   Not included: court fees, stamp duty
     bestFor: ["photographer-portfolio", "wedding", "hotel-travel", "fitness-gym", "beauty-skincare", "event-conference", "restaurant"],
     personality: ["warm", "romantic", "editorial", "elegant", "personal"],
     avoidWhen: "No real photos of each package; stock photos make packages look fake.",
+    excludeWhen: ["no-photos"],
     studiedFrom: "A photography studio's '$180 portrait / $1,400 wedding / $520 brand'; MOVVA's memberships with a photo in the middle card; 'Pick a rhythm that fits your garden' with photo cards; a shop of programs on portrait photos.",
   },
   {
@@ -878,7 +882,7 @@ Every project starts with a paid two-day workshop (Rs 120,000).`,
       tablet: "Price on top, inclusions in two columns under.",
       watch: "A 160px price on a phone overflows; size it so 'Rs 6,900' fits one line (about 64px).",
     },
-    motion: "The price counts up once from 0 on entry (600ms) unless reduced motion.",
+    motion: "The price eases up once from ~80% of its value on entry (600ms, never from 0) unless reduced motion.",
     a11y: "The price is in the h2 as text ('6,900 rupees a year'); inclusions are a list.",
     wireframe: `Rs 6,900 a year.                  ✓ Unlimited classes   ✓ Sauna
 Everything below is included.     ✓ 2 guest passes      ✓ Towels
@@ -1015,6 +1019,7 @@ A plain site        ↓ around 5%
     bestFor: ["fitness-gym", "edtech", "beauty-skincare", "coffee-cafe", "event-conference"],
     personality: ["clear", "friendly", "honest", "practical", "energetic"],
     avoidWhen: "There's only one way to buy (use one-price).",
+    excludeWhen: ["not-sold-by-class"],
     studiedFrom: "A yoga studio's 'Prices': Single class €15, 5-class pass €65, 10-class €95; MOVVA's '10 class pack €150 / unlimited €139/mo / 1-on-1 €70'.",
   },
   {

@@ -19,6 +19,7 @@
 //  - Three to four figures beat eight. One true number beats four filler ones.
 //  - Count-up animation at most once, never on figures that are dates, ratings or percentages under 10.
 
+import type { ExcludeRule } from "../lib/exclusions.js";
 export type StatsShow = "type" | "cards" | "chart" | "photo" | "drawing" | "table" | "ui";
 export type StatsInteraction = "static" | "count" | "switch" | "scroll" | "hover" | "live";
 export type StatsStage = "light" | "dark" | "brand" | "photo";
@@ -64,7 +65,7 @@ export const STATS_PHONE_RULES: string[] = [
   "The source and date sit right under the figures in 13px, still readable; never dropped on phones to save space.",
   "Charts are redrawn for the portrait frame: fewer gridlines, direct labels instead of a legend, the key value written out as text under the chart.",
   "Tabs, switches and map pins are 44px+ targets; tooltips become taps that open a line of text, never hover-only.",
-  "Count-ups run once when the figure is half on screen and finish within 1.2s; with reduced motion the final number shows at once.",
+  "Count-ups run once when the figure is half on screen, start from ~80% of the value (never from 0) and finish within 1.2s; with reduced motion the final number shows at once.",
   "Nothing scrolls sideways unless it is a deliberate swipe row with the next tile peeking and a count.",
   "Big numbers use tabular figures and the display face; labels stay 14–15px, never shrunk to fit beside the number.",
 ];
@@ -124,6 +125,8 @@ export interface StatsRecipe {
   bestFor: string[];
   personality: string[];
   avoidWhen: string;
+  /** the checkable part of avoidWhen: rules the picker enforces from the brief (see lib/exclusions.ts) */
+  excludeWhen?: ExcludeRule[];
   studiedFrom: string;
 }
 
@@ -169,7 +172,7 @@ export const STATS_RECIPES: StatsRecipe[] = [
       tablet: "Four columns kept, numbers 64px.",
       watch: "A 120px number in a quarter column wraps at the comma; size to the longest figure.",
     },
-    motion: "Numbers count up once (900ms, ease-out) when the row is half on screen; the rules draw left to right first.",
+    motion: "Numbers ease up once from ~80% of their value (900ms, ease-out, never from 0) when the row is half on screen; the rules draw left to right first.",
     a11y: "A <dl> with each figure as <dt> label / <dd> number, or each number in its own <p> with the label after it; the count-up only changes text after it has been read once (aria-hidden on the animating copy, the real value in a visually-hidden span).",
     wireframe: `SINCE 2009          Four clinics, one standard of care.
 ──────────────────────────────────────────────────────
@@ -343,7 +346,7 @@ Counted from kitchen and school registers, Jan–Dec.`,
       tablet: "Number 160–200px.",
       watch: "At 320px a seven-digit number wraps or overflows; use cqi sizing, not a fixed px.",
     },
-    motion: "The number counts up once over 1.2s as the band enters; or, with digits that roll like an odometer, digit by digit.",
+    motion: "The number eases up once from ~80% of its value over 1.2s as the band enters (never from 0); or, with digits that roll like an odometer, digit by digit.",
     a11y: "The number is in an <h2> with its label read first ('Meals served since 2011: one million, two hundred eighty-four thousand').",
     wireframe: `MEALS SERVED SINCE 2011
 
@@ -576,6 +579,7 @@ assets under management (Rs bn)              ●
     bestFor: ["fintech", "saas", "nonprofit", "real-estate", "edtech", "ai-product"],
     personality: ["confident", "clear", "modern", "trustworthy", "structured"],
     avoidWhen: "There are fewer than 4 data points, or the line isn't going anywhere good.",
+    excludeWhen: ["few-dated-points"],
     studiedFrom: "Fintech and SaaS landing pages with one large area chart and annotated milestones; investor pages with the current AUM at the end of the line.",
   },
   {
@@ -836,6 +840,7 @@ Rs 1,860,000  of Rs 3,000,000
     bestFor: ["fitness-gym", "hotel-travel", "event-conference", "edtech", "restaurant", "music-artist", "wedding", "photographer-portfolio"],
     personality: ["energetic", "bold", "modern", "playful", "warm"],
     avoidWhen: "There are no photos of the place, or the numbers have nothing to picture.",
+    excludeWhen: ["no-photos"],
     studiedFrom: "Gym, hotel and event pages with bento grids mixing photo cells and solid stat cells; school sites with a number beside each campus photo.",
   },
   {
@@ -878,6 +883,7 @@ Rs 1,860,000  of Rs 3,000,000
     bestFor: ["fitness-gym", "edtech", "architecture-studio", "photographer-portfolio", "wedding", "music-artist", "creative-agency", "beauty-skincare"],
     personality: ["editorial", "calm", "confident", "minimal", "warm"],
     avoidWhen: "The numbers need explaining in sentences, or there's no photo worth a third of the screen.",
+    excludeWhen: ["no-photos"],
     studiedFrom: "A dance school's stats block of big numbers on rules with labels at the right over a photo; editorial about-pages with numbers stacked down one side of a portrait.",
   },
   {
@@ -993,7 +999,7 @@ each ● = 1% of girls aged 16, 2025    ○○○○○○○○○○ …`,
       tablet: "Strip of 4 kept.",
       watch: "Units wrap under the number on phones; keep them on the same line.",
     },
-    motion: "Specs count up once as the product settles (the product rises 20px).",
+    motion: "Specs ease up once from ~80% of their value as the product settles (the product rises 20px).",
     a11y: "A <dl>; units read in full ('kilometres'); the photo's alt names the model.",
     wireframe: `MG4 Electric · Trophy
 ──────────── product photo, side-on ────────────

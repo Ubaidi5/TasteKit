@@ -114,6 +114,8 @@ function eligible(r, o) {
         return false;
     if (o.nicheId && r.avoidNiches.includes(o.nicheId))
         return false;
+    if (o.bansGradients && /gradient|aurora|glow|rays|silk/i.test(`${r.id} ${r.name}`))
+        return false;
     if (r.needsHue && o.inkOnly)
         return false;
     if (r.surface === "light" && o.theme === "dark")

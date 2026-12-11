@@ -266,7 +266,9 @@ A loose marker stroke under a whole phrase, or a hand-drawn arrow pointing at th
 ```css
 .scribble { position: relative; display: inline-block; }
 .scribble svg { position: absolute; left: -2%; bottom: -.35em; width: 104%; height: .5em; overflow: visible; }
-.scribble path { fill: none; stroke: var(--primary-500); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke;
+/* No vector-effect: non-scaling-stroke here. With it, Chromium measures the dash in screen pixels and ignores
+   pathLength="1", so the line only drew about 60% of the way. */
+.scribble path { fill: none; stroke: var(--primary-500); stroke-width: 3; stroke-linecap: round;
   stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s .3s var(--ease, ease-out) forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .scribble path { animation: none; stroke-dashoffset: 0; } }

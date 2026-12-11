@@ -52,13 +52,13 @@ export function scoreHero(h: HeroRecipe, opts: { nicheId?: string; vibe?: string
   return { score: s, why };
 }
 
-export function pickHero(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; displayCategory?: string; rand: () => number }): HeroDNA {
+export function pickHero(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; displayCategory?: string; rand: () => number; exclude?: (h: HeroRecipe) => boolean }): HeroDNA {
   const text = [opts.brief.hero, opts.brief.references, opts.brief.content].filter(Boolean).join(" ");
   const hasAssets = ASSET_WORDS.test(text);
-  const scored = HEROES.map((h) => ({ h, ...scoreHero(h, { nicheId: opts.nicheId, vibe: opts.brief.vibe, directionWords: opts.directionWords, displayCategory: opts.displayCategory, hasAssets }) }));
+  const scored = HEROES.map((h) => ({ h, ...scoreHero(h, { nicheId: opts.nicheId, vibe: opts.brief.vibe, directionWords: opts.directionWords, displayCategory: opts.displayCategory, hasAssets }) })).map((x) => (opts.exclude?.(x.h) ? { ...x, score: -Infinity } : x));
   const asked = opts.brief.hero ? askedHero(opts.brief.hero) : undefined;
   const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.h, score: x.score })), opts.rand, 6, 2)!;
-  const ranked = scored.filter((x) => x.h.family !== chosen.family).sort((a, b) => b.score - a.score);
+  const ranked = scored.filter((x) => x.score > -Infinity && x.h.family !== chosen.family).sort((a, b) => b.score - a.score);
   const alternatives: HeroRecipe[] = [];
   for (const x of ranked) {
     if (alternatives.length >= 2) break;

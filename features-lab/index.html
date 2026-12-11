@@ -842,7 +842,7 @@ button { font: inherit; color: inherit; }
             <div><dt class="mono">Taps</dt><dd>Tiles are not links unless they open a page; if they do, the whole tile is the link with a visible arrow.</dd></div>
             <div><dt class="mono">Tablet</dt><dd>Two columns: the tall product tile spans two rows on the left, the others stack on the right; the chart goes full width.</dd></div>
             <div><dt class="mono">Watch for</dt><dd>A 1440px dashboard shrunk to 343px leaves 6px text and a meaningless chart; crop or redraw each artifact for the phone.</dd></div>
-            <div><dt class="mono">Motion</dt><dd>Tiles rise 16px and fade in, 60ms apart, once; the number counts up to its real value over 900ms. Static under reduced motion.</dd></div>
+            <div><dt class="mono">Motion</dt><dd>Tiles rise 16px and fade in, 60ms apart, once; the number eases up to its real value from ~80% of it over 900ms (never from 0). Static under reduced motion.</dd></div>
             <div><dt class="mono">Access</dt><dd>Artifacts are images of UI with alt text that states the claim ('Invoice paid in 4.2 days on average'); the number is real text.</dd></div>
             <div><dt class="mono">Avoid when</dt><dd>There is no real product UI to crop, or the numbers would be invented: an empty bento of fake charts is the new icon grid.</dd></div>
             <div><dt class="mono">Sketch</dt><dd><pre> Get paid in days, not weeks.
@@ -1577,7 +1577,7 @@ button { font: inherit; color: inherit; }
             <div><dt class="mono">Taps</dt><dd>The report link is a 44px tall row with an arrow; the bars are not links.</dd></div>
             <div><dt class="mono">Tablet</dt><dd>Same as desktop; the head row under the bars stacks into one column at 768px.</dd></div>
             <div><dt class="mono">Watch for</dt><dd>A 64px number inside a bar that is 40% of 343px overflows it; move it above.</dd></div>
-            <div><dt class="mono">Motion</dt><dd>Bars grow from 0 to their length (600ms, ease-out) when they enter, the numbers count up with them; static under reduced motion.</dd></div>
+            <div><dt class="mono">Motion</dt><dd>Bars grow from 0 to their length (600ms, ease-out) when they enter, the numbers ease up with them from ~80% of their value (never from 0); static under reduced motion.</dd></div>
             <div><dt class="mono">Access</dt><dd>Each bar is a figure with its number and claim as text (or a &lt;meter&gt; with a label); the source of the numbers is linked.</dd></div>
             <div><dt class="mono">Avoid when</dt><dd>The numbers are not real and sourced; invented percentages are worse than none.</dd></div>
             <div><dt class="mono">Sketch</dt><dd><pre> ┌────────────────────────────────── 98% ┐

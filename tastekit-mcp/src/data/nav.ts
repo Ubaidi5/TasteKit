@@ -24,6 +24,7 @@
 //    only on hover. Every tap target is at least 44px.
 //  - The primary action (Book, Donate, the bag, Start free) stays visible in the bar on phones.
 
+import type { ExcludeRule } from "../lib/exclusions.js";
 export type NavLayout = "bar" | "split" | "floating" | "two-tier" | "mega" | "overlay" | "sidebar" | "search" | "bottom";
 /** How the header behaves as the page scrolls. */
 export type NavScroll = "static" | "sticky" | "solidify" | "autohide" | "condense" | "fixed";
@@ -134,6 +135,8 @@ export interface NavRecipe {
   bestFor: string[];
   personality: string[];
   avoidWhen: string;
+  /** the checkable part of avoidWhen: rules the picker enforces from the brief (see lib/exclusions.ts) */
+  excludeWhen?: ExcludeRule[];
   studiedFrom: string;
 }
 
@@ -484,6 +487,7 @@ Shifa Dental        Treatments ▾   Our dentists   Prices   Insurance        [ 
     bestFor: ["health-clinic", "law-consulting", "real-estate", "automotive", "fitness-gym", "edtech", "beauty-skincare", "hotel-travel"],
     personality: ["trustworthy", "clear", "calm", "practical", "friendly", "professional"],
     avoidWhen: "The business has no phone line people should call, or the strip would repeat what the hero already says.",
+    excludeWhen: ["no-phone"],
     studiedFrom: "Clinic, law-firm and dealership headers with a contact strip (phone, hours, address) above the main bar; Call and Book buttons in the phone bar.",
   },
   {

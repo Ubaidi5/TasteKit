@@ -4,6 +4,7 @@
 import { FOOTER_FAMILIES, FOOTER_PHONE_LAYOUTS, FOOTER_PHONE_RULES, FOOTER_PHONE_SUMMARY, FOOTERS, footerFamilyOf, getFooter, type FooterRecipe } from "../data/footers.js";
 import type { HeroRecipe } from "../data/heroes.js";
 import { type Brief } from "./brief-utils.js";
+import { briefFacts, enforceExclusions } from "./exclusions.js";
 import type { SectionPattern } from "./library.js";
 import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
@@ -65,10 +66,10 @@ export function scoreFooter(
   return { score: s, why };
 }
 
-export function pickFooter(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; hero?: HeroRecipe; rand: () => number }): FooterDNA {
+export function pickFooter(opts: { brief: Brief; nicheId?: string; directionWords?: string[]; hero?: HeroRecipe; rand: () => number; exclude?: (f: FooterRecipe) => boolean }): FooterDNA {
   const b = opts.brief;
   const text = [b.product, b.goal, b.content, b.references, b.pageType].filter(Boolean).join(" ");
-  const scored = FOOTERS.map((f) => ({
+  const scored = enforceExclusions(FOOTERS.map((f) => ({
     f,
     ...scoreFooter(f, {
       nicheId: opts.nicheId, vibe: b.vibe, directionWords: opts.directionWords, hero: opts.hero,
@@ -76,10 +77,10 @@ export function pickFooter(opts: { brief: Brief; nicheId?: string; directionWord
       hasApp: APP_WORDS.test(text), hasPlace: PLACE_WORDS.test(text),
       dark: b.theme ? DARK_WORDS.test(b.theme) : undefined,
     }),
-  }));
+  })).map((x) => (opts.exclude?.(x.f) ? { ...x, score: -Infinity } : x)), (x) => x.f.excludeWhen, briefFacts(opts.brief, opts.nicheId));
   const asked = b.footer ? askedFooter(b.footer) : undefined;
   const chosen = asked ?? pickWeighted(scored.map((x) => ({ item: x.f, score: x.score })), opts.rand, 5, 2)!;
-  const ranked = scored.filter((x) => x.f.family !== chosen.family).sort((a, b2) => b2.score - a.score);
+  const ranked = scored.filter((x) => x.score > -Infinity && x.f.family !== chosen.family).sort((a, b2) => b2.score - a.score);
   const alternatives: FooterRecipe[] = [];
   for (const x of ranked) {
     if (alternatives.length >= 2) break;
@@ -101,6 +102,7 @@ export function footerAsPattern(f: FooterRecipe): SectionPattern & { images: num
     personality: f.personality,
     bestFor: f.bestFor,
     images: f.images,
+    photoCarried: !!f.excludeWhen?.includes("no-photos"),
   };
 }
 

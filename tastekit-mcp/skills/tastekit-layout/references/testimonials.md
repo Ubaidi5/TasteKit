@@ -325,7 +325,7 @@ Three or four cards, each opened by the customer's result in large type (8×, �
 - **Arrangement (1440px):** 3 equal-height cards in 12 columns (4 each) or 4 cards with the dark one wider; 20px gaps.
 - **Type:** Result numbers in the display face, tabular; quotes 16px; labels 13px.
 - **Colour:** Light cards; the dark card in the text colour with the result in the accent; logos in one tone.
-- **Motion:** Each result counts up to its value once (700ms) as its card enters. Static under reduced motion.
+- **Motion:** Each result eases up to its value once from ~80% of it (700ms, never from 0) as its card enters. Static under reduced motion.
 - **Accessibility:** The result is real text with its label in the same element ('8× more qualified leads in 3 months'); cards are figures.
 - **Don't use when:** The results are not measured or not approved by the customer: an invented '8×' is a lie in large type.
 
