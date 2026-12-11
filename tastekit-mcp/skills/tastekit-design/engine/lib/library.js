@@ -1,9 +1,12 @@
-// Loads the curated design library (JSON under /library) once, lazily.
+// Loads the curated design library (JSON under /library) from disk, once, lazily.
 // The same files feed the Claude skills (see scripts/build-skills.mjs),
-// so the MCP and the skills never disagree.
+// so the MCP and the skills never disagree. Everything but the file reading lives in library-core.ts,
+// which the Brief Playground's browser bundle uses with a library it fetched as JSON instead.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { setLibraryLoader } from "./library-core.js";
+export * from "./library-core.js";
 const here = dirname(fileURLToPath(import.meta.url));
 // dist/lib -> <package>/library ; bundled skill engine: engine/lib -> engine/library
 const ROOT = [join(here, "..", "library"), join(here, "..", "..", "library")].find((p) => existsSync(join(p, "typography"))) ?? join(here, "..", "..", "library");
@@ -13,10 +16,7 @@ function readJson(rel, fallback) {
         return fallback;
     return JSON.parse(readFileSync(p, "utf8"));
 }
-let cache;
-export function library() {
-    if (cache)
-        return cache;
+function loadFromDisk() {
     const nicheDir = join(ROOT, "niches");
     const niches = existsSync(nicheDir)
         ? readdirSync(nicheDir)
@@ -24,7 +24,7 @@ export function library() {
             .sort()
             .map((f) => readJson(`niches/${f}`, undefined))
         : [];
-    cache = {
+    const cache = {
         fonts: readJson("typography/fonts.json", []),
         pairings: readJson("typography/pairings.json", []),
         typeRules: readJson("typography/rules.json", { overused: [], principles: [], scales: [], treatments: [] }),
@@ -52,48 +52,4 @@ export function library() {
     cache.typeRules.treatments = cache.typeRules.treatments.filter((t) => !banned.has(t.id));
     return cache;
 }
-export function getFont(family) {
-    const f = family.toLowerCase();
-    return library().fonts.find((x) => x.family.toLowerCase() === f);
-}
-export function getNiche(id) {
-    return library().niches.find((n) => n.id === id);
-}
-/** Match free text (product description etc.) to a niche id. */
-/**
- * The brief's niche. A niche pinned by decide_design wins; otherwise the product line decides, and only
- * when it names nothing do audience/page type count. (The decided audience sentence mentions "brides",
- * which used to flip "wedding and portrait photographer" from the photographer niche to the wedding one.)
- */
-export function nicheOf(brief) {
-    if (brief.niche) {
-        const n = library().niches.find((x) => x.id === brief.niche);
-        if (n)
-            return n;
-    }
-    return detectNiche(brief.product ?? "") ?? detectNiche([brief.product, brief.audience, brief.pageType].filter(Boolean).join(" "));
-}
-export function detectNiche(text) {
-    const t = ` ${text.toLowerCase()} `;
-    let best;
-    for (const n of library().niches) {
-        const terms = [...new Set([n.id.replace(/-/g, " "), n.name, ...(n.aliases ?? [])].map((x) => x.toLowerCase()))];
-        let s = 0;
-        for (const term of terms) {
-            if (!term)
-                continue;
-            const re = new RegExp(`(?<!\\w)${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:s|es)?(?![\\w-])`, "i");
-            // Specific multi-word phrases ("recruitment agency") beat single generic words ("agency").
-            if (re.test(t))
-                s += term.split(" ").length * 2 + 1;
-        }
-        // Tie-break on the id's own words ("wedding photographer portfolio" → photographer-portfolio).
-        if (s)
-            for (const w of n.id.split("-"))
-                if (w.length > 3 && new RegExp(`\\b${w}(?:s|es)?\\b`).test(t))
-                    s += 1;
-        if (s && (!best || s > best.s))
-            best = { n, s };
-    }
-    return best?.n;
-}
+setLibraryLoader(loadFromDisk);
