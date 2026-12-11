@@ -23,6 +23,7 @@ import { faqCatalog } from "./lib/faq.js";
 import { teamCatalog } from "./lib/team.js";
 import { workCatalog } from "./lib/work.js";
 import { contactCatalog } from "./lib/contact.js";
+import { storyCatalog } from "./lib/stories.js";
 import { navCatalog } from "./lib/nav.js";
 import { heroCatalog } from "./lib/hero.js";
 import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
@@ -36,7 +37,7 @@ Whenever the user asks you to design or build a UI (page, site, landing page, po
 3. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself at phone and desktop widths. A clean lint is not proof of good design.
 4. Show the result with TasteKit's decision table; the user steers in plain words ("calmer", "darker", "more playful") or asks for another take (variant).
 Use start_design_brief + recommend_directions + get_design_spec only when the user explicitly wants to choose the direction themselves.
-Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_work_catalog, get_team_catalog, get_faq_catalog, get_contact_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
+Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_work_catalog, get_team_catalog, get_faq_catalog, get_contact_catalog, get_story_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
 Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -306,6 +307,17 @@ export function createServer(): McpServer {
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'whatsapp-first'), family id (e.g. 'book'), niche id (e.g. 'restaurant'), action (e.g. 'reserve') or channel (e.g. 'whatsapp')") },
     },
     async ({ id }) => text(contactCatalog(id)),
+  );
+
+  server.registerTool(
+    "get_story_catalog",
+    {
+      title: "Get motion stories catalog",
+      description:
+        "The motion stories catalog: complete recipes for a scroll-driven product story section (what sites sell as premium 'AI website prompts'): ingredients falling into a bowl, layers that build a burger or a cake, an exploded view with callouts, a 360° turntable scrubbed on a canvas, a can turning through its flavours, a slow tilt with callouts, a colourway that recolours the whole stage, a car or sofa configurator in steps with a running price, a product film scrubbed by scroll, a bottle filling, a bottle out of the mist, an unboxing, a push into the material, a villa walked door to door, a floor plan beside the rooms, a view from day to dusk, a pinned product with changing chapters, a how-it's-made path, tap-through story cards, a product in front of its giant name, ingredients drifting in around it. Each names the briefs it fits and when not to use it (never without a real product, dish or place), the build (CSS scroll-driven animations with a small JS fallback; canvas frame sequences for video; no library required), a performance budget, the honest asset list with the exact image and video prompts to run in the user's own tool (Nano Banana, Flux, Midjourney, Kling, Veo, Runway) plus the ffmpeg command to slice a clip into WebP frames (TasteKit plans assets, it never generates them), a no-AI fallback, a phone plan (short pins, fewer frames, tap to advance) and a reduced-motion plan. 21 recipes in 8 families, studied from 790 Dribbble shots. No args: list all. `id`: one recipe in full with its code and prompts. A family id, a niche id, an object (food, drink, beauty, shoe, wearable, gadget, vehicle, space, furniture) or an engine filters the list. decide_design already offers one when the brief has something to stage; use this to read it in full or when the user wants another (then pass `story` to decide_design / get_design_spec, or `story: \"none\"`).",
+      inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'flavour-spin'), family id (e.g. 'tour'), niche id (e.g. 'coffee-cafe'), object (e.g. 'drink') or engine (e.g. 'canvas-frames')") },
+    },
+    async ({ id }) => text(storyCatalog(id)),
   );
 
   server.registerTool(

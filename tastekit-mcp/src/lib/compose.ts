@@ -14,6 +14,7 @@ import { heroAsPattern, pickHero, type HeroDNA } from "./hero.js";
 import { navAsPattern, pickNav, type NavDNA } from "./nav.js";
 import { WORK_ASK, WORK_NO, pickWork, workAsPattern, workKind, workSlot, workSlotFor, type WorkDNA } from "./work.js";
 import { CONTACT_ASK, CONTACT_NO, contactAsPattern, pickContact, type ContactDNA } from "./contact.js";
+import { pickStory, storyAsPattern, storySkipReason, type StoryDNA } from "./stories.js";
 import { TEAM_ASK, TEAM_NAMED, TEAM_NO, TEAM_SIGNAL, pickTeam, teamAsPattern, type TeamDNA } from "./team.js";
 import { pickUiSystem, type UiSystem } from "./ui-system.js";
 import { type Direction, type Palette } from "../data/directions.js";
@@ -80,6 +81,9 @@ export interface DesignDNA {
   work?: WorkDNA;
   /** the contact recipe from the contact catalog (when the page has a contact / booking section) */
   contact?: ContactDNA;
+  /** the motion story from the stories catalog (a scroll-driven product story right after the hero), when there is
+   *  something to stage and the niche or the brief calls for one */
+  story?: StoryDNA;
   /** the header and its phone menu from the nav catalog (every page has one) */
   nav: NavDNA;
   layout: {
@@ -647,19 +651,34 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const featRand = () => rng(seedFrom(seed, "features"));
   let features = featAt >= 0 ? pickFeatures({ brief, nicheId: niche?.id, directionWords: primary, hero: hero.recipe, still, rand: featRand() }) : undefined;
   if (features) layout.sections[featAt] = { ...layout.sections[featAt], pattern: featuresAsPattern(features.recipe) };
+  // A motion story (a scroll-driven product story) right after the hero, only with a product, dish or place to stage.
+  // It is the page's one pinned mechanism; a pinned moment the user asked for by name keeps the pin and the story
+  // becomes its gentle version.
+  const askText = [brief.product, brief.goal, brief.vibe, brief.references, brief.motion, brief.pageType, brief.style].filter(Boolean).join(" . ");
+  const story = still ? undefined : pickStory({ brief, nicheId: niche?.id, directionWords: primary, rand: rng(seedFrom(seed, "story")) });
+  if (story) {
+    if (story.pins && !story.asked && MOMENTS.some((m) => m.pins && m.asks.test(askText))) { story.gentle = true; story.pins = false; }
+    const at = layout.sections.findIndex((s) => s.slot === "hero");
+    layout.sections.splice(at >= 0 ? at + 1 : 0, 0, { slot: "motion-story", pattern: storyAsPattern(story), mustHave: [] });
+  } else {
+    const skip = storySkipReason(brief, niche?.id);
+    if (skip) (layout.leftOut ??= []).push({ slot: "motion-story", why: skip });
+  }
   const motion = pickMotion({
     vibe: brief.vibe, direction, nicheId: niche?.id, level: motionLevel(brief), rand,
     briefText: [brief.product, brief.audience, brief.goal].filter(Boolean).join(" "),
-    askText: [brief.product, brief.goal, brief.vibe, brief.references, brief.motion, brief.pageType, brief.style].filter(Boolean).join(" . "),
+    askText,
     sections: layout.sections,
+    story: story ? { pins: story.pins } : undefined,
   });
   // Only one section sticks to the screen: a features recipe that pins gives way to a pinned scroll moment, or to
   // any moment that runs on the features section itself.
-  if (features?.recipe.pins && motion?.moments.some((m) => m.moment.pins || m.slot === "features")) {
+  if (features?.recipe.pins && (story?.pins || motion?.moments.some((m) => m.moment.pins || m.slot === "features"))) {
     features = pickFeatures({ brief, nicheId: niche?.id, directionWords: primary, hero: hero.recipe, still, noPin: true, rand: featRand() });
     const pattern = featuresAsPattern(features.recipe);
-    layout.sections[featAt] = { ...layout.sections[featAt], pattern };
-    for (const m of motion.moments) if (m.slot === "features") m.pattern = pattern;
+    const fa = layout.sections.findIndex((s) => s.slot === "features");
+    layout.sections[fa] = { ...layout.sections[fa], pattern };
+    for (const m of motion?.moments ?? []) if (m.slot === "features") m.pattern = pattern;
   }
   // The testimonials section comes from the testimonials catalog when the page has one.
   const testAt = layout.sections.findIndex((s) => s.slot === "testimonials");
@@ -672,7 +691,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   // The how-it-works section comes from the process catalog when the page has one; it may pin only when nothing
   // else on the page does.
   const procAt = layout.sections.findIndex((s) => s.slot === "process");
-  const procNoPin = !!(features?.recipe.pins || motion?.moments.some((m) => m.moment.pins || m.slot === "process"));
+  const procNoPin = !!(features?.recipe.pins || story?.pins || motion?.moments.some((m) => m.moment.pins || m.slot === "process"));
   const process = procAt >= 0 ? pickProcess({ brief, nicheId: niche?.id, directionWords: primary, still, noPin: procNoPin, features: features?.recipe, rand: rng(seedFrom(seed, "process")) }) : undefined;
   if (process) {
     const pattern = processAsPattern(process.recipe);
@@ -734,7 +753,7 @@ export function composeDNA(brief: Brief, direction?: Direction, variant = 0): De
   const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
   const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
   const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, work, contact, nav, layout };
+  return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, work, contact, story, nav, layout };
 }
 
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */

@@ -14,6 +14,7 @@ import { NAV_FAMILIES } from "../data/nav.js";
 import { PRICING_FAMILIES } from "../data/pricing.js";
 import { PROCESS_FAMILIES } from "../data/process.js";
 import { STATS_FAMILIES } from "../data/stats.js";
+import { STORY_FAMILIES } from "../data/stories.js";
 import { TEAM_FAMILIES } from "../data/team.js";
 import { TESTIMONIAL_FAMILIES } from "../data/testimonials.js";
 import { WORK_FAMILIES } from "../data/work.js";
@@ -80,7 +81,7 @@ const LABEL: Record<string, string> = {
   nav: "Navigation", hero: "Hero", stats: "Stats", features: "Features", process: "How it works", team: "Team", pricing: "Pricing",
   testimonials: "Testimonials", faq: "FAQ", "contact-booking": "Contact and booking", footer: "Footer", proof: "Proof", story: "Story",
   cta: "Closing call", gallery: "Gallery", "product-grid": "Products", "menu-list": "Menu", "work-index": "Work", "case-study": "Case study",
-  "product-detail": "Product detail",
+  "product-detail": "Product detail", "motion-story": "Motion story",
 };
 export const slotLabel = (slot: string) => LABEL[slot] ?? slot.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
@@ -94,6 +95,7 @@ function catalogued(dna: DesignDNA): Array<{ dna: Catalogued; families: Fam[]; l
   const add = (x: unknown, families: Fam[], lab: [string, string], menu?: string) => { if (x) out.push({ dna: x as Catalogued, families, lab, menu }); };
   add(dna.nav, NAV_FAMILIES, ["nav-lab", "Nav Lab"], dna.nav.menu);
   add(dna.hero, HERO_FAMILIES, ["hero-lab", "Hero Lab"]);
+  add(dna.story, STORY_FAMILIES, ["motion-stories-lab", "Motion Stories Lab"]);
   add(dna.stats, STATS_FAMILIES, ["stats-lab", "Stats Lab"]);
   add(dna.work, WORK_FAMILIES, ["gallery-lab", "Gallery Lab"]);
   add(dna.features, FEATURE_FAMILIES, ["features-lab", "Features Lab"]);

@@ -1,4 +1,4 @@
-// Shared chrome for the TasteKit preview pages (gallery, Brief Playground, Nav Lab, Hero Lab, Stats Lab, Gallery Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Contact Lab, Footer Lab, Moments Lab): one type system, one palette,
+// Shared chrome for the TasteKit preview pages (gallery, Brief Playground, Nav Lab, Hero Lab, Motion Stories Lab, Stats Lab, Gallery Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Contact Lab, Footer Lab, Moments Lab): one type system, one palette,
 // one top bar and one footer, so the pages read as one carefully made site.
 
 export const FONTS_HREF = "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
@@ -175,21 +175,22 @@ export const bar = (active, base = ".") => {
 export const LABS = [
   { group: "Top of the page", groups: ["Top of", "the page"], labs: [
     { key: "nav", n: "02", name: "Nav Lab", href: "nav-lab", count: "23 headers", h: 6 },
-    { key: "heroes", n: "03", name: "Hero Lab", href: "hero-lab", count: "29 heroes", h: 30 } ] },
+    { key: "heroes", n: "03", name: "Hero Lab", href: "hero-lab", count: "29 heroes", h: 30 },
+    { key: "stories", n: "04", name: "Motion Stories Lab", href: "motion-stories-lab", count: "21 stories", h: 24 } ] },
   { group: "What it is", groups: ["What", "it is"], labs: [
-    { key: "stats", n: "04", name: "Stats Lab", href: "stats-lab", count: "24 recipes", h: 9 },
-    { key: "gallery", n: "05", name: "Gallery Lab", href: "gallery-lab", count: "23 recipes", h: 20 },
-    { key: "features", n: "06", name: "Features Lab", href: "features-lab", count: "20 recipes", h: 22 },
-    { key: "process", n: "07", name: "How It Works Lab", href: "how-it-works-lab", count: "23 recipes", h: 14 } ] },
+    { key: "stats", n: "05", name: "Stats Lab", href: "stats-lab", count: "24 recipes", h: 9 },
+    { key: "gallery", n: "06", name: "Gallery Lab", href: "gallery-lab", count: "23 recipes", h: 20 },
+    { key: "features", n: "07", name: "Features Lab", href: "features-lab", count: "20 recipes", h: 22 },
+    { key: "process", n: "08", name: "How It Works Lab", href: "how-it-works-lab", count: "23 recipes", h: 14 } ] },
   { group: "Why trust it", groups: ["Why", "trust it"], labs: [
-    { key: "team", n: "08", name: "Team Lab", href: "team-lab", count: "23 recipes", h: 14 },
-    { key: "pricing", n: "09", name: "Pricing Lab", href: "pricing-lab", count: "24 recipes", h: 18 },
-    { key: "testimonials", n: "10", name: "Testimonials Lab", href: "testimonials-lab", count: "23 recipes", h: 14 } ] },
+    { key: "team", n: "09", name: "Team Lab", href: "team-lab", count: "23 recipes", h: 14 },
+    { key: "pricing", n: "10", name: "Pricing Lab", href: "pricing-lab", count: "24 recipes", h: 18 },
+    { key: "testimonials", n: "11", name: "Testimonials Lab", href: "testimonials-lab", count: "23 recipes", h: 14 } ] },
   { group: "Close the page", groups: ["Close", "the page"], labs: [
-    { key: "faq", n: "11", name: "FAQ Lab", href: "faq-lab", count: "23 recipes", h: 12 },
-    { key: "contact", n: "12", name: "Contact Lab", href: "contact-lab", count: "23 recipes", h: 14 },
-    { key: "footers", n: "13", name: "Footer Lab", href: "footer-lab", count: "16 footers", h: 12 },
-    { key: "moments", n: "14", name: "Moments Lab", href: "moments-lab", count: "8 moments", h: 0 } ] },
+    { key: "faq", n: "12", name: "FAQ Lab", href: "faq-lab", count: "23 recipes", h: 12 },
+    { key: "contact", n: "13", name: "Contact Lab", href: "contact-lab", count: "23 recipes", h: 14 },
+    { key: "footers", n: "14", name: "Footer Lab", href: "footer-lab", count: "16 footers", h: 12 },
+    { key: "moments", n: "15", name: "Moments Lab", href: "moments-lab", count: "8 moments", h: 0 } ] },
 ];
 const ALL_LABS = LABS.flatMap((g) => g.labs);
 

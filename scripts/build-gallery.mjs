@@ -10,7 +10,7 @@ import { FONTS_HREF, SHELL_CSS, SHELL_JS, bar, esc, foot } from "./shell.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, process.argv[2] ?? "_site");
 const SKIP = new Set(["tastekit-mcp", "research", "docs", "scripts", "node_modules", "_site", ".github", ".git", ".claude"]);
-const LABS = { "nav-lab": 1, "hero-lab": 2, "stats-lab": 3, "gallery-lab": 4, "features-lab": 5, "how-it-works-lab": 6, "team-lab": 7, "pricing-lab": 8, "testimonials-lab": 9, "faq-lab": 10, "contact-lab": 11, "footer-lab": 12, "moments-lab": 13 };
+const LABS = { "nav-lab": 1, "hero-lab": 2, "motion-stories-lab": 3, "stats-lab": 4, "gallery-lab": 5, "features-lab": 6, "how-it-works-lab": 7, "team-lab": 8, "pricing-lab": 9, "testimonials-lab": 10, "faq-lab": 11, "contact-lab": 12, "footer-lab": 13, "moments-lab": 14 };
 
 const meta = (html, re) => (html.match(re)?.[1] ?? "").replace(/\s+/g, " ").trim();
 const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
@@ -69,7 +69,7 @@ for (const s of sites) cpSync(join(ROOT, s.dir), join(OUT, s.dir), { recursive: 
 writeFileSync(join(OUT, ".nojekyll"), "");
 
 // Counts for the intro, read from the engine when it is built.
-let heroCount = 0, familyCount = 0, momentCount = 0, footerCount = 0, footerFamilyCount = 0, featureCount = 0, featureFamilyCount = 0, testiCount = 0, testiFamilyCount = 0, procCount = 0, procFamilyCount = 0, priceCount = 0, priceFamilyCount = 0, statCount = 0, statFamilyCount = 0, faqCount = 0, faqFamilyCount = 0, navCount = 0, navFamilyCount = 0, teamCount = 0, teamFamilyCount = 0, workCount = 0, workFamilyCount = 0, contactCount = 0, contactFamilyCount = 0;
+let heroCount = 0, familyCount = 0, momentCount = 0, footerCount = 0, footerFamilyCount = 0, featureCount = 0, featureFamilyCount = 0, testiCount = 0, testiFamilyCount = 0, procCount = 0, procFamilyCount = 0, priceCount = 0, priceFamilyCount = 0, statCount = 0, statFamilyCount = 0, faqCount = 0, faqFamilyCount = 0, navCount = 0, navFamilyCount = 0, teamCount = 0, teamFamilyCount = 0, workCount = 0, workFamilyCount = 0, contactCount = 0, contactFamilyCount = 0, storyCount = 0, storyFamilyCount = 0;
 try {
   const h = await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/heroes.js")).href);
   heroCount = h.HEROES.length; familyCount = h.HERO_FAMILIES.length;
@@ -90,6 +90,8 @@ try {
   faqCount = fq.FAQ_RECIPES.length; faqFamilyCount = fq.FAQ_FAMILIES.length;
   const ct = await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/contact.js")).href);
   contactCount = ct.CONTACT_RECIPES.length; contactFamilyCount = ct.CONTACT_FAMILIES.length;
+  const st = await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/stories.js")).href);
+  storyCount = st.STORY_RECIPES.length; storyFamilyCount = st.STORY_FAMILIES.length;
   const nv = await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/nav.js")).href);
   navCount = nv.NAV_RECIPES.length; navFamilyCount = nv.NAV_FAMILIES.length;
   const tm = await import(pathToFileURL(join(ROOT, "tastekit-mcp/skills/tastekit-design/engine/data/team.js")).href);
@@ -124,6 +126,7 @@ const card = (s, i) => `<li class="work${i % 3 === 0 ? " work--wide" : ""}">
 const LAB_COPY = {
   "nav-lab": () => ["Nav Lab", `${navCount || "Every"} header recipes in ${navFamilyCount || 8} families, on desktop over a bit of the hero and on a phone with the menu closed and open: one bar done right, floating and over the photo, the facts in the bar, mega menus, the menu as a moment, vertical navigation, search first and menus for the thumb, each with a menu that works for keyboard and screen readers.`],
   "hero-lab": () => ["Hero Lab", `${heroCount || "Every"} hero recipes in ${familyCount || 14} families, each rendered live: what sits in front of what, how the type is tuned to the image, and the small objects around the headline.`],
+  "motion-stories-lab": () => ["Motion Stories Lab", `${storyCount || "Every"} scroll-driven product stories in ${storyFamilyCount || 8} families, each a working demo on desktop and on a phone: ingredients into the bowl, a burger built layer by layer, a can turning through its flavours, a film scrubbed on a canvas, a villa walked room by room, with the asset prompts to make them.`],
   "stats-lab": () => ["Stats Lab", `${statCount || "Every"} stats recipes in ${statFamilyCount || 8} families, on desktop and on a phone: ruled numerals, one number set huge, was and now, a growth line, where the money goes, a line of years, a map, a status board and scores with their source, each honest about where its numbers come from and rebuilt for a thumb.`],
   "gallery-lab": () => ["Gallery Lab", `${workCount || "Every"} work and gallery recipes in ${workFamilyCount || 8} families, on desktop and on a phone: project rows with a preview, case cards with the client's own figures, filterable grids and masonry, contained sideways strips, listings and collections with real prices, before and after with consent, dishes, a map of projects and a logo wall, each honest about whose work it is and rebuilt for a thumb.`],
   "features-lab": () => ["Features Lab", `${featureCount || "Every"} features recipes in ${featureFamilyCount || 7} families, on desktop and on a phone: what proves each feature (a crop of the product, a photo, a number), how the list is laid out, and how it rebuilds for a thumb.`],
@@ -155,7 +158,7 @@ writeFileSync(join(OUT, "index.html"), `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TasteKit · Index of work</title>
-<meta name="description" content="Every site designed with TasteKit, live, with its real fonts and colours, plus the Nav Lab, Hero Lab, Stats Lab, Gallery Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Contact Lab, Footer Lab and Moments Lab.">
+<meta name="description" content="Every site designed with TasteKit, live, with its real fonts and colours, plus the Nav Lab, Hero Lab, Motion Stories Lab, Stats Lab, Gallery Lab, Features Lab, How It Works Lab, Team Lab, Pricing Lab, Testimonials Lab, FAQ Lab, Contact Lab, Footer Lab and Moments Lab.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS_HREF}">
 ${allFontLinks.map((h) => `<link rel="stylesheet" href="${esc(h)}" media="print" onload="this.media='all'">`).join("\n")}
@@ -285,7 +288,7 @@ ${playground ? `
   </section>` : ""}
 ${labs.length ? `
   <section class="labs" aria-labelledby="labs-title">
-    <div class="sec-head"><p class="mono rv">Laboratory</p><h2 id="labs-title" class="rv">The parts, <em>taken apart.</em></h2><p class="rv">Thirteen working rooms where every header and its phone menu, every hero, every stats section, every work and gallery section, every features section, every how-it-works section, every team section, every pricing section, every testimonials section, every FAQ, every contact and booking section, every footer and every scroll moment can be seen on its own before it goes into a site.</p></div>
+    <div class="sec-head"><p class="mono rv">Laboratory</p><h2 id="labs-title" class="rv">The parts, <em>taken apart.</em></h2><p class="rv">Fourteen working rooms where every header and its phone menu, every hero, every scroll-driven product story, every stats section, every work and gallery section, every features section, every how-it-works section, every team section, every pricing section, every testimonials section, every FAQ, every contact and booking section, every footer and every scroll moment can be seen on its own before it goes into a site.</p></div>
     ${labs.map(labCard).join("\n    ")}
   </section>` : ""}
 

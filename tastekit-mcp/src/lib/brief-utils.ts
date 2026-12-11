@@ -40,6 +40,8 @@ export interface Brief {
   work?: string;
   /** a contact (contact us, book, reserve, enquire, visit us, RSVP, donate) recipe or family from the contact catalog (id or name) */
   contact?: string;
+  /** a motion story (scroll-driven product story) recipe or family from the stories catalog (id or name), or "none" */
+  story?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";

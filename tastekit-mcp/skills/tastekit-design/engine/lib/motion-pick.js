@@ -43,9 +43,9 @@ export function pickMoments(opts) {
         const score = (asked ? 10 : 0) + (nicheFit ? 3 : 0) + 2 * vibeFit;
         return { m, asked, score, fits: nicheFit && vibeFit >= 1 };
     }).filter((x) => x.asked || (RANK[x.m.minLevel] <= lvl && x.fits && x.score >= 5));
-    const max = lvl >= 3 ? 3 : lvl === 2 ? 2 : 0;
+    const max = Math.max(0, (lvl >= 3 ? 3 : lvl === 2 ? 2 : 0) - (opts.story ? 1 : 0));
     const out = [];
-    const pinned = () => out.some((x) => x.moment.pins);
+    const pinned = () => !!opts.story?.pins || out.some((x) => x.moment.pins);
     // Asked-for moments first (always, up to 2, still only one that pins), then seeded picks up to the level's budget.
     for (const x of scored.filter((y) => y.asked)) {
         if (out.length >= 2)
@@ -135,9 +135,9 @@ export function pickMotion(opts) {
         webgl = pickWeighted(pool, opts.rand, 3, 2);
     }
     const easing = system.description.match(/cubic-bezier\([^)]+\)/)?.[0] ?? opts.direction?.motion.easing.match(/cubic-bezier\([^)]+\)/)?.[0] ?? "cubic-bezier(.25,1,.5,1)";
-    const moments = pickMoments({ level: opts.level, vibe: opts.vibe, nicheId: opts.nicheId, briefText: opts.askText ?? opts.briefText ?? "", sections: opts.sections ?? [], rand: opts.rand, heroTaken: !!webgl });
-    // One pinning mechanism per page: a moment that pins replaces the GSAP pinned patterns.
-    if (moments.some((x) => x.moment.pins))
+    const moments = pickMoments({ level: opts.level, vibe: opts.vibe, nicheId: opts.nicheId, briefText: opts.askText ?? opts.briefText ?? "", sections: opts.sections ?? [], rand: opts.rand, heroTaken: !!webgl, story: opts.story });
+    // One pinning mechanism per page: a moment (or the motion story) that pins replaces the GSAP pinned patterns.
+    if (opts.story?.pins || moments.some((x) => x.moment.pins))
         patterns = patterns.filter((p) => !PINNING.has(p.id));
     return { system, easing, patterns, webgl, moments };
 }
