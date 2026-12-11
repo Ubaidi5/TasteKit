@@ -1,36 +1,44 @@
 # Smash Bros: build notes
 
 Brief: "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"
-Spec: `tastekit-spec.md` (decide, variant 0). Direction Neo-Brutalist Pop, fonts Shrikhand (display), Gabarito (body, 400–700) and DM Mono (labels), all from Google Fonts. Palette tokens copied from the spec as they are, plus `--ink` (neutral-950), `--line` (2.5px ink) and `--hard` (5px hard ink shadow). The direction needs ink outlines and the spec's `--border` is a pale neutral.
+Spec: `tastekit-spec.md` (decide, variant 0, engine built from main b54f3ec). Direction Neo-Brutalist Pop, fonts Shrikhand (display), Gabarito (body) and DM Mono (labels) from Google Fonts. Palette tokens copied from the spec block as they are (primary #E64E3C sits on 500, secondary #0197C4, `--border` is the ink). `--ink` now just points at `--border`.
+
+This is a rebuild on the fixed engine. It keeps what worked in the first build (hero band, ticker, layer-stack story, layered-rise heritage, menu rows with hover-follow, proof breakdown, phone bar, full-screen phone menu) and follows the new spec where it changed: palette, contact recipe, footer recipe, motion list.
+
+## Old vs new engine
+
+| | Old engine | New engine (b54f3ec) |
+|---|---|---|
+| Niche | Restaurant / bar / bakery / food brand | same |
+| Direction | Neo-Brutalist Pop | same (runner-up Warm Organic) |
+| Palette primary | #B95C3A terracotta (same palette as Attar House) | #E64E3C pop red, secondary #0197C4 cyan, `--border` = ink |
+| Motion level | expressive | expressive ("you asked for scroll animation") |
+| Motion story | layer-stack, pins 3 screens | same |
+| Signature | layered-rise on the heritage block | same |
+| Patterns | char-cascade, marquee, **slow-gradient-drift**, colour shift, hover-follow, press-button | char-cascade, marquee, colour shift, hover-follow, **button-label-roll**, press-button |
+| Contact | `availability-bar` (its own "don't use when" applied) | **`table-reservation`** |
+| Footer | `scene-photo-glass-bar` (gradients + frosted glass, against the direction) | **`visit-map-hours`** |
+| Imagery | 7 images, "no photos in menu-list" | 10 images, 3 allowed in the menu |
+| Scribble mark CSS | `vector-effect: non-scaling-stroke` (line drew ~60%) | fixed |
+| Sections that changed | – | contact (rebuilt), footer (rebuilt), colour chapters (new palette), seal (no gradient drift), two buttons get the label roll |
 
 ## What was built
 
 | # | Section | Recipe | Notes |
 |---|---|---|---|
-| 1 | Nav | `reserve-header` | Open-now status (Mon–Thu 1pm–1am, Fri–Sun until 2am, Asia/Karachi), phone, "Book a table". On phones: Order (WhatsApp) + Menu, and a bottom bar with Call / Directions / Book a table. The bar's colour changes per section through registered `--bar-bg` / `--bar-fg`. |
-| 2 | Hero | `peek-over-stat-band` | Giant "Smash / Bros" wordmark with a GSAP SplitText character cascade. Three round burger photos peek over a three-part stat band: rating, a WhatsApp "Order the Double · Rs 1,450" button with a hand-drawn arrow, and a doubles-smashed count. Also a floating product card and a "Since 2019" seal (`slow-gradient-drift` on the seal only). |
-| - | Ticker | `ticker-tape` motif | Brand phrases. In reduced motion it stops and wraps. |
-| 3 | Motion story | `layer-stack` | Pinned and scrubbed. Desktop pin is 100svh + 280svh, phone is 100svh + 190svh. Runs on the shared runtime: `@property --p`, sticky pin, `animation-timeline` with a JS fallback. See "Motion story" below. |
-| 4 | Story | `story-heritage-block-thumb-row` + signature `layered-rise` | "Since 2019", flipped rise panels, six dated thumbs. |
-| 5 | Menu | `menu-photo-rows` | Drawn SVG symbol thumbs, notes that expand on tap, sticky anchor tabs, Signature / Spicy / Veg chips. Hover shows a following photo (desktop, pointer devices only). |
-| 6 | Proof | `proof-guest-rating-breakdown` | Every number is marked [REPLACE]. |
-| 7 | Contact | `availability-bar` | Date, time, guest stepper and seating. Results are WhatsApp booking requests per slot. On phones it's a button that opens a bottom-sheet dialog. |
-| 8 | Footer | `scene-photo-glass-bar` | Closing line "See you [photo chip] tonight". Link groups become accordions on phones. Outlined 15vw wordmark and a solid bar with social icons. |
+| 1 | Nav | `reserve-header` | Open-now status (Mon–Thu 1pm–1am, Fri–Sun to 2am, Asia/Karachi), phone, "Book a table" (with `button-label-roll`). Phones: Order (WhatsApp) + Menu, full-screen menu (focus trap, Esc) and a bottom bar Call / Directions / Book a table. The bar takes each chapter's colour (`section-color-shift` via registered `--bar-bg` / `--bar-fg`). |
+| 2 | Hero | `peek-over-stat-band` | "Smash / Bros" wordmark with the GSAP SplitText `char-cascade`. Round burger photo cards peek over a three-panel band (rating, WhatsApp order button with a drawn arrow, doubles count), product card and a flat red "Since 2019" seal. Pale brand tint page (primary-100). |
+| – | Ticker | `ticker-tape` / `marquee-css` | Stops and wraps in reduced motion. |
+| 3 | Motion story | `layer-stack` | Pinned and scrubbed, 100svh + 280svh (phone 190svh). Six CSS-drawn layers drop in, the stack turns and a price tag slides in, then "Rs 1,450" and Order on WhatsApp (label roll). Reduced motion: no pin, one exploded still, every chapter. |
+| 4 | Story | `story-heritage-block-thumb-row` + signature `layered-rise` | Saturated chapter (primary-600, cream text), `--rise-b` set to primary-900 so the block shows on red. |
+| 5 | Menu | `menu-photo-rows` | Drawn symbol thumbs (see deviations), tap-to-expand allergen notes, sticky tabs, chips, `hover-follow-image` photos on pointer devices. |
+| 6 | Proof | `proof-guest-rating-breakdown` | The one black section. Every number is [REPLACE]. |
+| 7 | Contact | **`table-reservation`** | Paper card over a full-bleed room photo (card 440px on the right third); phones: photo 16:9 above, card below. Guests as radio chips 1–8, Day chips (Today / Tomorrow / Pick a date with a native date input), Time chips of seatings (passed times today are shown struck through and disabled, not hidden), name, mobile (`type=tel`, `autocomplete`), honeypot, hold rule before the button ("We hold the table for 15 minutes. No deposit, no booking fee."), privacy note, inline errors with `aria-describedby` and focus to the first error. Success state replaces the form, is focused, and gives a prefilled WhatsApp request link plus "Change the details". "Table for 9 or more: call 021…" under the card. |
+| 8 | Footer | **`visit-map-hours`** | Deep brand colour (primary-900) with cream text. "Find us", address in two lines with the neighbourhood, open-now badge, Get directions + Book a table (half width each on phones), phone and email; drawn SVG map with one pin (drops in once, static in reduced motion; `role="img"` with an address alt; "Drawn map, not to scale"); hours `<table>` with caption and today's row highlighted by script (after midnight counts as the night before); one site-links group, social as words, bottom row with the small logo, placeholders note and the TasteKit links. |
 
-Background: `paper-grain`, fixed above the colour blocks. Buttons use `press-button`, which is the direction's signature.
+Background `paper-grain`, fixed over the colour blocks. Buttons use `press-button`. Colour chapters: primary-100 (hero) → primary-500 ticker → primary-700 story → primary-600 heritage → primary-200 menu → black proof → primary-600 booking → primary-900 footer. Secondary (cyan) is used on the primary buttons, the phone bar's main action, the hero product card's arrow and the open-now dot only.
 
-## Motion story: Layers that build it (`layer-stack`)
-
-What stands in for the AI assets right now (the recipe's "build the stack from CSS shapes" option):
-- **Layers:** six CSS-drawn layers in the palette with 2.5px ink outlines: bottom bun, Bros sauce with drips, patty with grill marks, cheddar with drips, pickles, grilled onions, and a sesame top bun. They're in the DOM bottom first. Each layer reads `--t: clamp(0, calc((var(--p) - var(--la)) / var(--lw)), 1)` and drops from 70svh above (50svh on phones) as it fades in.
-- **Big word:** an outlined "Double" behind the stack.
-- **Finish:** at the end, `.stack { --r }` turns the build (rotateY 16° and a slight tilt) and slides in the "The Double · Rs 1,450" price tag. "Rs 1,450" and "Order on WhatsApp" then fade in.
-- **Chapters:** four of them, as real text in an `<ol>` (bun, sauce, two patties with cheddar, pickles/onions/lid). They light up as the stack builds. Phones show only the current chapter under the stage. This follows the recipe's 4-layer phone plan.
-- **Reduced motion:** no pin. One still of the finished stack, slightly exploded with labels, plus every chapter and the Order button.
-
-### Asset prompts from the recipe, copied exactly (for the owner to generate or reshoot later)
-
-Assets: one cut-out per layer, all shot from the same 10–15° angle, 1200 × 600 WebP with alpha. Optionally the finished stack as one cut-out for the reduced-motion still.
+### Motion story asset prompts (copied from the recipe)
 
 **layer-01-bottom-bun.png … layer-06-top-bun.png** · Image: Nano Banana, Flux or Midjourney (same settings, one per layer) · 1536 × 768, 2:1
 > A single [toasted brioche bottom bun] seen from the side at 12° above, centred, floating, on a seamless pure white background, soft key light from the top left, appetising, realistic texture, 85mm food photography, no plate, no other ingredients, no text.
@@ -38,37 +46,24 @@ Assets: one cut-out per layer, all shot from the same 10–15° angle, 1200 × 6
 **stack.png** · Image: same tool · 1536 × 1536, 1:1
 > A tall [double smash burger with cheddar, pickles and house sauce] seen from the side at 12° above, centred, on a seamless pure white background, soft key light from the top left, realistic, 85mm food photography, no plate, no text.
 
-- **No AI assets:** Shoot the real layers on the pass before service (one plate, one phone, same angle) and cut them out; or build the stack from CSS shapes (rounded rects and ellipses in the palette) for a graphic, illustrated version that suits a playful brand.
-
-For Smash Bros the six layers are: 01 potato bun bottom, 02 Bros sauce, 03 patty with cheddar, 04 second patty with cheddar, 05 pickles and grilled onions, 06 top bun. To swap in photos, replace each `.l-*` div with an `<img>` at 1200 × 600 (700px on phones, 100 KB or less each, 50 KB or less on phones). Keep the `--la` / `--lw` values.
-
-Asset rules from the recipe: one shoot, one light (85mm, soft key from the top left, the same background). Generate on pure white, remove the background, check the edges at 200%, and export WebP with alpha. It has to be the real Double. Anything generated stays marked [REPLACE] until real shots exist.
+Layers for Smash Bros: 01 potato bun bottom, 02 Bros sauce, 03 patty with cheddar, 04 second patty with cheddar, 05 pickles and grilled onions, 06 top bun. To swap in photos, replace each `.l-*` div with an `<img>` (1200 × 600, ≤100 KB; ≤50 KB on phones) and keep `--la` / `--lw`. Generated layers stay [REPLACE] until the real Double is shot.
 
 ## Deviations from the spec, and why
 
-1. **No gradients or soft glass.** The direction says "never gradients / soft shadows". The footer recipe uses a gradient scrim and frosted glass, and `slow-gradient-drift` is a gradient. I used a solid scrim and a solid bar, and kept the drift only on the small "Since 2019" seal.
-2. **Drawn menu thumbs.** The imagery plan says "no photos in menu-list", but `menu-photo-rows` uses round photo thumbnails. The rows got drawn SVG symbol thumbs, and photos appear only in the hover-follow preview.
-3. **Hero subjects.** The hero imagery plan asks for "5 per-location interiors". The peek hero needs cut-out subjects. I used round photo cards of burgers as the fallback.
-4. **Hero headline size.** The hero recipe's h1 is 8vw sans. The type system asks for a giant wordmark. I followed the type system (Shrikhand, about 16vw, bleeding past the edges on desktop).
-5. **Booking without live availability.** The recipe says "don't use when there is no live availability" and expects a booking calendar. I built it as a WhatsApp table request with an honest note that the team confirms each one. There's no fake availability.
-6. **Proof sources.** The proof recipe expects hotel-style sources (Tripadvisor / Booking). I changed them to Google and Foodpanda, which fit a Karachi burger place. Every number is [REPLACE].
-7. **Story chapters.** The story has 4 chapters on both desktop and phone. The desktop recipe wants 5–6, but four layers is what the Double has, and the recipe says not to stack layers the item doesn't have.
-8. **Gabarito weights.** Gabarito is loaded at 400–700. The spec's font link stops at 600, but its label style asks for 700.
+1. **Booking goes out as a WhatsApp request.** `table-reservation` needs a booking calendar, and its own "don't use when" says "reservations go through WhatsApp". The brief says "order on WhatsApp or book a table", so a booking form is right, but there's no live system: the form builds a prefilled WhatsApp request and the success state says a person confirms it. No fake availability; the seatings in the script are marked [REPLACE].
+2. **Drawn menu thumbs kept.** `menu-photo-rows` wants a round photo per row and the imagery plan now allows 3 menu photos. Only 6 of 12 items have a verified stand-in, and 3 photo rows among 9 drawn ones read unfinished, so every row keeps a drawn thumb in the palette; the photos appear in the hover-follow preview.
+3. **Burger colours.** The palette has no yellow or green. The drawn bun is neutral-300 (tan), cheese primary-400, pickles neutral-400 grey-green, so no layer turns blue or pink.
+4. **No footer giant wordmark.** The type system allows repeating the giant size once as a footer wordmark; `visit-map-hours` keeps the logo small ("about the place, not the brand"). Followed the footer recipe.
+5. **Text on the saturated chapters is on primary-600, not primary-500.** `--accent-text` is neutral-900 on primary-500, which is about 3.5:1 (fails body text). Body copy on red sits on primary-600 / 700 with cream text (≥4.9:1); primary-500 is kept for the ticker (display-size text) and the picked chips.
+6. **Hero subjects** are round photo cards (the recipe's no-cut-out fallback); the hero imagery plan asks for "5 per-location interiors".
+7. **Hero h1** follows the type system's giant wordmark (about 16vw), not the hero recipe's 8vw sans.
+8. **Proof sources** are Google / Foodpanda (plus Tripadvisor) instead of the hotel-style list; all [REPLACE].
+9. **Gabarito 700** is loaded; the spec's font link stops at 600 while the label style asks for 700.
+10. **Drawn map labels** name only "Boat Basin food street", "Block 5, Clifton" and "Parking" so it invents no street names; marked [REPLACE] to redraw from the real layout.
 
-## Engine feedback / weak picks
+## Photos (Unsplash, each ID returned HTTP 200 and was checked by eye in the first build)
 
-- **Palette:** the same earthy terracotta, green and tan palette (#B95C3A / #3F8D54 / #A27651) was given to both this brief and the Attar House brief. It's weak for neo-brutalist "the page IS the colour". `palette` suggests cream-cocoa-pop (#E14B39 / #0195B5), which would read far louder. Kept as given, to follow the spec.
-- The direction's `--border` token is a pale neutral-200, while the direction asks for ink outlines.
-- The direction bans gradients and frosted glass, while the footer recipe and the drift pattern use them.
-- The imagery plan says "no photos in menu-list", while the chosen recipe is photo rows.
-- The hero recipe's h1 size conflicts with the type system's giant wordmark.
-- `availability-bar` was chosen even though its own "don't use when" (no live availability) applies to a WhatsApp-booking joint.
-- Lint: `short-heads` asks for full-sentence heads. The spec's type system ("giant wordmark, then a hard drop") calls for 1–3 word heads. `copy-shape` flags the ticker phrase "Smashed, not pressed".
-- Audit result: **0 errors, 0 warnings, 4 notes**. The notes are ', not X' from the ticker, short-heads, "2 small touch targets" (the Playwright check at 375px found only the hidden honeypot input), and radius-sprawl (6 radii, including pills and circles that are part of the direction).
-
-## Photos (Unsplash, each ID checked for HTTP 200 and looked at by eye)
-
-All photos are stand-ins. Each `<figure>` has a `data-replace` describing the real shot. Replace them with Smash Bros' own food and room before launch.
+All are stand-ins with a `data-replace` describing the real shot. Removed in this rebuild: `photo-1517248135467-4c7edcad34c4` (old footer scene) and the fries image chip in the old footer heading.
 
 | ID | Shows | Used in |
 |---|---|---|
@@ -78,19 +73,35 @@ All photos are stand-ins. Each `<figure>` has a `data-replace` describing the re
 | photo-1586190848861-99aa4a171e90 | Double cheeseburger | Hero product card, menu hover (The Double) |
 | photo-1555396273-367ea4eb4db5 | Dining room with hanging lamps and a staircase | Heritage layered-rise |
 | photo-1561758033-d89a9ad46330 | Burger and fries on a board | Heritage thumb |
-| photo-1630384060421-cb20d0e0649d | Fries in a wire basket | Heritage thumb, footer word chip |
+| photo-1630384060421-cb20d0e0649d | Fries in a wire basket | Heritage thumb |
 | photo-1550317138-10000687a72b | Burger with lettuce and tomato | Heritage thumb |
 | photo-1553979459-d2229ba7433b | Tall burger with red onion | Heritage thumb |
 | photo-1594212699903-ec8a3eca50f5 | Burger and fries in a steel cone | Heritage thumb |
 | photo-1551782450-a2132b4ba21d | Burger with fries in a basket | Heritage thumb |
 | photo-1603064752734-4c48eff53d05 | Single cheeseburger | Menu hover (Single Smash) |
 | photo-1596662951482-0c4ba74a6df6 | Tall stacked burger | Menu hover (Triple) |
-| photo-1565299507177-b0ac66763828 | Burger with egg | Menu hover (egg burger) |
-| photo-1606755962773-d324e0a13086 | Fried chicken burger | Menu hover (chicken) |
-| photo-1541592106381-b31e9677c0e5 | Fries | Menu hover (fries) |
-| photo-1552566626-52f8b828add9 | Diner room with red booths and a long counter | Booking section |
-| photo-1517248135467-4c7edcad34c4 | Restaurant interior | Footer scene |
+| photo-1565299507177-b0ac66763828 | Burger with egg | Menu hover (Bun Kebab Smash) |
+| photo-1606755962773-d324e0a13086 | Fried chicken burger | Menu hover (Chicken Smash) |
+| photo-1541592106381-b31e9677c0e5 | Fries | Menu hover (Fries) |
+| photo-1552566626-52f8b828add9 | Diner room with red booths and a long counter | Reservation card background |
 
 ## Placeholders to replace
 
-Phone `021 0000 0000`, WhatsApp `920000000000`, address details, opening hours, rating and review counts, the "38,412 doubles" count, all [REPLACE] proof numbers, prices (plausible PKR), and the founder names and dates. All of them are marked or written as placeholders.
+Phone `021 0000 0000`, WhatsApp `920000000000`, email, address details, opening hours, seatings, the reply time, rating and review counts, the "38,412 doubles" count, every proof number, prices (plausible PKR), founder names and dates, the drawn map. All are marked [REPLACE] or written as placeholders on the page.
+
+## Checks
+
+- Audit (`audit smashbros/index.html --fonts "Shrikhand,Gabarito,DM Mono"`): **0 errors, 0 warnings, 3 notes**: one ', not X' (the ticker's "Smashed, not pressed", the one allowed), short-heads (the type system asks for 1–3 word label heads, each with a sentence subhead), and one small target (the hidden honeypot input).
+- Playwright: no horizontal scroll at 375 or 1440; no visible tap target under 44px at 375 apart from the hidden honeypot; phone menu traps focus and closes on Esc; reservation: empty submit shows both inline errors and focuses Name, a valid submit shows the focused success state with the right WhatsApp text; reduced motion: no pin, static exploded stack (phone layout fixed so it no longer overlaps the copy), ticker wraps; no console errors.
+
+## Remaining engine issues
+
+1. **`--accent-text: neutral-900` on `--accent: primary-500` is about 3.5:1** for #E64E3C, below 4.5:1 for body text. The palette check should pick white or step the accent to 600 when the text is small.
+2. **Secondary #0197C4 is a blue, and the direction's never-do list says "Corporate blue".** In practice the light cyan steps on buttons read as pop, but the engine contradicts itself.
+3. **`table-reservation` is picked although its own "don't use when" covers WhatsApp bookings,** and the spec says channels are "only WhatsApp, booking calendar". The engine should either pick `whatsapp-first` or document a "request via WhatsApp" mode for the card.
+4. **No yellow/green in a food palette** makes any drawn food (bun, cheese, pickles) hard; a food niche could keep one warm-yellow step or allow the neutral tint to carry more chroma.
+5. **`menu-photo-rows` + a 3-photo menu budget** still conflict for a 12-item menu: the recipe wants a photo on every row.
+6. **The hero imagery plan ("5 per-location interiors") doesn't match `peek-over-stat-band`,** which needs three cut-out subjects.
+7. **Font link still stops Gabarito at 600** while the label style asks for 700.
+8. **The type system's "repeat the giant size as a footer wordmark" vs `visit-map-hours`' "logo small"** – harmless but contradictory.
+9. **Lint:** short-heads keeps flagging label heads that the direction's own type system requires; small-touch-target counts a visually hidden honeypot.
