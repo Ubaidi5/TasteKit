@@ -1,25 +1,27 @@
 # TasteKit MCP
 
-**Free MCP server that stops AI tools from building generic "AI slop" UI.**
+**A free MCP server that stops AI tools from building generic "AI slop" UI.**
 
-Ask your AI for a page today and you get the same thing every time: a purple gradient, the Inter font, three cards with icons in circles, and copy about "unlocking seamless experiences". TasteKit changes the process:
+Ask an AI for a page and you usually get the same thing: a purple gradient, the Inter font, three cards with icons in circles, and copy about "unlocking seamless experiences". TasteKit gives the AI a design process and a researched library to build from:
 
-1. **Interview:** the AI asks you what you're building, who it's for, how it should feel, your references, how much motion you want, and what brand assets and real content you have.
-2. **Direction:** it recommends 2–3 of 14 hand-tuned design directions (plus a contrasting wildcard) and you pick one.
-3. **Design DNA:** it composes a design for *your* brand from a researched library: a niche playbook (26 niches, real reference sites with their actual fonts and colours), distinctive free fonts (no AI-default fonts), a contrast-checked light/dark palette, and one non-generic pattern per section. Choices are seeded per brand: the same brand always gets the same design, while two coffee shops get different fonts, colours and layouts.
-4. **Spec:** it gets a full build spec with fonts and load links, colour tokens, type scale and headline treatment, a page composition with wireframes, niche voice and clichés to avoid, and ready-to-paste animation recipes.
-5. **Lint:** before showing you anything, it runs an anti-slop lint on its own code and fixes what it finds. The lint catches known patterns; it is not a quality score.
+1. **Decide.** `decide_design` takes the user's one-line request and decides the brief (audience, goal, page type, feel, motion, theme), one of 14 design directions, the recipe for every section and the background, from 26 researched niche playbooks. Choices are seeded per brand: the same brand always gets the same design, two coffee shops get different ones. Anything the user said wins.
+2. **Spec.** It returns the decision table and one build spec: fonts with load links, a contrast-checked palette with shade scales, the type system, shape and component sizes, page composition with wireframes, the chosen nav, hero, section and footer recipes with phone plans, motion, imagery, background, copy rules and "never do" lists. Recipe details are fetched on demand with the exact call the spec names, such as `get_story_catalog({ id: "pinned-chapters" })`.
+3. **Lint.** `audit_ui` checks the code for known AI-default patterns, motion and accessibility issues. It is a lint, not a quality score.
 
-Works with Claude Code, Claude Desktop, claude.ai, Cursor, Windsurf, VS Code, Codex: any MCP client.
+Works with any MCP client: Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Codex, Gemini CLI, Antigravity.
+
+**See it:** [gallery and showcase sites](https://ubaidi5.github.io/TasteKit/) · [Brief Playground](https://ubaidi5.github.io/TasteKit/playground/) (the engine in your browser) · [repository](https://github.com/Ubaidi5/TasteKit)
 
 ## Install
+
+Needs Node.js 18+. No account or API key.
 
 ### Claude Code
 ```bash
 claude mcp add tastekit -- npx -y tastekit-mcp
 ```
 
-### Claude Desktop / Cursor / Windsurf (JSON config)
+### Claude Desktop, Cursor, Windsurf, Gemini CLI, Antigravity (JSON config)
 ```json
 {
   "mcpServers": {
@@ -28,92 +30,188 @@ claude mcp add tastekit -- npx -y tastekit-mcp
 }
 ```
 - Claude Desktop: Settings → Developer → Edit Config
-- Cursor: `~/.cursor/mcp.json`
+- Cursor: `~/.cursor/mcp.json` or `.cursor/mcp.json`
+- Gemini CLI: `~/.gemini/settings.json` or `.gemini/settings.json`
+- Antigravity: `~/.gemini/config/mcp_config.json`
 
-### Codex
-```toml
-# ~/.codex/config.toml
-[mcp_servers.tastekit]
-command = "npx"
-args = ["-y", "tastekit-mcp"]
+### VS Code
+`.vscode/mcp.json` uses `servers`:
+```json
+{
+  "servers": {
+    "tastekit": { "type": "stdio", "command": "npx", "args": ["-y", "tastekit-mcp"] }
+  }
+}
 ```
 
+### Codex
+```bash
+codex mcp add tastekit -- npx -y tastekit-mcp
+```
+
+### Windows
+If the client cannot run `npx` directly: `{ "command": "cmd", "args": ["/c", "npx", "-y", "tastekit-mcp"] }`.
+
 ### Remote (by URL)
-If someone hosts it (`npm run start:http`), add it as a custom connector: `https://<host>/mcp`. No login needed.
+`npm run start:http` serves the same tools over Streamable HTTP at `http://localhost:3333/mcp` (`PORT` changes the port). Add a hosted copy as a custom connector at `https://<host>/mcp`. No login.
 
 ## Use
 
-Just ask for UI as usual: *"Build me a landing page for my bakery."* The AI calls TasteKit automatically. To force it, use the `design` prompt or say *"use TasteKit"*.
+Ask for UI as usual: *"Build me a landing page for my bakery."* The AI calls TasteKit on its own. To force it, say *"use TasteKit"* or use the `design` prompt (argument: `request`), which runs the interview flow.
 
 ## Tools
 
-| Tool | What it does |
+28 tools. `variant` (integer ≥ 0) re-rolls choices for the same brand wherever it appears; `directionId` makes a single-layer tool give the same answer the spec gives for that direction.
+
+### Decide and build
+
+| Tool | Parameters | What it does |
+|---|---|---|
+| `decide_design` | `request`, `variant?`, any [brief field](#brief-fields) (all optional) | Default entry point. Decides the brief and direction, returns the decision table and the full spec |
+| `start_design_brief` | `request?` | The design interview, only when the user wants to choose themselves |
+| `recommend_directions` | brief fields (`product`, `vibe` required) | The 2 best-fitting directions plus a wildcard, with fonts, colour mood and hero for each, and optional visual styles |
+| `list_directions` | none | Every direction with id, tagline and best use |
+| `get_design_spec` | `directionId`, `variant?`, brief fields (`product`, `vibe` required) | The full build spec for a chosen direction |
+| `audit_ui` | `code`, `directionId?`, `fonts?` | Lints UI code (HTML/JSX/CSS/Vue/Svelte) for AI-slop patterns, missing reduced motion and basic accessibility issues |
+
+### Section catalogs
+
+Each takes one optional parameter, `id`. No `id` lists every recipe; a recipe id returns it in full with its wireframe or code; a family id or niche id filters the list. `decide_design` already picks one per section; use these to read a recipe in full or switch (then pass the matching brief field).
+
+| Tool | Section | Recipes / families | Extra filters for `id` | Brief field |
+|---|---|---|---|---|
+| `get_nav_catalog` | Header and its phone menu | 23 / 8 | | `nav` |
+| `get_hero_catalog` | Hero | 29 / 14 | | `hero` |
+| `get_features_catalog` | Features, services, amenities | 20 / 7 | | `features` |
+| `get_process_catalog` | How it works, steps, schedule | 23 / 7 | | `process` |
+| `get_stats_catalog` | Numbers and key figures (only with real figures) | 24 / 8 | | `stats` |
+| `get_work_catalog` | Portfolio, gallery, listings, collection, dishes, before and after, films | 23 / 8 | kind (e.g. `beforeAfter`) | `work` |
+| `get_team_catalog` | Team, about, founder, doctors, partners, careers | 23 / 7 | | `team` |
+| `get_pricing_catalog` | Plans, packages, price lists, membership, tickets, fees | 24 / 7 | | `pricing` |
+| `get_testimonials_catalog` | Quotes, reviews, stories, results | 23 / 8 | | `testimonials` |
+| `get_faq_catalog` | FAQ (only with real questions) | 23 / 8 | | `faq` |
+| `get_contact_catalog` | Contact, booking, reservations, enquiries, WhatsApp, visit us, branches, RSVP, donate | 23 / 8 | action (e.g. `reserve`), channel (e.g. `whatsapp`) | `contact` |
+| `get_footer_catalog` | Footer | 16 / 8 | | `footer` |
+| `get_story_catalog` | Motion stories: scroll-driven product stories, with image and video prompts for your own tools (TasteKit never generates assets) | 21 / 8 | object (e.g. `drink`), engine (e.g. `canvas-frames`) | `story` |
+| `get_background_catalog` | Backgrounds, from paper grain to living canvas and WebGL surfaces, recoloured from the palette tokens | 24 / 8 | kind (`static`, `reactive`, `living`), engine (`css`, `svg`, `css-js`, `canvas`, `webgl`, `video`) | `background` |
+
+### Single layers
+
+| Tool | Parameters | What it does |
+|---|---|---|
+| `get_niche_playbook` | `niche?` (id or free text) | A niche's expectations, sections, reference sites with their fonts and colours, voice, clichés and what converts. No args: the 26 niches |
+| `get_typography` | `product`, `vibe`, `audience?`, `brand?`, `directionId?`, `variant?` | Free fonts from a verified library with load links, settings, headline treatments and the type system |
+| `get_color_palette` | `product?`, `vibe?`, `brand?` (hex), `mood?`, `directionId?`, `variant?` | Primary, secondary and neutral 50–950 scales plus light/dark tokens, every text pair WCAG-checked. No args: the 22 moods |
+| `get_layout_patterns` | `product?`, `vibe?`, `section?`, `directionId?`, `variant?` | A page composition with one non-generic pattern per section, or every pattern for one section type |
+| `get_motion_recipes` | `ids?` | No ids: the catalog. With ids: the code, phone and reduced-motion notes, and the motion never-do list |
+| `get_imagery` | `product`, `vibe`, `motion?`, `style?`, `directionId?`, `variant?` | Image budget, shot list with search queries, one treatment and one frame, photo sourcing without API keys, `data-replace` labels, graphic motifs and placeholder |
+| `get_copy_guide` | `product`, `vibe`, `content?`, `directionId?`, `variant?` | Voice, headline and section-head shape measured on real homepages, niche patterns, and the structural tells of AI copy with fixes |
+| `get_visual_style` | `id?`, `product?`, `vibe?` | 11 optional styles (glassmorphism, liquid glass, aurora, minimalism, neumorphism, claymorphism, neubrutalism, bento, skeuomorphism, flat, Material 3): list, one recipe, or suggestions. Applied only when the user asks |
+
+## Brief fields
+
+Used by `decide_design` (all optional), `recommend_directions` and `get_design_spec` (`product` and `vibe` required). The CLI takes each as `--<field>`.
+
+| Field | Meaning |
 |---|---|
-| `start_design_brief` | Returns the design interview to run before any code |
-| `recommend_directions` | Scores the 14 directions against the brief and returns the top 2 plus a wildcard |
-| `list_directions` | Lists every direction |
-| `get_design_spec` | Returns the full build spec (design DNA) for the chosen direction, tailored to the brief. `variant` re-rolls |
-| `get_niche_playbook` | Researched playbook for a niche: expectations, sections, reference sites, voice, clichés, what converts |
-| `get_typography` | Picks distinctive free fonts (verified Google Fonts / Fontshare / OFL) with settings and headline treatments |
-| `get_color_palette` | Primary + secondary + neutral shade scales (50–950) from a brand colour or one of 22 moods; change `--primary` and every shade follows. Light/dark tokens, every text pair WCAG-checked |
-| `get_layout_patterns` | Composes a page from non-generic section patterns, or lists every pattern for one section |
-| `get_copy_guide` | Copy shape measured on 43 real homepages vs AI pages: voice, headline/section-head rules, niche patterns with templates, and the structural tells to avoid (stacked fragments, mirrored pairs, ", not X"…) |
-| `get_imagery` | Image budget measured on 46 homepages, shot list with search queries, one treatment + frame, no-key hot-linking (Unsplash/Pexels/Openverse), `data-replace` swap labels, and the brand's graphic-language motifs + placeholder |
-| `get_visual_style` | 11 optional visual styles (glassmorphism, liquid glass, aurora, neumorphism, claymorphism, neubrutalism, bento, skeuomorphism, flat, Material 3, minimalism) researched from real sites, with shade-based recipes. Applied only when the user asks |
-| `get_motion_recipes` | Returns 31 copy-paste animation recipes (vanilla CSS/JS, reduced-motion safe) |
-| `audit_ui` | Lints code for known slop patterns (AI-default fonts, the generic hero, one-word italic headlines…), motion and accessibility issues, with fixes. Not a quality score |
-
-## Claude skills
-
-The same library ships as nine Claude skills in [`skills/`](skills/). They work with or without the MCP server, because they include a bundled engine (`skills/tastekit-design/engine/cli.js`):
-
-| Skill | Layer |
-|---|---|
-| `tastekit-design` | Orchestrator: interview → niche → direction → DNA → build → audit |
-| `tastekit-niches` | 26 niche playbooks |
-| `tastekit-typography` | Font library, pairings, rules, headline treatments |
-| `tastekit-color` | Colour moods and the palette generator |
-| `tastekit-layout` | Section patterns with wireframes, grids, page rhythms |
-| `tastekit-motion` | Motion recipes and rules |
-| `tastekit-copy` | Copy shape, patterns and AI-copy tells |
-| `tastekit-imagery` | Image budgets, sourcing, treatments, frames, graphic-language motifs, backgrounds |
-| `tastekit-styles` | Optional visual styles (glass, bento, brutalism…) |
-
-Install for Claude Code:
-```bash
-cp -r skills/* ~/.claude/skills/
-```
+| `product` | What it is and what the page is for |
+| `vibe` | How it should feel, in about three words |
+| `audience` | Who will use it |
+| `goal` | The one action or feeling the visitor should leave with |
+| `pageType` | Landing page, portfolio, dashboard… |
+| `references` | Sites or brands the user loves or hates |
+| `theme` | `light`, `dark`, `both` or `you decide` |
+| `motion` | `none`, `subtle`, `expressive` or `cinematic` |
+| `brand` | Existing brand colours (hex), logo, fonts |
+| `content` | Real copy and assets the user provided |
+| `stack` | Single HTML file, React + Tailwind, Next.js… |
+| `style` | An optional visual style the user asked for, or `none` / `you decide` |
+| `niche` | Forces the niche when the guess is wrong: a niche id (`saas`, `ai-product`, `law-consulting`, `restaurant`…) or its name |
+| `nav`, `hero`, `features`, `process`, `stats`, `work`, `team`, `pricing`, `testimonials`, `faq`, `contact`, `footer` | A section recipe from its catalog: recipe id, family id or name. Empty lets TasteKit pick (and leave out sections the brief cannot back up) |
+| `story` | A motion story recipe, family or name, or `none` |
+| `background` | A background recipe, family or name, or `none` for a plain page |
 
 ## CLI
 
 ```bash
-npx -p tastekit-mcp tastekit typography --product "organic coffee shop" --vibe "warm playful"
+npx -p tastekit-mcp tastekit decide "Hisaab AI, AI bookkeeping app for freelancers, Rs 1,500 a month"
 npx -p tastekit-mcp tastekit spec --direction quiet-luxury --product "..." --vibe "..."
 npx -p tastekit-mcp tastekit audit index.html --fonts "Display Font,Body Font"
 ```
+
+| Command | What it does |
+|---|---|
+| `decide "<request>" [--niche id] [brief flags]` | Decide the brief and direction, then print the full spec |
+| `spec --direction --product --vibe [brief flags]` | Full design spec for a chosen direction |
+| `directions [--product --vibe]` | List directions, or recommend them for a brief |
+| `niche [id\|text]` | Niche playbook (no argument: list) |
+| `typography --product --vibe` | Fonts for a brand |
+| `palette [--product --vibe --brand --mood]` | Light/dark palette and shades (no arguments: list moods) |
+| `layout (--product \| --section X)` | Page composition, or section patterns |
+| `copy --product --vibe [--content]` | Voice, headline shape, patterns, AI-copy tells |
+| `imagery --product --vibe [--motion]` | Image budget, shot list, treatment, motifs |
+| `style [id] [--product --vibe]` | Visual styles: list, one recipe, or suggestions |
+| `recipes [ids...]` | Motion recipes |
+| `nav`, `hero`, `features`, `process`, `stats`, `work`, `team`, `pricing`, `testimonials`, `faq`, `contact`, `footer`, `story`, `backgrounds` `[id\|family\|niche…]` | Section catalogs, with the same filters as the MCP tools |
+| `audit <files> [--fonts "A,B"]` | Anti-slop lint (exit code 2 on errors) |
+
+`--variant N` re-rolls choices for the same brand. `tastekit` with no command prints the help.
+
+## Claude skills
+
+The same library ships as nine Claude skills in [`skills/`](https://github.com/Ubaidi5/TasteKit/tree/main/tastekit-mcp/skills). They work with or without the MCP server, because they include a bundled engine (`skills/tastekit-design/engine/cli.js`, the same commands as the CLI):
+
+| Skill | Layer |
+|---|---|
+| `tastekit-design` | Orchestrator: decide → spec → build → audit |
+| `tastekit-niches` | 26 niche playbooks |
+| `tastekit-typography` | Font library, pairings, type systems, headline treatments |
+| `tastekit-color` | Colour moods, the palette generator and colour systems |
+| `tastekit-layout` | Section patterns and the nav, hero, features, how-it-works, pricing, stats, work, team, FAQ, contact, testimonials and footer catalogs |
+| `tastekit-motion` | Motion systems, recipes, signature moments and motion stories |
+| `tastekit-copy` | Copy shape, patterns and AI-copy tells |
+| `tastekit-imagery` | Image budgets, sourcing, treatments, frames, motifs and backgrounds |
+| `tastekit-styles` | Optional visual styles (glass, bento, brutalism…) |
+
+Install for Claude Code: `cp -r skills/* ~/.claude/skills/`.
 
 ## Directions
 
 Swiss Editorial · Neo-Brutalist Pop · Dev Noir · Quiet Luxury · Warm Organic · Kinetic Studio · Soft Product · Retro Future · Data Terminal · Newsprint · Monochrome Ink · Cinematic Dark · Bento Showcase · Handmade Collage
 
-Each direction defines its fonts, light and dark palettes, shape, layout, components, motion personality and recipes, imagery, copy tone, and a "never do" list.
+Each defines its fonts, light and dark palettes, shape, layout, components, motion personality, imagery, copy tone and a "never do" list.
+
+## Labs
+
+Every catalog runs live on the project site, each recipe at desktop and phone size:
+[Nav](https://ubaidi5.github.io/TasteKit/nav-lab/) ·
+[Hero](https://ubaidi5.github.io/TasteKit/hero-lab/) ·
+[Motion Stories](https://ubaidi5.github.io/TasteKit/motion-stories-lab/) ·
+[Backgrounds](https://ubaidi5.github.io/TasteKit/backgrounds-lab/) ·
+[Stats](https://ubaidi5.github.io/TasteKit/stats-lab/) ·
+[Gallery](https://ubaidi5.github.io/TasteKit/gallery-lab/) ·
+[Features](https://ubaidi5.github.io/TasteKit/features-lab/) ·
+[How It Works](https://ubaidi5.github.io/TasteKit/how-it-works-lab/) ·
+[Team](https://ubaidi5.github.io/TasteKit/team-lab/) ·
+[Pricing](https://ubaidi5.github.io/TasteKit/pricing-lab/) ·
+[Testimonials](https://ubaidi5.github.io/TasteKit/testimonials-lab/) ·
+[FAQ](https://ubaidi5.github.io/TasteKit/faq-lab/) ·
+[Contact](https://ubaidi5.github.io/TasteKit/contact-lab/) ·
+[Footer](https://ubaidi5.github.io/TasteKit/footer-lab/) ·
+[Moments](https://ubaidi5.github.io/TasteKit/moments-lab/)
 
 ## Develop
 
 ```bash
-npm install
-npm test          # builds, then runs end-to-end tests over stdio and HTTP
+npm ci
+npm test            # build, unit tests, then end-to-end tests over stdio and HTTP
 npm run start:http
 ```
 
 - Library data lives in `library/` (JSON). Raw research → library: `node scripts/import-research.mjs ../research` (validates, normalises, reports gaps).
-- `npm run build` compiles and regenerates the skills (`scripts/build-skills.mjs`) from the library, so the MCP and the skills never drift.
-- Add a direction: `src/data/directions.ts`. An animation: `src/data/motion.ts`. A colour mood: `src/lib/color.ts`. An audit rule: `src/lib/audit.ts`.
+- `npm run build` compiles, regenerates the skills from the library (`scripts/build-skills.mjs`) so the MCP server and the skills never drift, and rebuilds the labs and the Brief Playground.
+- Tools are registered in `src/server.ts`. Directions: `src/data/directions.ts`. Section catalogs: one file each in `src/data/` (data) and `src/lib/` (picker and formatter). Motion: `src/data/motion.ts`. Colour moods: `src/lib/color.ts`. Audit rules: `src/lib/audit.ts`.
 
-## Roadmap
-- More niches and per-niche page templates
-- Hosted remote endpoint
-- Screenshot-based visual audit
-- Community-contributed directions
+Changes by release: [CHANGELOG.md](https://github.com/Ubaidi5/TasteKit/blob/main/CHANGELOG.md).
 
 MIT licensed.
