@@ -2,7 +2,7 @@
 
 **Brief:** "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"` (variant 0, engine round two, main ceaa9d2)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"` (variant 0, engine rounds three and four, main 8c18af3)
 
 Engine answer, verbatim:
 
@@ -76,12 +76,7 @@ Whole second line or second sentence in --muted (or --accent), same font, same w
 The ONLY emphasis device in section headlines (the hero follows its recipe, always line-level). Never italicise, recolour or swap the font of a single word inside a sentence.
 
 Optional extra signature (once at most): **Editorial drop cap**.
-Typography rules:
-- Never ship a page whose ONLY families are from the overused list. At least the display face must have overuse 'low' (or 'medium' with a configured variable axis).
-- Use at most 2 families plus 1 optional mono/label accent. A single superfamily (e.g. IBM Plex, Red Hat, Mona/Hubot, Bespoke, EB Garamond) counts as one.
-- Contrast must be on at least two axes between display and body: classification (serif vs sans), width (condensed/extended vs normal), weight (≥300 units apart) or case. Two similar geometric sans faces together is a failure.
-- Display sizes use fluid clamp() and come from the spec's Type system (measured from real templates): either one giant moment (12–18vw wordmark) with modest headings everywhere else, or a strict small modular scale. Never every heading at big-slogan size.
-- Tracking scales inversely with size: body 0; 32–64px −0.01 to −0.02em; 64px+ −0.02 to −0.04em (grotesks), −0.01em max for high-contrast serifs (hairlines crowd).
+Typography rules: this pairing and the Type system already follow them (overused faces, family count, contrast axes, clamp sizes, tracking). Swapping fonts? `get_typography` with this brief's `product`, `vibe` and `directionId: "warm-organic"` lists them (engine: `typography --product … --vibe … --direction warm-organic`).
 - Direction's type attitude (applied to THESE fonts): Headlines in the display font with SOFT=100 at weight 400–500 for a soft, warm serif.
 
 If the user dislikes the fonts, offer these alternatives: Recia + Ranade · Bricolage Grotesque + Petrona (or call get_design_spec with a new `variant`).
@@ -308,7 +303,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Products rising from the c
 1. **nav — Centred logo, links split around it (One bar, done right)** (`centred-split`)
    Built from the **Nav** block (above the hero).
 2. **hero — Subject through an arch (Cut-out on a shape)** (`cutout-arch-window`)
-   A tall arch shape holds a photo; the top of the subject (a person's head and shoulders, or a product's neck, cap or stopper) breaks above the arch line; headline on the left in a serif, a tiny caption under the arch. Full recipe in the **Hero** block below.
+   Full recipe in the **Hero** block below.
    **Must include for this niche:** hero
 3. **motion-story — Fill the bottle (Scrub the film)** (`pour-fill`)
    Built from the **Motion story** block below.
@@ -367,6 +362,7 @@ Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({
 ## Testimonials — Rating summary (`rating-summary`, Scores you can check)
 Why: made for this kind of business; you have a review score with a source to cite; buyers read reviews of the product before they buy. The score in large type with its source and count, a bar for each star level, filters by topic, and a list of reviews that each carry a title, the product or size bought, a verified mark, the date and the customer's own photos.
 - **Each testimonial:** A review row: stars and the title in bold ('Fits true to size'), name, city, 'Verified buyer', what they bought (colour, size), the date; 2–4 lines; thumbnails of their photos (64px); 'Helpful (12)'. **Holds** 4–8, medium quotes. **Needs:** a review score with its source and count; real quotes with names.
+- **Sample content:** no quotes: write 4 believable samples; no review score: the score, count and source are a labelled placeholder ('Rating to come'), never a number. Each one carries a visible "Sample" label and `data-replace`; never present a sample as a real customer.
 - **Phone (wall-cut):** 1) the score, source and count 2) distribution bars 3) topic chips as a swipe row 4) 4 reviews 5) 'Show more reviews' button. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
 Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "rating-summary" })`. Others: `before-after-readouts`, `card-deck`.
 
@@ -422,19 +418,13 @@ Code: fetch `layered-rise` with `get_motion_recipes` (listed in the fetch line b
 Knobs: Block colours: `--rise-a` / `--rise-b` (default a light tint of the primary and the accent). Use the palette tokens, never new hues. · Travel: `--rise-dist` (default 45vh): how far below its place the image starts. · Stage ratio: `--rise-ratio` (default 4 / 5): match the photo and the section's own pattern (a heritage block's 4:3 photo is `--rise-ratio: 4 / 3`). · Flip the composition with `.rise--flip` (image left, copy right) when two rises sit on one page; never more than two.
 Mobile: Single column, image under the copy, travel halved. Blocks stay inside the section (overflow clipped), so nothing scrolls sideways.
 Reduced motion: Everything sits in its final place; no movement.
-Don't use for: The hero (the LCP image must not move in), dense product UIs, more than two per page.
 
-Use exactly these patterns (5; each one's "don't use for" comes with its code):
+Use exactly these patterns (5; each one's reduced-motion plan and "don't use for" come with its code):
 - **Page colour shifts per section** (`section-color-shift`, subtle) · measured: duration_ms 800 · easing cubic-bezier(.65,0,.35,1) · distance n/a · trigger_line viewport middle
-  Reduced motion: Colours still change (they carry meaning) but instantly.
 - **Word-by-word rise (no library)** (`word-rise-css`, subtle) · measured: duration_ms 900 · easing cubic-bezier(.19,1,.22,1) · distance 105% of word height inside clip · stagger_ms 45
-  Reduced motion: motion-ok class is never added, so the heading is never split or hidden.
 - **Press feedback (active state), not hover lift** (`press-feedback`, subtle) · measured: duration_ms 150 · easing cubic-bezier(.4,0,.2,1) · distance scale .97 on :active
-  Reduced motion: No scale; colour change still confirms the press.
 - **Drawer / bottom sheet with iOS-style curve** (`drawer-sheet`, subtle) · measured: duration_ms 500 · easing cubic-bezier(.32,.72,0,1) · distance translateY 100% -> 0
-  Reduced motion: Dialog opens/closes instantly. Browsers without @starting-style / allow-discrete also open instantly (graceful).
 - **Parallax image inside a fixed frame** (`image-parallax-frame`, subtle) · measured: duration_ms 0 · easing linear (scrubbed) · distance image 120% of frame height, travels 16.6% of its height · stagger_ms 0
-  Reduced motion: Image is a normal object-fit:cover still. Unsupported browsers also get the still image.
 
 #### Direction signature: Gentle float (`float-gentle`, subtle)
 Floating UI chips around a phone mockup, decorative shapes.
@@ -442,14 +432,9 @@ Code: fetch `float-gentle` with `get_motion_recipes` (listed in the fetch line b
 
 **Get the code before you build:** call `get_motion_recipes` with `ids: ["layered-rise", "section-color-shift", "word-rise-css", "press-feedback", "drawer-sheet", "image-parallax-frame", "float-gentle"]` (engine: `recipes layered-rise section-color-shift word-rise-css press-feedback drawer-sheet image-parallax-frame float-gentle`). Use it as-is; tune only the knobs it names.
 
-Motion never-do (habits that read as AI-generated):
-- Every section fades up 20-30px with ease-out 0.6s on scroll - uniform reveal on everything means no hierarchy; real sites reveal 1-3 things per page or nothing at all (BIG, Stripe, Pudding reveal no body blocks).
-- Animating above-the-fold content from opacity 0 - hides the LCP, delays first read, and is the clearest 'template' signal.
-- Cards that scale(1.05) + lift + shadow on hover - real sites scale the image inside a fixed frame by ~1.04 (or change colour) and leave the card still.
+Motion never-do (habits that read as AI-generated; the full list comes with that call): the system rules above, and
 - Numbers that count up from 0 on every stat - pros keep the real value in the HTML, use tabular-nums, and either do not animate or ease from ~80%.
 - Floating gradient blobs (purple/blue) drifting behind the hero - no measured award site in this sweep used them; ambient motion there is static grain (Lemaire) or one slow linear shine (Mercury).
-- One generic easing (ease / ease-out) at 0.3-0.6s for everything - real systems pick a signature curve (BIG .45,0,.55,1; Stripe .25,1,.5,1; Lusion .35,0,0,1) and two or three durations.
-- Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
 ## Imagery — 14 images (budget 6–14) + 4 index tiles (one per real item), outside the budget
@@ -460,9 +445,9 @@ The chosen recipes need 14 of these (hero 1, story 7, features 4, faq 1, footer 
 |---|---|---|---|---|
 | hero | 1 | one cut-out subject: the product, dish or object itself (or the person the page is about) on a transparent background, same light (without cut-outs, the Hero block's "Without the asset" plan) | `beauty skincare fragrance haircare one` | 16:9 on desktop, 4:5 crop on phones |
 | product-grid | 4 | Product on solid or tinted surface with soft shadow, packshots in consistent crop (one per real item: these are index tiles, not decoration) | `beauty skincare fragrance haircare product` | 4:5, product centred, same background on every item |
-| story | 7 | one large 4:3 photo of the place or the work + six thumbnails (real old photos; with none, recent photos of the area, the work or the product, never fake sepia) | `beauty skincare fragrance haircare one` | 3:2 |
-| features | 4 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 4:3 real product or place moments, not stock concepts |
-| faq | 1 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 4:5 of the place or the product in use |
+| story | 7 | one large 4:3 photo of the place or the work + six thumbnails (real old photos; with none, recent photos of the area, the work or the product, never fake sepia) | as hero | 3:2 |
+| features | 4 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | as product-grid | 4:3 real product or place moments, not stock concepts |
+| faq | 1 | as features | as product-grid | 4:5 of the place or the product in use |
 | footer | 1 | a calm, wide photo of the place or its surroundings (the band the footer's text sits on) | `beauty skincare fragrance haircare calm` | wide (21:9 on desktop, 4:5 crop on phones), calm area where the text sits |
 
 No photos in: motion-story, testimonials, cta, pricing. Carry those with type, colour and the graphic language below.
@@ -487,6 +472,7 @@ Wrap every content image as `<figure class="ph t-… f-…" data-replace="…"><
 - Every content image gets a descriptive `alt` (what's in the photo, not "image") and `data-replace="<section>: <what the real photo should show>"` so the user can find and swap it later. Credit the photographer if the source asks for it (in the footer or an HTML comment).
 - If you can't reach the web, or a photo fails to load, don't use grey boxes, picsum or emoji: render the graphic-language placeholder frame below at the same aspect ratio, with the same data-replace label.
 - Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.
+- **No photos from the client (none in the brief):** free photos can't show THIS business. In story, footer, use honest stand-ins (the product or its material, the city, the street, captioned without claiming to be theirs) or the placeholder frame with its `data-replace` label, or fewer photos; never a stock interior, team or project passed off as theirs.
 
 ## Graphic language
 The brand's own marks, so the page has identity before (and between) the photos. Use the primary motif in its places; the accent at most twice.
@@ -549,7 +535,7 @@ No content was provided: write specific, believable copy for THIS brand and mark
 
 ### Shape (measured on real sites)
 - **Section heads:** median 4 words, not 2. About 39% are full sentences (argument sections: what it does, why, proof); the rest are plain labels for utility sections (Menu, Pricing, FAQ, Visit us). Vary the length from section to section.
-- **Headline system:** Hero = 5-12 words, sentence case, no italics. Prices/figures set in the serif at heading size.
+- **Headline system:** the Type system's **Headline copy** rule (Typography, above).
 - **Name things:** at least one head names the brand or product; heads carry a number, place or proper noun where one is true.
 - **Body:** each section has one long sentence (20–30 words) that lists the real parts — who, where, how many — next to short ones. Every section carries at least one concrete specific: a number with its unit, a name, a place, a time, a price, a material.
 - **Em dashes:** about one per page (real median 0.09 per 100 words). Use a full stop or a comma.
@@ -565,17 +551,8 @@ No content was provided: write specific, believable copy for THIS brand and mark
 - **let-sentences-run-long** — Real body copy keeps about one sentence in nine at 20+ words (median 11% of sentences) and mixes in 1-6 word lines; the AI sample has about half as many long sentences (6.5%). Template: `One explanatory sentence of 20-30 words per section that lists the real parts (who, where, how many), then a short follow-up.` _(seen on Basecamp, Monmouth Coffee, AutoCamp)_
 
 ### Structural tells — never write these
-- **'For people who...' audience framing** (e.g. "People who finally kept going") → Name the audience directly and concretely: 'Students in Gulberg', 'First-time lifters', 'Couples planning a 2027 wedding'; or let the nav/CTA segment them ('I'm a learner').
-- **Insider-phrase section heads** (e.g. "Before you order") → Use the label the visitor is scanning for: 'What to bring', 'Shipping & returns', 'Classes', 'Trips by difficulty'. Real equivalents: 'What to Expect in Your First Workout' (Barry's) - literal, and longer.
-- **Short fragment with full stop** (e.g. "Money that grows clean.") → Drop the full stop on labels ('Savings', 'Our shops'), or extend to a sentence that says something checkable ('Earn 1.5% cashback on credit spend').
-- **Mirrored pair / antithesis headline** (e.g. "Save the change. Keep the plan.") → Break the symmetry: say the thing once. Real pairs that survive anchor each half in a fact ('Build in a weekend / Scale to millions', '25 schools built. 5,127 farms supported.').
-- **', not X' antithesis** (e.g. "Your savings sit in a Shariah-compliant account with our partner bank and…") → Allow one per page. Replace the rest with the positive fact alone ('Roasted on Tuesday, delivered Thursday').
-- **Stacked fragment headline** (e.g. "Save the change. Keep the plan.") → Write one complete sentence or a plain label. If a two-beat line is earned, use it once (the hero or the sign-off) and make one half carry a fact (Kotn: a school count and a farm count).
-- **Rhetorical question headline** (e.g. "What could you have by next year?") → Use a question only when the next element is the answer or an offer (quiz, demo, calculator). Otherwise state the answer as the head.
-- **'Questions, answered' comma headline** (e.g. "Questions, answered") → Use the plain noun the visitor scans for: 'FAQ', 'Questions', or a real question as the head ('Is my money safe?' is fine only if the section answers it with facts).
-- **Cute self-aware closer** (e.g. "Okay, that's enough scrolling.") → End with the actual offer and its terms ('Your first class is free. Book it for Monday 7am.').
-- **'Your X, your Y, or your Z' comic triad** (e.g. "Bring your laptop, your best friend, or your worst opinions.") → One joke per page, written as a single specific detail rather than the third beat of a list.
-- **Aphoristic 'future self' line** (e.g. "You won't miss it.") → Replace with the arithmetic: 'Rs 20 a day is Rs 7,300 by next December.'
+- **'For people who...' audience framing** ("People who finally kept going") · **Insider-phrase section heads** ("Before you order") · **Short fragment with full stop** ("Money that grows clean.") · **Mirrored pair / antithesis headline** ("Save the change. Keep the plan.") · **', not X' antithesis** · **Stacked fragment headline** ("Save the change. Keep the plan.") · **Rhetorical question headline** ("What could you have by next year?") · **'Questions, answered' comma headline** ("Questions, answered") · **Cute self-aware closer** ("Okay, that's enough scrolling.") · **'Your X, your Y, or your Z' comic triad** · **Aphoristic 'future self' line** ("You won't miss it.").
+- Each one's real example and fix: `get_copy_guide` with this brief's `product` and `vibe` (engine: `copy --product … --vibe …`).
 - Also keep out: buzzwords (unlock, elevate, seamless…), "Whether you're A or B", "Meet X", "Trusted by thousands", "From X to Y" taglines, exclamation marks in heads.
 - Beauty, skincare, fragrance, haircare clichés: Unverifiable clinical claims; 'Glow up' clichés; Emoji in product names
 
@@ -613,7 +590,7 @@ Direction notes on copy:
 - One primary accent colour used with restraint. Colours come ONLY from the tokens and the primary / secondary / neutral shades below.
 - Every animation must have a prefers-reduced-motion fallback. Never `transition: all`.
 - Real hierarchy: one dominant element per section. Big type contrast between headline and body.
-- Never style ONE word differently inside a headline sentence (an italic/serif word, a coloured word, a highlighted word). 0 of 30 professional templates do it; it is the #1 AI tell. Emphasis applies to a whole line set on its own line (a serif second line in italic), a whole clause, a brand or product name split into two tones, or an attached object (number, image, index).
+- Never style ONE word differently inside a headline sentence (italic, serif, colour, highlight): the #1 AI tell (0 of 30 professional templates). Use the Emphasis device above.
 - No 4–6 word slogan headlines on every section. Follow the Type system's headline-copy rule (a name/label, or a full sentence with a full stop).
 - Accessible: 4.5:1 text contrast, visible focus states, alt text, semantic HTML landmarks.
 
