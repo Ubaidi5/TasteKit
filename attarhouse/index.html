@@ -440,8 +440,9 @@ html.is-locked { overflow: hidden; }
 .her-copy p:first-of-type::first-letter { font: 400 3.4em/.8 var(--font-display); float: left; margin: 6px 10px 0 0; color: var(--primary-700); }
 .thumbs { display: grid; grid-template-columns: repeat(6, 160px); gap: 8px; margin-top: 24px; list-style: none; padding: 0; }
 .thumbs li { margin: 0; }
+.thumbs-note { margin: 16px 0 0; font-size: 13px; color: var(--muted); max-width: 62ch; }
 .thumbs .ph { width: 160px; height: 160px; border-radius: var(--radius-input); }
-.thumbs figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.3; }
+.thumbs .cap { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.3; }
 @media (max-width: 1180px) { .thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .thumbs .ph { width: 100%; height: auto; aspect-ratio: 1; } }
 @media (max-width: 800px) {
   .her .rise { grid-template-columns: 1fr; padding: 0 0 40px; gap: 48px; }
@@ -509,16 +510,14 @@ html.is-locked { overflow: hidden; }
 .rv-flag { display: inline-flex; gap: 8px; align-items: baseline; margin: 16px 0 24px; padding: 10px 14px; border-radius: var(--radius-input); background: var(--primary-100); color: var(--primary-900); font-size: 14px; line-height: 1.4; }
 .rv-flag b { font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; flex: none; }
 .rv-score { display: flex; align-items: baseline; gap: 6px; margin: 0; }
-.rv-score .n { font: 400 64px/1 var(--font-display); }
+.rv-score .n { font: 400 clamp(2.25rem, 3.4vw, 3rem)/1.05 var(--font-display); color: var(--muted); }
 .rv-score .of { font-size: 18px; color: var(--muted); }
 .stars { display: block; width: 104px; height: 18px; color: var(--primary-600); }
+.stars--empty { color: color-mix(in oklch, var(--text) 16%, transparent); margin-top: 12px; }
 .rv-src { margin: 10px 0 20px; font-size: 14px; color: var(--muted); }
 .rv-bars { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; }
 .rv-bars li { display: grid; grid-template-columns: 14px 1fr 40px; gap: 10px; align-items: center; font-size: 13.5px; }
 .rv-bars .tr { height: 8px; border-radius: var(--radius-pill); background: color-mix(in oklch, var(--text) 10%, transparent); overflow: hidden; }
-.rv-bars .fl { display: block; height: 100%; width: var(--w); background: var(--primary-600); border-radius: inherit; transform-origin: left; }
-.motion-ok .rv-bars .fl { transform: scaleX(0); transition: transform .9s cubic-bezier(.4,0,.2,1); transition-delay: calc(var(--i) * 60ms); }
-.motion-ok .rv-bars.is-in .fl { transform: none; }
 .rv-bars .pc { text-align: right; color: var(--muted); }
 .rv-chips { display: flex; flex-wrap: wrap; gap: 4px 8px; }
 .rv-chips button { min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; }
@@ -526,6 +525,7 @@ html.is-locked { overflow: hidden; }
 .rv-chips button[aria-pressed="true"] span { background: var(--text); color: var(--neutral-50); border-color: var(--text); }
 .rv { padding: 22px 0 14px; border-top: 1px solid color-mix(in oklch, var(--text) 14%, transparent); }
 .rv:last-of-type { border-bottom: 1px solid color-mix(in oklch, var(--text) 14%, transparent); }
+.rv-sample { display: inline-block; margin: 0 0 10px; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid color-mix(in oklch, var(--primary-700) 45%, transparent); background: none; color: var(--primary-900); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 .rv .stars { width: 84px; height: 15px; margin-bottom: 10px; }
 .rv h3 { font: 500 17px/1.35 var(--font-body); margin-bottom: 6px; }
 .rv-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
@@ -534,13 +534,11 @@ html.is-locked { overflow: hidden; }
 .rv-help { margin-top: 2px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
 .rv-help[aria-pressed="true"] { color: var(--secondary-700); }
 .rv[hidden] { display: none; }
-.rv-more { display: none; }
 @media (max-width: 1023px) and (min-width: 768px) { .rv-sum { grid-column: 1 / span 5; } .rv-list { grid-column: 6 / span 7; } }
 @media (max-width: 767px) {
   .rv-sum, .rv-list { grid-column: 1 / -1; position: static; }
   .rv-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding-inline: 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
   .rv-chips button { flex: none; scroll-snap-align: start; }
-  .rv-more { display: flex; width: 100%; margin-top: 20px; }
   .rv blockquote { font-size: 16px; }
 }
 
@@ -586,6 +584,7 @@ html.is-locked { overflow: hidden; }
 .qband .ph { position: absolute; inset: 0; z-index: -2; }
 .qband::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(17 9 4 / .6); }
 .qband blockquote { margin: 0; max-width: 34ch; padding: 0 20px; font: 400 24px/1.4 var(--font-display); }
+.qband-cap { position: absolute; right: 16px; bottom: 10px; margin: 0; font-size: 12px; color: rgb(255 255 255 / .82); }
 .qband cite { display: block; font: 300 15px/1.4 var(--font-body); font-style: normal; margin-top: 14px; opacity: .9; }
 .foot { background: var(--neutral-950); color: var(--neutral-200); padding: 64px 0 28px; }
 .foot a { color: var(--neutral-50); }
@@ -951,13 +950,14 @@ html.is-locked { overflow: hidden; }
       </div>
     </div>
     <ul class="thumbs" aria-label="The lanes around the shop">
-      <li><figure class="ph" data-replace="story thumb: archive photo 1"><img src="img/wazir-khan-courtyard.webp" alt="Tiled brick wall of the Wazir Khan Mosque courtyard" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>Wazir Khan Mosque, the courtyard wall</figcaption></li>
-      <li><figure class="ph" data-replace="story thumb: archive photo 2"><img src="img/wazir-khan-arch.webp" alt="Glazed tile work inside the arch of Wazir Khan Mosque" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>Tile work over the prayer hall</figcaption></li>
-      <li><figure class="ph" data-replace="story thumb: archive photo 3"><img src="img/wazir-khan-minarets.webp" alt="Two domed minaret tops of Wazir Khan Mosque against a clear sky" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>The minarets, ten minutes from the shop</figcaption></li>
-      <li><figure class="ph" data-replace="story thumb: archive photo 4"><img src="img/delhi-gate-shop.webp" alt="An old shopkeeper in white sitting among sacks at a shop near Delhi Gate, Lahore" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>A spice shop near Delhi Gate</figcaption></li>
-      <li><figure class="ph" data-replace="story thumb: archive photo 5"><img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=320&h=320&fit=crop&q=70&auto=format" alt="Small bowls of whole spices and resins laid out on a table" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>Whole spices, the kind Shamama needs</figcaption></li>
-      <li><figure class="ph" data-replace="story thumb: archive photo 6"><img src="img/decanter-sky.webp" alt="A hand holding up a cut-glass attar decanter against the sky" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>A cut-glass decanter held to the light</figcaption></li>
+      <li><figure class="ph" data-replace="story thumb: archive photo 1"><img src="img/wazir-khan-courtyard.webp" alt="Tiled brick wall of the Wazir Khan Mosque courtyard" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">Wazir Khan Mosque, the courtyard wall</p></li>
+      <li><figure class="ph" data-replace="story thumb: archive photo 2"><img src="img/wazir-khan-arch.webp" alt="Glazed tile work inside the arch of Wazir Khan Mosque" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">Tile work over the prayer hall</p></li>
+      <li><figure class="ph" data-replace="story thumb: archive photo 3"><img src="img/wazir-khan-minarets.webp" alt="Two domed minaret tops of Wazir Khan Mosque against a clear sky" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">The minarets, ten minutes from the shop</p></li>
+      <li><figure class="ph" data-replace="story thumb: archive photo 4"><img src="img/delhi-gate-shop.webp" alt="An old shopkeeper in white sitting among sacks at a tobacco shop at Delhi Gate, Lahore" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A tobacco seller at Delhi Gate</p></li>
+      <li><figure class="ph" data-replace="story thumb: archive photo 5"><img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=320&h=320&fit=crop&q=70&auto=format" alt="Small bowls of whole spices and resins laid out on a table" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">Whole spices, the kind Shamama needs</p></li>
+      <li><figure class="ph" data-replace="story thumb: archive photo 6"><img src="img/decanter-sky.webp" alt="A hand holding up a cut-glass attar decanter against the sky" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A cut-glass decanter held to the light</p></li>
     </ul>
+    <p class="thumbs-note">Stand-in photos, not of our counter or our family: the walled city around the shop, a spice table, and a decanter photographed at a stall in Chittagong. Our own archive photos replace them.</p>
   </div>
 </section>
 
@@ -1006,18 +1006,18 @@ html.is-locked { overflow: hidden; }
 <section class="section revs after-story" id="reviews" aria-labelledby="rev-title" data-bg="var(--neutral-100)">
   <div class="wrap grid">
     <div class="rv-sum">
-      <h2 id="rev-title">Reviews <span class="rv-c">(sample)</span></h2>
-      <!-- [REPLACE] every figure in this column is a sample until the shop's own Google rating and count are linked -->
-      <p class="rv-flag"><b>Sample</b><span>The score, count and bars here show the layout only. They switch to the shop's real Google rating and review count before launch.</span></p>
-      <p class="rv-score" aria-label="Sample score: 4.8 out of 5. Review count to come from the shop's Google listing."><span class="n tnum" aria-hidden="true">4.8</span><span class="of" aria-hidden="true">/5</span></p>
-      <svg class="stars" aria-hidden="true"><use href="#st5"/></svg>
-      <p class="rv-src">Google · <span class="tnum">000</span> reviews (placeholder)</p>
-      <ul class="rv-bars" aria-label="Sample share of reviews by stars">
-        <li><span>5</span><span class="tr"><span class="fl" style="--w:82%;--i:0"></span></span><span class="pc tnum">82%</span></li>
-        <li><span>4</span><span class="tr"><span class="fl" style="--w:12%;--i:1"></span></span><span class="pc tnum">12%</span></li>
-        <li><span>3</span><span class="tr"><span class="fl" style="--w:4%;--i:2"></span></span><span class="pc tnum">4%</span></li>
-        <li><span>2</span><span class="tr"><span class="fl" style="--w:1%;--i:3"></span></span><span class="pc tnum">1%</span></li>
-        <li><span>1</span><span class="tr"><span class="fl" style="--w:1%;--i:4"></span></span><span class="pc tnum">1%</span></li>
+      <h2 id="rev-title">Reviews <span class="rv-c">(samples)</span></h2>
+      <!-- [REPLACE] score, source and count stay a labelled placeholder until the shop's own Google rating is linked -->
+      <p class="rv-flag"><b>Sample</b><span>No rating yet. The score, the review count and the bars fill in from the shop's Google listing; the four reviews below are samples that show the layout.</span></p>
+      <p class="rv-score" data-replace="reviews: the shop's real rating out of 5"><span class="n">Rating to come</span></p>
+      <svg class="stars stars--empty" aria-hidden="true"><use href="#st5"/></svg>
+      <p class="rv-src" data-replace="reviews: rating source and review count">Google rating and review count to come</p>
+      <ul class="rv-bars" aria-label="Share of reviews by stars, to come">
+        <li><span>5</span><span class="tr"></span><span class="pc">–</span></li>
+        <li><span>4</span><span class="tr"></span><span class="pc">–</span></li>
+        <li><span>3</span><span class="tr"></span><span class="pc">–</span></li>
+        <li><span>2</span><span class="tr"></span><span class="pc">–</span></li>
+        <li><span>1</span><span class="tr"></span><span class="pc">–</span></li>
       </ul>
       <div class="rv-chips" role="group" aria-label="Show reviews about">
         <button type="button" aria-pressed="true" data-topic="all"><span>All</span></button>
@@ -1027,50 +1027,39 @@ html.is-locked { overflow: hidden; }
       </div>
     </div>
     <div class="rv-list" data-rv-list>
-      <!-- [REPLACE] sample reviews until real ones are collected -->
-      <article class="rv" data-topic="lasting">
+      <!-- [REPLACE] four sample reviews until real ones are collected -->
+      <article class="rv" data-replace="reviews: a real customer review (title, name, area, what they bought, month)" data-topic="lasting">
+        <p class="rv-sample">Sample review</p>
         <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
         <h3>Still on my dupatta after midnight</h3>
         <p class="rv-meta"><span>Hira B. · Model Town, Lahore</span><span class="vf">Ordered on WhatsApp</span><span>Gulab-e-Lahore, 6 ml</span><span>November 2026</span></p>
         <blockquote>I wore it to my sister's nikah at nine in the morning and my dupatta still smelled of it when we got home after midnight. My khala asked for the name before dessert.</blockquote>
         <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
       </article>
-      <article class="rv" data-topic="delivery">
+      <article class="rv" data-replace="reviews: a real customer review (title, name, area, what they bought, month)" data-topic="delivery">
+        <p class="rv-sample">Sample review</p>
         <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
         <h3>Gujranwala in two days, wrapped in cotton</h3>
         <p class="rv-meta"><span>Usman G. · Gujranwala</span><span class="vf">Ordered online</span><span>Shamama, 12 ml</span><span>October 2026</span></p>
         <blockquote>Ordered on a Monday, it reached on Wednesday inside a tin, the bottle wrapped in cotton. It is the smell of my grandfather's sherwani.</blockquote>
         <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
       </article>
-      <article class="rv" data-topic="lasting">
-        <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
-        <h3>3 ml has lasted since October</h3>
-        <p class="rv-meta"><span>Faraz A. · F-10, Islamabad</span><span class="vf">Ordered online</span><span>Oud Kashmiri, 3 ml</span><span>November 2026</span></p>
-        <blockquote>It is strong, one touch on each wrist is enough. I wear it to the office three days a week and the bottle is not half gone.</blockquote>
-        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
-      </article>
-      <article class="rv" data-topic="gifts">
+      <article class="rv" data-replace="reviews: a real customer review (title, name, area, what they bought, month)" data-topic="gifts">
+        <p class="rv-sample">Sample review</p>
         <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
         <h3>Three trays for the mehndi</h3>
         <p class="rv-meta"><span>Ayesha and Bilal · DHA Phase 5, Lahore</span><span class="vf">Ordered on WhatsApp</span><span>Wedding tray, Motia, 3 ml × 40</span><span>September 2026</span></p>
         <blockquote>Every guest took a bottle home, and two aunties have since ordered their own Motia. Sana packed the trays the night before and sent a photo to check.</blockquote>
         <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
       </article>
-      <article class="rv" data-topic="delivery">
+      <article class="rv" data-replace="reviews: a real customer review (title, name, area, what they bought, month)" data-topic="delivery">
+        <p class="rv-sample">Sample review</p>
         <svg class="stars" role="img" aria-label="4 out of 5" style="clip-path: inset(0 20% 0 0)"><use href="#st5"/></svg>
         <h3>Sample card first, then the full bottle</h3>
         <p class="rv-meta"><span>Mehreen Q. · Gulshan-e-Iqbal, Karachi</span><span class="vf">Ordered online</span><span>Sample card, then Mitti, 6 ml</span><span>August 2026</span></p>
         <blockquote>I could not choose, so I took the sample card and they took the Rs 900 off my Mitti bottle. Karachi delivery took four days, one more than they said.</blockquote>
         <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
       </article>
-      <article class="rv" data-topic="gifts">
-        <svg class="stars" role="img" aria-label="5 out of 5"><use href="#st5"/></svg>
-        <h3>Eid gift for my father, in Riyadh</h3>
-        <p class="rv-meta"><span>Saad M. · Riyadh</span><span class="vf">Ordered on WhatsApp</span><span>Sandal Mysore, 12 ml</span><span>June 2026</span></p>
-        <blockquote>Paid by card link, DHL took six days. My father says it is the closest thing to the sandal his own father wore in Lahore.</blockquote>
-        <button class="rv-help" type="button" aria-pressed="false">Helpful</button>
-      </article>
-      <button class="btn ghost rv-more" type="button" aria-expanded="false" data-rv-more>Show more reviews</button>
     </div>
   </div>
 </section>
@@ -1104,7 +1093,7 @@ html.is-locked { overflow: hidden; }
     <p class="big" id="so-title">Your first order comes with three sample vials, free.</p>
     <div class="signoff-row">
       <a class="btn" href="#shop">Choose your first attar</a>
-      <a class="tlink" href="mailto:hello@attarhouse.pk">hello@attarhouse.pk</a>
+      <!-- [REPLACE] placeholder email --><a class="tlink" href="mailto:hello@attarhouse.pk">hello@attarhouse.pk</a>
     </div>
     <form class="signup" style="margin-top:40px" data-signup novalidate>
       <label for="em">Get the Eid and wedding-season batch list, twice a year</label>
@@ -1124,6 +1113,7 @@ html.is-locked { overflow: hidden; }
       <img src="img/wazir-khan-front.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 40%">
     </figure>
     <blockquote><!-- [REPLACE] -->An attar should sit close to the skin, so only the person you greet can tell you are wearing it.<cite>Haji Abdul Rauf, who opened the counter in 1974</cite></blockquote>
+    <p class="qband-cap">Wazir Khan Mosque, a stand-in photo</p>
   </div>
   <div class="foot">
     <div class="wrap">
@@ -1134,6 +1124,7 @@ html.is-locked { overflow: hidden; }
         </div>
         <div class="foot-big">
           <a href="tel:+924200000000">042 0000 0000</a>
+          <!-- [REPLACE] the brief gives no email: this address is a placeholder -->
           <a href="mailto:hello@attarhouse.pk">hello@attarhouse.pk</a>
         </div>
       </div>
@@ -1144,7 +1135,7 @@ html.is-locked { overflow: hidden; }
         <div><h3>Order</h3><ul><li><a href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar" rel="noopener">Order on WhatsApp</a></li><li><a href="#shop">Shop online</a></li><li><a href="#faq">Delivery and returns</a></li></ul></div>
       </div>
       <div class="foot-bot">
-        <span>© 2026 Attar House. Phone, WhatsApp and address are placeholders.</span>
+        <span>© 2026 Attar House. Phone, WhatsApp, email and address are placeholders.</span>
         <nav aria-label="Legal"><a href="#visit">Privacy</a><a href="#visit">Terms</a></nav>
       </div>
       <p class="credits">Made with TasteKit · <a href="../playground/index.html?q=Attar%20House%2C%20hand-blended%20attar%20and%20perfume%20oils%20from%20Lahore's%20old%20city%2C%20order%20online%20and%20on%20WhatsApp%2C%20scroll%20animation">try this brief in the playground</a> · <a href="tastekit-spec.md">read the spec it was built from</a><br>
@@ -1360,24 +1351,15 @@ document.querySelectorAll('.qa-item h3 button').forEach((b) => b.addEventListene
   const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); document.getElementById(b.getAttribute('aria-controls')).hidden = !o;
 }));
 
-/* ---------- Reviews: topic chips, Show more on phones, bars grow once ---------- */
+/* ---------- Reviews: topic chips filter the four samples ---------- */
 (() => {
   const list = document.querySelector('[data-rv-list]'); if (!list) return;
-  const rows = [...list.querySelectorAll('.rv')], more = list.querySelector('[data-rv-more]');
-  const chips = [...document.querySelectorAll('.rv-chips button')], phone = matchMedia('(max-width: 767px)');
-  let topic = 'all', open = false;
-  const apply = () => {
-    const hits = rows.filter((r) => topic === 'all' || r.dataset.topic === topic);
-    const cut = phone.matches && !open ? 4 : Infinity;
-    rows.forEach((r) => { r.hidden = !hits.includes(r) || hits.indexOf(r) >= cut; });
-    more.hidden = !phone.matches || hits.length <= 4 || open;
-  };
-  chips.forEach((c) => c.addEventListener('click', () => { topic = c.dataset.topic; chips.forEach((x) => x.setAttribute('aria-pressed', x === c)); apply(); }));
-  more.addEventListener('click', () => { open = true; more.setAttribute('aria-expanded', 'true'); apply(); const h = rows.filter((r) => !r.hidden)[4]?.querySelector('h3'); if (h) { h.tabIndex = -1; h.focus(); } });
+  const rows = [...list.querySelectorAll('.rv')], chips = [...document.querySelectorAll('.rv-chips button')];
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const topic = c.dataset.topic; chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
+    rows.forEach((r) => { r.hidden = topic !== 'all' && r.dataset.topic !== topic; });
+  }));
   list.addEventListener('click', (e) => { const h = e.target.closest('.rv-help'); if (h) { const on = h.getAttribute('aria-pressed') !== 'true'; h.setAttribute('aria-pressed', on); h.textContent = on ? 'Marked helpful' : 'Helpful'; } });
-  phone.addEventListener('change', apply); apply();
-  const bars = document.querySelector('.rv-bars');
-  if (bars) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { bars.classList.add('is-in'); o.disconnect(); } }, { threshold: .5 }).observe(bars);
 })();
 
 /* ---------- Email capture ---------- */

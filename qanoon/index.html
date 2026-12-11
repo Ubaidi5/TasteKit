@@ -456,6 +456,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
 .letter blockquote { margin: 0; font-size: 16px; line-height: 1.6; text-align: justify; hyphens: auto; }
 .letter blockquote p:first-child::first-letter { float: left; font-family: var(--font-display); font-size: 3.4em; line-height: .82; padding: 6px 8px 0 0; }
 .letter .by { font-style: italic; font-size: 15px; margin-top: 12px; color: var(--neutral-700); }
+.sample-tag { display: inline-block; margin: 0 0 12px; padding: 3px 8px; border: 1px solid currentColor; font-family: var(--font-accent); font-size: 11px; line-height: 1.3; text-transform: uppercase; letter-spacing: .08em; color: var(--neutral-700); }
 .letters-note { margin-top: 36px; font-size: 13px; color: var(--muted); text-align: center; }
 @media (max-width: 1023px) and (min-width: 768px) { .letters { grid-template-columns: 1fr 1fr; } .letter:nth-child(3) { grid-column: 1 / -1; } .letter:nth-child(3)::before { display: none; } }
 @media (max-width: 767px) { .letters { grid-template-columns: 1fr; gap: 0; } .letter { padding: 28px 0; } .letter + .letter { border-top: 3px double var(--text); } .letter + .letter::before { display: none; } .letter blockquote { text-align: left; hyphens: manual; } }
@@ -477,6 +478,8 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
 .notes-grid .ph img { width: 100%; height: 100%; object-fit: cover; }
 .notes-grid li:nth-child(1) { grid-column: span 2; grid-row: span 2; }
 .notes-grid li:nth-child(4) { grid-column: span 2; }
+.notes-cap { font-family: var(--font-accent); font-size: 12px; line-height: 1.5; color: var(--muted); margin: 12px 0 0; max-width: 72em; }
+.notes-cap a { color: var(--text); }
 .notes-foot { font-size: 15px; color: var(--muted); margin: 16px 0 0; max-width: 40em; }
 @media (max-width: 1023px) { .findings { grid-template-columns: 1fr; gap: 28px; } }
 @media (max-width: 767px) {
@@ -620,7 +623,7 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
 
 /* ---------- Footer: quiet-email-headline ---------- */
 /* One quiet line: the email is the headline, in the display face at the largest size on the page.
-   The brief gives no email, so the address is a reserved .example placeholder, labelled as one on the page. */
+   The brief gives no email, so the headline is the engine's [REPLACE] placeholder at the same size, not a link. */
 .site-footer { padding-block: clamp(72px, 10vw, 144px) max(28px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: color-mix(in oklch, var(--neutral-100) 55%, var(--bg)); }
 .qf-head { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
 .qf-label { grid-column: 1 / span 3; margin: 0; font-family: var(--font-accent); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -634,8 +637,11 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
 .qf-mail:hover::after, .qf-mail:focus-visible::after { transform: scaleX(1); }
 .qf-mail:focus-visible { outline-offset: 8px; }
 @media (prefers-reduced-motion: reduce) { .qf-mail::after { transition: none; } }
+.qf-mail.is-ph { padding-bottom: 0; margin-bottom: 0; }
+.qf-mail.is-ph::after { display: none; }
+.qf-mail .qf-tag { display: block; color: var(--muted); }
+.qf-book { display: none; }
 .qf-ph { grid-column: 1 / -1; margin: 20px 0 0; font-family: var(--font-accent); font-size: 13px; color: var(--muted); }
-.qf-ph mark { background: var(--primary-100); color: var(--primary-900); padding: 2px 6px; }
 .disclaimer { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); margin: clamp(48px, 6vw, 88px) 0 0; padding-top: 20px; border-top: 1px solid var(--border); max-width: none; }
 .disclaimer span { display: block; max-width: 72em; }
 .qf-row { grid-column: 1 / -1; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 0 28px; align-items: center; font-family: var(--font-accent); font-size: 13px; color: var(--muted); }
@@ -649,7 +655,8 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
   .site-footer { padding-top: 64px; }
   .site-footer > .grid { display: flex; flex-direction: column; }
   .qf-head { display: contents; }
-  .qf-label { order: 1; } .qf-mail { order: 2; } .qf-ph { order: 3; } .qf-avail { order: 4; } .disclaimer { order: 5; } .qf-row { order: 6; }
+  .qf-label { order: 1; } .qf-mail { order: 2; } .qf-ph { order: 3; } .qf-avail { order: 4; } .qf-book { order: 5; } .disclaimer { order: 6; } .qf-row { order: 7; }
+  .qf-book { display: flex; width: 100%; min-height: 48px; margin-top: 24px; }
   /* phones: the address breaks after the @ so each half fills the width */
   .qf-mail { font-size: clamp(2.4rem, 12.6vw, 4rem); line-height: 1.02; letter-spacing: -0.04em; margin-top: 12px; }
   .qf-mail span { display: block; }
@@ -894,23 +901,26 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
   <div class="body">
     <div class="masthead">
       <h2 class="big" id="letters-h">Letters from clients</h2>
-      <p class="issue">Islamabad · written to the firm, 2024 to 2026 · printed with permission</p>
+      <p class="issue">Islamabad · three sample letters, 2025 to 2026 · real ones printed only with permission</p>
     </div>
     <!-- [REPLACE] sample letters: real client words only, with written permission, and only if the Bar Council's rules on publicity allow it -->
     <div class="letters">
-      <article class="letter">
+      <article class="letter" data-replace="letters: a real client letter, with written permission (family matter)">
+        <p class="sample-tag">Sample</p>
         <h3>Told me the truth on the first call</h3>
         <p class="dateline">Islamabad, March 2025</p>
         <blockquote><p>I came expecting to be told I had a strong case and to pay a large fee. Ms Siddiqui told me in thirty minutes that mediation would get my children's custody settled faster than the court, explained what the judge would ask, and sent the letter she promised the next morning. It took four months. My cousin's case took two years.</p></blockquote>
         <p class="by">Saima K., G-11, a mother of two</p>
       </article>
-      <article class="letter">
+      <article class="letter" data-replace="letters: a real client letter, with written permission (property, client abroad)">
+        <p class="sample-tag">Sample</p>
         <h3>Every page photographed before it was filed</h3>
         <p class="dateline">London and Islamabad, August 2025</p>
         <blockquote><p>My sister and I could not fly back. Mr Abbasi arranged the powers of attorney through the consulate, sent photos of every document before it was filed, and called us every Friday at a time that suited London. We signed nothing we had not read in full, and the transfer was registered without either of us taking leave.</p></blockquote>
         <p class="by">Imran and Nadia R., London</p>
       </article>
-      <article class="letter">
+      <article class="letter" data-replace="letters: a real client letter, with written permission (corporate)">
+        <p class="sample-tag">Sample</p>
         <h3>A fixed fee that stayed fixed</h3>
         <p class="dateline">Islamabad, January 2026</p>
         <blockquote><p>We were quoted a fee for incorporation and the shareholder agreement, stage by stage, before we signed anything. The invoices matched the quote exactly, including the SECP fees they listed separately. For a company of three people counting every rupee, that mattered as much as the advice.</p></blockquote>
@@ -932,12 +942,13 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
       <article class="finding"><p class="mono">Property · 5 min read</p><h3>Buying in a CDA sector: five papers to see before the token</h3><p>The allotment letter, the transfer history, a CDA dues certificate, the approved building plan and a NOC if the plot is mortgaged. Any one missing is a reason to wait.</p></article>
       <article class="finding"><p class="mono">Corporate · 6 min read</p><h3>Registering a private limited company with SECP</h3><p>Name reservation, the memorandum and articles, director consents and the NTN, all online. It takes a few days; the shareholder agreement is the part people skip and regret.</p></article>
     </div>
-    <ul class="notes-grid" aria-label="Photos from the firm's desk">
-      <li><figure class="ph t-mono f-hard" data-replace="notes: a partner's desk with the file open"><img src="https://images.unsplash.com/photo-1423592707957-3b212afa6733?w=1100&h=1100&q=65&auto=format&fit=crop" width="1100" height="1100" loading="lazy" alt="Bound books stacked on a desk beside an open notebook and a fountain pen"></figure></li>
-      <li><figure class="ph t-mono f-hard" data-replace="notes: papers sorted for a filing"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&h=467&q=65&auto=format&fit=crop" width="700" height="467" loading="lazy" alt="Hands sorting printed forms on a desk, with a phone calculator and a pen"></figure></li>
-      <li><figure class="ph t-mono f-hard" data-replace="notes: the firm's law reports shelf"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700&h=467&q=65&auto=format&fit=crop" width="700" height="467" loading="lazy" alt="Floor-to-ceiling shelves of old bound volumes"></figure></li>
-      <li><figure class="ph t-mono f-hard" data-replace="notes: the firm's meeting room in F-7"><img src="https://images.unsplash.com/photo-1462826303086-329426d1aef5?w=1400&h=560&q=65&auto=format&fit=crop" width="1400" height="560" loading="lazy" alt="An empty meeting room with a long table, rows of chairs and a wall of windows"></figure></li>
+    <ul class="notes-grid" aria-label="Stand-in photos: law books, papers and Islamabad">
+      <li><figure class="ph t-mono f-hard" data-replace="notes: the firm's own photo of a partner's desk with a file open"><img src="https://images.unsplash.com/photo-1423592707957-3b212afa6733?w=1100&h=1100&q=65&auto=format&fit=crop" width="1100" height="1100" loading="lazy" alt="Bound books stacked on a desk beside an open notebook and a fountain pen"></figure></li>
+      <li><figure class="ph t-mono f-hard" data-replace="notes: the firm's own photo of papers sorted for a filing"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&h=467&q=65&auto=format&fit=crop" width="700" height="467" loading="lazy" alt="Hands sorting printed forms on a desk, with a phone calculator and a pen"></figure></li>
+      <li><figure class="ph t-mono f-hard" data-replace="notes: the firm's own photo of its law reports shelf"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700&h=467&q=65&auto=format&fit=crop" width="700" height="467" loading="lazy" alt="Floor-to-ceiling shelves of old bound volumes"></figure></li>
+      <li><figure class="ph t-mono f-hard" data-replace="notes: the firm's own photo of its F-7 office or the street outside"><img src="islamabad-from-margalla-hills.jpg" width="1280" height="435" loading="lazy" alt="Islamabad seen at sunrise from the Margalla Hills: wooded slopes in front, the city spread flat to the horizon under low cloud"></figure></li>
     </ul>
+    <p class="notes-cap">Stand-in photos until the firm sends its own: books and papers from Unsplash; Islamabad from the Margalla Hills by <a class="lud" href="https://commons.wikimedia.org/wiki/File:Islamabad_Pano_Margalla_Hills.jpg" target="_blank" rel="noopener">Affan Ashraf Ali, CC BY-SA 4.0</a>, via Wikimedia Commons.</p>
     <p class="notes-foot">General information, not legal advice for your situation. Every note is written by one of the four partners and dated; the law changes, so ask us before you rely on one.</p>
   </div>
 </section>
@@ -1069,9 +1080,10 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--neutral-950) 45%,
       <h2 class="qf-label" id="foot-h"><b>10</b>Write to a partner</h2>
       <p class="qf-avail">Prefer to talk first? The first 30-minute call is free: <a class="lud" href="#book">book a time with a partner</a>.</p>
     </div>
-    <!-- [REPLACE] the firm's real email. The brief gives none, so this is a reserved .example address that cannot receive mail. -->
-    <a class="qf-mail" href="mailto:hello@qanoon.example" aria-describedby="qf-ph"><span>hello@<wbr></span><span>qanoon.example</span></a>
-    <p class="qf-ph" id="qf-ph"><mark>Placeholder address</mark> the firm's real email goes here before launch.</p>
+    <!-- [REPLACE] the firm's real email, as one mailto: link (restore the underline-draw on it). The brief gives none, so this is a placeholder, not a link. -->
+    <p class="qf-mail is-ph" data-replace="footer: the firm's real email, as one mailto: link"><span class="qf-tag">[REPLACE]</span> <span>hello@<wbr></span><span>your-domain</span></p>
+    <p class="qf-ph">The brief gives no email yet. Until the firm adds its own, the free call is the way in.</p>
+    <a class="btn btn-primary qf-book" href="#book">Book a call</a>
     <p class="disclaimer"><span>General information, not legal advice. Past results do not guarantee future outcomes. Advocates' advertising in Pakistan is governed by the Bar Councils' canons of professional conduct: the cases and client letters on this page are samples for the firm to clear before publishing.</span></p>
     <div class="qf-row">
       <a class="lud" href="https://maps.google.com/?q=F-7+Markaz+Islamabad" target="_blank" rel="noopener">F-7 Markaz, Islamabad</a>

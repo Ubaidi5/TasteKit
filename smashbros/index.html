@@ -149,11 +149,11 @@ button, input, select { font: inherit; color: inherit; }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sub { font-size: 18px; max-width: 52ch; }
 
-/* background: paper grain (whole page; sits over the colour blocks so every chapter keeps its tooth) */
+/* background: paper grain. Every section is its own opaque colour, so a fixed page layer would never show:
+   the grain is painted as a first-child layer on each LIGHT section (hero, menu) over its own colour,
+   never on the ink/red bands, cards or photos (spec: "Opaque sections") */
 .bg { position: relative; isolation: isolate; }
-.bg > .bg-art { position: absolute; inset: 0; pointer-events: none; }
-.bg--page > .bg-art { position: fixed; z-index: 90; }
-.bg-paper-grain { background: var(--bg); }
+.bg > .bg-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .bg-paper-grain > .bg-art { background: var(--text); opacity: .08;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 180px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 180px; }
 @media (max-width: 600px) { .bg-paper-grain > .bg-art { opacity: .07; } }
@@ -410,16 +410,18 @@ html.is-locked { overflow: hidden; }
   transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist)), 0); clip-path: inset(calc((1 - var(--p)) * 35%) 0 0 0 round var(--radius-image, 0)); }
 .rise-media img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(calc(1.25 - .25 * var(--p))); }
 .rise-copy h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); margin-bottom: 18px; color: var(--neutral-50); }
-.thumbs { list-style: none; margin: 0 auto; padding: 0 6vw clamp(56px, 8vh, 96px); display: grid; grid-template-columns: repeat(6, 160px); gap: 8px; justify-content: start; }
+.thumbs-note { margin: 0; padding: 0 6vw clamp(56px, 8vh, 96px); font-size: 13px; color: var(--neutral-100); max-width: calc(62ch + 12vw); }
+.thumbs { list-style: none; margin: 0 auto; padding: 0 6vw 16px; display: grid; grid-template-columns: repeat(5, 160px); gap: 8px; justify-content: start; }
 .thumbs .ph { width: 160px; height: 160px; border-radius: var(--radius-image); border: 2px solid var(--ink); }
-.thumbs figcaption { font-size: 13px; margin-top: 6px; line-height: 1.3; color: var(--neutral-100); }
-@media (max-width: 1180px) { .thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .thumbs .ph { width: 100%; height: auto; aspect-ratio: 1; } }
+.thumbs .cap { font-size: 13px; margin-top: 6px; line-height: 1.3; color: var(--neutral-100); }
+@media (max-width: 1180px) { .thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); } .thumbs .ph { width: 100%; height: auto; aspect-ratio: 1; } }
 @media (max-width: 800px) {
   .rise { grid-template-columns: 1fr; --rise-dist: 22vh; padding: 48px 20px 28px; }
   .rise--flip .rise-copy { order: 0; }
   .rise-stage { width: 82%; }
-  .thumbs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 40px; overscroll-behavior-x: contain; }
+  .thumbs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 12px; overscroll-behavior-x: contain; }
   .thumbs li { flex: 0 0 136px; scroll-snap-align: start; }
+  .thumbs-note { padding: 0 20px 40px; }
 }
 
 /* ---------- Menu: round-thumbnail rows + hover-follow ---------- */
@@ -427,7 +429,7 @@ html.is-locked { overflow: hidden; }
 .menu-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
 .menu-head h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); color: var(--primary-800); }
 .menu-head .sub { margin: 10px 0 0; }
-.tabs { position: sticky; top: var(--bar-h); z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; margin-bottom: 8px; background: var(--primary-200); scrollbar-width: none; overscroll-behavior-x: contain; }
+.tabs { isolation: isolate; position: sticky; top: var(--bar-h); z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; margin-bottom: 8px; background: var(--primary-200); scrollbar-width: none; overscroll-behavior-x: contain; }
 .tabs a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: var(--line); border-radius: var(--radius-pill); background: var(--neutral-50); font-weight: 700; text-decoration: none; }
 .tabs a:hover { background: var(--primary-100); }
 .menu-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 64px; }
@@ -467,6 +469,7 @@ html.is-locked { overflow: hidden; }
 .proof .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
 .score { font: 400 clamp(5rem, 8vw, 7.5rem)/.9 var(--font-display); letter-spacing: -.04em; color: var(--primary-300); }
 .verdict { font: 700 22px/1.2 var(--font-body); margin: 10px 0 4px; }
+.sample-tag { display: inline-block; margin: 14px 0 10px; padding: 3px 10px; border: 2px solid var(--neutral-100); border-radius: var(--radius-pill); font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 .proof .count { color: var(--neutral-300); font-size: 14px; }
 .sources { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font: 500 14px var(--font-mono); }
 .sources span { border: 2px solid var(--neutral-600); border-radius: var(--radius-pill); padding: 6px 12px; }
@@ -586,8 +589,7 @@ html.is-locked { overflow: hidden; }
 }
 </style>
 </head>
-<body class="bg bg--page bg-paper-grain">
-<div class="bg-art" aria-hidden="true"></div>
+<body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
@@ -635,7 +637,8 @@ html.is-locked { overflow: hidden; }
 
 <main id="main">
 <!-- ===== Hero: peek over the band ===== -->
-<section class="hero" id="top" aria-labelledby="hero-title" data-bar="var(--primary-100)" data-barfg="var(--neutral-900)">
+<section class="hero bg bg-paper-grain" id="top" aria-labelledby="hero-title" data-bar="var(--primary-100)" data-barfg="var(--neutral-900)">
+  <div class="bg-art" aria-hidden="true"></div>
   <div class="hero-top">
     <span class="plabel">(Double smash burgers, Boat Basin, Karachi)</span>
     <h1 id="hero-title" class="cc" data-char-cascade><span class="ln">Smash</span> <span class="ln">Bros</span></h1>
@@ -655,8 +658,8 @@ html.is-locked { overflow: hidden; }
     <div class="left">
       <div class="avatars" aria-hidden="true"><span>SA</span><span>MK</span><span>ZR</span></div>
       <!-- [REPLACE] rating and review count -->
-      <span class="num tnum">4.7<small>/ 5</small></span>
-      <p>Sample rating · real reviews go here</p>
+      <span class="num tnum" data-replace="hero band: the real Google rating">4.7<small>/ 5</small></span>
+      <p data-replace="hero band: rating source and review count">Sample rating · real reviews go here</p>
     </div>
     <div class="dark">
       <p>Two 90 g halal beef patties, smashed for 40 seconds, cheddar, pickles, Bros sauce.</p>
@@ -664,7 +667,8 @@ html.is-locked { overflow: hidden; }
       <svg class="arrow-mark" viewBox="0 0 70 50" aria-hidden="true"><path pathLength="1" d="M66 6C50 2 30 6 20 22c-4 7-6 14-6 22M14 44l-8-10M14 44l10-7"/></svg></span>
     </div>
     <div class="right">
-      <span class="num tnum">38,412</span>
+      <!-- [REPLACE] the year's real count of doubles -->
+      <span class="num tnum" data-replace="hero band: the real number of doubles sold last year">38,412</span>
       <p>doubles smashed in 2025</p>
     </div>
   </div>
@@ -726,21 +730,22 @@ html.is-locked { overflow: hidden; }
     <div class="rise-stage">
       <span class="rise-block rise-block--a" aria-hidden="true"></span>
       <span class="rise-block rise-block--b" aria-hidden="true"></span>
-      <figure class="rise-media ph" data-replace="story: our dining room at Boat Basin, 4:3"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&h=1050&fit=crop&crop=entropy&q=70&auto=format" alt="A dining room with wooden tables, hanging lamps and a staircase to an upper floor" width="1400" height="1050" loading="lazy" decoding="async"></figure>
+      <figure class="rise-media ph" data-replace="story: the first table at Boat Basin, or the shop's flat-top, 4:3"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=1400&h=1050&fit=crop&crop=entropy&q=70&auto=format" alt="A smash burger with melted cheese next to a pile of fries on a wooden board (stand-in photo)" width="1400" height="1050" loading="lazy" decoding="async"></figure>
     </div>
   </div>
-  <ul class="thumbs" aria-label="From the first six years">
-    <li><figure class="ph" data-replace="story thumb 1"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=320&h=320&fit=crop&q=70&auto=format" alt="A smash burger with melted cheese next to a pile of fries on a board" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>2019: the first Double, on a board</figcaption></li>
-    <li><figure class="ph" data-replace="story thumb 2"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=320&h=320&fit=crop&q=70&auto=format" alt="Fries in a wire basket on a wooden table" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>Fries in a wire basket since day one</figcaption></li>
-    <li><figure class="ph" data-replace="story thumb 3"><img src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=320&h=320&fit=crop&q=70&auto=format" alt="A cheeseburger with lettuce and tomato on a dark background" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>2020: lettuce and tomato, briefly</figcaption></li>
-    <li><figure class="ph" data-replace="story thumb 4"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=320&h=320&fit=crop&q=70&auto=format" alt="A triple-patty cheeseburger stacked high" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>2022: the Triple joins the menu</figcaption></li>
-    <li><figure class="ph" data-replace="story thumb 5"><img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=320&h=320&fit=crop&q=70&auto=format" alt="A burger beside a steel cone of fries" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>The steel fry cone, 2023</figcaption></li>
-    <li><figure class="ph" data-replace="story thumb 6"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=320&h=320&fit=crop&q=70&auto=format" alt="A burger and fries on a wooden board, lit against black" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>The 1am combo, still Rs 1,850</figcaption></li>
+  <ul class="thumbs" aria-label="Stand-in photos of burgers and fries">
+    <li><figure class="ph" data-replace="story thumb 1: the first table at Boat Basin, 2019"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=320&h=320&fit=crop&q=70&auto=format" alt="Fries in a wire basket on a wooden table" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">Fries in a wire basket</p></li>
+    <li><figure class="ph" data-replace="story thumb 2: the first shop, 2021"><img src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=320&h=320&fit=crop&q=70&auto=format" alt="A cheeseburger with lettuce and tomato on a dark background" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A cheeseburger with lettuce and tomato</p></li>
+    <li><figure class="ph" data-replace="story thumb 3: the Triple's first night, 2022"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=320&h=320&fit=crop&q=70&auto=format" alt="A triple-patty cheeseburger stacked high" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A triple stack</p></li>
+    <li><figure class="ph" data-replace="story thumb 4: the steel fry cone, 2023"><img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=320&h=320&fit=crop&q=70&auto=format" alt="A burger beside a steel cone of fries" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A burger and a fry cone</p></li>
+    <li><figure class="ph" data-replace="story thumb 5: the 1am queue"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=320&h=320&fit=crop&q=70&auto=format" alt="A burger and fries on a wooden board, lit against black" width="320" height="320" loading="lazy" decoding="async"></figure><p class="cap">A late-night combo</p></li>
   </ul>
+  <p class="thumbs-note">Stand-in photos of burgers and fries, not our kitchen or our food. Our own photos from Boat Basin replace them.</p>
 </section>
 
 <!-- ===== Menu ===== -->
-<section class="menu section after-story" id="menu" aria-labelledby="menu-title" data-bar="var(--primary-200)" data-barfg="var(--neutral-900)">
+<section class="menu section after-story bg bg-paper-grain" id="menu" aria-labelledby="menu-title" data-bar="var(--primary-200)" data-barfg="var(--neutral-900)">
+  <div class="bg-art" aria-hidden="true"></div>
   <div class="wrap">
     <div class="menu-head">
       <div>
@@ -750,7 +755,7 @@ html.is-locked { overflow: hidden; }
       </div>
       <a class="btn" href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20I%27d%20like%20to%20order%3A%20">Order on WhatsApp</a>
     </div>
-    <nav class="tabs" aria-label="Menu sections">
+    <nav class="tabs bg bg-paper-grain" aria-label="Menu sections"><div class="bg-art" aria-hidden="true"></div>
       <a href="#m-smash">Smashes</a><a href="#m-sides">Sides</a><a href="#m-drinks">Shakes and drinks</a>
     </nav>
     <div class="menu-cols">
@@ -800,20 +805,21 @@ html.is-locked { overflow: hidden; }
     <div>
       <span class="plabel">(Reviews · sample)</span>
       <h2 id="proof-title" class="vh">Reviews</h2>
-      <p class="score tnum">4.7</p>
+      <p class="sample-tag">Sample</p>
+      <p class="score tnum" data-replace="reviews: the real overall score">4.7</p>
       <p class="verdict">Sample figures, shown for layout</p>
-      <p class="count">Every number in this section is a placeholder until Smash Bros connects its real Google and Foodpanda reviews.</p>
-      <div class="sources"><span>Google 4.7</span><span>Foodpanda 4.8</span><span>Tripadvisor 4.5</span></div>
+      <p class="count" data-replace="reviews: the real review count and where it comes from">No reviews connected yet. Every number in this section is a sample until Smash Bros links its real Google and Foodpanda reviews.</p>
+      <div class="sources" data-replace="reviews: each source with its real score"><span>Google · sample</span><span>Foodpanda · sample</span><span>Tripadvisor · sample</span></div>
     </div>
     <div>
-      <ul class="bars">
+      <ul class="bars" data-replace="reviews: real category scores" aria-label="Sample scores by category">
         <li><span class="lbl">Taste</span><span class="rule"><i style="--v:98%"></i></span><span class="val">4.9</span></li>
         <li><span class="lbl">Vibe</span><span class="rule"><i style="--v:94%"></i></span><span class="val">4.7</span></li>
         <li><span class="lbl">Service</span><span class="rule"><i style="--v:92%"></i></span><span class="val">4.6</span></li>
         <li><span class="lbl">Value</span><span class="rule"><i style="--v:90%"></i></span><span class="val">4.5</span></li>
         <li><span class="lbl">Speed</span><span class="rule"><i style="--v:86%"></i></span><span class="val">4.3</span></li>
       </ul>
-      <blockquote class="latest">“Crispy lace edges, soft potato bun, and they were still smashing at 1:30 on a Sunday. The Spicy Karachi made my eyes water in the best way.”<footer>Ayesha R., Google review, 2 weeks ago</footer></blockquote>
+      <blockquote class="latest" data-replace="reviews: one real recent review, with name, source and date">“Crispy lace edges, soft potato bun, and they were still smashing at 1:30 on a Sunday. The Spicy Karachi made my eyes water in the best way.”<footer>Sample quote · a real recent review goes here</footer></blockquote>
     </div>
   </div>
 </section>

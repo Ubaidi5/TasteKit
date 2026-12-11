@@ -2,7 +2,7 @@
 
 **Brief:** "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"` (variant 0, engine round two, main ceaa9d2)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"` (variant 0, engine rounds three and four, main 8c18af3)
 
 Engine answer, verbatim:
 
@@ -75,12 +75,7 @@ A rounded image/video chip at cap height placed between words or before the firs
 The ONLY emphasis device in section headlines (the hero follows its recipe, always line-level). Never italicise, recolour or swap the font of a single word inside a sentence.
 
 Optional extra signature (once at most): **Stacked condensed caps**.
-Typography rules:
-- Never ship a page whose ONLY families are from the overused list. At least the display face must have overuse 'low' (or 'medium' with a configured variable axis).
-- Use at most 2 families plus 1 optional mono/label accent. A single superfamily (e.g. IBM Plex, Red Hat, Mona/Hubot, Bespoke, EB Garamond) counts as one.
-- Contrast must be on at least two axes between display and body: classification (serif vs sans), width (condensed/extended vs normal), weight (≥300 units apart) or case. Two similar geometric sans faces together is a failure.
-- Display sizes use fluid clamp() and come from the spec's Type system (measured from real templates): either one giant moment (12–18vw wordmark) with modest headings everywhere else, or a strict small modular scale. Never every heading at big-slogan size.
-- Tracking scales inversely with size: body 0; 32–64px −0.01 to −0.02em; 64px+ −0.02 to −0.04em (grotesks), −0.01em max for high-contrast serifs (hairlines crowd).
+Typography rules: this pairing and the Type system already follow them (overused faces, family count, contrast axes, clamp sizes, tracking). Swapping fonts? `get_typography` with this brief's `product`, `vibe` and `directionId: "neo-brutalist"` lists them (engine: `typography --product … --vibe … --direction neo-brutalist`).
 - Direction's type attitude (applied to THESE fonts): Headlines in the display font 800 at the largest optical size, tracking -0.03em.
 
 If the user dislikes the fonts, offer these alternatives: Besley + Albert Sans · League Gothic + Karla (or call get_design_spec with a new `variant`).
@@ -306,7 +301,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Cut-out on a soft blob** (
 1. **nav — Open-now status and a Reserve button (The facts in the bar)** (`reserve-header`)
    Built from the **Nav** block (above the hero).
 2. **hero — Faces over the proof band (Peek over the band)** (`peek-over-stat-band`)
-   Centred headline; three cut-out subjects (biggest in the middle) lean over the top of a three-panel colour band whose panels carry two proof numbers and the main button. Full recipe in the **Hero** block below.
+   Full recipe in the **Hero** block below.
 3. **motion-story — Layers that build it (Put it together)** (`layer-stack`)
    Built from the **Motion story** block below.
 4. **story — Heritage block with thumbnail row** (`story-heritage-block-thumb-row`)
@@ -324,6 +319,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Cut-out on a soft blob** (
    ```
 6. **proof — Aggregate rating with category breakdown** (`proof-guest-rating-breakdown`)
    Two columns (5/7). Left: score at 72-96px display weight, a one-word verdict at 18px, review count and verification note at 14px, and a row of source scores (Tripadvisor, Google, Booking-style) as small text pairs. Right: four to six category rows, each a label, a 4px-high rule filled to the score, and the numeric score in mono. One latest review quote may sit below. At 375px stack: score block first, bars full-width beneath, source scores wrap to a second line.
+   **No reviews in the brief:** the score, count and sources are a labelled sample (`data-replace`) until the real ones are given; never a rating shown as real.
    ```
    | 9.4   Exceptional          | Location     ======== 9.7  |
    | 1,284 verified stays       | Cleanliness  ======== 9.5  |
@@ -392,19 +388,13 @@ Code: fetch `layered-rise` with `get_motion_recipes` (listed in the fetch line b
 Knobs: Block colours: `--rise-a` / `--rise-b` (default a light tint of the primary and the accent). Use the palette tokens, never new hues. · Travel: `--rise-dist` (default 45vh): how far below its place the image starts. · Stage ratio: `--rise-ratio` (default 4 / 5): match the photo and the section's own pattern (a heritage block's 4:3 photo is `--rise-ratio: 4 / 3`). · Flip the composition with `.rise--flip` (image left, copy right) when two rises sit on one page; never more than two.
 Mobile: Single column, image under the copy, travel halved. Blocks stay inside the section (overflow clipped), so nothing scrolls sideways.
 Reduced motion: Everything sits in its final place; no movement.
-Don't use for: The hero (the LCP image must not move in), dense product UIs, more than two per page.
 
-Use exactly these patterns (5; each one's "don't use for" comes with its code):
+Use exactly these patterns (5; each one's reduced-motion plan and "don't use for" come with its code):
 - **Character cascade (hero only)** (`char-cascade`, expressive, gsap@3.15.1) · measured: duration_ms 700 · easing power3.out ~ cubic-bezier(.215,.61,.355,1) · distance yPercent 110 + rotate 8deg inside char mask · stagger_ms 22
-  Reduced motion: No split, static headline.
 - **CSS marquee that respects the user** (`marquee-css`, subtle) · measured: duration_ms 30000 · easing linear · distance -50% of a duplicated track · speed ~40-60px/s
-  Reduced motion: Stops and wraps as normal text (WCAG 2.2.2: moving content over 5s needs a pause - hover/focus pause plus reduced-motion stop covers it).
 - **Page colour shifts per section** (`section-color-shift`, subtle) · measured: duration_ms 800 · easing cubic-bezier(.65,0,.35,1) · distance n/a · trigger_line viewport middle
-  Reduced motion: Colours still change (they carry meaning) but instantly.
 - **List row reveals an image that follows the cursor** (`hover-follow-image`, expressive) · measured: duration_ms 400 · easing cubic-bezier(.16,1,.3,1) for scale/opacity; lerp .15 for position · distance scale .9 -> 1 · image_width min(28vw, 360px)
-  Reduced motion: No floating image; give rows a visible thumbnail column instead on touch/reduced-motion (CSS @media (hover:none)).
 - **Label rolls up to a duplicate on hover** (`button-label-roll`, subtle) · measured: duration_ms 450 · easing cubic-bezier(.16,1,.3,1) · distance translateY -100% (one line-height)
-  Reduced motion: No roll; rely on colour/underline change.
 
 #### Direction signature: Physical press button (`press-button`, subtle)
 Primary buttons in playful or brutalist directions.
@@ -412,14 +402,9 @@ Code: fetch `press-button` with `get_motion_recipes` (listed in the fetch line b
 
 **Get the code before you build:** call `get_motion_recipes` with `ids: ["layered-rise", "char-cascade", "marquee-css", "section-color-shift", "hover-follow-image", "button-label-roll", "press-button"]` (engine: `recipes layered-rise char-cascade marquee-css section-color-shift hover-follow-image button-label-roll press-button`). Use it as-is; tune only the knobs it names.
 
-Motion never-do (habits that read as AI-generated):
-- Every section fades up 20-30px with ease-out 0.6s on scroll - uniform reveal on everything means no hierarchy; real sites reveal 1-3 things per page or nothing at all (BIG, Stripe, Pudding reveal no body blocks).
-- Animating above-the-fold content from opacity 0 - hides the LCP, delays first read, and is the clearest 'template' signal.
-- Cards that scale(1.05) + lift + shadow on hover - real sites scale the image inside a fixed frame by ~1.04 (or change colour) and leave the card still.
+Motion never-do (habits that read as AI-generated; the full list comes with that call): the system rules above, and
 - Numbers that count up from 0 on every stat - pros keep the real value in the HTML, use tabular-nums, and either do not animate or ease from ~80%.
 - Floating gradient blobs (purple/blue) drifting behind the hero - no measured award site in this sweep used them; ambient motion there is static grain (Lemaire) or one slow linear shine (Mercury).
-- One generic easing (ease / ease-out) at 0.3-0.6s for everything - real systems pick a signature curve (BIG .45,0,.55,1; Stripe .25,1,.5,1; Lusion .35,0,0,1) and two or three durations.
-- Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
 ## Imagery — 20 images (budget 8–20)
@@ -430,7 +415,7 @@ The chosen recipes need 20 of these (hero 5, story 7, menu-list 8): count them i
 |---|---|---|---|---|
 | hero | 5 | 5 cut-out subjects: the product, dish or object itself (or the person the page is about) on a transparent background, same light (without cut-outs, the Hero block's "Without the asset" plan) | `restaurant cut-out subjects product dish` | 16:9 on desktop, 4:5 crop on phones |
 | story | 7 | one large 4:3 photo of the place or the work + six thumbnails (real old photos; with none, recent photos of the area, the work or the product, never fake sepia) | `restaurant one large place work` | 3:2 |
-| menu-list | 8 | one round photo per menu row, every dish shot the same way (a row without one gets a drawn thumb in the palette: all photos or all drawn, never three photos among twelve rows) | `restaurant one round per menu` | 1:1 close-ups, top-down or 45° |
+| menu-list | 8 | one round photo per menu row, every dish shot the same way: 8 is an 8-row menu, a longer menu gets one per row; without a real photo for every row, draw every thumb in the palette instead (all photos or all drawn, never a mix) | `restaurant one round per menu` | 1:1 close-ups, top-down or 45° |
 
 No photos in: motion-story, proof, contact-booking. Carry those with type, colour and the graphic language below.
 
@@ -453,6 +438,7 @@ Wrap every content image as `<figure class="ph t-… f-…" data-replace="…"><
 - Every content image gets a descriptive `alt` (what's in the photo, not "image") and `data-replace="<section>: <what the real photo should show>"` so the user can find and swap it later. Credit the photographer if the source asks for it (in the footer or an HTML comment).
 - If you can't reach the web, or a photo fails to load, don't use grey boxes, picsum or emoji: render the graphic-language placeholder frame below at the same aspect ratio, with the same data-replace label.
 - Pick photos that obey the treatment and frame below: similar light, the subject away from where text will sit, no watermarks, no AI-looking renders, no people looking at laptops and smiling.
+- **No photos from the client (none in the brief):** free photos can't show THIS business. In story, use honest stand-ins (the product or its material, the city, the street, captioned without claiming to be theirs) or the placeholder frame with its `data-replace` label, or fewer photos; never a stock interior, team or project passed off as theirs.
 
 ## Graphic language
 The brand's own marks, so the page has identity before (and between) the photos. Use the primary motif in its places; the accent at most twice.
@@ -512,6 +498,7 @@ document.querySelectorAll('.ph > img').forEach((img) => img.addEventListener('er
 ## Background — Paper grain (`paper-grain`, Paper & print)
 Whole page (under every section); static. Why: real sites in this niche use this surface.
 - **Text:** --text, no scrim, 4.5:1. **Phone:** the same grain at 7%.
+- **Opaque sections** (each section is its own full-bleed colour): a fixed layer behind them never shows; paint it on each light section instead (a first-child layer over its own --bg), never on ink bands, cards or photos.
 Code: `get_background_catalog({ id: "paper-grain" })`. Or: `terrazzo`.
 
 Direction notes on imagery:
@@ -525,7 +512,7 @@ No content was provided: write specific, believable copy for THIS brand and mark
 
 ### Shape (measured on real sites)
 - **Section heads:** median 4 words, not 2. About 39% are full sentences (argument sections: what it does, why, proof); the rest are plain labels for utility sections (Menu, Pricing, FAQ, Visit us). Vary the length from section to section.
-- **Headline system:** Hero = the brand/product name or a 1-2 word label (may break across 2 lines, optional ® or index number). Section heads = 1-3 words, a plain noun ('Menu', 'Visit').
+- **Headline system:** the Type system's **Headline copy** rule (Typography, above).
   This system uses short labels: keep them plain nouns (no full stop, no fragments, no pairs) and put the argument in a one-sentence subhead under each (12–25 words, with a specific).
 - **Name things:** at least one head names the brand or product; heads carry a number, place or proper noun where one is true.
 - **Body:** each section has one long sentence (20–30 words) that lists the real parts — who, where, how many — next to short ones. Every section carries at least one concrete specific: a number with its unit, a name, a place, a time, a price, a material.
@@ -542,17 +529,8 @@ No content was provided: write specific, believable copy for THIS brand and mark
 - **let-sentences-run-long** — Real body copy keeps about one sentence in nine at 20+ words (median 11% of sentences) and mixes in 1-6 word lines; the AI sample has about half as many long sentences (6.5%). Template: `One explanatory sentence of 20-30 words per section that lists the real parts (who, where, how many), then a short follow-up.` _(seen on Basecamp, Monmouth Coffee, AutoCamp)_
 
 ### Structural tells — never write these
-- **'For people who...' audience framing** (e.g. "People who finally kept going") → Name the audience directly and concretely: 'Students in Gulberg', 'First-time lifters', 'Couples planning a 2027 wedding'; or let the nav/CTA segment them ('I'm a learner').
-- **Insider-phrase section heads** (e.g. "Before you order") → Use the label the visitor is scanning for: 'What to bring', 'Shipping & returns', 'Classes', 'Trips by difficulty'. Real equivalents: 'What to Expect in Your First Workout' (Barry's) - literal, and longer.
-- **Short fragment with full stop** (e.g. "Money that grows clean.") → Drop the full stop on labels ('Savings', 'Our shops'), or extend to a sentence that says something checkable ('Earn 1.5% cashback on credit spend').
-- **Mirrored pair / antithesis headline** (e.g. "Save the change. Keep the plan.") → Break the symmetry: say the thing once. Real pairs that survive anchor each half in a fact ('Build in a weekend / Scale to millions', '25 schools built. 5,127 farms supported.').
-- **', not X' antithesis** (e.g. "Your savings sit in a Shariah-compliant account with our partner bank and…") → Allow one per page. Replace the rest with the positive fact alone ('Roasted on Tuesday, delivered Thursday').
-- **Stacked fragment headline** (e.g. "Save the change. Keep the plan.") → Write one complete sentence or a plain label. If a two-beat line is earned, use it once (the hero or the sign-off) and make one half carry a fact (Kotn: a school count and a farm count).
-- **Rhetorical question headline** (e.g. "What could you have by next year?") → Use a question only when the next element is the answer or an offer (quiz, demo, calculator). Otherwise state the answer as the head.
-- **'Questions, answered' comma headline** (e.g. "Questions, answered") → Use the plain noun the visitor scans for: 'FAQ', 'Questions', or a real question as the head ('Is my money safe?' is fine only if the section answers it with facts).
-- **Cute self-aware closer** (e.g. "Okay, that's enough scrolling.") → End with the actual offer and its terms ('Your first class is free. Book it for Monday 7am.').
-- **'Your X, your Y, or your Z' comic triad** (e.g. "Bring your laptop, your best friend, or your worst opinions.") → One joke per page, written as a single specific detail rather than the third beat of a list.
-- **Aphoristic 'future self' line** (e.g. "You won't miss it.") → Replace with the arithmetic: 'Rs 20 a day is Rs 7,300 by next December.'
+- **'For people who...' audience framing** ("People who finally kept going") · **Insider-phrase section heads** ("Before you order") · **Short fragment with full stop** ("Money that grows clean.") · **Mirrored pair / antithesis headline** ("Save the change. Keep the plan.") · **', not X' antithesis** · **Stacked fragment headline** ("Save the change. Keep the plan.") · **Rhetorical question headline** ("What could you have by next year?") · **'Questions, answered' comma headline** ("Questions, answered") · **Cute self-aware closer** ("Okay, that's enough scrolling.") · **'Your X, your Y, or your Z' comic triad** · **Aphoristic 'future self' line** ("You won't miss it.").
+- Each one's real example and fix: `get_copy_guide` with this brief's `product` and `vibe` (engine: `copy --product … --vibe …`).
 - Also keep out: buzzwords (unlock, elevate, seamless…), "Whether you're A or B", "Meet X", "Trusted by thousands", "From X to Y" taglines, exclamation marks in heads.
 - Restaurant / bar / bakery / food brand clichés: 'Farm-to-table experience'; 'culinary journey'; 'where flavour meets passion'
 
@@ -587,7 +565,7 @@ Direction notes on copy:
 - One primary accent colour used with restraint. Colours come ONLY from the tokens and the primary / secondary / neutral shades below.
 - Every animation must have a prefers-reduced-motion fallback. Never `transition: all`.
 - Real hierarchy: one dominant element per section. Big type contrast between headline and body.
-- Never style ONE word differently inside a headline sentence (an italic/serif word, a coloured word, a highlighted word). 0 of 30 professional templates do it; it is the #1 AI tell. Emphasis applies to a whole line set on its own line (a serif second line in italic), a whole clause, a brand or product name split into two tones, or an attached object (number, image, index).
+- Never style ONE word differently inside a headline sentence (italic, serif, colour, highlight): the #1 AI tell (0 of 30 professional templates). Use the Emphasis device above.
 - No 4–6 word slogan headlines on every section. Follow the Type system's headline-copy rule (a name/label, or a full sentence with a full stop).
 - Accessible: 4.5:1 text contrast, visible focus states, alt text, semantic HTML landmarks.
 

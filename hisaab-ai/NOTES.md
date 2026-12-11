@@ -2,8 +2,46 @@
 
 Brief: "Hisaab AI, an AI bookkeeping app for Pakistani freelancers, reads bank SMS and invoices, files your tax summary, free trial then Rs 1,500 a month, bold and futuristic"
 
-Command: `node tastekit-mcp/dist/cli.js decide "<brief>"`, variant 0, engine round two (main ceaa9d2). Full answer: `tastekit-spec.md`.
-Round two was a targeted refresh: direction (Dev Noir), fonts, palette, grid, rail, features stack, pricing, FAQ, footer, background and every motion recipe that stayed in the spec are unchanged from the build described further down.
+Command: `node tastekit-mcp/dist/cli.js decide "<brief>"`, variant 0, engine rounds three and four (main 8c18af3). Full answer: `tastekit-spec.md`.
+Round three was a targeted refresh. Every pick is the same as round two (Dev Noir; Imbue / Supreme / Geist Mono; primary #68D895; `mega-products`, `theatre-isometric-object`, `changelog-on-homepage`, `visual-band-captions` in `stacked-sticky-sections`, `drifting-rows`, `one-price`, `pricing-objections`, `statement-glow-panel`; `silk-folds`; the same motion recipes). The new answer adds rules; those are what changed on the site.
+
+## Round three changes
+
+| What changed in the spec | What changed on the site |
+|---|---|
+| New: **"Accent budget (one job) beats the recipes"**: the accent does one job, the main action's button; every other accent the Hero and Footer name (units, rings, links, underlines, glows) uses ink or a primary shade | The accent now fills the main buttons: nav "Start free", menu and pricing buttons, the start-trial submit, and the hero and closing "Start 14 days free" (accent fill with --accent-text, a soft inner light instead of an outer glow). Everything else that used the accent moved off it: the hero badge is now primary-800 with paper text; + amounts, "added to ledger" log lines and the "Ready to file" status use primary-200; the band's travelling dot, the pricing ticks, the footer hot spots and contact icons are ink; the footer glow, bar and curved lines use primary-500/600/700. `var(--accent)` now appears only in the two button rules. Round-two deviation 2 (white primary button) and engine issue 3 are resolved. |
+| New: **"One surface"**: the hero's layer 1 (paper with a faint square grid) gives way to the `silk-folds` background, never a second texture or grid over it | Removed the faint square grid that sat behind the isometric phone. The silk is the hero's only surface. Round-two engine issue 2 is resolved. |
+| `changelog-on-homepage` now has a full recipe (4–6 releases, newest first; date in mono 13px, version pill, a one-line 17px semibold title, one sentence, a link to its note; head 4 columns left with one line on how often the product ships; list 8 columns right, hairline rows 20px apart; "View all releases" closes the list; phones: date and pill on one line, "View all" a 48px row; leave it out when fewer than four or the newest is older than three months) | Rebuilt the layout on a 12-column grid: head in columns 1–4 (sticky beside the list on desktop) with "Hisaab ships a release every two weeks, because bank SMS formats change without notice"; the four releases in columns 5–12 with 20px row padding and 17px titles; "View all releases →" moved from the head to a 48px ruled row closing the list. Four releases, the newest dated 4 Dec 2026 (one week before today), all 14 days apart, so the recipe's "leave it out" tests pass. Still labelled as sample release notes. Round-two engine issue 5 is resolved. |
+| New: **"Sample content"** for testimonials: no quotes in the brief, so write the wall's minimum (10), no count in the head until real ones exist, each one with a visible "Sample" label and `data-replace` | The head lost its count ("12 freelancers on…" → "Freelancers on their first tax season with Hisaab"). Every chip (all 24, including the drifting duplicates) has a "Sample" tag in its top-right corner and `data-replace="testimonials: a real customer quote with name, work and city"`. The wall keeps 12 quotes (above the minimum of 10). The footer link "Freelancer stories" became "Sample quotes". Round-two engine issue 4 is resolved. |
+| Typography rules, motion never-do list, copy tells and the reduced-motion lines are shortened to pointers (`typography`, `recipes`, `copy` commands) | Nothing to change: the page already follows them, and every motion recipe's reduced-motion plan is unchanged. |
+| Hero block: the one-line description under "Page composition" is now only "Full recipe in the Hero block below" | Nothing to change. |
+
+## Deviations (round three)
+1. **The hero's isometric object is still drawn, not photographed.** The imagery plan still counts 1 hero image ("one product render or studio shot on a plain background"); the recipe's own fallback is "flat illustration of the object", and the brief's product is a phone app.
+2. **The "+" amounts and "Ready to file" status are primary-200, not ink.** The accent-budget line allows "ink or a primary shade"; a pale primary step keeps positive money readable as positive in a ledger without reusing the button's green. It is the one place the page leans on that allowance.
+3. **Changelog rows link to the part of this page that shows the feature**, not to a full release note: there are no note pages for a demo product. "View all releases" goes to a `.example` URL.
+4. **No "link to the full wall" in the testimonials head and chips don't link to original posts**: there is no wall page and the quotes are samples with no posts behind them. Chips are focusable so keyboard users can stop the drift.
+5. **Silk-folds scrim on phones stays at the top** (the background recipe moves it to the bottom), because on phones the copy is first and the object sits below it.
+6. **Carried over and still true:** Imbue uppercase at -0.01em for the h1 (only Imbue 500 is loaded; tracking capped for high-contrast serifs); pricing price doesn't animate and sits on `--surface`; FAQ is the recipe's static pairs; footer close is a statement, not a question; features don't stick under 768px; the rail scroll-spy is an addition.
+
+## Remaining engine issues (round three)
+1. **Components still say "Primary button is the inverse of the background (white on black)"** while the new accent-budget line gives the accent exactly one job, "the main action's button". I followed the accent line (it says it beats the recipes); the direction's component line should defer to it, or the budget should pick a different job for directions with an inverse button.
+2. **Hero image budget still asks for "one product render or studio shot" for a phone app**, with "mix-blend-multiply on a light stage" while the direction is dark. For SaaS, `theatre-isometric-object` should budget the object as drawn UI (or 0 photos).
+3. **"Accent budget" lets "a primary shade" stand in for the accent.** On a one-hue palette a nearby step (primary-400 is almost the accent) would satisfy the letter and break the one-job look. The rule could name the steps (e.g. 700+ or 200−) or say "ink only".
+4. **`changelog-on-homepage` says "Only real releases with real dates: leave it out when there are fewer than four"**, but the engine still picks it for a brief that gives no releases at all, and the testimonials get a "Sample content" rule while the changelog does not. Sample release notes are labelled here; the changelog could get the same Sample-content line, or not be picked without releases.
+5. **The imagery intro still says "trimmed because the brand reads quiet"** for a "bold and futuristic" brief.
+6. **Copy rules vs recipe example copy** (`one-price` "Rs 6,900 a year.", a two-line question in `statement-glow-panel`) and the FAQ summary describing `<button aria-expanded>` accordions while `pricing-objections` is static pairs are unchanged.
+- Fixed by the engine since round two: the hero grid layer vs the WebGL background, the three conflicting button rules (partly; see 1), `changelog-on-homepage` without a recipe, and the wall-of-quotes count with no real quotes.
+
+## Checks (round three)
+- Audit (`--fonts "Imbue,Supreme,Geist Mono"`): no findings (0 errors, 0 warnings, 0 notes).
+- Playwright: no sideways scroll at 320, 375, 768, 1024 and 1440, with and without reduced motion; no console or page errors. The start-trial sheet opens from the hero button and closes on Esc; 24 chips carry the Sample tag and `data-replace`; "View all releases" is a 48px row; phones keep the full-width accent hero button, the date + pill on one line in each release, and the 1 / 12 swipe row.
+
+---
+
+# Round two notes (kept for history)
+
+Superseded in round three: the white primary button (deviation 2), the hero's square-grid layer, the changelog head with "View all" beside it, and the count in the testimonials head.
 
 ## Round two changes
 

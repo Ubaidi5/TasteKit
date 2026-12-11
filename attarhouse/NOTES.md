@@ -1,9 +1,20 @@
 # Attar House: build notes
 
 Brief: "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"
-Spec: `tastekit-spec.md` (decide, variant 0, engine round two, main ceaa9d2). Direction Warm Organic, fonts Gambarino (display) and Amulya (body) from Fontshare, palette tokens copied from the spec as they are (primary #A65D25, secondary #2E855B).
+Spec: `tastekit-spec.md` (decide, variant 0, engine rounds three and four, main 8c18af3; built first on round two, ceaa9d2). Direction Warm Organic, fonts Gambarino (display) and Amulya (body) from Fontshare, palette tokens copied from the spec as they are (primary #A65D25, secondary #2E855B).
 
 Round two is a targeted refresh: the sections whose recipe changed were replaced, everything else (cart, lookbook, price list, pour-fill story, FAQ, sign-off) was kept as it was.
+
+## Round three changes
+
+Rounds three and four changed no pick for this brief (same direction, fonts, palette, section order and recipes). The new answer adds honesty lines; each one was applied.
+
+| What changed in the spec (ceaa9d2 → 8c18af3) | What changed on the site |
+|---|---|
+| Testimonials gain **"Sample content"**: no quotes in the brief → write 4 samples; no review score → score, count and source are a labelled placeholder ("Rating to come"), never a number; each sample carries a visible "Sample" label and `data-replace` | The 4.8/5 score is gone: the summary now reads **"Rating to come"** in the display face (muted), empty outline stars, "Google rating and review count to come" (`data-replace`), and the five bars are empty tracks with "–" (their grow animation and JS removed). Reviews cut from 6 to **4** (Faraz and Saad dropped); each row has a visible "Sample review" tag and `data-replace="reviews: a real customer review (…)"`. The head reads "Reviews (samples)". With only 4 rows the phone "Show more reviews" button had nothing to show, so it and its JS were removed; topic chips still filter. |
+| Imagery: **"No photos from the client"**: in story and footer use honest stand-ins captioned without claiming to be theirs, or the placeholder frame, or fewer photos | Story: a visible note under the thumbs says they are stand-ins ("not of our counter or our family: the walled city around the shop, a spice table, and a decanter photographed at a stall in Chittagong"). Thumbnail 4 was captioned "A spice shop near Delhi Gate" but the Commons file is a **tobacco** shop: now "A tobacco seller at Delhi Gate" (alt fixed too). Footer band: a small caption "Wazir Khan Mosque, a stand-in photo". Thumb captions moved out of a stray `<figcaption>` (it sat outside its `<figure>`) into `<p class="cap">`. |
+| Email: the brief gives none | Both `hello@attarhouse.pk` links now carry a `[REPLACE]` comment, and the footer's placeholder line names the email too. |
+| Typography rules, headline system, motion never-do and copy-tell lists are now pointers to other calls; imagery table says "as hero" / "as product-grid" for queries; reduced-motion plans moved into each pattern's code | Nothing to change on the page (same rules, shorter answer). |
 
 ## Round two changes
 
@@ -47,7 +58,7 @@ Round two is a targeted refresh: the sections whose recipe changed were replaced
 | 5 | Pricing | `service-menu` | Four groups; on phones each is an accordion, first open. |
 | 6 | Story | `story-heritage-block-thumb-row` + signature **`layered-rise`** | Recipe CSS/JS as-is with `--rise-ratio: 4 / 3`. Photo cols 1–7, copy right (`.rise--flip`), six thumbs below (no fake sepia). Phones: copy first, photo under it at 88%, travel halved (recipe), thumbs swipe. Reduced motion: everything in place. |
 | 7 | Features | `bento-photo-mosaic` | Text tiles + three photo tiles + one dark text tile + wide closing photo tile (4 photos, per the budget). |
-| 8 | Testimonials | `rating-summary` | See Round two changes. Score, count, bars and reviews are samples, labelled on the page. |
+| 8 | Testimonials | `rating-summary` | See Round three changes. "Rating to come" instead of a score, empty bars, 4 sample reviews each tagged "Sample review", topic chips filter. |
 | 9 | FAQ | `photo-beside` | Six questions, FAQPage JSON-LD for the six shown. |
 | 10 | CTA | `cta-self-aware-sign-off` ("Big plain sign-off") | "Your first order comes with three sample vials, free." Email capture with honeypot. |
 | 11 | Footer | `visit-quote-band` | Quote band photo uses **`image-parallax-frame`** with `.px--fill` (recipe CSS as-is; CSS `view()` timeline, still image when unsupported or reduced motion). "Follow us" became "Order" (no social accounts in the brief). |
@@ -68,13 +79,14 @@ For Attar House fill the brackets with the shop's real bottle ("cut-glass attar 
 ## Deviations from the spec, and why
 
 1. **No customer photos in the reviews.** `rating-summary` wants 64px thumbnails of each customer's own photos, but the imagery plan says "No photos in: testimonials" and there are no real customer photos. Left out.
-2. **Sample score and count.** The recipe needs "a review score with its source and count" and says not to use it with under 20 real reviews. The brief gives none, so the score (4.8), bars and reviews are visibly labelled samples and the count is written 000 until the shop's Google listing is linked. "Helpful" is a toggle with no invented count.
+2. **No score, sample reviews.** The recipe needs "a review score with its source and count"; the brief gives none, so (per the round-three "Sample content" line) the summary says "Rating to come", the bars are empty, and the 4 reviews are tagged samples. "Helpful" is a toggle with no invented count.
 3. **"Verified buyer" is "Ordered online / Ordered on WhatsApp".** Plainer, and doesn't claim a verification system the shop doesn't have yet.
 4. **No WhatsApp button in the desktop bar.** `centred-split` puts utilities on the right (phone, bag); the brief's WhatsApp ordering stays in the hero, the bag's checkout (it sends the order on WhatsApp), the phone menu and the footer.
 5. **Lookbook ratio.** Recipe asks for 4:5; both looks run 4:3 because the honest stand-ins are landscape crops.
 6. **FAQ photo is a product shot, not the place** (no verified photo of an attar shop in Lahore; see Photos).
 7. **Background.** Direction notes mention paper grain; the background pick is `tonal-wash`. Used tonal-wash only.
 8. **`drawer-sheet`** is a bottom sheet; from 768px it becomes a right-hand drawer.
+9. **No "Show more reviews" on phones.** The phone plan asks for 4 reviews then a Show more button, but the sample rule asks for exactly 4 samples, so there is nothing more to show; the button is left out.
 
 Round one's deviations on the heritage stage ratio, the parallax ratio, the nav Book button and the image count are resolved by the round-two engine.
 
@@ -99,6 +111,8 @@ All photos are stand-ins; every `<figure>` has a `data-replace` describing the r
 - `photo-1519378058457-4c29a0a2efac`: rose bed (features)
 - `photo-1532336414038-cf19250c5757`: bowls of whole spices (heritage thumb 5; round two dropped its second use as a features tile)
 
+Round three added no photos (the new lines ask for honest captions, not more photos).
+
 Rejected: Al Haramain-branded bottles (`photo-1612784641667…`, `photo-1612784642053…`), Ittar Store labelled roll-ons (`photo-1669444699729…`, `photo-1661759740900…`), an Armani-shaped red bottle set (`photo-1693960794637…`), shop-shelf shots of unknown location (`photo-1598193681146…`, `photo-1598207548924…`), and from the first build Chanel, Dior "Dune", Jean Paul Gaultier, doTERRA.
 
 ### Wikimedia Commons (downloaded to `img/`, credited in the footer; re-check licences before launch)
@@ -112,7 +126,7 @@ Rejected: Al Haramain-branded bottles (`photo-1612784641667…`, `photo-16127846
 | wazir-khan-courtyard.webp | Courtyard of Wazir Khan Mosque, Lahore.jpg | see footer | CC BY-SA 4.0 | Lahore | Heritage thumb 1 |
 | wazir-khan-arch.webp | Masjid Wazir Khan of Lahore.jpg | see footer | CC BY-SA 4.0 | Lahore | Heritage thumb 2 |
 | wazir-khan-minarets.webp | Beautiful Architecture of Wazir Khan Mosque, Lahore..jpg | see footer | CC BY-SA 4.0 | Lahore | Heritage thumb 3 |
-| delhi-gate-shop.webp | Tobacco shop at delhi gate.jpg | Drkhurrrram | CC BY-SA 4.0 | Lahore | Heritage thumb 4 |
+| delhi-gate-shop.webp | Tobacco shop at delhi gate.jpg | Drkhurrrram | CC BY-SA 4.0 | Lahore | Heritage thumb 4 (captioned "A tobacco seller at Delhi Gate" since round three) |
 | saffron.webp | Saffron Red Thread (World's Most Expensive Speices).jpg | Umarsami | CC BY-SA 4.0 | – | Features |
 | rose-petals.webp | Dried rose petals.jpg | Fumikas Sagisavas | CC0 | – | Features |
 | wazir-khan-front.webp | Wazir Khan Mosque 2018.jpg | Shahzaib Damn Cruze | CC BY-SA 4.0 | Lahore | Footer quote band |
@@ -121,17 +135,20 @@ Commons hotlinks fail in headless Chrome (ERR_BLOCKED_BY_ORB), so these stay loc
 
 ## Placeholders to replace
 
-Phone `042 0000 0000`, WhatsApp `920000000000`, email, street address details, opening hours, review quotes and names, all prices (plausible PKR), "Since 1974", the founder names, the hero headline. All are marked [REPLACE] or written as placeholders.
+Phone `042 0000 0000`, WhatsApp `920000000000`, email `hello@attarhouse.pk` (`[REPLACE]`), street address details, opening hours, the rating ("Rating to come"), the four sample review quotes and names, all prices (plausible PKR), "Since 1974", the founder names, the hero headline. All are marked [REPLACE] or written as placeholders.
 
 ## Checks
 
-- Audit (`audit attarhouse/index.html --fonts "Gambarino,Amulya"`): **0 errors, 0 warnings, 0 notes** ("no known patterns found").
-- Playwright at 320, 375, 768, 1024, 1440 and reduced motion at 375/1440: no sideways scroll, no console errors or failed requests, every control 44px+ (only the inline credit links in the footer paragraph are shorter, which is allowed for inline text links). Phone menu traps focus, closes on Esc and returns focus; review chips filter, Show more reveals the rest and moves focus to the first new review; cart still works; reduced motion: story unpinned, rise and parallax static, bars drawn at full width.
+- Round three: audit (`audit attarhouse/index.html --fonts "Gambarino,Amulya"`) **0 errors, 0 warnings, 0 notes**; Playwright at 320/375/1440 and reduced motion at 375/1440: no sideways scroll, no console errors or failed requests.
+- Round two audit: **0 errors, 0 warnings, 0 notes** ("no known patterns found").
+- Playwright at 320, 375, 768, 1024, 1440 and reduced motion at 375/1440: no sideways scroll, no console errors or failed requests, every control 44px+ (only the inline credit links in the footer paragraph are shorter, which is allowed for inline text links). Phone menu traps focus, closes on Esc and returns focus; review chips filter (keyboard checked in round three: Delivery shows 2, All shows 4); cart still works; reduced motion: story unpinned, rise and parallax static, bars drawn at full width.
 
 ## Remaining engine issues
 
-1. **`rating-summary` picked with no review source.** Its "Why" says "you have a review score with a source to cite", but the brief has none and the recipe itself says not to use it then. The pick should require a score in the brief, or fall back to a quote recipe (`card-deck`, `photo-strip-quote`).
+1. **`rating-summary` picked with no review source (half fixed).** The new "Sample content" line handles it honestly ("Rating to come"), but the "Why" still says "you have a review score with a source to cite", and a section built around a score now shows a big "Rating to come" and five empty bars. With no score in the brief the pick should fall back to a quote recipe (`card-deck`, `photo-strip-quote`).
 2. **`rating-summary` wants customer photos while the imagery plan says "No photos in: testimonials".** One of the two should give way.
 3. **`centred-split` drops the brief's main action.** For a WhatsApp-order shop the bar has no place for "Order on WhatsApp"; the recipe only mentions "Reserve" for booking brands. A line for order-by-chat brands would help.
 4. **Heritage pattern text still says "large sepia photo"** while the imagery plan now says "never fake sepia".
 5. **`photo-beside` FAQ** still assumes a photo of the place; for an online-first shop the engine could allow a product shot explicitly.
+6. **Sample count vs phone plan.** "write 4 believable samples" and the `rating-summary` phone plan ("4 reviews then 'Show more reviews'") don't fit together: with 4 there is nothing more. Either ask for 6 samples or drop Show more when samples are used.
+7. **No `[REPLACE]` email line for this brief.** The brief gives no email, but this answer has no footer email-placeholder line (other round-three answers do), while `visit-quote-band` still asks for "phone and email in large type". Applied anyway.

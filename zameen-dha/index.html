@@ -515,59 +515,50 @@ dialog.sheet::backdrop { background: color-mix(in oklch, var(--primary-950) 45%,
   .guide { flex: 0 0 42%; scroll-snap-align: start; }
 }
 
-/* ---------- Team: portrait grid, bios in a sheet (portrait-grid-sheet), initials until real portraits ---------- */
+/* ---------- Stand-in photo labels (no photos from the client) ---------- */
+.standin { position: absolute; z-index: 1; font-size: 12px; line-height: 1.3; letter-spacing: .02em; }
+.standin-hero { top: 16px; right: max(var(--gutter), calc((100% - var(--wrap)) / 2)); padding: 5px 10px; border-radius: var(--radius-pill); background: color-mix(in oklch, var(--primary-950) 55%, transparent); color: var(--neutral-50); }
+.standin-note { margin: 0; font-size: 13.5px; color: var(--muted); }
+.feat-note { grid-column: 3; margin-top: 32px; }
+.proc-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.story-cap { margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 46em; }
+.story-cap a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 767px) { .feat-note { grid-column: 1 / -1; } .standin-hero { top: 12px; font-size: 11.5px; } }
+
+/* ---------- Team: grouped by role (care-team-by-role), initials until real portraits ---------- */
+.tm-band { background: color-mix(in oklch, var(--primary-100) 70%, var(--neutral-100)); }
 .tm-head { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 16px 24px; align-items: end; margin-bottom: 48px; }
 .tm-head > div { grid-column: 1 / span 6; }
 .tm-head h2 { font-size: clamp(2.2rem, 3.8vw, 3.4rem); max-width: 13em; }
 .tm-head .who { grid-column: 8 / span 5; margin: 0; font-size: 15.5px; color: var(--neutral-700); }
-.tm-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 48px 24px; }
-.tm-p { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: inherit; border-radius: var(--radius-image); }
-.tm-face { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: var(--radius-input); background: color-mix(in oklch, var(--primary-950) 8%, var(--surface)); color: var(--primary-800); overflow: hidden; margin-bottom: 14px; }
-.tm-face::before { content: ""; position: absolute; inset: 12px; border: 1px solid color-mix(in oklch, var(--primary-800) 18%, transparent); border-radius: var(--radius-input); }
-.tm-face b { font: 400 clamp(56px, 6vw, 88px)/1 var(--font-display); letter-spacing: .02em; }
-.tm-face small { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--neutral-600); }
-.tm-p .nm { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; }
-.tm-p .rl { display: block; font-size: 15px; color: var(--neutral-700); margin-top: 2px; }
-.tm-p:hover .tm-face { background: color-mix(in oklch, var(--primary-950) 14%, var(--surface)); }
-.tm-p .tm-face { transition: background-color .3s var(--ease-ui); }
-.motion-ok .tm-grid li { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-ui), transform .6s var(--ease-ui); transition-delay: calc(var(--i) * 60ms); }
-.motion-ok .tm-grid.is-in li { opacity: 1; transform: none; }
-.tm-foot { margin: 40px 0 0; font-size: 14px; color: var(--muted); max-width: 60em; }
-.tm-more { display: none; }
-/* the bio sheet: from the right on desktop, from the bottom on phones */
-dialog.bio { margin: 0 0 0 auto; height: 100svh; max-height: none; width: min(440px, 100%); max-width: 100%; border: 0; padding: 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow-overlay); overscroll-behavior: contain; }
-dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, transparent); }
-.motion-ok dialog.bio[open] { animation: bio-in .28s var(--ease-ui); }
-@keyframes bio-in { from { transform: translateX(40px); opacity: .4; } }
-.bio-in { padding: 20px 24px calc(28px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
-.bio-top { display: flex; justify-content: flex-end; }
-.bio-body { display: grid; gap: 14px; justify-items: start; }
-.bio-body .btn, .bio-body p, .bio-body dl { justify-self: stretch; }
-.bio .tm-face { width: 132px; margin: 0; }
-.bio .tm-face b { font-size: 48px; }
-.bio .tm-face::before { inset: 8px; }
-.bio h2 { font-size: 30px; line-height: 1.1; }
-.bio .rl { margin: -6px 0 0; color: var(--neutral-700); }
-.bio p { margin: 0; font-size: 16px; line-height: 1.55; }
-.bio dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 4px 0; font-size: 15px; }
-.bio dt { color: var(--muted); }
-.bio dd { margin: 0; }
-.bio .btn { width: 100%; }
-.bio .note { font-size: 13px; color: var(--muted); }
-@media (max-width: 1023px) and (min-width: 768px) { .tm-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } .tm-head > div, .tm-head .who { grid-column: 1 / -1; } }
+.tm-groups { border-top: 1px solid color-mix(in oklch, var(--primary-800) 20%, transparent); }
+.tm-group { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 16px 24px; padding-block: 40px; border-bottom: 1px solid color-mix(in oklch, var(--primary-800) 20%, transparent); }
+.tm-group h3 { grid-column: 1 / span 3; margin: 0; font: 400 28px/1.15 var(--font-display); letter-spacing: -.005em; color: var(--text); }
+.tm-group h3 small { display: block; margin-top: 8px; font: 400 14px/1.4 var(--font-body); color: var(--neutral-700); letter-spacing: 0; }
+.tm-group ul { grid-column: 4 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 28px 24px; }
+.tm-p { display: grid; gap: 12px; align-content: start; }
+.tm-face { display: grid; place-items: center; width: 80px; aspect-ratio: 1; border-radius: var(--radius-input); background: var(--surface); color: var(--primary-800); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--primary-800) 16%, transparent); font: 400 30px/1 var(--font-display); letter-spacing: .02em; }
+.tm-p .nm { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.tm-p .rl { display: block; font-size: 14px; line-height: 1.45; color: var(--neutral-700); margin-top: 2px; }
+.motion-ok .tm-group { opacity: 0; transform: translateY(12px); transition: opacity .6s var(--ease-ui), transform .6s var(--ease-ui); transition-delay: calc(var(--g) * 140ms); }
+.motion-ok .tm-groups.is-in .tm-group { opacity: 1; transform: none; }
+.tm-end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 40px; }
+.tm-foot { margin: 0; flex: 1 1 22em; font-size: 14px; color: var(--muted); max-width: 60em; }
+@media (max-width: 1023px) and (min-width: 768px) {
+  .tm-head > div, .tm-head .who { grid-column: 1 / -1; }
+  .tm-group h3, .tm-group ul { grid-column: 1 / -1; }
+  .tm-group ul { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+}
 @media (max-width: 767px) {
   .tm-head { margin-bottom: 28px; }
   .tm-head > div, .tm-head .who { grid-column: 1 / -1; }
-  .tm-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px 14px; }
-  .tm-p .nm { font-size: 16px; }
-  .tm-p .rl { font-size: 14px; }
-  .tm-face b { font-size: 56px; }
-  .tm-face small { bottom: 16px; font-size: 10.5px; }
-  dialog.bio { margin: auto 0 0; height: auto; max-height: 90svh; width: 100%; border-radius: var(--radius-card) var(--radius-card) 0 0; }
-  .motion-ok dialog.bio[open] { animation-name: bio-up; }
-  @keyframes bio-up { from { transform: translateY(40px); opacity: .4; } }
-  .bio-in { position: relative; }
-  .bio-top { position: sticky; top: 0; }
+  .tm-group { display: block; padding-block: 24px; }
+  .tm-group h3 { font-size: 22px; margin-bottom: 12px; }
+  .tm-group h3 small { display: none; }
+  .tm-group ul { display: block; }
+  .tm-p { grid-template-columns: 44px 1fr; align-items: center; gap: 14px; min-height: 60px; padding-block: 8px; }
+  .tm-face { width: 44px; font-size: 17px; }
+  .tm-end .btn { width: 100%; }
 }
 
 /* ---------- Pricing: tiers you can see (object-tiers), the one inverted band ---------- */
@@ -810,11 +801,12 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
 
 <!-- ============ HERO: atmosphere-dusk-full ============ -->
 <section class="hero" aria-labelledby="hero-h" data-shift="cream">
-  <figure class="hero-photo ph t-warm" data-replace="hero: one of the agency's own houses photographed at dusk, lights on, from the lawn">
+  <figure class="hero-photo ph t-warm" data-replace="hero: the agency's own photo of a house it sold or let in DHA, at dusk, lights on, from the lawn (with the owner's permission)">
     <picture>
       <source media="(max-width: 767px)" srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&h=1400&q=65&auto=format&fit=crop&crop=entropy">
       <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=70&auto=format&fit=crop" width="2000" height="1333" alt="A modern two-storey house at dusk, lights on in every window, a lawn and a tall tree in front" fetchpriority="high">
     </picture>
+    <figcaption class="standin standin-hero">Stand-in photo of a house elsewhere</figcaption>
   </figure>
   <div class="wrap hero-inner">
     <p class="hero-loc">DHA Lahore<span class="long"> · Phase 4 to Phase 9 Prism</span> · Since 2006</p>
@@ -1048,6 +1040,7 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
           <div class="feat-copy"><h3>Selling? We take the photos ourselves</h3><p>Owners who sell with us get a photographer's afternoon, a measured floor plan and a listing that goes to the buyers already waiting on our WhatsApp list the same evening.</p></div>
         </li>
       </ol>
+      <p class="standin-note feat-note">The room photos in this section are stand-ins from other houses; the agency's own photos replace them.</p>
     </div>
   </div>
 </section>
@@ -1064,7 +1057,7 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
     </div>
     <ol class="steps" id="steps">
       <li class="step" style="--i:0">
-        <figure class="ph t-warm" style="position:relative" data-replace="process step 1: a house from that day's shortlist, photographed by the agent">
+        <figure class="ph t-warm" style="position:relative" data-replace="process step 1: the agency's own photo of a house from a real shortlist">
           <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&h=800&q=65&auto=format&fit=crop" width="600" height="800" loading="lazy" alt="White two-storey house with a timber-lined overhang and a long pool in front">
           <span class="num" aria-hidden="true">01</span>
         </figure>
@@ -1073,7 +1066,7 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
         <p>Send the phase, size and budget. Bilal replies with 4 to 6 houses, real photos and each file's status, the same day.</p>
       </li>
       <li class="step" style="--i:1">
-        <figure class="ph t-warm" style="position:relative" data-replace="process step 2: the agent showing a buyer around inside a house">
+        <figure class="ph t-warm" style="position:relative" data-replace="process step 2: the agency's own photo inside a house on a viewing (with permission)">
           <img src="https://images.unsplash.com/photo-1600047508788-786f3865b4b9?w=600&h=800&q=65&auto=format&fit=crop" width="600" height="800" loading="lazy" alt="Entrance hall with an open timber staircase, a dark front door and a lounge beyond">
           <span class="num" aria-hidden="true">02</span>
         </figure>
@@ -1091,7 +1084,7 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
         <p>Ownership, dues and NDC confirmed with DHA before any money moves. Then a token, usually 10% of the price, against a signed receipt.</p>
       </li>
       <li class="step" style="--i:3">
-        <figure class="ph t-warm" style="position:relative" data-replace="process step 4: the new owners in their kitchen, with permission">
+        <figure class="ph t-warm" style="position:relative" data-replace="process step 4: the agency's own photo of a handover, or the transfer office front">
           <img src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?w=600&h=800&q=65&auto=format&fit=crop" width="600" height="800" loading="lazy" alt="White kitchen with marble worktops, a range cooker and open shelves">
           <span class="num" aria-hidden="true">04</span>
         </figure>
@@ -1105,7 +1098,7 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
       <output aria-live="polite">1 / 4</output>
       <button class="round" type="button" data-next aria-label="Next step"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
     </div>
-    <div class="proc-cta"><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20send%20me%20a%20shortlist.%20Phase%3A%20%20Size%3A%20%20Budget%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Send us your phase and budget</a></div>
+    <div class="proc-cta"><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20send%20me%20a%20shortlist.%20Phase%3A%20%20Size%3A%20%20Budget%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Send us your phase and budget</a><p class="standin-note">Step photos are stand-ins from elsewhere, with no real client in them.</p></div>
   </div>
 </section>
 
@@ -1145,9 +1138,10 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
   <div class="wrap">
     <div class="story-grid">
       <div class="story-photo">
-        <figure class="px ph t-warm" data-replace="story: the office front, or a street the family has sold on for years">
-          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=1100&q=65&auto=format&fit=crop" width="1200" height="1100" loading="lazy" alt="White three-storey house with glass balconies and a pool, under a clear blue sky">
+        <figure class="px ph t-warm" data-replace="story: the office front in Phase 6, or an old photo of the Phase 3 office">
+          <img src="jasmine-block-bahria-town-lahore.jpg" width="960" height="960" loading="lazy" alt="A residential street in Jasmine Block, Bahria Town Lahore, at dusk: two-storey houses with gabled roofs, a wooden gate and a balcony in the foreground">
         </figure>
+        <p class="story-cap">Jasmine Block, Bahria Town Lahore, one of the areas we cover (not our office). Photo: <a href="https://commons.wikimedia.org/wiki/File:Jasmine_Block,_Bahria_Town,_Lahore.jpg" target="_blank" rel="noopener">AlidPedian, CC BY 4.0</a>, via Wikimedia Commons.</p>
         <svg class="stamp" viewBox="0 0 100 100" role="img" aria-label="Bahria and DHA Homes, DHA Lahore, since 2006">
           <circle cx="50" cy="50" r="49"/><path id="stamp-arc" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" fill="none"/>
           <text><textPath href="#stamp-arc" textLength="236" lengthAdjust="spacing">DHA Lahore • Family-run • Since 2006 •</textPath></text>
@@ -1177,36 +1171,52 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
   </div>
 </section>
 
-<!-- ============ TEAM: portrait-grid-sheet (initials until real portraits exist) ============ -->
-<section class="section" id="agents" aria-labelledby="agents-h" data-shift="sand">
+<!-- ============ TEAM: care-team-by-role (initials until real portraits exist) ============ -->
+<section class="section tm-band" id="agents" aria-labelledby="agents-h" data-shift="sand">
   <div class="wrap">
     <div class="tm-head">
       <div>
         <span class="chip"><span class="no">06</span> Agents</span>
-        <h2 id="agents-h">Eight agents, one family, one office in Phase 6</h2>
+        <h2 id="agents-h">Who looks after you</h2>
       </div>
-      <p class="who">Mushtaq sahib, his son and daughter, and five agents who have been with the family for years. Tap a name for what they handle and how to reach them.</p>
+      <p class="who">Rabia answers your first message, an agent who knows your phase shows you round, and Kashif takes the file through the DHA transfer office. Nine people, one family office in Phase 6.</p>
     </div>
-    <!-- [REPLACE] names, roles, bios and card numbers: the agency's real staff. No faces until real portraits exist, all shot the same way: initials only. -->
-    <ul class="tm-grid" data-tm>
-      <li style="--i:0"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b0"><span class="tm-face" aria-hidden="true"><b>MA</b><small>Portrait to come</small></span><span class="nm">Mushtaq Ahmed</span><span class="rl">Founder · plots and old files</span></button>
-        <template id="b0"><span class="tm-face" aria-hidden="true"><b>MA</b></span><h2 id="bio-h">Mushtaq Ahmed</h2><p class="rl">Founder · plots and old files</p><p>Opened the office in Phase 3 in 2006 with a landline and a map of every block. Still the one to ask about an old allotment file, a corner plot or a block that is waiting on possession.</p><dl><dt>Works in</dt><dd>Phase 7, Phase 9 Prism</dd><dt>With us</dt><dd>Since 2006</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Mushtaq%20sahib%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Mushtaq sahib on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
-      <li style="--i:1"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b1"><span class="tm-face" aria-hidden="true"><b>BM</b><small>Portrait to come</small></span><span class="nm">Bilal Mushtaq</span><span class="rl">Houses to buy and sell</span></button>
-        <template id="b1"><span class="tm-face" aria-hidden="true"><b>BM</b></span><h2 id="bio-h">Bilal Mushtaq</h2><p class="rl">Houses to buy and sell</p><p>Mushtaq sahib's son. Prices a house against what actually sold on the same street, then walks buyers through three of them in one afternoon.</p><dl><dt>Works in</dt><dd>Phase 6, Phase 8</dd><dt>With us</dt><dd>Since 2011</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Bilal%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Bilal on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
-      <li style="--i:2"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b2"><span class="tm-face" aria-hidden="true"><b>SM</b><small>Portrait to come</small></span><span class="nm">Sana Mushtaq</span><span class="rl">Rentals and owners abroad</span></button>
-        <template id="b2"><span class="tm-face" aria-hidden="true"><b>SM</b></span><h2 id="bio-h">Sana Mushtaq</h2><p class="rl">Rentals and owners abroad</p><p>Finds tenants for families who live in Dubai, Toronto or Manchester, collects the rent and sends a monthly statement with photos after every visit.</p><dl><dt>Works in</dt><dd>All phases</dd><dt>With us</dt><dd>Since 2016</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Sana%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Sana on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
-      <li style="--i:3"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b3"><span class="tm-face" aria-hidden="true"><b>IA</b><small>Portrait to come</small></span><span class="nm">Imran Akhtar</span><span class="rl">Houses in Phase 4 and 5</span></button>
-        <template id="b3"><span class="tm-face" aria-hidden="true"><b>IA</b></span><h2 id="bio-h">Imran Akhtar</h2><p class="rl">Houses in Phase 4 and 5</p><p>Knows the older, settled blocks: which houses need a new roof, which lawns flood, which lanes are quiet after Maghrib.</p><dl><dt>Works in</dt><dd>Phase 4, Phase 5</dd><dt>With us</dt><dd>Since 2013</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Imran%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Imran on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
-      <li style="--i:4"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b4"><span class="tm-face" aria-hidden="true"><b>WH</b><small>Portrait to come</small></span><span class="nm">Waqas Hussain</span><span class="rl">Houses and plots, Phase 8 and 9</span></button>
-        <template id="b4"><span class="tm-face" aria-hidden="true"><b>WH</b></span><h2 id="bio-h">Waqas Hussain</h2><p class="rl">Houses and plots, Phase 8 and 9</p><p>Covers the newer phases by the airport and Ring Road, where most plots change hands and new builds go up.</p><dl><dt>Works in</dt><dd>Phase 8, Phase 9 Prism</dd><dt>With us</dt><dd>Since 2017</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Waqas%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Waqas on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
-      <li style="--i:5"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b5"><span class="tm-face" aria-hidden="true"><b>KM</b><small>Portrait to come</small></span><span class="nm">Kashif Mehmood</span><span class="rl">Files, NDC and transfers</span></button>
-        <template id="b5"><span class="tm-face" aria-hidden="true"><b>KM</b></span><h2 id="bio-h">Kashif Mehmood</h2><p class="rl">Files, NDC and transfers</p><p>Checks every file before money moves, books the transfer slot at the DHA office and goes with you on the day.</p><dl><dt>Works in</dt><dd>DHA transfer office</dd><dt>With us</dt><dd>Since 2012</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Kashif%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Kashif on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
-      <li style="--i:6"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b6"><span class="tm-face" aria-hidden="true"><b>AK</b><small>Portrait to come</small></span><span class="nm">Ayesha Kamal</span><span class="rl">Houses and portions to rent</span></button>
-        <template id="b6"><span class="tm-face" aria-hidden="true"><b>AK</b></span><h2 id="bio-h">Ayesha Kamal</h2><p class="rl">Houses and portions to rent</p><p>Handles tenants: viewings, the agreement, police verification and the handover list with meter readings.</p><dl><dt>Works in</dt><dd>Phase 5, Phase 6</dd><dt>With us</dt><dd>Since 2019</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Ayesha%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Ayesha on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
-      <li style="--i:7"><button class="tm-p" type="button" aria-haspopup="dialog" aria-controls="bio" data-bio="b7"><span class="tm-face" aria-hidden="true"><b>ZA</b><small>Portrait to come</small></span><span class="nm">Zeeshan Ali</span><span class="rl">Bahria Town Lahore</span></button>
-        <template id="b7"><span class="tm-face" aria-hidden="true"><b>ZA</b></span><h2 id="bio-h">Zeeshan Ali</h2><p class="rl">Bahria Town Lahore</p><p>The office's one agent across the river in Bahria Town, for houses to buy or rent and plot files on installments.</p><dl><dt>Works in</dt><dd>Bahria Town Lahore</dd><dt>With us</dt><dd>Since 2018</dd><dt>Agent card</dt><dd>0000 (sample)</dd></dl><a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20please%20pass%20this%20to%20Zeeshan%3A%20" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Ask for Zeeshan on WhatsApp</a><a class="btn btn-ghost btn-lg" href="tel:+923005550188"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a><p class="note">One number for everyone: say who you'd like and we pass it on.</p></template></li>
-    </ul>
-    <p class="tm-foot">Names, bios and agent card numbers are samples for this demo. Portraits replace the initials once the family has them taken, all in one light.</p>
+    <!-- [REPLACE] names, roles and DHA card numbers: the agency's real staff, as DHA writes them. No faces until real portraits exist, all shot the same way: initials only. -->
+    <div class="tm-groups" data-tm>
+      <div class="tm-group" style="--g:0">
+        <h3 id="tg-1">Front desk<small>Your first message</small></h3>
+        <ul aria-labelledby="tg-1">
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">RN</span><span><span class="nm">Rabia Naveed</span><span class="rl">Answers 0300 555 0188, Mon to Sat, 10&nbsp;to&nbsp;7</span></span></li>
+        </ul>
+      </div>
+      <div class="tm-group" style="--g:1">
+        <h3 id="tg-2">Houses to buy or sell<small>Shows you round</small></h3>
+        <ul aria-labelledby="tg-2">
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">BM</span><span><span class="nm">Bilal Mushtaq</span><span class="rl">Phase 6 and 8 · DHA card 0000</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">IA</span><span><span class="nm">Imran Akhtar</span><span class="rl">Phase 4 and 5 · DHA card 0000</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">WH</span><span><span class="nm">Waqas Hussain</span><span class="rl">Phase 8 and 9 Prism · DHA card 0000</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">ZA</span><span><span class="nm">Zeeshan Ali</span><span class="rl">Bahria Town Lahore · card 0000</span></span></li>
+        </ul>
+      </div>
+      <div class="tm-group" style="--g:2">
+        <h3 id="tg-3">Houses to rent<small>Tenants and owners abroad</small></h3>
+        <ul aria-labelledby="tg-3">
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">SM</span><span><span class="nm">Sana Mushtaq</span><span class="rl">Owners abroad, rent collection · DHA card 0000</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">AK</span><span><span class="nm">Ayesha Kamal</span><span class="rl">Tenants, agreements, police verification · DHA card 0000</span></span></li>
+        </ul>
+      </div>
+      <div class="tm-group" style="--g:3">
+        <h3 id="tg-4">Plots, files and transfer<small>Before any money moves</small></h3>
+        <ul aria-labelledby="tg-4">
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">MA</span><span><span class="nm">Mushtaq Ahmed</span><span class="rl">Founder, 2006 · plots and old allotment files</span></span></li>
+          <li class="tm-p"><span class="tm-face" aria-hidden="true">KM</span><span><span class="nm">Kashif Mehmood</span><span class="rl">NDC and transfer at the DHA office · DHA card 0000</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tm-end">
+      <a class="btn btn-primary btn-lg" href="https://wa.me/923005550188?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20viewing%20in%20DHA%20Lahore." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Book a viewing</a>
+      <p class="tm-foot">Names and card numbers are samples for this demo. One number reaches everyone: say who you'd like and Rabia passes it on. Portraits replace the initials once the family has them taken, all in one light.</p>
+    </div>
   </div>
 </section>
 
@@ -1351,7 +1361,7 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
 
 <!-- ============ FOOTER: scene-photo-glass-bar ============ -->
 <footer class="site-footer" aria-labelledby="close-h">
-  <figure class="scene" data-replace="footer: one of the agency's houses at dusk, entrance lit">
+  <figure class="scene" data-replace="footer: a calm, wide photo of a DHA street the agency works on, at dusk (the agency's own)">
     <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1600&h=2000&q=60&auto=format&fit=crop" width="1600" height="2000" loading="lazy" alt="">
   </figure>
   <div class="wrap">
@@ -1381,7 +1391,7 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
       <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&h=700&q=60&auto=format&fit=crop&crop=bottom" width="800" height="700" loading="lazy" alt="">
     </figure>
     <div class="glass">
-      <p>© 2026 Bahria &amp; DHA Homes · listings, prices and names are samples</p>
+      <p>© 2026 Bahria &amp; DHA Homes · listings, prices and names are samples; photos are stand-ins</p>
       <p class="made">Made with TasteKit · <a href="../playground/index.html?q=Bahria%20%26%20DHA%20Homes%2C%20a%20family-run%20real%20estate%20agency%20in%20DHA%20Lahore%20since%202006%2C%201%2C200%2B%20families%20moved%2C%20houses%20and%20plots%20for%20sale%20and%20rent%2C%20WhatsApp%200300%205550188%2C%20book%20a%20viewing">try this brief</a> · <a href="tastekit-spec.md">read the spec</a></p>
       <div class="socials">
         <a href="https://wa.me/923005550188" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
@@ -1396,13 +1406,6 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
   <a class="btn btn-primary grow" href="https://wa.me/923005550188?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20viewing%20in%20DHA%20Lahore." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Book a viewing</a>
   <button class="btn wa" type="button" data-open-sheet aria-haspopup="dialog" aria-controls="sheet" aria-label="Search homes and plots"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
 </div>
-
-<dialog class="bio" id="bio" aria-labelledby="bio-h">
-  <div class="bio-in">
-    <div class="bio-top"><button class="round" type="button" data-bio-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
-    <div class="bio-body" data-bio-body></div>
-  </div>
-</dialog>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
   <form class="sheet-in" id="sheet-form" method="dialog">
@@ -1517,17 +1520,9 @@ dialog.bio::backdrop { background: color-mix(in oklch, var(--primary-950) 45%, t
     row.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd); upd();
   });
 
-  /* ---------- Team: a person opens their bio in a sheet (portrait-grid-sheet) ---------- */
-  const bio = $('#bio'); const bioBody = $('[data-bio-body]'); let bioFrom = null;
-  $$('.tm-p').forEach((b) => b.addEventListener('click', () => {
-    bioFrom = b; bioBody.replaceChildren(document.getElementById(b.dataset.bio).content.cloneNode(true));
-    bio.showModal(); document.documentElement.style.overflow = 'hidden'; bio.querySelector('[data-bio-close]').focus();
-  }));
-  bio.addEventListener('close', () => { document.documentElement.style.overflow = ''; bioFrom && bioFrom.focus({ preventScroll: true }); });
-  bio.querySelector('[data-bio-close]').addEventListener('click', () => bio.close());
-  bio.addEventListener('click', (e) => { if (e.target === bio) bio.close(); });
-  const tmGrid = $('[data-tm]');
-  if (tmGrid) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tmGrid.classList.add('is-in'); o.disconnect(); } }, { threshold: .15 }).observe(tmGrid);
+  /* ---------- Team: groups fade in one after another (care-team-by-role) ---------- */
+  const tmGroups = $('[data-tm]');
+  if (tmGroups) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tmGroups.classList.add('is-in'); o.disconnect(); } }, { threshold: .1 }).observe(tmGroups);
 
   /* ---------- Word rise (word-rise-css recipe) ---------- */
   if (document.documentElement.classList.contains('motion-ok')) {
