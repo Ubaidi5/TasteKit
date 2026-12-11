@@ -194,7 +194,7 @@ export const PHONES = {
 .qp14 .qp-l { border-top: 1px solid #142320; } .qp14 .qpx-r { border-color: #cfdad7; } .qp14 .qpx-pm { color: #127a6a; } .qp14 .qpx-a { color: #3f504c; } .qp14 .qpx-a b { color: #142320; }
 .qp14 .qp-sig { display: block; margin-top: 10px; font: 400 11.5px/1.4 "JetBrains Mono"; color: #5d6f6b; } .qp14 .qpx-btn { margin-top: 22px; background: #127a6a; color: #fff; }`,
     html: `<div class="ph qp14"><p class="qpx-cap">Clear Skin Clinic · Karachi</p><h2>Your questions, answered by your dermatologist.</h2>
-  <div class="qp-dr">${img("doctor", "", 160, "&h=160&crop=faces", "Dr Omar Farooq")}<span>Dr Omar Farooq<small>FCPS Dermatology · PMDC 41827<br>reviewed 12 March 2026</small></span></div>
+  <div class="qp-dr">${img("doctor", "", 160, "&h=160&crop=faces", "Dr Omar Farooq")}<span>Dr Omar Farooq<small>FCPS Dermatology · PMDC 00000-D<br>reviewed 12 March 2026</small></span></div>
   <div class="qp-l">${q("Is laser hair removal safe for darker skin?", "<b>Yes, with the right laser.</b> We use a long-pulse Nd:YAG for skin types IV–VI and test a small patch first.<span class=\"qp-sig\">Dr Omar Farooq · reviewed 12 Mar 2026</span>", true)}${q("How many sessions for acne scars?")}${q("Can I use retinol while pregnant?")}${q("Will a chemical peel make me peel for days?")}</div>
   <span class="qpx-btn">Book a consultation</span></div>`,
   }),

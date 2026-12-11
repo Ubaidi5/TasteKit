@@ -1773,6 +1773,8 @@ t("contact: picked by what the visitor does and the channels the brief really ha
     const spec = buildSpec(d.direction, d.brief, dna);
     assert.match(spec, /## Contact — /);
     assert.ok(spec.indexOf("## Contact — ") < spec.indexOf("## Footer — "), "contact sits before the footer");
+    const secs = dna.layout.sections.map((x) => x.slot).filter((x) => x !== "footer");
+    assert.equal(secs[secs.length - 1], "contact-booking", `${q}: contact is the last section before the footer (${secs.join(", ")})`);
   }
   const none = slots("an accounting SaaS");
   assert.ok(!none.dna.contact, "a SaaS page with no booking or contact ask gets no contact section");

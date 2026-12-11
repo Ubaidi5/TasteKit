@@ -506,7 +506,7 @@ BOOK WITH A SPECIALIST   (All) (Orthodontics) (Implants) (Kids)
 ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
 │ [face] Dr Sana│ │ [face] Dr Omar│ │ [SR] Dr Saira │
 │ Orthodontist │ │ Implants     │ │ Paediatric   │
-│ PMDC 12345-D │ │ PMDC 23456-D │ │ PMDC 34567-D │
+│ PMDC 00000-D │ │ PMDC 00000-D │ │ PMDC 00000-D │
 │ Urdu, English│ │ Urdu, Punjabi│ │ Urdu, English│
 │ Rs 3,000     │ │ Rs 3,500     │ │ Rs 2,500     │
 │[Today 5:30][Tue 10:00][Tue 11:30]  More times →

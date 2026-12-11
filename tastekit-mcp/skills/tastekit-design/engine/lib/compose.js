@@ -418,6 +418,13 @@ export function pickLayout(words, niche, rand, slots, primary, brief) {
         const at = ["cta", "footer"].map((x) => order.indexOf(x)).find((i) => i > 0) ?? order.length;
         order = [...order.slice(0, at), "contact-booking", ...order.slice(at)];
     }
+    // The contact section is always the last section before the footer, whatever the niche's own order says.
+    if (!slots && order.includes("contact-booking")) {
+        order = order.filter((x) => x !== "contact-booking");
+        const foot = order.indexOf("footer");
+        const at = foot >= 0 ? foot : order.length;
+        order = [...order.slice(0, at), "contact-booking", ...order.slice(at)];
+    }
     const offer = slots ? { order, leftOut: [] } : dropUnofferedSections(order, niche?.id, brief);
     order = offer.order;
     offer.leftOut.push(...statsDrop);
