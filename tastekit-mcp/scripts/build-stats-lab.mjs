@@ -159,7 +159,7 @@ ${renders.join("\n")}
 ${bar("stats", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 02 · Stats Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
+    <p class="hl-k mono rv"><span>Lab 03 · Stats Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} ways</span><em>to prove it with a number.</em></h1>
     <p class="hl-side rv" style="--d:.15s">A stats section is not four icon cards of '10K+ Happy Customers' counting up from zero. Each recipe here was studied from 838 Dribbble shots (about 180 looked at closely) and shaped by what the number is: a total, a change, a trend, a share, a place, a grade, a live reading. Each names what it needs from the client, what it owes to stay honest (unit, period, source), and how it is rebuilt for a thumb at 375px. TasteKit only adds the section when the brief has real figures, and picks one; you can also ask for one by name.</p>
   </section>

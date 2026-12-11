@@ -29,6 +29,8 @@ const { statsCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/stats.j
 const { STATS_RECIPES, STATS_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/stats.js")).href);
 const { faqCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/faq.js")).href);
 const { FAQ_RECIPES, FAQ_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/faq.js")).href);
+const { navCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/nav.js")).href);
+const { NAV_RECIPES } = await import(pathToFileURL(join(ROOT, "dist/data/nav.js")).href);
 const write = (rel, text) => {
   const p = join(SK, rel);
   mkdirSync(dirname(p), { recursive: true });
@@ -375,6 +377,12 @@ console.error(`skills built: ${readdirSync(SK).map((d) => `${d} (${count(d)} md)
   let md = banner + faqCatalog() + "\n\n# Every FAQ on phones\n" + FAQ_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
   for (const p of FAQ_RECIPES) md += "\n" + faqCatalog(p.id).replace(/^- \*\*Every FAQ on phones:\*\*.*\n?/m, "").replace(/^- \*\*Every FAQ earns its place and works for everyone:\*\*.*\n?/m, "") + "\n";
   write("tastekit-layout/references/faq.md", md);
+}
+// ---------- nav catalog ----------
+{
+  let md = banner + navCatalog() + "\n\n# Full recipes\n";
+  for (const p of NAV_RECIPES) md += "\n" + navCatalog(p.id).replace(/^- \*\*Every header on phones:\*\*.*\n?/m, "").replace(/^- \*\*Every header works for everyone:\*\*.*\n?/m, "") + "\n";
+  write("tastekit-layout/references/nav.md", md);
 }
 
 

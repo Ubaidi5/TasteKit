@@ -191,6 +191,13 @@ float hash12(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 
 Fallback: The section's own CSS background is four radial-gradients built from the same --fx-c1..4 vars, so with no WebGL2 (or on context loss) the hero still shows a static brand mesh. Canvas fades in over it only after the first frame renders.
 Performance: 1 draw call, fragment-only (3 gradient-noise lookups + domain warp). Renders at 0.5x of min(dpr,2) — soft gradients look identical and cost 4x less. 60fps on integrated GPUs; reads brand vars again on class/style/data-theme change. Hash dither removes 8-bit banding.
 Don't use for: Brand is quiet/luxury/editorial (it reads "tech startup"); more than one per page; behind long body text (contrast shifts as colours move — keep copy on a solid card or pick colours that all pass contrast with the text).
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -378,6 +385,13 @@ float hash12(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 
 Fallback: Section background is a radial-gradient of --fx-ink mixed into --fx-bg (color-mix), i.e. the same mood without grain. For a grain-only fallback you can also layer an inline SVG feTurbulence data-URI as background-image.
 Performance: 1 draw call; ~8 noise evals/pixel at 1x of min(dpr,2) (grain must be device-pixel sharp). Grain re-seeds at 24fps and frames between grain ticks are skipped entirely, so a 120Hz display draws 24 frames/s.
 Don't use for: Behind small body copy (grain lowers legibility); brands that must feel clinical/clean (health-clinic, law); already-noisy photography.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -558,6 +572,13 @@ else { img.addEventListener('load', init, { once: true }); img.addEventListener(
 Fallback: The real <img> sits under the canvas and is the content (alt text, LCP, right-click save). If WebGL2 is missing, the image is cross-origin without CORS headers, or the context is lost, the canvas is hidden and the plain image remains. Touch devices get the plain image too (no hover).
 Performance: 2 passes/frame (128x128 half-float flowmap ping-pong + 1 fullscreen triangle). Loop only runs for 2.5s after the last pointer move (idleAfter), so an idle page costs 0 GPU. OGL core+Flowmap ≈35KB gz over ~22 small ESM requests. No effect on touch: plain <img>.
 Don't use for: Product images where colour accuracy matters at the moment of hover (the chromatic split shifts colours); grids with >6 instances (one WebGL context each — browsers cap ~16; use one shared fixed canvas like scroll-image-planes instead); images without CORS headers.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -755,6 +776,13 @@ else (() => {
 Fallback: Images are ordinary <img> elements in a CSS grid; they are only made transparent (opacity:0) while the lifecycle reports data-fx-state="running" AND that image's texture has loaded. No WebGL, reduced motion, CORS failure or context loss = normal image grid.
 Performance: ONE fixed viewport canvas for all images (1 draw call per visible image, 24x8 segment plane shared). getBoundingClientRect per image per frame; frames with no scroll/velocity/resize are skipped. Native scroll can lag WebGL by a frame on some browsers — Codrops notes perfect sync needs a JS smooth-scroller (e.g. Lenis); without one keep --fx-bend small.
 Don't use for: Reduced motion (recipe does not start — plain grid); long product listings/e-commerce category pages (scroll performance > flourish); mobile Safari with heavy pages; any page where images must be crisp text (screenshots, charts).
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -970,6 +998,13 @@ else (async () => {
 Fallback: The heading is real text with a CSS gradient fill from --fx-c1 to --fx-c2; it only becomes transparent once the canvas has drawn its first frame (.is-ready). No WebGL = gradient-filled heading. Screen readers always read the <h1>.
 Performance: 1 draw call (gl.POINTS), zero per-frame CPU work: start/target/seed live in one static VBO, assembly + shimmer + cursor push are in the vertex shader. Budget 7000 desktop / 3500 mobile. Rebuilds on resize (debounced 180ms). Loop stops 7s after last pointer move.
 Don't use for: Long or multi-line headlines (sampling assumes one line); body text; brands whose wordmark must be exact (particles soften letterforms — use for a word, not a logo lockup with fine detail); low-end Android with >5000 points.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -1153,6 +1188,13 @@ else {
 Fallback: Section gets a repeating-linear-gradient of thin --fx-c1 stripes on --fx-bg until the canvas is ready (.is-ready removes it). No WebGL = static striped texture in brand colours.
 Performance: 1 draw call; cost = lines x pixels (28 lines ≈ 28 sin-sums per pixel — cheap, no noise). Analytic slope keeps width even at any angle. Transparent canvas, so page background shows through.
 Don't use for: Organic/warm brands (reads as tech); count > 40 on 4K screens with weak GPUs; directly behind long paragraphs.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -1335,6 +1377,13 @@ float hash12(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 
 Fallback: Plain --fx-bg background. For a richer no-WebGL fallback, export one frame (canvas.toDataURL() in devtools) as a WebP/SVG and set it as the section background-image; the canvas fades in over it.
 Performance: 1 draw call, 8 gradient-noise evals/pixel; every 5th contour is an index line (heavier), like a real map. Cursor raises a hill. Use at 1x for crisp lines.
 Don't use for: Copy sits directly on dense contours (add a solid panel or lower --fx-levels to ~12); playful/kids brands; more than one per page.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -1523,6 +1572,13 @@ float hash12(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 
 Fallback: Section background is a vertical gradient from --fx-bg (sky) to --fx-ground, matching the fogged horizon of the 3D view. Pair with a static aerial/topo photo for a richer fallback.
 Performance: 1 mesh, 160x160 segments desktop / 96x96 mobile (51k/18k tris), noise in the vertex shader so the terrain scrolls forever with no CPU work; flat-shaded normals via dFdx/dFdy. OGL ≈30KB gz. Fog hides the far edge.
 Don't use for: The hero must show the actual building/product (use a photo); dense UI pages; when 2D topography-contours would say the same thing for 1/10th the cost.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -1721,6 +1777,13 @@ else { img.addEventListener('load', init, { once: true }); img.addEventListener(
 Fallback: The <img> underneath gets a CSS grayscale+contrast filter so the no-WebGL state still reads as a graphic treatment. For a closer CSS-only look use mix-blend-mode: multiply over a --fx-paper background.
 Performance: 1 draw call, 2 texture reads/pixel. Image is static, so the loop only runs while the lens moves (idleAfter 1.2s) — idle cost 0. Bayer 8x8 threshold computed with integer bit-ops (no lookup texture).
 Don't use for: Photos of people/products the customer must judge (dither destroys detail); accessibility-critical imagery; luxury/beauty brands.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -1900,6 +1963,13 @@ else {
 Fallback: A static CSS radial-gradient of concentric brand-coloured rings on --fx-bg (looks like a frozen tunnel).
 Performance: 1 draw call, no noise — polar mapping (1/r depth) + fwidth lines. 0.75x resolution. Scroll velocity adds speed that decays in ~1s.
 Don't use for: Anything calm/trust-based (health, law, finance); vestibular-sensitive audiences — radial forward motion is the classic trigger, so reduced motion shows a still frame and it should never autoplay full-viewport behind reading content.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -2067,6 +2137,13 @@ else {
 Fallback: None needed: on touch devices, with reduced motion, or without WebGL2 the overlay is hidden and the native cursor is untouched. (A CSS-only alternative is a single 40px circle div following the pointer with transform + mix-blend-mode.)
 Performance: Full-viewport fixed canvas at 1x DPR, 7-ball field sum per pixel, 1 draw call. Spring chain on CPU (7 bodies). Loop stops 1.5s after the pointer stops. Fine pointers only.
 Don't use for: Touch-first audiences (disabled anyway); forms, checkout, dashboards (cursor decoration hurts precision tasks); reduced motion (disabled); combined with other cursor effects.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -2293,6 +2370,13 @@ async function landMask(url) {
 Fallback: CSS draws a flat disc (--fx-fill) with a --fx-glow halo where the globe sits. No WebGL2 = disc + copy. If the mask image fails (CORS/offline), the globe still renders as an abstract dotted sphere (every third Fibonacci point).
 Performance: 4 draw calls (body sphere, ~5.4k land points from 18k Fibonacci samples (9k on mobile), arcs as GL_LINES, hub points). OGL ≈30KB gz. Mask: the default three.js earth_specular_2048.jpg is 218KB — host your own 512x256 1-bit PNG (~5KB) in production. Drag uses touch-action:pan-y so vertical page scroll still works.
 Don't use for: Local businesses (a globe claims global scale you may not have); when the map must be accurate/interactive (use a real map lib); stacked with another 3D hero.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -2467,6 +2551,13 @@ function contactShadow() {
 Fallback: A real <img> poster (replace the blank SVG with a studio render of the product, same framing) sits under the canvas and is hidden only after the first WebGL frame. No WebGL / reduced data = poster image. Reduced motion = one static 3/4 frame, drag still works.
 Performance: three@0.187.0 (+esm bundle 186KB gz) + GLTFLoader 26KB gz + RoomEnvironment 2KB. Studio reflections from RoomEnvironment (no HDR download). Fake contact shadow = 1 textured plane (no shadow maps). Keep GLB < 2MB, < 100k tris; Draco/KTX2 need extra decoders (+ wasm), so prefer gltf-transform meshopt-free simplify + WebP textures. Inertial drag, touch-action:pan-y.
 Don't use for: No real 3D model exists and the placeholder would stay (ship a photo instead); catalog grids (one WebGL context per card is a crash risk); LCP-critical above-the-fold on mobile without the poster image.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -2632,6 +2723,13 @@ function brandMatcap() {
 Fallback: The <h1> is real text styled in --fx-base with a hard --fx-shade text-shadow (a flat "extruded" look). It turns transparent only after the first WebGL frame, so no-WebGL, font-load failure and SEO all keep the real heading.
 Performance: 1 mesh, MeshMatcapMaterial (no lights, 1 texture lookup) with a matcap painted at runtime from brand vars. three +esm 186KB gz + FontLoader/TextGeometry 3KB + font JSON (helvetiker_bold 60KB raw; subset your font). curveSegments 8.
 Don't use for: Words longer than ~8 characters; luxury/editorial brands (reads toy-like); when the font licence forbids conversion; when the CSS text-shadow version already does the job.
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -2795,6 +2893,13 @@ const canvas = root.querySelector('canvas');
 Fallback: CSS draws flat pastel circles (one per --fx-c var) on --fx-bg in roughly the same positions as the 3D objects; removed once WebGL is ready. Best fallback in production: a pre-rendered PNG/WebP of the scene as background-image.
 Performance: 4 meshes + 1 shadow-only floor = 5 draws + 4 shadow-pass draws. One 1024² shadow map (512² on mobile), radius 8. three +esm 186KB + RoomEnvironment + RoundedBoxGeometry ≈4KB. NOTE r187 removed PCFSoftShadowMap (logs a warning and falls back) — use PCFShadowMap + shadow.radius or VSMShadowMap.
 Don't use for: Serious/regulated brands (law, finance compliance pages); when Spline/Blender stills would do (a pre-rendered WebP is 0 JS and looks identical if nothing needs to move).
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.
 
 ---
 
@@ -2980,3 +3085,10 @@ function textTexture(gl) {
 Fallback: The real text is a CSS keyframe ticker (translateX from 100vw to -100%) — flat but moving; it stops under prefers-reduced-motion and is hidden once the WebGL band renders. Screen readers read the <p> once (it is never duplicated in the DOM).
 Performance: 1 draw call: text rasterised once into a canvas texture with REPEAT wrap; scrolling is a UV offset. 96-segment plane bent in the vertex shader with per-column rotation so glyphs stay perpendicular. OGL ≈32KB gz.
 Don't use for: Essential information (marquee text is hard to read — never put prices/dates only there); more than one marquee per viewport; reduced motion (static frame / CSS ticker stopped).
+WebGL rules:
+- Use 3D/WebGL only when it carries the brand idea (a product you can turn, a network that spans the globe, land an architect builds on). If the effect could be swapped onto any other site unchanged, it is decoration — prefer one CSS/2D recipe or none.
+- Max ONE WebGL effect per viewport and at most two per page; never two WebGL contexts visible at once. Browsers cap live contexts (~16) and each costs memory; for many images use one shared fixed canvas (scroll-image-planes pattern), never one canvas per card.
+- Default to raw WebGL2 (0KB) for full-screen 2D shaders, OGL (~30KB gz) for planes/points/meshes, three.js (186KB gz +esm) only for PBR lighting, shadows, GLTF or TextGeometry.
+- LCP: the canvas must never be the LCP element. Keep the headline/hero image as real DOM; the canvas starts at opacity:0 and fades in after its first frame (.is-ready). Load three.js scenes after first paint (type="module" is deferred by default) and give 3D heroes a poster <img> with the same framing.
+- Never hide content behind WebGL: headings rendered as particles/3D stay as real <h1> (color:transparent or opacity:0, never display:none/visibility:hidden) so screen readers and search engines read them; canvases get aria-hidden="true".
+- prefers-reduced-motion: render exactly one static, well-composed frame (startTime chosen so the frame looks finished — particles assembled, gradient mixed) and no loop. Effects whose only content is motion (scroll-bend planes, cursor blobs) do not start at all. Listen for changes to the media query.

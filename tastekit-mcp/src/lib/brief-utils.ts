@@ -32,6 +32,8 @@ export interface Brief {
   stats?: string;
   /** an FAQ recipe or family from the FAQ catalog (id or name) */
   faq?: string;
+  /** a nav (header) recipe or family from the nav catalog (id or name) */
+  nav?: string;
 }
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";

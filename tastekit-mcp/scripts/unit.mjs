@@ -41,6 +41,8 @@ import { STATS_RECIPES, STATS_FAMILIES, STATS_PHONE_LAYOUTS, STATS_PHONE_RULES, 
 import { askedStats, briefFigures, pickStats, statsBlock, statsCatalog } from "../dist/lib/stats.js";
 import { FAQ_RECIPES, FAQ_FAMILIES, FAQ_PHONE_LAYOUTS, FAQ_PHONE_RULES, FAQ_WRITING_RULES, getFaq } from "../dist/data/faq.js";
 import { FAQ_ASK, FAQ_SIGNAL, askedFaq, faqBlock, faqCatalog, pickFaq } from "../dist/lib/faq.js";
+import { NAV_RECIPES, NAV_FAMILIES, NAV_PHONE_MENUS, NAV_PHONE_RULES, NAV_A11Y_RULES, getNav } from "../dist/data/nav.js";
+import { askedNav, briefPageCount, heroIsPhoto, navBlock, navCatalog, pickNav } from "../dist/lib/nav.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -1351,6 +1353,114 @@ t("faq: the full recipe and the spec block carry the disclosure rules and the ph
     assert.match(blk, /aria-expanded/, `${r.id}: the widget rule travels with the block`);
     assert.match(blk, /FAQPage/, `${r.id}: the structured-data rule travels with the block`);
     assert.ok(blk.length < 1300, `${r.id}: the spec block stays compact (${blk.length})`);
+  }
+});
+
+t("nav: catalog is complete, every recipe pairs with a phone menu and keeps the accessibility rules, and every niche has a choice", () => {
+  const ids = new Set();
+  const menus = Object.keys(NAV_PHONE_MENUS);
+  assert.ok(NAV_RECIPES.length >= 20 && NAV_RECIPES.length <= 24, `20–24 recipes (${NAV_RECIPES.length})`);
+  assert.ok(NAV_FAMILIES.length >= 7 && NAV_FAMILIES.length <= 8, `7–8 families (${NAV_FAMILIES.length})`);
+  for (const r of NAV_RECIPES) {
+    assert.ok(!ids.has(r.id), `duplicate nav recipe ${r.id}`); ids.add(r.id);
+    assert.ok(NAV_FAMILIES.some((x) => x.id === r.family), `${r.id}: unknown family`);
+    assert.ok(r.layers.length >= 2 && r.bestFor.length && r.wireframe && r.bar && r.linkStyle && r.action && r.opens && r.a11y && r.studiedFrom && r.needs.length, `${r.id}: missing fields`);
+    assert.ok(r.links[0] >= 1 && r.links[1] >= r.links[0], `${r.id}: links range`);
+    for (const nid of r.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${r.id}: unknown niche ${nid}`);
+    const m = r.mobile;
+    assert.ok(menus.includes(m.menu) && m.also.every((x) => menus.includes(x) && x !== m.menu), `${r.id}: unknown or repeated phone menu`);
+    assert.ok(m.opened.length >= 1 && m.bar.length > 20, `${r.id}: the closed bar and the open menu are both planned`);
+    for (const k of ["tap", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 10, `${r.id}: phone ${k}`);
+    // Tap targets on phones are named in pixels, and at least 44.
+    const px = [...m.tap.matchAll(/(\d+)(?:×\d+)?px(?! (?:between|gaps?|apart|side|padding))/g)].map((x) => +x[1]);
+    assert.ok(px.length && px.every((v) => v >= 36), `${r.id}: phone taps name real targets (${m.tap})`);
+    if (px.some((v) => v < 44)) assert.match(m.tap, /44px hit area/, `${r.id}: a control drawn under 44px keeps a 44px hit area`);
+    assert.ok([...m.tap.matchAll(/(\d+)(?:×\d+)?px/g)].some((x) => +x[1] >= 44), `${r.id}: at least one 44px+ target named (${m.tap})`);
+    // Dropdowns and panels never open on hover alone.
+    assert.doesNotMatch(`${r.opens} ${r.a11y} ${r.motion}`, /opens? on hover(?! after)|hover to (?:open|reveal)|hover-only/i, `${r.id}: never hover-only`);
+    if (["overlay", "mega"].includes(r.family) || ["fullscreen", "drawer", "bottom-sheet", "drill-in"].includes(m.menu)) assert.ok(/dialog|focus|Esc|inert|disclosure|aria-expanded/i.test(r.a11y), `${r.id}: an overlay or panel names its focus handling`);
+    // Builders copy the example copy: no slop in the wireframes.
+    assert.ok(!/lorem|get started|acme|john doe|seamless|unlock|elevate/i.test(r.wireframe), `${r.id}: slop in the wireframe`);
+  }
+  assert.ok(NAV_FAMILIES.every((x) => NAV_RECIPES.some((r) => r.family === x.id)), "every family has a recipe");
+  for (const fam of NAV_FAMILIES) assert.ok(NAV_RECIPES.filter((r) => r.family === fam.id).every((r) => NAV_PHONE_MENUS[r.mobile.menu] && r.mobile.opened.length), `${fam.id}: every recipe carries a phone menu`);
+  assert.ok(new Set(NAV_RECIPES.map((r) => r.mobile.menu)).size >= 7, "phone menus vary");
+  assert.ok(new Set(NAV_RECIPES.map((r) => r.scroll)).size >= 5, "scroll behaviours vary");
+  assert.ok(new Set(NAV_RECIPES.map((r) => r.layout)).size >= 7, "layouts vary");
+  for (const want of ["solidify", "autohide"]) assert.ok(NAV_RECIPES.some((r) => r.scroll === want), `a ${want} header exists`);
+  assert.ok(NAV_PHONE_RULES.length >= 8 && NAV_A11Y_RULES.length >= 8);
+  for (const re of [/skip/i, /aria-label="Main"/, /aria-current/, /aria-expanded/, /Esc/, /scroll/i, /44/, /hover/]) assert.ok(NAV_A11Y_RULES.some((x) => re.test(x)), `accessibility rules cover ${re}`);
+  assert.ok(NAV_PHONE_RULES.some((x) => /safe-area/.test(x)) && NAV_PHONE_RULES.some((x) => /sideways/.test(x)) && NAV_PHONE_RULES.some((x) => /primary action/i.test(x)), "phone rules: safe areas, no sideways scroll, the action stays");
+  for (const nid of library().niches.map((x) => x.id)) assert.ok(NAV_RECIPES.filter((r) => r.bestFor.includes(nid)).length >= 3, `niche ${nid} has fewer than 3 nav recipes`);
+});
+t("nav: every page gets one, picked from the niche, the brief and the hero, with a phone menu and the extras the brief needs", () => {
+  assert.equal(askedNav("nav: mega-columns please")?.id, "mega-columns");
+  assert.equal(askedNav("use the thumb family")?.family, "thumb");
+  assert.equal(askedNav("a floating capsule")?.id, "floating-pill");
+  assert.equal(briefPageCount("pages: Home, Menu, Visit"), 3);
+  assert.equal(briefPageCount("a one-page site"), 1);
+  assert.equal(briefPageCount("a coffee shop"), undefined);
+  assert.equal(pickNav({ brief: { product: "a clinic", nav: "thumb-dock" }, nicheId: "health-clinic", rand: rng(1) }).recipe.id, "thumb-dock");
+  const many = (brief, nicheId, hero) => [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickNav({ brief, nicheId, hero, rand: rng(i) }));
+  const ids = (brief, nicheId, hero) => many(brief, nicheId, hero).map((x) => x.recipe.id);
+  for (const nd of many({ product: "a dental clinic in Lahore", vibe: "calm" }, "health-clinic")) {
+    assert.equal(nd.alternatives.length, 2);
+    assert.ok(nd.alternatives.every((a) => a.family !== nd.recipe.family), "alternatives come from other families");
+    assert.ok(!["fullscreen-type", "thumb-dock", "plain-text-row", "command-palette", "mega-columns", "transparent-solidify"].includes(nd.recipe.id), `nothing off-model for a clinic without a photo hero (${nd.recipe.id})`);
+    assert.ok(nd.extras.some((x) => /tel:/.test(x)), "a clinic's bar carries the phone number");
+  }
+  const store = many({ product: "an online clothing store selling lawn, free delivery over Rs 5,000" }, "fashion-ecommerce");
+  assert.ok(store.every((x) => ["announcement-shop", "mega-columns", "category-rail", "centred-split", "search-first"].includes(x.recipe.id)), `a store gets a shop header: ${store.map((x) => x.recipe.id)}`);
+  assert.ok(store.every((x) => x.extras.some((e) => /bag/.test(e)) && x.extras.some((e) => /announcement/.test(e))), "bag and announcement in the extras");
+  const dev = ids({ product: "an open-source CLI with docs, API reference and a changelog" }, "developer-tool");
+  assert.ok(dev.filter((x) => x === "command-palette").length >= 5, `docs get ⌘K search: ${dev}`);
+  const prop = ids({ product: "a property portal: search homes for sale and rent in Lahore" }, "real-estate");
+  assert.ok(prop.every((x) => ["search-first", "category-rail", "utility-strip", "ruled-classic", "centred-split", "scrollspy-index"].includes(x)), `listings get search or categories: ${prop}`);
+  const port = ids({ product: "a portfolio for a product designer, selected work" }, "designer-portfolio");
+  assert.ok(port.every((x) => !["announcement-shop", "mega-columns", "mega-products", "utility-strip", "search-first"].includes(x)), `a portfolio never gets a shop or clinic header: ${port}`);
+  const onePage = ids({ product: "a one-page conference site with programme, speakers and venue, tickets" }, "event-conference");
+  assert.ok(onePage.filter((x) => x === "scrollspy-index").length >= 4, `a one-page event gets a section index: ${onePage}`);
+  // The hero decides whether a transparent bar is possible.
+  const photoHero = { subject: "full-bleed-photo", depth: "text-over-image", mobile: { layout: "text-on-photo" } };
+  const flat = { subject: "ui-fragments", depth: "side-by-side", mobile: { layout: "text-first" } };
+  assert.ok(heroIsPhoto(photoHero) && !heroIsPhoto(flat));
+  assert.ok(!ids({ product: "a boutique hotel in Hunza" }, "hotel-travel", flat).includes("transparent-solidify"), "no transparent bar without a photo behind it");
+  assert.ok(ids({ product: "a boutique hotel in Hunza" }, "hotel-travel", photoHero).includes("transparent-solidify"), "a photo hero makes the transparent bar possible");
+  assert.ok(many({ product: "a boutique hotel" }, "hotel-travel", photoHero).filter((x) => x.recipe.id === "transparent-solidify").every((x) => x.overPhoto));
+  // The phone menu is paired per brief: a few pages stay inline, an app-like brief goes to the thumb.
+  const few = pickNav({ brief: { product: "a designer's site, pages: Work, About, Contact", nav: "plain-text-row" }, nicheId: "designer-portfolio", rand: rng(2) });
+  assert.equal(few.menu, "inline");
+  const app = pickNav({ brief: { product: "a café ordering site, most customers are on phones", nav: "bottom-tab-bar" }, nicheId: "coffee-cafe", rand: rng(3) });
+  assert.equal(app.menu, "tab-bar");
+  // Language and donate extras.
+  assert.ok(pickNav({ brief: { product: "a clinic in Lahore, site in English and Urdu" }, nicheId: "health-clinic", rand: rng(1) }).extras.some((x) => /language switch/.test(x)));
+  assert.ok(pickNav({ brief: { product: "a water charity" }, nicheId: "nonprofit", rand: rng(1) }).extras.some((x) => /Donate/.test(x)));
+  // Every composed page has it, in the composition and in the spec, and the Responsive block no longer repeats the nav line.
+  for (const q of ["a dental clinic in Lahore", "a coffee shop in Lahore", "an online clothing store", "a portfolio for a product designer", "an accounting SaaS"]) {
+    const d = decide(q); const dna = composeDNA(d.brief, d.direction);
+    const sec = dna.layout.sections[0];
+    assert.equal(sec.slot, "nav", `${q}: the nav comes first`);
+    assert.equal(sec.pattern.id, dna.nav.recipe.id, "the nav slot uses the catalog recipe");
+    const spec = buildSpec(d.direction, d.brief, dna);
+    assert.match(spec, /## Nav — /);
+    assert.ok(spec.indexOf("## Nav — ") < spec.indexOf("## Hero — "), "the header comes before the hero");
+    assert.doesNotMatch(spec, /Nav collapses to a menu button below lg/);
+  }
+});
+t("nav: the full recipe and the spec block carry the accessibility rules and the phone menu, compactly", () => {
+  const doc = navCatalog("utility-strip");
+  assert.match(doc, /Every header on phones:/);
+  assert.match(doc, /Every header works for everyone:/);
+  assert.match(doc, /aria-expanded/);
+  assert.ok(doc.includes(getNav("utility-strip").wireframe.split("\n")[2]), "full recipe carries the wireframe");
+  assert.match(navCatalog("restaurant"), /reserve-header/);
+  assert.match(navCatalog("thumb"), /bottom-tab-bar/);
+  assert.match(navCatalog(), /## Every header works for everyone/);
+  for (const r of NAV_RECIPES) {
+    const blk = navBlock({ recipe: r, asked: false, why: ["made for this kind of business", "matches the feel (calm, clear, editorial)"], menu: r.mobile.menu, extras: ["the phone number as a tel: link and a Book button", "a language switch with each language named in itself (English / اردو), lang + hreflang"], overPhoto: r.onPhoto === "needs", alternatives: NAV_RECIPES.filter((x) => x.family !== r.family).slice(0, 2) });
+    assert.match(blk, /\*\*Phone \(/, `${r.id}: the phone menu travels with the block`);
+    for (const re of [/skip link/, /aria-expanded/, /aria-current/, /Esc/, /never hover-only/, /44px/]) assert.match(blk, re, `${r.id}: ${re} travels with the block`);
+    assert.ok(blk.length < 1900, `${r.id}: the spec block stays compact (${blk.length})`);
   }
 });
 

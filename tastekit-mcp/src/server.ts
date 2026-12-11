@@ -20,6 +20,7 @@ import { processCatalog } from "./lib/process.js";
 import { pricingCatalog } from "./lib/pricing.js";
 import { statsCatalog } from "./lib/stats.js";
 import { faqCatalog } from "./lib/faq.js";
+import { navCatalog } from "./lib/nav.js";
 import { heroCatalog } from "./lib/hero.js";
 import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
 
@@ -32,7 +33,7 @@ Whenever the user asks you to design or build a UI (page, site, landing page, po
 3. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself at phone and desktop widths. A clean lint is not proof of good design.
 4. Show the result with TasteKit's decision table; the user steers in plain words ("calmer", "darker", "more playful") or asks for another take (variant).
 Use start_design_brief + recommend_directions + get_design_spec only when the user explicitly wants to choose the direction themselves.
-Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_faq_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
+Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_faq_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
 Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -302,6 +303,17 @@ export function createServer(): McpServer {
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'policy-table'), family id (e.g. 'topics') or niche id (e.g. 'health-clinic')") },
     },
     async ({ id }) => text(faqCatalog(id)),
+  );
+
+  server.registerTool(
+    "get_nav_catalog",
+    {
+      title: "Get nav catalog",
+      description:
+        "The nav (header, navigation bar, top bar, menu, mega menu, mobile menu, hamburger, tab bar) catalog: complete recipes for the header every page has, each paired with a phone menu: logo left with links right and one button, a centred logo with the links split around it, links numbered like an index, a plain row of words, a masthead that condenses, a floating capsule, a transparent bar over the hero photo that turns solid on scroll, a slim bar that hides on scroll down, a call-and-book utility strip for clinics and law firms, an announcement bar over a shop header with search and the bag, an open-now status with a Reserve button, a store mega menu with a photo, a products menu with descriptions, a row of categories under the bar, the word Menu and a screen of giant links, a menu with a picture of each place, a side panel of numbered chapters, a fixed column beside the work, a side index that marks where you are, search in the middle of the header, ⌘K search for docs, a bottom tab bar on phones, a floating dock. Each names the bar, its behaviour on scroll, what opens from it, what it needs from the client, the phone menu closed and open (drawer, full screen, top sheet, bottom sheet, tab bar, drill-in, accordion, inline, search sheet), and the accessibility every menu needs (skip link, nav label, aria-current, a real menu button with aria-expanded, focus trap and Esc, scroll lock, 44px targets, no hover-only dropdowns). 23 recipes in 8 families, studied from 845 Dribbble shots. No args: list all. `id`: one recipe in full, with its wireframe. A family id or a niche id filters the list. decide_design always picks one with its phone menu; use this to read the full recipe or when the user wants another (then pass `nav` to decide_design / get_design_spec).",
+      inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'utility-strip'), family id (e.g. 'thumb') or niche id (e.g. 'restaurant')") },
+    },
+    async ({ id }) => text(navCatalog(id)),
   );
 
   server.registerTool(
