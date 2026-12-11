@@ -52,6 +52,25 @@ export const SERVICE_FIRMS = new Set(["law-consulting", "creative-agency", "arch
 export const PRODUCT_NICHES = new Set(["saas", "ai-product", "fintech", "developer-tool", "edtech"]);
 /** Aliases so generic they only lean ("app" is any software, and also a gym's or a bank's app). */
 const LEANING_TERMS = new Set(["app"]);
+/**
+ * Aliases that often say who or where rather than what is sold: "home" is also where a service happens ("home
+ * delivery restaurant"), "kids" and "children" also who a class is for ("kids coding bootcamp"), "classes" and
+ * "lessons" also a gym's or a pool's. Alone they only lean; once another alias of the same niche is named
+ * ("kids clothing", "home decor") they count in full.
+ */
+const QUALIFIER_TERMS = new Set(["home", "kids", "children", "classes", "lessons"]);
+/** "kids coding bootcamp", "Quran classes for kids": with one of these in the brief, the kids are the students. */
+const KIDS_LEARN = /\b(?:bootcamps?|coding|programming|courses?|academy|academies|class(?:es)?|lessons?|tuition|tutors?|tutoring|schools?(?! supplies)|montessori|madrass?a|quran|camps?)\b/;
+/**
+ * Where a qualifier is not the product. `phrases` are removed before the term is looked for ("home delivery",
+ * "home tuition": home is where it happens, while "home decor" still counts); `unless` words anywhere in the brief
+ * cancel the term.
+ */
+const NOT_THE_PRODUCT = {
+    home: { phrases: /\b(?:at (?:your )?home|home[- ]?(?:deliver\w*|services?|cleaning|tuition|tutors?|nursing|care|chefs?|cook(?:ed|ing)?|made|bak\w*|kitchens?|foods?|loans?|stay|gym|pick[- ]?ups?|salon|visits?|based))\b/g },
+    kids: { unless: KIDS_LEARN },
+    children: { unless: KIDS_LEARN },
+};
 /** Every niche's score for a text, highest first (the reasons behind detectNiche, for tests and the CLI). */
 export function nicheScores(text) {
     const t = ` ${text.toLowerCase()} `;
@@ -60,14 +79,21 @@ export function nicheScores(text) {
     for (const n of library().niches) {
         const terms = [...new Set([n.id.replace(/-/g, " "), n.name, ...(n.aliases ?? [])].map((x) => x.toLowerCase()))];
         let s = 0;
+        let qualifiers = 0;
         for (const term of terms) {
             if (!term)
                 continue;
             const re = new RegExp(`(?<!\\w)${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:s|es)?(?![\\w-])`, "i");
+            const not = NOT_THE_PRODUCT[term];
+            if (not?.unless?.test(t) || !re.test(not?.phrases ? t.replace(not.phrases, " ") : t))
+                continue;
+            if (QUALIFIER_TERMS.has(term))
+                qualifiers++;
             // Specific multi-word phrases ("recruitment agency") beat single generic words ("agency").
-            if (re.test(t))
+            else
                 s += LEANING_TERMS.has(term) ? 1 : term.split(" ").length * 2 + 1;
         }
+        s += qualifiers * (s ? 3 : 1);
         // Tie-break on the id's own words ("wedding photographer portfolio" → photographer-portfolio).
         if (s)
             for (const w of n.id.split("-"))

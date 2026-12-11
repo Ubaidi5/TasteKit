@@ -22,7 +22,10 @@
   "diagnostic lab",
   "lab tests",
   "nutritionist",
-  "fertility"
+  "fertility",
+  "home nursing",
+  "home care",
+  "elderly care"
  ],
  "audienceExpectations": "Visitors are anxious or time-poor and want to know within seconds: do you treat my problem, can I afford it / is my insurance accepted, who are the clinicians, and how fast can I be seen. The primary action is booking or checking eligibility; every other element exists to lower perceived risk.",
  "references": [

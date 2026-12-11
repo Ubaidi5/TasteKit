@@ -454,14 +454,14 @@ A big typographic list (projects, dishes, rooms, services). Hovering a row float
 ```css
 .index { --float-w: 22vw; position: relative; padding: clamp(64px, 12vh, 140px) 6vw; }
 .index-list { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--border); }
-.index-row a { display: grid; grid-template-columns: 3.5rem 1fr auto 64px; gap: 1rem; align-items: center; padding: clamp(14px, 2.4vh, 28px) 0;
+.index-row a { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto 64px; gap: 1rem; align-items: center; padding: clamp(14px, 2.4vh, 28px) 0;
   border-bottom: 1px solid var(--border); color: inherit; text-decoration: none; transition: opacity .4s var(--ease, cubic-bezier(.22, 1, .36, 1)); }
 .index-n, .index-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
-.index-name { font-size: clamp(1.6rem, 4vw, 3.6rem); line-height: 1.05; }
+.index-name { min-width: 0; font-size: clamp(1.6rem, 4vw, 3.6rem); line-height: 1.05; overflow-wrap: break-word; }
 .index-thumb { width: 64px; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-image, 0); }
 .index-float { display: none; }
 @media (hover: hover) and (pointer: fine) {
-  .index-row a { grid-template-columns: 3.5rem 1fr auto; }
+  .index-row a { grid-template-columns: 3.5rem minmax(0, 1fr) auto; }
   .index-thumb { display: none; }
   .index-list:hover .index-row a { opacity: .32; }
   .index-list:hover .index-row a:hover, .index-row a:focus-visible { opacity: 1; }
@@ -469,6 +469,12 @@ A big typographic list (projects, dishes, rooms, services). Hovering a row float
     overflow: hidden; border-radius: var(--radius-image, 0); clip-path: inset(100% 0 0 0); transition: clip-path .55s var(--ease, cubic-bezier(.22, 1, .36, 1)); }
   .index-float.is-on { clip-path: inset(0 0 0 0); }
   .index-float img { width: 100%; height: 100%; object-fit: cover; display: block; }
+}
+@media (max-width: 480px) {
+  .index-row a { grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .25rem .75rem; }
+  .index-n { grid-row: 1 / span 2; }
+  .index-meta { grid-column: 2; grid-row: 2; }
+  .index-thumb { grid-column: 3; grid-row: 1 / span 2; width: 48px; }
 }
 ```
 ```js
@@ -499,6 +505,6 @@ A big typographic list (projects, dishes, rooms, services). Hovering a row float
 Knobs:
 - 4–10 rows. Row = number, name at h3–h2 size, one meta (client · year, or price).
 - `--float-w` (default 22vw) sets the preview width.
-Mobile: No floating image (no pointer): each row shows a 64px thumbnail on the right.
+Mobile: No floating image (no pointer): each row shows a 64px thumbnail on the right. Under 480px the meta wraps under the name and the thumbnail is 48px.
 Reduced motion: The preview appears in place without following the pointer or animating.
 Don't use for: Rows without a good image each, or lists the visitor must compare (use a table).

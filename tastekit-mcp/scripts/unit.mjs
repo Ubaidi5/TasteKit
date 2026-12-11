@@ -2147,6 +2147,34 @@ t("niche: product signals outweigh the topic words service firms share (43-brief
   assert.notEqual(SHOW["hisaab-ai"].d.niche?.id, "law-consulting", "the showcase bug: an AI bookkeeping app read as a law/accounting firm");
 });
 
+t("niche: who and where words (home, kids, classes) never outweigh what is sold (site QA 2026-12)", () => {
+  const T = [
+    // "home delivery" is where the food goes, not furniture
+    ["Karachi home delivery restaurant", "restaurant"], ["biryani home delivery in Karachi", "restaurant"],
+    ["ghar ka khana home delivery, tiffin service Islamabad", "restaurant"], ["home bakery in Lahore, custom cakes, home delivery", "restaurant"],
+    ["pharmacy home delivery Karachi, medicines at your door", "health-clinic"], ["home tuition for O levels in Lahore", "edtech"],
+    ["home nursing and elderly care in Islamabad", "health-clinic"], ["home gym equipment store", "fitness-gym"],
+    ["home stay in Swat valley, book a room", "hotel-travel"],
+    // kids with a course word are students, not a toy shop
+    ["kids coding bootcamp Islamabad", "edtech"], ["coding classes for kids in Lahore", "edtech"], ["Quran academy for kids, online classes", "edtech"],
+    ["kids tuition centre in Karachi, O level maths", "edtech"], ["Montessori school for kids in DHA", "edtech"], ["robotics course for kids, summer camp", "edtech"],
+    ["online Quran classes for kids in UK from Pakistan", "edtech"],
+    // kids with another niche's word go to that niche
+    ["kids dentist in Clifton", "health-clinic"], ["kids swimming classes in DHA", "fitness-gym"], ["kids birthday party planner in Karachi", "event-conference"],
+    // what still belongs to furniture and kids
+    ["home decor store in Lahore, cushions and rugs", "furniture-home"], ["handmade furniture in Chiniot, solid sheesham", "furniture-home"],
+    ["kids toys shop in Karachi, wooden toys", "kids-toys"], ["kids clothing brand, eid collection", "kids-toys"], ["school supplies store for kids", "kids-toys"],
+    ["kids' toy shop, playful and colourful", "kids-toys"], ["yoga classes in Karachi", "fitness-gym"],
+  ];
+  for (const [b, want] of T) assert.equal(detectNiche(b)?.id, want, `${b} → ${detectNiche(b)?.id} (${JSON.stringify(nicheScores(b).slice(0, 3))})`);
+  // A lone "home" with nothing it sells is not a furniture shop.
+  assert.equal(detectNiche("home cleaning service, book online"), undefined);
+  // The two QA briefs end-to-end: no "Shop by age" or "Shop the pieces" goal.
+  assert.equal(decide("kids coding bootcamp Islamabad").niche?.id, "edtech");
+  assert.notEqual(decide("kids coding bootcamp Islamabad").brief.goal, "Shop by age");
+  assert.equal(decide("Karachi home delivery restaurant").niche?.id, "restaurant");
+});
+
 t("niche: a forced niche (brief field / --niche) wins, and an unknown one fails loudly", () => {
   const d = decide(SHOWCASE["hisaab-ai"], { niche: "fintech" });
   assert.equal(d.niche?.id, "fintech");

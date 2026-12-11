@@ -15,7 +15,9 @@
   "webinar",
   "exhibition",
   "gig",
-  "ticketing"
+  "ticketing",
+  "birthday party",
+  "party planner"
  ],
  "audienceExpectations": "Visitors need date, place, and a reason to buy a ticket in the first screen; then lineup/speakers, schedule, venue/travel and FAQ. Tech conferences are credibility-driven (speakers, topics, price tiers); music festivals are identity-driven (lineup poster, colour, tickets, sold-out states).",
  "references": [
