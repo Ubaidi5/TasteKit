@@ -14,7 +14,7 @@ You are building UI that must NOT look AI-generated. The usual AI output is the 
 
 | Layer | MCP tool | Engine command | Layer skill |
 |---|---|---|---|
-| **Decide everything (default)** | `decide_design` | `decide "<the user's request>" [--brand … --content …]` | — |
+| **Decide everything (default)** | `decide_design` | `decide "<the user's request>" [--niche id --brand … --content …]` | — |
 | Interview (only if the user wants to steer) | `start_design_brief` | — | — |
 | Niche research | `get_niche_playbook` | `niche "<product>"` | `tastekit-niches` |
 | Direction | `recommend_directions` | `directions --product … --vibe …` | — |
@@ -48,6 +48,8 @@ TasteKit is the creative director. The user describes the business in a line; Ta
 1. **Decide.** Call `decide_design` (engine: `decide "<request>"`) with the user's request verbatim, plus anything they already gave you (brand colours, logo, fonts, real content, stack, a feel or motion they named). It returns a decision table (audience, goal, page type, feel, motion, theme, style, direction, each with its reason) followed by the full build spec.
    - Don't interview. Ask ONE short question only if you truly can't tell what the product is. If the user has real content (copy, photos, menu, prices), ask them to paste it: real content beats every design decision.
    - Use the interview flow (`start_design_brief` → `recommend_directions` → `get_design_spec`) only when the user says they want to choose ("ask me first", "show me options").
+   - If the decision table shows the wrong niche (an app read as a service firm, say), call it again with `niche` set to the right niche id (engine: `--niche id`; `get_niche_playbook` with no args lists the ids).
+   - The spec names the exact call for each recipe's full detail (e.g. `get_nav_catalog({ id: "…" })`, `get_motion_recipes` with its ids). Make those calls before building that part; the spec itself only carries the summary.
 2. **Read the niche playbook** the spec references while writing copy and choosing sections.
 3. **Build strictly from the spec.**
    - Fetch the motion recipes it names with ONE `get_motion_recipes` call (engine: `recipes <ids>`) and use that code as-is. The same call returns each recipe's phone, reduced-motion and "don't use for" notes and the full motion never-do list.

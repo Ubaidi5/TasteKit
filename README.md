@@ -4,36 +4,59 @@
 
 [![npm](https://img.shields.io/npm/v/tastekit-mcp?label=npm)](https://www.npmjs.com/package/tastekit-mcp) ![status: beta](https://img.shields.io/badge/status-beta-orange) [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Ask any AI tool for a website and you get the same page: a purple gradient, the Inter font, and three cards with icons in circles. TasteKit fixes that. It is a free, open source MCP server (plus a set of Claude skills) that gives your AI a design process and a researched design library to build from.
+Ask an AI tool for a website and you usually get the same page: a purple gradient, the Inter font, a centred hero with two buttons and three cards with icons in circles. TasteKit is a free, open source MCP server (also shipped as Claude skills and a CLI) that gives the AI a design process and a researched design library to build from.
 
-> **TasteKit is in beta.** Phases 1 and 2 are complete, which covers about 60% of the goal. See the [roadmap](#roadmap).
+**Live site:** [ubaidi5.github.io/TasteKit](https://ubaidi5.github.io/TasteKit/) has the gallery of sites built with it, the [Brief Playground](https://ubaidi5.github.io/TasteKit/playground/) and a lab for every section catalog.
 
-## What it does
+> TasteKit is in beta. See the [roadmap](#roadmap) and the [changelog](CHANGELOG.md).
 
-When you ask your AI tool for a page, TasteKit changes how it works:
+## How it works
 
-1. **Decide.** You describe the business in a line. TasteKit acts as the creative director: from its niche research it decides the audience, goal, page type, feel, motion level, signature scroll moments and design direction, seeded per brand, and shows you why. Anything you already said wins. (Prefer to choose yourself? Say "ask me first" and it runs a short interview instead.)
-2. **Direction.** It picks one of 14 design directions for your brand (or shows you 2–3 plus a wildcard if you want to choose).
-3. **Design DNA.** It composes a design for your brand: fonts, a contrast-checked colour palette, a type scale, and one non-generic layout pattern per section. The same brand always gets the same design; two coffee shops get different ones.
-4. **Build from a spec.** It builds from a full spec with font links, colour tokens, wireframes, copy guidance and tested animation recipes.
-5. **Lint.** Before showing you anything, it checks its own code for AI-default patterns and fixes them.
+1. **Decide.** You describe the business in one line. `decide_design` acts as the creative director: from its niche research it decides the audience, goal, page type, feel, motion level, theme, design direction, the recipe for every section and the background, seeded per brand, and shows the reason for each choice. Anything you already said wins. If you would rather choose yourself, say "ask me first" and it runs a short interview instead.
+2. **Spec.** It returns one build spec: fonts with load links, contrast-checked colour tokens and shade scales, type system, shape and component sizes, page composition with wireframes, the chosen nav, hero, section and footer recipes with their phone plans, motion, imagery plan, background, copy rules and a "never do" list. Full recipe details are fetched on demand with the tool the spec names (for example `get_nav_catalog({ id: "utility-strip" })`), which keeps the spec short.
+3. **Build.** The AI builds strictly from the spec.
+4. **Lint.** `audit_ui` checks the code for known AI-default patterns, motion and accessibility issues. It is a lint, not a quality score.
+5. **Steer.** You change things in plain words ("calmer", "darker", "less motion") or ask for another take (`variant`).
 
-Everything comes from research on real, professionally designed sites:
+The same brand always gets the same design; two coffee shops get different ones.
+
+## What is in the library
 
 | | |
 |---|---|
-| 26 | niche playbooks (restaurants, SaaS, clinics, fashion, portfolios…) |
-| 279 | free fonts with pairings and type rules |
-| 196 | section and layout patterns |
+| 26 | niche playbooks (restaurants, SaaS, clinics, law firms, nonprofits, portfolios…) |
 | 14 | design directions |
+| 279 | free fonts (Google Fonts, Fontshare, OFL) in 173 pairings, with type rules |
+| 22 | colour moods; palettes with 50–950 shade scales and WCAG-checked text pairs |
+| 196 | layout patterns across 20 section types |
+| 11 | optional visual styles (glass, bento, neubrutalism…) |
+| 92 | motion recipes, including 8 signature scroll moments |
 | 82 | DESIGN.md studies used to calibrate sizes, radius, spacing and breakpoints |
-| 631 | measured Webflow interactions behind the motion recipes |
+| 631 | measured Webflow interactions behind the motion rules |
+
+Section catalogs (complete recipes with a phone plan, motion and accessibility notes):
+
+| Catalog | Recipes | Families | Lab |
+|---|---|---|---|
+| Nav (header + phone menu) | 23 | 8 | [Nav Lab](https://ubaidi5.github.io/TasteKit/nav-lab/) |
+| Hero | 29 | 14 | [Hero Lab](https://ubaidi5.github.io/TasteKit/hero-lab/) |
+| Motion stories (scroll-driven product stories, with asset prompts) | 21 | 8 | [Motion Stories Lab](https://ubaidi5.github.io/TasteKit/motion-stories-lab/) |
+| Backgrounds (the surface sections sit on) | 24 | 8 | [Backgrounds Lab](https://ubaidi5.github.io/TasteKit/backgrounds-lab/) |
+| Stats | 24 | 8 | [Stats Lab](https://ubaidi5.github.io/TasteKit/stats-lab/) |
+| Work / gallery | 23 | 8 | [Gallery Lab](https://ubaidi5.github.io/TasteKit/gallery-lab/) |
+| Features | 20 | 7 | [Features Lab](https://ubaidi5.github.io/TasteKit/features-lab/) |
+| How it works | 23 | 7 | [How It Works Lab](https://ubaidi5.github.io/TasteKit/how-it-works-lab/) |
+| Team / about | 23 | 7 | [Team Lab](https://ubaidi5.github.io/TasteKit/team-lab/) |
+| Pricing | 24 | 7 | [Pricing Lab](https://ubaidi5.github.io/TasteKit/pricing-lab/) |
+| Testimonials | 23 | 8 | [Testimonials Lab](https://ubaidi5.github.io/TasteKit/testimonials-lab/) |
+| FAQ | 23 | 8 | [FAQ Lab](https://ubaidi5.github.io/TasteKit/faq-lab/) |
+| Contact / booking | 23 | 8 | [Contact Lab](https://ubaidi5.github.io/TasteKit/contact-lab/) |
+| Footer | 16 | 8 | [Footer Lab](https://ubaidi5.github.io/TasteKit/footer-lab/) |
+| Signature scroll moments | 8 | | [Moments Lab](https://ubaidi5.github.io/TasteKit/moments-lab/) |
 
 ## Installation
 
-TasteKit runs locally through `npx`. You need [Node.js 18 or newer](https://nodejs.org). No account or API key.
-
-Every tool below runs the same command: `npx -y tastekit-mcp`.
+TasteKit runs locally through `npx`. You need [Node.js 18 or newer](https://nodejs.org). No account or API key. Every client below runs the same command: `npx -y tastekit-mcp`.
 
 ### Claude Code
 
@@ -57,29 +80,12 @@ Restart Claude Desktop.
 
 ### Cursor
 
-Add this to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
-
-```json
-{
-  "mcpServers": {
-    "tastekit": { "command": "npx", "args": ["-y", "tastekit-mcp"] }
-  }
-}
-```
+Add the same `mcpServers` block to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project).
 
 ### Google Antigravity
 
 1. In the agent side panel, click **…** → **MCP Servers** → **Manage MCP Servers** → **View raw config**.
-2. Add TasteKit to `mcp_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "tastekit": { "command": "npx", "args": ["-y", "tastekit-mcp"] }
-  }
-}
-```
-
+2. Add the same `mcpServers` block to `mcp_config.json`.
 3. Save, then click **Refresh** under Installed MCP Servers. In the Antigravity CLI, run `/mcp` to check it is listed.
 
 The global file is `~/.gemini/config/mcp_config.json`; a workspace can have its own at `.agents/mcp_config.json`. See [Antigravity's MCP docs](https://antigravity.google/docs/mcp).
@@ -90,7 +96,7 @@ The global file is `~/.gemini/config/mcp_config.json`; a workspace can have its 
 code --add-mcp "{\"name\":\"tastekit\",\"command\":\"npx\",\"args\":[\"-y\",\"tastekit-mcp\"]}"
 ```
 
-Or add it to `.vscode/mcp.json` by hand. Note that VS Code uses `servers`, not `mcpServers`:
+Or add it to `.vscode/mcp.json` by hand. VS Code uses `servers`, not `mcpServers`:
 
 ```json
 {
@@ -102,7 +108,7 @@ Or add it to `.vscode/mcp.json` by hand. Note that VS Code uses `servers`, not `
 
 ### Windsurf
 
-Open Cascade's **MCP** menu → **Open MCP config** (or Windsurf Settings → MCP), add the same `mcpServers` block as Cursor, then press refresh.
+Open Cascade's **MCP** menu → **Open MCP config** (or Windsurf Settings → MCP), add the same `mcpServers` block, then press refresh.
 
 ### OpenAI Codex
 
@@ -114,7 +120,7 @@ This writes to `~/.codex/config.toml`, which the Codex CLI, IDE extension and ap
 
 ### Gemini CLI
 
-Add the same `mcpServers` block as Cursor to `~/.gemini/settings.json` (all projects) or `.gemini/settings.json` (one project). Run `/mcp` in Gemini CLI to check it is listed.
+Add the same `mcpServers` block to `~/.gemini/settings.json` (all projects) or `.gemini/settings.json` (one project). Run `/mcp` to check it is listed.
 
 ### Claude skills (no MCP server)
 
@@ -125,9 +131,9 @@ git clone https://github.com/Ubaidi5/TasteKit
 cp -r TasteKit/tastekit-mcp/skills/* ~/.claude/skills/
 ```
 
-### If it does not start on Windows
+### Windows
 
-Some clients cannot run `npx` directly on Windows. Use `cmd` to run it:
+Some clients cannot run `npx` directly on Windows. Run it through `cmd`:
 
 ```json
 { "command": "cmd", "args": ["/c", "npx", "-y", "tastekit-mcp"] }
@@ -139,56 +145,155 @@ Ask for UI as you normally would:
 
 > Build me a landing page for my bakery in Lahore.
 
-The AI calls TasteKit on its own. To make sure it does, say **"use TasteKit"**. Answer its interview questions with real details; the more it knows about your brand, the less generic the result.
+The AI calls TasteKit on its own. To make sure it does, say **"use TasteKit"** or use the `design` prompt. Give real details (prices, phone or WhatsApp, real photos, team names): TasteKit only builds sections and channels the brief can back up, and never invents a phone number, address or figure.
 
-You can also use the CLI without any AI tool:
+## MCP tools (28)
+
+Full parameters are in [tastekit-mcp/README.md](tastekit-mcp/README.md#tools).
+
+**Decide and build**
+
+| Tool | What it does |
+|---|---|
+| `decide_design` | Default entry point. Takes the request verbatim (plus any brief fields), decides the whole brief and direction, returns the decision table and the full build spec |
+| `start_design_brief` | The short design interview, only when the user wants to choose themselves |
+| `recommend_directions` | Scores the 14 directions against a brief: the best 2 plus a wildcard |
+| `list_directions` | Every direction with its tagline and best use |
+| `get_design_spec` | The full build spec for a chosen direction and brief |
+| `audit_ui` | Lints UI code for AI-default patterns, motion and accessibility issues |
+
+**Section catalogs** (each takes an optional `id`: no id lists all, a recipe id returns it in full, a family or niche id filters)
+
+| Tool | Section |
+|---|---|
+| `get_nav_catalog` | Header and its phone menu |
+| `get_hero_catalog` | Hero |
+| `get_features_catalog` | Features, services, amenities |
+| `get_process_catalog` | How it works, steps, schedule |
+| `get_stats_catalog` | Numbers and key figures (only with real figures) |
+| `get_work_catalog` | Portfolio, gallery, listings, collection, before/after |
+| `get_team_catalog` | Team, about, founder, doctors, partners |
+| `get_pricing_catalog` | Plans, packages, price lists, fees |
+| `get_testimonials_catalog` | Quotes, reviews, results |
+| `get_faq_catalog` | FAQ (only with real questions) |
+| `get_contact_catalog` | Contact, booking, reservations, WhatsApp, visit us, RSVP, donate |
+| `get_footer_catalog` | Footer |
+| `get_story_catalog` | Motion stories: scroll-driven product stories with image and video prompts |
+| `get_background_catalog` | Backgrounds, from paper grain to living WebGL surfaces |
+
+**Single layers**
+
+| Tool | What it does |
+|---|---|
+| `get_niche_playbook` | Researched playbook for a niche, or the list of 26 |
+| `get_typography` | Font pairing with load links, settings and the type system |
+| `get_color_palette` | Primary, secondary and neutral shade scales plus light/dark tokens, from a brand colour or one of 22 moods |
+| `get_layout_patterns` | A page composition, or every pattern for one section type |
+| `get_motion_recipes` | Copy-paste motion recipes and the motion never-do list |
+| `get_imagery` | Image budget, shot list, one treatment and frame, photo sourcing without API keys, graphic motifs |
+| `get_copy_guide` | Voice, headline shape and the structural tells of AI copy |
+| `get_visual_style` | One of 11 optional visual styles, or suggestions for a brand |
+
+## Brief fields
+
+`decide_design`, `recommend_directions` and `get_design_spec` take the same brief. With `decide_design` every field is optional; TasteKit fills what you leave out. The CLI takes each as `--<field>`.
+
+| Field | Meaning |
+|---|---|
+| `product` | What it is and what the page is for |
+| `vibe` | How it should feel, in about three words |
+| `audience`, `goal`, `pageType` | Who it is for, the one action, landing page / portfolio / store… |
+| `references` | Sites or brands the user loves or hates |
+| `theme` | `light`, `dark`, `both` or `you decide` |
+| `motion` | `none`, `subtle`, `expressive` or `cinematic`. Words like "scroll animation" or "parallax" in the request raise it to expressive |
+| `brand` | Existing brand colours (hex), logo, fonts |
+| `content` | Real copy and assets; stated prices are read and get a pricing section |
+| `stack` | Single HTML file, React + Tailwind, Next.js… |
+| `style` | An optional visual style the user asked for, or `none` |
+| `niche` | Forces the niche when the guess is wrong (a niche id such as `saas` or `law-consulting`) |
+| `nav`, `hero`, `features`, `process`, `stats`, `work`, `team`, `pricing`, `testimonials`, `faq`, `contact`, `footer` | Pick a section recipe: a recipe id, a family id or its name. Empty lets TasteKit pick |
+| `story` | A motion story recipe, family or `none` |
+| `background` | A background recipe, family or `none` |
+
+## CLI
+
+The engine also runs without an AI tool:
 
 ```bash
-npx -p tastekit-mcp tastekit typography --product "organic coffee shop" --vibe "warm playful"
-npx -p tastekit-mcp tastekit audit index.html
+npx -p tastekit-mcp tastekit decide "Smash burger joint in Karachi, order on WhatsApp, playful"
+npx -p tastekit-mcp tastekit audit index.html --fonts "Display Font,Body Font"
 ```
 
-All tools, directions and CLI commands are listed in [tastekit-mcp/README.md](tastekit-mcp/README.md).
-
-## Examples
-
-Pages built with TasteKit, in this repo. On every push to `main`, a GitHub Pages workflow publishes each folder plus a gallery page with live previews (`.github/workflows/pages.yml`). To add a site, add a folder with an `index.html`. Locally: `node scripts/build-gallery.mjs` writes the same site to `_site/`.
-
-**Motion Stories Lab** (`motion-stories-lab/`) runs every scroll-driven product story as a working demo on a desktop and a phone stage: ingredients falling into a bowl, a burger building itself, a can turning through its flavours, a colourway slider, a film scrubbed on a canvas, a villa walked room by room. Each card has a scrub, a reduced-motion preview, the asset prompts to make it in your own image or video tool (TasteKit plans assets, it never generates them) and the full recipe; the dialog plays it inside a real scrolling page. It is generated by `npm run build`.
-
-**Backgrounds Lab** (`backgrounds-lab/`) runs every surface a section can sit on, live and full-bleed, in the recipe's own code: paper grain, halftone, a tonal wash, a sky that follows the clock, dot grids, contours, a spotlight, a liquid gradient and silk folds on the GPU, a starfield, dither and ASCII, photo and film with their scrim, frosted glass, terrazzo and marble. A palette switcher recolours them all from five real directions, "text on top" shows the copy with its checked contrast ratio, a reduced-motion toggle shows each still frame, living tiles show their frame rate and cost, and each opens at desktop and phone size with its code to copy. It is generated by `npm run build`.
-
-**Moments Lab** (`moments-lab/`) shows every signature scroll moment running the exact recipe code: layered rise, pinned photo stack, counter-scrolling columns, scrubbed statement, index with floating preview, zoom-through hero, stacked sections and the horizontal rail. It is generated by `npm run build`.
-
-**Brief Playground** (`playground/`) runs the engine in the browser: type a one-line brief and see the niche and direction it decides (with its reasons), every section of the page in order with the recipe picked for it and its phone plan, what it left out and why, and the type pairing and palette set live on the background it picked. `?q=` carries the brief, so a result can be shared. Built by `npm run build` (`tastekit-mcp/scripts/build-playground.mjs` bundles `decide → composeDNA` with esbuild; the library is fetched as JSON).
-
-| Folder | Brand |
+| Command | What it does |
 |---|---|
-| `bachat/` | Halal round-up savings app |
-| `kaarvan/` | Handwoven khaddar store |
-| `khaka/` | Architecture and interiors studio |
-| `dera71/` | Nihari and biryani restaurant |
-| `muskaan/` | Dental clinic |
-| `jugaadlab/` | Robotics and coding classes for kids |
-| `designer-portfolio/` | Product designer portfolio |
-| `goofyjin/`, `ringsix/`, `safar/` | Coffee, boxing gym, travel |
+| `decide "<request>" [--niche id] [brief flags]` | Decides the brief and direction, then prints the full spec |
+| `spec --direction id --product … --vibe … [brief flags]` | Full spec for a chosen direction |
+| `directions [--product … --vibe …]` | List the directions, or recommend them for a brief |
+| `niche [id\|text]` | A niche playbook (no argument: list) |
+| `typography --product … --vibe …` | Fonts for a brand |
+| `palette [--product --vibe --brand --mood]` | Light/dark palette and shades (no arguments: list moods) |
+| `layout --product …` / `layout --section X` | Page composition, or every pattern for one section |
+| `copy --product … --vibe … [--content …]` | Copy guide |
+| `imagery --product … --vibe … [--motion …]` | Imagery plan |
+| `style [id] [--product … --vibe …]` | Visual styles: list, one recipe, or suggestions |
+| `recipes [ids…]` | Motion recipes |
+| `nav`, `hero`, `features`, `process`, `stats`, `work`, `team`, `pricing`, `testimonials`, `faq`, `contact`, `footer`, `story`, `backgrounds` `[id\|family\|niche]` | Section catalogs (the same as the MCP catalog tools) |
+| `audit <files> [--fonts "A,B"]` | Anti-slop lint; exits with code 2 on errors |
+
+`--variant N` re-rolls the choices for the same brand.
+
+## Live site and examples
+
+On every push to `main`, a GitHub Pages workflow (`.github/workflows/pages.yml`) publishes every top-level folder with an `index.html`, plus a [gallery page](https://ubaidi5.github.io/TasteKit/) that previews them live. To add a site, add a folder with an `index.html`. Locally, `node scripts/build-gallery.mjs` writes the same site to `_site/`.
+
+**[Brief Playground](https://ubaidi5.github.io/TasteKit/playground/)** (`playground/`) runs the engine in the browser: type a one-line brief and see the niche and direction it decides with its reasons, every section in order with its recipe and phone plan, what it left out and why, and the type pairing and palette on the chosen background. `?q=` carries the brief, so a result can be shared.
+
+**Labs.** Each section catalog has a lab that shows every recipe at desktop and phone size (links in the [catalog table](#what-is-in-the-library) above). The Motion Stories Lab runs each story as a working demo with its asset prompts; the Backgrounds Lab runs every surface live with a palette switcher, contrast check and reduced-motion toggle. The labs are generated by `npm run build` in `tastekit-mcp/`.
+
+### Showcase: six sites from one-line briefs
+
+Each was built from the output of `tastekit decide "<brief>"`. The folder holds the site, the spec it was built from (`tastekit-spec.md`) and build notes with the engine feedback (`NOTES.md`).
+
+| Site | Brief | Files |
+|---|---|---|
+| [Attar House](https://ubaidi5.github.io/TasteKit/attarhouse/) | Hand-blended attar and perfume oils from Lahore's old city | [spec](attarhouse/tastekit-spec.md) · [notes](attarhouse/NOTES.md) |
+| [Smash Bros](https://ubaidi5.github.io/TasteKit/smashbros/) | Smash burger joint in Karachi | [spec](smashbros/tastekit-spec.md) · [notes](smashbros/NOTES.md) |
+| [Bahria & DHA Homes](https://ubaidi5.github.io/TasteKit/zameen-dha/) | Family-run estate agents in DHA Lahore | [spec](zameen-dha/tastekit-spec.md) · [notes](zameen-dha/NOTES.md) |
+| [Qanoon & Co](https://ubaidi5.github.io/TasteKit/qanoon/) | Law firm in Islamabad | [spec](qanoon/tastekit-spec.md) · [notes](qanoon/NOTES.md) |
+| [Hisaab AI](https://ubaidi5.github.io/TasteKit/hisaab-ai/) | AI bookkeeping app for Pakistani freelancers | [spec](hisaab-ai/tastekit-spec.md) · [notes](hisaab-ai/NOTES.md) |
+| [Parhai Foundation](https://ubaidi5.github.io/TasteKit/parhai/) | Nonprofit running girls' schools in rural Sindh | [spec](parhai/tastekit-spec.md) · [notes](parhai/NOTES.md) |
+
+### Earlier examples
+
+| Site | Brand |
+|---|---|
+| [Bachat](https://ubaidi5.github.io/TasteKit/bachat/) | Halal round-up savings app |
+| [Kaarvan](https://ubaidi5.github.io/TasteKit/kaarvan/) | Handwoven khaddar store |
+| [Khaka Studio](https://ubaidi5.github.io/TasteKit/khaka/) | Architecture and interiors studio |
+| [Dera 71](https://ubaidi5.github.io/TasteKit/dera71/) | Nihari and biryani restaurant |
+| [Muskaan Dental](https://ubaidi5.github.io/TasteKit/muskaan/) | Dental clinic |
+| [Jugaad Lab](https://ubaidi5.github.io/TasteKit/jugaadlab/) | Robotics and coding classes for kids |
+| [Noorframe](https://ubaidi5.github.io/TasteKit/noorframe/) | Wedding and portrait photographer |
+| [Mira Okafor](https://ubaidi5.github.io/TasteKit/designer-portfolio/) | Product designer portfolio |
+| [GoofyJin](https://ubaidi5.github.io/TasteKit/goofyjin/), [Ring Six](https://ubaidi5.github.io/TasteKit/ringsix/), [Safar North](https://ubaidi5.github.io/TasteKit/safar/) | Coffee, boxing gym, travel |
 
 ## Roadmap
 
 TasteKit is in **beta**.
 
-- [x] **Phase 1: design foundations.** Niche playbooks, typography, colour and layout systems measured from real templates, copy and imagery guidance, optional visual styles, and component sizes calibrated from 82 DESIGN.md studies.
-- [x] **Phase 2: motion.** Patterns from award-winning sites, 631 measured Webflow interactions and tested WebGL recipes.
-- [ ] **What's next (the remaining ~40%).** More niches and per-niche page templates, a hosted remote endpoint, a screenshot-based visual audit, and community-contributed directions.
+- [x] **Design foundations.** Niche playbooks, typography, colour and layout systems measured from real templates, copy and imagery guidance, optional visual styles, component sizes calibrated from 82 DESIGN.md studies.
+- [x] **Motion.** Patterns from award-winning sites, 631 measured Webflow interactions, tested WebGL recipes, signature scroll moments and motion stories.
+- [x] **Section catalogs.** Nav, hero, features, how it works, stats, work, team, pricing, testimonials, FAQ, contact, footer and backgrounds, each with a phone plan and a lab.
+- [ ] **Next.** More niches and per-niche page templates, a hosted remote endpoint, a screenshot-based visual audit, community-contributed directions.
 
 ## Contributing
 
 ```bash
 cd tastekit-mcp
-npm install
+npm ci
 node scripts/import-research.mjs   # research/ → library/
-npm run build                      # compile + regenerate skills/
-npm test                           # unit tests + MCP end-to-end (stdio and HTTP)
+npm run build                      # compile, regenerate skills/, labs and the playground
+npm test                           # build, unit tests, MCP end-to-end (stdio and HTTP)
 ```
 
 The raw research lives in `research/` and the generated design data in `tastekit-mcp/library/`. Issues and pull requests are welcome, especially new niches and directions.
