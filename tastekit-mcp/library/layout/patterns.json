@@ -1555,7 +1555,7 @@
    {
     "id": "story-heritage-block-thumb-row",
     "name": "Heritage block with thumbnail row",
-    "wireframe": "Since 1961\n[ large sepia photo ]   paragraph\n[t][t][t][t][t][t]",
+    "wireframe": "Since 1961\n[ large photo ]   paragraph\n[t][t][t][t][t][t]",
     "description": "Large photo (cols 1-7, 4:3) with 'Since 19xx' heading and paragraph (cols 9-12); beneath, a row of six equal archival thumbnails 160px with 8px gaps. 375px: photo full width, thumbs in a horizontal scroller.",
     "personality": [
      "warm",

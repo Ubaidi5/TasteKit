@@ -27,6 +27,8 @@ export const EXCLUDE_WHY = {
     "no-case-studies": "the brief has no written case studies to tell or link to",
     "no-places": "the brief names no places with their own figures (a total is not a map)",
 };
+/** The one rule for a score, count or rating the brief doesn't give, wherever a section or a hero prints one. */
+export const NO_SCORE = "a labelled placeholder ('Rating to come', with `data-replace`), never a number";
 /** How many people the brief says there are ("a team of 14", "40 staff", "four partners"), if it says. */
 const NUM_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 export function teamSize(text) {
@@ -77,6 +79,7 @@ const QUOTES = /\b(?:testimonials?|quotes? from|reviews?|what (?:our )?(?:client
 const NUM = "(?:\\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)";
 const PLACES = new RegExp(`\\b(?:${NUM}\\s+(?:cities|towns|districts|provinces|regions|countries|branches|outlets|locations|campuses|offices)|(?:branches|outlets|offices|locations|campuses|clinics|schools|stores|shops) (?:in|across) [A-Z][a-z]+(?:,\\s*[A-Z][a-z]+)*,?\\s+(?:and|&)\\s+[A-Z][a-z]+|nationwide|chain of|across ${NUM} (?:cities|districts|provinces|countries))\\b`);
 const EMAIL = /\b[\w.+-]+@[\w-]+\.\w|\be-?mail\b/i;
+const RELEASES = /\b(?:changelog|release notes?|releases?|ships? (?:weekly|monthly|every)|new version|v\d+\.\d+)\b/i;
 const PHONE = /(?:\+?\d[\d\s-]{8,}\d)|\b(?:call us|call now|phone|tel(?:ephone)?|landline|helpline|hotline|uan|whatsapp)\b/i;
 export function briefFacts(b, nicheId) {
     const text = [b.product, b.goal, b.content, b.references, b.pageType].filter(Boolean).join(" ");
@@ -108,6 +111,7 @@ export function briefFacts(b, nicheId) {
         places: PLACES.test(text) || MANY_PLACES.test(text),
         ownPhotos: PHOTO_WORDS.test(text),
         email: EMAIL.test([b.product, b.goal, b.content, b.nav].filter(Boolean).join(" ")),
+        releases: RELEASES.test(text),
     };
 }
 /** The first rule of a recipe that holds for this brief (the recipe is then out), or undefined. */
@@ -139,6 +143,16 @@ export function enforceExclusions(scored, rulesOf, f) {
     const kept = scored.map((x) => (excludedBy(rulesOf(x), f) ? { ...x, score: -Infinity } : x));
     // Never leave a picker with nothing: if every recipe is ruled out, the scores stand.
     return kept.some((x) => x.score > -Infinity) ? kept : scored;
+}
+/**
+ * A recipe built around content the brief doesn't give (a score section with no score, a case story with no case
+ * study) is redrawn rather than excluded: it keeps its weight in the draw, so a brief that never lands on it picks
+ * exactly as before, and a brief that does land on it draws again from the recipes the brief can fill.
+ */
+export function redrawn(chosen, pool, rulesOf, f, draw) {
+    if (!excludedBy(rulesOf(chosen), f))
+        return chosen;
+    return draw(pool.filter((x) => !excludedBy(rulesOf(x.item), f))) ?? chosen;
 }
 /**
  * Rules for recipes that live outside the catalogs (layout patterns from the research library, motion patterns, the

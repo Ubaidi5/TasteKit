@@ -144,11 +144,8 @@ export function scoreStats(p, o) {
     if (o.dark !== undefined)
         s += (p.stage === "dark") === o.dark ? 0.6 : 0;
     // Don't say the same thing twice on one page.
-    if (o.hero) {
-        const heroHasNumbers = /\bnumbers?|stats?\b/i.test(`${o.hero.id} ${o.hero.family} ${o.hero.summary}`);
-        if (heroHasNumbers && (p.id === "hero-docked-bar" || p.id === "spec-strip"))
-            s -= 6;
-    }
+    if (o.hero && heroShowsNumbers(o.hero) && (p.id === "hero-docked-bar" || p.id === "spec-strip"))
+        s -= 6;
     if (o.testimonials) {
         const t = o.testimonials.id;
         if (t === "rating-summary" && p.id === "rating-sources")
@@ -160,6 +157,8 @@ export function scoreStats(p, o) {
     }
     return { score: s, why };
 }
+/** A hero whose own recipe sets a row or band of numbers (a ruled number row, a proof band). */
+export const heroShowsNumbers = (h) => /\bnumbers?|stats?\b/i.test(`${h.id} ${h.family} ${h.summary}`);
 export function statsContext(b, opts) {
     const text = [b.product, b.goal, b.content, b.references, b.pageType, b.stats].filter(Boolean).join(" ");
     const n = opts.nicheId;
