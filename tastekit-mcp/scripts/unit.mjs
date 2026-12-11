@@ -49,6 +49,8 @@ import { TEAM_ASK, TEAM_NAMED, TEAM_SIGNAL, askedTeam, pickTeam, teamAsPattern, 
 import { WORK_RECIPES, WORK_FAMILIES, WORK_PHONE_LAYOUTS, WORK_PHONE_RULES, WORK_HONESTY_RULES, getWork } from "../dist/data/work.js";
 import { CONTACT_RECIPES, CONTACT_FAMILIES, CONTACT_PHONE_LAYOUTS, CONTACT_PHONE_RULES, CONTACT_FORM_RULES, getContact } from "../dist/data/contact.js";
 import { CONTACT_ASK, CONTACT_NO, askedContact, contactAction, contactAsPattern, contactBlock, contactCatalog, contactChannels, contactLocations, contactPromise, pickContact } from "../dist/lib/contact.js";
+import { STORY_RECIPES, STORY_FAMILIES, STORY_PHONE_LAYOUTS, STORY_PHONE_RULES, STORY_ASSET_RULES, getStory } from "../dist/data/stories.js";
+import { STORY_ASK, askedStory, pickStory, storyBlock, storyCatalog, storyObject } from "../dist/lib/stories.js";
 import { WORK_ASK, WORK_NO, askedWork, pickWork, workAsPattern, workBlock, workCatalog, workContext, workCount, workKind } from "../dist/lib/work.js";
 
 let n = 0;
@@ -1809,6 +1811,78 @@ t("contact: the full recipe and the spec block carry the form rules, the channel
   }
 });
 
+t("stories: catalog is complete; every recipe has prompts, a no-AI version, a short phone plan, a reduced-motion still and its don'ts", () => {
+  assert.ok(STORY_RECIPES.length >= 18 && STORY_RECIPES.length <= 22, `${STORY_RECIPES.length} recipes`);
+  assert.ok(STORY_FAMILIES.length >= 6 && STORY_FAMILIES.length <= 8);
+  const ids = new Set();
+  for (const r of STORY_RECIPES) {
+    assert.ok(!ids.has(r.id), `duplicate story ${r.id}`); ids.add(r.id);
+    assert.ok(STORY_FAMILIES.some((f) => f.id === r.family), `${r.id}: family`);
+    assert.ok(r.objects.length && r.bestFor.length && r.personality.length, `${r.id}: objects, niches, personality`);
+    assert.ok(r.prompts.length >= 1 && r.prompts.every((p) => p.asset && p.tool && p.size && p.prompt.length > 80), `${r.id}: prompts with asset, tool, size`);
+    assert.ok(r.assets.length && r.noAi.length > 40 && r.reduced.length > 30 && r.a11y.length > 30 && r.gentle.length > 30 && r.perf.length > 30, `${r.id}: assets, no-AI, reduced, access, gentle, budget`);
+    assert.ok(r.donts.length >= 2 && r.avoidWhen && r.wireframe.includes("\n"), `${r.id}: don'ts, avoid-when, sketch`);
+    assert.ok(STORY_PHONE_LAYOUTS[r.mobile.layout] && r.mobile.order.length >= 3 && r.mobile.pin && r.mobile.load && r.mobile.controls, `${r.id}: phone plan`);
+    const phonePin = r.mobile.pin.match(/(\d+(?:\.\d+)?) screens?/);
+    if (phonePin) assert.ok(+phonePin[1] <= 2, `${r.id}: a phone pins for 2 screens at most (${r.mobile.pin})`);
+    if (r.pins) assert.ok(r.screens >= 2 && r.screens <= 4, `${r.id}: a desktop pin is 2–4 screens`); else assert.equal(r.screens, 0);
+    if (r.engine === "canvas-frames") assert.match(r.slice ?? "", /ffmpeg/, `${r.id}: a frame sequence says how to slice it`);
+  }
+  assert.ok(STORY_ASSET_RULES.some((x) => /doesn't make them|never/.test(x)) && STORY_ASSET_RULES.some((x) => /ffmpeg/.test(x)));
+  assert.ok(STORY_PHONE_RULES.length >= 5);
+});
+t("stories: offered only with a product to stage and a niche that fits; asked by id or words; never for a clinic or a SaaS; motion level respected", () => {
+  assert.equal(askedStory("story: layer-stack")?.id, "layer-stack");
+  assert.equal(askedStory("use the Put it together family")?.family, "assemble");
+  assert.ok(STORY_ASK.test("a scroll animation of the burger") && STORY_ASK.test("like a product story") && !STORY_ASK.test("a dental clinic in Lahore"));
+  assert.equal(storyObject("cold brew cans").object, "drink");
+  assert.equal(storyObject("a villa in DHA").object, "space");
+  assert.equal(storyObject("an invoicing SaaS").object, undefined);
+  const dna = (q, v = 0) => { const d = decide(q, {}, v); return composeDNA(d.brief, d.direction, v); };
+  const all = (q) => [0, 1, 2].map((v) => dna(q, v));
+  for (const x of all("a bakery in Gulberg Lahore, croissants with desi butter, scroll animation")) assert.ok(x.story, "a bakery that asks gets a story");
+  assert.ok(all("Smash burger joint in Karachi, scroll animation of the burger layers").some((x) => x.story?.recipe.id === "layer-stack"), "a burger that asks for layers gets them");
+  assert.ok(all("Thandi sparkling cans, three flavours, kinnow, falsa, lemon mint").every((x) => x.story && x.story.recipe.objects.includes("drink")), "cans get a drink story");
+  for (const q of ["Shifa Dental — dental clinic in Lahore", "a law firm in Karachi", "an invoicing SaaS for freelancers", "a juice bar in Lahore, no scroll animation"]) for (const x of all(q)) assert.ok(!x.story, `${q}: no story`);
+  for (const q of ["Shifa Dental clinic in Lahore with a 3D scroll animation", "an invoicing SaaS with a product story scroll animation"]) assert.ok(all(q).every((x) => !x.story && x.layout.leftOut.some((l) => l.slot === "motion-story" && /product, dish or place/.test(l.why))), `${q}: asked but nothing to stage, says why`);
+  const sub = pickStory({ brief: { product: "an attar brand in Lahore, scroll animation of the bottle", motion: "subtle" }, nicheId: "beauty-skincare", rand: rng(3) });
+  assert.ok(sub && sub.gentle && !sub.pins, "a subtle brief gets the gentle, unpinned version");
+  assert.equal(pickStory({ brief: { product: "a bakery, croissants, scroll animation", motion: "none" }, nicheId: "restaurant", rand: rng(1) }), undefined, "motion none, no story");
+  assert.equal(pickStory({ brief: { product: "a bakery, croissants", story: "none" }, nicheId: "restaurant", rand: rng(1) }), undefined, "story: none drops it");
+  assert.equal(pickStory({ brief: { product: "a burger joint", story: "turntable-scrub" }, nicheId: "restaurant", rand: rng(1) })?.recipe.id, "turntable-scrub", "asked by id wins");
+  assert.equal(pickStory({ brief: { product: "a burger joint", story: "tour" }, nicheId: "restaurant", rand: rng(1) })?.recipe.family, "tour", "asked by family");
+});
+t("stories: right after the hero, the page's only pin (no pinned moment, no pinned features), and a compact spec block", () => {
+  const briefs = ["a bakery in Gulberg Lahore, croissants with desi butter, scroll animation", "GoofyJin café in Lahore, specialty coffee", "Smash burger joint in Karachi, scroll animation of the burger layers", "a car dealership in Lahore with a configurator", "Boutique hotel in Hunza, book your stay", "a villa for sale in DHA Lahore, walk through the rooms"];
+  let seen = 0, pinned = 0;
+  for (const q of briefs) for (const v of [0, 1, 2, 3]) {
+    const d = decide(q, {}, v), x = composeDNA(d.brief, d.direction, v);
+    if (!x.story) continue;
+    seen++;
+    const secs = x.layout.sections.map((s) => s.slot), at = secs.indexOf("motion-story");
+    assert.ok(at > 0 && secs[at - 1] === "hero", `${q} v${v}: the story sits right after the hero (${secs.join(", ")})`);
+    assert.equal(secs.filter((s) => s === "motion-story").length, 1);
+    if (x.story.pins) {
+      pinned++;
+      assert.ok(!x.motion.moments.some((m) => m.moment.pins), `${q} v${v}: no pinned moment beside a pinned story`);
+      assert.ok(!x.motion.patterns.some((p) => ["pinned-steps", "horizontal-scroll-section", "sticky-cards-stack"].includes(p.id)), `${q} v${v}: no pinned GSAP pattern beside a pinned story`);
+    }
+    const spec = buildSpec(d.direction, d.brief, x);
+    assert.match(spec, /## Motion story — /);
+    assert.match(spec, /get_story_catalog/);
+  }
+  assert.ok(seen >= 12 && pinned >= 3, `stories seen ${seen}, pinned ${pinned}`);
+  for (const r of STORY_RECIPES) for (const gentle of [false, true]) {
+    const blk = storyBlock({ recipe: r, asked: false, wanted: false, why: ["there is a drink worth staging"], alternatives: STORY_RECIPES.filter((y) => y.family !== r.family).slice(0, 2), object: r.objects[0], gentle, pins: r.pins && !gentle });
+    assert.ok(blk.length <= 600, `${r.id}${gentle ? " gentle" : ""}: the spec block stays compact (${blk.length})`);
+    assert.match(blk, new RegExp(`get_story_catalog\\(\\{ id: "${r.id}" \\}\\)`));
+    assert.match(blk, /\*\*Phone:\*\*/);
+  }
+  const doc = storyCatalog("video-scrub");
+  assert.match(doc, /ffmpeg/); assert.match(doc, /Reduced motion|reduced/i); assert.ok(doc.includes(getStory("video-scrub").prompts[0].prompt.slice(0, 60)), "the full recipe carries the prompts");
+  assert.match(storyCatalog("drink"), /flavour-spin/); assert.match(storyCatalog("real-estate"), /room-walkthrough/); assert.match(storyCatalog("canvas-frames"), /turntable-scrub/);
+});
+
 // ---------- Brief Playground: the engine in the browser ----------
 {
   const PG = new URL("../../playground/", import.meta.url);
@@ -1849,7 +1923,7 @@ t("contact: the full recipe and the spec block carry the form rules, the channel
   });
   t("playground: every recipe it links to has its anchor in its lab", () => {
     const LABS = [["nav-lab", NAV_RECIPES], ["hero-lab", HEROES], ["stats-lab", STATS_RECIPES], ["gallery-lab", WORK_RECIPES], ["features-lab", FEATURES], ["how-it-works-lab", PROCESS_RECIPES],
-      ["team-lab", TEAM_RECIPES], ["pricing-lab", PRICING_RECIPES], ["testimonials-lab", TESTIMONIALS], ["faq-lab", FAQ_RECIPES], ["contact-lab", CONTACT_RECIPES], ["footer-lab", FOOTERS], ["moments-lab", MOMENTS]];
+      ["team-lab", TEAM_RECIPES], ["pricing-lab", PRICING_RECIPES], ["testimonials-lab", TESTIMONIALS], ["faq-lab", FAQ_RECIPES], ["contact-lab", CONTACT_RECIPES], ["footer-lab", FOOTERS], ["moments-lab", MOMENTS], ["motion-stories-lab", STORY_RECIPES]];
     const html = Object.fromEntries(LABS.map(([dir]) => [dir, readFileSync(new URL(`../../${dir}/index.html`, import.meta.url), "utf8")]));
     for (const [dir, recipes] of LABS) for (const r of recipes) assert.ok(html[dir].includes(`id="${r.id}"`), `${dir} has #${r.id}`);
     for (const b of BRIEFS) {

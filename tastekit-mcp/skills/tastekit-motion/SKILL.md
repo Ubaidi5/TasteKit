@@ -20,6 +20,9 @@ Motion is a spectrum: **none → subtle → expressive → cinematic**. AI motio
    - Lenis only on cinematic storytelling pages
    - never AOS
 
+## Motion stories (when the spec has a **Motion story** block)
+A full section right after the hero where the scroll tells the product's story (ingredients into the bowl, a burger built layer by layer, a can turning through its flavours, a colourway slider, a film scrubbed on a canvas, a villa walked room by room). 21 recipes in 8 families in [references/stories.md](references/stories.md), each with the build, budget, honest asset list with image and video prompts (TasteKit plans assets, it never makes them), a no-AI version, a phone plan and a reduced-motion still. It is the page's one pinned mechanism: moments around it stay calm. See them all running in `motion-stories-lab/index.html` (repo root).
+
 ## Signature moments (optional)
 Dependency-free recipes in [references/moments.md](references/moments.md), each owning ONE section. See them all running in `moments-lab/index.html` (repo root).
 - `layered-rise`: an image rises from below and lands on two offset colour blocks that arrive a beat earlier (portfolios, studios, story sections). No pinning.
@@ -65,6 +68,7 @@ They're optional:
 - The audit flags `aos-fade-everything`, `reveal-everything`, `card-lift-hover`, `no-reduced-motion` and `transition-all`.
 
 ## Files
+- [references/stories.md](references/stories.md): the motion stories catalog. 21 scroll-driven product stories in 8 families, with build, budget, asset prompts, phone and reduced-motion plans.
 - [references/systems.md](references/systems.md): motion systems, real easings, measured stats and AI motion tells.
 - [references/patterns.md](references/patterns.md): index of patterns by group (text, image, scroll, page, cursor, micro, ambient, webgl), each with measured params, code, fallback and when not to use it.
 - [references/tools.md](references/tools.md): need → tool decisions, verified library versions and sizes, CSS-native recipes.

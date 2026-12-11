@@ -22,6 +22,7 @@ import { faqCatalog } from "./lib/faq.js";
 import { teamCatalog } from "./lib/team.js";
 import { workCatalog } from "./lib/work.js";
 import { contactCatalog } from "./lib/contact.js";
+import { storyCatalog } from "./lib/stories.js";
 import { navCatalog } from "./lib/nav.js";
 import { heroCatalog } from "./lib/hero.js";
 import { readFileSync } from "node:fs";
@@ -92,6 +93,7 @@ const brief = (): Brief => ({
   team: flags.team,
   work: flags.work,
   contact: flags.contact,
+  story: flags.story,
 });
 
 switch (cmd) {
@@ -227,6 +229,12 @@ switch (cmd) {
   case "booking":
   case "book": {
     out(contactCatalog(pos.join(" ") || undefined));
+    break;
+  }
+  case "story":
+  case "stories":
+  case "motion-story": {
+    out(storyCatalog(pos.join(" ") || undefined));
     break;
   }
   case "work":

@@ -33,7 +33,7 @@ const GOOD = `<html><head><meta name="viewport" content="width=device-width, ini
 
 async function exercise(client, label) {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_contact_catalog", "get_copy_guide", "get_design_spec", "get_faq_catalog", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_nav_catalog", "get_niche_playbook", "get_pricing_catalog", "get_process_catalog", "get_stats_catalog", "get_team_catalog", "get_testimonials_catalog", "get_typography", "get_visual_style", "get_work_catalog", "list_directions", "recommend_directions", "start_design_brief"]);
+  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_contact_catalog", "get_copy_guide", "get_design_spec", "get_faq_catalog", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_nav_catalog", "get_niche_playbook", "get_pricing_catalog", "get_process_catalog", "get_stats_catalog", "get_story_catalog", "get_team_catalog", "get_testimonials_catalog", "get_typography", "get_visual_style", "get_work_catalog", "list_directions", "recommend_directions", "start_design_brief"]);
   const prompts = (await client.listPrompts()).prompts.map((p) => p.name);
   assert.ok(prompts.includes("design"));
 
@@ -83,6 +83,14 @@ async function exercise(client, label) {
   assert.match(await call("get_contact_catalog", {}), /# Contact catalog — \d+ recipes in \d+ families/);
   assert.match(await call("get_contact_catalog", { id: "reserve" }), /table-reservation/);
   assert.match(await call("get_contact_catalog", { id: "whatsapp" }), /whatsapp-topics/);
+  const bake = await call("decide_design", { request: "a bakery in Gulberg Lahore, croissants with desi butter, scroll animation" });
+  assert.match(bake, /## Motion story — /, "decide_design carries the motion story block for a product that asks");
+  assert.doesNotMatch(clinic, /## Motion story — /, "a clinic gets no motion story");
+  const story = await call("get_story_catalog", { id: "video-scrub" });
+  assert.match(story, /## Motion story — /);
+  assert.match(story, /ffmpeg/);
+  assert.match(await call("get_story_catalog", {}), /# Motion stories catalog — \d+ recipes in \d+ families/);
+  assert.match(await call("get_story_catalog", { id: "drink" }), /flavour-spin/);
   const wk = await call("get_work_catalog", { id: "before-after-slider" });
   assert.match(wk, /## Work — Before and after slider/);
   assert.match(wk, /Every work section on phones:/);
@@ -209,7 +217,7 @@ async function exercise(client, label) {
   const badDir = await client.callTool({ name: "get_design_spec", arguments: { directionId: "nope", product: "x", vibe: "y" } });
   assert.ok(badDir.isError);
 
-  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, features, testimonials, process, pricing, stats, work, team, faq, contact, nav, footers, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
+  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, features, testimonials, process, pricing, stats, work, team, faq, contact, stories, nav, footers, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
   return spec;
 }
 

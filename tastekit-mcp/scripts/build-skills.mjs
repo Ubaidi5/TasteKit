@@ -37,6 +37,8 @@ const { workCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/work.js"
 const { WORK_RECIPES, WORK_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/work.js")).href);
 const { contactCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/contact.js")).href);
 const { CONTACT_RECIPES, CONTACT_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/contact.js")).href);
+const { storyCatalog, storyRecipeDoc } = await import(pathToFileURL(join(ROOT, "dist/lib/stories.js")).href);
+const { STORY_RECIPES, STORY_PHONE_RULES, STORY_ASSET_RULES, STORY_CODE } = await import(pathToFileURL(join(ROOT, "dist/data/stories.js")).href);
 const write = (rel, text) => {
   const p = join(SK, rel);
   mkdirSync(dirname(p), { recursive: true });
@@ -407,6 +409,13 @@ console.error(`skills built: ${readdirSync(SK).map((d) => `${d} (${count(d)} md)
   let md = banner + contactCatalog() + "\n\n# Every contact section on phones\n" + CONTACT_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
   for (const p of CONTACT_RECIPES) md += "\n" + contactCatalog(p.id).replace(/^- \*\*Every contact section on phones:\*\*.*\n?/m, "").replace(/^- \*\*Every contact form is accessible and honest:\*\*.*\n?/m, "") + "\n";
   write("tastekit-layout/references/contact.md", md);
+}
+// ---------- motion stories catalog ----------
+{
+  let md = banner + storyCatalog() + "\n\n# Every story on phones\n" + STORY_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Assets (TasteKit plans them; the user makes them)\n" + STORY_ASSET_RULES.map((r) => `- ${r}`).join("\n");
+  md += "\n\n# The shared runtime\n```html\n" + STORY_CODE.html + "\n```\n```css\n" + STORY_CODE.css + "\n```\n```js\n" + STORY_CODE.js + "\n```\nFrame sequences on a canvas:\n```js\n" + STORY_CODE.frames + "\n```\n\n# Full recipes\n";
+  for (const p of STORY_RECIPES) md += "\n" + storyRecipeDoc(p) + "\n";
+  write("tastekit-motion/references/stories.md", md);
 }
 
 
