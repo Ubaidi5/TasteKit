@@ -50,7 +50,8 @@ TasteKit is the creative director. The user describes the business in a line; Ta
    - Use the interview flow (`start_design_brief` → `recommend_directions` → `get_design_spec`) only when the user says they want to choose ("ask me first", "show me options").
 2. **Read the niche playbook** the spec references while writing copy and choosing sections.
 3. **Build strictly from the spec.**
-   - Fetch the motion recipes it names with ONE `get_motion_recipes` call (engine: `recipes <ids>`) and use that code as-is.
+   - Fetch the motion recipes it names with ONE `get_motion_recipes` call (engine: `recipes <ids>`) and use that code as-is. The same call returns each recipe's phone, reduced-motion and "don't use for" notes and the full motion never-do list.
+   - The spec names the copy tells to avoid; `get_copy_guide` (engine: `copy --product … --vibe …`) gives each one's real example and fix. The type rules behind the chosen fonts are in `get_typography`.
    - **Signature moments** are the memorable part of the page: build each on the section the spec names, with the real content they need (3+ strong photos for a photo stack, a real point-of-view sentence for a scrubbed statement). Everything around them stays calm. Never more than one section that pins the screen.
    - Brand assets always win.
    - Real content, or specific realistic placeholders. Follow the spec's **Imagery** plan: the image budget, hot-linked free photos with `data-replace` labels, one treatment, one frame, the graphic-language motif. Semantic HTML, visible focus states, alt text, `prefers-reduced-motion` fallback.

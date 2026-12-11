@@ -42,6 +42,8 @@ export const ANTI_SLOP_RULES = [
     "No 4–6 word slogan headlines on every section. Follow the Type system's headline-copy rule (a name/label, or a full sentence with a full stop).",
     "Accessible: 4.5:1 text contrast, visible focus states, alt text, semantic HTML landmarks.",
 ];
+/** The one-word rule once the Type system's Emphasis block (printed above) names the page's own device. */
+const ONE_WORD_SHORT = "Never style ONE word differently inside a headline sentence (italic, serif, colour, highlight): the #1 AI tell (0 of 30 professional templates). Use the Emphasis device above.";
 function hexes(s) {
     return (s ?? "").match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g) ?? [];
 }
@@ -264,14 +266,14 @@ ${level === "none" ? "No animation beyond 150ms colour/opacity hover transitions
 
 ${dna ? imageryBlock(dna.imagery, "", dna.background?.from === "motif" ? dna.background.recipe.id : undefined, false) + (dna.background ? `\n\n${backgroundBlock(dna.background)}` : "") + `\n\nDirection notes on imagery:\n${list(d.imagery)}` : `## Imagery\n${list(d.imagery)}`}
 
-${dna ? copyBlock(dna.copy, { niche: dna.niche, headlineRule: ty?.system?.type.headlineCopy, content: brief.content }) + `\n\nDirection notes on copy:\n${list(d.copy)}` : `## Copy\n${list(d.copy)}\n${brief.content ? `\nUse the user's real content:\n> ${brief.content.slice(0, 2000)}` : "\nNo content was provided: write specific, believable copy for THIS product and mark anything invented with [REPLACE]."}`}
+${dna ? copyBlock(dna.copy, { niche: dna.niche, headlineRule: ty?.system?.type.headlineCopy, content: brief.content, fetch: COPY_FETCH }) + `\n\nDirection notes on copy:\n${list(d.copy)}` : `## Copy\n${list(d.copy)}\n${brief.content ? `\nUse the user's real content:\n> ${brief.content.slice(0, 2000)}` : "\nNo content was provided: write specific, believable copy for THIS product and mark anything invented with [REPLACE]."}`}
 
 ## Never do (this direction)
 ${list(d.avoid)}
 
 ${dna?.niche ? `## Never do (${dna.niche.name} clichés)\n${list(dna.niche.cliches.slice(0, 8))}\n` : ""}
 ## Never do (anti-slop rules)
-${list(ANTI_SLOP_RULES)}
+${list(ty?.system ? ANTI_SLOP_RULES.map((r) => (r.startsWith("Never style ONE word") ? ONE_WORD_SHORT : r)) : ANTI_SLOP_RULES)}
 
 ## Before you show the result
 1. Run \`audit_ui\` with your code and \`directionId: "${d.id}"\`${ty ? `, \`fonts: ${JSON.stringify([...new Set([ty.display.family, ty.body.family, ...(ty.accent ? [ty.accent.family] : []), ...(ty.mono ? [ty.mono.family] : [])])])}\`` : ""}. Fix every error and warning.
@@ -279,6 +281,8 @@ ${list(ANTI_SLOP_RULES)}
 3. Tell the user which direction you used and what you'd tweak next.
 `.replace(/\n{3,}/g, "\n\n");
 }
+/** Where the copy tells' examples and fixes live (the spec names the tells; get_copy_guide prints them in full). */
+const COPY_FETCH = "`get_copy_guide` with this brief's `product` and `vibe` (engine: `copy --product … --vibe …`)";
 /** Sections too tall or too interactive to stick (forms, grids, lists, accordions, directories). */
 const TALL_SLOTS = /^(?:nav|hero|footer|contact|contact-booking|product-grid|menu|pricing|faq|team|work|case-study|features|process|testimonials|donate|signup|listings)$/;
 /** A sticky stack only works on sections that fit one screen and hold nothing to tab to: name them. */
@@ -312,8 +316,11 @@ ${list(d.fonts.rules)}`;
     }
     const st = ty.pairing.setting ?? {};
     const fmt = (f, role) => `**${f.family}** (${role}; ${f.classification}, ${f.source}${f.license ? `, ${f.license}` : ""}) — ${f.notes ?? ""}`;
-    // The scale is already chosen above ("Type scale: …"), so the rule for choosing one is left out.
-    const principles = library().typeRules.principles.slice(0, 6).filter((p) => !/^Type-scale ratio follows personality/i.test(p));
+    // The scale is already chosen above ("Type scale: …"), so the rule for choosing one is left out. With a Type
+    // system the rest are decided too: the rules for choosing fonts (overuse, family count, contrast axes) picked
+    // this pairing, and its sizes and the size curve's tracking state the clamp and tracking rules. They stay one
+    // call away (get_typography prints them), for when the user swaps fonts.
+    const principles = ty.system ? [] : library().typeRules.principles.slice(0, 6).filter((p) => !/^Type-scale ratio follows personality/i.test(p));
     return `${ty.fromBrand ? "Using your brand fonts.\n" : ""}- Display: ${fmt(ty.display, "headlines")}
 - Body: ${fmt(ty.body, "text & UI")}${ty.accent ? `\n- Accent: ${fmt(ty.accent, "labels / numerals")}` : ""}${ty.mono && ty.mono !== ty.accent ? `\n- Mono: ${fmt(ty.mono, "code / data / labels")}` : ""}
 - Why this pair: ${ty.pairing.contrast}
@@ -325,8 +332,7 @@ ${ty.cssLinks.map((l) => "  `" + l + "`").join("\n")}${tailwind ? "\n  (Next.js:
 ${ty.system ? systemBlock(ty.system, dna) : `Headline treatments to use (pick one as the page's signature, use it max 2–3 times):
 ${ty.treatments.map((t) => `- **${t.name}** — ${t.description}`).join("\n")}
 `}
-Typography rules:
-${list(principles)}
+${principles.length ? `Typography rules:\n${list(principles)}` : `Typography rules: this pairing and the Type system already follow them (overused faces, family count, contrast axes, clamp sizes, tracking). Swapping fonts? \`get_typography\` with this brief's \`product\`, \`vibe\` and \`directionId: "${d.id}"\` lists them (engine: \`typography --product … --vibe … --direction ${d.id}\`).`}
 - Direction's type attitude (applied to THESE fonts): ${(d.fonts.rules[0] ?? "")
         .replaceAll(d.fonts.display, "the display font")
         .replaceAll(d.fonts.body, "the body font")
@@ -349,17 +355,18 @@ export function motionCatalog() {
     ].join("\n\n");
 }
 /** A moment without its code (the code is one get_motion_recipes call away, to keep the spec under the MCP
- * output limit). The page's main moment also keeps its knobs and reduced-motion plan. */
+ * output limit). The page's main moment also keeps its knobs, phone plan and reduced-motion plan; the others' come
+ * with their code (momentBlock prints all of them), and so does every "don't use for": the picker already bound
+ * each moment to a section it fits. */
 export function momentSummary(m, where, main = false) {
     return [
         `#### ${m.name} (\`${m.id}\`) → the **${where.slot}** section${where.patternName ? ` (built with the *${where.patternName}* pattern)` : ""}`,
         where.asked ? "The user asked for this." : "",
         m.what,
-        `Code: fetch \`${m.id}\` with \`get_motion_recipes\` (listed in the fetch line below).`,
+        main ? `Code: fetch \`${m.id}\` with \`get_motion_recipes\` (listed in the fetch line below).` : "Code, knobs, phone and reduced-motion plan: the fetch line below.",
         main ? `Knobs: ${m.knobs.join(" · ")}` : "",
-        `Mobile: ${m.mobile}`,
+        main ? `Mobile: ${m.mobile}` : "",
         main ? `Reduced motion: ${m.reducedMotion}` : "",
-        `Don't use for: ${m.avoidWhen}`,
     ].filter(Boolean).join("\n");
 }
 /** A signature moment recipe, optionally bound to a section of this page. */
@@ -408,14 +415,19 @@ export function patternBlock(p) {
 /**
  * A recipe without its code: the spec names it and its limits, and the code comes from get_motion_recipes.
  * Full code for every recipe pushed get_design_spec past the MCP output limit (65k chars for one café page).
- * Its "Don't use for" note comes with the code too (the picker already kept the pattern away from those cases).
+ * Its reduced-motion plan, fallback and "Don't use for" note come with the code too (patternBlock prints all three;
+ * the picker already kept the pattern away from the "don't use for" cases).
  */
 export function patternSummary(p) {
     const params = Object.entries(p.params ?? {}).filter(([, v]) => v !== "" && v != null).map(([k, v]) => `${k} ${typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ");
-    return [
-        `- **${p.name}** (\`${p.id}\`, ${p.level}${p.library !== "none" ? `, ${p.library}` : ""})${params ? ` · measured: ${params}` : ""}`,
-        p.reducedMotion ? `  Reduced motion: ${p.reducedMotion}` : "",
-    ].filter(Boolean).join("\n");
+    return `- **${p.name}** (\`${p.id}\`, ${p.level}${p.library !== "none" ? `, ${p.library}` : ""})${params ? ` · measured: ${params}` : ""}`;
+}
+/** The motion habits that read as AI-generated, with what real sites do instead. */
+export const motionNeverDo = () => library().motion.aiSlop.slice(0, 8);
+/** get_motion_recipes / `tastekit recipes <ids>`: the code for each id, then the never-do list the spec names. */
+export function motionRecipesDoc(ids) {
+    const never = motionNeverDo();
+    return ids.map(motionRecipeDoc).join("\n\n") + (never.length ? `\n\n## Motion never-do (habits that read as AI-generated)\n${never.map((x) => `- ${x}`).join("\n")}` : "");
 }
 function fetchLine(ids) {
     return `**Get the code before you build:** call \`get_motion_recipes\` with \`ids: [${ids.map((i) => `"${i}"`).join(", ")}]\` (engine: \`recipes ${ids.join(" ")}\`). Use it as-is; tune only the knobs it names.`;
@@ -425,6 +437,8 @@ function fetchLine(ids) {
 function directionSignature(m, directionRecipes) {
     return directionRecipes.find((r) => !(m.webgl && r.level === "cinematic") && !/fade-up|stagger|underline|smooth-scroll/.test(r.id) && !m.patterns.some((p) => p.id === r.id));
 }
+/** Never-do habits the Motion system bullets already rule out, by their short names. */
+const SYSTEM_SAYS = /fades up|above-the-fold|lift \+ shadow|generic easing|same duration in and out/i;
 function motionBlock(m, level, directionRecipes = []) {
     const M = library().motion;
     const meas = M.measured;
@@ -443,7 +457,7 @@ Each one owns exactly the section named. Everything else on the page stays calm 
 
 ${m.moments.map((x, i) => momentSummary(x.moment, { slot: x.slot, patternName: x.pattern?.name, asked: x.asked }, i === 0)).join("\n\n")}
 
-` : ""}Use exactly these patterns (${m.patterns.length}; each one's "don't use for" comes with its code):
+` : ""}Use exactly these patterns (${m.patterns.length}; each one's reduced-motion plan and "don't use for" come with its code):
 ${m.patterns.map(patternSummary).join("\n")}
 ${(() => {
         // The direction's own signature (e.g. a terminal typewriter for dev tools), if it isn't a generic reveal.
@@ -451,15 +465,20 @@ ${(() => {
         const sig = directionSignature(m, directionRecipes);
         return sig ? `\n#### Direction signature: ${sig.name} (\`${sig.id}\`, ${sig.level})\n${sig.use}\nCode: fetch \`${sig.id}\` with \`get_motion_recipes\` (listed in the fetch line below).` : "";
     })()}
-${m.webgl ? `\n### ${level === "cinematic" ? "WebGL signature — build it in the hero (or one full-bleed band)" : "Optional WebGL signature — use once, in the hero or one band"}\n${patternSummary(m.webgl)}${m.webgl.fallback ? `\n  Fallback: ${m.webgl.fallback}` : ""}${M.webglRules.length ? `\nWebGL rules (one effect per viewport, the canvas never the LCP, text stays real DOM, one static frame for reduced motion) and the pattern's "don't use for" come with its code from \`get_motion_recipes\`.` : ""}` : ""}
+${m.webgl ? `\n### ${level === "cinematic" ? "WebGL signature — build it in the hero (or one full-bleed band)" : "Optional WebGL signature — use once, in the hero or one band"}\n${patternSummary(m.webgl)}\nIts no-WebGL fallback${M.webglRules.length ? ", the WebGL rules (one effect per viewport, the canvas never the LCP, text stays real DOM, one static frame for reduced motion)" : ""} and its "don't use for" come with its code from \`get_motion_recipes\`.` : ""}
 
 ${(() => {
         const sig = directionSignature(m, directionRecipes);
         const ids = [...m.moments.map((x) => x.moment.id), ...m.patterns.map((p) => p.id), ...(m.webgl ? [m.webgl.id] : []), ...(sig ? [sig.id] : [])];
-        return ids.length ? fetchLine(ids) + "\n" : "";
-    })()}
-Motion never-do (habits that read as AI-generated):
-${M.aiSlop.slice(0, 8).map((x) => `- ${x}`).join("\n")}`;
+        const never = motionNeverDo();
+        // The fetch above returns the never-do list in full (what real sites do instead); without a fetch it stays here.
+        // Named here: only the habits the system rules above don't already rule out (uniform fade-ups, above-the-fold
+        // fades, card lifts, one generic ease, equal in/out durations).
+        const left = never.filter((x) => !SYSTEM_SAYS.test(x.split(" - ")[0]));
+        return ids.length
+            ? `${fetchLine(ids)}\n\nMotion never-do (habits that read as AI-generated; the full list comes with that call): the system rules above, and\n${left.map((x) => `- ${x}`).join("\n")}`
+            : `Motion never-do (habits that read as AI-generated):\n${never.map((x) => `- ${x}`).join("\n")}`;
+    })()}`;
 }
 /** Footers whose brand block is itself a giant name (the type system's footer wordmark fits them). */
 const GIANT_FOOTER = /\bwordmark\b|cropped name|brand name[^.]*full width|name[^.]*(?:huge|giant)/i;
@@ -499,7 +518,7 @@ ${structure.sections.map((s, i) => `${i + 1}. ${s}`).join("\n")}
     }
     const L = dna.layout;
     const secs = L.sections
-        .map((s, i) => `${i + 1}. **${s.slot} — ${s.pattern.name}** (\`${s.pattern.id}\`)\n   ${s.pattern.description}${s.mustHave?.length ? `\n   **Must include for this niche:** ${s.mustHave.join("; ")}` : ""}${s.pattern.wireframe ? `\n   \`\`\`\n${s.pattern.wireframe
+        .map((s, i) => `${i + 1}. **${s.slot} — ${s.pattern.name}** (\`${s.pattern.id}\`)\n   ${s.pattern.id === dna.hero?.recipe.id ? "Full recipe in the **Hero** block below." : s.pattern.description}${s.mustHave?.length ? `\n   **Must include for this niche:** ${s.mustHave.join("; ")}` : ""}${s.pattern.wireframe ? `\n   \`\`\`\n${s.pattern.wireframe
         .split("\n")
         .map((l) => "   " + l)
         .join("\n")}\n   \`\`\`` : ""}`)

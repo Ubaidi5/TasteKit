@@ -149,6 +149,10 @@ export function pickCopy(brief, niche, rand) {
     };
 }
 const list = (xs) => xs.map((x) => `- ${x}`).join("\n");
+/**
+ * The copy guide. `fetch` (the build spec passes it) prints the structural tells by name only, with the call that
+ * returns each one's real example and fix (get_copy_guide prints this block in full, without `fetch`).
+ */
 export function copyBlock(c, opts) {
     const lib = library().copy;
     const real = lib.measured.real ?? {};
@@ -159,7 +163,7 @@ Measured on 43 real homepages vs AI-generated pages: AI copy gives itself away b
 ${opts.content ? `\nUse the user's real content first:\n> ${opts.content.slice(0, 2000)}\n` : "\nNo content was provided: write specific, believable copy for THIS brand and mark anything invented with [REPLACE] (in an HTML comment when it sits in display type).\n"}
 ### Shape (measured on real sites)
 - **Section heads:** median ${real.sectionHeadlineWordsMedian ?? 4} words, not 2. About ${Math.round(real.headlineForms?.sentence * 100 || 39)}% are full sentences (argument sections: what it does, why, proof); the rest are plain labels for utility sections (Menu, Pricing, FAQ, Visit us). Vary the length from section to section.
-${opts.headlineRule ? `- **Headline system:** ${opts.headlineRule}${/\b1-[23] words?\b|\b1-3 caps\b|plain noun/i.test(opts.headlineRule) ? "\n  This system uses short labels: keep them plain nouns (no full stop, no fragments, no pairs) and put the argument in a one-sentence subhead under each (12–25 words, with a specific)." : ""}` : ""}
+${opts.headlineRule ? `- **Headline system:** ${opts.fetch ? "the Type system's **Headline copy** rule (Typography, above)." : opts.headlineRule}${/\b1-[23] words?\b|\b1-3 caps\b|plain noun/i.test(opts.headlineRule) ? "\n  This system uses short labels: keep them plain nouns (no full stop, no fragments, no pairs) and put the argument in a one-sentence subhead under each (12–25 words, with a specific)." : ""}` : ""}
 - **Name things:** at least one head names the brand or product; heads carry a number, place or proper noun where one is true.
 - **Body:** each section has one long sentence (20–30 words) that lists the real parts — who, where, how many — next to short ones. Every section carries at least one concrete specific: a number with its unit, a name, a place, a time, a price, a material.
 - **Em dashes:** about one per page (real median 0.09 per 100 words). Use a full stop or a comma.
@@ -172,7 +176,9 @@ ${n ? `- **${n.name} voice:** ${n.copyVoice.tones.join(", ")}. ${n.copyVoice.pat
 ${c.patterns.map((p) => `- **${p.id}** — ${p.description} Template: \`${p.template}\`${p.seenOn.length ? ` _(seen on ${p.seenOn.slice(0, 3).join(", ")})_` : ""}`).join("\n")}
 
 ### Structural tells — never write these
-${avoid.map((t) => `- **${t.name}**${t.examples.length ? ` (e.g. "${t.examples[0]}")` : ""} → ${t.fix}`).join("\n")}
+${opts.fetch
+        ? `- ${avoid.map((t) => `**${t.name}**${t.examples.length && t.examples[0].length <= 40 ? ` ("${t.examples[0]}")` : ""}`).join(" · ")}.\n- Each one's real example and fix: ${opts.fetch}.`
+        : avoid.map((t) => `- **${t.name}**${t.examples.length ? ` (e.g. "${t.examples[0]}")` : ""} → ${t.fix}`).join("\n")}
 - Also keep out: buzzwords (unlock, elevate, seamless…), "Whether you're A or B", "Meet X", "Trusted by thousands", "From X to Y" taglines, exclamation marks in heads.
 ${n?.copyVoice.avoid.length ? `- ${n.name} clichés: ${n.copyVoice.avoid.slice(0, 4).join("; ")}` : ""}
 

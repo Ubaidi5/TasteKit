@@ -36,7 +36,7 @@ import { detectNiche, getNiche, library, resolveNiche } from "./lib/library.js";
 import { recommend } from "./lib/recommend.js";
 import { decide, focusedDNA, formatDecisions } from "./lib/decide.js";
 import { layoutReport, nichePlaybook, paletteReport, typographyReport } from "./lib/reports.js";
-import { buildSpec, motionCatalog, motionRecipeDoc } from "./lib/spec.js";
+import { buildSpec, motionCatalog, motionRecipesDoc } from "./lib/spec.js";
 import { getStyle, styleCatalog, styleDoc, suggestStyles } from "./lib/styles.js";
 import { imageryBlock } from "./lib/imagery.js";
 import { copyBlock } from "./lib/copy.js";
@@ -289,7 +289,7 @@ switch (cmd) {
     break;
   }
   case "recipes": {
-    out(pos.length ? pos.map(motionRecipeDoc).join("\n\n") : motionCatalog());
+    out(pos.length ? motionRecipesDoc(pos) : motionCatalog());
     break;
   }
   case "audit": {
