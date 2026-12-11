@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Attar House · Hand-blended attar and perfume oils from Lahore's walled city</title>
 <meta name="description" content="Attar House blends alcohol-free attar and perfume oils by hand beside Wazir Khan Chowk, Lahore. Order online or on WhatsApp, 3, 6 and 12 ml, delivered across Pakistan in 2 to 4 days.">
-<!-- TasteKit design DNA #1poikwc: Warm Organic (variant 0) × Beauty, skincare, fragrance · Gambarino + Amulya · terracotta ramp · story: pour-fill -->
+<!-- TasteKit design DNA #1poikwc: Warm Organic (variant 0, engine b54f3ec) × Beauty, skincare, fragrance · Gambarino + Amulya · burnt-amber ramp #A65D25 · motion expressive · story: pour-fill · signature: layered-rise on the heritage block -->
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=amulya@300,400,500&display=swap" rel="stylesheet">
@@ -14,13 +14,13 @@
 <style>
 /* ---------- Tokens (verbatim from the spec) ---------- */
 :root {
-  --primary: #B95C3A;
-  --secondary: #3F8D54;
+  --primary: #A65D25;
+  --secondary: #2E855B;
   --neutral-tint: #A27651;
-  --primary-50: #FFF4F1; --primary-100: #FFE9E2; --primary-200: #FFD3C3; --primary-300: #F8B59D; --primary-400: #E89173;
-  --primary-500: #D0714F; --primary-600: #B95C3A; --primary-700: #903F20; --primary-800: #712D13; --primary-900: #531C06; --primary-950: #330C00;
-  --secondary-50: #F1FAF2; --secondary-100: #E3F4E6; --secondary-200: #C8E8CD; --secondary-300: #A4D6AD; --secondary-400: #7ABD88;
-  --secondary-500: #55A369; --secondary-600: #3F8D54; --secondary-700: #236B39; --secondary-800: #155229; --secondary-900: #063B19; --secondary-950: #00220A;
+  --primary-50: #FFF5EE; --primary-100: #FDEADF; --primary-200: #F9D6C0; --primary-300: #F0BA98; --primary-400: #DE996B;
+  --primary-500: #C67A44; --primary-600: #A65D25; --primary-700: #884712; --primary-800: #6A3405; --primary-900: #4D2300; --primary-950: #2D1200;
+  --secondary-50: #F0FAF4; --secondary-100: #E2F4E9; --secondary-200: #C6E8D3; --secondary-300: #A1D6B7; --secondary-400: #75BD95;
+  --secondary-500: #4FA377; --secondary-600: #2E855B; --secondary-700: #196B46; --secondary-800: #0B5234; --secondary-900: #013B22; --secondary-950: #012112;
   --neutral-50: #FFF9F4; --neutral-100: #FBF0E8; --neutral-200: #E7DAD0; --neutral-300: #D3C4B9; --neutral-400: #AE9E92;
   --neutral-500: #87776A; --neutral-600: #6B5A4D; --neutral-700: #514135; --neutral-800: #36281D; --neutral-900: #1F150D; --neutral-950: #110904;
   --bg: var(--neutral-100);
@@ -35,17 +35,28 @@
 }
 @supports (color: oklch(from red l c h)) {
   :root {
-    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.012) h);
-    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.026) h);
-    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.054) h);
-    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.098) h);
-    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.164) h);
-    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.202) h);
+    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.014) h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.029) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.06) h);
+    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.109) h);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.181) h);
+    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.162) h);
     --primary-600: var(--primary);
-    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.146) h);
-    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.121) h);
-    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.096) h);
-    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.068) h);
+    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.117) h);
+    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.097) h);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.077) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.054) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.037) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.076) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.166) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.191) h);
+    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.17) h);
+    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.15) h);
+    --secondary-600: var(--secondary);
+    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.108) h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.09) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.071) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.05) h);
     --neutral-50: oklch(from var(--neutral-tint) 0.985 0.01 h);
     --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0163 h);
     --neutral-200: oklch(from var(--neutral-tint) 0.895 0.02 h);
@@ -176,6 +187,10 @@ button { font: inherit; color: inherit; }
 .bag-count { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-text); font: 500 12px/20px var(--font-body); text-align: center; }
 .bag-count[data-n="0"] { background: var(--neutral-700); }
 .menu-btn { display: none; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 0; background: var(--text); color: var(--neutral-50); font-weight: 500; cursor: pointer; }
+.tlink.book-l { font-size: 15px; white-space: nowrap; }
+.btn.book svg { width: 18px; height: auto; aspect-ratio: 1; }
+.btn.book:hover svg { transform: none; }
+@media (max-width: 1360px) { .book-l { display: none !important; } }
 @media (max-width: 1180px) { .tel { display: none; } }
 @media (max-width: 1023px) {
   .links, .bar .status, .bar .book { display: none; }
@@ -187,7 +202,7 @@ button { font: inherit; color: inherit; }
 .qa { display: none; }
 @media (max-width: 1023px) {
   .qa { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 39; background: var(--neutral-50); border-top: 1px solid color-mix(in oklch, var(--text) 12%, transparent); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -8px 24px -16px color-mix(in oklch, var(--primary-950) 40%, transparent); }
-  .qa a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; font-size: 13px; font-weight: 500; text-decoration: none; }
+  .qa a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; font-size: 13px; font-weight: 500; text-decoration: none; text-align: center; line-height: 1.15; padding: 0 6px; }
   .qa a svg { width: 20px; height: 20px; }
   .qa a.is-main { background: var(--accent); color: var(--accent-text); }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
@@ -397,11 +412,29 @@ html.is-locked { overflow: hidden; }
   .menu-foot { justify-content: flex-start; }
 }
 
-/* ---------- Heritage block ---------- */
-.her .grid { align-items: end; }
-.her-photo { grid-column: 1 / span 7; }
-.her-photo .ph { aspect-ratio: 4 / 3; }
-.her-copy { grid-column: 9 / span 4; padding-bottom: 8px; }
+/* ---------- Heritage block + signature: layered-rise (recipe CSS as-is) ---------- */
+.rise { --p: 1; --rise-dist: 45vh; --rise-a: var(--primary-200, var(--surface)); --rise-b: var(--accent);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center;
+  padding: clamp(64px, 14vh, 160px) 6vw; overflow: clip; }
+.rise--flip .rise-copy { order: 2; }
+.rise-stage { position: relative; aspect-ratio: 4 / 5; max-height: 80vh; justify-self: center; width: min(100%, 560px); }
+.rise-block { position: absolute; border-radius: var(--radius-image, 0); will-change: transform; }
+.rise-block--a { inset: 14% 22% -9% -9%; background: var(--rise-a); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .45), 0); }
+.rise-block--b { inset: -7% -7% 42% 46%; background: var(--rise-b); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .75), 0); }
+.rise-media { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: var(--radius-image, 0);
+  transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist)), 0); clip-path: inset(calc((1 - var(--p)) * 35%) 0 0 0 round var(--radius-image, 0)); }
+.rise-media img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(calc(1.25 - .25 * var(--p))); }
+@media (max-width: 800px) {
+  .rise { grid-template-columns: 1fr; --rise-dist: 22vh; }
+  .rise--flip .rise-copy { order: 0; }
+  .rise-stage { width: 82%; }
+}
+/* Page fit (not the recipe's knobs): the section already has its padding and wrap, and the
+   heritage pattern asks for a 4:3 photo in cols 1-7, so the stage takes the photo's ratio. */
+.her { overflow: clip; }
+.her .rise { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); padding: 48px 0 56px; overflow: visible; align-items: end; }
+.her .rise-stage { aspect-ratio: 4 / 3; width: 100%; max-height: none; }
+.her-copy { padding-bottom: 8px; }
 .her-copy h2 { font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1; margin-bottom: 24px; }
 .her-copy p:first-of-type::first-letter { font: 400 3.4em/.8 var(--font-display); float: left; margin: 6px 10px 0 0; color: var(--primary-700); }
 .thumbs { display: grid; grid-template-columns: repeat(6, 160px); gap: 8px; margin-top: 24px; list-style: none; padding: 0; }
@@ -410,9 +443,11 @@ html.is-locked { overflow: hidden; }
 .thumbs .ph > img { filter: sepia(.55) saturate(.7) contrast(.95) brightness(1.02); }
 .thumbs figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.3; }
 @media (max-width: 1180px) { .thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .thumbs .ph { width: 100%; height: auto; aspect-ratio: 1; } }
+@media (max-width: 800px) {
+  .her .rise { grid-template-columns: 1fr; padding: 0 0 40px; gap: 48px; }
+  .her .rise-stage { width: 88%; }
+}
 @media (max-width: 767px) {
-  .her-photo, .her-copy { grid-column: 1 / -1; }
-  .her-copy { order: -1; }
   .thumbs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; margin-inline: -20px; padding: 0 20px 8px; overscroll-behavior-x: contain; }
   .thumbs li { flex: 0 0 140px; scroll-snap-align: start; }
 }
@@ -528,7 +563,9 @@ html.is-locked { overflow: hidden; }
 
 /* ---------- Footer: visit-quote-band ---------- */
 .qband { position: relative; height: 320px; display: grid; place-items: center; text-align: center; color: #fff; isolation: isolate; }
+.qband { overflow: clip; }
 .qband .ph { position: absolute; inset: 0; z-index: -2; }
+.qband .ph.px { aspect-ratio: auto; } /* the band sets the frame; the recipe's 4:5 is for a free-standing figure */
 .qband::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(17 9 4 / .6); }
 .qband blockquote { margin: 0; max-width: 34ch; padding: 0 20px; font: 400 24px/1.4 var(--font-display); }
 .qband cite { display: block; font: 300 15px/1.4 var(--font-body); font-style: normal; margin-top: 14px; opacity: .9; }
@@ -557,6 +594,16 @@ html.is-locked { overflow: hidden; }
   .foot-big { text-align: left; }
   .foot-big a { justify-content: flex-start; font-size: 20px; }
   .foot-cols { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* image-parallax-frame (recipe CSS as-is) on the footer quote band */
+.px{margin:0;overflow:clip;aspect-ratio:4/5}
+.px img{display:block;width:100%;height:100%;object-fit:cover}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .px img{height:120%;animation:px-y linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes px-y{from{transform:translateY(-16.6%)}to{transform:translateY(0)}}
+  }
 }
 
 /* ---------- Cart: drawer-sheet ---------- */
@@ -630,7 +677,8 @@ html.is-locked { overflow: hidden; }
       <a class="status" href="#visit" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>Open today · 11am to 10pm</span></a>
       <a class="tel" href="tel:+924200000000">042 0000 0000</a>
       <button class="bag" type="button" data-open-cart aria-label="Bag, 0 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-count" data-n="0" aria-hidden="true">0</span></button>
-      <a class="btn sm book" href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20blending%20sitting">Book a sitting</a>
+      <a class="tlink book-l" href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20blending%20sitting">Book a sitting</a>
+      <a class="btn sm book" href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg>Order on WhatsApp</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="fs-menu">Menu</button>
     </div>
   </div>
@@ -643,10 +691,11 @@ html.is-locked { overflow: hidden; }
   </div>
   <nav aria-label="Menu links">
     <ul>
-      <li><a href="#shop">Shop the counter</a></li>
+      <li><a href="#shop">Shop by the bottle</a></li>
       <li><a href="#prices">Price list</a></li>
       <li><a href="#story">Our story</a></li>
       <li><a href="#faq">Delivery and returns</a></li>
+      <li><a href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20book%20a%20blending%20sitting">Book a sitting</a></li>
       <li><a href="#visit">Visit</a></li>
     </ul>
   </nav>
@@ -751,14 +800,14 @@ html.is-locked { overflow: hidden; }
 <section class="section after-story" id="shop" aria-labelledby="shop-title" data-bg="var(--neutral-50)">
   <div class="wrap">
     <div class="look-head">
-      <span class="label">Shop the counter</span>
-      <h2 id="shop-title" data-word-rise>On the counter this winter</h2>
-      <p class="muted">Two tables from the shop as they stand this week. Each number is an attar you can add to your bag; prices are for 6 ml unless the row says otherwise.</p>
+      <span class="label">Shop by the bottle</span>
+      <h2 id="shop-title" data-word-rise>Eight attars to start with this winter</h2>
+      <p class="muted">Four lighter attars for the day and four deeper ones for evenings and weddings. Each number on a photo is an attar you can add to your bag; prices are for 6 ml unless the row says otherwise.</p>
     </div>
 
     <article class="look" aria-labelledby="look1-t" data-look>
       <div class="look-media">
-        <figure class="ph t-warm f-soft is-land" data-replace="lookbook: our own counter, top-down, the four attars below in reach">
+        <figure class="ph t-warm f-soft is-land" data-replace="lookbook: the four day attars in our own bottles, top-down on the counter (stand-in photo of attar bottles, not our shop)">
           <img src="img/attar-day-table.webp" alt="Rows of cut-glass and square attar bottles in amber, gold and pale green oils on a striped cloth" width="1100" height="823" loading="lazy" decoding="async">
         </figure>
         <button class="marker" type="button" style="left:87%;top:50%" data-piece="l1-1" aria-label="1, Gulab-e-Lahore"><span>1</span></button>
@@ -767,7 +816,7 @@ html.is-locked { overflow: hidden; }
         <button class="marker" type="button" style="left:27%;top:46%" data-piece="l1-4" aria-label="4, Shamama"><span>4</span></button>
       </div>
       <div class="pieces">
-        <h3 id="look1-t">The day table</h3>
+        <h3 id="look1-t">For the day</h3>
         <p class="muted">Florals and ambers, the four people ask for first.</p>
         <ol>
           <li class="piece" id="l1-1"><span class="n">1</span><span class="nm">Gulab-e-Lahore</span><span class="nt">Pattoki rose, clove, a little sandal</span><span class="pr"><span class="tnum">Rs 2,400</span><button class="add" type="button" data-add="gulab" aria-label="Add Gulab-e-Lahore, 6 ml, Rs 2,400"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button></span></li>
@@ -775,22 +824,22 @@ html.is-locked { overflow: hidden; }
           <li class="piece" id="l1-3"><span class="n">3</span><span class="nm">Amber Lahori</span><span class="nt">Labdanum, vanilla bean, smoke</span><span class="pr"><span class="tnum">Rs 2,600</span><button class="add" type="button" data-add="amber" aria-label="Add Amber Lahori, 6 ml, Rs 2,600"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button></span></li>
           <li class="piece" id="l1-4"><span class="n">4</span><span class="nm">Shamama <span class="badge">Best seller</span></span><span class="nt">Forty spices and resins over hina</span><span class="pr"><span class="tnum">Rs 3,200</span><button class="add" type="button" data-add="shamama" aria-label="Add Shamama, 6 ml, Rs 3,200"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button></span></li>
         </ol>
-        <button class="btn" type="button" data-add-look="gulab,motia,amber,shamama">Shop the table · Rs 10,400</button>
+        <button class="btn" type="button" data-add-look="gulab,motia,amber,shamama">Add all four · Rs 10,400</button>
       </div>
     </article>
 
     <article class="look is-flip" aria-labelledby="look2-t" data-look>
       <div class="look-media">
-        <figure class="ph t-warm f-soft" data-replace="lookbook: our counter after Maghrib, lit from below, portrait 4:5">
-          <img src="img/night-counter.webp" alt="A lit counter at night crowded with attar bottles: gold domed bottles in the middle, tall red and pink bottles at the back, round stoppered decanters on the left" width="900" height="1200" loading="lazy" decoding="async">
+        <figure class="ph t-warm f-soft is-land" data-replace="lookbook: the four evening attars in our own cut-glass decanters, side light (stand-in photo of attar decanters, not our shop)">
+          <img src="img/decanters.webp" alt="Cut-glass attar decanters with faceted stoppers, holding deep orange, amber and pale gold oils" width="1000" height="1337" loading="lazy" decoding="async" style="object-position:50% 56%">
         </figure>
-        <button class="marker" type="button" style="left:84%;top:40%" data-piece="l2-1" aria-label="1, Oud Kashmiri"><span>1</span></button>
-        <button class="marker" type="button" style="left:56%;top:57%" data-piece="l2-2" aria-label="2, Sandal Mysore"><span>2</span></button>
-        <button class="marker" type="button" style="left:20%;top:56%" data-piece="l2-3" aria-label="3, Mitti"><span>3</span></button>
-        <button class="marker" type="button" style="left:47%;top:84%" data-piece="l2-4" aria-label="4, Kewra"><span>4</span></button>
+        <button class="marker" type="button" style="left:37%;top:66%" data-piece="l2-1" aria-label="1, Oud Kashmiri"><span>1</span></button>
+        <button class="marker" type="button" style="left:11%;top:58%" data-piece="l2-2" aria-label="2, Sandal Mysore"><span>2</span></button>
+        <button class="marker" type="button" style="left:89%;top:58%" data-piece="l2-3" aria-label="3, Mitti"><span>3</span></button>
+        <button class="marker" type="button" style="left:64%;top:58%" data-piece="l2-4" aria-label="4, Kewra"><span>4</span></button>
       </div>
       <div class="pieces">
-        <h3 id="look2-t">The night table</h3>
+        <h3 id="look2-t">For evenings</h3>
         <p class="muted">Woods, earth and oud for evenings and winter weddings.</p>
         <ol>
           <li class="piece" id="l2-1"><span class="n">1</span><span class="nm">Oud Kashmiri</span><span class="nt">Agarwood, leather, dark honey · 3 ml</span><span class="pr"><span class="tnum">Rs 6,500</span><button class="add" type="button" data-add="oud" aria-label="Add Oud Kashmiri, 3 ml, Rs 6,500"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button></span></li>
@@ -798,7 +847,7 @@ html.is-locked { overflow: hidden; }
           <li class="piece" id="l2-3"><span class="n">3</span><span class="nm">Mitti</span><span class="nt">Baked earth, first rain on brick</span><span class="pr"><span class="tnum">Rs 2,200</span><button class="add" type="button" data-add="mitti" aria-label="Add Mitti, 6 ml, Rs 2,200"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button></span></li>
           <li class="piece" id="l2-4"><span class="n">4</span><span class="nm">Kewra</span><span class="nt">Screwpine flower, honey</span><span class="pr"><span class="tnum">Rs 1,900</span><button class="add" type="button" data-add="kewra" aria-label="Add Kewra, 6 ml, Rs 1,900"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button></span></li>
         </ol>
-        <button class="btn" type="button" data-add-look="oud,sandal,mitti,kewra">Shop the table · Rs 14,800</button>
+        <button class="btn" type="button" data-add-look="oud,sandal,mitti,kewra">Add all four · Rs 14,800</button>
       </div>
     </article>
   </div>
@@ -859,28 +908,31 @@ html.is-locked { overflow: hidden; }
 </section>
 
 <!-- ===== Heritage ===== -->
-<section class="section her after-story" id="story" aria-labelledby="her-title" data-bg="var(--neutral-50)">
+<!-- Signature moment: layered-rise (recipe code as-is; knobs: --rise-a, --rise-b, --rise-dist, .rise--flip) -->
+<section class="section her" id="story" aria-labelledby="her-title" data-bg="var(--neutral-50)">
   <div class="wrap">
-    <div class="grid">
-      <div class="her-photo">
-        <figure class="ph t-warm f-soft" data-replace="story: the lane outside our shop, or the founder at the counter, 4:3">
-          <img src="img/androon-lahore.webp" alt="A busy lane in the walled city of Lahore, old brick houses with carved wooden balconies on both sides" width="1100" height="767" loading="lazy" decoding="async">
-        </figure>
-      </div>
-      <div class="her-copy">
+    <div class="rise rise--flip">
+      <div class="rise-copy her-copy">
         <span class="label">Our story</span>
         <!-- [REPLACE] founding year and names are placeholders -->
         <h2 id="her-title">Since 1974</h2>
         <p>Haji Abdul Rauf opened a two-metre counter in Gali Surjan Singh, a lane off Wazir Khan Chowk, selling rose and khus oil by the tola to shopkeepers, wedding families and men coming out of Friday prayers. His granddaughter Sana runs it now.</p>
         <p class="muted">We still blend in the copper deghs he bought in Kannauj in 1979, and we still wrap every bottle in cotton.</p>
       </div>
+      <div class="rise-stage her-photo">
+        <span class="rise-block rise-block--a" aria-hidden="true"></span>
+        <span class="rise-block rise-block--b" aria-hidden="true"></span>
+        <figure class="rise-media ph t-warm" data-replace="story: the lane outside our shop, or the founder at the counter, 4:3">
+          <img src="img/androon-lahore.webp" alt="A busy lane in the walled city of Lahore, old brick houses with carved wooden balconies on both sides" width="1100" height="767" loading="lazy" decoding="async">
+        </figure>
+      </div>
     </div>
     <ul class="thumbs" aria-label="The lanes around the shop">
       <li><figure class="ph" data-replace="story thumb: archive photo 1"><img src="img/wazir-khan-courtyard.webp" alt="Tiled brick wall of the Wazir Khan Mosque courtyard" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>Wazir Khan Mosque, the courtyard wall</figcaption></li>
       <li><figure class="ph" data-replace="story thumb: archive photo 2"><img src="img/wazir-khan-arch.webp" alt="Glazed tile work inside the arch of Wazir Khan Mosque" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>Tile work over the prayer hall</figcaption></li>
       <li><figure class="ph" data-replace="story thumb: archive photo 3"><img src="img/wazir-khan-minarets.webp" alt="Two domed minaret tops of Wazir Khan Mosque against a clear sky" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>The minarets, ten minutes from the shop</figcaption></li>
-      <li><figure class="ph" data-replace="story thumb: archive photo 4"><img src="img/delhi-gate-shop.webp" alt="An old shopkeeper in white sitting among sacks at his shop near Delhi Gate" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>A neighbour's shop near Delhi Gate</figcaption></li>
-      <li><figure class="ph" data-replace="story thumb: archive photo 5"><img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=320&h=320&fit=crop&q=70&auto=format" alt="Small bowls of whole spices and resins laid out on a table" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>Spices and resins weighed for Shamama</figcaption></li>
+      <li><figure class="ph" data-replace="story thumb: archive photo 4"><img src="img/delhi-gate-shop.webp" alt="An old shopkeeper in white sitting among sacks at a shop near Delhi Gate, Lahore" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>A spice shop near Delhi Gate</figcaption></li>
+      <li><figure class="ph" data-replace="story thumb: archive photo 5"><img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=320&h=320&fit=crop&q=70&auto=format" alt="Small bowls of whole spices and resins laid out on a table" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>Whole spices, the kind Shamama needs</figcaption></li>
       <li><figure class="ph" data-replace="story thumb: archive photo 6"><img src="img/decanter-sky.webp" alt="A hand holding up a cut-glass attar decanter against the sky" width="320" height="320" loading="lazy" decoding="async"></figure><figcaption>A cut-glass decanter held to the light</figcaption></li>
     </ul>
   </div>
@@ -892,7 +944,7 @@ html.is-locked { overflow: hidden; }
     <div class="bento-panel">
       <div class="bento-head">
         <h2 id="feat-title" data-word-rise>Every attar starts as flowers, wood and resin we can name.</h2>
-        <p class="muted">No alcohol and no synthetic fixatives. Each photo below is one ingredient and the place it comes from.</p>
+        <p class="muted">No alcohol and no synthetic fixatives. Each tile below is one ingredient and where we buy it.</p>
       </div>
       <div class="bento">
         <div class="tt-col">
@@ -901,7 +953,7 @@ html.is-locked { overflow: hidden; }
           <div class="tt"><h3>Bring your old bottle back</h3><a href="#prices">Refill prices <span aria-hidden="true">→</span></a></div>
         </div>
         <a class="pt" href="#pour" data-pt>
-          <figure class="ph t-warm" data-replace="features: our rose supplier's field in Pattoki"><img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?w=900&h=900&fit=crop&q=70&auto=format" alt="A dense bed of red roses in bloom" width="900" height="900" loading="lazy" decoding="async"></figure>
+          <figure class="ph t-warm" data-replace="features: our rose supplier's field in Pattoki (stand-in: a rose bed)"><img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?w=900&h=900&fit=crop&q=70&auto=format" alt="A dense bed of red roses in bloom" width="900" height="900" loading="lazy" decoding="async"></figure>
           <span class="pt-cap"><b>Roses from Pattoki</b><span>Picked before 7am in April</span></span>
           <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
         </a>
@@ -921,8 +973,8 @@ html.is-locked { overflow: hidden; }
           <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
         </a>
         <a class="pt wide" href="#visit" data-pt>
-          <figure class="ph t-warm" data-replace="features wide: our decanters on the counter in daylight"><img src="img/decanters.webp" alt="Cut-glass decanters of amber and pale gold attar lined up on a counter in sunlight" width="1000" height="1337" loading="lazy" decoding="async" style="object-position:50% 62%"></figure>
-          <span class="pt-cap"><b>Decanters refilled every morning</b><span>Smell all fourteen at the counter, 11am to 10pm</span></span>
+          <figure class="ph t-warm" data-replace="features wide: Sana filling a 12 ml bottle from the decanter at our counter"><img src="https://images.unsplash.com/photo-1709666414115-47ecd5143293?w=1200&h=900&fit=crop&q=70&auto=format" alt="A glass dropper letting amber oil fall into a small square glass bottle" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <span class="pt-cap"><b>Filled by dropper, to order</b><span>Smell all fourteen at the counter, 11am to 10pm</span></span>
           <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
         </a>
       </div>
@@ -958,8 +1010,8 @@ html.is-locked { overflow: hidden; }
 <section class="section faq after-story" id="faq" aria-labelledby="faq-title" data-bg="var(--neutral-50)">
   <div class="wrap grid">
     <div class="faq-photo">
-      <figure class="ph t-warm f-soft" data-replace="faq: our shop front and shelves in Gali Surjan Singh">
-        <img src="img/attar-shelves.webp" alt="Glass shelves of an attar shop lined with hundreds of small cut-glass bottles in gold and green" width="720" height="960" loading="lazy" decoding="async">
+      <figure class="ph t-warm f-soft" data-replace="faq: our shop front and shelves in Gali Surjan Singh (stand-in: a neutral product shot)">
+        <img src="https://images.unsplash.com/photo-1646149757906-e6e9e9a7c77f?w=720&h=900&fit=crop&q=70&auto=format" alt="A small faceted attar bottle with a black and copper cap, a little amber oil inside, on a plain grey ground" width="720" height="900" loading="lazy" decoding="async">
       </figure>
       <a class="chip" href="https://wa.me/920000000000?text=Salaam%20Sana%2C%20I%20have%20a%20question">Ask Sana on WhatsApp <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
     </div>
@@ -999,7 +1051,7 @@ html.is-locked { overflow: hidden; }
 <!-- ===== Footer: visit-quote-band ===== -->
 <footer id="visit">
   <div class="qband">
-    <figure class="ph" data-replace="footer band: the street outside the shop or Wazir Khan Mosque at dusk, wide">
+    <figure class="ph px" data-replace="footer band: the street outside the shop or Wazir Khan Mosque at dusk, wide">
       <img src="img/wazir-khan-front.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 40%">
     </figure>
     <blockquote><!-- [REPLACE] -->An attar should sit close to the skin, so only the person you greet can tell you are wearing it.<cite>Haji Abdul Rauf, who opened the counter in 1974</cite></blockquote>
@@ -1027,7 +1079,7 @@ html.is-locked { overflow: hidden; }
         <nav aria-label="Legal"><a href="#visit">Privacy</a><a href="#visit">Terms</a></nav>
       </div>
       <p class="credits">Made with TasteKit · <a href="../playground/index.html?q=Attar%20House%2C%20hand-blended%20attar%20and%20perfume%20oils%20from%20Lahore's%20old%20city%2C%20order%20online%20and%20on%20WhatsApp%2C%20scroll%20animation">try this brief in the playground</a> · <a href="tastekit-spec.md">read the spec it was built from</a><br>
-      Photos: Unsplash (oil bottle on a wooden stand, rose bed, spice bowls); Wikimedia Commons, CC BY-SA 4.0: চিত্রকথক (attar tables, decanters), Dev Jadiya (night counter), Addi murtaza (Androon Lahore), Muhammad Umair Mirza, Taahaa Khalid, Kamran Aslam (Wazir Khan Mosque), Drkhurrrram (Delhi Gate shop), Umarsami (saffron), AJ12119 (attar shelves), Shahzaib Damn Cruze (footer band); CC0: Fumikas Sagisavas (rose petals).</p>
+      Stand-in photos until our own shoot. Unsplash: Kadarius Seegars (oil bottle on a wooden stand), Fulvio Ciccolo (dropper), Sandip Kalal (small attar bottle), rose bed, spice bowls. Wikimedia Commons, CC BY-SA 4.0: চিত্রকথক (attar bottles and decanters, photographed at a stall in Chittagong, Bangladesh), Addi murtaza (Androon Lahore), Muhammad Umair Mirza, Taahaa Khalid, Kamran Aslam (Wazir Khan Mosque), Drkhurrrram (Delhi Gate shop), Umarsami (saffron), Shahzaib Damn Cruze (footer band); CC0: Fumikas Sagisavas (rose petals).</p>
     </div>
   </div>
 </footer>
@@ -1035,7 +1087,7 @@ html.is-locked { overflow: hidden; }
 <nav class="qa" aria-label="Quick actions">
   <a href="tel:+924200000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
   <a href="https://maps.google.com/?q=Wazir+Khan+Chowk+Lahore" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Directions</a>
-  <a class="is-main" href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg>WhatsApp order</a>
+  <a class="is-main" href="https://wa.me/920000000000?text=Salaam%2C%20I%27d%20like%20to%20order%20an%20attar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/></svg>Order on WhatsApp</a>
 </nav>
 
 <dialog class="ds" aria-labelledby="cart-title" data-cart>
@@ -1200,6 +1252,26 @@ render();
   };
   new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) tick(); }, { rootMargin: '100% 0px' }).observe(s);
   addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(tick); }, { passive: true });
+})();
+
+/* ---------- Signature: layered-rise (recipe JS as-is) ---------- */
+(() => {
+  const els = document.querySelectorAll('.rise');
+  if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ease = (t) => t * t * (3 - 2 * t); // smoothstep: the travel happens while the stage is on screen
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    els.forEach((el) => {
+      const r = el.querySelector('.rise-stage').getBoundingClientRect();
+      // 0 when the stage's top is at the bottom of the screen, 1 when it reaches 12% from the top.
+      const t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.88)));
+      el.style.setProperty('--p', ease(t).toFixed(4));
+    });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
 })();
 
 /* ---------- Lookbook markers ---------- */

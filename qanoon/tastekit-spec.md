@@ -2,12 +2,12 @@
 
 **Brief:** Qanoon & Co, a law firm in Islamabad for family, property and corporate law, four partners, free first consultation, book a call
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Qanoon & Co, a law firm in Islamabad for family, property and corporate law, four partners, free first consultation, book a call"` (variant 0)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Qanoon & Co, a law firm in Islamabad for family, property and corporate law, four partners, free first consultation, book a call"` (variant 0, engine built from main b54f3ec)
 
 ---
 
 ## What TasteKit decided
-Niche: **Law firms, consultancies, accountants & finance advisors** (research playbook applied).
+Niche: **Law firms, consultancies, accountants & finance advisors** (research playbook applied; wrong? pass `niche` with the right id).
 
 | Layer | Decision | Why |
 |---|---|---|
@@ -34,6 +34,8 @@ Visitors judge credibility in seconds: who are the people, what are the credenti
 - Must have: clear statement of who you help and what for, practice areas / services, named lawyers/advisors with credentials and photos, proof (client logos, rankings, case results, regulation numbers), contact / free consultation CTA with phone, insights / thought leadership, regulatory disclaimer (not legal advice, SRA/bar number, not a CPA firm)
 - Niche components: people/lawyer search with filters (sector, location, language); practice-area mega-menu; attorney profile card (photo, bar admissions, languages, direct phone); consultation request form (name, matter type, brief description, consent); calendar scheduler for free call; fee/pricing tier table
 - What converts: Visible phone number and one low-commitment CTA (free consultation / talk to our team); Logos and named rankings above the fold; Named people with credentials; Case studies with real metrics
+- **Caution:** No phone number in the brief: where this playbook says "with phone" or a recipe adds a `tel:` link, use the booking or contact action instead and ask the client for a number. Never invent one.
+- **Caution:** Advertising rules: lawyers' advertising is regulated (in Pakistan the bar councils' canons of professional conduct restrict advocates' advertising and soliciting; elsewhere bar and solicitor regulators limit testimonials and past-result claims). Treat client quotes and case results as samples for the firm to clear, add "Past results do not guarantee future outcomes", and keep "General information, not legal advice" near the footer.
 
 Build ONLY from this spec. When something isn't covered, decide in the spirit of the direction, not from habit.
 
@@ -89,32 +91,32 @@ If the user dislikes the fonts, offer these alternatives: Newsreader + Hanken Gr
 ```css
 :root {
   /* Brand colours: change these and every shade + token follows. */
-  --primary: #2F6050;
-  --secondary: #78472A;
+  --primary: #256056;
+  --secondary: #724C1E;
   --neutral-tint: #6A887A;
   /* Shades (fallback values; derived live below where supported) */
-  --primary-50: #F2F8F6;
-  --primary-100: #E6F1ED;
-  --primary-200: #CFE4DB;
-  --primary-300: #AFD0C3;
-  --primary-400: #8AB6A6;
-  --primary-500: #699B8A;
-  --primary-600: #4F806F;
-  --primary-700: #2F6050;
-  --primary-800: #284D41;
-  --primary-900: #19372D;
-  --primary-950: #082018;
-  --secondary-50: #FCF5F1;
-  --secondary-100: #F9EBE4;
-  --secondary-200: #F1D8CB;
-  --secondary-300: #E4BEA9;
-  --secondary-400: #D09E83;
-  --secondary-500: #B78163;
-  --secondary-600: #9A6649;
-  --secondary-700: #78472A;
-  --secondary-800: #603A24;
-  --secondary-900: #462816;
-  --secondary-950: #2A1406;
+  --primary-50: #F2F9F7;
+  --primary-100: #E5F2EF;
+  --primary-200: #CCE4DF;
+  --primary-300: #ABD1C8;
+  --primary-400: #84B7AC;
+  --primary-500: #629C91;
+  --primary-600: #478176;
+  --primary-700: #256056;
+  --primary-800: #224E46;
+  --primary-900: #133731;
+  --primary-950: #04201B;
+  --secondary-50: #FBF6F0;
+  --secondary-100: #F7EDE2;
+  --secondary-200: #EDDAC7;
+  --secondary-300: #DFC2A3;
+  --secondary-400: #C9A37B;
+  --secondary-500: #B08659;
+  --secondary-600: #936B3E;
+  --secondary-700: #724C1E;
+  --secondary-800: #5B3E1C;
+  --secondary-900: #422B0E;
+  --secondary-950: #281602;
   --neutral-50: #F7FBF9;
   --neutral-100: #EEF4F1;
   --neutral-200: #D7DEDB;
@@ -139,28 +141,28 @@ If the user dislikes the fonts, offer these alternatives: Newsreader + Hanken Gr
 }
 @supports (color: oklch(from red l c h)) {
   :root {
-    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.035) h);
-    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.072) h);
-    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.156) h);
-    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.164) h);
-    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.146) h);
-    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.128) h);
-    --primary-600: oklch(from var(--primary) 0.56 min(calc(c * 1), 0.11) h);
+    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.034) h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.071) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.155) h);
+    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.15) h);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.133) h);
+    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.117) h);
+    --primary-600: oklch(from var(--primary) 0.56 min(calc(c * 1), 0.101) h);
     --primary-700: var(--primary);
-    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.077) h);
-    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.061) h);
-    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.043) h);
-    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.013) h);
-    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.028) h);
-    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.058) h);
-    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.105) h);
-    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.174) h);
-    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.171) h);
-    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.147) h);
+    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.07) h);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.056) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.039) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.017) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.035) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.073) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.13) h);
+    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.162) h);
+    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.142) h);
+    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.122) h);
     --secondary-700: var(--secondary);
-    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.102) h);
-    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.081) h);
-    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.057) h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.085) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.067) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.048) h);
     --neutral-50: oklch(from var(--neutral-tint) 0.985 0.0048 h);
     --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0078 h);
     --neutral-200: oklch(from var(--neutral-tint) 0.895 0.0096 h);
@@ -224,11 +226,11 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphas
 ```
 
 ### Shades
-- Two brand colours, each with 11 shades: --primary = #2F6050 (sits on primary-700); --secondary = #78472A (sits on secondary-700). Greys come from `--neutral-*`.
+- Two brand colours, each with 11 shades: --primary = #256056 (sits on primary-700); --secondary = #724C1E (sits on secondary-700). Greys come from `--neutral-*`.
 - Use shades by step: `--primary-500`, `--primary-100` for a tinted panel, `--neutral-200` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.
 - To re-theme, change only `--primary` / `--secondary`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.
 - Never add colours outside these scales.
-- Colour system "Depth from close tones": no accent hue — ink and paper only. --primary (#2F6050) moves to --highlight (focus rings, one tiny detail at most).
+- Colour system "Depth from close tones": no accent hue — ink and paper only. --primary (#256056) moves to --highlight (focus rings, one tiny detail at most).
 
 ### Colour system — Depth from close tones
 Accent share of the page: **0-1%** (measured on Poster, Gazette, Relinked, Nexon).
@@ -257,7 +259,7 @@ Why: made for this kind of business; matches the feel (clear, calm, trustworthy)
 - **This brief adds:** the phone number as a tel: link and a Book button.
 - **Phone (drawer):** closed: Wordmark left; the primary button (36–40px tall, short label like 'Book') and a 'Menu' button right. Open: close button where Menu was → links as 56px rows with the current one marked → a secondary link (sign in, call) → the primary button full width at the bottom. Squeezing five links and the button into 375px; the button disappears into the menu and the bar is just a logo and a hamburger.
 - **Every header:** skip link first; <header><nav aria-label="Main">, aria-current="page" marked by more than colour; menu = <button aria-expanded aria-controls> that turns into Close in place; overlays trap focus, close on Esc, return focus, lock scroll; dropdowns open on click/Enter, never hover-only; 44px targets; the main action stays in the phone bar; scroll-padding-top = bar height.
-Full recipe: `get_nav_catalog({ id: "ruled-classic" })`. Others: `slim-autohide`, `utility-strip`.
+Full recipe: `get_nav_catalog({ id: "ruled-classic" })`. Others: `slim-autohide`, `scrollspy-index`.
 
 ## Hero — Flow line through the headline (`diagram-flow-line`)
 Family: **Connected diagram**: Icons and faces joined by thin lines around a central mark explain the product as a system before the headline says it.
@@ -307,10 +309,10 @@ Other heroes that fit (switch with `hero: "<id>"`): **Serif in the sky** (`atmos
 2. **hero — Flow line through the headline (Connected diagram)** (`diagram-flow-line`)
    One continuous line runs left to right through the headline, passing through 4 step nodes (inputs → product → outputs); the headline sits on the line like a train station. Full recipe in the **Hero** block below.
 3. **proof — Accreditation badges in footer zone** (`proof-accreditation-badges`)
-   Four monochrome badges 64px high in one row above legal text, each linking to its rating page; only real ones. 375px: 2x2 wrap.
+   Four monochrome badges 64px high in one row above legal text, each linking to its own page; only real ones that apply to this business in its own country (a bar enrolment, a medical council or charity registration, a regulator licence, a real rating). Never borrowed US charity seals. 375px: 2x2 wrap.
    **Must include for this niche:** proof (client logos, rankings, case results, regulation numbers)
    ```
-   [Candid][Charity Navigator][BBB][Charity Watch]
+   [Registration no.][Regulator][Rating body][Membership]
    ```
 4. **features — Service index rows (Editorial list)** (`service-index-rows`)
    Built from the **Features** block below.
@@ -339,12 +341,12 @@ Other heroes that fit (switch with `hero: "<id>"`): **Serif in the sky** (`atmos
 12. **cta — Same single button repeated** (`cta-repeated-single-button`)
    One high-contrast button repeated at 3-4 points in the page, same label every time, never a secondary. 375px: full width.
    ```
-   [GIVE NOW] after each section
+   [ Book a call ] after each section
    ```
 13. **contact-booking — Service, day, time (Book a time)** (`slot-picker`)
    Built from the **Contact** block below.
    **Must include for this niche:** contact / free consultation CTA with phone
-14. **footer — Live clocks and places (One quiet line)** (`quiet-clock-locations`)
+14. **footer — Quote band, then the facts (Visit and hours)** (`visit-quote-band`)
    Built from the **Footer** block below.
 
 Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one). Leave out sections the brand has no real content for.
@@ -360,7 +362,7 @@ Full recipe: `get_work_catalog({ id: "archive-table" })`. Others: `feature-plus-
 Why: made for this kind of business; matches the feel (minimal, precise, editorial). A small label and a short question as the head, then full-width rows: a number, the service name, three tags in a muted line and an arrow at the far right, each row a link.
 - **Each feature:** One row: number (01) at 15px, name at 20–24px, tags at 13px muted (3 short words), arrow ↗ at the right. **Holds** 3–8. 
 - **Phone (stack):** 1) label 2) head 3) note 4) rows. All: nothing pins or depends on hover; the head and first feature on the first screen; 6+ items swipe (84% cards, scroll-snap, a count) or show 4 + 'Show all'; 48px tab/accordion rows with the visual under the open one; crop UI to the proof, 12px+ inside; numbers fit 320px; photos get a phone crop; bento spans reset to full width.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "service-index-rows" })`. Others: `proof-bars`, `index-preview`.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "service-index-rows" })`. Others: `proof-bars`, `artifact-cards`.
 
 ## How it works — Step table (`step-table`, Where you are now)
 Why: made for this kind of business; matches the feel (honest, practical, precise). The process as a ruled table: one row per step, columns for what we do, what you do and how long, so the visitor sees their part and the time before they commit.
@@ -372,7 +374,7 @@ Full recipe and phone rules: `get_process_catalog({ id: "step-table" })`. Others
 Why: made for this kind of business; matches the feel (editorial, classic, literary). Three quotes set like a newspaper page: each with its own serif headline taken from the quote, a dateline, and its text in justified columns with rules between, under a masthead line.
 - **Each testimonial:** A serif headline of 3–6 words lifted from the quote ('Nine days instead of two'), a dateline in caps ('KARACHI, MARCH'), 6–10 lines of the quote justified with a drop cap, the name and context in italic. **Holds** 3–4, long quotes. **Needs:** real quotes with names.
 - **Phone (stack):** 1) masthead 2) each article: headline, dateline, quote, name. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "newspaper-columns" })`. Others: `result-cards`, `portrait-and-quote`.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "newspaper-columns" })`. Others: `result-cards`, `logo-tabs-panel`.
 
 ## Team — Partner profiles in ruled rows (`partner-profiles`, Credentials first)
 Why: made for this kind of business; matches the feel (serious, trustworthy, structured). Each partner in a wide ruled row: a sober portrait, name, title, bar enrolment with year, practice areas, education, and direct email and phone; the firm's seniority reads top to bottom.
@@ -393,13 +395,13 @@ Why: the visitor books a time. The service with its length and price, a day from
 - **Phone (date-strip):** head and hours → service as full-width radio rows → day strip that swipes inside itself; 44px+ taps.
 Full recipe: `get_contact_catalog({ id: "slot-picker" })`. Others: `split-form-details`, `viewing-slots`.
 
-## Footer — Live clocks and places (`quiet-clock-locations`, One quiet line)
-Why: made for this kind of business; matches the feel (technical, playful, precise). A large tagline, then the studio's cities side by side, each with its live local time in mono and a contact line, and a row of social links.
-- **Closing band:** A tagline of under 8 words that sounds like the studio, then the cities.
-- **Links:** Socials as words; 2–3 site links in the bottom line. **Bottom row:** Wordmark, copyright and a credit.
-- **Colour:** Dark with one accent for a dot that blinks with the seconds.
-- **Phone (one-column):** 1) tagline 2) each city as a block: name, time, address, email 3) socials as rows 4) bottom line. Each email is a mailto: link and each address opens a map. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
-Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "quiet-clock-locations" })`. Others: `visit-quote-band`, `statement-inline-photos`.
+## Footer — Quote band, then the facts (`visit-quote-band`, Visit and hours)
+Why: made for this kind of business; matches the feel (calm, natural, quiet). A wide nature photo band carries one short quote; the dark footer under it puts the phone and email in large type opposite the logo, then four columns: about, opening hours, address and social links.
+- **Closing band:** One quote of under 30 words that says what the practice is about, centred in white at 24px, the author under it.
+- **Links:** About (two lines), Open hours (one line per day group), Address (three lines, linked to a map), Follow us (three social links as words). **Bottom row:** Copyright left, Privacy and Terms right.
+- **Colour:** Near-black with a green or warm tint taken from the photo; white text; muted grey for hours and address. **Assets:** Real photos (hot-link free ones per the Imagery plan if the user has none).
+- **Phone (one-column):** 1) photo band with the quote (taller, 320px) 2) logo + description 3) phone and email, large, left-aligned 4) Open hours 5) Address 6) About 7) Follow us 8) bottom row. Phone and email as tel:/mailto: links at 20px with 48px tap height; the address opens a map. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
+Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "visit-quote-band" })`. Others: `quiet-next-page`, `directory-newsletter`.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -429,16 +431,16 @@ Use exactly these patterns (4; each one's "don't use for" comes with its code):
   Reduced motion: Underline appears/disappears instantly.
 - **Sticky media with scrolling captions** (`sticky-media-swap`, subtle) · measured: duration_ms 600 · easing cubic-bezier(.65,0,.35,1) · distance crossfade only · stagger_ms 0
   Reduced motion: Swap is instant (no fade); layout and content are identical.
-- **Reading progress bar (scroll-timeline + fallback)** (`scroll-progress-bar`, subtle) · measured: duration_ms 0 · easing linear · distance scaleX 0 -> 1 · height 2px
-  Reduced motion: Kept: it is position information that moves only in direct response to the user's own scroll (WCAG 2.3.3 targets non-essential motion; this is user-driven).
 - **Header hides on scroll down, returns on scroll up** (`header-hide-on-scroll`, subtle) · measured: duration_ms 300 · easing cubic-bezier(.4,0,.2,1) · distance translateY(-100%) · threshold_px 8
   Reduced motion: Header still hides/shows (functional) but snaps without sliding.
+- **Film grain overlay (static, not animated)** (`film-grain-static`, subtle) · measured: duration_ms 0 · easing none · distance n/a · opacity 0.12 · tile_px 140
+  Reduced motion: Already static.
 
 #### Direction signature: List row hover shift (`row-hover-shift`, subtle)
 Full-width rows (projects, services, articles).
 Code: fetch `row-hover-shift` with `get_motion_recipes` (listed in the fetch line below).
 
-**Get the code before you build:** call `get_motion_recipes` with `ids: ["link-underline-draw", "sticky-media-swap", "scroll-progress-bar", "header-hide-on-scroll", "row-hover-shift"]` (engine: `recipes link-underline-draw sticky-media-swap scroll-progress-bar header-hide-on-scroll row-hover-shift`). Use it as-is; tune only the knobs it names.
+**Get the code before you build:** call `get_motion_recipes` with `ids: ["link-underline-draw", "sticky-media-swap", "header-hide-on-scroll", "film-grain-static", "row-hover-shift"]` (engine: `recipes link-underline-draw sticky-media-swap header-hide-on-scroll film-grain-static row-hover-shift`). Use it as-is; tune only the knobs it names.
 
 Motion never-do (habits that read as AI-generated):
 - Every section fades up 20-30px with ease-out 0.6s on scroll - uniform reveal on everything means no hierarchy; real sites reveal 1-3 things per page or nothing at all (BIG, Stripe, Pudding reveal no body blocks).

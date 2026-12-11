@@ -12,57 +12,90 @@
 <style>
 /* ---------- Tokens (verbatim from the spec) ---------- */
 :root {
-  --primary: #B95C3A;
-  --secondary: #3F8D54;
-  --neutral-tint: #A27651;
-  --primary-50: #FFF4F1; --primary-100: #FFE9E2; --primary-200: #FFD3C3; --primary-300: #F8B59D; --primary-400: #E89173;
-  --primary-500: #D0714F; --primary-600: #B95C3A; --primary-700: #903F20; --primary-800: #712D13; --primary-900: #531C06; --primary-950: #330C00;
-  --secondary-50: #F1FAF2; --secondary-100: #E3F4E6; --secondary-200: #C8E8CD; --secondary-300: #A4D6AD; --secondary-400: #7ABD88;
-  --secondary-500: #55A369; --secondary-600: #3F8D54; --secondary-700: #236B39; --secondary-800: #155229; --secondary-900: #063B19; --secondary-950: #00220A;
-  --neutral-50: #FFF9F4; --neutral-100: #FBF0E8; --neutral-200: #E7DAD0; --neutral-300: #D3C4B9; --neutral-400: #AE9E92;
-  --neutral-500: #87776A; --neutral-600: #6B5A4D; --neutral-700: #514135; --neutral-800: #36281D; --neutral-900: #1F150D; --neutral-950: #110904;
+  /* Brand colours: change these and every shade + token follows. */
+  --primary: #E64E3C;
+  --secondary: #0197C4;
+  --neutral-tint: #A37640;
+  /* Shades (fallback values; derived live below where supported) */
+  --primary-50: #FFF4F2;
+  --primary-100: #FFE9E5;
+  --primary-200: #FFD2CA;
+  --primary-300: #FFB1A3;
+  --primary-400: #FF806D;
+  --primary-500: #E64E3C;
+  --primary-600: #CC3425;
+  --primary-700: #A71B0F;
+  --primary-800: #840B03;
+  --primary-900: #600300;
+  --primary-950: #3A0100;
+  --secondary-50: #EDF9FF;
+  --secondary-100: #DDF3FD;
+  --secondary-200: #BBE6F9;
+  --secondary-300: #8ED2F1;
+  --secondary-400: #56B8E1;
+  --secondary-500: #0197C4;
+  --secondary-600: #0280A7;
+  --secondary-700: #036483;
+  --secondary-800: #004C65;
+  --secondary-900: #013648;
+  --secondary-950: #011E2A;
+  --neutral-50: #FFF9F2;
+  --neutral-100: #FBF1E5;
+  --neutral-200: #E7DACC;
+  --neutral-300: #D3C5B5;
+  --neutral-400: #AE9F8E;
+  --neutral-500: #877765;
+  --neutral-600: #6B5A48;
+  --neutral-700: #524230;
+  --neutral-800: #362819;
+  --neutral-900: #1F1509;
+  --neutral-950: #110903;
+  /* Semantic tokens: always style with these or with the shades, never raw hex */
   --bg: var(--neutral-100);
   --surface: var(--neutral-50);
   --text: var(--neutral-900);
   --muted: var(--neutral-600);
-  --border: var(--neutral-200);
-  --accent: var(--primary-600);
-  --accent-text: #FFFFFF;
+  --border: var(--neutral-900);
+  --accent: var(--primary-500);
+  --accent-text: var(--neutral-900);
   --highlight: var(--secondary-700);
-  --accent-ink: var(--primary-700);
+  --accent-ink: var(--primary-600);
 }
 @supports (color: oklch(from red l c h)) {
   :root {
     --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.012) h);
-    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.026) h);
-    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.054) h);
-    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.098) h);
-    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.164) h);
-    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.202) h);
-    --primary-600: var(--primary);
-    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.146) h);
-    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.121) h);
-    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.096) h);
-    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.068) h);
-    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.039) h);
-    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.083) h);
-    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.181) h);
-    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.227) h);
-    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.203) h);
-    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.178) h);
-    --secondary-600: var(--secondary);
-    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.129) h);
-    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.01 h);
-    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0163 h);
-    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.02 h);
-    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.0225 h);
-    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.025 h);
-    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.0275 h);
-    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.03 h);
-    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.03 h);
-    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.0275 h);
-    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.0225 h);
-    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0188 h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.025) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.052) h);
+    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.094) h);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.158) h);
+    --primary-500: var(--primary);
+    --primary-600: oklch(from var(--primary) 0.56 min(calc(c * 1), 0.224) h);
+    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.188) h);
+    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.156) h);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.124) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.088) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.015) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.03) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.062) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.108) h);
+    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.144) h);
+    --secondary-500: var(--secondary);
+    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.109) h);
+    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.091) h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.076) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.06) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.042) h);
+    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.012 h);
+    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0195 h);
+    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.024 h);
+    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.027 h);
+    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.03 h);
+    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.033 h);
+    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.036 h);
+    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.036 h);
+    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.033 h);
+    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.027 h);
+    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0225 h);
   }
 }
 :root {
@@ -76,8 +109,8 @@
   --ease: cubic-bezier(0.34, 1.56, 0.64, 1);
   --text-sm: 0.708rem; --text-base: 1.063rem; --text-lg: 1.594rem; --text-xl: 2.391rem; --text-2xl: 3.586rem; --text-3xl: 5.379rem; --text-4xl: 8.068rem;
   --text-hero: clamp(4.5rem, 16vw, 17rem);
-  /* direction: thick ink outline + hard offset shadow (the spec's --border is a pale rule; the direction's outline is ink) */
-  --ink: var(--neutral-950);
+  /* direction: thick ink outline + hard offset shadow; --border is now the ink (engine fix), so --ink just points at it */
+  --ink: var(--border);
   --line: 2.5px solid var(--ink);
   --hard: 5px 5px 0 var(--ink);
   --bar-h: 72px;
@@ -135,6 +168,14 @@ button, input, select { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .btn:hover, .btn:active { transform: none; } }
 .ulink { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
 
+/* button-label-roll (recipe CSS as-is), on the header Book button and the story's Order button only */
+.blr{display:inline-block;line-height:1.2}
+.blr-in{display:block;overflow:clip;height:1.2em}
+.blr-in>span{display:block;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+@media (hover: hover) and (prefers-reduced-motion: no-preference){.blr:hover .blr-in>span,.blr:focus-visible .blr-in>span{transform:translateY(-100%)}}
+.btn.blr { display: inline-flex; }
+.blr-in>span { white-space: nowrap; }
+
 /* photos: full colour, pill and circle cut-outs */
 .ph { position: relative; margin: 0; overflow: hidden; background: var(--neutral-200); }
 .ph > img, .ph > video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -147,20 +188,13 @@ button, input, select { font: inherit; color: inherit; }
 /* stickers */
 .sticker { display: inline-block; border: var(--line); border-radius: var(--radius-card); background: var(--neutral-50); padding: 10px 14px; box-shadow: var(--hard); font-weight: 600; }
 .chip { display: inline-flex; align-items: center; gap: 4px; border: 2px solid var(--ink); border-radius: var(--radius-pill); padding: 2px 9px; font: 600 12px/1.4 var(--font-body); letter-spacing: .04em; text-transform: uppercase; background: var(--neutral-50); transform: rotate(-2deg); white-space: nowrap; }
-.chip.v { background: var(--secondary-200); }
+.chip.v { background: var(--neutral-200); }
 .chip.hot { background: var(--primary-300); transform: rotate(2deg); }
-.chip.sig { background: var(--secondary-400); }
-
-/* hand-drawn mark */
-.scribble { position: relative; display: inline-block; }
-.scribble svg { position: absolute; left: -2%; bottom: -.35em; width: 104%; height: .5em; overflow: visible; }
-.scribble path { fill: none; stroke: var(--primary-500); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s .3s var(--ease, ease-out) forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .scribble path { animation: none; stroke-dashoffset: 0; } }
+.chip.sig { background: var(--primary-300); }
 
 /* ---------- Header: reserve-header with colour shift ---------- */
-@property --bar-bg { syntax: '<color>'; inherits: true; initial-value: #FBF0E8; }
-@property --bar-fg { syntax: '<color>'; inherits: true; initial-value: #1F150D; }
+@property --bar-bg { syntax: '<color>'; inherits: true; initial-value: #FFE9E5; }
+@property --bar-fg { syntax: '<color>'; inherits: true; initial-value: #1F1509; }
 .bar { position: sticky; top: 0; z-index: 50; height: var(--bar-h); background: var(--bar-bg); color: var(--bar-fg); border-bottom: var(--line); transition: --bar-bg .8s cubic-bezier(.65,0,.35,1), --bar-fg .8s cubic-bezier(.65,0,.35,1); }
 @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
 .bar-in { height: 100%; display: flex; align-items: center; gap: 24px; width: min(100% - 4vw, 1440px); margin-inline: auto; }
@@ -206,7 +240,7 @@ button, input, select { font: inherit; color: inherit; }
 html.is-locked { overflow: hidden; }
 
 /* ---------- Hero: peek-over-stat-band ---------- */
-.hero { position: relative; padding-top: clamp(20px, 3vw, 40px); background: var(--neutral-100); overflow: clip; }
+.hero { position: relative; padding-top: clamp(20px, 3vw, 40px); background: var(--primary-100); overflow: clip; }
 .hero-top { text-align: center; position: relative; z-index: 1; }
 .hero-top .plabel { margin-bottom: 6px; color: var(--neutral-700); }
 .hero h1 { color: var(--primary-800); margin-inline: -2vw; }
@@ -228,7 +262,7 @@ html.is-locked { overflow: hidden; }
 .band .right { text-align: right; align-items: flex-end; }
 .avatars { display: flex; }
 .avatars span { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); margin-right: -8px; display: grid; place-items: center; font: 700 11px/1 var(--font-body); background: var(--neutral-50); }
-.avatars span:nth-child(2) { background: var(--secondary-300); }
+.avatars span:nth-child(2) { background: var(--neutral-300); }
 .avatars span:nth-child(3) { background: var(--primary-300); }
 .sat { position: absolute; z-index: 4; }
 .sat-card { left: 4vw; top: clamp(200px, 22vw, 330px); width: 220px; transform: rotate(-4deg); display: flex; gap: 12px; align-items: center; text-decoration: none; padding: 10px; }
@@ -237,12 +271,7 @@ html.is-locked { overflow: hidden; }
 .sat-card span { font: 500 14px var(--font-mono); }
 .sat-card .arr { width: 36px; height: 36px; border: 2px solid var(--ink); border-radius: 50%; display: grid; place-items: center; margin-left: auto; flex: none; background: var(--secondary-400); }
 .sat-card .arr svg { width: 16px; height: 16px; }
-.seal { right: 5vw; top: clamp(190px, 20vw, 300px); width: 128px; height: 128px; border-radius: 50%; border: var(--line); box-shadow: var(--hard); display: grid; place-items: center; text-align: center; transform: rotate(8deg); font: 400 19px/1 var(--font-display); color: var(--neutral-50); }
-/* slow-gradient-drift (one per page): tonal, primary steps only */
-@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
-.sg{background:conic-gradient(from var(--a) at 30% 40%,var(--primary-700),var(--primary-500),var(--primary-600),var(--primary-700));animation:sg 24s linear infinite}
-@keyframes sg{to{--a:360deg}}
-@media (prefers-reduced-motion: reduce){.sg{animation:none}}
+.seal { right: 5vw; top: clamp(190px, 20vw, 300px); width: 128px; height: 128px; border-radius: 50%; border: var(--line); box-shadow: var(--hard); display: grid; place-items: center; text-align: center; transform: rotate(8deg); font: 400 19px/1 var(--font-display); color: var(--neutral-50); background: var(--primary-600); }
 .seal small { display: block; font: 600 11px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
 .arrow-mark { position: absolute; left: calc(100% + 6px); top: -18px; width: 70px; height: 50px; color: var(--primary-300); }
 .arrow-mark path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .9s .6s ease-out forwards; }
@@ -295,18 +324,18 @@ html.is-locked { overflow: hidden; }
 .build { position: absolute; left: 0; right: 0; bottom: 14%; display: flex; flex-direction: column-reverse; align-items: center; transform-style: preserve-3d; transform: rotateY(calc(var(--r) * 16deg)) rotateZ(calc(var(--r) * -3deg)); }
 .layer { --t: clamp(0, calc((var(--p) - var(--la)) / var(--lw)), 1); transform: translateY(calc((1 - var(--t)) * -70svh)); opacity: var(--t); position: relative; }
 /* the drawn layers (CSS stand-ins for layer-01…06 cut-outs) */
-.l-bun-b { width: 92%; height: 64px; background: var(--primary-400); border: var(--line); border-radius: 14px 14px 46% 46% / 14px 14px 60% 60%; z-index: 1; }
+.l-bun-b { width: 92%; height: 64px; background: var(--neutral-300); border: var(--line); border-radius: 14px 14px 46% 46% / 14px 14px 60% 60%; z-index: 1; }
 .l-sauce { width: 98%; height: 16px; background: var(--primary-200); border: var(--line); border-radius: 10px; margin-bottom: -6px; z-index: 2; }
 .l-sauce::after { content: ""; position: absolute; left: 18%; top: 10px; width: 14px; height: 18px; background: var(--primary-200); border: var(--line); border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 120px 2px 0 -2.5px var(--primary-200); }
 .l-patty { width: 104%; height: 48px; background: var(--neutral-800); border: var(--line); border-radius: 26px / 50%; margin-bottom: -4px; z-index: 3; }
 .l-patty::before { content: ""; position: absolute; inset: 8px 12% auto; height: 6px; border-radius: 4px; background: var(--neutral-700); box-shadow: 0 12px 0 var(--neutral-700); opacity: .9; }
-.l-cheese { width: 100%; height: 14px; background: var(--primary-300); border: var(--line); margin-bottom: -10px; z-index: 4; clip-path: none; }
-.l-cheese::before, .l-cheese::after { content: ""; position: absolute; top: 8px; width: 22px; height: 26px; background: var(--primary-300); border: var(--line); border-top: 0; border-radius: 0 0 12px 12px; }
+.l-cheese { width: 100%; height: 14px; background: var(--primary-400); border: var(--line); margin-bottom: -10px; z-index: 4; clip-path: none; }
+.l-cheese::before, .l-cheese::after { content: ""; position: absolute; top: 8px; width: 22px; height: 26px; background: var(--primary-400); border: var(--line); border-top: 0; border-radius: 0 0 12px 12px; }
 .l-cheese::before { left: 8%; } .l-cheese::after { right: 22%; height: 18px; }
 .l-pickles { width: 86%; height: 20px; display: flex; justify-content: space-around; margin-bottom: -6px; z-index: 5; }
-.l-pickles i { width: 52px; height: 20px; border-radius: 50%; background: var(--secondary-400); border: var(--line); }
+.l-pickles i { width: 52px; height: 20px; border-radius: 50%; background: var(--neutral-400); border: var(--line); }
 .l-onion { width: 94%; height: 14px; border: var(--line); border-radius: 10px; background: repeating-linear-gradient(90deg, var(--neutral-50) 0 16px, var(--neutral-300) 16px 18px); margin-bottom: -4px; z-index: 6; }
-.l-bun-t { width: 96%; height: 118px; background: var(--primary-400); border: var(--line); border-radius: 50% 50% 16px 16px / 82% 82% 16px 16px; z-index: 7; overflow: hidden; }
+.l-bun-t { width: 96%; height: 118px; background: var(--neutral-300); border: var(--line); border-radius: 50% 50% 16px 16px / 82% 82% 16px 16px; z-index: 7; overflow: hidden; }
 .l-bun-t::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 5px 3px, var(--neutral-50) 98%, transparent) 0 0 / 34px 26px; opacity: .9; mask: linear-gradient(transparent 8%, #000 20% 70%, transparent 78%); }
 .l-bun-t::after { content: ""; position: absolute; left: 14%; top: 18%; width: 22%; height: 14px; border-radius: 10px; background: var(--primary-300); transform: rotate(-12deg); }
 .price-tag { position: absolute; right: -14%; top: 24%; transform: translateX(calc((1 - var(--r)) * 120%)) rotate(-6deg); opacity: var(--r); background: var(--neutral-50); color: var(--ink); z-index: 8; text-align: center; }
@@ -349,12 +378,19 @@ html.is-locked { overflow: hidden; }
   .layer { --t: 1; transform: none; opacity: 1; margin-top: 14px; }
   .build { --r: 0; transform: none; }
   .price-tag { --r: 1; top: 2%; right: -22%; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) {
+  .story-pin { grid-template-rows: auto auto; padding-top: 32px; }
+  .story-stage { height: 500px; }
+  .layer { margin-top: 8px; }
+  .price-tag { right: -6%; }
+  .ticker-track span { white-space: normal; }
   .story-text li { display: block; color: var(--neutral-50); }
   .story-buy { opacity: 1; }
 }
 
 /* ---------- Heritage + layered-rise ---------- */
-.her { background: var(--neutral-100); }
+.her { background: var(--primary-600); color: var(--neutral-50); --rise-b: var(--primary-900); }
 .rise { --p: 1; --rise-dist: 45vh; --rise-a: var(--primary-200, var(--surface)); --rise-b: var(--accent);
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center;
   padding: clamp(64px, 14vh, 160px) 6vw clamp(32px, 4vh, 48px); overflow: clip; }
@@ -366,10 +402,10 @@ html.is-locked { overflow: hidden; }
 .rise-media { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: var(--radius-image, 0); border: var(--line);
   transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist)), 0); clip-path: inset(calc((1 - var(--p)) * 35%) 0 0 0 round var(--radius-image, 0)); }
 .rise-media img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(calc(1.25 - .25 * var(--p))); }
-.rise-copy h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); margin-bottom: 18px; color: var(--primary-800); }
+.rise-copy h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); margin-bottom: 18px; color: var(--neutral-50); }
 .thumbs { list-style: none; margin: 0 auto; padding: 0 6vw clamp(56px, 8vh, 96px); display: grid; grid-template-columns: repeat(6, 160px); gap: 8px; justify-content: start; }
 .thumbs .ph { width: 160px; height: 160px; border-radius: var(--radius-image); border: 2px solid var(--ink); }
-.thumbs figcaption { font-size: 13px; margin-top: 6px; line-height: 1.3; color: var(--neutral-700); }
+.thumbs figcaption { font-size: 13px; margin-top: 6px; line-height: 1.3; color: var(--neutral-100); }
 @media (max-width: 1180px) { .thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .thumbs .ph { width: 100%; height: auto; aspect-ratio: 1; } }
 @media (max-width: 800px) {
   .rise { grid-template-columns: 1fr; --rise-dist: 22vh; padding: 48px 20px 28px; }
@@ -386,7 +422,7 @@ html.is-locked { overflow: hidden; }
 .menu-head .sub { margin: 10px 0 0; }
 .tabs { position: sticky; top: var(--bar-h); z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; margin-bottom: 8px; background: var(--primary-200); scrollbar-width: none; overscroll-behavior-x: contain; }
 .tabs a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: var(--line); border-radius: var(--radius-pill); background: var(--neutral-50); font-weight: 700; text-decoration: none; }
-.tabs a:hover { background: var(--secondary-200); }
+.tabs a:hover { background: var(--primary-100); }
 .menu-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 64px; }
 .mgroup h3 { font: 400 30px/1.1 var(--font-display); letter-spacing: -.02em; margin: 24px 0 6px; }
 .mgroup > ul { list-style: none; margin: 0; padding: 0; }
@@ -437,104 +473,102 @@ html.is-locked { overflow: hidden; }
 .latest footer { font-size: 14px; color: var(--neutral-300); margin-top: 10px; }
 @media (max-width: 767px) { .proof .wrap { grid-template-columns: 1fr; gap: 24px; } .bars li { grid-template-columns: 90px 1fr 40px; } }
 
-/* ---------- Contact: availability-bar ---------- */
-.booking { background: var(--neutral-100); }
-.book-head { margin-bottom: 22px; }
-.book-head h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); color: var(--primary-800); }
-.book-head .sub { margin: 10px 0 0; }
-.book-photo { position: relative; border: var(--line); border-radius: var(--radius-image); overflow: hidden; aspect-ratio: 21 / 9; }
-.book-photo .ph { position: absolute; inset: 0; }
-.avail { position: relative; z-index: 2; width: min(1100px, 92%); margin: -60px auto 0; background: var(--neutral-50); border: var(--line); border-radius: var(--radius-card); box-shadow: var(--hard); display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr auto; align-items: stretch; }
-.seg { padding: 12px 18px; border-right: 2px solid var(--ink); display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 88px; }
-.seg label, .seg .lbl { font: 700 12px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
-.seg input, .seg select { border: 0; background: transparent; font: 500 17px var(--font-body); min-height: 44px; padding: 0; width: 100%; }
-.stepper { display: flex; align-items: center; gap: 8px; }
-.stepper button { width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: var(--neutral-100); font: 700 20px/1 var(--font-body); cursor: pointer; }
-.stepper output { min-width: 28px; text-align: center; font: 500 17px var(--font-body); }
-.avail .go { margin: 14px; align-self: center; }
-.err { color: var(--primary-800); font-size: 14px; font-weight: 600; }
-.slots { width: min(1100px, 92%); margin: 22px auto 0; }
-.slots h3 { font: 700 18px/1.3 var(--font-body); margin-bottom: 10px; }
-.slot-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.slot-row a { display: inline-flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 6px 16px; border: var(--line); border-radius: var(--radius-button); background: var(--neutral-50); text-decoration: none; font-weight: 700; box-shadow: 3px 3px 0 var(--ink); }
-.slot-row a small { font: 500 12px var(--font-mono); }
-.slot-row a:hover { background: var(--secondary-200); }
-.slot-note { font-size: 14px; margin-top: 10px; }
-.visit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 48px; padding-top: 28px; border-top: var(--line); }
-.visit h3 { font: 700 13px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
-.visit p { margin: 0 0 4px; }
-.visit a { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
-.privacy { font-size: 13.5px; color: var(--neutral-700); text-align: center; margin-top: 12px; }
-.sheet-btn { display: none; }
-@media (max-width: 1023px) and (min-width: 768px) {
-  .avail { grid-template-columns: 1fr 1fr; }
-  .seg:nth-child(2) { border-right: 0; }
-  .seg:nth-child(-n+2) { border-bottom: 2px solid var(--ink); }
-  .avail .go { grid-column: 1 / -1; justify-self: end; }
-  .visit { grid-template-columns: 1fr 1fr; }
+/* ---------- Contact: table-reservation ---------- */
+.booking { background: var(--primary-600); color: var(--neutral-50); }
+.book-head { margin-bottom: 28px; max-width: 760px; }
+.book-head h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); }
+.book-head .sub { margin: 10px 0 0; color: var(--neutral-50); }
+.res { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); border: var(--line); border-radius: var(--radius-image); overflow: clip; box-shadow: var(--hard); background: var(--primary-900); }
+.res-photo { grid-area: 1 / 1 / 2 / 3; min-height: 100%; }
+.res-card { grid-area: 1 / 2; margin: 32px 32px 32px 0; background: var(--neutral-50); color: var(--ink); border: var(--line); border-radius: var(--radius-card); box-shadow: var(--hard); padding: 24px 24px 20px; position: relative; z-index: 1; }
+.res-card h3 { font: 400 30px/1.1 var(--font-display); letter-spacing: -.02em; margin-bottom: 14px; }
+.chips { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+.chips legend { font: 700 13px/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; padding: 0; margin-bottom: 8px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-row label { position: relative; }
+.chip-row input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip-row span { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 12px; border: 2px solid var(--ink); border-radius: var(--radius-button); background: var(--neutral-50); font: 600 15px/1 var(--font-body); }
+.chip-row input:checked + span { background: var(--primary-500); box-shadow: 3px 3px 0 var(--ink); }
+.chip-row input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.chip-row input:disabled + span { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
+.pick { margin-top: 10px; }
+.pick label, .field label { display: block; font: 700 14px/1.3 var(--font-body); margin-bottom: 4px; }
+.field { margin-bottom: 12px; }
+.field .hint { font-weight: 400; color: var(--neutral-700); }
+.pick input, .field input { width: 100%; height: var(--input-h); border: 2px solid var(--ink); border-radius: var(--radius-input); background: var(--neutral-50); padding: 0 12px; font: 400 16px var(--font-body); }
+.field input[aria-invalid="true"] { border-color: var(--primary-700); box-shadow: 0 0 0 2px var(--primary-700); }
+.err { color: var(--primary-700); font-size: 14px; font-weight: 600; margin: 6px 0 0; }
+.hold { font-size: 14px; font-weight: 600; margin: 4px 0 12px; }
+.res-card .go { width: 100%; min-height: 52px; }
+.privacy { font-size: 13.5px; color: var(--neutral-700); margin: 10px 0 0; }
+.privacy .ulink { font-size: 13.5px; min-height: 44px; background: none; border: 0; padding: 0; cursor: pointer; }
+.res-done h3 { margin-bottom: 8px; }
+.res-done p[data-res-sum] { font-size: 17px; margin-bottom: 16px; }
+.big-party { font-size: 14px; margin: 16px 0 0; padding-top: 12px; border-top: 2px solid var(--ink); }
+.big-party a { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 860px) {
+  .res { grid-template-columns: 1fr; background: none; border: 0; box-shadow: none; overflow: visible; }
+  .res-photo { grid-area: auto; aspect-ratio: 16 / 9; min-height: 0; border: var(--line); border-radius: var(--radius-image); }
+  .res-card { grid-area: auto; margin: -20px 10px 0; padding: 20px 16px 16px; }
+  .chip-row span { min-height: 48px; min-width: 48px; }
+}
+
+/* ---------- Footer: visit-map-hours ---------- */
+.vf { background: var(--primary-900); color: var(--neutral-100); border-top: var(--line); padding: clamp(56px, 7vw, 96px) 0 calc(24px + env(safe-area-inset-bottom)); }
+.vf a { color: var(--neutral-50); }
+.vf-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+.vf-h { font-size: clamp(3.2rem, 6vw, 5.5rem); line-height: 1; letter-spacing: -.03em; color: var(--neutral-50); margin-bottom: 14px; }
+.vf-addr { font-size: 20px; line-height: 1.35; margin-bottom: 10px; }
+.vf-addr a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.vf-status { color: var(--neutral-50); margin: 0 0 16px; }
+.vf-status .dot { border-color: var(--neutral-50); }
+.vf-act { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.vf .btn { color: var(--ink); }
+.vf .btn.paper { background: var(--neutral-50); }
+.vf-tel { font-size: 17px; line-height: 1.2; margin: 0; }
+.vf-tel a { display: inline-flex; align-items: center; min-height: 44px; }
+.vf-map { margin: 0; }
+.vf-map svg { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border: 2.5px solid var(--neutral-50); border-radius: var(--radius-image); box-shadow: 5px 5px 0 var(--neutral-950); }
+.vf-map figcaption { font: 400 13px var(--font-mono); color: var(--neutral-300); margin-top: 10px; }
+.m-ground { fill: var(--primary-800); }
+.m-block { fill: var(--primary-700); }
+.m-park { fill: var(--primary-950); }
+.m-road { fill: none; stroke: var(--neutral-100); stroke-width: 12; stroke-linecap: round; }
+.m-main { stroke-width: 18; }
+.m-lbl { font: 600 12px var(--font-body); fill: var(--neutral-100); }
+.m-street { font: 500 11px var(--font-mono); fill: var(--neutral-50); }
+.m-pin path { fill: var(--primary-400); stroke: var(--neutral-950); stroke-width: 2.5; }
+.m-pin circle { fill: var(--neutral-950); }
+.motion-ok .vf-map:not(.is-in) .m-pin { transform: translateY(-40px); opacity: 0; }
+.motion-ok .m-pin { transition: transform .6s var(--ease), opacity .2s; }
+.vf-hours { border-collapse: collapse; width: 100%; font-size: 16px; }
+.vf-hours caption { text-align: left; font: 400 26px/1.1 var(--font-display); letter-spacing: -.02em; color: var(--neutral-50); padding-bottom: 10px; }
+.vf-hours th, .vf-hours td { padding: 10px 8px; border-bottom: 1px solid color-mix(in oklch, var(--neutral-50) 22%, transparent); text-align: left; font-weight: 500; }
+.vf-hours td { text-align: right; white-space: nowrap; }
+.vf-hours tr.is-today { background: var(--primary-400); color: var(--ink); }
+.vf-hours tr.is-today th::after { content: " · today"; font-weight: 700; }
+.vf-links { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 24px 56px; margin-top: 48px; padding-top: 28px; border-top: 2px solid color-mix(in oklch, var(--neutral-50) 30%, transparent); align-items: start; }
+.vf-links h3 { font: 700 13px/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--neutral-300); margin-bottom: 6px; }
+.vf-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
+.vf-links li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.vf-pay { margin: 0; color: var(--neutral-200); max-width: 46ch; justify-self: end; }
+.vf-bot { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 32px; font-size: 13.5px; color: var(--neutral-300); }
+.vf-logo { font: 400 22px/1 var(--font-display); letter-spacing: -.02em; color: var(--neutral-50); }
+.vf-bot .made a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 1023px) {
+  .vf-grid { grid-template-columns: 1fr 1fr; }
+  .vf-find { grid-column: 1 / -1; }
+  .vf-links { grid-template-columns: 1fr 1fr; }
+  .vf-pay { grid-column: 1 / -1; justify-self: start; }
 }
 @media (max-width: 767px) {
-  .book-photo { aspect-ratio: 4 / 3; }
-  .avail-desk { display: none; }
-  .sheet-btn { display: flex; width: 100%; min-height: 56px; margin-top: 16px; }
-  .visit { grid-template-columns: 1fr; gap: 18px; }
-}
-dialog.sheet { margin: auto 0 0; width: 100%; max-width: none; border: 0; border-top: var(--line); border-radius: 16px 16px 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); background: var(--neutral-50); color: var(--ink); max-height: 90svh; transform: translateY(100%); transition: transform .22s ease-out, overlay .22s allow-discrete, display .22s allow-discrete; }
-dialog.sheet[open] { transform: none; }
-@starting-style { dialog.sheet[open] { transform: translateY(100%); } }
-dialog.sheet::backdrop { background: rgb(0 0 0 / .45); }
-@media (prefers-reduced-motion: reduce) { dialog.sheet { transition: none; } }
-.sheet .avail { width: 100%; margin: 12px 0 0; grid-template-columns: 1fr; box-shadow: none; }
-.sheet .seg { border-right: 0; border-bottom: 2px solid var(--ink); min-height: 72px; }
-.sheet .seg input, .sheet .seg select { min-height: 48px; font-size: 17px; }
-.sheet .avail .go { width: calc(100% - 28px); min-height: 56px; }
-.sheet-head { display: flex; justify-content: space-between; align-items: center; }
-.sheet-head h2 { font-size: 28px; }
-.x { width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: var(--neutral-100); cursor: pointer; display: grid; place-items: center; }
-.x svg { width: 16px; height: 16px; }
-
-/* ---------- Footer: scene-photo-glass-bar ---------- */
-.scene { position: relative; color: var(--neutral-50); isolation: isolate; overflow: hidden; border-top: var(--line); }
-.scene > .ph { position: absolute; inset: 0; z-index: -2; }
-.scene > .ph img { object-position: 50% 60%; }
-.scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in oklch, var(--primary-950) 72%, transparent); }
-.closing { text-align: center; padding: clamp(72px, 10vw, 128px) 20px 56px; }
-.closing h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); line-height: 1; display: flex; justify-content: center; align-items: center; gap: .2em; flex-wrap: wrap; }
-.closing h2 .imgchip { display: inline-block; width: 1.5em; height: .82em; border-radius: var(--radius-pill); border: 3px solid var(--neutral-50); overflow: hidden; vertical-align: middle; }
-.closing h2 .imgchip img { width: 100%; height: 100%; object-fit: cover; }
-.closing p { max-width: 44ch; margin: 18px auto 24px; font-size: 18px; color: var(--neutral-100); }
-.closing .btn { background: var(--neutral-50); border-radius: var(--radius-pill); }
-.rating { margin-top: 14px; font: 500 14px var(--font-mono); }
-.f-band { background: color-mix(in oklch, var(--neutral-950) 88%, transparent); border-block: var(--line); border-color: var(--neutral-50); padding: 48px 0 40px; }
-.f-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
-.f-brand p:first-child { font: 400 34px/1 var(--font-display); letter-spacing: -.02em; margin-bottom: 10px; }
-.f-brand p { color: var(--neutral-200); }
-.f-col h3 { font: 400 22px/1.1 var(--font-display); letter-spacing: -.01em; margin-bottom: 8px; }
-.f-col h3 button { display: none; }
-.f-col ul { list-style: none; margin: 0; padding: 0; }
-.f-col li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--neutral-100); }
-.f-col li a:hover { text-decoration: underline; }
-.wordmark { font: 400 clamp(4.5rem, 15vw, 16rem)/1.15 var(--font-display); letter-spacing: -.05em; text-align: center; color: transparent; -webkit-text-stroke: 2px var(--neutral-50); padding: 24px 0 8px; margin: 0; white-space: nowrap; overflow: hidden; }
-@media (max-width: 767px) { .wordmark { font-size: 15vw; } }
-.glass { margin: 0 auto 20px; width: min(100% - 8vw, 1320px); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px 10px 10px 18px; border: 2px solid var(--neutral-50); border-radius: var(--radius-card); background: color-mix(in oklch, var(--neutral-950) 70%, transparent); font-size: 14px; }
-.glass .soc { display: flex; gap: 8px; }
-.glass .soc a { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--neutral-50); display: grid; place-items: center; }
-.glass .soc svg { width: 18px; height: 18px; }
-.made { font-size: 13px; color: var(--neutral-300); text-align: center; padding: 0 20px 24px; line-height: 1.6; }
-.made a { color: var(--neutral-100); }
-@media (max-width: 900px) {
-  .f-grid { grid-template-columns: 1fr; gap: 0; }
-  .f-brand { margin-bottom: 20px; }
-  .f-col { border-top: 2px solid color-mix(in oklch, var(--neutral-50) 30%, transparent); }
-  .f-col h3 { margin: 0; }
-  .f-col h3 .t { display: none; }
-  .f-col h3 button { display: flex; width: 100%; justify-content: space-between; align-items: center; min-height: 52px; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
-  .f-col h3 button svg { width: 18px; height: 18px; transition: transform .2s; }
-  .f-col h3 button[aria-expanded="true"] svg { transform: rotate(45deg); }
-  .f-col.is-collapsed ul { display: none; }
-  .f-col ul { padding-bottom: 12px; }
-  .closing .btn { width: 100%; min-height: 52px; }
-  .glass { flex-direction: column; align-items: flex-start; }
+  .vf-grid { grid-template-columns: 1fr; }
+  .vf-h { font-size: 15vw; }
+  .vf-act { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vf-act .btn { padding: 0 10px; white-space: normal; text-align: center; }
+  .vf-map svg { aspect-ratio: auto; height: 200px; }
+  .vf-links { grid-template-columns: 1fr; gap: 16px; }
+  .vf-links ul { flex-direction: column; }
 }
 .after-story { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 </style>
@@ -558,7 +592,7 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .45); }
       <a class="status" href="#visit" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>Open today · 1pm to 2am</span></a>
       <a class="tel" href="tel:+922100000000">021 0000 0000</a>
       <a class="btn sm wa-sm" href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20I%27d%20like%20to%20order%3A%20" aria-label="Order on WhatsApp">Order</a>
-      <a class="btn sm book" href="#book">Book a table</a>
+      <a class="btn sm book blr" href="#book"><span class="blr-in"><span>Book a table</span><span aria-hidden="true">Book a table</span></span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="fs-menu">Menu</button>
     </div>
   </div>
@@ -588,7 +622,7 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .45); }
 
 <main id="main">
 <!-- ===== Hero: peek over the band ===== -->
-<section class="hero" id="top" aria-labelledby="hero-title" data-bar="var(--neutral-100)" data-barfg="var(--neutral-900)">
+<section class="hero" id="top" aria-labelledby="hero-title" data-bar="var(--primary-100)" data-barfg="var(--neutral-900)">
   <div class="hero-top">
     <span class="plabel">(Double smash burgers, Boat Basin, Karachi)</span>
     <h1 id="hero-title" class="cc" data-char-cascade><span class="ln">Smash</span> <span class="ln">Bros</span></h1>
@@ -598,7 +632,7 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .45); }
     <span><b>The Double</b><span>Rs 1,450</span></span>
     <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
   </a>
-  <p class="sat seal sg" aria-label="Smashing in Clifton since 2019">Since 2019<small>Boat Basin</small></p>
+  <p class="sat seal" aria-label="Smashing in Clifton since 2019">Since 2019<small>Boat Basin</small></p>
   <div class="subjects">
     <figure class="ph f-pill is-round subject l" data-replace="hero: a Smash Bros single, round cut-out"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=460&h=460&fit=crop&crop=entropy&q=70&auto=format" alt="A double cheeseburger with sauce dripping down the patties" width="460" height="460" decoding="async"></figure>
     <figure class="ph f-pill is-round subject mid" data-replace="hero: the Double, side-on, round cut-out"><img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=640&h=640&fit=crop&crop=entropy&q=70&auto=format" alt="The Double: two smashed beef patties with melted cheese in a sesame bun" width="640" height="640" fetchpriority="high" decoding="async"></figure>
@@ -660,14 +694,14 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .45); }
       </ol>
       <div class="story-buy">
         <span class="price">Rs 1,450</span>
-        <a class="btn" href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20one%20Double%20please%20(Rs%201%2C450)">Order on WhatsApp</a>
+        <a class="btn blr" href="https://wa.me/920000000000?text=Salaam%20Smash%20Bros%2C%20one%20Double%20please%20(Rs%201%2C450)"><span class="blr-in"><span>Order on WhatsApp</span><span aria-hidden="true">Order on WhatsApp</span></span></a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== Heritage + layered rise ===== -->
-<section class="her after-story" aria-labelledby="her-title" data-bar="var(--neutral-100)" data-barfg="var(--neutral-900)">
+<section class="her on-dark after-story" aria-labelledby="her-title" data-bar="var(--primary-600)" data-barfg="var(--neutral-50)">
   <div class="rise rise--flip">
     <div class="rise-copy">
       <span class="plabel">(Our story)</span>
@@ -771,66 +805,122 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .45); }
   </div>
 </section>
 
-<!-- ===== Contact: availability bar ===== -->
-<section class="booking section after-story" id="book" aria-labelledby="book-title" data-bar="var(--neutral-100)" data-barfg="var(--neutral-900)">
+<!-- ===== Contact: table-reservation ===== -->
+<section class="booking section on-dark after-story" id="book" aria-labelledby="book-title" data-bar="var(--primary-600)" data-barfg="var(--neutral-50)">
   <div class="wrap">
     <div class="book-head">
-      <span class="plabel">(Book a table)</span>
+      <span class="plabel">(Reserve)</span>
       <h2 id="book-title">Book a table</h2>
-      <p class="sub">Tables for 2 to 12 people, inside or on the terrace. A person confirms every booking on WhatsApp, usually within 15 minutes <!-- [REPLACE] reply time -->between 1pm and 1am.</p>
+      <p class="sub">Lunch from 1pm, dinner seatings from 7pm, and the last table goes at 12:30am on Friday to Sunday. Tables for 1 to 8, inside or on the terrace, and a person confirms every request on WhatsApp, usually within 15 minutes.<!-- [REPLACE] reply time --></p>
     </div>
-    <div class="book-photo">
-      <figure class="ph" data-replace="contact: our dining room and counter at Boat Basin, wide"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1800&h=772&fit=crop&crop=entropy&q=70&auto=format" alt="A diner-style dining room with red booths, wooden tables and a long counter" width="1800" height="772" loading="lazy" decoding="async"></figure>
-    </div>
-    <form class="avail avail-desk" data-avail novalidate aria-labelledby="book-title">
-      <div class="seg"><label for="d-date">Date</label><input id="d-date" name="date" type="date" required></div>
-      <div class="seg"><label for="d-time">Time</label><select id="d-time" name="time"></select></div>
-      <div class="seg"><span class="lbl" id="d-g-l">Guests</span><div class="stepper" role="group" aria-labelledby="d-g-l"><button type="button" data-step="-1" aria-label="One guest fewer">−</button><output name="guests" aria-live="polite">2</output><button type="button" data-step="1" aria-label="One guest more">+</button></div></div>
-      <div class="seg"><label for="d-seat">Seating</label><select id="d-seat" name="seat"><option>Inside, AC</option><option>Terrace</option><option>Either</option></select></div>
-      <button class="btn go" type="submit">Check availability</button>
-      <input type="text" name="company" tabindex="-1" autocomplete="off" class="vh" aria-hidden="true">
-    </form>
-    <button class="btn sheet-btn" type="button" data-open-sheet>Check availability</button>
-    <p class="privacy">We only use your number to confirm this booking. No marketing messages.</p>
-    <div class="slots" data-slots hidden aria-live="polite"></div>
-    <div class="visit" id="visit">
-      <div><h3>Address</h3><p>Shop 7, Boat Basin, Block 5<br>Clifton, Karachi 75600</p><a href="https://maps.google.com/?q=Boat+Basin+Clifton+Karachi" rel="noopener">Open in Google Maps</a></div>
-      <div><h3>Hours</h3><p>Monday to Thursday, 1pm to 1am</p><p>Friday to Sunday, 1pm to 2am</p><p>Kitchen closes 30 minutes before</p></div>
-      <div><h3>Phone</h3><p><a href="tel:+922100000000" class="mono">021 0000 0000</a></p><p>Walk-ins welcome until 1am; cash, card and Raast QR.</p></div>
-      <div><h3>WhatsApp</h3><p><a href="https://wa.me/920000000000" class="mono">0300 0000000</a></p><p>Orders and bookings, delivery Rs 150 in Clifton and DHA.</p></div>
+    <div class="res">
+      <figure class="ph res-photo" data-replace="contact: our dining room and counter at Boat Basin, wide"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1800&h=1100&fit=crop&crop=entropy&q=70&auto=format" alt="A diner-style dining room with red booths, wooden tables and a long counter" width="1800" height="1100" loading="lazy" decoding="async"></figure>
+      <div class="res-card">
+        <form data-res novalidate aria-labelledby="res-title">
+          <h3 id="res-title">A table at Boat Basin</h3>
+          <fieldset class="chips">
+            <legend>Guests</legend>
+            <div class="chip-row">
+              <label><input type="radio" name="guests" value="1"><span>1</span></label>
+              <label><input type="radio" name="guests" value="2" checked><span>2</span></label>
+              <label><input type="radio" name="guests" value="3"><span>3</span></label>
+              <label><input type="radio" name="guests" value="4"><span>4</span></label>
+              <label><input type="radio" name="guests" value="5"><span>5</span></label>
+              <label><input type="radio" name="guests" value="6"><span>6</span></label>
+              <label><input type="radio" name="guests" value="7"><span>7</span></label>
+              <label><input type="radio" name="guests" value="8"><span>8</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="chips">
+            <legend>Day</legend>
+            <div class="chip-row">
+              <label><input type="radio" name="day" value="0" checked><span data-day-label="0">Today</span></label>
+              <label><input type="radio" name="day" value="1"><span data-day-label="1">Tomorrow</span></label>
+              <label><input type="radio" name="day" value="pick"><span>Pick a date</span></label>
+            </div>
+            <div class="pick" data-pick hidden><label for="r-date">Date</label><input id="r-date" name="date" type="date"></div>
+          </fieldset>
+          <fieldset class="chips">
+            <legend>Time</legend>
+            <div class="chip-row" data-times></div>
+          </fieldset>
+          <div class="field"><label for="r-name">Name</label><input id="r-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="r-tel">Mobile <span class="hint">(for the WhatsApp confirmation)</span></label><input id="r-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" required></div>
+          <input type="text" name="company" tabindex="-1" autocomplete="off" class="vh" aria-hidden="true">
+          <p class="hold">We hold the table for 15 minutes. No deposit, no booking fee.</p>
+          <button class="btn go" type="submit">Request this table</button>
+          <p class="privacy">We only use your number to confirm this booking. No marketing messages.</p>
+        </form>
+        <div class="res-done" data-res-done hidden tabindex="-1">
+          <h3>Nearly done</h3>
+          <p data-res-sum></p>
+          <a class="btn go" data-res-send href="#" rel="noopener">Send the request on WhatsApp</a>
+          <p class="privacy">We don't have a live booking system yet, so a person checks the floor and confirms on WhatsApp. <button class="ulink" type="button" data-res-edit>Change the details</button></p>
+        </div>
+        <p class="big-party">Table for 9 or more, or the whole terrace: call <a href="tel:+922100000000" class="mono">021 0000 0000</a></p>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<!-- ===== Footer: photo that keeps going ===== -->
-<footer class="scene on-dark">
-  <figure class="ph" data-replace="footer scene: the joint at night, tall photo"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&h=1600&fit=crop&crop=entropy&q=60&auto=format" alt="" width="1800" height="1600" loading="lazy" decoding="async"></figure>
-  <div class="closing">
-    <h2>See you <span class="imgchip" aria-hidden="true"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=160&h=90&fit=crop&q=60&auto=format" alt="" width="160" height="90" loading="lazy"></span> tonight</h2>
-    <p>Tables until 1am, smashing until 2 on weekends. Bring the cousins, the double is Rs 1,450.</p>
-    <a class="btn" href="#book">Book a table for tonight</a>
-    <p class="rating">★ 4.7 from 1,862 reviews</p>
+<!-- ===== Footer: visit-map-hours ===== -->
+<footer class="vf on-dark" id="visit">
+  <div class="wrap vf-grid">
+    <div class="vf-find">
+      <h2 class="vf-h">Find us</h2>
+      <p class="vf-addr"><a href="https://maps.google.com/?q=Boat+Basin+Clifton+Karachi" rel="noopener">Shop 7, Boat Basin food street<br>Block 5, Clifton, Karachi</a></p>
+      <p class="status vf-status" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>Open today · 1pm to 2am</span></p>
+      <div class="vf-act">
+        <a class="btn" href="https://maps.google.com/?q=Boat+Basin+Clifton+Karachi" rel="noopener">Get directions</a>
+        <a class="btn paper" href="#book">Book a table</a>
+      </div>
+      <p class="vf-tel"><a href="tel:+922100000000" class="mono">021 0000 0000</a><br><a href="mailto:hello@smashbros.pk">hello@smashbros.pk</a></p>
+    </div>
+    <figure class="vf-map" data-replace="footer: redraw the map from the real street layout around the shop">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn map: Smash Bros at Shop 7 on the Boat Basin food street, Block 5, Clifton, Karachi, beside the parking lot.">
+        <rect width="400" height="300" class="m-ground"/>
+        <path class="m-block" d="M30 30h120v80H30zM180 30h190v60H180zM30 150h90v120H30zM250 190h120v80H250z"/>
+        <rect class="m-park" x="150" y="190" width="80" height="80" rx="6"/>
+        <text class="m-lbl" x="190" y="234" text-anchor="middle">Parking</text>
+        <path class="m-road" d="M-10 128H410M140 -10V310M240 -10V310"/>
+        <path class="m-road m-main" d="M-10 172C120 160 250 182 410 168"/>
+        <text class="m-lbl m-street" x="392" y="156" text-anchor="end">Boat Basin food street</text>
+        <text class="m-lbl" x="60" y="72">Block 5</text>
+        <text class="m-lbl" x="60" y="88">Clifton</text>
+        <g class="m-pin"><path d="M190 150c0-14 22-14 22 0 0 10-11 22-11 22s-11-12-11-22Z"/><circle cx="201" cy="150" r="4"/></g>
+      </svg>
+      <figcaption>Drawn map, not to scale</figcaption>
+    </figure>
+    <table class="vf-hours">
+      <caption>Opening hours</caption>
+      <tbody>
+        <tr data-day="1"><th scope="row">Monday</th><td class="tnum">1pm – 1am</td></tr>
+        <tr data-day="2"><th scope="row">Tuesday</th><td class="tnum">1pm – 1am</td></tr>
+        <tr data-day="3"><th scope="row">Wednesday</th><td class="tnum">1pm – 1am</td></tr>
+        <tr data-day="4"><th scope="row">Thursday</th><td class="tnum">1pm – 1am</td></tr>
+        <tr data-day="5"><th scope="row">Friday</th><td class="tnum">1pm – 2am</td></tr>
+        <tr data-day="6"><th scope="row">Saturday</th><td class="tnum">1pm – 2am</td></tr>
+        <tr data-day="0"><th scope="row">Sunday</th><td class="tnum">1pm – 2am</td></tr>
+      </tbody>
+    </table>
   </div>
-  <div class="f-band">
-    <nav class="wrap f-grid" aria-label="Footer">
-      <div class="f-brand"><p>Smash Bros</p><p>Double smash burgers at Boat Basin since 2019, for late nights and loud tables.</p></div>
-      <div class="f-col"><h3><span class="t">Eat</span><button type="button" aria-expanded="false">Eat<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button></h3><ul><li><a href="#menu">Menu</a></li><li><a href="#double">The Double</a></li><li><a href="#m-sides">Sides</a></li><li><a href="#m-drinks">Shakes</a></li></ul></div>
-      <div class="f-col"><h3><span class="t">Visit</span><button type="button" aria-expanded="false">Visit<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button></h3><ul><li><a href="#book">Book a table</a></li><li><a href="#visit">Hours</a></li><li><a href="https://maps.google.com/?q=Boat+Basin+Clifton+Karachi" rel="noopener">Directions</a></li><li><a href="#book">Groups of 8 to 12</a></li></ul></div>
-      <div class="f-col"><h3><span class="t">Order</span><button type="button" aria-expanded="false">Order<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button></h3><ul><li><a href="https://wa.me/920000000000">WhatsApp</a></li><li><a href="https://www.foodpanda.pk/" rel="noopener">Foodpanda</a></li><li><a href="tel:+922100000000">Call the counter</a></li><li><a href="#menu">Party boxes</a></li></ul></div>
-      <div class="f-col"><h3><span class="t">Bros</span><button type="button" aria-expanded="false">Bros<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button></h3><ul><li><a href="#top">Our story</a></li><li><a href="mailto:jobs@smashbros.pk">Work the flat-top</a></li><li><a href="#reviews">Reviews</a></li><li><a href="mailto:hello@smashbros.pk">hello@smashbros.pk</a></li></ul></div>
+  <div class="wrap vf-links">
+    <nav aria-label="Footer">
+      <h3>On this page</h3>
+      <ul><li><a href="#menu">Menu</a></li><li><a href="#double">The Double</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#book">Book a table</a></li></ul>
     </nav>
+    <div>
+      <h3>Follow</h3>
+      <ul><li><a href="https://www.instagram.com/" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/" rel="noopener">TikTok</a></li><li><a href="https://www.foodpanda.pk/" rel="noopener">Foodpanda</a></li></ul>
+    </div>
+    <p class="vf-pay">Walk-ins welcome until the kitchen closes, 30 minutes before close. Cash, card and Raast QR. Delivery Rs 150 in Clifton and DHA on <a href="https://wa.me/920000000000">WhatsApp</a>.</p>
   </div>
-  <p class="wordmark" aria-hidden="true">Smash Bros</p>
-  <div class="glass">
+  <div class="wrap vf-bot">
+    <span class="vf-logo">Smash Bros</span>
     <span>© 2026 Smash Bros, Karachi. Phone, WhatsApp, reviews and address are placeholders.</span>
-    <span class="soc">
-      <a href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-      <a href="https://www.tiktok.com/" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c1 3 3 4 6 4"/></svg></a>
-      <a href="https://www.facebook.com/" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2Z"/></svg></a>
-    </span>
+    <span class="made">Made with TasteKit · <a href="../playground/index.html?q=Smash%20Bros%2C%20smash%20burger%20joint%20in%20Karachi%2C%20signature%20double%20smash%2C%20order%20on%20WhatsApp%20or%20book%20a%20table%2C%20playful%2C%20scroll%20animation">try this brief in the playground</a> · <a href="tastekit-spec.md">read the spec it was built from</a> · Photos: Unsplash</span>
   </div>
-  <p class="made">Made with TasteKit · <a href="../playground/index.html?q=Smash%20Bros%2C%20smash%20burger%20joint%20in%20Karachi%2C%20signature%20double%20smash%2C%20order%20on%20WhatsApp%20or%20book%20a%20table%2C%20playful%2C%20scroll%20animation">try this brief in the playground</a> · <a href="tastekit-spec.md">read the spec it was built from</a> · Photos: Unsplash</p>
 </footer>
 
 <nav class="qa" aria-label="Quick actions">
@@ -839,33 +929,21 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .45); }
   <a class="is-main" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a table</a>
 </nav>
 
-<dialog class="sheet" aria-labelledby="sheet-title" data-sheet>
-  <div class="sheet-head"><h2 id="sheet-title">Book a table</h2><button class="x" type="button" data-close-sheet aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
-  <form class="avail" data-avail novalidate aria-labelledby="sheet-title">
-    <div class="seg"><label for="s-date">Date</label><input id="s-date" name="date" type="date" required></div>
-    <div class="seg"><label for="s-time">Time</label><select id="s-time" name="time"></select></div>
-    <div class="seg"><span class="lbl" id="s-g-l">Guests</span><div class="stepper" role="group" aria-labelledby="s-g-l"><button type="button" data-step="-1" aria-label="One guest fewer">−</button><output name="guests" aria-live="polite">2</output><button type="button" data-step="1" aria-label="One guest more">+</button></div></div>
-    <div class="seg"><label for="s-seat">Seating</label><select id="s-seat" name="seat"><option>Inside, AC</option><option>Terrace</option><option>Either</option></select></div>
-    <button class="btn go" type="submit">Check availability</button>
-    <input type="text" name="company" tabindex="-1" autocomplete="off" class="vh" aria-hidden="true">
-  </form>
-</dialog>
-
 <!-- menu thumbnails: drawn, in the palette (no photos in the menu list, per the imagery plan) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <g id="bun-top"><path d="M10 26c0-10 8-16 18-16s18 6 18 16Z" fill="var(--primary-400)" stroke="var(--neutral-950)" stroke-width="2.5"/><g fill="var(--neutral-50)"><ellipse cx="22" cy="17" rx="2" ry="1.2"/><ellipse cx="30" cy="15" rx="2" ry="1.2"/><ellipse cx="36" cy="19" rx="2" ry="1.2"/></g></g>
-    <g id="bun-bot"><path d="M11 40h34c0 5-4 7-8 7H19c-4 0-8-2-8-7Z" fill="var(--primary-400)" stroke="var(--neutral-950)" stroke-width="2.5"/></g>
+    <g id="bun-top"><path d="M10 26c0-10 8-16 18-16s18 6 18 16Z" fill="var(--neutral-300)" stroke="var(--neutral-950)" stroke-width="2.5"/><g fill="var(--neutral-50)"><ellipse cx="22" cy="17" rx="2" ry="1.2"/><ellipse cx="30" cy="15" rx="2" ry="1.2"/><ellipse cx="36" cy="19" rx="2" ry="1.2"/></g></g>
+    <g id="bun-bot"><path d="M11 40h34c0 5-4 7-8 7H19c-4 0-8-2-8-7Z" fill="var(--neutral-300)" stroke="var(--neutral-950)" stroke-width="2.5"/></g>
     <g id="ic-single"><use href="#bun-top"/><rect x="9" y="27" width="38" height="8" rx="4" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M11 35h34l-3 4H14Z" fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="2"/><use href="#bun-bot"/></g>
     <g id="ic-double"><g transform="translate(0 -4)"><use href="#bun-top"/></g><rect x="9" y="23" width="38" height="7" rx="3.5" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M11 30h34l-3 3H14Z" fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="2"/><rect x="9" y="33" width="38" height="7" rx="3.5" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><use href="#bun-bot"/></g>
     <g id="ic-triple"><g transform="translate(0 -7)"><use href="#bun-top"/></g><rect x="9" y="19" width="38" height="6" rx="3" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><rect x="9" y="26" width="38" height="6" rx="3" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><rect x="9" y="33" width="38" height="6" rx="3" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><use href="#bun-bot"/></g>
     <g id="ic-egg"><g transform="translate(0 -4)"><use href="#bun-top"/></g><ellipse cx="28" cy="26" rx="18" ry="4" fill="var(--neutral-50)" stroke="var(--neutral-950)" stroke-width="2.5"/><circle cx="28" cy="26" r="3.5" fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="1.5"/><rect x="9" y="31" width="38" height="8" rx="4" fill="var(--neutral-800)" stroke="var(--neutral-950)" stroke-width="2.5"/><use href="#bun-bot"/></g>
     <g id="ic-chicken"><use href="#bun-top"/><path d="M8 29c6-3 12 2 20-1s14-1 20 1l-2 7H10Z" fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="2.5"/><use href="#bun-bot"/></g>
-    <g id="ic-veg"><use href="#bun-top"/><rect x="10" y="27" width="36" height="9" rx="4.5" fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M12 36h32" stroke="var(--secondary-500)" stroke-width="4"/><use href="#bun-bot"/></g>
+    <g id="ic-veg"><use href="#bun-top"/><rect x="10" y="27" width="36" height="9" rx="4.5" fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M12 36h32" stroke="var(--neutral-500)" stroke-width="4"/><use href="#bun-bot"/></g>
     <g id="ic-fries"><g fill="var(--primary-300)" stroke="var(--neutral-950)" stroke-width="2"><rect x="18" y="8" width="5" height="22" rx="1"/><rect x="25" y="5" width="5" height="25" rx="1"/><rect x="32" y="9" width="5" height="21" rx="1"/></g><path d="M14 24h28l-4 24H18Z" fill="var(--primary-600)" stroke="var(--neutral-950)" stroke-width="2.5"/></g>
     <g id="ic-rings"><circle cx="22" cy="30" r="11" fill="none" stroke="var(--neutral-950)" stroke-width="9"/><circle cx="22" cy="30" r="11" fill="none" stroke="var(--primary-300)" stroke-width="5"/><circle cx="35" cy="24" r="10" fill="none" stroke="var(--neutral-950)" stroke-width="9"/><circle cx="35" cy="24" r="10" fill="none" stroke="var(--primary-300)" stroke-width="5"/></g>
     <g id="ic-shake"><path d="M18 18h20l-3 30H21Z" fill="var(--primary-200)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M16 18c0-6 6-9 12-9s12 3 12 9Z" fill="var(--neutral-50)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M31 10l5-7" stroke="var(--neutral-950)" stroke-width="2.5"/><circle cx="28" cy="8" r="3" fill="var(--primary-600)" stroke="var(--neutral-950)" stroke-width="2"/></g>
-    <g id="ic-glass"><path d="M17 12h22l-3 36H20Z" fill="var(--secondary-200)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M22 20h12M21 27h14" stroke="var(--secondary-500)" stroke-width="3"/><circle cx="36" cy="12" r="5" fill="var(--secondary-400)" stroke="var(--neutral-950)" stroke-width="2"/></g>
+    <g id="ic-glass"><path d="M17 12h22l-3 36H20Z" fill="var(--neutral-100)" stroke="var(--neutral-950)" stroke-width="2.5"/><path d="M22 20h12M21 27h14" stroke="var(--neutral-500)" stroke-width="3"/><circle cx="36" cy="12" r="5" fill="var(--neutral-400)" stroke="var(--neutral-950)" stroke-width="2"/></g>
   </defs>
 </svg>
 
@@ -892,7 +970,7 @@ if (window.gsap && window.SplitText) {
 
 /* ---------- Open-now status (Asia/Karachi), open past midnight ---------- */
 (() => {
-  const el = document.querySelector('[data-status]'); if (!el) return;
+  document.querySelectorAll('[data-status]').forEach((el) => {
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
   const get = (t) => parts.find((p) => p.type === t).value;
   const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -903,6 +981,7 @@ if (window.gsap && window.SplitText) {
   if (h >= 13) txt.textContent = `Open now · until ${closeFor(d)}am`;
   else if (h < closeFor(prev)) txt.textContent = `Open now · until ${closeFor(prev)}am`;
   else { el.classList.add('is-closed'); txt.textContent = 'Closed · opens 1pm'; }
+  });
 })();
 
 /* ---------- Fullscreen phone menu ---------- */
@@ -928,8 +1007,6 @@ if (window.gsap && window.SplitText) {
 
 /* ---------- Marquee: pause off screen ---------- */
 (() => { const io = new IntersectionObserver((es) => es.forEach((e) => { e.target.querySelector('.ticker-track').style.animationPlayState = e.isIntersecting ? '' : 'paused'; })); document.querySelectorAll('.ticker').forEach((m) => io.observe(m)); })();
-/* slow gradient drift: pause off screen */
-(() => { const io = new IntersectionObserver((es) => es.forEach((e) => { e.target.style.animationPlayState = e.isIntersecting ? '' : 'paused'; })); document.querySelectorAll('.sg').forEach((s) => io.observe(s)); })();
 
 /* ---------- Motion story runtime (recipe: layer-stack, shared runtime) ---------- */
 (() => {
@@ -988,42 +1065,64 @@ if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: 
   });
 }
 
-/* ---------- Booking: availability bar + phone sheet ---------- */
+/* ---------- Booking: table-reservation (WhatsApp request; no live availability yet) ---------- */
 (() => {
-  const sheet = document.querySelector('[data-sheet]'), slotsBox = document.querySelector('[data-slots]');
-  const today = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' }));
+  const f = document.querySelector('[data-res]'); if (!f) return;
+  const done = document.querySelector('[data-res-done]');
+  const kNow = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' }));
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const times = []; for (let m = 13 * 60; m <= 25 * 60; m += 30) { const h = Math.floor(m / 60) % 24, mm = m % 60; times.push(`${((h + 11) % 12) + 1}:${mm ? '30' : '00'} ${h >= 12 ? 'pm' : 'am'}`); }
-  document.querySelectorAll('[data-avail]').forEach((f) => {
-    const date = f.querySelector('input[type=date]'), time = f.querySelector('select[name=time]'), out = f.querySelector('output');
-    date.min = iso(today); date.value = iso(today);
-    time.innerHTML = times.map((t) => `<option ${t === '8:00 pm' ? 'selected' : ''}>${t}</option>`).join('');
-    f.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => { out.value = Math.min(12, Math.max(1, +out.value + +b.dataset.step)); }));
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (f.company.value) return;
-      f.querySelector('.err')?.remove(); date.removeAttribute('aria-invalid');
-      if (!date.value || date.value < date.min) { const p = document.createElement('p'); p.className = 'err'; p.id = f.id + 'err'; p.textContent = 'Pick today or a later date.'; date.after(p); date.setAttribute('aria-invalid', 'true'); date.setAttribute('aria-describedby', p.id); date.focus(); return; }
-      const g = +out.value, i = times.indexOf(time.value), pick = [i - 1, i, i + 1].filter((k) => k >= 0 && k < times.length).map((k) => times[k]);
-      const d = new Date(date.value + 'T12:00'), dl = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-      const msg = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(`Salaam Smash Bros, I'd like a table for ${g} on ${dl} at ${t}, ${f.seat.value.toLowerCase()}. Name: `)}`;
-      slotsBox.innerHTML = `<h3>Times we usually have for ${g} on ${dl}</h3><div class="slot-row">${pick.map((t) => `<a href="${msg(t)}">${t}<small>Request on WhatsApp</small></a>`).join('')}</div><p class="slot-note">We don't have a live booking system yet: tap a time and a person confirms it on WhatsApp. Groups over 8 get the long table by the counter.</p>`;
-      slotsBox.hidden = false;
-      if (sheet.open) sheet.close();
-      slotsBox.querySelector('a').focus();
-    });
+  // Real seatings [REPLACE with the restaurant's own]: minutes after midnight; late ones run past midnight.
+  const seats = [13 * 60 + 30, 15 * 60, 19 * 60, 20 * 60, 21 * 60, 22 * 60 + 30, 24 * 60];
+  const label = (m) => { if (m === 24 * 60) return 'Midnight'; const h = Math.floor(m / 60) % 24, mm = m % 60; return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${h >= 12 ? 'pm' : 'am'}`; };
+  const box = f.querySelector('[data-times]');
+  box.innerHTML = seats.map((m, i) => `<label><input type="radio" name="time" value="${m}" ${i === 3 ? 'checked' : ''}><span>${label(m)}</span></label>`).join('');
+  const now = kNow();
+  const dayName = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const tmr = new Date(now); tmr.setDate(now.getDate() + 1);
+  f.querySelector('[data-day-label="1"]').textContent = `Tomorrow`;
+  const date = f.querySelector('#r-date'); date.min = iso(now); date.value = iso(tmr);
+  const pick = f.querySelector('[data-pick]');
+  const chosenDate = () => { const v = f.day.value; if (v === 'pick') return new Date(date.value + 'T12:00'); const d = new Date(now); d.setDate(now.getDate() + +v); return d; };
+  const refreshTimes = () => {
+    pick.hidden = f.day.value !== 'pick';
+    const today = f.day.value === '0', mins = now.getHours() * 60 + now.getMinutes();
+    let firstFree = null;
+    box.querySelectorAll('input').forEach((r) => { const past = today && +r.value < mins + 30; r.disabled = past; r.nextElementSibling.title = past ? 'Already passed' : ''; if (!past && firstFree === null) firstFree = r; });
+    const cur = box.querySelector('input:checked');
+    if ((!cur || cur.disabled) && firstFree) firstFree.checked = true;
+  };
+  f.addEventListener('change', (e) => { if (e.target.name === 'day') refreshTimes(); });
+  refreshTimes();
+  const setErr = (inp, msg) => { const id = inp.id + '-err'; document.getElementById(id)?.remove(); inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby');
+    if (!msg) return false; const p = document.createElement('p'); p.className = 'err'; p.id = id; p.textContent = msg; inp.after(p); inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', id); return true; };
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (f.company.value) return;
+    const name = f.querySelector('#r-name'), tel = f.querySelector('#r-tel');
+    const digits = tel.value.replace(/[\s-]/g, '').replace(/^\+?92/, '0');
+    const bad = [];
+    if (setErr(name, name.value.trim() ? '' : 'Add the name the table is under.')) bad.push(name);
+    if (setErr(tel, /^03\d{9}$/.test(digits) ? '' : 'Add the 11-digit mobile number, for example 0300 1234567.')) bad.push(tel);
+    if (f.day.value === 'pick' && (!date.value || date.value < date.min)) { setErr(date, 'Pick today or a later date.'); bad.push(date); } else setErr(date, '');
+    const t = box.querySelector('input:checked');
+    if (!t) { bad.push(box.querySelector('input:not(:disabled)') || f.querySelector('[name=day]')); }
+    if (bad.length) { bad[0].focus(); return; }
+    const g = f.guests.value, d = dayName(chosenDate()), tm = label(+t.value);
+    const text = `Salaam Smash Bros, I'd like a table for ${g} on ${d} at ${tm}. Name: ${name.value.trim()}. Mobile: ${digits}.`;
+    done.querySelector('[data-res-sum]').textContent = `A table for ${g}, ${d} at ${tm}, under ${name.value.trim()}. Send it on WhatsApp and we confirm within 15 minutes; we hold the table for 15 minutes after that time.`;
+    done.querySelector('[data-res-send]').href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+    f.hidden = true; done.hidden = false; done.focus();
   });
-  document.querySelector('[data-open-sheet]').addEventListener('click', () => sheet.showModal());
-  sheet.querySelector('[data-close-sheet]').addEventListener('click', () => sheet.close());
-  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+  done.querySelector('[data-res-edit]').addEventListener('click', () => { done.hidden = true; f.hidden = false; f.querySelector('#r-name').focus(); });
 })();
 
-/* ---------- Footer link groups fold on phones ---------- */
+/* ---------- Footer: today's row, the pin drops once ---------- */
 (() => {
-  document.querySelectorAll('.f-col').forEach((c) => {
-    const b = c.querySelector('h3 button'); c.classList.add('is-collapsed');
-    b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); c.classList.toggle('is-collapsed', !o); });
-  });
+  const k = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' }));
+  let d = k.getDay(); if (k.getHours() < 2) d = (d + 6) % 7; // after midnight still counts as last night
+  document.querySelector(`.vf-hours tr[data-day="${d}"]`)?.classList.add('is-today');
+  const map = document.querySelector('.vf-map');
+  if (map && !RM) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { map.classList.add('is-in'); o.disconnect(); } }, { threshold: .5 }).observe(map);
 })();
 </script>
 </body>

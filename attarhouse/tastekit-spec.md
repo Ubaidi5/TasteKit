@@ -2,14 +2,14 @@
 
 **Brief:** "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"` (variant 0)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Attar House, hand-blended attar and perfume oils from Lahore's old city, order online and on WhatsApp, scroll animation"` (variant 0, engine built from main b54f3ec)
 
 Engine answer, verbatim:
 
 ---
 
 ## What TasteKit decided
-Niche: **Beauty, skincare, fragrance, haircare** (research playbook applied).
+Niche: **Beauty, skincare, fragrance, haircare** (research playbook applied; wrong? pass `niche` with the right id).
 
 | Layer | Decision | Why |
 |---|---|---|
@@ -17,12 +17,12 @@ Niche: **Beauty, skincare, fragrance, haircare** (research playbook applied).
 | audience | Shoppers need help choosing: shade, skin type, ingredient, routine. | from the niche research |
 | goal | Add a product to bag | what converts in this niche: Add to bag on the card |
 | pageType | E-commerce / product page | fits what this kind of business needs |
-| motion | subtle | trust comes from calm here; one signature moment is still allowed if you ask |
+| motion | expressive (you asked for scroll animation) | the words you used: motion you can see, at least expressive |
 | theme | you decide | the direction's own default |
 | style | none | most brands read best without a visual effect |
 | direction | Warm Organic (warm-organic) | proven in this niche (beauty-skincare); matches the feel you asked for: warm, natural, earthy |
 
-Don't ask the user to confirm these before building: build, then show the page and this table. They can change any line in one sentence ("darker", "less motion", "more playful") or ask for another take (`variant: 1, 2…`). The runner-up direction is **Quiet Luxury** (`quiet-luxury`).
+Don't ask the user to confirm these before building: build, then show the page and this table. They can change any line in one sentence ("darker", "less motion", "more playful") or ask for another take (`variant: 1, 2…`). The runner-up direction is **Soft Product** (`soft-product`).
 
 ---
 
@@ -44,7 +44,7 @@ Build ONLY from this spec. When something isn't covered, decide in the spirit of
 - **Audience:** Shoppers need help choosing: shade, skin type, ingredient, routine.
 - **Goal:** Add a product to bag
 - **Feel:** earthy, natural, warm
-- **Theme:** light · **Motion:** subtle · **Stack:** single HTML file
+- **Theme:** light · **Motion:** expressive · **Stack:** single HTML file
 
 ## Typography
 - Display: **Gambarino** (headlines; display serif, fontshare, ITF FFL) — Single weight serif; Instrument Serif alternative.
@@ -90,32 +90,32 @@ If the user dislikes the fonts, offer these alternatives: Recia + Ranade · Bric
 ```css
 :root {
   /* Brand colours: change these and every shade + token follows. */
-  --primary: #B95C3A;
-  --secondary: #3F8D54;
+  --primary: #A65D25;
+  --secondary: #2E855B;
   --neutral-tint: #A27651;
   /* Shades (fallback values; derived live below where supported) */
-  --primary-50: #FFF4F1;
-  --primary-100: #FFE9E2;
-  --primary-200: #FFD3C3;
-  --primary-300: #F8B59D;
-  --primary-400: #E89173;
-  --primary-500: #D0714F;
-  --primary-600: #B95C3A;
-  --primary-700: #903F20;
-  --primary-800: #712D13;
-  --primary-900: #531C06;
-  --primary-950: #330C00;
-  --secondary-50: #F1FAF2;
-  --secondary-100: #E3F4E6;
-  --secondary-200: #C8E8CD;
-  --secondary-300: #A4D6AD;
-  --secondary-400: #7ABD88;
-  --secondary-500: #55A369;
-  --secondary-600: #3F8D54;
-  --secondary-700: #236B39;
-  --secondary-800: #155229;
-  --secondary-900: #063B19;
-  --secondary-950: #00220A;
+  --primary-50: #FFF5EE;
+  --primary-100: #FDEADF;
+  --primary-200: #F9D6C0;
+  --primary-300: #F0BA98;
+  --primary-400: #DE996B;
+  --primary-500: #C67A44;
+  --primary-600: #A65D25;
+  --primary-700: #884712;
+  --primary-800: #6A3405;
+  --primary-900: #4D2300;
+  --primary-950: #2D1200;
+  --secondary-50: #F0FAF4;
+  --secondary-100: #E2F4E9;
+  --secondary-200: #C6E8D3;
+  --secondary-300: #A1D6B7;
+  --secondary-400: #75BD95;
+  --secondary-500: #4FA377;
+  --secondary-600: #2E855B;
+  --secondary-700: #196B46;
+  --secondary-800: #0B5234;
+  --secondary-900: #013B22;
+  --secondary-950: #012112;
   --neutral-50: #FFF9F4;
   --neutral-100: #FBF0E8;
   --neutral-200: #E7DAD0;
@@ -140,28 +140,28 @@ If the user dislikes the fonts, offer these alternatives: Recia + Ranade · Bric
 }
 @supports (color: oklch(from red l c h)) {
   :root {
-    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.012) h);
-    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.026) h);
-    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.054) h);
-    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.098) h);
-    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.164) h);
-    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.202) h);
+    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.014) h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.029) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.06) h);
+    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.109) h);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.181) h);
+    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.162) h);
     --primary-600: var(--primary);
-    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.146) h);
-    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.121) h);
-    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.096) h);
-    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.068) h);
-    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.039) h);
-    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.083) h);
-    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.181) h);
-    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.227) h);
-    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.203) h);
-    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.178) h);
+    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.117) h);
+    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.097) h);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.077) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.054) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.037) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.076) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.166) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.191) h);
+    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.17) h);
+    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.15) h);
     --secondary-600: var(--secondary);
-    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.129) h);
-    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.107) h);
-    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.085) h);
-    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.06) h);
+    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.108) h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.09) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.071) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.05) h);
     --neutral-50: oklch(from var(--neutral-tint) 0.985 0.01 h);
     --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0163 h);
     --neutral-200: oklch(from var(--neutral-tint) 0.895 0.02 h);
@@ -224,7 +224,7 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphas
 ```
 
 ### Shades
-- Two brand colours, each with 11 shades: --primary = #B95C3A (sits on primary-600); --secondary = #3F8D54 (sits on secondary-600). Greys come from `--neutral-*`.
+- Two brand colours, each with 11 shades: --primary = #A65D25 (sits on primary-600); --secondary = #2E855B (sits on secondary-600). Greys come from `--neutral-*`.
 - Use shades by step: `--primary-500`, `--primary-100` for a tinted panel, `--neutral-200` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.
 - To re-theme, change only `--primary` / `--secondary`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.
 - Never add colours outside these scales.
@@ -251,11 +251,11 @@ Accent share of the page: **whole page is the hue** (measured on Sseraskin, Dwel
 - Content slightly off-center, with handwritten-style annotations or arrows.
 - Subtle paper grain texture over the whole page (SVG noise at 4% opacity).
 
-## Nav — Open-now status and a Reserve button (`reserve-header`, The facts in the bar)
-Why: made for this kind of business; matches the feel (warm, friendly, practical); people call before they come. A hospitality header: the name, four links, a live status ('Open now · until 11pm') and a Reserve button; on phones a bottom action bar holds Call, Directions and Reserve within reach of the thumb.
-- **Bar (sticky):** 72–80px, edge to edge; name left, links in the middle or after the name, then the status chip (a small dot and 'Open now · until 11pm') and a solid Reserve button at the right.
+## Nav — Open-now status and an Order on WhatsApp button (`reserve-header`, The facts in the bar)
+Why: made for this kind of business; matches the feel (warm, friendly, practical); people call before they come. A hospitality header: the name, four links, a live status ('Open now · until 11pm') and an Order on WhatsApp button; on phones a bottom action bar holds Call, Directions and Order on WhatsApp within reach of the thumb.
+- **Bar (sticky):** 72–80px, edge to edge; name left, links in the middle or after the name, then the status chip (a small dot and 'Open now · until 11pm') and a solid Order on WhatsApp button at the right.
 - **This brief adds:** the bag with a count badge, opening a cart drawer; the phone number as a tel: link and a Book button.
-- **Phone (fullscreen):** closed: Name left, Menu right; a bottom action bar (64px plus the safe area) holds Call, Directions and Reserve, always visible. Open: close → links at 32px → hours for each day and the address → Instagram and the phone number. The bottom bar covering the page's own last button and the cookie banner; pad the page's bottom by its height.
+- **Phone (fullscreen):** closed: Name left, Menu right; a bottom action bar (64px plus the safe area) holds Call, Directions and Order on WhatsApp, always visible. Open: close → links at 32px → hours for each day and the address → Instagram and the phone number. The bottom bar covering the page's own last button and the cookie banner; pad the page's bottom by its height.
 - **Every header:** skip link first; <header><nav aria-label="Main">, aria-current="page" marked by more than colour; menu = <button aria-expanded aria-controls> that turns into Close in place; overlays trap focus, close on Esc, return focus, lock scroll; dropdowns open on click/Enter, never hover-only; 44px targets; the main action stays in the phone bar; scroll-padding-top = bar height.
 Full recipe: `get_nav_catalog({ id: "reserve-header" })`. Others: `centred-split`, `mega-columns`.
 
@@ -276,7 +276,7 @@ line               |photo|
 - **Layers, back to front:** 1) paper 2) arch-shaped photo or colour field 3) cut-out portion of the subject above the arch (same photo, masked) 4) caption
 - **Assets:** A cut-out subject (transparent PNG/WebP). Free stock photos are rarely cut out: ask the user for one, cut one with a background remover, or use the recipe's fallback. Never fake a cut-out with a rectangular photo and a drop shadow.
 - **Headline type:** soft serif (regular, optical size large) · clamp(3rem, 6.5vw, 6rem) · line-height 1.02 · tracking -0.01em. Left, top-aligned with the arch top. Fonts stay the spec's: this sets size, leading and placement for the hero h1 only.
-- **Emphasis:** Second line in italic, on its own line. Line-level only: never one word inside a sentence.
+- **Emphasis:** Second line in muted ink, upright (no italic: Gambarino has no italic). Line-level only: never one word inside a sentence.
 - **Colour:** Arch background sampled from the photo's darkest neutral; type in ink.
 - **Image:** focal point: Head breaks the arch top by 10–15%. Text safe zone: Left 45%. Without the asset: Arch photo only, no break-out.
 - **Around the headline:** caption under the arch in small caps; a single stat or award line.
@@ -286,7 +286,7 @@ line               |photo|
 - **Don't use when:** Loud, energetic brands.
 
 ### Hero on phones (375px) — text-first, content height
-- **Order:** 1) headline with its italic second line 2) one sentence of copy 3) button + text link 4) arch with the head breaking its top 5) caption under the arch
+- **Order:** 1) headline with its muted second line 2) one sentence of copy 3) button + text link 4) arch with the head breaking its top 5) caption under the arch
 - **Headline:** clamp(2.6rem, 12vw, 3.4rem), at most 3 lines.
 - **Visual:** Arch 82vw wide at 5:6, starting about halfway down the first screen so its top (and the head breaking it) shows above the fold.
 - **Keeps:** button; text link; caption. **Drops:** award line moves under the arch.
@@ -301,9 +301,9 @@ Other heroes that fit (switch with `hero: "<id>"`): **Products rising from the c
 
 ## Page composition (e-commerce / product page, Beauty, skincare, fragrance, haircare)
 - Grid: **12-col, text cols 3-10** — 12 cols, 24px gutters, 6vw margins; copy in cols 3-8, images bleed to col 12 or col 1.
-- Rhythm: **Compact utility** — Everything within 2 viewports: info first, no filler.
+- Rhythm: **Index then depth** — Front is a dense index; click goes to spacious detail.
 
-1. **nav — Open-now status and a Reserve button (The facts in the bar)** (`reserve-header`)
+1. **nav — Open-now status and an Order on WhatsApp button (The facts in the bar)** (`reserve-header`)
    Built from the **Nav** block (above the hero).
 2. **hero — Subject through an arch (Cut-out on a shape)** (`cutout-arch-window`)
    A tall arch shape holds a photo; the subject's head and shoulders break above the arch line; headline on the left in a serif, a tiny caption under the arch. Full recipe in the **Hero** block below.
@@ -331,12 +331,12 @@ Other heroes that fit (switch with `hero: "<id>"`): **Products rising from the c
 9. **faq — Accordion beside a photo of the place (One list that opens)** (`photo-beside`)
    Built from the **FAQ** block below.
    **Must include for this niche:** shipping/returns
-10. **cta — Self-aware sign-off** (`cta-self-aware-sign-off`)
-   One witty line at 7vw, one button, one email link; hours may sit in header. 375px: 11vw.
+10. **cta — Big plain sign-off** (`cta-self-aware-sign-off`)
+   One plain closing line at 7vw that states the actual offer and its terms, one button, one email link; hours may sit in header. Never a self-aware joke about the website or scrolling (a copy tell). 375px: 11vw.
    **Must include for this niche:** email capture
    ```
-   Okay, that's enough website.
-   [Let's Talk]  email
+   Your first order ships free.
+   [Order now]  email
    ```
 11. **footer — Quote band, then the facts (Visit and hours)** (`visit-quote-band`)
    Built from the **Footer** block below.
@@ -345,10 +345,10 @@ Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the ge
 **Anti-template:** Avoid fake urgency timers and 5-star walls.
 
 ## Motion story — Fill the bottle (`pour-fill`, Scrub the film)
-Why: you asked for a scroll story. Right after the hero. Gentle version: no pin.
+Why: you asked for a scroll story. Right after the hero. Pins 2 screens: the page's only pin; moments stay calm here.
 - **Assets:** 3 assets, planned not made (prompts in the recipe); no AI: real photos or CSS shapes. Text stays real text.
 - **Phone:** short-pin, about 1.5 screens. **Reduced motion:** the composed still.
-Recipe, code, prompts: `get_story_catalog({ id: "pour-fill" })`. Others: `made-journey`, `mist-reveal`.
+Recipe, code, prompts: `get_story_catalog({ id: "pour-fill" })`. Others: `mist-reveal`, `made-journey`.
 
 ## Work — Lookbook that shops its pieces (`lookbook-shop`, Things to buy or rent)
 Why: made for this kind of business. Large editorial photographs of looks or rooms, each with numbered markers on the pieces and a list beside it that names each piece with its price and a link, so the visitor buys from the picture.
@@ -401,7 +401,7 @@ Read the full recipe before building (layers, type, extras, wireframe, phone pla
 - Pill buttons in terracotta with a tiny icon that nudges on hover.
 - Testimonials as handwritten-feeling quotes with real photos, not star ratings.
 
-## Motion — subtle
+## Motion — expressive
 ### Motion system — Warm hospitality
 Easing: material cubic-bezier(.4,0,.2,1) and (0,0,.2,1). Duration: .15-.35s UI, .8s colour shifts. What moves: section background colour per menu/time-of-day, buttons, a gentle word rise on 1-2 headings, a slow marquee for opening news. What never moves: the menu/prices, booking form, the scroll (native). Signature moment: the page warming from cream to espresso as you scroll from breakfast to evening.
 Seen on: bluebottlecoffee.com, graza.co.
@@ -410,7 +410,18 @@ Seen on: bluebottlecoffee.com, graza.co.
 - Reveal 1–3 moments per page, not every section. Above-the-fold content is visible on first paint (animate it on load only if it stays readable, never from opacity 0 waiting for scroll).
 - Hover: change something INSIDE a still frame (label roll, fill sweep, image zoom 1.03–1.1 inside overflow:hidden), not lift + shadow on the card.
 
-Use exactly these patterns (4; each one's "don't use for" comes with its code):
+### Signature moments (1) — build these, they are what visitors remember
+Each one owns exactly the section named. Everything else on the page stays calm around it.
+
+#### Layered rise (`layered-rise`) → the **story** section (built with the *Heritage block with thumbnail row* pattern)
+A large image rises from below the fold into place while two offset colour blocks behind it rise at different speeds and settle a beat earlier, so the picture lands on a stack of shapes with real depth. Scrubbed to the scroll (it plays backwards if you scroll up), no pinning. The portfolio-site effect people remember.
+Code: fetch `layered-rise` with `get_motion_recipes` (listed in the fetch line below).
+Knobs: Block colours: `--rise-a` / `--rise-b` (default a light tint of the primary and the accent). Use the palette tokens, never new hues. · Travel: `--rise-dist` (default 45vh): how far below its place the image starts. · Flip the composition with `.rise--flip` (image left, copy right) when two rises sit on one page; never more than two.
+Mobile: Single column, image under the copy, travel halved. Blocks stay inside the section (overflow clipped), so nothing scrolls sideways.
+Reduced motion: Everything sits in its final place; no movement.
+Don't use for: The hero (the LCP image must not move in), dense product UIs, more than two per page.
+
+Use exactly these patterns (5; each one's "don't use for" comes with its code):
 - **Page colour shifts per section** (`section-color-shift`, subtle) · measured: duration_ms 800 · easing cubic-bezier(.65,0,.35,1) · distance n/a · trigger_line viewport middle
   Reduced motion: Colours still change (they carry meaning) but instantly.
 - **Word-by-word rise (no library)** (`word-rise-css`, subtle) · measured: duration_ms 900 · easing cubic-bezier(.19,1,.22,1) · distance 105% of word height inside clip · stagger_ms 45
@@ -419,12 +430,14 @@ Use exactly these patterns (4; each one's "don't use for" comes with its code):
   Reduced motion: No scale; colour change still confirms the press.
 - **Drawer / bottom sheet with iOS-style curve** (`drawer-sheet`, subtle) · measured: duration_ms 500 · easing cubic-bezier(.32,.72,0,1) · distance translateY 100% -> 0
   Reduced motion: Dialog opens/closes instantly. Browsers without @starting-style / allow-discrete also open instantly (graceful).
+- **Parallax image inside a fixed frame** (`image-parallax-frame`, subtle) · measured: duration_ms 0 · easing linear (scrubbed) · distance image 120% of frame height, travels 16.6% of its height · stagger_ms 0
+  Reduced motion: Image is a normal object-fit:cover still. Unsupported browsers also get the still image.
 
 #### Direction signature: Gentle float (`float-gentle`, subtle)
 Floating UI chips around a phone mockup, decorative shapes.
 Code: fetch `float-gentle` with `get_motion_recipes` (listed in the fetch line below).
 
-**Get the code before you build:** call `get_motion_recipes` with `ids: ["section-color-shift", "word-rise-css", "press-feedback", "drawer-sheet", "float-gentle"]` (engine: `recipes section-color-shift word-rise-css press-feedback drawer-sheet float-gentle`). Use it as-is; tune only the knobs it names.
+**Get the code before you build:** call `get_motion_recipes` with `ids: ["layered-rise", "section-color-shift", "word-rise-css", "press-feedback", "drawer-sheet", "image-parallax-frame", "float-gentle"]` (engine: `recipes layered-rise section-color-shift word-rise-css press-feedback drawer-sheet image-parallax-frame float-gentle`). Use it as-is; tune only the knobs it names.
 
 Motion never-do (habits that read as AI-generated):
 - Every section fades up 20-30px with ease-out 0.6s on scroll - uniform reveal on everything means no hierarchy; real sites reveal 1-3 things per page or nothing at all (BIG, Stripe, Pudding reveal no body blocks).
@@ -436,18 +449,19 @@ Motion never-do (habits that read as AI-generated):
 - Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
-## Imagery — 4 images (budget 6–9) + 4 index tiles (one per real item), outside the budget
+## Imagery — 8 images (budget 6–9) + 4 index tiles (one per real item), outside the budget
 Measured on real homepages — shops: hero, 3–6 category tiles, one product grid, one story image; trimmed because the brand reads quiet. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
 | hero | 1 | Separate desktop/tablet/mobile hero crops | `beauty skincare fragrance haircare separate` | 16:9 on desktop, 4:5 crop on phones |
 | product-grid | 4 | Product on solid or tinted surface with soft shadow, packshots in consistent crop (one per real item: these are index tiles, not decoration) | `beauty skincare fragrance haircare product` | 4:5, product centred, same background on every item |
-| pricing | 1 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 3:2 |
+| pricing | 1 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 4:3, one per package, same light |
 | story | 1 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 3:2 |
-| faq | 1 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 3:2 |
+| features | 4 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 4:3 real product or place moments, not stock concepts |
+| faq | 1 | Product on solid or tinted surface with soft shadow, packshots in consistent crop | `beauty skincare fragrance haircare product` | 4:5 of the place or the product in use |
 
-No photos in: motion-story, features, testimonials, cta. Carry those with type, colour and the graphic language below.
+No photos in: motion-story, testimonials, cta. Carry those with type, colour and the graphic language below.
 
 ### Treatment — Warm grade · Frame — Soft radius
 A gentle shared grade (slightly warmer, a touch less saturated, lifted blacks) so photos from different sources sit together like one shoot. One small radius everywhere (the token --radius, 6–12px). Product, friendly, modern.

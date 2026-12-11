@@ -2,7 +2,7 @@
 
 **Brief:** "Parhai Foundation, a nonprofit running 38 girls' schools in rural Sindh since 2011, 6,400 students enrolled, donate monthly or give zakat"
 
-**Command (variant 0):**
+**Command (variant 0, engine main b54f3ec):**
 
 ```
 node tastekit-mcp/dist/cli.js decide "Parhai Foundation, a nonprofit running 38 girls' schools in rural Sindh since 2011, 6,400 students enrolled, donate monthly or give zakat"
@@ -13,7 +13,7 @@ The engine answer follows verbatim.
 ---
 
 ## What TasteKit decided
-Niche: **Nonprofit / charity / NGO / foundation / cause** (research playbook applied).
+Niche: **Nonprofit / charity / NGO / foundation / cause** (research playbook applied; wrong? pass `niche` with the right id).
 
 | Layer | Decision | Why |
 |---|---|---|
@@ -37,9 +37,11 @@ Don't ask the user to confirm these before building: build, then show the page a
 
 ## Niche: Nonprofit / charity / NGO / foundation / cause
 Visitors need to feel the cause, believe the money is used well, and donate in seconds (often mobile, often monthly). Secondary audiences: volunteers, press, institutional funders, who look for financials, ratings and reports.
-- Must have: mission statement in one sentence, donate button always visible (header), preset donation amounts with monthly toggle, impact numbers (with unit and year), stories with named people, transparency: rating badges, EIN/charity number, financials link, ways to get involved (volunteer, fundraise, partner), newsletter signup, privacy and cookie consent
-- Niche components: donation form with presets + monthly toggle + Apple/Google Pay; matched-gift progress bar; impact counter with unit and year; rating badge row (Charity Navigator, Candid, BBB); EIN / registered charity number block; interactive project map
+- Must have: mission statement in one sentence, donate button always visible (header), preset donation amounts with monthly toggle, impact numbers (with unit and year), stories with named people, transparency: rating badges, charity registration number, financials link, ways to get involved (volunteer, fundraise, partner), newsletter signup, privacy and cookie consent
+- Niche components: donation form with presets + monthly toggle + Apple/Google Pay; matched-gift progress bar; impact counter with unit and year; rating badge row (only real ones: the bodies that register or rate charities where it works); registered charity number block; interactive project map
 - What converts: Donate form on the first screen with preset amounts and a default of monthly giving; Rating badges + tax ID next to the form; One named story that makes the cost concrete; Alternate gift options (stock, DAF, check, international) in a secondary block
+- **Caution:** No phone number in the brief: where this playbook says "with phone" or a recipe adds a `tel:` link, use the booking or contact action instead and ask the client for a number. Never invent one.
+- **Caution:** Ratings and seals: only real ones from bodies that rate this organisation in its own country (a registration number, an audited-accounts link); no US charity ratings for a non-US cause.
 
 Build ONLY from this spec. When something isn't covered, decide in the spirit of the direction, not from habit.
 
@@ -94,88 +96,89 @@ If the user dislikes the fonts, offer these alternatives: Gloock + Libre Frankli
 ```css
 :root {
   /* Brand colours: change these and every shade + token follows. */
-  --primary: #2F6050;
-  --secondary: #78472A;
-  --neutral-tint: #6A887A;
+  --primary: #DE1D46;
+  --secondary: #B75E2A;
+  --neutral-tint: #898065;
   /* Shades (fallback values; derived live below where supported) */
-  --primary-50: #F2F8F6;
-  --primary-100: #E6F1ED;
-  --primary-200: #CFE4DB;
-  --primary-300: #AFD0C3;
-  --primary-400: #8AB6A6;
-  --primary-500: #699B8A;
-  --primary-600: #4F806F;
-  --primary-700: #2F6050;
-  --primary-800: #284D41;
-  --primary-900: #19372D;
-  --primary-950: #082018;
-  --secondary-50: #FCF5F1;
-  --secondary-100: #F9EBE4;
-  --secondary-200: #F1D8CB;
-  --secondary-300: #E4BEA9;
-  --secondary-400: #D09E83;
-  --secondary-500: #B78163;
-  --secondary-600: #9A6649;
-  --secondary-700: #78472A;
-  --secondary-800: #603A24;
-  --secondary-900: #462816;
-  --secondary-950: #2A1406;
-  --neutral-50: #F7FBF9;
-  --neutral-100: #EEF4F1;
-  --neutral-200: #D7DEDB;
-  --neutral-300: #C1CAC5;
-  --neutral-400: #9BA4A0;
-  --neutral-500: #737D78;
-  --neutral-600: #56605C;
-  --neutral-700: #3E4843;
-  --neutral-800: #252D2A;
-  --neutral-900: #131916;
-  --neutral-950: #080C0A;
+  --primary-50: #FFF4F4;
+  --primary-100: #FEE8E8;
+  --primary-200: #FFD1D1;
+  --primary-300: #FFAFB0;
+  --primary-400: #FF7C84;
+  --primary-500: #F83E5A;
+  --primary-600: #DE1D46;
+  --primary-700: #AB0130;
+  --primary-800: #850023;
+  --primary-900: #600017;
+  --primary-950: #3A000A;
+  --secondary-50: #FFF4EF;
+  --secondary-100: #FFEADF;
+  --secondary-200: #FED4BF;
+  --secondary-300: #F7B796;
+  --secondary-400: #E69368;
+  --secondary-500: #CF7341;
+  --secondary-600: #B75E2A;
+  --secondary-700: #8F410C;
+  --secondary-800: #702F01;
+  --secondary-900: #512000;
+  --secondary-950: #301000;
+  --neutral-50: #FBFAF7;
+  --neutral-100: #F4F2EE;
+  --neutral-200: #DEDCD6;
+  --neutral-300: #C9C7C1;
+  --neutral-400: #A4A19B;
+  --neutral-500: #7D7A73;
+  --neutral-600: #605D56;
+  --neutral-700: #47453E;
+  --neutral-800: #2D2B25;
+  --neutral-900: #191713;
+  --neutral-950: #0C0B08;
   /* Semantic tokens: always style with these or with the shades, never raw hex */
   --bg: var(--neutral-100);
   --surface: var(--neutral-50);
   --text: var(--neutral-900);
   --muted: var(--neutral-600);
-  --border: var(--neutral-200);
-  --accent: var(--primary-700);
+  --border: var(--neutral-900);
+  --accent: var(--primary-600);
   --accent-text: #FFFFFF;
-  --highlight: var(--secondary-700);
+  --highlight: var(--primary-700);
+  --accent-ink: var(--primary-700);
 }
 @supports (color: oklch(from red l c h)) {
   :root {
-    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.035) h);
-    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.072) h);
-    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.156) h);
-    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.164) h);
-    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.146) h);
-    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.128) h);
-    --primary-600: oklch(from var(--primary) 0.56 min(calc(c * 1), 0.11) h);
-    --primary-700: var(--primary);
-    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.077) h);
-    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.061) h);
-    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.043) h);
+    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.012) h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.024) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.052) h);
+    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.094) h);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.159) h);
+    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.237) h);
+    --primary-600: var(--primary);
+    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.188) h);
+    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.156) h);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.124) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.088) h);
     --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.013) h);
-    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.028) h);
-    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.058) h);
-    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.105) h);
-    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.174) h);
-    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.171) h);
-    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.147) h);
-    --secondary-700: var(--secondary);
-    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.102) h);
-    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.081) h);
-    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.057) h);
-    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.0048 h);
-    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0078 h);
-    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.0096 h);
-    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.0108 h);
-    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.012 h);
-    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.0132 h);
-    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.0144 h);
-    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.0144 h);
-    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.0132 h);
-    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.0108 h);
-    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.009 h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.027) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.057) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.103) h);
+    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.171) h);
+    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.177) h);
+    --secondary-600: var(--secondary);
+    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.128) h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.106) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.084) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.059) h);
+    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.004 h);
+    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0065 h);
+    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.008 h);
+    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.009 h);
+    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.01 h);
+    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.011 h);
+    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.012 h);
+    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.012 h);
+    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.011 h);
+    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.009 h);
+    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0075 h);
   }
 }
 :root {
@@ -226,16 +229,17 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphas
 ```
 
 ### Shades
-- Two brand colours, each with 11 shades: --primary = #2F6050 (sits on primary-700); --secondary = #78472A (sits on secondary-700). Greys come from `--neutral-*`.
+- Two brand colours, each with 11 shades: --primary = #DE1D46 (sits on primary-600); --secondary = #B75E2A (sits on secondary-600). Greys come from `--neutral-*`.
 - Use shades by step: `--primary-500`, `--primary-100` for a tinted panel, `--neutral-200` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.
 - To re-theme, change only `--primary` / `--secondary`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.
 - Never add colours outside these scales.
+- --border is the ink (Monochrome Ink draws in ink outlines, not pale hairlines).
 
 ### Colour system — Accent + ink of the same hue family
 Accent share of the page: **5-10%** (measured on Homvix, Techio, Dwellis, Hairflow).
 - The dark ink is a deep version of the accent's hue (olive ink for lime, midnight for sky, chocolate for sand).
 - The ink is used as an inverted band (testimonials/footer) with the accent as text on it.
-- Muted text = the text colour at 60–80% opacity (or --muted). Separate sections with 1px hairlines / close tones; at most ONE inverted band.
+- Muted text = the text colour at 60–80% opacity (or --muted). Separate sections with 1px hairlines / close tones; black/white inversion is this direction's rhythm, so inverted bands may repeat, but never two in a row and never more than one section in three.
 
 ## Shape & components
 - Buttons: **square (0px) buttons** · inputs 0px · cards 0px · images 0px (from the direction). Use these four radii and the pill only; no other values.
@@ -280,7 +284,7 @@ We are pioneers in quiet software.   [Talk to us]
 - **Image:** focal point: —. Text safe zone: —. Without the asset: —.
 - **Around the headline:** number row; logo strip.
 - **Action:** Button beside the headline.
-- **Motion:** Count-up on view. Reduced motion: everything static in its final place.
+- **Motion:** Numbers ease up once on view from ~80% of their value (never from 0), or stay still. Reduced motion: everything static in its final place.
 - **Accessibility:** Numbers read with units.
 - **Don't use when:** Brands without verifiable numbers.
 
@@ -311,7 +315,7 @@ Other heroes that fit (switch with `hero: "<id>"`): **Faces over the proof band*
 4. **pricing — What each amount does (Passes, tickets and amounts)** (`donation-amounts`)
    Built from the **Pricing** block below.
    **Must include for this niche:** donate button always visible (header); preset donation amounts with monthly toggle
-5. **stats — Growth with its moments marked (Charts as proof)** (`annotated-growth`)
+5. **stats — Where every rupee goes (Charts as proof)** (`where-it-goes`)
    Built from the **Stats** block below.
    **Must include for this niche:** impact numbers (with unit and year)
 6. **story — Quote broken into stacked short lines** (`story-stacked-quote-lines`)
@@ -324,41 +328,47 @@ Other heroes that fit (switch with `hero: "<id>"`): **Faces over the proof band*
    ```
 7. **proof — Count + partner logo grid** (`proof-partner-count-logo-grid`)
    Large numeral (96px) with label, then a 6-col grid of monochrome logos 48px high; below it a plain text list of the same names for accessibility. 375px: 3 columns.
-   **Must include for this niche:** transparency: rating badges, EIN/charity number, financials link
+   **Must include for this niche:** transparency: rating badges, charity registration number, financials link
    ```
    21 partners
    [logo][logo][logo][logo][logo]
    + text list duplicate
    ```
-8. **features — Sticky copy, scrolling photos (Sticky side, scrolling side)** (`sticky-copy-photos`)
+8. **features — Proof bars (Numbers carry it)** (`proof-bars`)
    Built from the **Features** block below.
    **Must include for this niche:** ways to get involved (volunteer, fundraise, partner)
 9. **team — Team grouped by role (Credentials first)** (`care-team-by-role`)
    Built from the **Team** block below.
    **Must include for this niche:** stories with named people
-10. **footer — Statement with photos in the words (Closing statement)** (`statement-inline-photos`)
+10. **cta — Same single button repeated** (`cta-repeated-single-button`)
+   One high-contrast button repeated at 3-4 points in the page, same label every time, never a secondary. 375px: full width.
+   **Must include for this niche:** newsletter signup
+   ```
+   [ Donate ] after each section
+   ```
+11. **footer — The email is the headline (One quiet line)** (`quiet-email-headline`)
    Built from the **Footer** block below.
 
 Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one). Leave out sections the brand has no real content for.
 **Anti-template:** Do NOT default to a grid of 3 or 6 identical icon+title+text feature cards. Show features as product moments.
 
-## Stats — Growth with its moments marked (`annotated-growth`, Charts as proof)
-Why: made for this kind of business; matches the feel (confident, clear, modern). One line or area chart over time, drawn wide, with two or three moments pinned on it ('2019: first branch') and the latest value set large at the line's end.
-- **Each figure:** The latest value at 64–80px at the line's right end ('Rs 14.2 bn'); pins as small dots with a year and 6-word note. **Honest:** Value axis from zero (or labelled where it starts); regular time steps; the source and last data point dated. Unit and period on every figure; no '10K+' habit. **Needs:** the real figures, each with unit, period and source; the figure at regular dates (at least 4 points); none to give, drop the section.
-- **Phone (chart-first):** 1) head 2) the latest value 3) the chart redrawn 4:3 with 3 year ticks 4) the pinned moments as a list under it 5) source. A wide chart squeezed to 335px turns the notes into overlapping labels; move them off the chart.
-Full recipe: `get_stats_catalog({ id: "annotated-growth" })`. Others: `one-giant-figure`, `stacked-beside-photo`.
+## Stats — Where every rupee goes (`where-it-goes`, Charts as proof)
+Why: made for this kind of business; people want to know where the money goes. One full-width stacked bar (or a ring) shows how a whole is split, each part labelled directly with its share and what it pays for, and the total written above it.
+- **Each figure:** Segment share at 32–40px under its part of the bar; the label in 15px; the amount in mono 13px. **Honest:** Segments add up to 100% of a named total; name the auditor and the year; don't hide fundraising costs in 'other'. Unit and period on every figure; no '10K+' habit. **Needs:** the real figures, each with unit, period and source; an audited split of the whole; none to give, drop the section.
+- **Phone (chart-first):** 1) head 2) the bar (kept 100% wide, 40px tall) 3) the parts as rows: swatch, label, share 4) auditor line. Small segments get unreadable labels; the list carries them on phones.
+Full recipe: `get_stats_catalog({ id: "where-it-goes" })`. Others: `one-giant-figure`, `map-counts`.
 
-## Features — Sticky copy, scrolling photos (`sticky-copy-photos`, Sticky side, scrolling side)
-Why: made for this kind of business; matches the feel (confident, warm, modern). A soft card on the left holds still with the current feature's caps headline, paragraph and progress dots, while tall photos with a small UI chip on each scroll past on the right.
-- **Each feature:** Sticky side: a caps headline (2 lines), a 3-line paragraph, dots for the steps. Scrolling side: a 4:5 photo with one UI chip (a receipt line, a confirmation). **Holds** 3–5. **Assets:** Real photos (hot-link free ones per the Imagery plan if the user has none).
-- **Phone (unpinned):** 1) feature 1: the photo (4:5) with its chip 2) feature 1: caps headline and paragraph 3) features 2–4 the same way, 48px apart. All: nothing pins or depends on hover; the head and first feature on the first screen; 6+ items swipe (84% cards, scroll-snap, a count) or show 4 + 'Show all'; 48px tab/accordion rows with the visual under the open one; crop UI to the proof, 12px+ inside; numbers fit 320px; photos get a phone crop; bento spans reset to full width.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "sticky-copy-photos" })`. Others: `proof-bars`, `bento-colour-blocks`.
+## Features — Proof bars (`proof-bars`, Numbers carry it)
+Why: made for this kind of business; matches the feel (trustworthy, calm, precise). Three horizontal bars of different lengths, each holding a claim on the left and a big percentage on the right, with a caps headline and a link to the full report under them.
+- **Each feature:** One bar: claim in 2 lines at 14px on the left, the number at 56–64px on the right, inside the bar. **Holds** 3–4. 
+- **Phone (stack):** 1) headline 2) the bars 3) paragraph 4) report link. All: nothing pins or depends on hover; the head and first feature on the first screen; 6+ items swipe (84% cards, scroll-snap, a count) or show 4 + 'Show all'; 48px tab/accordion rows with the visual under the open one; crop UI to the proof, 12px+ inside; numbers fit 320px; photos get a phone crop; bento spans reset to full width.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_features_catalog({ id: "proof-bars" })`. Others: `bento-colour-blocks`, `service-index-rows`.
 
 ## Testimonials — Avatar orbit (`avatar-orbit`, Notes and orbits)
 Why: made for this kind of business; matches the feel (modern, lively, community). The brand's mark in the centre with customers' faces orbiting it on two or three thin rings; hovering or focusing a face shows its quote in a card beside the orbit, and one quote shows by default.
 - **Each testimonial:** Card: a 2–3 line quote at 18px, name, role and company; the matching avatar gets a ring. **Holds** 5–12, short quotes. **Needs:** real portraits (or initials, never stock faces); real quotes with names.
 - **Phone (one-at-a-time):** 1) head 2) the orbit, 280px, static 3) the avatars repeated as a swipe row of tabs under it 4) the quote card. All: head + one whole testimonial on the first screen; quotes 16–18px; nothing rotates (swipe rows with scroll-snap, a peek, a count and buttons); pickers become a 44px swipe row right above the quote; walls show 4–6 then 'Show more'; names stay with their quote, portraits cropped on the face; video = poster + 48px play + text quote; scores keep source and count; nothing depends on hover.
-Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "avatar-orbit" })`. Others: `case-story-panel`, `framed-letter`.
+Full recipe (layers, grid, type, wireframe, phone plan): `get_testimonials_catalog({ id: "avatar-orbit" })`. Others: `case-story-panel`, `photo-strip-quote`.
 
 ## Team — Team grouped by role (`care-team-by-role`, Credentials first)
 Why: made for this kind of business; the credentials are the reason to trust them. Staff grouped as the visitor meets them (Dentists, Hygienists, Front desk), each group a labelled row of small faces with name and one credential line.
@@ -372,13 +382,13 @@ Why: made for this kind of business; it's a cause, so each amount should say wha
 - **Phone (stack):** 1) head 2) 16:9 photo 3) once/monthly switch 4) amounts (2×2) 5) any amount 6) the button 7) the line on where money goes. Meanings disappear first when squeezed; they're the reason to give, keep them.
 Full recipe and phone rules: `get_pricing_catalog({ id: "donation-amounts" })`. Others: `one-price`, `split-two`.
 
-## Footer — Statement with photos in the words (`statement-inline-photos`, Closing statement)
-Why: made for this kind of business; matches the feel (bold, human, confident). A dark page closes on a two-line statement with two small photo strips set between its words; under it an inset panel holds the logo, a newsletter, two short link groups, a partner logo and a line drawing. **Its closing band is the page's last call to action, so there is no separate CTA section above it.**
-- **Closing band:** Two lines of 4 words at display size, each line with one photo strip set between words (the photos are part of the sentence's rhythm, not a word), then one small line about the impact.
-- **Links:** Navigation (4 links in two columns), Connect (3 social links as words), and a 'Hosted by' partner logo with a hairline under it. **Bottom row:** Copyright and a design credit, 12px, inside the panel.
-- **Colour:** Warm near-black, the panel one step lighter, white type, one strong button colour for Subscribe only. **Assets:** Real photos (hot-link free ones per the Imagery plan if the user has none).
-- **Phone (two-up-links):** 1) statement: each photo strip on its own line between words 2) impact line 3) logo + slogan 4) newsletter 5) Navigation + Connect side by side 6) partner logo 7) copyright and credit. Email input 16px full width, Subscribe 48px under it. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
-Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "statement-inline-photos" })`. Others: `quiet-email-headline`, `name-cropped-baseline`.
+## Footer — The email is the headline (`quiet-email-headline`, One quiet line)
+Why: matches the feel (minimal, confident, editorial). The footer is one huge line: the contact email in the display face at the largest size on the page, with an underline that draws in on hover, and a small row of social links and the copyright under it.
+- **Closing band:** The email address itself, preceded by a 3-word label.
+- **Links:** No link groups: 3–4 social links as words in the small row. **Bottom row:** Location, copyright and a credit in one mono row.
+- **Colour:** Text colour on the page colour; the underline in the accent.
+- **Phone (one-column):** 1) label 2) the email, broken at the @ onto two lines 3) availability 4) socials as 44px rows 5) copyright row. The whole email is one mailto: link; on phones it breaks after the @ (a <wbr> or two spans) so it never overflows. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
+Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "quiet-email-headline" })`. Others: `name-cropped-baseline`, `statement-glow-panel`.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -429,10 +439,10 @@ Measured on real homepages — care: real, named people; outcomes, steps and the
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
-| pricing | 1 | Dignified portraits of named people at eye level, looking at camera, in their own context (not pity framing) | `nonprofit dignified portraits named people` | 3:2 |
+| pricing | 1 | Dignified portraits of named people at eye level, looking at camera, in their own context (not pity framing) | `nonprofit dignified portraits named people` | 4:3, one per package, same light |
 | story | 1 | Dignified portraits of named people at eye level, looking at camera, in their own context (not pity framing) | `nonprofit dignified portraits named people` | 3:2 |
 
-No photos in: hero, testimonials, stats, proof, features, team. Carry those with type, colour and the graphic language below.
+No photos in: hero, testimonials, stats, proof, features, team, cta. Carry those with type, colour and the graphic language below.
 
 ### Treatment — Black & white, colour on hover · Frame — Hard rectangle
 Photos are grayscale at rest and regain colour on hover/focus. Lets type and the single accent lead; suits portraits, architecture, studios. Square corners, edge to edge where possible. Editorial, architectural, swiss.

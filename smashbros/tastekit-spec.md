@@ -2,14 +2,14 @@
 
 **Brief:** "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"
 
-**Command:** `node tastekit-mcp/dist/cli.js decide "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"` (variant 0)
+**Command:** `node tastekit-mcp/dist/cli.js decide "Smash Bros, smash burger joint in Karachi, signature double smash, order on WhatsApp or book a table, playful, scroll animation"` (variant 0, engine built from main b54f3ec)
 
 Engine answer, verbatim:
 
 ---
 
 ## What TasteKit decided
-Niche: **Restaurant / bar / bakery / food brand** (research playbook applied).
+Niche: **Restaurant / bar / bakery / food brand** (research playbook applied; wrong? pass `niche` with the right id).
 
 | Layer | Decision | Why |
 |---|---|---|
@@ -17,7 +17,7 @@ Niche: **Restaurant / bar / bakery / food brand** (research playbook applied).
 | audience | Diners decide in seconds: where, when, what does it cost, can I book. | from the niche research |
 | goal | Book a table or see the menu | what converts in this niche: Reservation or Order CTA persistent in header |
 | pageType | Landing page | fits what this kind of business needs |
-| motion | expressive | noticeable motion with 1–2 signature moments, never on every section |
+| motion | expressive (you asked for scroll animation) | the words you used: motion you can see, at least expressive |
 | theme | you decide | the direction's own default |
 | style | none | most brands read best without a visual effect |
 | direction | Neo-Brutalist Pop (neo-brutalist) | proven in this niche (restaurant); matches the feel you asked for: bold, playful |
@@ -90,89 +90,89 @@ If the user dislikes the fonts, offer these alternatives: Besley + Albert Sans �
 ```css
 :root {
   /* Brand colours: change these and every shade + token follows. */
-  --primary: #B95C3A;
-  --secondary: #3F8D54;
-  --neutral-tint: #A27651;
+  --primary: #E64E3C;
+  --secondary: #0197C4;
+  --neutral-tint: #A37640;
   /* Shades (fallback values; derived live below where supported) */
-  --primary-50: #FFF4F1;
-  --primary-100: #FFE9E2;
-  --primary-200: #FFD3C3;
-  --primary-300: #F8B59D;
-  --primary-400: #E89173;
-  --primary-500: #D0714F;
-  --primary-600: #B95C3A;
-  --primary-700: #903F20;
-  --primary-800: #712D13;
-  --primary-900: #531C06;
-  --primary-950: #330C00;
-  --secondary-50: #F1FAF2;
-  --secondary-100: #E3F4E6;
-  --secondary-200: #C8E8CD;
-  --secondary-300: #A4D6AD;
-  --secondary-400: #7ABD88;
-  --secondary-500: #55A369;
-  --secondary-600: #3F8D54;
-  --secondary-700: #236B39;
-  --secondary-800: #155229;
-  --secondary-900: #063B19;
-  --secondary-950: #00220A;
-  --neutral-50: #FFF9F4;
-  --neutral-100: #FBF0E8;
-  --neutral-200: #E7DAD0;
-  --neutral-300: #D3C4B9;
-  --neutral-400: #AE9E92;
-  --neutral-500: #87776A;
-  --neutral-600: #6B5A4D;
-  --neutral-700: #514135;
-  --neutral-800: #36281D;
-  --neutral-900: #1F150D;
-  --neutral-950: #110904;
+  --primary-50: #FFF4F2;
+  --primary-100: #FFE9E5;
+  --primary-200: #FFD2CA;
+  --primary-300: #FFB1A3;
+  --primary-400: #FF806D;
+  --primary-500: #E64E3C;
+  --primary-600: #CC3425;
+  --primary-700: #A71B0F;
+  --primary-800: #840B03;
+  --primary-900: #600300;
+  --primary-950: #3A0100;
+  --secondary-50: #EDF9FF;
+  --secondary-100: #DDF3FD;
+  --secondary-200: #BBE6F9;
+  --secondary-300: #8ED2F1;
+  --secondary-400: #56B8E1;
+  --secondary-500: #0197C4;
+  --secondary-600: #0280A7;
+  --secondary-700: #036483;
+  --secondary-800: #004C65;
+  --secondary-900: #013648;
+  --secondary-950: #011E2A;
+  --neutral-50: #FFF9F2;
+  --neutral-100: #FBF1E5;
+  --neutral-200: #E7DACC;
+  --neutral-300: #D3C5B5;
+  --neutral-400: #AE9F8E;
+  --neutral-500: #877765;
+  --neutral-600: #6B5A48;
+  --neutral-700: #524230;
+  --neutral-800: #362819;
+  --neutral-900: #1F1509;
+  --neutral-950: #110903;
   /* Semantic tokens: always style with these or with the shades, never raw hex */
   --bg: var(--neutral-100);
   --surface: var(--neutral-50);
   --text: var(--neutral-900);
   --muted: var(--neutral-600);
-  --border: var(--neutral-200);
-  --accent: var(--primary-600);
-  --accent-text: #FFFFFF;
+  --border: var(--neutral-900);
+  --accent: var(--primary-500);
+  --accent-text: var(--neutral-900);
   --highlight: var(--secondary-700);
-  --accent-ink: var(--primary-700);
+  --accent-ink: var(--primary-600);
 }
 @supports (color: oklch(from red l c h)) {
   :root {
     --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.012) h);
-    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.026) h);
-    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.054) h);
-    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.098) h);
-    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.164) h);
-    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.202) h);
-    --primary-600: var(--primary);
-    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.146) h);
-    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.121) h);
-    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.096) h);
-    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.068) h);
-    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.039) h);
-    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.083) h);
-    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.181) h);
-    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.227) h);
-    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.203) h);
-    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.178) h);
-    --secondary-600: var(--secondary);
-    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.129) h);
-    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.107) h);
-    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.085) h);
-    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.06) h);
-    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.01 h);
-    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0163 h);
-    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.02 h);
-    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.0225 h);
-    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.025 h);
-    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.0275 h);
-    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.03 h);
-    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.03 h);
-    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.0275 h);
-    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.0225 h);
-    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0188 h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.025) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.052) h);
+    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.094) h);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.158) h);
+    --primary-500: var(--primary);
+    --primary-600: oklch(from var(--primary) 0.56 min(calc(c * 1), 0.224) h);
+    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.188) h);
+    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.156) h);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.124) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.088) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.015) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.03) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.062) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.108) h);
+    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.144) h);
+    --secondary-500: var(--secondary);
+    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.109) h);
+    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.091) h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.076) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.06) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.042) h);
+    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.012 h);
+    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0195 h);
+    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.024 h);
+    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.027 h);
+    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.03 h);
+    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.033 h);
+    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.036 h);
+    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.036 h);
+    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.033 h);
+    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.027 h);
+    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0225 h);
   }
 }
 :root {
@@ -223,10 +223,11 @@ h1 em, h1 i, h2 em, h2 i { font-style: normal; } /* no single-word italic emphas
 ```
 
 ### Shades
-- Two brand colours, each with 11 shades: --primary = #B95C3A (sits on primary-600); --secondary = #3F8D54 (sits on secondary-600). Greys come from `--neutral-*`.
+- Two brand colours, each with 11 shades: --primary = #E64E3C (sits on primary-500); --secondary = #0197C4 (sits on secondary-500). Greys come from `--neutral-*`.
 - Use shades by step: `--primary-500`, `--primary-100` for a tinted panel, `--neutral-200` for rules. Semantic tokens (--bg, --text, --accent…) already point at the right steps.
 - To re-theme, change only `--primary` / `--secondary`: all shades and tokens follow. If the new colour is much lighter or darker, re-run the palette so text contrast stays checked.
 - Never add colours outside these scales.
+- --border is the ink (Neo-Brutalist Pop draws in ink outlines, not pale hairlines).
 
 ### Colour system — The page IS the colour
 Accent share of the page: **40-70%** (measured on Portfolifa, Statute (hero half), Hairflow).
@@ -328,10 +329,10 @@ Other heroes that fit (switch with `hero: "<id>"`): **Cut-out on a soft blob** (
    | Tripadvisor 4.5 | Google 4.8 | Service      ======= 9.3  |
    |                            | Value        ====== 8.9    |
    ```
-7. **contact-booking — Check availability bar (Reserve)** (`availability-bar`)
+7. **contact-booking — A table for how many, when (Reserve)** (`table-reservation`)
    Built from the **Contact** block below.
    **Must include for this niche:** reservation/order CTA; address, hours, phone, map
-8. **footer — Photo that keeps going (Footer on a scene)** (`scene-photo-glass-bar`)
+8. **footer — Drawn map and today's hours (Visit and hours)** (`visit-map-hours`)
    Built from the **Footer** block below.
 
 Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one). Leave out sections the brand has no real content for.
@@ -343,20 +344,20 @@ Why: you asked for a scroll story. Right after the hero. Pins 3 screens: the pag
 - **Phone:** short-pin, about 2 screens. **Reduced motion:** the composed still.
 Recipe, code, prompts: `get_story_catalog({ id: "layer-stack" })`. Others: `tap-stories`, `cutout-parallax`.
 
-## Contact — Check availability bar (`availability-bar`, Reserve)
-Why: the visitor reserves. One bar with the fields that decide availability (dates, guests, court or room) and a 'Check availability' button, docked over a photo of the place.
+## Contact — A table for how many, when (`table-reservation`, Reserve)
+Why: the visitor reserves. A small card that asks only what the kitchen needs: party size, date and time as chips, then name and mobile; larger parties and private dining get a phone line instead of a form.
 - **Channels:** only WhatsApp, booking calendar; invent none. Promise: "We reply within [fill in]".
 - **Form:** labels, autocomplete, tel/email types, inline errors, privacy note, success/error states, honeypot.
-- **Phone (sheet):** head → one 56px 'Check availability' button → a bottom sheet with dates, guests and search; 44px+ taps.
-Full recipe: `get_contact_catalog({ id: "availability-bar" })`. Others: `whatsapp-first`, `closing-band`.
+- **Phone (sheet):** head and seatings → guests chips → date chips; 44px+ taps.
+Full recipe: `get_contact_catalog({ id: "table-reservation" })`. Others: `whatsapp-first`, `closing-band`.
 
-## Footer — Photo that keeps going (`scene-photo-glass-bar`, Footer on a scene)
-Why: made for this kind of business; matches the feel (cinematic, warm, luxurious). The closing call to action sits on a mountain photo, the footer columns continue on a dark gradient over the same scene, the landscape shows again at the bottom, and the copyright and social icons sit in a frosted glass bar.
-- **Closing band:** A serif headline of 3 words, two lines of invitation under it, one white pill button, and a small star rating with a review count.
-- **Links:** Brand block (logo, two-line line about the kind of traveller) + four groups (About, Experiences, Destinations, Support), 4–5 links each; headings in the display serif. **Bottom row:** Inside the glass bar: copyright left, social icons right.
-- **Colour:** Everything in white over the photo; the gradient is a darker step of the photo's own shadows, not black. **Assets:** Real photos (hot-link free ones per the Imagery plan if the user has none).
-- **Phone (scene-under):** 1) closing headline 2) invitation 3) button, full width 4) rating 5) logo + description 6) link groups as accordions 7) the lower landscape, cropped 8) glass bar: copyright, then icons. Button 52px full width; accordion headers 52px; social icons 44px. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
-Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "scene-photo-glass-bar" })`. Others: `visit-map-hours`, `edge-card-collage`.
+## Footer — Drawn map and today's hours (`visit-map-hours`, Visit and hours)
+Why: made for this kind of business; matches the feel (warm, friendly, crafted). The footer is a visit card: a big 'Find us' with the address beside a simple drawn map with one pin, and an hours table with today's row highlighted, a 'Book a table' button and 'Get directions'.
+- **Closing band:** A big 'Find us' (or 'Come in') heading with the address as two lines under it and the neighbourhood named.
+- **Links:** Hours table (7 rows or grouped days), one small group of 3–4 site links, social as words. **Bottom row:** Logo, copyright and a credit for the map data if a real map is used.
+- **Colour:** Deep brand colour (espresso, forest, oxblood) with cream text; the pin and today's row in the accent.
+- **Phone (one-column):** 1) Find us + address 2) Open now badge 3) Get directions + Book buttons 4) the map, full width, 200px tall 5) hours table 6) site links 7) bottom row. Two buttons at 48px, half width each (Directions opens the maps app with the address; Book opens the booking page); the phone number is a tel: link. All footers: closing line + one full-width 48px button before the links; 44px tap rows; 3+ link groups fold into accordions (contact never folds); tel:/mailto:/map links at 16px+; 16px newsletter input; big names fit 320px; scenes get a phone crop; safe-area padding at the bottom.
+Read the full recipe before building (layers, type, extras, wireframe, phone plan): `get_footer_catalog({ id: "visit-map-hours" })`. Others: `edge-card-breakout`, `name-band-subject`.
 
 ## Responsive
 - Design at 375px and 1440px; check 768px and 1024px too (the two widths real sites break at most: 82% and 89%). Breakpoints are Tailwind v4's defaults: sm 640, md 768, lg 1024, xl 1280.
@@ -397,18 +398,18 @@ Use exactly these patterns (5; each one's "don't use for" comes with its code):
   Reduced motion: No split, static headline.
 - **CSS marquee that respects the user** (`marquee-css`, subtle) · measured: duration_ms 30000 · easing linear · distance -50% of a duplicated track · speed ~40-60px/s
   Reduced motion: Stops and wraps as normal text (WCAG 2.2.2: moving content over 5s needs a pause - hover/focus pause plus reduced-motion stop covers it).
-- **Slow gradient drift (@property, 20s+)** (`slow-gradient-drift`, subtle) · measured: duration_ms 24000 · easing linear (angle) / ease-in-out alternate (position) · distance angle 0 -> 360deg
-  Reduced motion: Static gradient at its initial angle.
 - **Page colour shifts per section** (`section-color-shift`, subtle) · measured: duration_ms 800 · easing cubic-bezier(.65,0,.35,1) · distance n/a · trigger_line viewport middle
   Reduced motion: Colours still change (they carry meaning) but instantly.
 - **List row reveals an image that follows the cursor** (`hover-follow-image`, expressive) · measured: duration_ms 400 · easing cubic-bezier(.16,1,.3,1) for scale/opacity; lerp .15 for position · distance scale .9 -> 1 · image_width min(28vw, 360px)
   Reduced motion: No floating image; give rows a visible thumbnail column instead on touch/reduced-motion (CSS @media (hover:none)).
+- **Label rolls up to a duplicate on hover** (`button-label-roll`, subtle) · measured: duration_ms 450 · easing cubic-bezier(.16,1,.3,1) · distance translateY -100% (one line-height)
+  Reduced motion: No roll; rely on colour/underline change.
 
 #### Direction signature: Physical press button (`press-button`, subtle)
 Primary buttons in playful or brutalist directions.
 Code: fetch `press-button` with `get_motion_recipes` (listed in the fetch line below).
 
-**Get the code before you build:** call `get_motion_recipes` with `ids: ["layered-rise", "char-cascade", "marquee-css", "slow-gradient-drift", "section-color-shift", "hover-follow-image", "press-button"]` (engine: `recipes layered-rise char-cascade marquee-css slow-gradient-drift section-color-shift hover-follow-image press-button`). Use it as-is; tune only the knobs it names.
+**Get the code before you build:** call `get_motion_recipes` with `ids: ["layered-rise", "char-cascade", "marquee-css", "section-color-shift", "hover-follow-image", "button-label-roll", "press-button"]` (engine: `recipes layered-rise char-cascade marquee-css section-color-shift hover-follow-image button-label-roll press-button`). Use it as-is; tune only the knobs it names.
 
 Motion never-do (habits that read as AI-generated):
 - Every section fades up 20-30px with ease-out 0.6s on scroll - uniform reveal on everything means no hierarchy; real sites reveal 1-3 things per page or nothing at all (BIG, Stripe, Pudding reveal no body blocks).
@@ -420,16 +421,17 @@ Motion never-do (habits that read as AI-generated):
 - Same duration in and out - pros exit faster than they enter (lenis.dev: out .15s ease-in, in .5s expo; Codrops menu closes faster than it opens).
 - Bouncy/elastic easing on menus, modals and data - overshoot is reserved for playful objects; menus use 120-300ms no-overshoot curves (Linear, Mercury).
 
-## Imagery — 7 images (budget 8–15)
+## Imagery — 10 images (budget 8–15)
 Measured on real homepages — hotels and restaurants: hero photo/video, places, 2–3 experiences. Strong pages leave 30–50% of sections with no photo. More is not better: an image in every card is the AI-template look.
 
 | Section | Images | What the photo shows | Search query | Aspect |
 |---|---|---|---|---|
 | hero | 5 | Per-location interior shots | `restaurant per-location interior` | 16:9 on desktop, 4:5 crop on phones |
 | story | 1 | Staff/hands/process over empty dining rooms | `restaurant staff hands process over` | 3:2 |
+| menu-list | 3 | Real food photographed at table height in natural light with imperfect plating | `restaurant food photographed table height` | 1:1 close-ups, top-down or 45° |
 | contact-booking | 1 | Staff/hands/process over empty dining rooms | `restaurant staff hands process over` | 3:2 of the actual place or entrance |
 
-No photos in: motion-story, menu-list, proof. Carry those with type, colour and the graphic language below.
+No photos in: motion-story, proof. Carry those with type, colour and the graphic language below.
 
 ### Treatment — Full colour, consistent crop · Frame — Pill and circle cut-outs
 Photos carry the colour; the UI stays neutral. Consistency comes from crop, light and frame, not filters. Images cut into pills (wide) or circles (portraits, small details). Playful, kids, food, friendly.
@@ -482,7 +484,9 @@ A loose marker stroke under a whole phrase, or a hand-drawn arrow pointing at th
 ```css
 .scribble { position: relative; display: inline-block; }
 .scribble svg { position: absolute; left: -2%; bottom: -.35em; width: 104%; height: .5em; overflow: visible; }
-.scribble path { fill: none; stroke: var(--primary-500); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke;
+/* No vector-effect: non-scaling-stroke here. With it, Chromium measures the dash in screen pixels and ignores
+   pathLength="1", so the line only drew about 60% of the way. */
+.scribble path { fill: none; stroke: var(--primary-500); stroke-width: 3; stroke-linecap: round;
   stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s .3s var(--ease, ease-out) forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .scribble path { animation: none; stroke-dashoffset: 0; } }
