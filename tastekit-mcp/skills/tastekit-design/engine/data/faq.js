@@ -667,7 +667,7 @@ All questions ↓`,
         images: 1,
         holds: [4, 10],
         layers: ["the page", "the expert's portrait and credential beside the head", "the accordion", "a byline under each open answer"],
-        head: "Title, then the expert: portrait 120px, name, credential ('BDS, PMDC 18542'), 'Reviewed March 2026'.",
+        head: "Title, then the expert: portrait 120px, name, credential ('BDS, PMDC 00000-D'), 'Reviewed March 2026'.",
         item: "Accordion row as usual; the open answer ends with a byline: small face, 'Dr Sana Iqbal · reviewed 12 Mar 2026'.",
         grid: "Head with portrait 4 columns, list 7 columns; the portrait is a real photo, square or 4:5.",
         type: "Questions 19px; answers 16–17px; byline 13px mono or small caps.",
@@ -687,7 +687,7 @@ All questions ↓`,
         motion: "Accordion as usual; nothing else.",
         a11y: "Each question an <h3><button aria-expanded>; the byline in a <footer> inside each answer; portrait alt names the person; dates in <time datetime>.",
         wireframe: `Your questions, answered by Dr Sana Iqbal
-(portrait) BDS, PMDC 18542 · reviewed 12 March 2026
+(portrait) BDS, PMDC 00000-D · reviewed 12 March 2026
 ──────────────────────────────────────────────────────
 Is teeth whitening safe for sensitive teeth?        −
 Usually, yes, with a lower-strength gel over two

@@ -327,7 +327,7 @@ export const RENDERS = {
 .fq14 .fq-sig { margin-top: 14px; display: flex; align-items: center; gap: 10px; font: 400 13px/1 "JetBrains Mono"; color: #5d6f6b; } .fq14 .fq-sig img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }`,
     html: `<div class="stage fq14">
   <div class="fq-hd"><p class="fqx-cap" style="color:#127a6a">Clear Skin Clinic · Karachi</p><h2 style="margin-top:14px">Your questions, answered by your dermatologist.</h2>
-    ${img("doctor", "fq-pt", 600, "", "Dr Omar Farooq in a white coat")}<p class="fq-cr">Dr Omar Farooq<small>MBBS, FCPS Dermatology · PMDC 41827</small></p></div>
+    ${img("doctor", "fq-pt", 600, "", "Dr Omar Farooq in a white coat")}<p class="fq-cr">Dr Omar Farooq<small>MBBS, FCPS Dermatology · PMDC 00000-D</small></p></div>
   <div class="fq-l">
     ${row("Is laser hair removal safe for darker skin?", `<b>Yes, with the right laser.</b> We use a long-pulse Nd:YAG for skin types IV–VI, which reaches the hair without burning the skin. We test a small patch first and wait 48 hours.<span class="fq-sig">${img("doctor", "", 80, "&h=80&crop=faces")}Dr Omar Farooq · reviewed 12 Mar 2026</span>`, true)}
     ${row("How many sessions will I need for acne scars?")}

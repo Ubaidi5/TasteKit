@@ -33,7 +33,7 @@ const GOOD = `<html><head><meta name="viewport" content="width=device-width, ini
 
 async function exercise(client, label) {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_copy_guide", "get_design_spec", "get_faq_catalog", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_nav_catalog", "get_niche_playbook", "get_pricing_catalog", "get_process_catalog", "get_stats_catalog", "get_team_catalog", "get_testimonials_catalog", "get_typography", "get_visual_style", "get_work_catalog", "list_directions", "recommend_directions", "start_design_brief"]);
+  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_color_palette", "get_contact_catalog", "get_copy_guide", "get_design_spec", "get_faq_catalog", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_nav_catalog", "get_niche_playbook", "get_pricing_catalog", "get_process_catalog", "get_stats_catalog", "get_team_catalog", "get_testimonials_catalog", "get_typography", "get_visual_style", "get_work_catalog", "list_directions", "recommend_directions", "start_design_brief"]);
   const prompts = (await client.listPrompts()).prompts.map((p) => p.name);
   assert.ok(prompts.includes("design"));
 
@@ -72,6 +72,17 @@ async function exercise(client, label) {
   assert.match(firm, /## Team — /, "decide_design carries the team block when the niche or brief names the people");
   const studio = await call("decide_design", { request: "an architecture studio in Lahore, 40 projects since 2004" });
   assert.match(studio, /## Work — /, "decide_design carries the work block when the niche shows its work");
+  const cafe = await call("decide_design", { request: "Kapra Café in Lahore, 14 Main Boulevard Gulberg, open daily 8 am to 11 pm, WhatsApp 0300 5550142" });
+  assert.match(cafe, /## Contact — /, "decide_design carries the contact block when the niche has a contact or booking section");
+  assert.doesNotMatch(cafe.slice(cafe.indexOf("## Contact — ")).split("\n## ")[0], /booking calendar/, "the contact block names only the channels the brief gives");
+  const ct = await call("get_contact_catalog", { id: "whatsapp-first" });
+  assert.match(ct, /## Contact — WhatsApp first/);
+  assert.match(ct, /Every contact section on phones:/);
+  assert.match(ct, /Every contact form is accessible and honest:/);
+  assert.match(ct, /wa\.me/);
+  assert.match(await call("get_contact_catalog", {}), /# Contact catalog — \d+ recipes in \d+ families/);
+  assert.match(await call("get_contact_catalog", { id: "reserve" }), /table-reservation/);
+  assert.match(await call("get_contact_catalog", { id: "whatsapp" }), /whatsapp-topics/);
   const wk = await call("get_work_catalog", { id: "before-after-slider" });
   assert.match(wk, /## Work — Before and after slider/);
   assert.match(wk, /Every work section on phones:/);
@@ -198,7 +209,7 @@ async function exercise(client, label) {
   const badDir = await client.callTool({ name: "get_design_spec", arguments: { directionId: "nope", product: "x", vibe: "y" } });
   assert.ok(badDir.isError);
 
-  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, features, testimonials, process, pricing, stats, work, team, faq, nav, footers, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
+  console.log(`✔ ${label}: ${tools.length} tools, decide, heroes, features, testimonials, process, pricing, stats, work, team, faq, contact, nav, footers, prompt, recommend, spec, recipes, lint (slop page ${badErrors} errors, clean page 0)`);
   return spec;
 }
 

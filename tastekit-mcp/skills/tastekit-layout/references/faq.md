@@ -638,7 +638,7 @@ Each answer carries who wrote it (face, name, credential) and when it was last r
 
 ```
 Your questions, answered by Dr Sana Iqbal
-(portrait) BDS, PMDC 18542 · reviewed 12 March 2026
+(portrait) BDS, PMDC 00000-D · reviewed 12 March 2026
 ──────────────────────────────────────────────────────
 Is teeth whitening safe for sensitive teeth?        −
 Usually, yes, with a lower-strength gel over two
@@ -650,7 +650,7 @@ How long does a root canal take?                    +
 
 - **Questions carried by:** accordion · **The visitor:** toggle · **Holds:** 4–10 questions · **Needs:** the real questions customers ask (from calls, email, sales), each with an answer-first reply; a named person (face, role, credential) who answers
 - **Layers, back to front:** 1) the page 2) the expert's portrait and credential beside the head 3) the accordion 4) a byline under each open answer
-- **Head:** Title, then the expert: portrait 120px, name, credential ('BDS, PMDC 18542'), 'Reviewed March 2026'.
+- **Head:** Title, then the expert: portrait 120px, name, credential ('BDS, PMDC 00000-D'), 'Reviewed March 2026'.
 - **Each question:** Accordion row as usual; the open answer ends with a byline: small face, 'Dr Sana Iqbal · reviewed 12 Mar 2026'.
 - **Arrangement (1440px):** Head with portrait 4 columns, list 7 columns; the portrait is a real photo, square or 4:5.
 - **Type:** Questions 19px; answers 16–17px; byline 13px mono or small caps.

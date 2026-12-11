@@ -22,6 +22,7 @@ import { statsCatalog } from "./lib/stats.js";
 import { faqCatalog } from "./lib/faq.js";
 import { teamCatalog } from "./lib/team.js";
 import { workCatalog } from "./lib/work.js";
+import { contactCatalog } from "./lib/contact.js";
 import { navCatalog } from "./lib/nav.js";
 import { heroCatalog } from "./lib/hero.js";
 import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
@@ -35,7 +36,7 @@ Whenever the user asks you to design or build a UI (page, site, landing page, po
 3. audit_ui (a lint for known slop patterns) → fix every error/warning, then look at the page yourself at phone and desktop widths. A clean lint is not proof of good design.
 4. Show the result with TasteKit's decision table; the user steers in plain words ("calmer", "darker", "more playful") or asks for another take (variant).
 Use start_design_brief + recommend_directions + get_design_spec only when the user explicitly wants to choose the direction themselves.
-Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_work_catalog, get_team_catalog, get_faq_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
+Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_work_catalog, get_team_catalog, get_faq_catalog, get_contact_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
 Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -294,6 +295,17 @@ export function createServer(): McpServer {
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'ruled-row'), family id (e.g. 'charts') or niche id (e.g. 'nonprofit')") },
     },
     async ({ id }) => text(statsCatalog(id)),
+  );
+
+  server.registerTool(
+    "get_contact_catalog",
+    {
+      title: "Get contact catalog",
+      description:
+        "The contact (contact us, get in touch, book an appointment, book a call or demo, reserve a table, check availability, private hire, enquire about a listing, viewing or test drive, project brief, WhatsApp, visit us, branches, offices, RSVP, donate, closing CTA) catalog: complete recipes for the section where the visitor finally acts: a short form beside the real details, the person who will answer beside a three-field form, a sentence the visitor completes, the email set huge, one card per real channel, a directory of who to write to, one last action before the footer, WhatsApp first with the message prefilled, topic chips that each open a WhatsApp chat, service then day then time slots, the doctor or stylist chosen first with their next free slots, a book-a-call calendar with the host, a table for how many and when, an availability bar, a private-room enquiry, an enquiry with the listing attached, a viewing or test drive on a real slot, a project brief in four steps, the address with hours, the last turn and a static map, every branch with open-now and directions, offices with their local time, an RSVP on the invitation, a donation form whose amounts say what they buy. Each names what the visitor does, the channels it needs from the client (only the ones the brief gives: never a made-up phone, WhatsApp, address, hours or booking system), its fields and its success, error and spam states, accessible honest form rules (real labels, autocomplete, inputmode, inline errors with aria-describedby, privacy note, honeypot before any CAPTCHA), and a phone plan (tap-to-call and WhatsApp buttons, 44px targets, slots as a swipe row and grid, a sticky book button, a static map with Open in Maps instead of an embed). 23 recipes in 8 families, studied from 762 Dribbble shots. No args: list all. `id`: one recipe in full, with its wireframe. A family id, a niche id, an action (book, reserve, enquire, brief, chat, visit, rsvp, donate…) or a channel (whatsapp, booking, address, locations…) filters the list. decide_design already picks one when the page has a contact or booking section; use this to read the full recipe or when the user wants another (then pass `contact` to decide_design / get_design_spec).",
+      inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'whatsapp-first'), family id (e.g. 'book'), niche id (e.g. 'restaurant'), action (e.g. 'reserve') or channel (e.g. 'whatsapp')") },
+    },
+    async ({ id }) => text(contactCatalog(id)),
   );
 
   server.registerTool(

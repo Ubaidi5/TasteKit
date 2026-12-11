@@ -123,7 +123,7 @@ export const RENDERS = {
   <ol class="kt-l">${["Dr Ayesha Malik", "Dr Imran Bashir", "Dr Sara Iqbal", "Usman Shah"].map((n, i) => `<li${i === 0 ? ' class="on"' : ""}><span>0${i + 1}</span>${n}</li>`).join("")}</ol>
   <div class="kt-ar"><span>←</span><span>→</span></div>
   ${face("ayesha", "kt-ph", 800, "Dr Ayesha Malik")}
-  <div class="kt-t"><h3>Dr Ayesha Malik</h3><p class="kt-cr"><b>Orthodontist</b><br>BDS (KEMU), FCPS Orthodontics<br>PMDC 21456-D · at Shifa since 2014</p>
+  <div class="kt-t"><h3>Dr Ayesha Malik</h3><p class="kt-cr"><b>Orthodontist</b><br>BDS (KEMU), FCPS Orthodontics<br>PMDC 00000-D · at Shifa since 2014</p>
     <blockquote>"Most adults think braces are for teenagers. Half my patients are over thirty, and nobody at their office has noticed."</blockquote><span class="ktx-btn">Book with Dr Ayesha →</span></div>
 </div>`,
   }),
@@ -163,7 +163,7 @@ export const RENDERS = {
 .kt06 .kt-meta { font-size: 15px; line-height: 1.6; color: #3e5a55; border-top: 1px solid #e3ecea; padding-top: 12px; } .kt06 .kt-meta b { color: #12302b; font-weight: 600; }
 .kt06 .ktx-btn { background: #1f6b5d; color: #fff; margin-top: 4px; height: 50px; }`,
     html: `<div class="stage kt06"><div class="kt-hd"><div><p class="ktx-cap">Shifa Dental · your dentists</p><h2>Three dentists, one chair each.</h2></div><p class="kt-lic">Punjab Healthcare Commission<br>licence R-04412</p></div>
-  <div class="kt-cs">${[["ayesha", "Dr Ayesha Malik", "BDS (KEMU), FCPS Orthodontics", "PMDC 21456-D", ["Braces", "Clear aligners"], "Urdu, English, Punjabi", "Mon, Wed, Sat · 4–8 pm"], [null, "Dr Ahmed Nawaz", "BDS, MSc Endodontics (UK)", "PMDC 18803-D", ["Root canals", "Re-treatment"], "Urdu, English", "Tue, Thu · 10 am–2 pm"], ["drSara", "Dr Sara Iqbal", "BDS, MDS Periodontology", "PMDC 30217-D", ["Gum care", "Implants"], "Urdu, English, Pashto", "Fri, Sat · 11 am–5 pm"]].map(([k, n, q, r, ch, l, d]) => `<article class="kt-c"><div class="kt-top">${k ? face(k, "", 200, n) : `<span class="ktx-ini" aria-hidden="true">AN</span>`}<div><h3>${n}</h3><p class="kt-q">${q}</p></div></div><p class="kt-reg">${r}</p><div class="kt-chips">${ch.map((c) => `<span class="ktx-chip">${c}</span>`).join("")}</div><p class="kt-meta"><b>Speaks</b> ${l}<br><b>Sees patients</b> ${d}</p><span class="ktx-btn">Book with ${n.split(" ").slice(0, 2).join(" ")}</span></article>`).join("")}</div>
+  <div class="kt-cs">${[["ayesha", "Dr Ayesha Malik", "BDS (KEMU), FCPS Orthodontics", "PMDC 00000-D", ["Braces", "Clear aligners"], "Urdu, English, Punjabi", "Mon, Wed, Sat · 4–8 pm"], [null, "Dr Ahmed Nawaz", "BDS, MSc Endodontics (UK)", "PMDC 00000-D", ["Root canals", "Re-treatment"], "Urdu, English", "Tue, Thu · 10 am–2 pm"], ["drSara", "Dr Sara Iqbal", "BDS, MDS Periodontology", "PMDC 00000-D", ["Gum care", "Implants"], "Urdu, English, Pashto", "Fri, Sat · 11 am–5 pm"]].map(([k, n, q, r, ch, l, d]) => `<article class="kt-c"><div class="kt-top">${k ? face(k, "", 200, n) : `<span class="ktx-ini" aria-hidden="true">AN</span>`}<div><h3>${n}</h3><p class="kt-q">${q}</p></div></div><p class="kt-reg">${r}</p><div class="kt-chips">${ch.map((c) => `<span class="ktx-chip">${c}</span>`).join("")}</div><p class="kt-meta"><b>Speaks</b> ${l}<br><b>Sees patients</b> ${d}</p><span class="ktx-btn">Book with ${n.split(" ").slice(0, 2).join(" ")}</span></article>`).join("")}</div>
   <p class="kt-chk"><b>Check us:</b> every registration number above can be looked up on the PMDC register. Two hygienists and the front desk are on the care team page.</p>
 </div>`,
   }),

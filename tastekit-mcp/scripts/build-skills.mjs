@@ -35,6 +35,8 @@ const { teamCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/team.js"
 const { TEAM_RECIPES, TEAM_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/team.js")).href);
 const { workCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/work.js")).href);
 const { WORK_RECIPES, WORK_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/work.js")).href);
+const { contactCatalog } = await import(pathToFileURL(join(ROOT, "dist/lib/contact.js")).href);
+const { CONTACT_RECIPES, CONTACT_PHONE_RULES } = await import(pathToFileURL(join(ROOT, "dist/data/contact.js")).href);
 const write = (rel, text) => {
   const p = join(SK, rel);
   mkdirSync(dirname(p), { recursive: true });
@@ -399,6 +401,12 @@ console.error(`skills built: ${readdirSync(SK).map((d) => `${d} (${count(d)} md)
   let md = banner + workCatalog() + "\n\n# Every work section on phones\n" + WORK_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
   for (const p of WORK_RECIPES) md += "\n" + workCatalog(p.id).replace(/^- \*\*Every work section on phones:\*\*.*\n?/m, "").replace(/^- \*\*Every work section stays honest and works for everyone:\*\*.*\n?/m, "") + "\n";
   write("tastekit-layout/references/work.md", md);
+}
+// ---------- contact catalog ----------
+{
+  let md = banner + contactCatalog() + "\n\n# Every contact section on phones\n" + CONTACT_PHONE_RULES.map((r) => `- ${r}`).join("\n") + "\n\n# Full recipes\n";
+  for (const p of CONTACT_RECIPES) md += "\n" + contactCatalog(p.id).replace(/^- \*\*Every contact section on phones:\*\*.*\n?/m, "").replace(/^- \*\*Every contact form is accessible and honest:\*\*.*\n?/m, "") + "\n";
+  write("tastekit-layout/references/contact.md", md);
 }
 
 

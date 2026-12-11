@@ -12,6 +12,7 @@ import { FAQ_ASK, FAQ_NO, FAQ_SIGNAL, faqAsPattern, pickFaq } from "./faq.js";
 import { heroAsPattern, pickHero } from "./hero.js";
 import { navAsPattern, pickNav } from "./nav.js";
 import { WORK_ASK, WORK_NO, pickWork, workAsPattern, workKind, workSlot, workSlotFor } from "./work.js";
+import { CONTACT_ASK, CONTACT_NO, contactAsPattern, pickContact } from "./contact.js";
 import { TEAM_ASK, TEAM_NAMED, TEAM_NO, TEAM_SIGNAL, pickTeam, teamAsPattern } from "./team.js";
 import { pickUiSystem } from "./ui-system.js";
 import { motionLevel, tokenize } from "./brief-utils.js";
@@ -405,6 +406,25 @@ export function pickLayout(words, niche, rand, slots, primary, brief) {
         if (!order.includes(slot))
             order = [...order.slice(0, at), slot, ...order.slice(at)];
     }
+    // A contact section (contact, book, reserve, enquire, visit us, RSVP, donate): the niche's contact-booking slot
+    // carries it, or it is added near the end of the page (before the closing CTA and the footer) when the brief asks
+    // for one. A brief that says no contact section loses the niche's one.
+    const contactText = [brief?.product, brief?.goal, brief?.content, brief?.pageType, brief?.contact].filter(Boolean).join(" ");
+    if (!slots && CONTACT_NO.test(contactText) && order.includes("contact-booking")) {
+        order = order.filter((x) => x !== "contact-booking");
+        statsDrop.push({ slot: "contact-booking", why: "the brief asks for no contact section; keep one way to reach the business in the footer" });
+    }
+    else if (!slots && !order.includes("contact-booking") && !CONTACT_NO.test(contactText) && (CONTACT_ASK.test(contactText) || !!brief?.contact)) {
+        const at = ["cta", "footer"].map((x) => order.indexOf(x)).find((i) => i > 0) ?? order.length;
+        order = [...order.slice(0, at), "contact-booking", ...order.slice(at)];
+    }
+    // The contact section is always the last section before the footer, whatever the niche's own order says.
+    if (!slots && order.includes("contact-booking")) {
+        order = order.filter((x) => x !== "contact-booking");
+        const foot = order.indexOf("footer");
+        const at = foot >= 0 ? foot : order.length;
+        order = [...order.slice(0, at), "contact-booking", ...order.slice(at)];
+    }
     const offer = slots ? { order, leftOut: [] } : dropUnofferedSections(order, niche?.id, brief);
     order = offer.order;
     offer.leftOut.push(...statsDrop);
@@ -648,11 +668,21 @@ export function composeDNA(brief, direction, variant = 0) {
             if (m.slot === workSlotId)
                 m.pattern = pattern;
     }
+    // The contact section comes from the contact catalog when the page has one; it shows only the channels the brief gives.
+    const contactAt = layout.sections.findIndex((s) => s.slot === "contact-booking");
+    const contact = contactAt >= 0 ? pickContact({ brief, nicheId: niche?.id, directionWords: primary, rand: rng(seedFrom(seed, "contact")) }) : undefined;
+    if (contact) {
+        const pattern = contactAsPattern(contact, [brief.product, brief.goal, brief.content, brief.contact].filter(Boolean).join(" "));
+        layout.sections[contactAt] = { ...layout.sections[contactAt], pattern };
+        for (const m of motion?.moments ?? [])
+            if (m.slot === "contact-booking")
+                m.pattern = pattern;
+    }
     const style = styleRequest(brief).picked ?? null;
     const imagery = pickImagery({ niche, vibe: brief.vibe, words, sections: layout.sections, moments: motion?.moments, colorSystem, radius: direction?.shape.radius, styleId: style?.style.id, rand: rng(seedFrom(seed, "imagery")) });
     const copy = pickCopy(brief, niche, rng(seedFrom(seed, "copy")));
     const ui = pickUiSystem({ direction, nicheId: niche?.id, styleId: style?.style.id, rand: rng(seedFrom(seed, "ui")) });
-    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, work, nav, layout };
+    return { seed, niche, words, typography, color, colorSystem, motion, style, imagery, copy, ui, hero, footer, features, testimonials, process, pricing, stats, faq, team, work, contact, nav, layout };
 }
 /** "No hue" systems: the accent becomes the ink, so buttons are solid ink and photos carry the colour. */
 function applyColorSystem(p, cs) {

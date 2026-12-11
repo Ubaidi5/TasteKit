@@ -20,6 +20,7 @@ import { statsCatalog } from "./lib/stats.js";
 import { faqCatalog } from "./lib/faq.js";
 import { teamCatalog } from "./lib/team.js";
 import { workCatalog } from "./lib/work.js";
+import { contactCatalog } from "./lib/contact.js";
 import { navCatalog } from "./lib/nav.js";
 import { heroCatalog } from "./lib/hero.js";
 import { readFileSync } from "node:fs";
@@ -87,6 +88,7 @@ const brief = () => ({
     nav: flags.nav,
     team: flags.team,
     work: flags.work,
+    contact: flags.contact,
 });
 switch (cmd) {
     case "niche": {
@@ -223,6 +225,12 @@ switch (cmd) {
     case "faqs":
     case "questions": {
         out(faqCatalog(pos.join(" ") || undefined));
+        break;
+    }
+    case "contact":
+    case "booking":
+    case "book": {
+        out(contactCatalog(pos.join(" ") || undefined));
         break;
     }
     case "work":

@@ -283,7 +283,7 @@ YOUR DOCTORS                    Shifa Dental · PHC licence R-04412
 ┌────────────────────┐ ┌────────────────────┐ ┌────────────────────┐
 │ [face] Dr Ayesha   │ │ [AM]  Dr Ahmed     │ │ [face] Dr Sara     │
 │ BDS, FCPS (Ortho)  │ │ BDS, MSc (Endo)    │ │ BDS, MDS (Perio)   │
-│ PMDC 21456-D       │ │ PMDC 18803-D       │ │ PMDC 30217-D       │
+│ PMDC 00000-D       │ │ PMDC 00000-D       │ │ PMDC 00000-D       │
 │ (Braces)(Aligners) │ │ (Root canals)      │ │ (Gums)(Implants)   │
 │ Mon Wed Sat · 4–8  │ │ Tue Thu · 10–2     │ │ Fri Sat · 11–5     │
 │ [Book with Dr Ay.] │ │ [Book with Dr Ah.] │ │ [Book with Dr Sara]│
@@ -292,7 +292,7 @@ YOUR DOCTORS                    Shifa Dental · PHC licence R-04412
 - **People carried by:** cards · **The visitor:** book · **Photos:** with or without · **Holds:** 2–8 people · **Needs:** the real names and roles of the people who do the work; the real qualifications and registration numbers; each person's speciality; who can be booked, and when
 - **Layers, back to front:** 1) the page 2) the head with the clinic's registration line 3) cards in a row 4) per card: face, name, credentials, chips, days, button
 - **Head:** 'Your doctors', one line on how many and how qualified, and the clinic's own registration or licence line in small type.
-- **Each person:** Face 1:1 96px (or initials on a tint); 'Dr Ayesha Malik' 20px; 'BDS, FCPS (Orthodontics)' 15px; 'PMDC 21456-D' 13px mono; speciality chips; 'Urdu, English, Punjabi'; 'Mon, Wed, Sat · 4–8 pm'; a full-width 'Book with Dr Ayesha' button.
+- **Each person:** Face 1:1 96px (or initials on a tint); 'Dr Ayesha Malik' 20px; 'BDS, FCPS (Orthodontics)' 15px; 'PMDC 00000-D' 13px mono; speciality chips; 'Urdu, English, Punjabi'; 'Mon, Wed, Sat · 4–8 pm'; a full-width 'Book with Dr Ayesha' button.
 - **Arrangement (1440px):** Three or four cards across in 12 columns with 24px gaps; equal heights, buttons aligned at the bottom.
 - **Type:** Names in the body face 20px semibold; qualifications 15px; the registration number in mono 13px; chips 13px.
 - **Colour:** White cards on a tinted clinic ground; chips in a pale tint of the accent; the button solid accent.

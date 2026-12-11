@@ -46,6 +46,8 @@ import { askedNav, briefPageCount, heroIsPhoto, navBlock, navCatalog, pickNav } 
 import { TEAM_RECIPES, TEAM_FAMILIES, TEAM_PHONE_LAYOUTS, TEAM_PHONE_RULES, TEAM_HONESTY_RULES, getTeam } from "../dist/data/team.js";
 import { TEAM_ASK, TEAM_NAMED, TEAM_SIGNAL, askedTeam, pickTeam, teamAsPattern, teamBlock, teamCatalog, teamContext, teamSize } from "../dist/lib/team.js";
 import { WORK_RECIPES, WORK_FAMILIES, WORK_PHONE_LAYOUTS, WORK_PHONE_RULES, WORK_HONESTY_RULES, getWork } from "../dist/data/work.js";
+import { CONTACT_RECIPES, CONTACT_FAMILIES, CONTACT_PHONE_LAYOUTS, CONTACT_PHONE_RULES, CONTACT_FORM_RULES, getContact } from "../dist/data/contact.js";
+import { CONTACT_ASK, CONTACT_NO, askedContact, contactAction, contactAsPattern, contactBlock, contactCatalog, contactChannels, contactLocations, contactPromise, pickContact } from "../dist/lib/contact.js";
 import { WORK_ASK, WORK_NO, askedWork, pickWork, workAsPattern, workBlock, workCatalog, workContext, workCount, workKind } from "../dist/lib/work.js";
 
 let n = 0;
@@ -1685,6 +1687,123 @@ t("work: the full recipe and the spec block carry the honesty rules and the phon
     assert.match(blk, /\*\*Honest:\*\*/, `${r.id}: the honesty rule travels with the block`);
     assert.match(blk, /never sideways page scroll/);
     assert.match(blk, /get_work_catalog/);
+    assert.ok(blk.length < 900, `${r.id}: the spec block stays compact (${blk.length})`);
+  }
+});
+
+t("contact: catalog is complete, every recipe has a full phone plan with 44px taps, real links and no embedded maps, and every niche has a choice", () => {
+  const ids = new Set();
+  const layouts = Object.keys(CONTACT_PHONE_LAYOUTS);
+  assert.ok(CONTACT_RECIPES.length >= 20 && CONTACT_RECIPES.length <= 24, `20–24 recipes (${CONTACT_RECIPES.length})`);
+  assert.ok(CONTACT_FAMILIES.length >= 7 && CONTACT_FAMILIES.length <= 8, `7–8 families (${CONTACT_FAMILIES.length})`);
+  for (const r of CONTACT_RECIPES) {
+    assert.ok(!ids.has(r.id), `duplicate contact recipe ${r.id}`); ids.add(r.id);
+    assert.ok(CONTACT_FAMILIES.some((x) => x.id === r.family), `${r.id}: unknown family`);
+    assert.ok(r.layers.length >= 2 && r.bestFor.length && r.actions.length && r.needs.length && r.wireframe && r.head && r.body && r.grid && r.fields && r.states && r.a11y && r.honesty && r.studiedFrom, `${r.id}: missing fields`);
+    for (const nid of r.bestFor) assert.ok(library().niches.some((x) => x.id === nid), `${r.id}: unknown niche ${nid}`);
+    const m = r.mobile;
+    assert.ok(layouts.includes(m.layout), `${r.id}: unknown phone layout ${m.layout}`);
+    assert.ok(m.order.length >= 2, `${r.id}: phone order too short`);
+    for (const k of ["controls", "sticky", "tap", "tablet", "watch"]) assert.ok(m[k] && m[k].length > 10, `${r.id}: phone ${k}`);
+    const px = [...m.tap.matchAll(/(\d+)px/g)].map((x) => +x[1]);
+    assert.ok(px.length && px.every((v) => v >= 44), `${r.id}: phone taps name 44px+ targets (${m.tap})`);
+    // A form is labelled for real; a WhatsApp recipe prefills its message; a map is a static image that opens the maps app.
+    if (["form", "steps", "slots"].includes(r.carrier)) assert.match(r.a11y, /label|legend|fieldset|radio/i, `${r.id}: fields are labelled`);
+    if (r.needs.includes("whatsapp")) assert.match(`${r.fields} ${r.a11y}`, /wa\.me/, `${r.id}: WhatsApp is a wa.me link with a prefilled message`);
+    if (r.carrier === "map") assert.match(`${r.mobile.drop.join(" ")} ${r.mobile.controls} ${r.mobile.watch} ${CONTACT_PHONE_LAYOUTS[m.layout]}`, /static|Open in Maps/i, `${r.id}: a static map on phones, not an embed`);
+    if (r.carrier === "slots") assert.ok(["date-strip"].includes(m.layout) && /sticky|bar/i.test(m.sticky), `${r.id}: slots become a day strip with a sticky book bar`);
+    if (r.actions[0] === "donate") assert.ok(m.layout === "amount-chips", `${r.id}: amounts as chips on phones`);
+    assert.doesNotMatch(`${r.a11y} ${r.motion} ${m.controls} ${m.tap}`, /only on hover|hover to (?:open|reveal|see)/i, `${r.id}: never hover-only`);
+    // Builders copy the example copy: no fake US numbers, placeholder streets or slop in the wireframes.
+    assert.ok(!/lorem|acme|john doe|jane (?:doe|smith)|seamless|cutting[- ]edge|555[- ]?0{3}|\(555\)|123 main street|example\.com/i.test(`${r.wireframe} ${r.body}`), `${r.id}: slop in the wireframe`);
+  }
+  assert.ok(CONTACT_FAMILIES.every((x) => CONTACT_RECIPES.some((r) => r.family === x.id)), "every family has a recipe");
+  assert.ok(new Set(CONTACT_RECIPES.map((r) => r.mobile.layout)).size >= 7, "phone layouts vary");
+  assert.ok(new Set(CONTACT_RECIPES.map((r) => r.carrier)).size >= 6, "carriers vary");
+  for (const a of ["message", "call", "chat", "book", "reserve", "enquire", "brief", "visit", "rsvp", "donate"]) assert.ok(CONTACT_RECIPES.filter((r) => r.actions.includes(a)).length >= 1, `action ${a} has a recipe`);
+  assert.ok(CONTACT_PHONE_RULES.length >= 8 && CONTACT_FORM_RULES.length >= 8);
+  assert.ok(CONTACT_PHONE_RULES.some((x) => /tel:/.test(x) && /wa\.me/.test(x)) && CONTACT_PHONE_RULES.some((x) => /16px/.test(x) && /inputmode/.test(x)) && CONTACT_PHONE_RULES.some((x) => /swipe row/.test(x)) && CONTACT_PHONE_RULES.some((x) => /sticky/.test(x)) && CONTACT_PHONE_RULES.some((x) => /static image/.test(x) && /Open in Maps/.test(x)), "phone rules: tap links, keyboards, slots, sticky button, static map");
+  assert.ok(CONTACT_FORM_RULES.some((x) => /<label>/.test(x) && /placeholder/i.test(x)) && CONTACT_FORM_RULES.some((x) => /autocomplete/.test(x)) && CONTACT_FORM_RULES.some((x) => /aria-describedby/.test(x)) && CONTACT_FORM_RULES.some((x) => /privacy/i.test(x)) && CONTACT_FORM_RULES.some((x) => /success/i.test(x)) && CONTACT_FORM_RULES.some((x) => /honeypot/.test(x) && /CAPTCHA/.test(x)) && CONTACT_FORM_RULES.some((x) => /Never invent/.test(x)), "form rules: labels, autocomplete, inline errors, privacy, states, quiet spam checks, no invented channels");
+  for (const nid of library().niches.map((x) => x.id)) assert.ok(CONTACT_RECIPES.filter((r) => r.bestFor.includes(nid)).length >= 2, `niche ${nid} has fewer than 2 contact recipes`);
+});
+t("contact: picked by what the visitor does and the channels the brief really has; never an invented channel; asked by id or family; in the spec", () => {
+  assert.equal(askedContact("contact: slot-picker please")?.id, "slot-picker");
+  assert.equal(askedContact("use the reserve family")?.family, "reserve");
+  assert.equal(askedContact("WhatsApp first, like most shops here")?.id, "whatsapp-first");
+  assert.deepEqual(contactChannels("a dental clinic in Lahore"), ["form"], "no channel in the brief, none found");
+  assert.deepEqual(contactChannels("Shifa Dental — dental clinic in Lahore, 12,000 patients since 2009"), ["form"], "figures are not phone numbers");
+  const ch = contactChannels("Kapra Café, 14 Main Boulevard Gulberg, open daily 8 am to 11 pm, WhatsApp 0300 5550142, hello@kapra.pk");
+  for (const c of ["address", "hours", "whatsapp", "phone", "email", "channels"]) assert.ok(ch.includes(c), `finds ${c}: ${ch}`);
+  assert.equal(contactLocations("a gym with 6 branches"), 6);
+  assert.equal(contactLocations("clubs in Lahore, Karachi and Islamabad"), 3);
+  assert.equal(contactPromise("we reply within 2 hours on WhatsApp"), "within 2 hours");
+  assert.equal(contactAction("Nihari House, book a table", "restaurant"), "reserve");
+  assert.equal(contactAction("a dental clinic", "health-clinic"), "book");
+  assert.equal(contactAction("a charity, donate online, zakat accepted", "nonprofit"), "donate");
+  assert.equal(contactAction("homes for sale in DHA", "real-estate"), "enquire");
+  assert.ok(CONTACT_ASK.test("add a contact form") && CONTACT_ASK.test("book an appointment online") && CONTACT_ASK.test("WhatsApp us") && CONTACT_ASK.test("reserve a table") && !CONTACT_ASK.test("an accounting SaaS"));
+  assert.ok(CONTACT_NO.test("no contact form") && CONTACT_NO.test("skip the contact section") && !CONTACT_NO.test("a contact form"));
+  assert.equal(pickContact({ brief: { product: "a clinic", contact: "donation-form" }, nicheId: "health-clinic", rand: rng(1) }).recipe.id, "donation-form");
+  const many = (brief, nicheId) => [1, 2, 3, 4, 5, 6, 7, 8].map((i) => pickContact({ brief, nicheId, rand: rng(i) }));
+  const ids = (brief, nicheId) => many(brief, nicheId).map((x) => x.recipe.id);
+  // Never a recipe whose channels the brief doesn't have.
+  for (const [brief, nid] of [[{ product: "a dental clinic in Lahore" }, "health-clinic"], [{ product: "Kaarkhana — branding agency" }, "creative-agency"], [{ product: "a restaurant in Lahore" }, "restaurant"], [{ product: "a coffee shop" }, "coffee-cafe"], [{ product: "an accounting SaaS" }, "saas"]]) {
+    for (const c of many(brief, nid)) {
+      assert.ok(!["whatsapp", "address", "locations", "event", "payment", "listing"].some((n) => c.recipe.needs.includes(n) && !c.channels.includes(n)), `${brief.product}: ${c.recipe.id} needs a channel the brief doesn't have`);
+      assert.ok(c.alternatives.length === 2 && c.alternatives.every((a) => a.family !== c.recipe.family), `${brief.product}: two alternatives from other families`);
+    }
+  }
+  assert.ok(ids({ product: "a dental clinic in Lahore" }, "health-clinic").every((x) => x === "split-form-details"), "no channel at all: a form with a reply promise");
+  assert.ok(ids({ product: "Smile Studio dental clinic, WhatsApp 0300 5550142" }, "health-clinic").every((x) => getContact(x).family === "chat"), "a WhatsApp number makes it WhatsApp first");
+  assert.ok(ids({ product: "a dental clinic, book appointments online, Mon–Sat 10 am to 8 pm" }, "health-clinic").every((x) => getContact(x).family === "book"), "online booking gets a slot picker");
+  assert.ok(ids({ product: "Nihari House restaurant, book a table" }, "restaurant").every((x) => getContact(x).family === "reserve"), "a restaurant that takes bookings reserves");
+  assert.ok(ids({ product: "a real estate agency in DHA Lahore, homes for sale" }, "real-estate").every((x) => x === "listing-enquiry"), "listings get the enquiry with the listing attached");
+  assert.ok(ids({ product: "Kapra Café, 14 Main Boulevard Gulberg, open daily 8 am to 11 pm" }, "coffee-cafe").every((x) => x === "visit-block"), "a café with an address and hours gets the visit block");
+  assert.ok(ids({ product: "a gym with 6 branches in Lahore and Karachi" }, "fitness-gym").every((x) => x === "branch-list"), "several branches get the list");
+  assert.ok(ids({ product: "Kaarkhana — branding agency" }, "creative-agency").every((x) => ["project-brief-steps", "sentence-form"].includes(x)), "an agency gets a brief");
+  assert.ok(ids({ product: "Ledgerly — accounting SaaS, book a demo" }, "saas").every((x) => x === "book-a-call"), "a SaaS demo gets the call calendar");
+  assert.ok(ids({ product: "Hira & Zain wedding, RSVP for the walima" }, "wedding").every((x) => x === "rsvp-card"));
+  assert.ok(ids({ product: "a charity feeding schoolchildren, donate online, zakat accepted, JazzCash" }, "nonprofit").every((x) => x === "donation-form"));
+  // The section comes with the niche's contact slot or when the brief asks; it replaces the library pattern.
+  const slots = (q) => { const d = decide(q); const dna = composeDNA(d.brief, d.direction); return { dna, d, sec: dna.layout.sections.find((x) => x.slot === "contact-booking") }; };
+  for (const q of ["a dental clinic in Lahore", "a restaurant in Lahore, book a table", "a real estate agency in DHA Lahore, homes for sale", "Kaarkhana — branding agency", "an accounting SaaS, book a demo call"]) {
+    const { dna, d, sec } = slots(q);
+    assert.ok(sec && dna.contact, `${q}: has a contact section`);
+    assert.match(sec.pattern.description, /\*\*Contact\*\* block/, "the contact slot uses the catalog recipe");
+    const spec = buildSpec(d.direction, d.brief, dna);
+    assert.match(spec, /## Contact — /);
+    assert.ok(spec.indexOf("## Contact — ") < spec.indexOf("## Footer — "), "contact sits before the footer");
+    const secs = dna.layout.sections.map((x) => x.slot).filter((x) => x !== "footer");
+    assert.equal(secs[secs.length - 1], "contact-booking", `${q}: contact is the last section before the footer (${secs.join(", ")})`);
+  }
+  const none = slots("an accounting SaaS");
+  assert.ok(!none.dna.contact, "a SaaS page with no booking or contact ask gets no contact section");
+  const no = slots("a dental clinic in Lahore, no contact form");
+  assert.ok(!no.dna.contact && no.dna.layout.leftOut.some((x) => x.slot === "contact-booking"), "a brief that says no contact section loses the niche's one, and says why");
+  const pr = slots("a law firm with a named partner, Advocate Ayesha Malik, no photos");
+  if (pr.dna.contact?.recipe.needs.includes("person")) assert.equal(contactAsPattern(pr.dna.contact).images, 0, "no photos given, no face sourced");
+});
+t("contact: the full recipe and the spec block carry the form rules, the channels and the phone plan, compactly", () => {
+  const doc = contactCatalog("slot-picker");
+  assert.match(doc, /Every contact section on phones:/);
+  assert.match(doc, /Every contact form is accessible and honest:/);
+  assert.match(doc, /aria-describedby/);
+  assert.ok(doc.includes(getContact("slot-picker").wireframe.split("\n")[2]), "full recipe carries the wireframe");
+  assert.match(contactCatalog("reserve"), /table-reservation/);
+  assert.match(contactCatalog("restaurant"), /table-reservation/);
+  assert.match(contactCatalog("whatsapp"), /whatsapp-first/);
+  assert.match(contactCatalog("donate"), /donation-form/);
+  assert.match(contactCatalog(), /## Accessible, honest forms/);
+  for (const r of CONTACT_RECIPES) for (const channels of [["form"], ["form", "phone", "whatsapp", "email", "address", "hours", "channels"]]) {
+    const blk = contactBlock({ recipe: r, asked: false, why: ["made for this kind of business"], alternatives: CONTACT_RECIPES.filter((x) => x.family !== r.family).slice(0, 2), action: r.actions[0], channels, promise: channels.length > 1 ? "within one working day" : undefined });
+    assert.match(blk, /\*\*Phone \(/, `${r.id}: the phone plan travels with the block`);
+    assert.match(blk, /\*\*Channels:\*\*/, `${r.id}: the channels rule travels with the block`);
+    assert.match(blk, /invent none/);
+    assert.match(blk, /44px/);
+    assert.match(blk, /get_contact_catalog/);
+    if (channels.length === 1) assert.match(blk, /We reply within \[fill in\]/, `${r.id}: no promise in the brief, a placeholder to fill`);
+    if (["form", "slots", "steps"].includes(r.carrier)) assert.match(blk, /\*\*Form:\*\*.*labels.*honeypot/, `${r.id}: the form rules travel with the block`);
+    for (const n of r.needs.filter((x) => x !== "form" && !channels.includes(x))) assert.match(blk, /Ask for:/, `${r.id}: a missing ${n} is asked for, not invented`);
     assert.ok(blk.length < 900, `${r.id}: the spec block stays compact (${blk.length})`);
   }
 });
