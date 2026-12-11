@@ -169,7 +169,7 @@ ${renders.join("\n")}
 ${bar("gallery", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 04 · Gallery Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
+    <p class="hl-k mono rv"><span>Gallery Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} ways</span><em>to show the real work.</em></h1>
     <p class="hl-side rv" style="--d:.15s">A work section is not a grid of stock photos with 'Our Portfolio' over it. Each recipe here was studied from 888 Dribbble shots (about 150 looked at closely) and shaped by what the business really has to show: an architect's forty projects by year, an agency's four cases with the client's own figures, a photographer's series, a dealer's cars with their prices, a shop's new collection, a clinic's before and after with the patient's written consent, a restaurant's own plates, a charity's projects on a map. Each names what it needs from the client (real work, real prices, permission to name the client, consent), how it works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px: hover previews become thumbnails, filters a chip row, strips a contained swipe row, never a sideways page. TasteKit adds the section when the brief has work to show, picks one for what it is, and you can also ask for one by name.</p>
   </section>

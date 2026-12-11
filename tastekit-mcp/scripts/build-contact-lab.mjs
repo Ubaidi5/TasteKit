@@ -160,7 +160,7 @@ ${renders.join("\n")}
 ${bar("contact", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 11 · Contact Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
+    <p class="hl-k mono rv"><span>Contact Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} ways</span><em>to be reached, honestly.</em></h1>
     <p class="hl-side rv" style="--d:.15s">A contact section is not a twelve-field form beside '123 Main Street' and a made-up phone number. Each recipe here was studied from 762 Dribbble shots in 25 searches (175 looked at closely) and shaped by what the visitor has come to do: write, call, chat on WhatsApp, book a time, reserve a table, ask about one house or car, brief a project, find the door, RSVP or give. TasteKit reads that from the brief, along with the channels it really has (email, phone, WhatsApp, address, hours, a booking system, branches) and never invents the rest; with none, it is an honest short form with a reply promise. Every form has real labels, the right keyboard, inline errors and a privacy note, and every recipe is rebuilt for a thumb at 375px: tap-to-call and WhatsApp buttons with the number written out, 44px targets, days as a contained swipe row, a sticky button that names the booking, a static map with Open in Maps. Contact usually sits last, just before the footer.</p>
   </section>

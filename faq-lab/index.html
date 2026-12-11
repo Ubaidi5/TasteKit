@@ -72,7 +72,7 @@ button { font: inherit; color: inherit; }
 .labs-intro a[aria-current="page"] { color: var(--accent); }
 .labs-g h3 { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font: 400 21px/1.1 var(--serif); }
 .labs-g h3 em { color: var(--muted); }
-.labs-g a { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; padding: 9px 0; min-height: 44px; }
+.labs-g a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-items: baseline; padding: 9px 0; min-height: 44px; }
 .labs-g a span { font: 500 10px/1 var(--mono); color: var(--muted); grid-row: span 2; padding-top: 3px; }
 .labs-g a b { font-weight: 500; font-size: 15px; transition: transform .4s var(--ease); }
 .labs-g a small { font: 400 10.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .02em; }
@@ -125,7 +125,7 @@ button { font: inherit; color: inherit; }
 .foot-g + .foot-g { padding-top: 40px; }
 .foot-g h3 { margin: 0 0 6px; font: 400 22px/1.1 var(--serif); }
 .foot-g h3 em { color: var(--night-muted); }
-.foot-g a { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; min-height: 44px; padding-block: 11px; border-bottom: 1px solid var(--night-rule); }
+.foot-g a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 10px; min-height: 44px; padding-block: 11px; border-bottom: 1px solid var(--night-rule); }
 .foot-g a span:first-child { font: 500 10px/1 var(--mono); color: var(--night-muted); }
 .foot-g a b { font-weight: 500; font-size: 15.5px; transition: transform .45s var(--ease), color .3s; }
 .foot-g a small { font: 400 11px/1 var(--mono); color: var(--night-muted); letter-spacing: .02em; }
@@ -676,22 +676,22 @@ button { font: inherit; color: inherit; }
 <div class="grain" aria-hidden="true"></div>
 <header class="bar" id="bar">
   <a class="mark" href="../index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
-  <div class="here"><a class="here-step" href="../testimonials-lab/index.html" aria-label="Previous: Testimonials Lab" title="Testimonials Lab">←</a><p class="here-now" aria-label="You are on FAQ Lab, 11 of 14"><span>11</span><b>FAQ</b><i>LAB</i></p><a class="here-step" href="../contact-lab/index.html" aria-label="Next: Contact Lab" title="Contact Lab">→</a></div>
+  <div class="here"><a class="here-step" href="../testimonials-lab/index.html" aria-label="Previous: Testimonials Lab" title="Testimonials Lab">←</a><p class="here-now" aria-label="You are on FAQ Lab"><b>FAQ</b><i>LAB</i></p><a class="here-step" href="../contact-lab/index.html" aria-label="Next: Contact Lab" title="Contact Lab">→</a></div>
   <div class="bar-end"><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a><button class="labs-btn" type="button" aria-expanded="false" aria-controls="labs-panel" data-labs>All labs <span>13</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></div>
   <nav class="labs-panel" id="labs-panel" aria-label="All labs, in page order" hidden>
     <div class="labs-in">
       <div class="labs-intro"><p>Every section of a page, each a catalog of recipes with a desktop and a phone plan. In page order.</p><a class="u labs-all" href="../index.html#work">All work →</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a></div>
-      <div class="labs-g"><h3>Top of <em>the page</em></h3><a href="../nav-lab/index.html"><span>02</span><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html"><span>03</span><b>Hero Lab</b><small>29 heroes</small></a></div>
-      <div class="labs-g"><h3>What <em>it is</em></h3><a href="../stats-lab/index.html"><span>04</span><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html"><span>05</span><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html"><span>06</span><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html"><span>07</span><b>How It Works Lab</b><small>23 recipes</small></a></div>
-      <div class="labs-g"><h3>Why <em>trust it</em></h3><a href="../team-lab/index.html"><span>08</span><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html"><span>09</span><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html"><span>10</span><b>Testimonials Lab</b><small>23 recipes</small></a></div>
-      <div class="labs-g"><h3>Close <em>the page</em></h3><a href="../faq-lab/index.html" aria-current="page"><span>11</span><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html"><span>12</span><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html"><span>13</span><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html"><span>14</span><b>Moments Lab</b><small>8 moments</small></a></div>
+      <div class="labs-g"><h3>Top of <em>the page</em></h3><a href="../nav-lab/index.html"><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html"><b>Hero Lab</b><small>29 heroes</small></a></div>
+      <div class="labs-g"><h3>What <em>it is</em></h3><a href="../stats-lab/index.html"><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html"><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html"><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html"><b>How It Works Lab</b><small>23 recipes</small></a></div>
+      <div class="labs-g"><h3>Why <em>trust it</em></h3><a href="../team-lab/index.html"><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html"><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html"><b>Testimonials Lab</b><small>23 recipes</small></a></div>
+      <div class="labs-g"><h3>Close <em>the page</em></h3><a href="../faq-lab/index.html" aria-current="page"><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html"><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html"><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html"><b>Moments Lab</b><small>8 moments</small></a></div>
     </div>
   </nav>
 </header>
 <div class="labs-scrim" data-labs-close aria-hidden="true"></div>
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 10 · FAQ Lab</span><span>23 recipes · 8 families · 8 phone plans</span></p>
+    <p class="hl-k mono rv"><span>FAQ Lab</span><span>23 recipes · 8 families · 8 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to answer before they ask.</em></h1>
     <p class="hl-side rv" style="--d:.15s">An FAQ is not a centred 'Frequently Asked Questions' over eight grey boxes of invented questions. Each recipe here was studied from 663 Dribbble shots (about 170 looked at closely) and shaped by how people look for the answer: a short list right under the prices, topics, search, a person who answers, a policy table, a checklist for the visit, a yes/no check of who qualifies. Each names what it needs from the client, how its disclosure works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px. TasteKit only adds the section when there are real questions (a regulated niche, a costly purchase, doubts about the price, a visit with logistics), and picks one; you can also ask for one by name.</p>
   </section>
@@ -2185,10 +2185,10 @@ node engine/cli.js   faq topic-tabs</code></div>
       <p class="mono"><span>The labs, in page order</span><span>13 labs</span></p>
       <div class="foot-page" aria-hidden="true"><i data-k="nav" style="--h:12px"></i><i data-k="heroes" style="--h:60px"></i><i data-k="stats" style="--h:18px"></i><i data-k="gallery" style="--h:40px"></i><i data-k="features" style="--h:44px"></i><i data-k="process" style="--h:28px"></i><i data-k="team" style="--h:28px"></i><i data-k="pricing" style="--h:36px"></i><i data-k="testimonials" style="--h:28px"></i><i data-k="faq" style="--h:24px" class="on"></i><i data-k="contact" style="--h:28px"></i><i data-k="footers" style="--h:24px"></i></div>
       <div class="foot-groups"><div>
-        <div class="foot-g"><h3>Top of <em>the page</em></h3><a href="../nav-lab/index.html" data-k="nav"><span>02</span><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html" data-k="heroes"><span>03</span><b>Hero Lab</b><small>29 heroes</small></a></div>
-        <div class="foot-g"><h3>What <em>it is</em></h3><a href="../stats-lab/index.html" data-k="stats"><span>04</span><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html" data-k="gallery"><span>05</span><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html" data-k="features"><span>06</span><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html" data-k="process"><span>07</span><b>How It Works Lab</b><small>23 recipes</small></a></div></div><div>
-        <div class="foot-g"><h3>Why <em>trust it</em></h3><a href="../team-lab/index.html" data-k="team"><span>08</span><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html" data-k="pricing"><span>09</span><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html" data-k="testimonials"><span>10</span><b>Testimonials Lab</b><small>23 recipes</small></a></div>
-        <div class="foot-g"><h3>Close <em>the page</em></h3><a href="../faq-lab/index.html" data-k="faq" aria-current="page"><span>11</span><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html" data-k="contact"><span>12</span><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html" data-k="footers"><span>13</span><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html" data-k="moments"><span>14</span><b>Moments Lab</b><small>8 moments</small></a></div></div>
+        <div class="foot-g"><h3>Top of <em>the page</em></h3><a href="../nav-lab/index.html" data-k="nav"><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html" data-k="heroes"><b>Hero Lab</b><small>29 heroes</small></a></div>
+        <div class="foot-g"><h3>What <em>it is</em></h3><a href="../stats-lab/index.html" data-k="stats"><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html" data-k="gallery"><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html" data-k="features"><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html" data-k="process"><b>How It Works Lab</b><small>23 recipes</small></a></div></div><div>
+        <div class="foot-g"><h3>Why <em>trust it</em></h3><a href="../team-lab/index.html" data-k="team"><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html" data-k="pricing"><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html" data-k="testimonials"><b>Testimonials Lab</b><small>23 recipes</small></a></div>
+        <div class="foot-g"><h3>Close <em>the page</em></h3><a href="../faq-lab/index.html" data-k="faq" aria-current="page"><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html" data-k="contact"><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html" data-k="footers"><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html" data-k="moments"><b>Moments Lab</b><small>8 moments</small></a></div></div>
       </div>
     </nav>
   </div>

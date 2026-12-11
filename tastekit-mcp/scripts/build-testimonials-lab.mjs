@@ -155,7 +155,7 @@ ${renders.join("\n")}
 ${bar("testimonials", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 09 · Testimonials Lab</span><span>${FEATURES.length} recipes · ${FEATURE_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
+    <p class="hl-k mono rv"><span>Testimonials Lab</span><span>${FEATURES.length} recipes · ${FEATURE_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[FEATURES.length] ?? FEATURES.length} ways</span><em>to let customers speak.</em></h1>
     <p class="hl-side rv" style="--d:.15s">A testimonials section is not three white cards with five gold stars. Each recipe here was studied from 808 Dribbble shots (about 360 looked at closely): what makes each voice believable (one quote set huge, a wall of many, a measured result, faces and videos, the letter or message it came on, a score with its source), what it needs from the client, and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.</p>
   </section>

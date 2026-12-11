@@ -136,7 +136,7 @@ const labCard = (s) => {
   const [name, text] = (LAB_COPY[s.dir] ?? LAB_COPY["moments-lab"])();
   return `<article class="lab">
     <div class="lab-copy rv">
-      <p class="mono lab-k">Lab ${pad(s.lab)}</p>
+      <p class="mono lab-k">Lab</p>
       <h3 class="lab-name">${name}</h3>
       <p class="lab-text">${text}</p>
       <a class="lab-go u" href="${s.dir}/index.html">Enter the lab&nbsp;→</a>

@@ -136,7 +136,7 @@ ${renders.join("\n")}
 ${bar("heroes", "..")}
 <main>
   <section class="hl-intro" aria-labelledby="hl-title">
-    <p class="hl-k mono rv"><span>Lab 02 · Hero Lab</span><span>${HEROES.length} recipes · ${HERO_FAMILIES.length} families · ${DEPTHS.length} depth orders</span></p>
+    <p class="hl-k mono rv"><span>Hero Lab</span><span>${HEROES.length} recipes · ${HERO_FAMILIES.length} families · ${DEPTHS.length} depth orders</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[HEROES.length] ?? HEROES.length} ways</span><em>to open a page.</em></h1>
     <p class="hl-side rv" style="--d:.15s">Each hero is a recipe, not a picture: which layer sits in front, how big the type runs and where its baseline falls, what the image must leave free, the small objects that surround the headline, and how it is rebuilt for a phone. TasteKit picks one for every brief; you can also ask for one by name.</p>
   </section>

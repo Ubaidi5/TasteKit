@@ -66,7 +66,7 @@ button { font: inherit; color: inherit; }
 .labs-intro a[aria-current="page"] { color: var(--accent); }
 .labs-g h3 { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font: 400 21px/1.1 var(--serif); }
 .labs-g h3 em { color: var(--muted); }
-.labs-g a { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; padding: 9px 0; min-height: 44px; }
+.labs-g a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-items: baseline; padding: 9px 0; min-height: 44px; }
 .labs-g a span { font: 500 10px/1 var(--mono); color: var(--muted); grid-row: span 2; padding-top: 3px; }
 .labs-g a b { font-weight: 500; font-size: 15px; transition: transform .4s var(--ease); }
 .labs-g a small { font: 400 10.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .02em; }
@@ -119,7 +119,7 @@ button { font: inherit; color: inherit; }
 .foot-g + .foot-g { padding-top: 40px; }
 .foot-g h3 { margin: 0 0 6px; font: 400 22px/1.1 var(--serif); }
 .foot-g h3 em { color: var(--night-muted); }
-.foot-g a { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; min-height: 44px; padding-block: 11px; border-bottom: 1px solid var(--night-rule); }
+.foot-g a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 10px; min-height: 44px; padding-block: 11px; border-bottom: 1px solid var(--night-rule); }
 .foot-g a span:first-child { font: 500 10px/1 var(--mono); color: var(--night-muted); }
 .foot-g a b { font-weight: 500; font-size: 15.5px; transition: transform .45s var(--ease), color .3s; }
 .foot-g a small { font: 400 11px/1 var(--mono); color: var(--night-muted); letter-spacing: .02em; }
@@ -144,8 +144,8 @@ export const bar = (active, base = ".") => {
   const cur = all[i], prev = all[i - 1], next = all[i + 1];
   const step = (l, dir) => l ? `<a class="here-step" href="${base}/${l.href}/index.html" aria-label="${dir === "prev" ? "Previous" : "Next"}: ${l.name}" title="${l.name}">${dir === "prev" ? "←" : "→"}</a>`
     : dir === "prev" ? `<a class="here-step" href="${base}/index.html#work" aria-label="Previous: all work" title="All work">←</a>` : `<span class="here-step" aria-disabled="true" aria-hidden="true">→</span>`;
-  const here = cur ? `<div class="here">${step(prev, "prev")}<p class="here-now" aria-label="You are on ${cur.name}, ${cur.n} of ${all.length + 1}"><span>${cur.n}</span><b>${cur.name.replace(/ Lab$/, "")}</b><i>LAB</i></p>${step(next, "next")}</div>`
-    : `<div class="here"><p class="here-now"><span>01</span><b>All work</b></p><a class="here-step" href="${base}/${all[0].href}/index.html" aria-label="Next: ${all[0].name}" title="${all[0].name}">→</a></div>`;
+  const here = cur ? `<div class="here">${step(prev, "prev")}<p class="here-now" aria-label="You are on ${cur.name}"><b>${cur.name.replace(/ Lab$/, "")}</b><i>LAB</i></p>${step(next, "next")}</div>`
+    : `<div class="here"><p class="here-now"><b>All work</b></p><a class="here-step" href="${base}/${all[0].href}/index.html" aria-label="Next: ${all[0].name}" title="${all[0].name}">→</a></div>`;
   return `<header class="bar" id="bar">
   <a class="mark" href="${base}/index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
   ${here}
@@ -153,7 +153,7 @@ export const bar = (active, base = ".") => {
   <nav class="labs-panel" id="labs-panel" aria-label="All labs, in page order" hidden>
     <div class="labs-in">
       <div class="labs-intro"><p>Every section of a page, each a catalog of recipes with a desktop and a phone plan. In page order.</p><a class="u labs-all"${active === "work" ? ' aria-current="page"' : ""} href="${base}/index.html#work">All work →</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a></div>
-      ${LABS.map((g) => `<div class="labs-g"><h3>${g.groups[0]} <em>${g.groups[1]}</em></h3>${g.labs.map((l) => `<a href="${base}/${l.href}/index.html"${l.key === active ? ' aria-current="page"' : ""}><span>${l.n}</span><b>${l.name}</b><small>${l.count}</small></a>`).join("")}</div>`).join("\n      ")}
+      ${LABS.map((g) => `<div class="labs-g"><h3>${g.groups[0]} <em>${g.groups[1]}</em></h3>${g.labs.map((l) => `<a href="${base}/${l.href}/index.html"${l.key === active ? ' aria-current="page"' : ""}><b>${l.name}</b><small>${l.count}</small></a>`).join("")}</div>`).join("\n      ")}
     </div>
   </nav>
 </header>
@@ -196,7 +196,7 @@ export const foot = (base = ".", active = "") => `<footer class="foot">
       <p class="mono"><span>The labs, in page order</span><span>${ALL_LABS.length} labs</span></p>
       <div class="foot-page" aria-hidden="true">${ALL_LABS.filter((l) => l.h).map((l) => `<i data-k="${l.key}" style="--h:${l.h * 2}px"${l.key === active ? ' class="on"' : ""}></i>`).join("")}</div>
       <div class="foot-groups">${[LABS.slice(0, 2), LABS.slice(2)].map((col) => `<div>${col.map((g) => `
-        <div class="foot-g"><h3>${g.groups[0]} <em>${g.groups[1]}</em></h3>${g.labs.map((l) => `<a href="${base}/${l.href}/index.html" data-k="${l.key}"${l.key === active ? ' aria-current="page"' : ""}><span>${l.n}</span><b>${l.name}</b><small>${l.count}</small></a>`).join("")}</div>`).join("")}</div>`).join("")}
+        <div class="foot-g"><h3>${g.groups[0]} <em>${g.groups[1]}</em></h3>${g.labs.map((l) => `<a href="${base}/${l.href}/index.html" data-k="${l.key}"${l.key === active ? ' aria-current="page"' : ""}><b>${l.name}</b><small>${l.count}</small></a>`).join("")}</div>`).join("")}</div>`).join("")}
       </div>
     </nav>
   </div>
