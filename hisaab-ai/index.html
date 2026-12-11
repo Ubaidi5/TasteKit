@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="en-PK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hisaab AI · AI bookkeeping for Pakistani freelancers, from bank SMS to tax summary</title>
+<meta name="description" content="Hisaab AI reads the bank SMS and invoices already on your phone, keeps the ledger and files your tax summary. 14 days free, then Rs 1,500 a month.">
+<meta name="theme-color" content="#090b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Imbue:wght@500&family=Geist+Mono:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=supreme@400,500&display=swap" rel="stylesheet"> <!-- Supreme (Fontshare) -->
+<style>
+/* ===== Tokens (from tastekit-spec.md, as-is) ===== */
+:root {
+  --primary: #68D895;
+  --secondary: #6AC0B5;
+  --neutral-tint: #6B8496;
+  --primary-50: #EEFAF2; --primary-100: #DFF5E6; --primary-200: #C0EACD; --primary-300: #68D895; --primary-400: #63C288; --primary-500: #31A868; --primary-600: #008B4F; --primary-700: #036D3D; --primary-800: #00532D; --primary-900: #013B1E; --primary-950: #00220F;
+  --secondary-50: #F0F9F8; --secondary-100: #E1F3F0; --secondary-200: #C5E6E1; --secondary-300: #9ED4CC; --secondary-400: #6AC0B5; --secondary-500: #49A096; --secondary-600: #29857B; --secondary-700: #106960; --secondary-800: #02514A; --secondary-900: #013934; --secondary-950: #01201D;
+  --neutral-50: #F9FAFC; --neutral-100: #F0F3F5; --neutral-200: #DADDDF; --neutral-300: #C4C8CA; --neutral-400: #9EA2A5; --neutral-500: #777B7E; --neutral-600: #5A5E61; --neutral-700: #424649; --neutral-800: #282C2E; --neutral-900: #151819; --neutral-950: #090B0D;
+  --bg: var(--neutral-950);
+  --surface: var(--neutral-900);
+  --text: var(--neutral-100);
+  --muted: var(--neutral-400);
+  --border: var(--neutral-800);
+  --accent: var(--primary-300);
+  --accent-text: var(--neutral-950);
+  --highlight: var(--primary-300);
+}
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.038) h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.079) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.171) h);
+    --primary-300: var(--primary);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.182) h);
+    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.16) h);
+    --primary-600: oklch(from var(--primary) 0.56 min(calc(c * 1), 0.138) h);
+    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.115) h);
+    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.096) h);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.076) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.054) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.034) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.072) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.156) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.146) h);
+    --secondary-400: var(--secondary);
+    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.114) h);
+    --secondary-600: oklch(from var(--secondary) 0.56 min(calc(c * 1), 0.098) h);
+    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.082) h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.068) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.054) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.038) h);
+    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.0024 h);
+    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0039 h);
+    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.0048 h);
+    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.0054 h);
+    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.006 h);
+    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.0066 h);
+    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.0072 h);
+    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.0072 h);
+    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.0066 h);
+    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.0054 h);
+    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0045 h);
+  }
+}
+:root {
+  --font-display: "Imbue", Georgia, serif;
+  --font-body: "Supreme", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --radius: 10px; --radius-button: 6px; --radius-input: 6px; --radius-card: 10px; --radius-image: 10px; --radius-pill: 999px;
+  --control-sm: 36px; --control-md: 40px; --control-lg: 48px; --control-px: 20px; --input-h: 44px; --touch-min: 44px;
+  --space-section: 72px; --space-section-sm: 40px;
+  --shadow-overlay: 0 12px 32px -12px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.06);
+  --ease: cubic-bezier(.19,1,.22,1); /* the motion system's one easing */
+  --ease-sheet: cubic-bezier(.32,.72,0,1);
+  --text-sm: 0.667rem; --text-base: 1.000rem; --text-lg: 1.500rem; --text-xl: 2.250rem; --text-2xl: 3.375rem; --text-3xl: 5.063rem; --text-4xl: 7.594rem;
+  --text-hero: clamp(3rem, 9vw, 8.5rem);
+  --bar: 64px;
+  --pad: clamp(20px, 4vw, 40px);
+}
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--text-base); -webkit-font-smoothing: antialiased; }
+h1, .display { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; font-synthesis: none; }
+h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.01em; text-wrap: balance; font-synthesis: none; }
+body { font-size: 16px; font-weight: 400; line-height: 1.55; }
+h1 em, h1 i, h2 em, h2 i { font-style: normal; }
+@media (max-width: 767px) { h2 { line-height: 1.23; letter-spacing: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--bar) + 12px); }
+html.lock { overflow: hidden; }
+body { margin: 0; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--neutral-50); outline-offset: 3px; border-radius: var(--radius-button); }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 100; background: var(--neutral-50); color: var(--neutral-950); padding: 12px 16px; border-radius: var(--radius-button); font-weight: 500; }
+.skip:focus { top: 12px; }
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: var(--pad); }
+.num, .tab { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); }
+
+/* figure labels: the page's one motif (one numbered series: the sections) */
+.fig { font: 500 .75rem/1.2 var(--font-mono, ui-monospace, monospace); letter-spacing: .04em; color: var(--neutral-500); font-variant-numeric: tabular-nums; }
+.fig b { font-weight: 500; color: var(--neutral-300); }
+
+/* buttons: primary = inverse of the background; second action = ghost */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--control-md); padding: 0 var(--control-px); border-radius: var(--radius-button); border: 1px solid transparent; font: 500 15px/1 var(--font-body); text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color .3s cubic-bezier(.25,1,.5,1), border-color .3s cubic-bezier(.25,1,.5,1), transform .15s cubic-bezier(.4,0,.2,1); }
+.btn:active { transform: scale(.97); transition-duration: .05s; }
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+.btn-primary { background: var(--neutral-50); color: var(--neutral-950); }
+.btn-primary:hover { background: var(--neutral-200); }
+.btn-ghost { background: transparent; border-color: var(--neutral-700); color: var(--text); }
+.btn-ghost:hover { background: var(--neutral-900); border-color: var(--neutral-600); }
+.btn-lg { min-height: var(--control-lg); padding: 0 24px; font-size: 16px; }
+.btn-sm { min-height: var(--control-sm); padding: 0 16px; font-size: 14px; position: relative; }
+.btn-sm::before { content: ""; position: absolute; inset: -4px 0; } /* 44px hit area */
+.kbd { font: 500 11px/1 var(--font-mono); padding: 3px 6px; border: 1px solid var(--neutral-700); border-radius: var(--radius-button); color: var(--neutral-300); }
+
+/* ===== Header: mega-products ===== */
+.site { position: sticky; top: 0; z-index: 50; background: color-mix(in oklch, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+@media (prefers-reduced-transparency: reduce) { .site { background: var(--bg); backdrop-filter: none; } }
+.bar { height: var(--bar); display: flex; align-items: center; gap: 24px; max-width: 1440px; margin-inline: auto; padding-inline: var(--pad); }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 500 18px/1 var(--font-body); letter-spacing: -0.01em; min-height: 44px; }
+.logo svg { width: 26px; height: 26px; }
+.logo .ai { font-family: var(--font-mono); font-size: 13px; padding: 3px 5px; border: 1px solid var(--neutral-700); border-radius: var(--radius-button); color: var(--neutral-300); }
+.main-nav { flex: 1; }
+.main-nav > ul { display: flex; align-items: center; gap: 4px; }
+.main-nav > ul > li { position: relative; }
+.nav-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; background: none; border-radius: var(--radius-button); font: 500 15px/1 var(--font-body); color: var(--neutral-300); text-decoration: none; cursor: pointer; transition: color .12s var(--ease), background-color .12s var(--ease); }
+.nav-link:hover, .nav-link[aria-expanded="true"] { color: var(--neutral-50); background: var(--neutral-900); }
+.nav-link svg { width: 10px; height: 10px; transition: transform .18s var(--ease); }
+.nav-link[aria-expanded="true"] svg { transform: rotate(180deg); }
+.bar-end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.signin { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-weight: 500; font-size: 15px; color: var(--neutral-300); }
+.signin:hover { color: var(--neutral-50); }
+.menu-btn { display: none; min-height: 44px; min-width: 64px; padding: 0 14px; border: 1px solid var(--neutral-700); background: none; border-radius: var(--radius-button); font-weight: 500; cursor: pointer; }
+
+/* mega panel (dropdown-slide-fade: 4–6px toward the trigger, 180ms in, 120ms out) */
+.mega { position: absolute; top: calc(100% + 10px); left: 0; width: min(760px, 80vw); display: grid; grid-template-columns: 1fr 1fr 220px; gap: 4px; padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-overlay), inset 0 1px 0 rgb(255 255 255 / .04);
+  transition: opacity .18s cubic-bezier(.16,1,.3,1), transform .18s cubic-bezier(.16,1,.3,1); }
+.mega[hidden] { display: none; }
+@starting-style { .mega { opacity: 0; transform: translateY(-6px); } }
+.mega.sol { grid-template-columns: 1fr 1fr; width: min(600px, 80vw); }
+.mi { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; min-height: 64px; padding: 12px; border-radius: var(--radius-button); text-decoration: none; }
+.mi:hover { background: var(--neutral-800); }
+.mi svg { width: 32px; height: 32px; color: var(--neutral-300); }
+.mi b { display: block; font-weight: 500; font-size: 15px; color: var(--neutral-50); }
+.mi span { display: block; font-size: 13.5px; line-height: 1.35; color: color-mix(in oklch, var(--neutral-100) 60%, transparent); }
+.mega-foot { grid-column: 1 / 3; display: flex; justify-content: space-between; align-items: center; margin-top: 4px; padding: 12px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+.mega-foot a { color: var(--neutral-200); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.mega-foot a:hover { text-decoration: underline; }
+.feat { grid-column: 3; grid-row: 1 / span 3; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: var(--radius-button); background: var(--neutral-950); border: 1px solid var(--border); text-decoration: none; }
+.feat .sms-mini { font: 400 11.5px/1.45 var(--font-mono); color: var(--neutral-300); padding: 10px; border-radius: var(--radius-button); background: var(--neutral-900); border: 1px solid var(--border); }
+.feat b { font-weight: 500; color: var(--neutral-50); }
+.feat span { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+
+@media (max-width: 1023px) {
+  .main-nav, .signin { display: none; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .bar { gap: 12px; }
+}
+
+/* ===== Sheets (drawer-sheet on phones; centred dialog on desktop) ===== */
+dialog { color: var(--text); }
+.sheet { background: var(--surface); border: 1px solid var(--border); padding: 0; }
+.sheet::backdrop { background: rgb(0 0 0 / 0); transition: background .5s, overlay .5s allow-discrete, display .5s allow-discrete; }
+.sheet[open]::backdrop { background: rgb(0 0 0 / .55); }
+@starting-style { .sheet[open]::backdrop { background: rgb(0 0 0 / 0); } }
+.menu-sheet { margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; border: 0; border-radius: 0; background: var(--bg);
+  transform: translateY(100%); transition: transform .5s var(--ease-sheet), overlay .5s allow-discrete, display .5s allow-discrete; }
+.menu-sheet[open] { transform: none; }
+@starting-style { .menu-sheet[open] { transform: translateY(100%); } }
+.menu-in { min-height: 100%; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom); }
+.menu-top { position: sticky; top: 0; height: var(--bar); display: flex; align-items: center; justify-content: space-between; padding-inline: var(--pad); background: var(--bg); border-bottom: 1px solid var(--border); z-index: 1; }
+.menu-close { min-height: 44px; min-width: 64px; padding: 0 14px; border: 1px solid var(--neutral-700); background: none; border-radius: var(--radius-button); font-weight: 500; cursor: pointer; }
+.m-list { padding: 8px var(--pad); }
+.m-list > li { border-bottom: 1px solid var(--border); }
+.m-row { width: 100%; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0; border: 0; background: none; font: 500 18px/1.2 var(--font-body); color: var(--neutral-50); text-decoration: none; text-align: left; cursor: pointer; }
+.m-row svg { width: 12px; height: 12px; transition: transform .18s var(--ease); }
+.m-row[aria-expanded="true"] svg { transform: rotate(180deg); }
+.m-sub { padding-bottom: 8px; }
+.m-sub a { display: block; min-height: 56px; padding: 8px 0 8px 12px; text-decoration: none; border-left: 1px solid var(--neutral-700); }
+.m-sub b { display: block; font-weight: 500; font-size: 16px; }
+.m-sub span { display: block; font-size: 14px; color: var(--muted); }
+.m-foot { margin-top: auto; display: grid; gap: 10px; padding: 16px var(--pad) 24px; }
+.m-foot .btn { width: 100%; min-height: 52px; }
+
+.start { width: min(460px, calc(100% - 32px)); border-radius: var(--radius-card); padding: 28px; margin: auto;
+  opacity: 0; transition: opacity .22s var(--ease), overlay .22s allow-discrete, display .22s allow-discrete; }
+.start[open] { opacity: 1; }
+@starting-style { .start[open] { opacity: 0; } }
+@media (max-width: 767px) {
+  .start { width: 100%; max-width: none; margin: auto 0 0; border-radius: var(--radius-card) var(--radius-card) 0 0; padding: 24px var(--pad) calc(24px + env(safe-area-inset-bottom)); opacity: 1;
+    transform: translateY(100%); transition: transform .5s var(--ease-sheet), overlay .5s allow-discrete, display .5s allow-discrete; }
+  .start[open] { transform: none; }
+  @starting-style { .start[open] { transform: translateY(100%); } }
+}
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet::backdrop { transition: none; } }
+.start h2 { font-size: clamp(2rem, 5vw, 2.6rem); margin: 10px 0 8px; }
+.start p { color: var(--muted); }
+.start form { display: grid; gap: 12px; margin-top: 20px; }
+.start label { font-weight: 500; font-size: 14px; }
+.start input { height: var(--input-h); padding: 0 14px; border-radius: var(--radius-input); border: 1px solid var(--neutral-700); background: var(--bg); color: var(--text); font: 400 16px/1 var(--font-body); }
+.start input:focus-visible { outline: 2px solid var(--neutral-50); outline-offset: 1px; }
+.start .err { color: var(--neutral-200); font-size: 14px; min-height: 1.4em; }
+.start .btn { width: 100%; }
+.start .x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; background: none; border-radius: var(--radius-button); cursor: pointer; display: grid; place-items: center; }
+.start .x:hover { background: var(--neutral-800); }
+.start .done { display: none; }
+.start.is-done form { display: none; }
+.start.is-done .done { display: block; margin-top: 16px; }
+
+/* ===== Background runtime base + silk-folds (from the background recipe) ===== */
+.bg { position: relative; isolation: isolate; overflow: clip; background: var(--bg); color: var(--text); }
+.bg > .bg-art, .bg > .bg-scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.bg-art > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; }
+.bg-art > canvas.is-on { opacity: 1; }
+.bg.is-paused * { animation-play-state: paused !important; }
+.bg-content { position: relative; }
+.bg-silk-folds { --bg-c1: var(--primary-950); --bg-c2: var(--primary-700); --bg-c3: var(--primary-200); background: var(--bg-c1); color: var(--neutral-50); }
+.bg-silk-folds > .bg-art { background: linear-gradient(120deg, var(--bg-c1) 30%, color-mix(in oklch, var(--bg-c2) 70%, var(--bg-c1)) 60%, var(--bg-c1)); }
+/* Centred copy, so the 62% scrim sits behind the centre column instead of the left side (see NOTES.md) */
+.bg-silk-folds > .bg-scrim { background:
+  radial-gradient(60% 48% at 50% 34%, color-mix(in oklch, var(--bg-c1) 70%, transparent) 0 55%, transparent 100%),
+  linear-gradient(180deg, transparent 55%, color-mix(in oklch, var(--bg) 80%, transparent) 100%); }
+@media (max-width: 600px) { .bg-silk-folds > .bg-scrim { background: linear-gradient(180deg, color-mix(in oklch, var(--bg-c1) 66%, transparent) 0 62%, color-mix(in oklch, var(--bg) 85%, transparent) 100%); } }
+
+/* ===== Hero: claim-stat-shelf ===== */
+.hero { min-height: calc(100svh - var(--bar)); display: grid; align-items: center; border-bottom: 1px solid var(--border); }
+.hero-in { padding-block: clamp(56px, 10vh, 112px) clamp(40px, 7vh, 72px); text-align: center; display: grid; justify-items: center; }
+.hero h1 { font-size: clamp(3rem, 6.5vw, 6rem); line-height: 1.05; letter-spacing: -0.01em; max-width: 16ch; color: var(--neutral-50); }
+.hero h1 span { display: block; }
+.hero-sub { margin-top: 24px; max-width: 46ch; font-size: 18px; line-height: 1.5; color: color-mix(in oklch, var(--neutral-50) 82%, transparent); }
+.hero-act { margin-top: 32px; display: grid; justify-items: center; gap: 12px; }
+.btn-glow { min-height: 52px; padding: 0 28px; border-radius: var(--radius-pill); background: var(--neutral-50); color: var(--neutral-950); font-size: 16px;
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--primary-300) 40%, transparent), 0 0 32px -4px color-mix(in oklch, var(--primary-300) 55%, transparent); }
+.btn-glow:hover { background: var(--primary-50); }
+.price-note { font-size: 14px; color: color-mix(in oklch, var(--neutral-50) 78%, transparent); }
+.price-note b { font-weight: 500; color: var(--neutral-50); }
+.shelf { margin-top: clamp(40px, 7vh, 72px); width: min(1080px, 100%); padding: 14px; border-radius: 20px; text-align: left;
+  background: color-mix(in oklch, var(--neutral-950) 55%, transparent); border: 1px solid color-mix(in oklch, var(--neutral-50) 12%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background-image: radial-gradient(color-mix(in oklch, var(--neutral-50) 10%, transparent) 1px, transparent 1.2px); background-size: 12px 12px; }
+@media (prefers-reduced-transparency: reduce) { .shelf { backdrop-filter: none; background-color: var(--neutral-950); } }
+.shelf-cap { display: flex; justify-content: space-between; gap: 12px; padding: 2px 6px 12px; color: var(--neutral-400); }
+.shelf-cap .fig { color: var(--neutral-400); }
+.shelf-cap .fig b { color: var(--neutral-200); }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stat { position: relative; padding: 14px 14px 12px; border-radius: var(--radius-card); background: var(--neutral-50); color: var(--neutral-950); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6); display: grid; grid-template-rows: auto auto auto 1fr; min-height: 168px; }
+.st-label { font-size: 13px; font-weight: 500; color: var(--neutral-950); }
+.st-label span { color: var(--neutral-500); }
+.st-num { margin-top: 6px; font: 500 clamp(1.5rem, 2.3vw, 2rem)/1.05 var(--font-body); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-num small { font-size: .5em; letter-spacing: 0; color: var(--neutral-600); margin-right: 3px; }
+.st-chg { margin-top: 4px; font: 500 12px/1.3 var(--font-mono); color: var(--neutral-600); }
+.st-chg.up { color: var(--primary-700); }
+.spark { align-self: end; width: 100%; height: 44px; margin-top: 10px; color: var(--neutral-700); overflow: visible; }
+.spark .pos { color: var(--primary-600); }
+.spark .draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js-anim .spark .draw { stroke-dashoffset: 1; animation: draw 1.1s var(--ease) .25s forwards; }
+.js-anim .spark .bar-r { transform: scaleY(.0001); transform-box: fill-box; transform-origin: bottom; animation: grow .9s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes grow { to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js-anim .spark .draw { stroke-dashoffset: 0; animation: none; } .js-anim .spark .bar-r { transform: none; animation: none; } }
+
+@media (max-width: 1023px) { .cards { grid-template-columns: repeat(4, 22vw); justify-content: center; } .stat { min-height: 150px; } }
+@media (max-width: 767px) {
+  .hero { min-height: auto; }
+  .hero-in { padding-block: 40px 40px; }
+  .hero h1 { font-size: clamp(2.4rem, 10.5vw, 3rem); line-height: 1.08; }
+  .hero-sub { font-size: 16px; margin-top: 16px; }
+  .hero-act { width: 100%; margin-top: 24px; }
+  .hero-act .btn { width: 100%; }
+  .shelf { margin-top: 28px; padding: 10px; }
+  .shelf-cap { flex-direction: column; gap: 4px; padding-bottom: 10px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .stat { min-height: 0; padding: 12px; }
+  .st-chg .txt { display: none; }
+  .spark { height: 32px; }
+}
+
+/* ===== Frame: 200px sticky rail + fluid content ===== */
+.frame { max-width: 1480px; margin-inline: auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 0; padding-inline: var(--pad);
+  background-image: radial-gradient(color-mix(in oklch, var(--neutral-50) 6%, transparent) 1px, transparent 1.3px); background-size: 24px 24px; }
+.rail { position: relative; border-right: 1px solid var(--border); }
+.rail-in { position: sticky; top: calc(var(--bar) + 32px); padding: 40px 16px 40px 0; display: grid; gap: 28px; }
+.rail ol { display: grid; gap: 2px; }
+.rail a { position: relative; display: grid; grid-template-columns: 28px 1fr; align-items: center; min-height: 44px; padding-left: 12px; text-decoration: none; font-size: 14px; color: var(--muted); border-radius: var(--radius-button); }
+.rail a .fig { color: var(--neutral-600); }
+.rail a:hover { color: var(--neutral-50); }
+.rail a[aria-current="true"] { color: var(--neutral-50); font-weight: 500; }
+.rail a[aria-current="true"]::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 2px; border-radius: 2px; background: var(--neutral-50); }
+.rail a[aria-current="true"] .fig { color: var(--neutral-300); }
+.rail-price { padding: 14px 0 0; border-top: 1px solid var(--border); display: grid; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.rail-price b { display: block; font: 500 1.6rem/1 var(--font-display); color: var(--neutral-50); }
+.content { min-width: 0; }
+@media (max-width: 1023px) {
+  .frame { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+  .rail { display: none; }
+}
+
+/* ===== Proof: scrubbed statement + bank list ===== */
+.scrub { --p: 1; --scrub-dim: .16; height: 240vh; height: 240svh; position: relative; }
+.scrub-stage { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100svh - var(--bar)); display: grid; align-content: center; gap: 2rem; padding: 0 clamp(20px, 5vw, 72px); }
+.scrub-label { margin: 0; }
+.scrub-text { margin: 0; max-width: 24ch; font: 500 clamp(2rem, 4.6vw, 4.6rem)/1.05 var(--font-display); letter-spacing: -0.01em; color: var(--neutral-50); font-synthesis: none; }
+.scrub-text .w { opacity: clamp(var(--scrub-dim), calc(var(--p) * var(--n) - var(--i)), 1); }
+@media (prefers-reduced-motion: reduce) {
+  .scrub { height: auto; }
+  .scrub-stage { position: static; height: auto; padding-block: 16vh; }
+  .scrub-text .w { opacity: 1; }
+}
+@media (max-width: 767px) { .scrub-text { line-height: 1.12; } }
+
+.proof { padding: var(--space-section) clamp(20px, 5vw, 72px); border-top: 1px solid var(--border); }
+.proof-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+.proof-head p { color: var(--muted); max-width: 46ch; }
+.names { margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border); }
+.names li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 64px; padding: 0 16px 0 0; border-bottom: 1px solid var(--border); font: 500 clamp(18px, 1.7vw, 24px)/1.2 var(--font-body); letter-spacing: -0.01em; color: var(--neutral-100); }
+.names li .k { font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--neutral-500); }
+.names li.more { grid-column: span 3; font-size: 15px; font-weight: 400; color: var(--muted); }
+.fine { margin-top: 20px; font-size: 14px; color: var(--muted); max-width: 70ch; }
+@media (max-width: 767px) {
+  .proof { padding: var(--space-section-sm) var(--pad); }
+  .proof-head { grid-template-columns: 1fr; gap: 16px; }
+  .names { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .names li { min-height: 52px; font-size: 17px; }
+  .names li.more { grid-column: 1 / -1; }
+}
+
+/* ===== Features: visual-band-captions inside stacked-sticky-sections ===== */
+.stack { border-top: 1px solid var(--border); }
+.stack-panel { position: sticky; top: var(--bar); min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--bar)); display: grid; align-items: center;
+  background: var(--bg); border-top: 1px solid var(--border);
+  box-shadow: 0 -24px 48px -28px color-mix(in oklch, var(--neutral-950) 30%, transparent); }
+.stack-panel:nth-child(even) { background: var(--surface); }
+.stack-inner { padding: clamp(32px, 7vh, 80px) clamp(20px, 5vw, 72px); }
+.stack-panel.is-tall { position: relative; }
+@media (prefers-reduced-motion: reduce) { .stack-panel { position: relative; box-shadow: none; } }
+@media (max-width: 767px) { .stack-panel { position: relative; min-height: 0; box-shadow: none; } .stack-inner { padding: var(--space-section-sm) var(--pad); } } /* features phone rule: nothing pins below 768px */
+
+.fhead { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.fhead h2 .l1, .fhead h2 .l2 { display: block; }
+.fhead h2 .l2 { padding-left: 18%; color: var(--muted); }
+.fhead p { color: var(--muted); max-width: 48ch; }
+.fhead .fig { display: block; margin-bottom: 18px; }
+
+/* the wide visual: SMS -> ledger line -> tax summary */
+.band { position: relative; margin-top: 40px; border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; background: var(--neutral-950);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .04); }
+.band::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(color-mix(in oklch, var(--neutral-50) 5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--neutral-50) 5%, transparent) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
+.band-grid { position: relative; display: grid; grid-template-columns: 1fr 56px 1fr 56px 1fr; align-items: center; padding: 40px 32px; min-height: 300px; }
+.node { border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); padding: 16px; min-height: 176px; display: grid; align-content: start; gap: 10px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .04); }
+.node .hd { display: flex; justify-content: space-between; font: 500 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--neutral-500); }
+.sms-type { font: 400 13px/1.55 var(--font-mono); color: var(--neutral-200); min-height: 6.2em; white-space: pre-wrap; }
+.sms-type::after { content: "▍"; color: var(--neutral-400); animation: blink 1s steps(1) infinite; }
+.band.is-idle .sms-type::after { animation: none; opacity: 0; }
+@keyframes blink { 50% { opacity: 0; } }
+.lline { display: grid; gap: 6px; font-size: 14px; }
+.lline > div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 6px; border-bottom: 1px dashed var(--neutral-800); opacity: .18; transition: opacity .3s var(--ease); }
+.lline > div.on { opacity: 1; }
+.lline span:first-child { color: var(--muted); }
+.amt-pos { color: var(--accent); font-variant-numeric: tabular-nums; }
+.tsum .big { font: 500 1.7rem/1 var(--font-body); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.tsum .sub { font-size: 13px; color: var(--muted); }
+.tsum .bar-t { height: 6px; border-radius: 2px; background: var(--neutral-800); overflow: hidden; }
+.tsum .bar-t i { display: block; height: 100%; width: var(--w, 74%); background: var(--neutral-300); transition: width .9s var(--ease); }
+.wire { position: relative; height: 1px; background: var(--neutral-700); }
+.wire i { position: absolute; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0; }
+.band.flow-1 .w1 i, .band.flow-2 .w2 i { animation: travel .9s var(--ease) forwards; }
+@keyframes travel { 0% { left: 0; opacity: 1; } 100% { left: calc(100% - 7px); opacity: 1; } }
+.band-ctl { position: absolute; right: 10px; bottom: 10px; z-index: 1; min-height: 44px; padding: 0 12px; border: 1px solid var(--neutral-700); background: var(--neutral-950); border-radius: var(--radius-button); font: 500 12px/1 var(--font-mono); color: var(--neutral-300); cursor: pointer; }
+.band-ctl:hover { color: var(--neutral-50); border-color: var(--neutral-500); }
+.caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; }
+.caps > div { padding: 0 24px; border-left: 1px solid var(--border); }
+.caps > div:first-child { padding-left: 0; border-left: 0; }
+.caps h3 { font: 600 15px/1.3 var(--font-body); color: var(--neutral-50); }
+.caps p { margin-top: 6px; font-size: 15px; color: var(--muted); }
+
+@media (max-width: 1023px) { .band-grid { grid-template-columns: 1fr 32px 1fr 32px 1fr; padding: 28px 16px; } .node { min-height: 160px; padding: 12px; } }
+@media (max-width: 767px) {
+  .fhead { grid-template-columns: 1fr; gap: 16px; }
+  .fhead h2 .l2 { padding-left: 0; }
+  .band { margin-top: 24px; }
+  .band::before { display: none; }
+  .band-grid { grid-template-columns: 1fr; gap: 0; padding: 16px 16px 64px; min-height: 0; }
+  .wire { width: 1px; height: 20px; margin-left: 24px; }
+  .wire i { display: none; }
+  .node { min-height: 0; }
+  .sms-type { min-height: 4.6em; }
+  .tsum .big { font-size: 1.4rem; }
+  .caps { grid-template-columns: 1fr; margin-top: 8px; }
+  .caps > div { padding: 20px 0; border-left: 0; border-top: 1px solid var(--border); }
+  .caps > div:first-child { border-top: 0; }
+}
+
+/* detail panels */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.split h2 .l1, .split h2 .l2 { display: block; }
+.split h2 { font-size: clamp(2rem, 3.3vw, 3.25rem); }
+.split h2 .l2 { padding-left: 10%; color: var(--muted); }
+.split .copy p { margin-top: 18px; color: var(--muted); max-width: 44ch; }
+.split .copy .fig { display: block; margin-bottom: 18px; }
+.cmd { margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.screen { border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--neutral-950); box-shadow: inset 0 1px 0 rgb(255 255 255 / .04); overflow: hidden; }
+.screen-bar { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--border); font: 500 12px/1 var(--font-mono); color: var(--neutral-500); }
+.screen-bar .dots { display: flex; gap: 6px; }
+.screen-bar .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--neutral-800); }
+.screen-bar .tabx { padding: 6px 10px; border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius-button) var(--radius-button) 0 0; color: var(--neutral-300); align-self: end; }
+
+/* SMS panel */
+.smsgrid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.thread { padding: 16px; display: grid; gap: 10px; align-content: start; border-right: 1px solid var(--border); }
+.thread .who { font: 500 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--neutral-500); }
+.bubble { padding: 10px 12px; border-radius: var(--radius-card) var(--radius-card) var(--radius-card) 2px; background: var(--neutral-900); border: 1px solid var(--border); font-size: 13.5px; line-height: 1.45; color: var(--neutral-200); }
+.bubble small { display: block; font: 500 11px/1 var(--font-mono); color: var(--neutral-500); margin-bottom: 6px; }
+.bubble.skip-b { opacity: .5; }
+.bubble mark { background: color-mix(in oklch, var(--secondary-400) 22%, transparent); color: var(--secondary-100); border-radius: 2px; padding: 0 2px; }
+.log { padding: 16px; font: 400 12.5px/1.75 var(--font-mono); color: var(--neutral-300); overflow-x: auto; }
+.log .p { color: var(--neutral-500); }
+.log .k { display: inline-block; min-width: 11ch; color: var(--neutral-500); }
+.log .ok { color: var(--accent); }
+
+/* Ledger panel */
+.ledger { width: 100%; }
+.lrow { width: 100%; display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, .9fr) auto; gap: 12px; align-items: center; min-height: 52px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--border); background: none; text-align: left; font-size: 14px; cursor: pointer; transition: background-color .12s var(--ease); }
+.lrow:hover { background: var(--neutral-900); }
+.lrow:focus-visible { outline-offset: -2px; }
+.lrow .d { font: 400 12.5px/1 var(--font-mono); color: var(--neutral-500); }
+.lrow .who { color: var(--neutral-50); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lrow .cat { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lrow .a { font-variant-numeric: tabular-nums; font-weight: 500; text-align: right; white-space: nowrap; }
+.lrow .a.neg { color: var(--neutral-300); }
+.lhead { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, .9fr) auto; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); font: 500 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--neutral-500); }
+.lfoot { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; font-size: 13px; color: var(--muted); }
+.detail { width: min(520px, calc(100% - 32px)); margin: auto; border-radius: var(--radius-card); padding: 0; overflow: hidden; }
+.detail::backdrop { background: rgb(0 0 0 / .55); }
+.detail-card { padding: 24px; display: grid; gap: 16px; }
+.detail-card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.detail-card .top b { font: 500 1.75rem/1 var(--font-body); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.detail-card dl { display: grid; grid-template-columns: 120px 1fr; gap: 8px 16px; font-size: 14px; }
+.detail-card dt { color: var(--muted); }
+.detail-card .src { font: 400 13px/1.5 var(--font-mono); padding: 12px; border-radius: var(--radius-button); background: var(--neutral-950); border: 1px solid var(--border); color: var(--neutral-200); }
+.detail-card .btn { justify-self: start; }
+::view-transition-group(ledger) { animation-duration: .6s; animation-timing-function: cubic-bezier(.19,1,.22,1); }
+::view-transition-old(ledger), ::view-transition-new(ledger) { height: 100%; object-fit: cover; }
+
+/* Tax summary panel */
+.tax { padding: 20px; display: grid; gap: 4px; }
+.tax .ty { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.tax .ty b { font: 500 1.25rem/1.2 var(--font-body); }
+.tax .status { font: 500 12px/1 var(--font-mono); padding: 6px 8px; border-radius: var(--radius-button); border: 1px solid color-mix(in oklch, var(--accent) 45%, transparent); color: var(--accent); white-space: nowrap; }
+.trow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+.trow span:first-child { color: var(--neutral-200); }
+.trow span:first-child small { display: block; color: var(--muted); font-size: 12.5px; }
+.trow .v { font-variant-numeric: tabular-nums; font-weight: 500; text-align: right; }
+.trow.total { border-bottom: 0; padding-top: 16px; }
+.trow.total .v { font-size: 1.35rem; }
+.tax-act { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 10px; font-size: 13px; color: var(--muted); }
+.tax-act .fake-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--radius-button); background: var(--neutral-50); color: var(--neutral-950); font-weight: 500; font-size: 14px; }
+
+@media (max-width: 1023px) { .split { grid-template-columns: 1fr; } }
+@media (max-width: 767px) {
+  .split h2 .l2 { padding-left: 0; }
+  .smsgrid { grid-template-columns: 1fr; }
+  .thread { border-right: 0; border-bottom: 1px solid var(--border); }
+  .lhead { display: none; }
+  .lrow { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who a" "cat d"; row-gap: 2px; padding: 10px 14px; min-height: 60px; }
+  .lrow .who { grid-area: who; } .lrow .a { grid-area: a; } .lrow .cat { grid-area: cat; } .lrow .d { grid-area: d; text-align: right; }
+  .detail-card dl { grid-template-columns: 1fr; gap: 2px; }
+  .detail-card dd { margin-bottom: 8px; }
+}
+
+/* ===== Testimonials: logo-tabs-panel (names as tabs; see NOTES.md) ===== */
+.voices { padding: var(--space-section) clamp(20px, 5vw, 72px); border-top: 1px solid var(--border); }
+.voices > .fig { display: block; text-align: center; }
+.voices h2 { text-align: center; max-width: 22ch; margin: 14px auto 0; }
+.tabs { margin: 36px auto 0; display: flex; justify-content: center; gap: 4px; position: relative; border-bottom: 1px solid var(--border); }
+.tabs [role="tab"] { min-height: 48px; padding: 0 18px; border: 0; background: none; font: 500 16px/1 var(--font-body); color: var(--neutral-500); cursor: pointer; white-space: nowrap; transition: color .12s var(--ease); }
+.tabs [role="tab"]:hover { color: var(--neutral-200); }
+.tabs [role="tab"][aria-selected="true"] { color: var(--neutral-50); }
+.tabs .ul { position: absolute; bottom: -1px; height: 2px; background: var(--neutral-50); left: 0; width: 0; transition: transform .3s var(--ease), width .3s var(--ease); }
+.vpanels { margin-top: 32px; display: grid; }
+.vpanel { grid-area: 1 / 1; display: grid; grid-template-columns: 5fr 7fr; min-height: 440px; border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--border); transition: opacity .25s var(--ease); }
+.vpanel[hidden] { display: grid; visibility: hidden; opacity: 0; }
+.vp-face { position: relative; background: var(--surface); display: grid; align-content: space-between; padding: 24px; background-image: radial-gradient(color-mix(in oklch, var(--neutral-50) 8%, transparent) 1px, transparent 1.3px); background-size: 14px 14px; }
+.vp-face .ini { font: 500 clamp(6rem, 12vw, 10rem)/.85 var(--font-display); letter-spacing: -0.01em; color: var(--neutral-200); }
+.vp-face p { font-size: 14px; color: var(--muted); }
+.vp-face p b { display: block; color: var(--neutral-50); font-weight: 500; font-size: 16px; }
+.vp-quote { background: var(--primary-800); color: var(--primary-50); padding: clamp(24px, 4vw, 48px); display: grid; align-content: space-between; gap: 28px; }
+.vp-quote blockquote { margin: 0; font: 400 clamp(1.3rem, 2vw, 1.75rem)/1.3 var(--font-body); letter-spacing: -0.01em; }
+.vp-quote figcaption { font-size: 15px; color: color-mix(in oklch, var(--primary-50) 80%, transparent); }
+.vp-quote figcaption b { color: var(--primary-50); font-weight: 500; }
+.vp-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 20px; border-top: 1px solid color-mix(in oklch, var(--primary-50) 25%, transparent); }
+.vp-nums b { display: block; font: 500 2rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.vp-nums span { font-size: 13.5px; color: color-mix(in oklch, var(--primary-50) 78%, transparent); }
+.sample-note { margin-top: 16px; text-align: center; font-size: 13px; color: var(--neutral-500); }
+@media (max-width: 767px) {
+  .voices { padding: var(--space-section-sm) var(--pad); }
+  .voices h2 { text-align: left; margin-left: 0; }
+  .voices > .fig { text-align: left; }
+  .tabs { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; border-bottom: 0; gap: 8px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs [role="tab"] { scroll-snap-align: start; min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 0 16px; font-size: 15px; }
+  .tabs [role="tab"][aria-selected="true"] { border-color: var(--neutral-50); box-shadow: inset 0 0 0 1px var(--neutral-50); }
+  .tabs .ul { display: none; }
+  .vpanels { margin-top: 20px; }
+  .vpanel { grid-template-columns: 1fr; min-height: 0; }
+  .vp-face { aspect-ratio: auto; padding: 16px 20px; grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
+  .vp-face .ini { font-size: 4rem; }
+  .vp-quote blockquote { font-size: 17px; line-height: 1.45; }
+  .sample-note { text-align: left; }
+}
+
+/* ===== Pricing: one-price + pricing-objections ===== */
+.pricing { padding: var(--space-section) clamp(20px, 5vw, 72px); border-top: 1px solid var(--border); background: var(--surface); }
+.pricing > .fig { display: block; }
+.p-grid { margin-top: 20px; display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.price { font: 500 clamp(4rem, 10vw, 9.5rem)/.9 var(--font-display); letter-spacing: -0.01em; color: var(--neutral-50); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price .per { display: block; font-size: .42em; line-height: 1; color: var(--muted); margin-top: .18em; }
+.p-line { margin-top: 24px; font-size: 18px; color: var(--neutral-200); max-width: 40ch; }
+.p-act { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.p-cancel { margin-top: 18px; font-size: 14px; color: var(--muted); max-width: 52ch; }
+.incl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; padding-top: 8px; }
+.incl li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.4; }
+.incl svg { width: 16px; height: 16px; margin-top: 3px; color: var(--accent); }
+.incl-h { grid-column: 1 / -1; font: 500 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--neutral-500); padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.objections { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.objections h3 { font: 500 17px/1.3 var(--font-body); color: var(--neutral-50); }
+.objections dl { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+.objections dt { font-weight: 600; font-size: 16.5px; color: var(--neutral-50); }
+.objections dd { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 1023px) { .p-grid { grid-template-columns: 1fr; } .objections dl { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) {
+  .pricing { padding: var(--space-section-sm) var(--pad); }
+  .price { font-size: clamp(3.4rem, 17vw, 4.5rem); }
+  .p-line { font-size: 16px; }
+  .p-act .btn { width: 100%; min-height: 56px; }
+  .p-grid { gap: 0; }
+  .p-left { display: contents; }
+  .incl { order: 2; margin-top: 28px; }
+  .p-cancel { order: 3; }
+  .incl { grid-template-columns: 1fr; }
+  .objections { margin-top: 40px; }
+  .objections dl { grid-template-columns: 1fr; gap: 0; }
+  .objections dl > div { padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .objections dl > div:first-child { padding-top: 0; }
+}
+
+/* ===== Footer: statement-glow-panel ===== */
+.foot { padding: var(--space-section) var(--pad) calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border);
+  background: radial-gradient(50% 40% at 50% 0%, color-mix(in oklch, var(--primary-300) 9%, transparent), transparent 70%), var(--bg); }
+.glow { position: relative; max-width: 1200px; margin-inline: auto; border-radius: 20px; overflow: hidden; text-align: center; padding: clamp(56px, 9vw, 112px) clamp(20px, 5vw, 64px);
+  background: radial-gradient(60% 70% at 50% 110%, color-mix(in oklch, var(--primary-300) 16%, transparent), transparent 70%), color-mix(in oklch, var(--neutral-950) 70%, var(--primary-950));
+  border: 1px solid color-mix(in oklch, var(--primary-300) 18%, var(--border)); }
+.glow .accbar { position: absolute; top: -1px; left: 50%; width: 120px; height: 2px; transform: translateX(-50%); background: var(--accent); border-radius: 2px; box-shadow: 0 0 24px 2px color-mix(in oklch, var(--accent) 60%, transparent); }
+.glow svg.curves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.glow .spot { fill: var(--accent); animation: pulse 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse { 50% { opacity: .35; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .glow .spot { animation: none; } }
+.glow h2 { position: relative; font-size: clamp(2.2rem, 4.4vw, 3.6rem); max-width: 18ch; margin-inline: auto; color: var(--neutral-50); line-height: 1.02; }
+.glow h2 span { display: block; }
+.glow p { position: relative; margin: 20px auto 0; max-width: 50ch; color: color-mix(in oklch, var(--neutral-50) 78%, transparent); }
+.glow .btn { position: relative; margin-top: 32px; }
+.fcols { max-width: 1200px; margin: 56px auto 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; }
+.fcols h3 { font: 500 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--neutral-500); margin-bottom: 12px; }
+.fcols ul a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; color: var(--neutral-200); font-size: 15px; }
+.fcols ul a:hover { color: var(--neutral-50); text-decoration: underline; text-underline-offset: 3px; }
+.fbrand p { margin-top: 12px; max-width: 34ch; color: var(--muted); font-size: 15px; }
+.contact li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: center; min-height: 44px; font-size: 16px; color: var(--neutral-200); }
+.contact svg { width: 16px; height: 16px; color: var(--accent); }
+.contact a { min-height: 44px; }
+.fbottom { max-width: 1200px; margin: 48px auto 0; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 13.5px; color: var(--muted); display: grid; gap: 6px; }
+.fbottom a { color: var(--neutral-300); text-underline-offset: 3px; display: inline-block; padding: 13px 2px; margin-block: -10px; }
+@media (max-width: 1023px) { .fcols { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) {
+  .foot { padding-top: var(--space-section-sm); }
+  .glow { padding: 48px 20px; }
+  .glow h2 { font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.1; }
+  .glow .btn { width: 100%; min-height: 52px; }
+  .fcols { margin-top: 40px; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .fbrand, .fcontact { grid-column: 1 / -1; }
+  .fcols ul a { min-height: 44px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Hisaab AI, home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x=".5" y=".5" width="25" height="25" rx="6" fill="none" stroke="currentColor" opacity=".35"/><path d="M7 18V8m0 5h6m0-5v10M17 18l2-10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="19.5" cy="18" r="1.4" fill="currentColor"/></svg>
+      <span>Hisaab</span><span class="ai" aria-hidden="true">AI</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="mp-product">Product <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="mega" id="mp-product" hidden>
+            <a class="mi" href="#sms"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="6" y="7" width="20" height="14" rx="3"/><path d="M11 21v5l5-5M10.5 12.5h11M10.5 16h7"/></svg><span><b>SMS ledger</b>Reads alerts from 21 banks and wallets</span></a>
+            <a class="mi" href="#ledger"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 5h10l5 5v17H9z"/><path d="M19 5v5h5M12.5 15h8M12.5 19h8M12.5 23h5"/></svg><span><b>Invoice matching</b>Pairs each PDF invoice with its payment</span></a>
+            <a class="mi" href="#tax"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="6" y="6" width="20" height="20" rx="3"/><path d="M11 21l4-5 3 3 4-7"/></svg><span><b>Tax summary</b>The year totalled in the IRIS layout</span></a>
+            <a class="mi" href="#banks"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 12 16 6l11 6M7 12v11m6-11v11m6-11v11m6-11v11M5 26h22"/></svg><span><b>Bank coverage</b>Every alert format Hisaab reads today</span></a>
+            <a class="feat" href="#banks">
+              <span class="fig"><b>Changelog</b> · Dec 2026</span>
+              <span class="sms-mini">Zindigi: Rs 12,000 received from ALI R. Ref 0000</span>
+              <b>Zindigi alerts added</b>
+              <span>Hisaab now reads Zindigi and the new NayaPay alert wording.</span>
+            </a>
+            <div class="mega-foot"><span>Works on Android 10 and later</span><a href="#pricing">Price and trial →</a></div>
+          </div>
+        </li>
+        <li>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="mp-sol">Solutions <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="mega sol" id="mp-sol" hidden>
+            <a class="mi" href="#freelancers"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="16" cy="16" r="10"/><path d="M6 16h20M16 6c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z"/></svg><span><b>Upwork and Fiverr sellers</b>Payoneer and bank fees split out of every payout</span></a>
+            <a class="mi" href="#freelancers"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5" y="9" width="22" height="15" rx="2"/><path d="M12 9V6h8v3M5 15h22"/></svg><span><b>Remote employees paid in USD</b>Monthly salary, withholding and the yearly return</span></a>
+            <a class="mi" href="#freelancers"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 25 22 10l3 3-15 15H7z"/><path d="M19 13l3 3"/></svg><span><b>Designers and writers</b>Local clients paying by JazzCash or bank transfer</span></a>
+            <a class="mi" href="#freelancers"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="12" r="4"/><circle cx="22" cy="12" r="4"/><path d="M4 25c1-4 4-6 7-6s6 2 7 6M17 21c1-1.3 2.8-2 5-2 3 0 6 2 7 6"/></svg><span><b>Two- to five-person studios</b>One ledger per partner, one shared export</span></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#freelancers">Freelancers</a></li>
+        <li><a class="nav-link" href="#pricing">Pricing</a></li>
+        <li><a class="nav-link" href="#faq">Help</a></li>
+      </ul>
+    </nav>
+    <div class="bar-end">
+      <a class="signin" href="https://app.hisaab.example/sign-in">Sign in</a>
+      <button class="btn btn-primary btn-sm" type="button" data-start>Start free</button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<dialog class="sheet menu-sheet" id="menu" aria-label="Menu">
+  <div class="menu-in">
+    <div class="menu-top">
+      <a class="logo" href="#top" aria-label="Hisaab AI, home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x=".5" y=".5" width="25" height="25" rx="6" fill="none" stroke="currentColor" opacity=".35"/><path d="M7 18V8m0 5h6m0-5v10M17 18l2-10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="19.5" cy="18" r="1.4" fill="currentColor"/></svg><span>Hisaab</span><span class="ai" aria-hidden="true">AI</span></a>
+      <button class="menu-close" type="button">Close</button>
+    </div>
+    <nav aria-label="Main, phone">
+      <ul class="m-list">
+        <li>
+          <button class="m-row" type="button" aria-expanded="false" aria-controls="m-product">Product <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="m-sub" id="m-product" hidden>
+            <a href="#sms"><b>SMS ledger</b><span>Reads alerts from 21 banks and wallets</span></a>
+            <a href="#ledger"><b>Invoice matching</b><span>Pairs each PDF invoice with its payment</span></a>
+            <a href="#tax"><b>Tax summary</b><span>The year totalled in the IRIS layout</span></a>
+            <a href="#banks"><b>Bank coverage</b><span>Every alert format Hisaab reads today</span></a>
+          </div>
+        </li>
+        <li>
+          <button class="m-row" type="button" aria-expanded="false" aria-controls="m-sol">Solutions <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="m-sub" id="m-sol" hidden>
+            <a href="#freelancers"><b>Upwork and Fiverr sellers</b><span>Payoneer and bank fees split out of every payout</span></a>
+            <a href="#freelancers"><b>Remote employees paid in USD</b><span>Monthly salary, withholding and the yearly return</span></a>
+            <a href="#freelancers"><b>Designers and writers</b><span>Local clients paying by JazzCash or bank transfer</span></a>
+            <a href="#freelancers"><b>Two- to five-person studios</b><span>One ledger per partner, one shared export</span></a>
+          </div>
+        </li>
+        <li><a class="m-row" href="#freelancers">Freelancers</a></li>
+        <li><a class="m-row" href="#pricing">Pricing</a></li>
+        <li><a class="m-row" href="#faq">Help</a></li>
+      </ul>
+    </nav>
+    <div class="m-foot">
+      <a class="btn btn-ghost" href="https://app.hisaab.example/sign-in">Sign in</a>
+      <button class="btn btn-primary" type="button" data-start>Start 14 days free</button>
+    </div>
+  </div>
+</dialog>
+
+<main id="main">
+  <!-- HERO: claim-stat-shelf on the silk-folds living background -->
+  <section class="hero bg bg-silk-folds" id="top" aria-labelledby="h-hero">
+    <div class="bg-art" aria-hidden="true"></div>
+    <div class="bg-scrim" aria-hidden="true"></div>
+    <div class="bg-content hero-in wrap">
+      <h1 id="h-hero"><span>AI bookkeeping</span><span>for freelancers</span></h1>
+      <p class="hero-sub">Hisaab AI reads the bank SMS and invoices already on your phone, keeps the ledger and files your tax summary.</p>
+      <div class="hero-act">
+        <button class="btn btn-glow" type="button" data-start>Start 14 days free</button>
+        <p class="price-note">then <b>Rs 1,500 a month</b> · no card for the trial</p>
+      </div>
+      <!-- Shelf = a DEMO account's dashboard (product UI), not usage stats. All four figures are sample data. [REPLACE] -->
+      <div class="shelf" role="group" aria-labelledby="shelf-cap">
+        <div class="shelf-cap">
+          <p class="fig" id="shelf-cap"><b>Demo account</b> · Sana I., Flutter developer, Lahore</p>
+          <p class="fig">December 2026 · sample figures</p>
+        </div>
+        <ul class="cards">
+          <li class="stat">
+            <p class="st-label"><span>Income</span> received</p>
+            <p class="st-num"><small>Rs</small><span data-count="486200">486,200</span></p>
+            <p class="st-chg up"><span aria-hidden="true">▲</span> 18%<span class="txt"> vs November</span></p>
+            <svg class="spark" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor"><rect class="bar-r" x="2" y="26" width="18" height="18" rx="2"/><rect class="bar-r" x="27" y="18" width="18" height="26" rx="2" style="animation-delay:.06s"/><rect class="bar-r" x="52" y="22" width="18" height="22" rx="2" style="animation-delay:.12s"/><rect class="bar-r" x="77" y="10" width="18" height="34" rx="2" style="animation-delay:.18s"/><rect class="bar-r pos" x="102" y="2" width="18" height="42" rx="2" style="animation-delay:.24s;fill:currentColor"/></g></svg>
+          </li>
+          <li class="stat">
+            <p class="st-label"><span>Alerts</span> read</p>
+            <p class="st-num"><span data-count="143">143</span> <small>SMS</small></p>
+            <p class="st-chg up"><span aria-hidden="true">▲</span> 21<span class="txt"> this week</span></p>
+            <svg class="spark" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="draw" pathLength="1" d="M4 44V30"/><path class="draw" pathLength="1" d="M18 44V22"/><path class="draw" pathLength="1" d="M32 44V34"/><path class="draw" pathLength="1" d="M46 44V16"/><path class="draw" pathLength="1" d="M60 44V26"/><path class="draw" pathLength="1" d="M74 44V12"/><path class="draw" pathLength="1" d="M88 44V24"/><path class="draw" pathLength="1" d="M102 44V8"/><path class="draw pos" pathLength="1" d="M116 44V4"/></g></svg>
+          </li>
+          <li class="stat">
+            <p class="st-label"><span>Expenses</span> logged</p>
+            <p class="st-num"><small>Rs</small><span data-count="61450">61,450</span></p>
+            <p class="st-chg"><span aria-hidden="true">▼</span> 6%<span class="txt"> vs November</span></p>
+            <svg class="spark" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M2 22c6-10 10-10 14 0s8 14 14 0 8-16 14 0 8 12 14 0 8-8 14 0 8 10 14 0 8-6 14 0 6 4 10 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </li>
+          <li class="stat">
+            <p class="st-label"><span>Tax</span> set aside</p>
+            <p class="st-num"><small>Rs</small><span data-count="24310">24,310</span></p>
+            <p class="st-chg up"><span aria-hidden="true">▲</span> on track<span class="txt"> for 30 Sep</span></p>
+            <svg class="spark" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path class="draw pos" pathLength="1" d="M2 40 18 36l16 2 16-8 16-2 16-8 16-4 18-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="frame">
+    <nav class="rail" aria-label="On this page">
+      <div class="rail-in">
+        <ol>
+          <li><a href="#banks"><span class="fig"><b>01</b></span>Bank SMS</a></li>
+          <li><a href="#how"><span class="fig"><b>02</b></span>How it works</a></li>
+          <li><a href="#freelancers"><span class="fig"><b>03</b></span>Freelancers</a></li>
+          <li><a href="#pricing"><span class="fig"><b>04</b></span>Price</a></li>
+        </ol>
+        <div class="rail-price">
+          <p><b>Rs 1,500</b>a month, after 14 free days</p>
+          <button class="btn btn-ghost btn-sm" type="button" data-start>Start free</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="content">
+      <!-- PROOF: scrubbed statement, then the bank list as plain text (proof-customer-story-links, adapted) -->
+      <section class="scrub" id="banks" aria-labelledby="scrub-label">
+        <div class="scrub-stage">
+          <p class="scrub-label fig" id="scrub-label"><b>Fig. 01</b> · Bank SMS</p>
+          <p class="scrub-text">Every rupee a Pakistani freelancer earns already arrives with an SMS, so Hisaab AI reads those alerts from 21 banks and wallets and keeps a ledger your tax return can stand on.</p>
+        </div>
+      </section>
+
+      <section class="proof" aria-labelledby="h-banks">
+        <div class="proof-head">
+          <h2 id="h-banks">Works with SMS from 21 banks and wallets</h2>
+          <p>Hisaab reads the alert formats of these banks and wallets in English, Urdu and Roman Urdu, including the ones that change their wording every few months.</p>
+        </div>
+        <ul class="names" aria-label="Banks and wallets whose SMS alerts Hisaab reads">
+          <li>HBL</li><li>Meezan Bank</li><li>UBL</li><li>MCB Bank</li>
+          <li>Bank Alfalah</li><li>Allied Bank</li><li>Bank Al Habib</li><li>Faysal Bank</li>
+          <li>Standard Chartered</li><li>Askari Bank</li><li>HabibMetro</li><li>JS Bank</li>
+          <li>Soneri Bank</li><li>Bank of Punjab</li><li>Dubai Islamic Bank</li><li>National Bank</li>
+          <li>JazzCash <span class="k">wallet</span></li><li>Easypaisa <span class="k">wallet</span></li><li>SadaPay <span class="k">wallet</span></li><li>NayaPay <span class="k">wallet</span></li>
+          <li>Zindigi <span class="k">wallet</span></li><li class="more">Bank missing? Send one alert to support and Hisaab adds the format, usually within two weeks.</li>
+        </ul>
+        <p class="fine">These names belong to the banks and wallets themselves and imply no partnership. Hisaab reads the text of alerts that already reach your phone and never asks for a bank login.</p>
+      </section>
+
+      <!-- FEATURES: visual-band-captions, carried by stacked-sticky-sections -->
+      <div class="stack" id="how">
+        <section class="stack-panel" aria-labelledby="h-how">
+          <div class="stack-inner">
+            <div class="fhead">
+              <div>
+                <span class="fig"><b>Fig. 02</b> · How it works</span>
+                <h2 id="h-how"><span class="l1">Every alert and invoice</span><span class="l2">lands in one ledger.</span></h2>
+              </div>
+              <p>An HBL credit from Payoneer, a JazzCash bill payment written in Roman Urdu and a PDF invoice for a client in Dubai each become a dated, categorised ledger line within seconds of reaching your phone.</p>
+            </div>
+            <div class="band" id="band">
+              <p class="vh">Animation: a bank SMS for Rs 186,420 from Payoneer is read character by character, becomes a ledger line tagged as client income, and adds to the tax year's export income total.</p>
+              <div class="band-grid" aria-hidden="true">
+                <div class="node">
+                  <div class="hd"><span>SMS · HBL</span><span>13:42</span></div>
+                  <div class="sms-type" id="sms-type">Rs 186,420.00 credited to A/C **4417 from PAYONEER INC on 04-DEC-26.</div>
+                </div>
+                <div class="wire w1"><i></i></div>
+                <div class="node">
+                  <div class="hd"><span>Ledger line</span><span>04 Dec</span></div>
+                  <div class="lline" id="lline">
+                    <div class="on"><span>From</span><span>Payoneer</span></div>
+                    <div class="on"><span>Category</span><span>Client income</span></div>
+                    <div class="on"><span>Tax</span><span>Export proceeds</span></div>
+                    <div class="on"><span>Amount</span><span class="amt-pos">+ Rs 186,420</span></div>
+                  </div>
+                </div>
+                <div class="wire w2"><i></i></div>
+                <div class="node tsum">
+                  <div class="hd"><span>Tax year 2026–27</span><span>Jul–Jun</span></div>
+                  <p class="sub">Export income so far</p>
+                  <p class="big">Rs <span id="tsum-n">2,318,640</span></p>
+                  <div class="bar-t"><i id="tsum-bar"></i></div>
+                  <p class="sub">6 of 12 months recorded</p>
+                </div>
+              </div>
+              <button class="band-ctl" type="button" id="band-ctl" aria-pressed="false">Pause</button>
+            </div>
+            <div class="caps">
+              <div><h3>Reads the SMS</h3><p>Amount, sender, account and date come out of alerts in English, Urdu and Roman Urdu. OTPs and personal texts are skipped.</p></div>
+              <div><h3>Matches the invoice</h3><p>Forward a PDF or snap a photo. Hisaab finds the payment that settled it, even after Payoneer and the bank take their share.</p></div>
+              <div><h3>Files the summary</h3><p>Income, expenses and tax withheld, totalled for the July–June tax year in the order IRIS asks for them.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stack-panel" id="sms" aria-labelledby="h-sms">
+          <div class="stack-inner split">
+            <div class="copy">
+              <span class="fig"><b>Fig. 03</b> · SMS</span>
+              <h2 id="h-sms"><span class="l1">Hisaab reads the alert</span><span class="l2">your bank already sends.</span></h2>
+              <p>Allow SMS access once. Hisaab reads only senders on its bank and wallet list, parses the alert on your phone and sends the ledger line to your account.</p>
+              <p class="cmd"><span class="kbd">Settings</span><span aria-hidden="true">→</span><span class="kbd">SMS access</span><span aria-hidden="true">→</span><span>three taps, once</span></p>
+            </div>
+            <div class="screen" role="img" aria-label="Phone SMS thread with an HBL credit from Payoneer, a JazzCash bill payment in Roman Urdu and a skipped OTP, beside the parse log Hisaab writes for the HBL alert: amount 186,420 rupees, credit, from Payoneer, account ending 4417, client income, export proceeds.">
+              <div class="screen-bar"><span class="dots"><i></i><i></i><i></i></span><span>hisaab · sms reader</span></div>
+              <div class="smsgrid">
+                <div class="thread">
+                  <p class="who">Messages</p>
+                  <div class="bubble"><small>HBL · 13:42</small>Rs <mark>186,420.00</mark> credited to A/C <mark>**4417</mark> from <mark>PAYONEER INC</mark> on <mark>04-DEC-26</mark>.</div>
+                  <div class="bubble"><small>JazzCash · 09:15</small>Aap ne Rs <mark>2,400</mark> <mark>K-Electric</mark> bill ada kiya. TID 0000000000</div>
+                  <div class="bubble skip-b"><small>Meezan · 08:02 · skipped</small>Your OTP is ●●●●●●. Do not share it with anyone.</div>
+                </div>
+                <div class="log">
+                  <div><span class="p">›</span> sms.read HBL 13:42</div>
+                  <div><span class="k">amount</span>186,420.00 PKR</div>
+                  <div><span class="k">direction</span>credit</div>
+                  <div><span class="k">from</span>PAYONEER INC</div>
+                  <div><span class="k">account</span>HBL **4417</div>
+                  <div><span class="k">category</span>Client income</div>
+                  <div><span class="k">tax</span>Export proceeds</div>
+                  <div><span class="k">status</span><span class="ok">added to ledger</span></div>
+                  <div style="margin-top:8px"><span class="p">›</span> sms.read Meezan 08:02</div>
+                  <div><span class="k">status</span>OTP skipped</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stack-panel" id="ledger" aria-labelledby="h-ledger">
+          <div class="stack-inner split">
+            <div class="copy">
+              <span class="fig"><b>Fig. 04</b> · Ledger</span>
+              <h2 id="h-ledger"><span class="l1">Every ledger line</span><span class="l2">links back to its proof.</span></h2>
+              <p>Open any line to see the SMS or invoice behind it, the category Hisaab chose and how it counts for tax. Change the category once and similar lines follow.</p>
+              <p class="cmd">Try it: open a line in the demo ledger.</p>
+            </div>
+            <div class="screen">
+              <div class="screen-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tabx">December 2026</span><span>demo ledger</span></div>
+              <div class="ledger" role="list" aria-label="Demo ledger, December 2026">
+                <div class="lhead" aria-hidden="true"><span>Date</span><span>From / to</span><span>Category</span><span>Amount</span></div>
+                <!-- Sample ledger lines [REPLACE] -->
+              </div>
+              <div class="lfoot"><span>9 lines this week · 2 invoices waiting for a payment</span><span class="mono">Export · Excel · PDF</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stack-panel" id="tax" aria-labelledby="h-tax">
+          <div class="stack-inner split">
+            <div class="copy">
+              <span class="fig"><b>Fig. 05</b> · Tax summary</span>
+              <h2 id="h-tax"><span class="l1">A tax summary ready</span><span class="l2">before 30 September.</span></h2>
+              <p>At the end of the tax year Hisaab totals income by source, expenses and the tax your banks already withheld, lists what changed in your wealth statement, and files the summary from your account once you approve each figure.</p>
+            </div>
+            <!-- Demo tax summary, all figures sample data [REPLACE] -->
+            <div class="screen" role="img" aria-label="Demo tax summary for tax year 2025–26, ready to file: foreign remittances 4,812,640 rupees, local client income 612,000, business expenses 538,210, tax withheld by banks 12,031, taxable income 4,886,430.">
+              <div class="screen-bar"><span class="dots"><i></i><i></i><i></i></span><span class="tabx">Tax year 2025–26</span><span>summary</span></div>
+              <div class="tax">
+                <div class="ty"><b>Sana Iqbal · NTN 0000000-0</b><span class="status">Ready to file</span></div>
+                <div class="trow"><span>Foreign remittances<small>Payoneer, Wise · 46 credits</small></span><span class="v">Rs 4,812,640</span></div>
+                <div class="trow"><span>Local client income<small>Bank transfer, JazzCash · 18 credits</small></span><span class="v">Rs 612,000</span></div>
+                <div class="trow"><span>Business expenses<small>Internet, laptop, co-working · 64 lines</small></span><span class="v">Rs 538,210</span></div>
+                <div class="trow"><span>Tax withheld by banks<small>4 certificates collected</small></span><span class="v">Rs 12,031</span></div>
+                <div class="trow total"><span>Taxable income</span><span class="v">Rs 4,886,430</span></div>
+                <div class="tax-act"><span>Wealth statement: 3 changes to check</span><span class="fake-btn">Review and file</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TESTIMONIALS: logo-tabs-panel. Customers are individuals, so tabs carry names, the portrait slot carries initials. All four are sample voices. [REPLACE] -->
+      <section class="voices" id="freelancers" aria-labelledby="h-voices">
+        <span class="fig"><b>Fig. 06</b> · Freelancers</span>
+        <h2 id="h-voices">Four freelancers who filed the 2025–26 return on time</h2>
+        <div class="tabs" role="tablist" aria-label="Freelancers">
+          <button role="tab" id="t-1" aria-controls="v-1" aria-selected="true" tabindex="0" type="button">Sana Iqbal</button>
+          <button role="tab" id="t-2" aria-controls="v-2" aria-selected="false" tabindex="-1" type="button">Bilal Ahmed</button>
+          <button role="tab" id="t-3" aria-controls="v-3" aria-selected="false" tabindex="-1" type="button">Mahnoor Raza</button>
+          <button role="tab" id="t-4" aria-controls="v-4" aria-selected="false" tabindex="-1" type="button">Umar Farooq</button>
+          <span class="ul" aria-hidden="true"></span>
+        </div>
+        <div class="vpanels">
+          <div class="vpanel" role="tabpanel" id="v-1" aria-labelledby="t-1" tabindex="0">
+            <div class="vp-face"><span class="ini" aria-hidden="true">SI</span><p><b>Sana Iqbal</b>Flutter developer on Upwork · Lahore</p></div>
+            <figure class="vp-quote">
+              <blockquote><p>“I used to rebuild the year from 900 SMS every September. This time the summary was ready on 2 August and I only changed three categories.”</p></blockquote>
+              <figcaption><b>Sana Iqbal</b>, Flutter developer, Lahore</figcaption>
+              <div class="vp-nums"><div><b>3 hrs</b><span>on her books all year</span></div><div><b>2 Aug</b><span>summary ready</span></div></div>
+            </figure>
+          </div>
+          <div class="vpanel" role="tabpanel" id="v-2" aria-labelledby="t-2" tabindex="0" hidden>
+            <div class="vp-face"><span class="ini" aria-hidden="true">BA</span><p><b>Bilal Ahmed</b>Brand designer on Fiverr · Karachi</p></div>
+            <figure class="vp-quote">
+              <blockquote><p>“Payoneer takes a fee and the bank takes its tax, so no payment ever matched my invoice. Hisaab paired 41 of my 44 invoices on its own.”</p></blockquote>
+              <figcaption><b>Bilal Ahmed</b>, brand designer, Karachi</figcaption>
+              <div class="vp-nums"><div><b>41 / 44</b><span>invoices matched automatically</span></div><div><b>6 min</b><span>weekly check on Sundays</span></div></div>
+            </figure>
+          </div>
+          <div class="vpanel" role="tabpanel" id="v-3" aria-labelledby="t-3" tabindex="0" hidden>
+            <div class="vp-face"><span class="ini" aria-hidden="true">MR</span><p><b>Mahnoor Raza</b>Content writer for local agencies · Islamabad</p></div>
+            <figure class="vp-quote">
+              <blockquote><p>“Half my clients pay through JazzCash with a note in Roman Urdu. Hisaab reads those alongside my Meezan alerts and sends one PDF to my accountant.”</p></blockquote>
+              <figcaption><b>Mahnoor Raza</b>, content writer, Islamabad</figcaption>
+              <div class="vp-nums"><div><b>212</b><span>JazzCash payments logged</span></div><div><b>1 PDF</b><span>sent to her accountant</span></div></div>
+            </figure>
+          </div>
+          <div class="vpanel" role="tabpanel" id="v-4" aria-labelledby="t-4" tabindex="0" hidden>
+            <div class="vp-face"><span class="ini" aria-hidden="true">UF</span><p><b>Umar Farooq</b>Backend engineer, paid in USD · Peshawar</p></div>
+            <figure class="vp-quote">
+              <blockquote><p>“My salary lands in Meezan through Wise every month. Hisaab collected the withholding certificates I had never claimed.”</p></blockquote>
+              <figcaption><b>Umar Farooq</b>, backend engineer, Peshawar</figcaption>
+              <div class="vp-nums"><div><b>Rs 38,900</b><span>withheld tax found</span></div><div><b>14 Sep</b><span>return filed</span></div></div>
+            </figure>
+          </div>
+        </div>
+        <p class="sample-note">Sample stories for this demo site; names and figures are placeholders.</p>
+      </section>
+
+      <!-- PRICING: one-price, with pricing-objections underneath -->
+      <section class="pricing" id="pricing" aria-labelledby="h-price">
+        <span class="fig"><b>Fig. 07</b> · Price</span>
+        <div class="p-grid">
+          <div class="p-left">
+            <h2 id="h-price" class="price" aria-label="1,500 rupees a month">Rs 1,500<span class="per">a month</span></h2>
+            <p class="p-line">Everything on this page is included. The first 14 days are free and need no card.</p>
+            <div class="p-act">
+              <button class="btn btn-primary btn-lg" type="button" data-start>Start the 14-day trial</button>
+            </div>
+            <p class="p-cancel">Cancel from Settings in two taps. Your ledger exports to Excel and PDF whenever you leave, and it stays yours.</p>
+          </div>
+          <ul class="incl" aria-label="Included in Rs 1,500 a month">
+            <li class="incl-h" aria-hidden="true">Included</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>SMS from all 21 banks and wallets</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Unlimited invoices, PDF or photo</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>USD, GBP, EUR and AED converted on the day</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Invoice-to-payment matching</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Yearly tax summary, July to June</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Filing from your account after you approve</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Withholding certificates collected</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Excel and PDF exports</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>A view-only link for your accountant</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>WhatsApp support in Urdu and English</li>
+          </ul>
+        </div>
+        <!-- Trial length, payment methods and support hours are placeholders until the client confirms them. [REPLACE] -->
+        <div class="objections" id="faq">
+          <h3>Trial, billing and privacy questions</h3>
+          <dl>
+            <div><dt>Is the trial free?</dt><dd>Yes, 14 days with every feature and no card.</dd></div>
+            <div><dt>What happens on day 15?</dt><dd>You add a card, JazzCash or Easypaisa, and Rs 1,500 is charged each month from then.</dd></div>
+            <div><dt>Can I cancel any time?</dt><dd>Yes, from Settings. Access runs to the end of the month you paid for.</dd></div>
+            <div><dt>Does Hisaab read my personal messages?</dt><dd>No. It reads only senders on the bank and wallet list and skips OTPs.</dd></div>
+            <div><dt>Does it file my return on IRIS?</dt><dd>It prepares the summary and files it from your account after you approve every figure.</dd></div>
+            <div><dt>Any setup fee or yearly contract?</dt><dd>Neither. Rs 1,500 a month is the only plan.</dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="glow">
+    <span class="accbar" aria-hidden="true"></span>
+    <svg class="curves" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-40 560C120 420 220 300 330 260" fill="none" stroke="var(--accent)" stroke-opacity=".4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <path d="M1240 560C1080 420 980 300 870 260" fill="none" stroke="var(--accent)" stroke-opacity=".4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <circle class="spot" cx="330" cy="260" r="3"/><circle class="spot" cx="870" cy="260" r="3" style="animation-delay:-2s"/>
+    </svg>
+    <h2><span>Tax season, handled</span><span>for Rs 1,500 a month</span></h2>
+    <p>Allow SMS access today and Hisaab has the tax year sorted before IRIS opens. 14 days free, then Rs 1,500 a month.</p>
+    <button class="btn btn-glow" type="button" data-start>Start 14 days free</button>
+  </div>
+
+  <div class="fcols">
+    <div class="fbrand">
+      <a class="logo" href="#top" aria-label="Hisaab AI, home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x=".5" y=".5" width="25" height="25" rx="6" fill="none" stroke="currentColor" opacity=".35"/><path d="M7 18V8m0 5h6m0-5v10M17 18l2-10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="19.5" cy="18" r="1.4" fill="currentColor"/></svg><span>Hisaab</span><span class="ai" aria-hidden="true">AI</span></a>
+      <p>Bookkeeping for Pakistani freelancers, built from the bank SMS and invoices already on your phone. Made in Lahore.</p>
+    </div>
+    <nav aria-labelledby="f-prod"><h3 id="f-prod">Product</h3><ul><li><a href="#sms">SMS ledger</a></li><li><a href="#ledger">Invoice matching</a></li><li><a href="#tax">Tax summary</a></li></ul></nav>
+    <nav aria-labelledby="f-res"><h3 id="f-res">Resources</h3><ul><li><a href="#banks">Bank coverage</a></li><li><a href="#faq">Trial and billing</a></li><li><a href="#pricing">Price</a></li><li><a href="#freelancers">Freelancer stories</a></li><li><a href="tastekit-spec.md">Design spec</a></li></ul></nav>
+    <div class="fcontact">
+      <h3>Get in touch</h3>
+      <ul class="contact">
+        <li><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="m2 4 6 5 6-5"/></svg><a href="mailto:hello@hisaab.example">hello@hisaab.example</a></li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg><span>Support 10:00–19:00 PKT, Monday to Saturday</span></li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 14.5s5-4.3 5-8.2a5 5 0 0 0-10 0c0 3.9 5 8.2 5 8.2z"/><circle cx="8" cy="6.3" r="1.8"/></svg><span>Lahore, Pakistan</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbottom">
+    <p>© 2026 Hisaab AI. A demo brand: people, figures and contact details on this page are samples.</p>
+    <p>Made with TasteKit · <a href="../playground/index.html?q=Hisaab%20AI%2C%20an%20AI%20bookkeeping%20app%20for%20Pakistani%20freelancers%2C%20reads%20bank%20SMS%20and%20invoices%2C%20files%20your%20tax%20summary%2C%20free%20trial%20then%20Rs%201%2C500%20a%20month%2C%20bold%20and%20futuristic">try this brief</a> · <a href="tastekit-spec.md">read the spec</a></p>
+  </div>
+</footer>
+
+<dialog class="sheet start" id="start" aria-labelledby="start-h">
+  <button class="x" type="button" aria-label="Close" data-close><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <p class="fig"><b>Trial</b> · 14 days, no card</p>
+  <h2 id="start-h">Start 14 days free</h2>
+  <p>Hisaab sends the Android app link to your email. After the trial it is Rs 1,500 a month, cancel any time.</p>
+  <form novalidate>
+    <label for="st-email">Email</label>
+    <input id="st-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="st-err">
+    <p class="err" id="st-err" aria-live="polite"></p>
+    <button class="btn btn-primary btn-lg" type="submit">Send me the app link</button>
+  </form>
+  <div class="done" role="status">
+    <p><b style="color:var(--neutral-50);font-weight:500">Link on its way.</b> This is a demo site, so nothing was actually sent.</p>
+  </div>
+</dialog>
+
+<dialog class="sheet detail" id="detail" aria-labelledby="d-who">
+  <div class="detail-card" id="detail-card">
+    <div class="top"><span id="d-who" style="font-weight:500;color:var(--neutral-50)"></span><b id="d-amt"></b></div>
+    <div class="src" id="d-src"></div>
+    <dl>
+      <dt>Date</dt><dd id="d-date"></dd>
+      <dt>Category</dt><dd id="d-cat"></dd>
+      <dt>Counts for tax as</dt><dd id="d-tax"></dd>
+      <dt>Source</dt><dd id="d-from"></dd>
+    </dl>
+    <button class="btn btn-ghost" type="button" data-close-detail>Close</button>
+  </div>
+</dialog>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the trial free?","acceptedAnswer":{"@type":"Answer","text":"Yes, 14 days with every feature and no card."}},
+{"@type":"Question","name":"What happens on day 15?","acceptedAnswer":{"@type":"Answer","text":"You add a card, JazzCash or Easypaisa, and Rs 1,500 is charged each month from then."}},
+{"@type":"Question","name":"Can I cancel any time?","acceptedAnswer":{"@type":"Answer","text":"Yes, from Settings. Access runs to the end of the month you paid for."}},
+{"@type":"Question","name":"Does Hisaab read my personal messages?","acceptedAnswer":{"@type":"Answer","text":"No. It reads only senders on the bank and wallet list and skips OTPs."}},
+{"@type":"Question","name":"Does it file my return on IRIS?","acceptedAnswer":{"@type":"Answer","text":"It prepares the summary and files it from your account after you approve every figure."}},
+{"@type":"Question","name":"Any setup fee or yearly contract?","acceptedAnswer":{"@type":"Answer","text":"Neither. Rs 1,500 a month is the only plan."}}
+]}
+</script>
+
+<script>
+// ===== TasteKit background runtime (verbatim from the silk-folds recipe) =====
+const BG = (() => {
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = () => rm.matches || document.documentElement.dataset.motion === 'reduce';
+  const frugal = () => !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory || 8) <= 2;
+  const runs = new Set();
+  const api = { max: 2, runs: runs, held: false, still: still };
+  let live = 0, cx = null;
+  function rgb(el, name) {
+    const i = document.createElement('i');
+    i.style.cssText = 'position:absolute;width:0;height:0;color:var(' + name + ')';
+    el.appendChild(i); const c = getComputedStyle(i).color; i.remove();
+    cx = cx || Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+    cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data; return [d[0] / 255, d[1] / 255, d[2] / 255];
+  }
+  const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  function Run(el, o, kind) {
+    this.el = el; this.o = o; this.kind = kind; this.art = el.querySelector('.bg-art') || el;
+    this.vis = false; this.on = false; this.t = 0; this.last = 0; this.fps = 0; this.n = 0; this.tick = 0; this.raf = 0; this.c = null; this.gl = null; this.off = 0;
+    this.colors = (o.colors || []).map((n) => rgb(el, n));
+  }
+  Run.prototype.size = function () {
+    const r = this.art.getBoundingClientRect(), phone = innerWidth < 600;
+    const k = Math.min(devicePixelRatio || 1, this.o.dpr || 1.5) * (this.o.scale || 1) * (phone ? (this.o.phoneScale || .75) : 1);
+    const w = Math.max(1, Math.round(r.width * k)), h = Math.max(1, Math.round(r.height * k));
+    if (this.c.width !== w || this.c.height !== h) { this.c.width = w; this.c.height = h; this.fresh = true; }
+  };
+  Run.prototype.start = function () {
+    if (this.kind === 'css') return true;
+    if (this.c) return true;
+    if (this.kind === 'webgl' && live >= api.max) { this.el.dataset.bg = 'waiting'; return false; }
+    const c = this.c = document.createElement('canvas');
+    this.art.appendChild(c);
+    if (this.kind === 'webgl') {
+      const gl = c.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power' });
+      if (!gl || !this.program(gl)) { c.remove(); this.c = null; this.el.dataset.bg = 'poster'; return false; }
+      this.gl = gl; live++;
+      c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (this.gl) { this.gl = null; live--; } this.pause(); c.remove(); this.c = null; this.el.dataset.bg = 'poster'; });
+    } else this.ctx = c.getContext('2d');
+    this.size();
+    return true;
+  };
+  Run.prototype.program = function (gl) {
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+    const v = sh(gl.VERTEX_SHADER, VERT), f = sh(gl.FRAGMENT_SHADER, this.o.frag);
+    if (!v || !f) return false;
+    const p = gl.createProgram(); gl.attachShader(p, v); gl.attachShader(p, f); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return false;
+    gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    this.u = { res: gl.getUniformLocation(p, 'u_res'), t: gl.getUniformLocation(p, 'u_t'), c: [1, 2, 3, 4].map((i) => gl.getUniformLocation(p, 'u_c' + i)) };
+    return true;
+  };
+  Run.prototype.draw = function () {
+    if (!this.c) return;
+    this.size();
+    if (this.gl) {
+      const gl = this.gl;
+      gl.viewport(0, 0, this.c.width, this.c.height);
+      gl.uniform2f(this.u.res, this.c.width, this.c.height); gl.uniform1f(this.u.t, this.t);
+      this.u.c.forEach((u, i) => u && this.colors[i] && gl.uniform3fv(u, this.colors[i]));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    } else if (this.ctx) {
+      if (this.fresh && this.o.init) this.o.init(this, this.ctx);
+      this.o.draw(this, this.ctx, this.t);
+    }
+    this.fresh = false;
+    this.c.classList.add('is-on');
+  };
+  Run.prototype.frame = function (now) {
+    this.raf = 0;
+    if (!this.on) return;
+    const fps = (innerWidth < 600 && this.o.phoneFps) || this.o.fps || 30;
+    if (now - this.last >= 1000 / fps - 2) {
+      this.t += this.last ? Math.min(now - this.last, 100) / 1000 : 0; this.last = now;
+      this.draw(); this.n++;
+      if (now - this.tick >= 1000) { this.fps = Math.round(this.n * 1000 / (now - this.tick)); this.n = 0; this.tick = now; }
+    }
+    this.raf = requestAnimationFrame((x) => this.frame(x));
+  };
+  Run.prototype.play = function () {
+    clearTimeout(this.off);
+    if (!this.vis || api.held || document.hidden) return this.pause();
+    if (!this.start()) return;
+    if (this.kind === 'css') { const s = still() || frugal(); this.el.classList.toggle('is-paused', s); this.el.dataset.bg = s ? 'still' : 'live'; this.on = !s; return; }
+    if (still() || frugal()) { this.pause(); this.t = this.o.still || 8; this.fresh = true; this.draw(); this.el.dataset.bg = 'still'; return; }
+    this.el.dataset.bg = 'live';
+    if (!this.on) { this.on = true; this.last = 0; this.n = 0; this.tick = performance.now(); this.raf = requestAnimationFrame((x) => this.frame(x)); }
+  };
+  Run.prototype.pause = function () {
+    this.on = false; cancelAnimationFrame(this.raf); this.raf = 0; this.fps = 0;
+    if (this.kind === 'css') this.el.classList.add('is-paused');
+    if (this.el.dataset.bg === 'live') this.el.dataset.bg = 'paused';
+  };
+  Run.prototype.release = function () {
+    this.pause();
+    if (this.gl) { const gl = this.gl; this.gl = null; live--; const x = gl.getExtension('WEBGL_lose_context'); x && x.loseContext(); }
+    if (this.c) { this.c.remove(); this.c = null; this.ctx = null; }
+    if (this.kind !== 'css') this.el.dataset.bg = 'poster';
+    kick();
+  };
+  function kick() { runs.forEach((r) => { if (r.vis && !r.c && r.kind === 'webgl') r.play(); }); }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const r = e.target.__bg; if (!r) return;
+    r.vis = e.isIntersecting;
+    if (r.vis) r.play();
+    else { r.pause(); clearTimeout(r.off); r.off = setTimeout(() => !r.vis && r.release(), 4000); }
+  }), { rootMargin: '120px 0px' });
+  function mount(el, o, kind) {
+    if (el.__bg) return el.__bg;
+    const r = new Run(el, o || {}, kind); el.__bg = r; runs.add(r); io.observe(el); return r;
+  }
+  const all = (f) => runs.forEach((r) => r.vis && f(r));
+  document.addEventListener('visibilitychange', () => all((r) => r.play()));
+  rm.addEventListener('change', () => all((r) => r.play()));
+  new MutationObserver(() => all((r) => r.play())).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
+  api.webgl = (el, o) => mount(el, o, 'webgl');
+  api.canvas = (el, o) => mount(el, o, '2d');
+  api.css = (el) => mount(el, {}, 'css');
+  api.refresh = () => runs.forEach((r) => { r.colors = (r.o.colors || []).map((n) => rgb(r.el, n)); r.fresh = true; if (r.c && !r.on) r.draw(); });
+  api.hold = (on) => { api.held = !!on; all((r) => r.play()); };
+  api.unmount = (el) => { const r = el.__bg; if (!r) return; r.release(); io.unobserve(el); runs.delete(r); delete el.__bg; };
+  return api;
+})();
+
+document.querySelectorAll('.bg-silk-folds').forEach((el) => BG.webgl(el, {
+  colors: ['--bg-c1','--bg-c2','--bg-c3'],
+  scale: .5, fps: 30, phoneFps: 24, still: 6,
+  frag: `precision mediump float;
+uniform vec2 u_res;uniform float u_t;uniform vec3 u_c1,u_c2,u_c3;
+float fold(vec2 p,float t){return sin(p.x*1.1+sin(p.y*1.6+t)*1.5+t*.5)+.55*sin(p.y*2.1-p.x*.7+t*.8)+.25*sin((p.x+p.y)*3.1-t*.6);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/u_res;vec2 p=uv*vec2(u_res.x/u_res.y,1.)*2.6;float t=u_t*.16;
+  float a=fold(p,t),e=.02;
+  vec2 g=vec2(fold(p+vec2(e,0.),t)-a,fold(p+vec2(0.,e),t)-a)/e;
+  vec3 nr=normalize(vec3(-g*.32,1.));vec3 L=normalize(vec3(-.45,.55,.7));
+  float d=max(dot(nr,L),0.);float s=pow(max(reflect(-L,nr).z,0.),24.);
+  vec3 base=mix(u_c1,u_c2,smoothstep(-1.4,1.6,a));
+  vec3 c=base*(.45+.65*d)+u_c3*s*.55;
+  c=mix(c,u_c1,smoothstep(.55,1.,1.-uv.x)*.35);
+  gl_FragColor=vec4(c,1.);
+}`,
+}));
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const lockOn = () => document.documentElement.classList.add('lock');
+const lockOff = () => { if (!document.querySelector('dialog[open]')) document.documentElement.classList.remove('lock'); };
+
+// ===== Mega menus: click/Enter/Space disclosures, Esc + outside click close =====
+(() => {
+  const btns = [...document.querySelectorAll('.main-nav .nav-link[aria-controls]')];
+  const close = (b, focus) => { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true; if (focus) b.focus(); };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') === 'true';
+    btns.forEach((o) => o !== b && close(o));
+    b.setAttribute('aria-expanded', String(!open));
+    document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+  }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') btns.forEach((b) => { if (b.getAttribute('aria-expanded') === 'true') close(b, true); }); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.main-nav li')) btns.forEach((b) => close(b)); });
+  document.querySelectorAll('.mega a').forEach((a) => a.addEventListener('click', () => btns.forEach((b) => close(b))));
+})();
+
+// ===== Phone menu: full-height dialog sliding up on the drawer-sheet curve =====
+(() => {
+  const menu = document.getElementById('menu'), openBtn = document.querySelector('.menu-btn');
+  openBtn.addEventListener('click', () => { menu.showModal(); openBtn.setAttribute('aria-expanded', 'true'); lockOn(); });
+  const shut = () => menu.close();
+  menu.querySelector('.menu-close').addEventListener('click', shut);
+  menu.addEventListener('close', () => { openBtn.setAttribute('aria-expanded', 'false'); lockOff(); openBtn.focus(); });
+  menu.querySelectorAll('.m-row[aria-controls]').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open)); document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+  }));
+  menu.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', shut));
+  menu.querySelectorAll('[data-start]').forEach((b) => b.addEventListener('click', shut, { capture: true }));
+  addEventListener('resize', () => { if (innerWidth >= 1024 && menu.open) shut(); });
+})();
+
+// ===== Start-trial dialog =====
+(() => {
+  const dlg = document.getElementById('start'), form = dlg.querySelector('form'), input = dlg.querySelector('input'), err = dlg.querySelector('.err');
+  let opener = null;
+  document.querySelectorAll('[data-start]').forEach((b) => b.addEventListener('click', () => {
+    opener = b.closest('#menu') ? document.querySelector('.menu-btn') : b;
+    dlg.classList.remove('is-done'); err.textContent = ''; input.removeAttribute('aria-invalid');
+    setTimeout(() => { dlg.showModal(); lockOn(); input.focus(); }, b.closest('#menu') ? 60 : 0);
+  }));
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { lockOff(); opener && opener.focus(); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!input.value.trim() || !input.checkValidity()) { err.textContent = 'Enter an email like sana@example.com so the link can reach you.'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+    dlg.classList.add('is-done'); dlg.querySelector('[data-close]').focus();
+  });
+})();
+
+// ===== Hero shelf: numbers ease up once from ~80% (never from 0), charts draw in =====
+(() => {
+  if (reduce.matches) return;
+  document.documentElement.classList.add('js-anim');
+  const fmt = new Intl.NumberFormat('en-PK');
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const end = +el.dataset.count, start = Math.round(end * .8), t0 = performance.now(), dur = 1100;
+    el.textContent = fmt.format(start);
+    const step = (now) => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.textContent = fmt.format(Math.round(start + (end - start) * e)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+})();
+
+// ===== Scrubbed statement (recipe as-is) =====
+(() => {
+  const el = document.querySelector('.scrub');
+  if (!el || reduce.matches) return;
+  const text = el.querySelector('.scrub-text');
+  const words = text.textContent.trim().split(/\s+/);
+  text.innerHTML = words.map((w, i) => '<span class="w" style="--i:' + i + '">' + w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]) + '</span>').join(' ');
+  text.style.setProperty('--n', words.length);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = el.getBoundingClientRect(), run = r.height - innerHeight;
+    el.style.setProperty('--p', run > 0 ? Math.min(1, Math.max(0, -r.top / (run * 0.85))).toFixed(4) : '1');
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+
+// ===== Stacked sticky sections: tall panels scroll normally (recipe as-is) =====
+(() => {
+  const panels = document.querySelectorAll('.stack-panel');
+  const check = () => panels.forEach((p) => p.classList.toggle('is-tall', p.scrollHeight > innerHeight - 64 + 2));
+  addEventListener('resize', check);
+  addEventListener('load', check);
+  document.fonts && document.fonts.ready.then(check);
+  check();
+})();
+
+// ===== Feature band: typewriter SMS -> ledger line -> tax total, 9s loop, paused off screen / on Pause =====
+(() => {
+  const band = document.getElementById('band'), sms = document.getElementById('sms-type'), lines = [...document.querySelectorAll('#lline > div')];
+  const tn = document.getElementById('tsum-n'), tb = document.getElementById('tsum-bar'), ctl = document.getElementById('band-ctl');
+  const text = sms.textContent, fmt = new Intl.NumberFormat('en-PK'), BASE = 2132220, ADD = 186420;
+  const finalState = () => { sms.textContent = text; lines.forEach((l) => l.classList.add('on')); tn.textContent = fmt.format(BASE + ADD); tb.style.setProperty('--w', '74%'); band.classList.add('is-idle'); };
+  if (reduce.matches) { finalState(); ctl.hidden = true; return; }
+  let visible = false, paused = false, timers = [], running = false;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const stop = () => { timers.forEach(clearTimeout); timers = []; running = false; };
+  const cycle = () => {
+    if (!visible || paused) { running = false; return; }
+    running = true; band.classList.remove('is-idle', 'flow-1', 'flow-2');
+    sms.textContent = ''; lines.forEach((l) => l.classList.remove('on')); tn.textContent = fmt.format(BASE); tb.style.setProperty('--w', '64%');
+    let i = 0;
+    const tick = () => { sms.textContent = text.slice(0, ++i); if (i < text.length) later(tick, 28 + Math.random() * 30); else later(out, 300); };
+    const out = () => {
+      band.classList.add('flow-1');
+      lines.forEach((l, k) => later(() => l.classList.add('on'), 700 + k * 220));
+      later(() => {
+        band.classList.add('flow-2');
+        later(() => { const t0 = performance.now(); const s = (now) => { const k = Math.min(1, (now - t0) / 800); tn.textContent = fmt.format(Math.round(BASE + ADD * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(s); }; requestAnimationFrame(s); tb.style.setProperty('--w', '74%'); }, 700);
+      }, 1700);
+      later(cycle, 6200);
+    };
+    later(tick, 400);
+  };
+  new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (visible && !running && !paused) cycle(); if (!visible) { stop(); finalState(); } }), { threshold: .25 }).observe(band);
+  ctl.addEventListener('click', () => {
+    paused = !paused; ctl.setAttribute('aria-pressed', String(paused)); ctl.textContent = paused ? 'Play' : 'Pause';
+    if (paused) { stop(); finalState(); } else cycle();
+  });
+})();
+
+// ===== Ledger: rows open a detail with a shared-element morph (view-transition recipe) =====
+(() => {
+  const data = [ // sample lines [REPLACE]
+    { d: '04 Dec', who: 'Payoneer', cat: 'Client income', a: 186420, tax: 'Export proceeds', from: 'HBL SMS, 13:42', src: 'Rs 186,420.00 credited to A/C **4417 from PAYONEER INC on 04-DEC-26.' },
+    { d: '04 Dec', who: 'Payoneer fee', cat: 'Bank and transfer fees', a: -2830, tax: 'Business expense', from: 'Invoice INV-0412 vs HBL SMS', src: 'Invoice INV-0412 for USD 680.00 to Northwind Apps (Dubai), settled at Rs 189,250 less fees.' },
+    { d: '05 Dec', who: 'K-Electric', cat: 'Utilities, home office', a: -2400, tax: 'Business expense, 30% share', from: 'JazzCash SMS, 09:15', src: 'Aap ne Rs 2,400 K-Electric bill ada kiya. TID 0000000000' },
+    { d: '07 Dec', who: 'Daraz', cat: 'Equipment', a: -18999, tax: 'Business asset', from: 'Meezan SMS + receipt photo', src: 'Rs 18,999.00 debited from A/C **0921 at DARAZ.PK on 07-DEC-26.' },
+    { d: '09 Dec', who: 'Wise · Umbra Studio', cat: 'Client income', a: 142300, tax: 'Export proceeds', from: 'Meezan SMS, 18:20', src: 'PKR 142,300.00 received in A/C **0921 from WISE PAYMENTS LTD. Ref 0000.' },
+    { d: '10 Dec', who: 'Nayatel', cat: 'Internet', a: -4899, tax: 'Business expense', from: 'HBL SMS, 11:05', src: 'Rs 4,899.00 paid to NAYATEL via HBL Mobile from A/C **4417 on 10-DEC-26.' },
+  ];
+  const fmt = (n) => (n > 0 ? '+ ' : '− ') + 'Rs ' + new Intl.NumberFormat('en-PK').format(Math.abs(n));
+  const list = document.querySelector('.ledger');
+  data.forEach((r, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lrow'; b.setAttribute('role', 'listitem'); b.dataset.i = i;
+    b.setAttribute('aria-label', r.who + ', ' + r.d + ', ' + r.cat + ', ' + fmt(r.a).replace('−', 'minus') + '. Open details');
+    b.innerHTML = '<span class="d">' + r.d + '</span><span class="who">' + r.who + '</span><span class="cat">' + r.cat + '</span><span class="a' + (r.a < 0 ? ' neg' : ' amt-pos') + '">' + fmt(r.a) + '</span>';
+    list.appendChild(b);
+  });
+  const dlg = document.getElementById('detail'), card = document.getElementById('detail-card');
+  const vt = (update) => { if (!document.startViewTransition || reduce.matches) { update(); return Promise.resolve(); } return document.startViewTransition(update).finished; };
+  let current = null;
+  const fill = (r) => {
+    document.getElementById('d-who').textContent = r.who; document.getElementById('d-amt').textContent = fmt(r.a);
+    document.getElementById('d-src').textContent = r.src; document.getElementById('d-date').textContent = r.d + ' 2026';
+    document.getElementById('d-cat').textContent = r.cat; document.getElementById('d-tax').textContent = r.tax; document.getElementById('d-from').textContent = r.from;
+  };
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('.lrow'); if (!b) return;
+    current = b; fill(data[+b.dataset.i]);
+    current.style.viewTransitionName = 'ledger';
+    vt(() => { current.style.viewTransitionName = ''; card.style.viewTransitionName = 'ledger'; dlg.showModal(); lockOn(); });
+  });
+  const closeDetail = () => vt(() => { card.style.viewTransitionName = ''; dlg.close(); if (current) current.style.viewTransitionName = 'ledger'; })
+    .then(() => { if (current) { current.style.viewTransitionName = ''; current.focus(); } });
+  dlg.querySelector('[data-close-detail]').addEventListener('click', closeDetail);
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeDetail(); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDetail(); });
+  dlg.addEventListener('close', lockOff);
+})();
+
+// ===== Testimonial tabs: arrow keys, sliding underline, 250ms cross-fade =====
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"]')], ul = document.querySelector('.tabs .ul');
+  const place = (t) => { ul.style.width = t.offsetWidth + 'px'; ul.style.transform = 'translateX(' + t.offsetLeft + 'px)'; };
+  const select = (t, focus) => {
+    tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    place(t); if (focus) t.focus();
+    if (innerWidth < 768) t.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+    });
+  });
+  const init = () => place(tabs.find((t) => t.getAttribute('aria-selected') === 'true'));
+  addEventListener('resize', init); (document.fonts ? document.fonts.ready : Promise.resolve()).then(init); init();
+})();
+
+// ===== Rail: mark the section in view (aria-current + a bar, not colour alone) =====
+(() => {
+  const links = [...document.querySelectorAll('.rail ol a')];
+  const ids = links.map((a) => a.getAttribute('href').slice(1)), seen = {};
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { seen[e.target.id] = e.isIntersecting; });
+    const cur = ids.filter((k) => seen[k]).pop();
+    links.forEach((a, i) => (ids[i] === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ids.forEach((id) => { const el = document.getElementById(id); el && io.observe(el); });
+})();
+
+// ===== Placeholder frame fallback (spec) — no photos on this page, kept for any added later =====
+document.querySelectorAll('.ph > img').forEach((img) => img.addEventListener('error', () => { img.parentElement.classList.add('is-empty'); img.remove(); }, { once: true }));
+</script>
+</body>
+</html>
