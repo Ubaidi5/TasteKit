@@ -145,6 +145,8 @@ Some clients cannot run `npx` directly on Windows. Run it through `cmd`:
 
 To see which version you have, run `npx -y -p tastekit-mcp@latest tastekit --version` (it prints e.g. `0.3.0`), or ask your AI to list the TasteKit tools: 0.3.0 has 28, including `decide_design` and the section catalogs (`get_hero_catalog` and the rest). If you only see 13, you are on 0.2.0.
 
+When a newer release is out, a local TasteKit says so once, at the top of its first answer: "TasteKit 0.4.0 is available… use `npx -y tastekit-mcp@latest`". The check is a single request to the public npm registry at start-up and sends nothing about you or your brief. Turn it off with the environment variable `TASTEKIT_NO_UPDATE_CHECK=1`.
+
 To run straight from a clone instead (always the newest `main`):
 
 ```bash
@@ -322,6 +324,18 @@ Merging to `main` does not update npm; users get a new version only when it is p
 2. Tag the merge and push the tag: `git tag v0.3.1 && git push origin v0.3.1`.
 
 The **Publish tastekit-mcp to npm** workflow (`.github/workflows/publish-npm.yml`) checks that the tag matches `package.json` and that the version isn't on npm yet. It then runs `npm test` and publishes. It uses npm **trusted publishing** (OIDC), so there is no npm token to create, store or renew, and provenance is added automatically. To set it up once: on npmjs.com open `tastekit-mcp` → Settings → Trusted Publisher, choose GitHub Actions, and enter user `Ubaidi5`, repository `TasteKit`, workflow `publish-npm.yml`. To test a release without publishing, run the workflow from the Actions tab with **dry_run** on.
+
+### Hosting the MCP server (Vercel)
+
+The hosted server is the same engine over Streamable HTTP, with no install for users: they add a URL, and every deploy of `main` is the version they get. `tastekit-mcp/api/mcp.js` is a Vercel function around the shared handler (`src/http-handler.ts`, which `npm run start:http` also uses locally). `tastekit-mcp/vercel.json` builds with `npm run build:server` (just `tsc`), ships `dist/` and `library/` with the function, maps `/mcp` (and `/` as a health check) to it, and skips the build when nothing under `tastekit-mcp/` changed.
+
+To set it up once:
+1. In Vercel: **Add New → Project**, import `Ubaidi5/TasteKit`, set **Root Directory** to `tastekit-mcp`, then Deploy. vercel.json supplies the rest.
+   Or with the CLI: `cd tastekit-mcp && vercel link && vercel --prod`.
+2. Check it: `https://<project>.vercel.app/` returns `{"name":"tastekit-mcp","version":…,"mcp":"/mcp"}`.
+3. Users add it with `claude mcp add --transport http tastekit https://<project>.vercel.app/mcp`, or as a custom connector by URL in claude.ai or Claude Desktop.
+
+The server is stateless and keeps nothing: each request builds a fresh server, answers, and is gone. Briefs still travel to the host to be answered, so say so wherever the URL is published.
 
 The raw research lives in `research/` and the generated design data in `tastekit-mcp/library/`. Issues and pull requests are welcome, especially new niches and directions.
 

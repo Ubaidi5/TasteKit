@@ -27,6 +27,7 @@
   ],
   "scripts": {
     "build": "tsc && node scripts/build-skills.mjs && node scripts/build-nav-lab.mjs && node scripts/build-moments-lab.mjs && node scripts/build-hero-lab.mjs && node scripts/build-stories-lab.mjs && node scripts/build-backgrounds-lab.mjs && node scripts/build-stats-lab.mjs && node scripts/build-work-lab.mjs && node scripts/build-features-lab.mjs && node scripts/build-process-lab.mjs && node scripts/build-team-lab.mjs && node scripts/build-pricing-lab.mjs && node scripts/build-testimonials-lab.mjs && node scripts/build-faq-lab.mjs && node scripts/build-contact-lab.mjs && node scripts/build-footer-lab.mjs && node scripts/build-playground.mjs",
+    "build:server": "tsc",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "start:http": "node dist/http.js",

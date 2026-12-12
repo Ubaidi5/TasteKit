@@ -35,6 +35,8 @@ Changes merged to `main`, by pull request (titles as merged; newest first within
 
 ## Site and playground
 
+- **#45** Hosted MCP on Vercel: `api/mcp.js` and `vercel.json` around a shared Streamable HTTP handler. Plus an update notice for local installs: when a newer release is out, the first answer says so once (opt out with `TASTEKIT_NO_UPDATE_CHECK=1`).
+- **#44** npm publish keeps `registry-url`, without which the trusted-publishing (OIDC) exchange never ran (ENEEDAUTH); publish logs verbosely.
 - **#43** npm trusted publishing (OIDC): the publish workflow needs no npm token; Node 24 / npm 11.5.1+.
 - **#42** Release 0.3.0: version from `package.json` everywhere, a tag-triggered npm publish workflow with provenance, and update instructions in the READMEs.
 - **#41** Gallery: still full-page previews instead of live iframes (30 MB → 7.8 MB when the whole page is scrolled).
