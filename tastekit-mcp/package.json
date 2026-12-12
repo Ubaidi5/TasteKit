@@ -1,6 +1,6 @@
 {
   "name": "tastekit-mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Free MCP server that turns a one-line brief into a researched design spec (niche, direction, fonts, palette, a recipe for every section, motion, backgrounds) and lints the result, so AI coding tools stop building generic UI.",
   "homepage": "https://github.com/Ubaidi5/TasteKit#readme",
   "repository": {
