@@ -193,7 +193,7 @@ const install = `<div class="tabs" data-tabs>
 
 const labCard = (l) => `<li class="car-item"><a class="car-card" href="${l.href}/index.html">
         <span class="car-shot">${has(`${l.href}-top-480.webp`) ? `<picture><source type="image/webp" srcset="previews/${l.href}-top-480.webp 480w, previews/${l.href}-top-960.webp 960w" sizes="(min-width: 1500px) 360px, (min-width: 900px) 24vw, (min-width: 600px) 40vw, 76vw"><img src="previews/${l.href}.jpg" width="1080" height="675" loading="lazy" decoding="async" alt=""></picture>` : ""}</span>
-        <span class="car-meta"><span class="mono car-n">${l.n}</span><h3 class="car-name">${esc(l.name)}</h3><span class="mono car-count">${esc(l.count)}</span></span>
+        <span class="car-meta"><h3 class="car-name">${esc(l.name)}</h3><span class="mono car-count">${esc(l.count)}</span></span>
       </a></li>`;
 
 writeFileSync(join(OUT, "index.html"), `<!DOCTYPE html>
@@ -363,8 +363,7 @@ ${SHELL_CSS}
 .car-shot { display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: var(--night-2); box-shadow: 0 0 0 1px var(--night-rule); }
 .car-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .car-card:hover .car-shot img { transform: scale(1.03); } }
-.car-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
-.car-n { color: var(--accent); grid-row: span 2; }
+.car-meta { display: grid; gap: 4px; }
 .car-name { margin: 0; font: 400 clamp(24px, 2vw, 30px)/1.05 var(--serif); letter-spacing: -.01em; }
 .car-count { color: var(--night-muted); }
 @media (max-width: 860px) { .labs-head > .mono, .labs-head h2 { grid-column: 1 / -1; } .car-btns { grid-column: 1 / -1; justify-self: start; } }
