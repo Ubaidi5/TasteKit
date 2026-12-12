@@ -39,6 +39,7 @@ Changes merged to `main`, by pull request (titles as merged; newest first within
 
 ## Site and playground
 
+- **#49** Site footer (gallery, every lab, playground): the install command is the hosted server, `claude mcp add --transport http tastekit https://taste-kit.vercel.app/mcp`, with the connector URL and the local `npx` option under it. The command now wraps instead of being cut off.
 - **#48** Docs: the hosted server (`https://taste-kit.vercel.app/mcp`) is the first install option.
 - **#47** Vercel deploy fix: a small landing page in `public/` (how to add the server), since Vercel refuses an empty output directory; health check at `/health`.
 - **#46** Release 0.3.1.

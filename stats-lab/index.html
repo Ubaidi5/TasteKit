@@ -119,10 +119,12 @@ button { font: inherit; color: inherit; }
 .foot-lede em { color: var(--night-muted); }
 .foot-sub { margin: 0; max-width: 36ch; color: var(--night-muted); font-size: 15px; }
 .foot-sub b { color: var(--paper); font-weight: 500; }
-.foot-cmd { display: grid; gap: 10px; max-width: 480px; }
+.foot-cmd { display: grid; gap: 10px; max-width: 520px; }
 .foot-cmd .mono { color: var(--night-muted); }
+.foot-cmd-alt { margin: 0; color: var(--night-muted); font-size: 13px; line-height: 1.5; }
+.foot-cmd-alt code { font: 400 12px/1.4 var(--mono); color: var(--paper); overflow-wrap: anywhere; }
 .foot-cmd div { display: flex; align-items: center; gap: 8px; border: 1px solid var(--night-rule); border-radius: 10px; background: var(--night-2); padding: 6px 6px 6px 14px; min-width: 0; }
-.foot-cmd code { flex: 1; min-width: 0; font: 400 12.5px/1.4 var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
+.foot-cmd div code { flex: 1; min-width: 0; font: 400 12.5px/1.5 var(--mono); white-space: normal; overflow-wrap: anywhere; padding-block: 8px; }
 .foot-cmd button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--paper); color: var(--night); font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .foot-links a { padding-block: 11px; font-size: 15px; }
@@ -148,7 +150,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 1180px) { .foot-intro { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } .foot-map { grid-column: 1 / -1; } }
 @media (max-width: 760px) {
   .foot-intro { display: flex; align-items: stretch; }
-  .foot-cmd code { white-space: normal; overflow-wrap: anywhere; }
+  .foot-cmd div code { white-space: normal; overflow-wrap: anywhere; }
   .foot-cmd button { min-height: 44px; padding: 0 14px; }
   .foot-map { grid-template-columns: minmax(0, 1fr); }
   .foot-page { display: none; }
@@ -2102,7 +2104,7 @@ node engine/cli.js   stats goal-progress</code></div>
       <div>
         <p class="foot-sub"><b>15 labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
       </div>
-      <div class="foot-cmd"><span class="mono">Add it to Claude Code</span><div><code data-cmd>claude mcp add tastekit -- npx -y tastekit-mcp</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div></div>
+      <div class="foot-cmd"><span class="mono">Add it to Claude Code · nothing to install</span><div><code data-cmd>claude mcp add --transport http tastekit https://taste-kit.vercel.app/mcp</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div><p class="foot-cmd-alt">Other clients: add <code>https://taste-kit.vercel.app/mcp</code> as a custom connector. Prefer it local? <code>npx -y tastekit-mcp@latest</code></p></div>
       <div class="foot-links"><a class="u" href="../playground/index.html">Try a brief</a><a class="u" href="../index.html#work">All work</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
     </div>
     <nav class="foot-map" aria-label="All labs, in page order">
