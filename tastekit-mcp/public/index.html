@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasteKit MCP server</title>
+<meta name="description" content="The hosted TasteKit MCP server. Add it to Claude, Cursor or any MCP client by URL.">
+<style>
+  :root { color-scheme: light dark; --ink: #1a1a17; --paper: #f4f2ec; --mute: #6b6a63; --rule: #d9d6cc; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ecebe6; --paper: #151513; --mute: #9a988f; --rule: #2e2d29; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.25rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 1rem; }
+  p { margin: 0 0 1rem; color: var(--mute); }
+  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 2.5rem 0 0.75rem; }
+  pre { margin: 0 0 1rem; padding: 0.9rem 1rem; border: 1px solid var(--rule); border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  a { color: inherit; }
+  .meta { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--mute); border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TasteKit MCP server</h1>
+  <p>TasteKit turns a one-line brief into a design decision and spec your AI builds from. This is the hosted server: nothing to install, and every update reaches you on its own.</p>
+
+  <h2>Add it to Claude Code</h2>
+  <pre><code>claude mcp add --transport http tastekit <span class="url">https://this-host/mcp</span></code></pre>
+
+  <h2>Add it anywhere else</h2>
+  <p>In claude.ai, Claude Desktop, Cursor or any client that takes a remote MCP server, add a custom connector with this URL:</p>
+  <pre><code class="url">https://this-host/mcp</code></pre>
+
+  <h2>Privacy</h2>
+  <p>Your brief is sent here to be answered. The server is stateless and keeps nothing: each request builds a fresh server, answers it, and is gone.</p>
+
+  <p class="meta">Status: <a href="/health">/health</a> · Source and docs: <a href="https://github.com/Ubaidi5/TasteKit">github.com/Ubaidi5/TasteKit</a> · Run it locally instead: <code>npx -y tastekit-mcp@latest</code></p>
+</main>
+<script>
+  for (const el of document.querySelectorAll(".url")) el.textContent = location.origin + "/mcp";
+</script>
+</body>
+</html>
