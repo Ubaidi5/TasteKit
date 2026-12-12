@@ -56,6 +56,16 @@ Section catalogs (complete recipes with a phone plan, motion and accessibility n
 
 ## Installation
 
+### Hosted: nothing to install, always up to date
+
+```bash
+claude mcp add --transport http tastekit https://taste-kit.vercel.app/mcp
+```
+
+In claude.ai, Claude Desktop, Cursor or any client that takes a remote MCP server, add a custom connector with the URL `https://taste-kit.vercel.app/mcp`. Every release reaches you without doing anything. Your brief is sent to the server to be answered; the server is stateless and keeps nothing.
+
+### Local
+
 TasteKit runs locally through `npx`. You need [Node.js 18 or newer](https://nodejs.org). No account or API key. Every client below runs the same command: `npx -y tastekit-mcp@latest`.
 
 ### Claude Code

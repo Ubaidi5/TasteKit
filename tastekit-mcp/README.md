@@ -14,7 +14,9 @@ Works with any MCP client: Claude Code, Claude Desktop, Cursor, Windsurf, VS Cod
 
 ## Install
 
-Needs Node.js 18+. No account or API key.
+**Hosted (no install, always the latest):** `claude mcp add --transport http tastekit https://taste-kit.vercel.app/mcp`, or add `https://taste-kit.vercel.app/mcp` as a custom connector in claude.ai, Claude Desktop or Cursor. Your brief is sent to the server to be answered; the server keeps nothing.
+
+**Local:** needs Node.js 18+. No account or API key.
 
 ### Claude Code
 ```bash
