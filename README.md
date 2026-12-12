@@ -321,7 +321,7 @@ Merging to `main` does not update npm; users get a new version only when it is p
 1. Bump `version` in `tastekit-mcp/package.json` (and `package-lock.json`, e.g. `npm version 0.3.1 --no-git-tag-version`), add it to `CHANGELOG.md`, and merge to `main`.
 2. Tag the merge and push the tag: `git tag v0.3.1 && git push origin v0.3.1`.
 
-The **Publish tastekit-mcp to npm** workflow (`.github/workflows/publish-npm.yml`) then checks that the tag matches `package.json` and that the version isn't on npm yet, runs `npm test`, and publishes with provenance. It needs the repository secret `NPM_TOKEN`, an npm automation or granular token that can publish `tastekit-mcp`. Run it from the Actions tab with **dry_run** on to test a release without publishing.
+The **Publish tastekit-mcp to npm** workflow (`.github/workflows/publish-npm.yml`) checks that the tag matches `package.json` and that the version isn't on npm yet. It then runs `npm test` and publishes. It uses npm **trusted publishing** (OIDC), so there is no npm token to create, store or renew, and provenance is added automatically. To set it up once: on npmjs.com open `tastekit-mcp` → Settings → Trusted Publisher, choose GitHub Actions, and enter user `Ubaidi5`, repository `TasteKit`, workflow `publish-npm.yml`. To test a release without publishing, run the workflow from the Actions tab with **dry_run** on.
 
 The raw research lives in `research/` and the generated design data in `tastekit-mcp/library/`. Issues and pull requests are welcome, especially new niches and directions.
 

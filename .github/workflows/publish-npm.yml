@@ -3,8 +3,9 @@ name: Publish tastekit-mcp to npm
 # Publishes tastekit-mcp when a version tag is pushed:
 #   1. bump "version" in tastekit-mcp/package.json (e.g. 0.3.0) and merge it to main
 #   2. git tag v0.3.0 && git push origin v0.3.0
-# The tag must match package.json. Needs the repository secret NPM_TOKEN
-# (an npm "Automation" or granular access token that can publish tastekit-mcp).
+# The tag must match package.json.
+# No npm token: this uses npm trusted publishing (OIDC). On npmjs.com, tastekit-mcp → Settings →
+# Trusted Publisher → GitHub Actions: user Ubaidi5, repository TasteKit, workflow publish-npm.yml.
 # Run it by hand from the Actions tab with dry_run on to check a release without publishing.
 
 on:
@@ -19,7 +20,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance: links the published package to this workflow run
+  id-token: write # trusted publishing: npm trusts this workflow's OIDC identity, and adds provenance
 
 concurrency:
   group: npm-publish
@@ -34,12 +35,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Trusted publishing needs npm 11.5.1+ (Node 24 ships it). No registry-url here: setup-node would
+      # write an auth-token line to .npmrc, and npm would try that empty token instead of OIDC.
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          registry-url: https://registry.npmjs.org
+          node-version: 24
           cache: npm
           cache-dependency-path: tastekit-mcp/package-lock.json
+
+      - name: Check npm supports trusted publishing
+        run: |
+          npm --version
+          node -e "const [a,b,c]=process.argv[1].split('.').map(Number); if (a<11||(a===11&&(b<5||(b===5&&c<1)))) { console.error('::error::npm '+process.argv[1]+' is older than 11.5.1'); process.exit(1) }" "$(npm --version)"
 
       - name: Check the version
         id: version
@@ -64,16 +71,9 @@ jobs:
       - name: Pack
         run: npm pack --dry-run
 
-      - name: Publish
+      - name: Publish (trusted publishing, no token)
         if: github.event_name == 'push' || inputs.dry_run == false
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::error::The NPM_TOKEN secret is not set. Add it under Settings → Secrets and variables → Actions."
-            exit 1
-          fi
-          npm publish --provenance --access public
+        run: npm publish --access public
 
       - name: Summary
         if: success()
