@@ -12,11 +12,11 @@ Ask an AI for a page and you usually get the same thing: a purple gradient, the 
 
 Works with any MCP client: Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Codex, Gemini CLI, Antigravity.
 
-**See it:** [gallery and showcase sites](https://ubaidi5.github.io/TasteKit/) · [Brief Playground](https://ubaidi5.github.io/TasteKit/playground/) (the engine in your browser) · [repository](https://github.com/Ubaidi5/TasteKit)
+**See it:** [gallery and showcase sites](https://tastekit.karachisol.com/) · [Brief Playground](https://tastekit.karachisol.com/playground/) (the engine in your browser) · [repository](https://github.com/Ubaidi5/TasteKit)
 
 ## Install
 
-**Hosted (no install, always the latest):** `claude mcp add --transport http tastekit https://taste-kit.vercel.app/mcp`, or add `https://taste-kit.vercel.app/mcp` as a custom connector in claude.ai, Claude Desktop or Cursor. Your brief is sent to the server to be answered; the server keeps nothing.
+**Hosted (no install, always the latest):** `claude mcp add --transport http tastekit https://mcp.karachisol.com/tastekit`, or add `https://mcp.karachisol.com/tastekit` as a custom connector in claude.ai, Claude Desktop or Cursor. Your brief is sent to the server to be answered; the server keeps nothing.
 
 **Local:** needs Node.js 18+. No account or API key.
 
@@ -190,21 +190,21 @@ Each defines its fonts, light and dark palettes, shape, layout, components, moti
 ## Labs
 
 Every catalog runs live on the project site, each recipe at desktop and phone size:
-[Nav](https://ubaidi5.github.io/TasteKit/nav-lab/) ·
-[Hero](https://ubaidi5.github.io/TasteKit/hero-lab/) ·
-[Motion Stories](https://ubaidi5.github.io/TasteKit/motion-stories-lab/) ·
-[Backgrounds](https://ubaidi5.github.io/TasteKit/backgrounds-lab/) ·
-[Stats](https://ubaidi5.github.io/TasteKit/stats-lab/) ·
-[Gallery](https://ubaidi5.github.io/TasteKit/gallery-lab/) ·
-[Features](https://ubaidi5.github.io/TasteKit/features-lab/) ·
-[How It Works](https://ubaidi5.github.io/TasteKit/how-it-works-lab/) ·
-[Team](https://ubaidi5.github.io/TasteKit/team-lab/) ·
-[Pricing](https://ubaidi5.github.io/TasteKit/pricing-lab/) ·
-[Testimonials](https://ubaidi5.github.io/TasteKit/testimonials-lab/) ·
-[FAQ](https://ubaidi5.github.io/TasteKit/faq-lab/) ·
-[Contact](https://ubaidi5.github.io/TasteKit/contact-lab/) ·
-[Footer](https://ubaidi5.github.io/TasteKit/footer-lab/) ·
-[Moments](https://ubaidi5.github.io/TasteKit/moments-lab/)
+[Nav](https://tastekit.karachisol.com/nav-lab/) ·
+[Hero](https://tastekit.karachisol.com/hero-lab/) ·
+[Motion Stories](https://tastekit.karachisol.com/motion-stories-lab/) ·
+[Backgrounds](https://tastekit.karachisol.com/backgrounds-lab/) ·
+[Stats](https://tastekit.karachisol.com/stats-lab/) ·
+[Gallery](https://tastekit.karachisol.com/gallery-lab/) ·
+[Features](https://tastekit.karachisol.com/features-lab/) ·
+[How It Works](https://tastekit.karachisol.com/how-it-works-lab/) ·
+[Team](https://tastekit.karachisol.com/team-lab/) ·
+[Pricing](https://tastekit.karachisol.com/pricing-lab/) ·
+[Testimonials](https://tastekit.karachisol.com/testimonials-lab/) ·
+[FAQ](https://tastekit.karachisol.com/faq-lab/) ·
+[Contact](https://tastekit.karachisol.com/contact-lab/) ·
+[Footer](https://tastekit.karachisol.com/footer-lab/) ·
+[Moments](https://tastekit.karachisol.com/moments-lab/)
 
 ## Develop
 
@@ -219,5 +219,7 @@ npm run start:http
 - Tools are registered in `src/server.ts`. Directions: `src/data/directions.ts`. Section catalogs: one file each in `src/data/` (data) and `src/lib/` (picker and formatter). Motion: `src/data/motion.ts`. Colour moods: `src/lib/color.ts`. Audit rules: `src/lib/audit.ts`.
 
 Changes by release: [CHANGELOG.md](https://github.com/Ubaidi5/TasteKit/blob/main/CHANGELOG.md).
+
+TasteKit is free. Want the site built for you? [Hire KarachiSol](https://karachisol.com/contact?topic=project). Feedback: [karachisol.com/contact](https://karachisol.com/contact?topic=tastekit).
 
 MIT licensed.

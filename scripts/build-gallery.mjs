@@ -10,7 +10,7 @@ import { FONTS_HREF, LABS as LAB_LIST, SHELL_CSS, SHELL_JS, bar, esc, foot } fro
 import { LABS, PLAYGROUND, siteDirs } from "./sites.mjs";
 
 // The hosted MCP server. One place to change it when the domain moves.
-const MCP_URL = "https://taste-kit.vercel.app/mcp";
+const MCP_URL = "https://mcp.karachisol.com/tastekit";
 // The six showcase sites lead the grid, newest first; every other site follows, A to Z.
 const SHOWCASE = ["attarhouse", "smashbros", "zameen-dha", "qanoon", "hisaab-ai", "parhai"];
 // Tools the MCP server exposes, used when tastekit-mcp/src/server.ts can't be read.

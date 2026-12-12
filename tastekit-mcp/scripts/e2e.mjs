@@ -277,7 +277,12 @@ try {
       assert.match(r.content[0].text, /Restaurant/, `vercel ${path}: decide_design answers`);
       await c.close();
     }
-    console.log("✔ vercel handler: /, /mcp, /tastekit and /api/mcp (28 tools, decide_design)");
+    const browser = await fetch(`http://localhost:${port}/tastekit`, { headers: { accept: "text/html,application/xhtml+xml" }, redirect: "manual" });
+    assert.equal(browser.status, 302, "a browser opening the MCP URL is sent to the landing page");
+    assert.equal(browser.headers.get("location"), "/");
+    const sse = await fetch(`http://localhost:${port}/tastekit`, { headers: { accept: "text/event-stream" } });
+    assert.equal(sse.status, 405, "an MCP client's GET still gets 405 from the stateless server");
+    console.log("✔ vercel handler: /, /mcp, /tastekit and /api/mcp (28 tools, decide_design); browser GET → landing page");
   } finally {
     srv.close();
   }
