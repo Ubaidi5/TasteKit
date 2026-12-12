@@ -12,6 +12,7 @@
 //   tastekit recipes   [id id ...]
 //   tastekit audit     <file...> [--direction id] [--fonts "A,B"]
 
+import { createRequire } from "node:module";
 import { footerCatalog } from "./lib/footer.js";
 import { featuresCatalog } from "./lib/features.js";
 import { testimonialsCatalog } from "./lib/testimonials.js";
@@ -98,6 +99,17 @@ const brief = (): Brief => ({
   background: flags.background,
   niche: flags.niche,
 });
+
+if (cmd === "--version" || cmd === "-v" || cmd === "version") {
+  // dist/cli.js reads the package's package.json; the skill's engine copy carries its own.
+  const req = createRequire(import.meta.url);
+  let v = "unknown";
+  for (const f of ["../package.json", "./package.json"]) {
+    try { const found = req(f).version; if (found) { v = found; break; } } catch { /* try the next */ }
+  }
+  console.log(v);
+  process.exit(0);
+}
 
 switch (cmd) {
   case "niche": {
@@ -310,6 +322,7 @@ switch (cmd) {
   }
   default:
     out(`TasteKit CLI
+  --version                           print the installed TasteKit version
   niche [id|text]                     niche playbook (no arg: list)
   typography --product --vibe         pick fonts for a brand
   palette [--product --vibe --brand --mood]   light/dark palette + shades

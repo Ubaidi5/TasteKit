@@ -2981,4 +2981,16 @@ t("round five, lint: honest stand-in captions are not ', not X'; a footnote list
   });
 }
 
+{
+  const { VERSION } = await import("../dist/server.js");
+  t("version: the server, both CLIs and the npm package agree", () => {
+    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
+    assert.equal(VERSION, pkg, "the MCP server reports package.json's version");
+    for (const cli of ["../dist/cli.js", "../skills/tastekit-design/engine/cli.js"]) {
+      const r = spawnSync(process.execPath, [new URL(cli, import.meta.url).pathname, "--version"], { encoding: "utf8" });
+      assert.equal(r.stdout.trim(), pkg, `${cli} --version`);
+    }
+  });
+}
+
 console.log(`✔ unit: ${n} regression groups passed`);

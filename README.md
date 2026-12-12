@@ -56,12 +56,12 @@ Section catalogs (complete recipes with a phone plan, motion and accessibility n
 
 ## Installation
 
-TasteKit runs locally through `npx`. You need [Node.js 18 or newer](https://nodejs.org). No account or API key. Every client below runs the same command: `npx -y tastekit-mcp`.
+TasteKit runs locally through `npx`. You need [Node.js 18 or newer](https://nodejs.org). No account or API key. Every client below runs the same command: `npx -y tastekit-mcp@latest`.
 
 ### Claude Code
 
 ```bash
-claude mcp add tastekit -- npx -y tastekit-mcp
+claude mcp add tastekit -- npx -y tastekit-mcp@latest
 ```
 
 ### Claude Desktop
@@ -71,7 +71,7 @@ Open **Settings → Developer → Edit Config** and add:
 ```json
 {
   "mcpServers": {
-    "tastekit": { "command": "npx", "args": ["-y", "tastekit-mcp"] }
+    "tastekit": { "command": "npx", "args": ["-y", "tastekit-mcp@latest"] }
   }
 }
 ```
@@ -93,7 +93,7 @@ The global file is `~/.gemini/config/mcp_config.json`; a workspace can have its 
 ### VS Code (GitHub Copilot agent mode)
 
 ```bash
-code --add-mcp "{\"name\":\"tastekit\",\"command\":\"npx\",\"args\":[\"-y\",\"tastekit-mcp\"]}"
+code --add-mcp "{\"name\":\"tastekit\",\"command\":\"npx\",\"args\":[\"-y\",\"tastekit-mcp@latest\"]}"
 ```
 
 Or add it to `.vscode/mcp.json` by hand. VS Code uses `servers`, not `mcpServers`:
@@ -101,7 +101,7 @@ Or add it to `.vscode/mcp.json` by hand. VS Code uses `servers`, not `mcpServers
 ```json
 {
   "servers": {
-    "tastekit": { "type": "stdio", "command": "npx", "args": ["-y", "tastekit-mcp"] }
+    "tastekit": { "type": "stdio", "command": "npx", "args": ["-y", "tastekit-mcp@latest"] }
   }
 }
 ```
@@ -113,7 +113,7 @@ Open Cascade's **MCP** menu → **Open MCP config** (or Windsurf Settings → MC
 ### OpenAI Codex
 
 ```bash
-codex mcp add tastekit -- npx -y tastekit-mcp
+codex mcp add tastekit -- npx -y tastekit-mcp@latest
 ```
 
 This writes to `~/.codex/config.toml`, which the Codex CLI, IDE extension and app share.
@@ -136,8 +136,24 @@ cp -r TasteKit/tastekit-mcp/skills/* ~/.claude/skills/
 Some clients cannot run `npx` directly on Windows. Run it through `cmd`:
 
 ```json
-{ "command": "cmd", "args": ["/c", "npx", "-y", "tastekit-mcp"] }
+{ "command": "cmd", "args": ["/c", "npx", "-y", "tastekit-mcp@latest"] }
 ```
+
+### Updating and checking your version
+
+`npx -y tastekit-mcp@latest` fetches the newest release each time your client starts the server. If your config says `tastekit-mcp` without `@latest`, `npx` can keep running an old cached copy: add `@latest` and restart the client.
+
+To see which version you have, run `npx -y -p tastekit-mcp@latest tastekit --version` (it prints e.g. `0.3.0`), or ask your AI to list the TasteKit tools: 0.3.0 has 28, including `decide_design` and the section catalogs (`get_hero_catalog` and the rest). If you only see 13, you are on 0.2.0.
+
+To run straight from a clone instead (always the newest `main`):
+
+```bash
+git clone https://github.com/Ubaidi5/TasteKit && cd TasteKit/tastekit-mcp
+npm ci && npm run build
+claude mcp add tastekit -- node "$PWD/dist/index.js"
+```
+
+After a `git pull`, run `npm run build` again and restart the client.
 
 ## Use it
 
@@ -220,8 +236,8 @@ Full parameters are in [tastekit-mcp/README.md](tastekit-mcp/README.md#tools).
 The engine also runs without an AI tool:
 
 ```bash
-npx -p tastekit-mcp tastekit decide "Smash burger joint in Karachi, order on WhatsApp, playful"
-npx -p tastekit-mcp tastekit audit index.html --fonts "Display Font,Body Font"
+npx -p tastekit-mcp@latest tastekit decide "Smash burger joint in Karachi, order on WhatsApp, playful"
+npx -p tastekit-mcp@latest tastekit audit index.html --fonts "Display Font,Body Font"
 ```
 
 | Command | What it does |
@@ -297,6 +313,15 @@ npm test                           # build, unit tests, MCP end-to-end (stdio an
 ```
 
 The gallery (`node scripts/build-gallery.mjs`, run by the Pages workflow) shows each site and lab card as a still from `previews/<dir>.jpg`, and a live iframe for one that has none yet. After a site or lab changes, re-run `node scripts/build-previews.mjs` (or `--only <dir>`; needs Playwright and Python, runs locally, not in CI) and commit the new image.
+
+### Releasing to npm
+
+Merging to `main` does not update npm; users get a new version only when it is published. To release:
+
+1. Bump `version` in `tastekit-mcp/package.json` (and `package-lock.json`, e.g. `npm version 0.3.1 --no-git-tag-version`), add it to `CHANGELOG.md`, and merge to `main`.
+2. Tag the merge and push the tag: `git tag v0.3.1 && git push origin v0.3.1`.
+
+The **Publish tastekit-mcp to npm** workflow (`.github/workflows/publish-npm.yml`) then checks that the tag matches `package.json` and that the version isn't on npm yet, runs `npm test`, and publishes with provenance. It needs the repository secret `NPM_TOKEN`, an npm automation or granular token that can publish `tastekit-mcp`. Run it from the Actions tab with **dry_run** on to test a release without publishing.
 
 The raw research lives in `research/` and the generated design data in `tastekit-mcp/library/`. Issues and pull requests are welcome, especially new niches and directions.
 

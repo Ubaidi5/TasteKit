@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { BRIEF_QUESTIONS, INTERVIEW_RULES } from "./data/brief.js";
@@ -29,7 +30,8 @@ import { navCatalog } from "./lib/nav.js";
 import { heroCatalog } from "./lib/hero.js";
 import { getStyle, styleCatalog, styleDoc, styleRequest, suggestStyles } from "./lib/styles.js";
 
-export const VERSION = "0.2.0";
+// Read from package.json so the server, the CLI and npm never disagree.
+export const VERSION: string = createRequire(import.meta.url)("../package.json").version;
 
 const INSTRUCTIONS = `TasteKit helps you build UI that does not look AI-generated. TasteKit is the creative director: the user should not have to brainstorm the design.
 Whenever the user asks you to design or build a UI (page, site, landing page, portfolio, store, dashboard, component, app screen), BEFORE writing UI code:

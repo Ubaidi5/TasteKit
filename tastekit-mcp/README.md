@@ -18,14 +18,14 @@ Needs Node.js 18+. No account or API key.
 
 ### Claude Code
 ```bash
-claude mcp add tastekit -- npx -y tastekit-mcp
+claude mcp add tastekit -- npx -y tastekit-mcp@latest
 ```
 
 ### Claude Desktop, Cursor, Windsurf, Gemini CLI, Antigravity (JSON config)
 ```json
 {
   "mcpServers": {
-    "tastekit": { "command": "npx", "args": ["-y", "tastekit-mcp"] }
+    "tastekit": { "command": "npx", "args": ["-y", "tastekit-mcp@latest"] }
   }
 }
 ```
@@ -39,21 +39,23 @@ claude mcp add tastekit -- npx -y tastekit-mcp
 ```json
 {
   "servers": {
-    "tastekit": { "type": "stdio", "command": "npx", "args": ["-y", "tastekit-mcp"] }
+    "tastekit": { "type": "stdio", "command": "npx", "args": ["-y", "tastekit-mcp@latest"] }
   }
 }
 ```
 
 ### Codex
 ```bash
-codex mcp add tastekit -- npx -y tastekit-mcp
+codex mcp add tastekit -- npx -y tastekit-mcp@latest
 ```
 
 ### Windows
-If the client cannot run `npx` directly: `{ "command": "cmd", "args": ["/c", "npx", "-y", "tastekit-mcp"] }`.
+If the client cannot run `npx` directly: `{ "command": "cmd", "args": ["/c", "npx", "-y", "tastekit-mcp@latest"] }`.
 
 ### Remote (by URL)
 `npm run start:http` serves the same tools over Streamable HTTP at `http://localhost:3333/mcp` (`PORT` changes the port). Add a hosted copy as a custom connector at `https://<host>/mcp`. No login.
+
+**Updating:** `npx -y tastekit-mcp@latest` gets the newest release when the client starts. Without `@latest`, `npx` may keep an old cached copy. Check with `npx -y -p tastekit-mcp@latest tastekit --version`; 0.3.0 has 28 tools, including `decide_design`.
 
 ## Use
 
@@ -134,9 +136,9 @@ Used by `decide_design` (all optional), `recommend_directions` and `get_design_s
 ## CLI
 
 ```bash
-npx -p tastekit-mcp tastekit decide "Hisaab AI, AI bookkeeping app for freelancers, Rs 1,500 a month"
-npx -p tastekit-mcp tastekit spec --direction quiet-luxury --product "..." --vibe "..."
-npx -p tastekit-mcp tastekit audit index.html --fonts "Display Font,Body Font"
+npx -p tastekit-mcp@latest tastekit decide "Hisaab AI, AI bookkeeping app for freelancers, Rs 1,500 a month"
+npx -p tastekit-mcp@latest tastekit spec --direction quiet-luxury --product "..." --vibe "..."
+npx -p tastekit-mcp@latest tastekit audit index.html --fonts "Display Font,Body Font"
 ```
 
 | Command | What it does |
