@@ -5,8 +5,9 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { createServer, VERSION } from "./server.js";
 
-// "/mcp" is the public path; "/api/mcp" is where Vercel's rewrite lands if the original URL isn't kept.
-const MCP_PATHS = new Set(["/mcp", "/api/mcp"]);
+// "/mcp" is the public path on taste-kit.vercel.app; "/tastekit" is the path on the shared KarachiSol
+// MCP host (mcp.karachisol.com/tastekit); "/api/mcp" is where Vercel's rewrite lands if the original URL isn't kept.
+const MCP_PATHS = new Set(["/mcp", "/tastekit", "/api/mcp"]);
 
 async function readJson(req: IncomingMessage): Promise<unknown> {
   // Vercel's Node runtime may already have parsed the body (and drained the stream).

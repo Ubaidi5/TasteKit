@@ -17,6 +17,10 @@
       "destination": "/api/mcp"
     },
     {
+      "source": "/tastekit",
+      "destination": "/api/mcp"
+    },
+    {
       "source": "/health",
       "destination": "/api/mcp"
     }
