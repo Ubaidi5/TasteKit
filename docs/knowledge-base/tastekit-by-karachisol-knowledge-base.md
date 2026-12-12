@@ -2,7 +2,7 @@
 
 The one page to read before working on TasteKit. It covers what TasteKit is, where each part lives, what was decided and **why**, how to release and deploy, the traps already hit, and what is still open.
 
-Last updated: 12 December 2026 (after PR #56). When something here changes, update this page in the same PR.
+Last updated: 12 December 2026 (after PR #57 and KarachiSol PRs #27 and #29). When something here changes, update this page in the same PR.
 
 Older documents give more detail but are snapshots:
 - [`CHANGELOG.md`](../../CHANGELOG.md): every PR, grouped.
@@ -198,12 +198,34 @@ These are the owner's standing preferences:
 - **Plans and docs get descriptive file names**, so they are easy to find later.
 - **TasteKit:** one PR per task, then merge it into `main` without waiting for approval. Never push straight to `main`.
 - **KarachiSol site (`Ubaidi5/karachisol`):** open the PR but **don't merge it**. It is the live company site, and the owner reviews it.
+  - Put everything in the PR before asking for review. A commit pushed after the owner merges never reaches `main` (this happened with #27).
 - No stray files in the repo root. Screenshots and scratch files go in the session scratchpad.
 - **Owner-only steps:** releases and tags, DNS, the Vercel and npmjs dashboards, and merging KarachiSol PRs. Give exact click-by-click steps.
 
-## 7. Open items
+## 7. Starting a new chat
 
-- **KarachiSol PR #27:** the product page moves to version 0.3.2 and the new subdomain URLs. Waiting for the owner to merge.
+Everything up to 12 December 2026 is done and live:
+- the domains;
+- the Hire and Feedback links;
+- npm 0.3.2, with the hosted server on 0.3.2;
+- the showroom redesign;
+- this knowledge base.
+
+No local state is needed: clone, install and test (section 4) and you have everything.
+
+1. **Confirm the live state** before changing anything:
+   - `curl https://mcp.karachisol.com/health` returns the version;
+   - `npm view tastekit-mcp version` matches;
+   - https://tastekit.karachisol.com/ loads.
+2. **Check that KarachiSol PR #29 is merged** (`gh api repos/Ubaidi5/karachisol/pulls/29 --jq .merged`). If it is still open, remind the owner.
+3. **Pick the next enhancement with the owner** from the open items below. Don't start engine round six unless asked.
+4. **Close with this page:** when the work is done, update the sections above (live addresses, decisions with reasons, traps), so the next chat starts from here too.
+
+
+
+- **KarachiSol PR #29** (https://github.com/Ubaidi5/karachisol/pull/29) points the product page's links at the subdomains. It is waiting for the owner to merge.
+  - PR #27 put version 0.3.2 on the page, but it was merged before its second commit (the URLs) landed, so that commit was re-sent as #29.
+  - Until #29 is merged, karachisol.com still links to the old addresses. Those still work.
 - **Optional, KarachiSol look for the showroom.** The tokens, from the KarachiSol codebase:
   - fonts: Newsreader (display, italic), Inter Tight (text), Geist Mono (labels);
   - colours: canvas `#ececee`, surface `#f4f4f6`, ink `#15171c`, ink-soft `#4b4f58`, cobalt `#2346e0` (interactive), sol `#f26a2e` (logo sun only);

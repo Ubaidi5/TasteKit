@@ -42,6 +42,7 @@ Changes merged to `main`, by pull request (titles as merged; newest first within
 
 ## Site and playground
 
+- **#58** Knowledge base: a "Starting a new chat" section (check the live state, check KarachiSol PR #29, pick the next task with the owner, update this page at the end). The open items now show KarachiSol PR #27 merged and #29 (subdomain links) open.
 - **#57** Knowledge base: `docs/knowledge-base/tastekit-by-karachisol-knowledge-base.md` collects what is live, every decision with its reason, release and deploy steps, the traps hit, and the open items. A root `CLAUDE.md` points new sessions to it, and the December handoff note is marked superseded.
 - **#56** KarachiSol addresses: the showroom moves to `tastekit.karachisol.com` (old github.io links redirect) and the hosted server is published as `mcp.karachisol.com/tastekit` (`taste-kit.vercel.app/mcp` keeps working), in both READMEs, the shared footer, the gallery's install tabs and the server's landing page. The footer and READMEs add "Hire KarachiSol" and "Send feedback" links in place of a donation button. Opening the MCP URL in a browser now goes to the landing page instead of showing a 405 error; MCP clients are unaffected.
 - **#55** Handoff note: `docs/plans/handoff-tastekit-by-karachisol-december-2026.md` (what is live, owner steps, next tasks).
