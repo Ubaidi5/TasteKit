@@ -327,12 +327,12 @@ The **Publish tastekit-mcp to npm** workflow (`.github/workflows/publish-npm.yml
 
 ### Hosting the MCP server (Vercel)
 
-The hosted server is the same engine over Streamable HTTP, with no install for users: they add a URL, and every deploy of `main` is the version they get. `tastekit-mcp/api/mcp.js` is a Vercel function around the shared handler (`src/http-handler.ts`, which `npm run start:http` also uses locally). `tastekit-mcp/vercel.json` builds with `npm run build:server` (just `tsc`), ships `dist/` and `library/` with the function, maps `/mcp` (and `/` as a health check) to it, and skips the build when nothing under `tastekit-mcp/` changed.
+The hosted server is the same engine over Streamable HTTP, with no install for users: they add a URL, and every deploy of `main` is the version they get. `tastekit-mcp/api/mcp.js` is a Vercel function around the shared handler (`src/http-handler.ts`, which `npm run start:http` also uses locally). `tastekit-mcp/vercel.json` builds with `npm run build:server` (just `tsc`), ships `dist/` and `library/` with the function, maps `/mcp` and `/health` to it, serves `public/index.html` at `/` (how to add the server), and skips the build when nothing under `tastekit-mcp/` changed.
 
 To set it up once:
 1. In Vercel: **Add New → Project**, import `Ubaidi5/TasteKit`, set **Root Directory** to `tastekit-mcp`, then Deploy. vercel.json supplies the rest.
    Or with the CLI: `cd tastekit-mcp && vercel link && vercel --prod`.
-2. Check it: `https://<project>.vercel.app/` returns `{"name":"tastekit-mcp","version":…,"mcp":"/mcp"}`.
+2. Check it: `https://<project>.vercel.app/health` returns `{"name":"tastekit-mcp","version":…,"mcp":"/mcp"}`.
 3. Users add it with `claude mcp add --transport http tastekit https://<project>.vercel.app/mcp`, or as a custom connector by URL in claude.ai or Claude Desktop.
 
 The server is stateless and keeps nothing: each request builds a fresh server, answers, and is gone. Briefs still travel to the host to be answered, so say so wherever the URL is published.

@@ -39,6 +39,7 @@ Changes merged to `main`, by pull request (titles as merged; newest first within
 
 ## Site and playground
 
+- **#47** Vercel deploy fix: a small landing page in `public/` (how to add the server), since Vercel refuses an empty output directory; health check at `/health`.
 - **#46** Release 0.3.1.
 - **#45** Hosted MCP on Vercel: `api/mcp.js` and `vercel.json` around a shared Streamable HTTP handler. Plus an update notice for local installs: when a newer release is out, the first answer says so once (opt out with `TASTEKIT_NO_UPDATE_CHECK=1`).
 - **#44** npm publish keeps `registry-url`, without which the trusted-publishing (OIDC) exchange never ran (ENEEDAUTH); publish logs verbosely.
