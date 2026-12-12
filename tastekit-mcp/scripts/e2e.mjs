@@ -268,7 +268,7 @@ try {
   try {
     const health = await (await fetch(`http://localhost:${port}/`)).json();
     assert.equal(health.mcp, "/mcp", "health check at /");
-    for (const path of ["/mcp", "/api/mcp"]) {
+    for (const path of ["/mcp", "/tastekit", "/api/mcp"]) {
       const c = new Client({ name: "e2e", version: "1" });
       await c.connect(new StreamableHTTPClientTransport(new URL(`http://localhost:${port}${path}`)));
       const { tools } = await c.listTools();
@@ -277,7 +277,7 @@ try {
       assert.match(r.content[0].text, /Restaurant/, `vercel ${path}: decide_design answers`);
       await c.close();
     }
-    console.log("✔ vercel handler: /, /mcp and /api/mcp (28 tools, decide_design)");
+    console.log("✔ vercel handler: /, /mcp, /tastekit and /api/mcp (28 tools, decide_design)");
   } finally {
     srv.close();
   }
