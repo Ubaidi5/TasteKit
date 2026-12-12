@@ -35,6 +35,7 @@ Changes merged to `main`, by pull request (titles as merged; newest first within
 
 ## Site and playground
 
+- **#43** npm trusted publishing (OIDC): the publish workflow needs no npm token; Node 24 / npm 11.5.1+.
 - **#42** Release 0.3.0: version from `package.json` everywhere, a tag-triggered npm publish workflow with provenance, and update instructions in the READMEs.
 - **#41** Gallery: still full-page previews instead of live iframes (30 MB → 7.8 MB when the whole page is scrolled).
 - **#35** Site QA sweep: every page checked at six widths. Fixes: the lab footer's copy button, anchors hidden under the sticky filter, card previews hidden from screen readers, overflow at 320px, 44px tap targets, and lazy-loaded demo images. Report in `docs/qa/site-qa-2026-12.md`.
