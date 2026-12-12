@@ -218,10 +218,10 @@ No local state is needed: clone, install and test (section 4) and you have every
    - `npm view tastekit-mcp version` matches;
    - https://tastekit.karachisol.com/ loads.
 2. **Check that KarachiSol PR #29 is merged** (`gh api repos/Ubaidi5/karachisol/pulls/29 --jq .merged`). If it is still open, remind the owner.
-3. **Pick the next enhancement with the owner** from the open items below. Don't start engine round six unless asked.
+3. **Pick the next enhancement with the owner** from the open items in section 8. Don't start engine round six unless asked.
 4. **Close with this page:** when the work is done, update the sections above (live addresses, decisions with reasons, traps), so the next chat starts from here too.
 
-
+## 8. Open items
 
 - **KarachiSol PR #29** (https://github.com/Ubaidi5/karachisol/pull/29) points the product page's links at the subdomains. It is waiting for the owner to merge.
   - PR #27 put version 0.3.2 on the page, but it was merged before its second commit (the URLs) landed, so that commit was re-sent as #29.
