@@ -42,6 +42,7 @@ Changes merged to `main`, by pull request (titles as merged; newest first within
 
 ## Site and playground
 
+- **#55** Handoff note: `docs/plans/handoff-tastekit-by-karachisol-december-2026.md` (what is live, owner steps, next tasks).
 - **#54** Brand: TasteKit by KarachiSol. Page titles, the shared footer ("© TasteKit by KarachiSol", linking to the product page), both READMEs, npm metadata and the hosted server's landing page; version 0.3.2.
 - **#53** Showroom home redesign. New order: hero → sites (six showcase sites first) → "Add it to your AI tool" tabs for 10 clients, each snippet checked against the client's docs → Try a brief → labs carousel. First load 1,817 → 747 KB and a full scroll 7,657 → 1,404 KB (WebP srcset previews, fonts loaded per card), with 32 → 2 layouts during a hover-scroll.
 - **#52** MCP server also answers at `/tastekit`, ready for the shared KarachiSol host `mcp.karachisol.com/tastekit`; `/mcp` is unchanged.
