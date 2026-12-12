@@ -10,7 +10,7 @@ Status: proposal, December 2026. Nothing here is built yet. Decisions marked **D
 | Showroom | ubaidi5.github.io/TasteKit (GitHub Pages: gallery, 15 labs, Playground, 17 sites) | It doesn't look like a KarachiSol product. The home page leads with text: the labs come before the sites. |
 | MCP server | taste-kit.vercel.app/mcp (Vercel, 0.3.1) | A third, unrelated-looking address. |
 | npm | `tastekit-mcp` | Its homepage and author fields don't mention KarachiSol. |
-| Name | "TasteKit" | **tastekit.dev** is a different product: a free, MIT DESIGN.md library for "stop AI-looking UIs" (Stripe, Linear… specs to paste into Cursor, Claude Code, Gemini). No owner is stated, no trademark was found, and there's no donation link. It has the same audience and promise, so confusion is likely. |
+| Name | "TasteKit" | **tastekit.dev** is a different product: a free, MIT DESIGN.md library for "stop AI-looking UIs" (Stripe, Linear… specs to paste into Cursor, Claude Code, Gemini). No owner is stated and no trademark was found. Its header reads "Free forever. Updated regularly with new app captures.", with a "Share feedback" link and a large yellow "Buy me a coffee" button. An earlier text-only read of the page missed that button. It has the same audience and promise, so confusion is likely. |
 
 KarachiSol's own conventions, for the brand to follow:
 - a lowercase `karachisol` wordmark;
