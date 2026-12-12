@@ -39,7 +39,8 @@
   <p class="meta">Status: <a href="/health">/health</a> · Source and docs: <a href="https://github.com/Ubaidi5/TasteKit">github.com/Ubaidi5/TasteKit</a> · Run it locally instead: <code>npx -y tastekit-mcp@latest</code></p>
 </main>
 <script>
-  for (const el of document.querySelectorAll(".url")) el.textContent = location.origin + "/mcp";
+  const mcpPath = location.hostname === "mcp.karachisol.com" ? "/tastekit" : "/mcp";
+  for (const el of document.querySelectorAll(".url")) el.textContent = location.origin + mcpPath;
 </script>
 </body>
 </html>

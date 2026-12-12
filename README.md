@@ -8,7 +8,7 @@ A free, open source (MIT) product from [KarachiSol](https://karachisol.com/produ
 
 Ask an AI tool for a website and you usually get the same page: a purple gradient, the Inter font, a centred hero with two buttons and three cards with icons in circles. TasteKit is a free, open source MCP server (also shipped as Claude skills and a CLI) that gives the AI a design process and a researched design library to build from.
 
-**Live site:** [ubaidi5.github.io/TasteKit](https://ubaidi5.github.io/TasteKit/) has the gallery of sites built with it, the [Brief Playground](https://ubaidi5.github.io/TasteKit/playground/) and a lab for every section catalog.
+**Live site:** [tastekit.karachisol.com](https://tastekit.karachisol.com/) has the gallery of sites built with it, the [Brief Playground](https://tastekit.karachisol.com/playground/) and a lab for every section catalog.
 
 > TasteKit is in beta. See the [roadmap](#roadmap) and the [changelog](CHANGELOG.md).
 
@@ -40,31 +40,31 @@ Section catalogs (complete recipes with a phone plan, motion and accessibility n
 
 | Catalog | Recipes | Families | Lab |
 |---|---|---|---|
-| Nav (header + phone menu) | 23 | 8 | [Nav Lab](https://ubaidi5.github.io/TasteKit/nav-lab/) |
-| Hero | 29 | 14 | [Hero Lab](https://ubaidi5.github.io/TasteKit/hero-lab/) |
-| Motion stories (scroll-driven product stories, with asset prompts) | 21 | 8 | [Motion Stories Lab](https://ubaidi5.github.io/TasteKit/motion-stories-lab/) |
-| Backgrounds (the surface sections sit on) | 24 | 8 | [Backgrounds Lab](https://ubaidi5.github.io/TasteKit/backgrounds-lab/) |
-| Stats | 24 | 8 | [Stats Lab](https://ubaidi5.github.io/TasteKit/stats-lab/) |
-| Work / gallery | 23 | 8 | [Gallery Lab](https://ubaidi5.github.io/TasteKit/gallery-lab/) |
-| Features | 20 | 7 | [Features Lab](https://ubaidi5.github.io/TasteKit/features-lab/) |
-| How it works | 23 | 7 | [How It Works Lab](https://ubaidi5.github.io/TasteKit/how-it-works-lab/) |
-| Team / about | 23 | 7 | [Team Lab](https://ubaidi5.github.io/TasteKit/team-lab/) |
-| Pricing | 24 | 7 | [Pricing Lab](https://ubaidi5.github.io/TasteKit/pricing-lab/) |
-| Testimonials | 23 | 8 | [Testimonials Lab](https://ubaidi5.github.io/TasteKit/testimonials-lab/) |
-| FAQ | 23 | 8 | [FAQ Lab](https://ubaidi5.github.io/TasteKit/faq-lab/) |
-| Contact / booking | 23 | 8 | [Contact Lab](https://ubaidi5.github.io/TasteKit/contact-lab/) |
-| Footer | 16 | 8 | [Footer Lab](https://ubaidi5.github.io/TasteKit/footer-lab/) |
-| Signature scroll moments | 8 | | [Moments Lab](https://ubaidi5.github.io/TasteKit/moments-lab/) |
+| Nav (header + phone menu) | 23 | 8 | [Nav Lab](https://tastekit.karachisol.com/nav-lab/) |
+| Hero | 29 | 14 | [Hero Lab](https://tastekit.karachisol.com/hero-lab/) |
+| Motion stories (scroll-driven product stories, with asset prompts) | 21 | 8 | [Motion Stories Lab](https://tastekit.karachisol.com/motion-stories-lab/) |
+| Backgrounds (the surface sections sit on) | 24 | 8 | [Backgrounds Lab](https://tastekit.karachisol.com/backgrounds-lab/) |
+| Stats | 24 | 8 | [Stats Lab](https://tastekit.karachisol.com/stats-lab/) |
+| Work / gallery | 23 | 8 | [Gallery Lab](https://tastekit.karachisol.com/gallery-lab/) |
+| Features | 20 | 7 | [Features Lab](https://tastekit.karachisol.com/features-lab/) |
+| How it works | 23 | 7 | [How It Works Lab](https://tastekit.karachisol.com/how-it-works-lab/) |
+| Team / about | 23 | 7 | [Team Lab](https://tastekit.karachisol.com/team-lab/) |
+| Pricing | 24 | 7 | [Pricing Lab](https://tastekit.karachisol.com/pricing-lab/) |
+| Testimonials | 23 | 8 | [Testimonials Lab](https://tastekit.karachisol.com/testimonials-lab/) |
+| FAQ | 23 | 8 | [FAQ Lab](https://tastekit.karachisol.com/faq-lab/) |
+| Contact / booking | 23 | 8 | [Contact Lab](https://tastekit.karachisol.com/contact-lab/) |
+| Footer | 16 | 8 | [Footer Lab](https://tastekit.karachisol.com/footer-lab/) |
+| Signature scroll moments | 8 | | [Moments Lab](https://tastekit.karachisol.com/moments-lab/) |
 
 ## Installation
 
 ### Hosted: nothing to install, always up to date
 
 ```bash
-claude mcp add --transport http tastekit https://taste-kit.vercel.app/mcp
+claude mcp add --transport http tastekit https://mcp.karachisol.com/tastekit
 ```
 
-In claude.ai, Claude Desktop, Cursor or any client that takes a remote MCP server, add a custom connector with the URL `https://taste-kit.vercel.app/mcp`. Every release reaches you without doing anything. Your brief is sent to the server to be answered; the server is stateless and keeps nothing.
+In claude.ai, Claude Desktop, Cursor or any client that takes a remote MCP server, add a custom connector with the URL `https://mcp.karachisol.com/tastekit`. Every release reaches you without doing anything. Your brief is sent to the server to be answered; the server is stateless and keeps nothing. The older address, `https://taste-kit.vercel.app/mcp`, is the same server and keeps working.
 
 ### Local
 
@@ -274,9 +274,9 @@ npx -p tastekit-mcp@latest tastekit audit index.html --fonts "Display Font,Body 
 
 ## Live site and examples
 
-On every push to `main`, a GitHub Pages workflow (`.github/workflows/pages.yml`) publishes every top-level folder with an `index.html`, plus a [gallery page](https://ubaidi5.github.io/TasteKit/) that previews each one full length. To add a site, add a folder with an `index.html`. Locally, `node scripts/build-gallery.mjs` writes the same site to `_site/`.
+On every push to `main`, a GitHub Pages workflow (`.github/workflows/pages.yml`) publishes every top-level folder with an `index.html`, plus a [gallery page](https://tastekit.karachisol.com/) that previews each one full length. To add a site, add a folder with an `index.html`. Locally, `node scripts/build-gallery.mjs` writes the same site to `_site/`.
 
-**[Brief Playground](https://ubaidi5.github.io/TasteKit/playground/)** (`playground/`) runs the engine in the browser: type a one-line brief and see the niche and direction it decides with its reasons, every section in order with its recipe and phone plan, what it left out and why, and the type pairing and palette on the chosen background. `?q=` carries the brief, so a result can be shared.
+**[Brief Playground](https://tastekit.karachisol.com/playground/)** (`playground/`) runs the engine in the browser: type a one-line brief and see the niche and direction it decides with its reasons, every section in order with its recipe and phone plan, what it left out and why, and the type pairing and palette on the chosen background. `?q=` carries the brief, so a result can be shared.
 
 **Labs.** Each section catalog has a lab that shows every recipe at desktop and phone size (links in the [catalog table](#what-is-in-the-library) above). The Motion Stories Lab runs each story as a working demo with its asset prompts; the Backgrounds Lab runs every surface live with a palette switcher, contrast check and reduced-motion toggle. The labs are generated by `npm run build` in `tastekit-mcp/`.
 
@@ -286,26 +286,26 @@ Each was built from the output of `tastekit decide "<brief>"`. The folder holds 
 
 | Site | Brief | Files |
 |---|---|---|
-| [Attar House](https://ubaidi5.github.io/TasteKit/attarhouse/) | Hand-blended attar and perfume oils from Lahore's old city | [spec](attarhouse/tastekit-spec.md) · [notes](attarhouse/NOTES.md) |
-| [Smash Bros](https://ubaidi5.github.io/TasteKit/smashbros/) | Smash burger joint in Karachi | [spec](smashbros/tastekit-spec.md) · [notes](smashbros/NOTES.md) |
-| [Bahria & DHA Homes](https://ubaidi5.github.io/TasteKit/zameen-dha/) | Family-run estate agents in DHA Lahore | [spec](zameen-dha/tastekit-spec.md) · [notes](zameen-dha/NOTES.md) |
-| [Qanoon & Co](https://ubaidi5.github.io/TasteKit/qanoon/) | Law firm in Islamabad | [spec](qanoon/tastekit-spec.md) · [notes](qanoon/NOTES.md) |
-| [Hisaab AI](https://ubaidi5.github.io/TasteKit/hisaab-ai/) | AI bookkeeping app for Pakistani freelancers | [spec](hisaab-ai/tastekit-spec.md) · [notes](hisaab-ai/NOTES.md) |
-| [Parhai Foundation](https://ubaidi5.github.io/TasteKit/parhai/) | Nonprofit running girls' schools in rural Sindh | [spec](parhai/tastekit-spec.md) · [notes](parhai/NOTES.md) |
+| [Attar House](https://tastekit.karachisol.com/attarhouse/) | Hand-blended attar and perfume oils from Lahore's old city | [spec](attarhouse/tastekit-spec.md) · [notes](attarhouse/NOTES.md) |
+| [Smash Bros](https://tastekit.karachisol.com/smashbros/) | Smash burger joint in Karachi | [spec](smashbros/tastekit-spec.md) · [notes](smashbros/NOTES.md) |
+| [Bahria & DHA Homes](https://tastekit.karachisol.com/zameen-dha/) | Family-run estate agents in DHA Lahore | [spec](zameen-dha/tastekit-spec.md) · [notes](zameen-dha/NOTES.md) |
+| [Qanoon & Co](https://tastekit.karachisol.com/qanoon/) | Law firm in Islamabad | [spec](qanoon/tastekit-spec.md) · [notes](qanoon/NOTES.md) |
+| [Hisaab AI](https://tastekit.karachisol.com/hisaab-ai/) | AI bookkeeping app for Pakistani freelancers | [spec](hisaab-ai/tastekit-spec.md) · [notes](hisaab-ai/NOTES.md) |
+| [Parhai Foundation](https://tastekit.karachisol.com/parhai/) | Nonprofit running girls' schools in rural Sindh | [spec](parhai/tastekit-spec.md) · [notes](parhai/NOTES.md) |
 
 ### Earlier examples
 
 | Site | Brand |
 |---|---|
-| [Bachat](https://ubaidi5.github.io/TasteKit/bachat/) | Halal round-up savings app |
-| [Kaarvan](https://ubaidi5.github.io/TasteKit/kaarvan/) | Handwoven khaddar store |
-| [Khaka Studio](https://ubaidi5.github.io/TasteKit/khaka/) | Architecture and interiors studio |
-| [Dera 71](https://ubaidi5.github.io/TasteKit/dera71/) | Nihari and biryani restaurant |
-| [Muskaan Dental](https://ubaidi5.github.io/TasteKit/muskaan/) | Dental clinic |
-| [Jugaad Lab](https://ubaidi5.github.io/TasteKit/jugaadlab/) | Robotics and coding classes for kids |
-| [Noorframe](https://ubaidi5.github.io/TasteKit/noorframe/) | Wedding and portrait photographer |
-| [Mira Okafor](https://ubaidi5.github.io/TasteKit/designer-portfolio/) | Product designer portfolio |
-| [GoofyJin](https://ubaidi5.github.io/TasteKit/goofyjin/), [Ring Six](https://ubaidi5.github.io/TasteKit/ringsix/), [Safar North](https://ubaidi5.github.io/TasteKit/safar/) | Coffee, boxing gym, travel |
+| [Bachat](https://tastekit.karachisol.com/bachat/) | Halal round-up savings app |
+| [Kaarvan](https://tastekit.karachisol.com/kaarvan/) | Handwoven khaddar store |
+| [Khaka Studio](https://tastekit.karachisol.com/khaka/) | Architecture and interiors studio |
+| [Dera 71](https://tastekit.karachisol.com/dera71/) | Nihari and biryani restaurant |
+| [Muskaan Dental](https://tastekit.karachisol.com/muskaan/) | Dental clinic |
+| [Jugaad Lab](https://tastekit.karachisol.com/jugaadlab/) | Robotics and coding classes for kids |
+| [Noorframe](https://tastekit.karachisol.com/noorframe/) | Wedding and portrait photographer |
+| [Mira Okafor](https://tastekit.karachisol.com/designer-portfolio/) | Product designer portfolio |
+| [GoofyJin](https://tastekit.karachisol.com/goofyjin/), [Ring Six](https://tastekit.karachisol.com/ringsix/), [Safar North](https://tastekit.karachisol.com/safar/) | Coffee, boxing gym, travel |
 
 ## Roadmap
 
@@ -333,23 +333,30 @@ The gallery (`node scripts/build-gallery.mjs`, run by the Pages workflow) shows 
 Merging to `main` does not update npm; users get a new version only when it is published. To release:
 
 1. Bump `version` in `tastekit-mcp/package.json` (and `package-lock.json`, e.g. `npm version 0.3.1 --no-git-tag-version`), add it to `CHANGELOG.md`, and merge to `main`.
-2. Tag the merge and push the tag: `git tag v0.3.1 && git push origin v0.3.1`.
+2. On GitHub, open Releases → Draft a new release, create the tag `v0.3.1` on `main`, and publish it. (Pushing the tag from git works too.)
 
 The **Publish tastekit-mcp to npm** workflow (`.github/workflows/publish-npm.yml`) checks that the tag matches `package.json` and that the version isn't on npm yet. It then runs `npm test` and publishes. It uses npm **trusted publishing** (OIDC), so there is no npm token to create, store or renew, and provenance is added automatically. To set it up once: on npmjs.com open `tastekit-mcp` → Settings → Trusted Publisher, choose GitHub Actions, and enter user `Ubaidi5`, repository `TasteKit`, workflow `publish-npm.yml`. To test a release without publishing, run the workflow from the Actions tab with **dry_run** on.
 
 ### Hosting the MCP server (Vercel)
 
-The hosted server is the same engine over Streamable HTTP, with no install for users: they add a URL, and every deploy of `main` is the version they get. `tastekit-mcp/api/mcp.js` is a Vercel function around the shared handler (`src/http-handler.ts`, which `npm run start:http` also uses locally). `tastekit-mcp/vercel.json` builds with `npm run build:server` (just `tsc`), ships `dist/` and `library/` with the function, maps `/mcp` and `/health` to it, serves `public/index.html` at `/` (how to add the server), and skips the build when nothing under `tastekit-mcp/` changed.
+The hosted server is the same engine over Streamable HTTP, with no install for users: they add a URL, and every deploy of `main` is the version they get. `tastekit-mcp/api/mcp.js` is a Vercel function around the shared handler (`src/http-handler.ts`, which `npm run start:http` also uses locally). `tastekit-mcp/vercel.json` builds with `npm run build:server` (just `tsc`), ships `dist/` and `library/` with the function, maps `/mcp`, `/tastekit` and `/health` to it, serves `public/index.html` at `/` (how to add the server), and skips the build when nothing under `tastekit-mcp/` changed.
 
 To set it up once:
 1. In Vercel: **Add New → Project**, import `Ubaidi5/TasteKit`, set **Root Directory** to `tastekit-mcp`, then Deploy. vercel.json supplies the rest.
    Or with the CLI: `cd tastekit-mcp && vercel link && vercel --prod`.
 2. Check it: `https://<project>.vercel.app/health` returns `{"name":"tastekit-mcp","version":…,"mcp":"/mcp"}`.
 3. Users add it with `claude mcp add --transport http tastekit https://<project>.vercel.app/mcp`, or as a custom connector by URL in claude.ai or Claude Desktop.
+4. The public address is a custom domain: Vercel project `taste-kit` → Settings → Domains has `mcp.karachisol.com`, with a DNS-only CNAME in Cloudflare. The server answers at `/tastekit` there, so the published URL is `https://mcp.karachisol.com/tastekit`. `mcp.karachisol.com` can host other KarachiSol MCP servers on other paths later.
+
+The showroom uses a custom domain the same way: `tastekit.karachisol.com` is a DNS-only CNAME to `ubaidi5.github.io`, set as the Pages custom domain with HTTPS enforced. Old `ubaidi5.github.io/TasteKit/` links redirect to it.
 
 The server is stateless and keeps nothing: each request builds a fresh server, answers, and is gone. Briefs still travel to the host to be answered, so say so wherever the URL is published.
 
 The raw research lives in `research/` and the generated design data in `tastekit-mcp/library/`. Issues and pull requests are welcome, especially new niches and directions.
+
+## Support
+
+TasteKit is free and stays free. Want the site built for you? [Hire KarachiSol](https://karachisol.com/contact?topic=project). Feedback and ideas: [karachisol.com/contact](https://karachisol.com/contact?topic=tastekit) or a GitHub issue.
 
 ## License
 

@@ -5,8 +5,8 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { createServer, VERSION } from "./server.js";
 
-// "/mcp" is the public path on taste-kit.vercel.app; "/tastekit" is the path on the shared KarachiSol
-// MCP host (mcp.karachisol.com/tastekit); "/api/mcp" is where Vercel's rewrite lands if the original URL isn't kept.
+// "/tastekit" is the published path on the shared KarachiSol MCP host (mcp.karachisol.com/tastekit);
+// "/mcp" is the original path on taste-kit.vercel.app and keeps working; "/api/mcp" is where Vercel's rewrite lands if the original URL isn't kept.
 const MCP_PATHS = new Set(["/mcp", "/tastekit", "/api/mcp"]);
 
 async function readJson(req: IncomingMessage): Promise<unknown> {
@@ -32,6 +32,12 @@ export async function handleMcpHttp(req: IncomingMessage, res: ServerResponse): 
   }
   if (!MCP_PATHS.has(url.pathname)) return void res.writeHead(404).end("Not found");
 
+  // Someone opened the MCP URL in a browser: send them to the page that explains how to add it.
+  // MCP clients never ask for text/html (their GET asks for text/event-stream), so they still get the 405 below.
+  if (req.method === "GET" && /text\/html/.test(req.headers.accept ?? "")) {
+    res.writeHead(302, { location: "/" });
+    return void res.end();
+  }
   if (req.method !== "POST") {
     res.writeHead(405, { "content-type": "application/json", allow: "POST" });
     return void res.end(JSON.stringify({ jsonrpc: "2.0", error: { code: -32000, message: "Method not allowed (stateless server)" }, id: null }));
