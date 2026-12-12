@@ -1,6 +1,8 @@
-# TasteKit MCP
+# TasteKit MCP, by KarachiSol
 
 **A free MCP server that stops AI tools from building generic "AI slop" UI.**
+
+A free, open source (MIT) product from [KarachiSol](https://karachisol.com/products/tastekit), a small product studio in Karachi.
 
 Ask an AI for a page and you usually get the same thing: a purple gradient, the Inter font, three cards with icons in circles, and copy about "unlocking seamless experiences". TasteKit gives the AI a design process and a researched library to build from:
 

@@ -2,6 +2,9 @@
 
 ## Releases (npm: `tastekit-mcp`)
 
+- **0.3.2**
+  - Brand: TasteKit by KarachiSol. npm `homepage` → karachisol.com/products/tastekit, `author` KarachiSol, README headers.
+  - The hosted server also answers at `/tastekit`.
 - **0.3.1**
   - Update notice for local installs: when a newer release is on npm, the first answer says so once, with the `npx -y tastekit-mcp@latest` fix. It makes one request to the public registry at start-up and sends no user data; turn it off with `TASTEKIT_NO_UPDATE_CHECK=1`.
   - The Streamable HTTP handler is shared with the hosted (Vercel) server (#45).
@@ -39,6 +42,7 @@ Changes merged to `main`, by pull request (titles as merged; newest first within
 
 ## Site and playground
 
+- **#54** Brand: TasteKit by KarachiSol. Page titles, the shared footer ("© TasteKit by KarachiSol", linking to the product page), both READMEs, npm metadata and the hosted server's landing page; version 0.3.2.
 - **#53** Showroom home redesign. New order: hero → sites (six showcase sites first) → "Add it to your AI tool" tabs for 10 clients, each snippet checked against the client's docs → Try a brief → labs carousel. First load 1,817 → 747 KB and a full scroll 7,657 → 1,404 KB (WebP srcset previews, fonts loaded per card), with 32 → 2 layouts during a hover-scroll.
 - **#52** MCP server also answers at `/tastekit`, ready for the shared KarachiSol host `mcp.karachisol.com/tastekit`; `/mcp` is unchanged.
 - **#49** Site footer (gallery, every lab, playground): the install command is the hosted server, `claude mcp add --transport http tastekit https://taste-kit.vercel.app/mcp`, with the connector URL and the local `npx` option under it. The command now wraps instead of being cut off.

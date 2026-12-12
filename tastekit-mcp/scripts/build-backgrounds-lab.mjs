@@ -135,7 +135,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Backgrounds Lab · TasteKit</title>
+<title>Backgrounds Lab · TasteKit by KarachiSol</title>
 <meta name="description" content="${RECIPES.length} backgrounds in ${FAMILIES.length} families, each running live in a brand's own tokens: paper grain, halftone, a tonal wash, a sky that follows the clock, dot grids, contours, light and glow, a liquid gradient and silk on the GPU, stars, dither and ASCII, photo and film with their scrim, frosted glass, terrazzo and marble. With five palettes, the checked contrast of text on each, a still frame for reduced motion and a frame budget for every living one.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">

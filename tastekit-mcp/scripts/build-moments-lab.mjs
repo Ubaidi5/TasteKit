@@ -89,7 +89,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moments Lab · TasteKit</title>
+<title>Moments Lab · TasteKit by KarachiSol</title>
 <meta name="description" content="Every TasteKit signature scroll moment on one page, running the exact recipe code the engine hands to the builder.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">

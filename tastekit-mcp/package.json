@@ -1,8 +1,8 @@
 {
   "name": "tastekit-mcp",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Free MCP server that turns a one-line brief into a researched design spec (niche, direction, fonts, palette, a recipe for every section, motion, backgrounds) and lints the result, so AI coding tools stop building generic UI.",
-  "homepage": "https://github.com/Ubaidi5/TasteKit#readme",
+  "homepage": "https://karachisol.com/products/tastekit",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Ubaidi5/TasteKit.git",
@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/Ubaidi5/TasteKit/issues"
   },
-  "author": "Ubaid Hussain",
+  "author": "KarachiSol (https://karachisol.com)",
   "type": "module",
   "bin": {
     "tastekit-mcp": "dist/index.js",
@@ -66,5 +66,8 @@
     "@types/node": "^22.0.0",
     "esbuild": "^0.28.2",
     "typescript": "^5.6.0"
-  }
+  },
+  "contributors": [
+    "Ubaid Hussain"
+  ]
 }

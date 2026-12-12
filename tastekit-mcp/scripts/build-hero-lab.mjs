@@ -117,7 +117,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hero Lab · TasteKit</title>
+<title>Hero Lab · TasteKit by KarachiSol</title>
 <meta name="description" content="${HEROES.length} hero recipes in ${HERO_FAMILIES.length} families, rendered live: what sits in front of what, how the type is tuned to the image, and what surrounds the headline.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">

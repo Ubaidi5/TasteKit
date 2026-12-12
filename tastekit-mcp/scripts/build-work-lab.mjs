@@ -132,7 +132,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gallery Lab · TasteKit</title>
+<title>Gallery Lab · TasteKit by KarachiSol</title>
 <meta name="description" content="${RECIPES.length} work and gallery recipes in ${FAMILIES.length} families, rendered live on desktop and on a phone: portfolios, case studies, galleries, listings, collections, before and after, dishes and maps of projects, each honest about whose work it is, and how it rebuilds at 375px.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">

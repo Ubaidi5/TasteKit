@@ -220,7 +220,7 @@ export const foot = (base = ".", active = "") => `<footer class="foot">
     </nav>
   </div>
   <p class="foot-word" aria-hidden="true">TasteKit</p>
-  <div class="foot-meta mono"><span>© ${new Date().getFullYear()} TasteKit</span><span>26 niche studies · 82 measured sites · 30 templates</span><span>Every preview is the live page</span><span>Set in Instrument Serif &amp; Sans</span></div>
+  <div class="foot-meta mono"><span>© ${new Date().getFullYear()} TasteKit by <a class="u" href="https://karachisol.com/products/tastekit">KarachiSol</a></span><span>26 niche studies · 82 measured sites · 30 templates</span><span>Every preview is the live page</span><span>Set in Instrument Serif &amp; Sans</span></div>
 </footer>`;
 
 export const SHELL_JS = `

@@ -1,6 +1,8 @@
-# TasteKit
+# TasteKit by KarachiSol
 
 **Make AI build UI that does not look AI-generated.**
+
+A free, open source (MIT) product from [KarachiSol](https://karachisol.com/products/tastekit), a small product studio in Karachi.
 
 [![npm](https://img.shields.io/npm/v/tastekit-mcp?label=npm)](https://www.npmjs.com/package/tastekit-mcp) ![status: beta](https://img.shields.io/badge/status-beta-orange) [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
