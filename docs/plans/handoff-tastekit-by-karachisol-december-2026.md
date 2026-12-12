@@ -1,5 +1,7 @@
 # Handoff: TasteKit by KarachiSol (December 2026)
 
+> **Superseded.** The domains are live, 0.3.2 is published and the support link is decided. The current state is in [`docs/knowledge-base/tastekit-by-karachisol-knowledge-base.md`](../knowledge-base/tastekit-by-karachisol-knowledge-base.md). This note is kept as history.
+
 Where everything stands, what only the owner can do, and what to ask Claude for next. This is written to be read on a fresh machine: nothing local is needed beyond a clone of this repository.
 
 ## Live now

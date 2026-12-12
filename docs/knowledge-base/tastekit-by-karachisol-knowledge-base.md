@@ -1,0 +1,216 @@
+# TasteKit by KarachiSol: knowledge base
+
+The one page to read before working on TasteKit. It covers what TasteKit is, where each part lives, what was decided and **why**, how to release and deploy, the traps already hit, and what is still open.
+
+Last updated: 12 December 2026 (after PR #56). When something here changes, update this page in the same PR.
+
+Older documents give more detail but are snapshots:
+- [`CHANGELOG.md`](../../CHANGELOG.md): every PR, grouped.
+- [`docs/plans/karachisol-tastekit-brand-and-showroom-plan.md`](../plans/karachisol-tastekit-brand-and-showroom-plan.md): the brand plan, with the options that were weighed.
+- [`docs/plans/handoff-tastekit-by-karachisol-december-2026.md`](../plans/handoff-tastekit-by-karachisol-december-2026.md): the handoff before the domains went live.
+- [`docs/qa/site-qa-2026-12.md`](../qa/site-qa-2026-12.md): the site QA report.
+
+---
+
+## 1. What TasteKit is
+
+An MCP server, plus a CLI, that turns a one-line brief ("smash burger joint in Karachi, order on WhatsApp") into a design decision and a build spec. The decision and spec cover:
+- niche, direction and palette;
+- type, motion and background;
+- a section-by-section page plan, picked from recipe catalogs, with a phone plan for each section;
+- an `audit_ui` lint for the finished page.
+
+The AI tool the user already uses (Claude, Cursor, ChatGPT and others) calls it and builds the site from the spec.
+
+- 28 MCP tools, all registered in `tastekit-mcp/src/server.ts`. The main one is `decide_design`.
+- It is a **KarachiSol product**: "TasteKit by KarachiSol". KarachiSol is the owner's product studio (karachisol.com).
+- It is free. Money comes later from a possible TasteKit Pro, and today from client work ("Hire KarachiSol").
+
+## 2. Where everything lives
+
+| Piece | Address | Hosted on | Deploys when |
+|---|---|---|---|
+| Showroom: gallery, 15 labs, Brief Playground, 17 demo sites | https://tastekit.karachisol.com/ (old `ubaidi5.github.io/TasteKit/` redirects) | GitHub Pages, `.github/workflows/pages.yml` | every merge to `main` |
+| Hosted MCP server | **https://mcp.karachisol.com/tastekit** (also `https://taste-kit.vercel.app/mcp`, which keeps working) | Vercel project `taste-kit` (team ubaid-hussain-projects, Hobby plan), root dir `tastekit-mcp` | a merge to `main` that changes `tastekit-mcp/` |
+| npm package | `tastekit-mcp` (bin `tastekit`) | npm, published by `.github/workflows/publish-npm.yml` | a GitHub Release tag `vX.Y.Z` |
+| Product page | https://karachisol.com/products/tastekit | KarachiSol site, repo `Ubaidi5/karachisol` (Next.js, bun, Vercel) | merges there; the owner reviews these |
+| Source | `Ubaidi5/TasteKit` | GitHub | |
+
+DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the proxy **off** (grey cloud), so GitHub and Vercel can issue certificates:
+- `tastekit` → `ubaidi5.github.io`;
+- `mcp` → Vercel's target.
+
+### Repository map
+
+- **`tastekit-mcp/`**: the engine.
+  - `src/server.ts`: tool registrations and the `text()` helper.
+  - `src/index.ts`: stdio entry. `src/http.ts`: local HTTP. `src/http-handler.ts`: shared Streamable HTTP handler. `src/cli.ts`: the CLI.
+  - `src/data/`, `src/lib/`: catalogs and pickers.
+  - `library/`: generated design data.
+  - `api/mcp.js`: the Vercel function. `vercel.json`, and `public/index.html` (the landing page at `/`).
+  - `scripts/`: tests, lab builders, playground builder, skill builder.
+- **`scripts/`** (repo root): the showroom.
+  - `build-gallery.mjs` → `_site/`, which holds the `MCP_URL` constant.
+  - `shell.mjs`: the shared top bar, footer and install command for every lab, the Playground and the gallery.
+  - `sites.mjs`: the folder list.
+  - `build-previews.mjs` + `preview-variants.py`: preview images, run locally.
+- **Top-level folders with an `index.html`**: demo sites (`attarhouse/`, `smashbros/`…) and labs (`hero-lab/`…). Labs and `playground/` are **generated**: edit the builder, then run `npm run build`, never hand-edit the HTML.
+- **`research/`**: raw niche research.
+- **`docs/`**: plans, QA and this knowledge base.
+
+## 3. Decisions and the reasons for them
+
+Newest first. Each entry gives the decision, the reason and the PR.
+
+**Support link: "Hire KarachiSol", not Buy Me a Coffee** (#56).
+- Buy Me a Coffee pays out through Stripe, and Stripe doesn't support Pakistan, so donations might never be withdrawable.
+- A hire link turns visitors into client leads, which pays more than coffees.
+- The footer and READMEs carry two links:
+  - "Hire KarachiSol" → `karachisol.com/contact?topic=project`;
+  - "Send feedback" → `?topic=tastekit`.
+- Both topics exist in the KarachiSol contact page's `topicByParam`.
+- There is no `funding` field in package.json, because this isn't a donation.
+
+**Opening the MCP URL in a browser redirects to the landing page** (#56).
+- The owner opened `mcp.karachisol.com/tastekit` and saw a raw `405 Method not allowed` JSON. That looks broken, even though it's correct MCP behaviour.
+- A GET asking for `text/html` now gets a 302 to `/`, the landing page with the install command.
+- MCP clients ask for `text/event-stream`, so they still get the 405. e2e covers both cases.
+
+**Subdomains of karachisol.com, not new domains** (#52, #56).
+- The owner doesn't want to keep buying domains.
+- `tastekit.dev` is taken by an unrelated product: a free DESIGN.md library with a big "Buy me a coffee" button and "Share feedback".
+- `mcp.karachisol.com` is shared on purpose: future KarachiSol MCP servers can live on other paths.
+- The server answers at `/tastekit`, `/mcp` and `/api/mcp`. The rewrites are in `vercel.json`.
+
+**Name: "TasteKit by KarachiSol"** (#54).
+- TasteKit is a branch of the studio, not a separate company.
+- Renaming gets more expensive with every user (npm name, server name in configs, URLs), so the name stays and is always shown with "by KarachiSol". Never use a bare TasteKit logo.
+- Page titles read "X · TasteKit by KarachiSol". The footer reads "© TasteKit by KarachiSol".
+- npm metadata: `homepage` = the product page, `author` = KarachiSol.
+
+**Showroom home order: sites → install → try → labs carousel** (#53).
+- Visitors want proof first, and people don't read long text. In the owner's words: "Labs mostly user parhy ge hi nahi."
+- The order is: hero → six showcase sites, then the 11 older ones → "Add it to your AI tool" tabs for 10 clients → Try a brief → labs as an image carousel.
+- Lab numbers ("01", "02") were removed everywhere, at the owner's request.
+- Each install snippet was checked against the client's docs. Two details that are easy to get wrong:
+  - Windsurf uses `serverUrl`;
+  - Gemini CLI uses `--scope user`.
+
+**Card previews are images, and hover-scroll was made cheap** (#41, #53).
+- Live iframes cost about 30 MB per full scroll and made hover stutter.
+- The cards use full-page screenshots, served as WebP `srcset` (540w and 1080w).
+- Hover-scroll runs only for a fine pointer without reduced motion.
+- Results:
+  - first load 1,817 → 747 KB;
+  - full scroll 7,657 → 1,404 KB;
+  - layouts during hover 32 → 2.
+
+**Hosted MCP as the default install** (#45–#49).
+- The owner built a site with TasteKit and it came out mediocre. The cause: npm still had 0.2.0 (13 tools), and clients kept a cached old copy.
+- With a hosted server, users add one URL and get every release with no updates on their side.
+- Install commands everywhere use the hosted URL first. The local fallback is `npx -y tastekit-mcp@latest`; `@latest` stops clients from keeping an old cached version.
+
+**Update notice for local installs** (#45, in 0.3.1).
+- Local users can't be auto-updated.
+- At stdio start-up the server makes one request to `registry.npmjs.org/tastekit-mcp/latest`, with a 2.5 s timeout. If a newer version exists, the first tool answer begins with a one-line notice.
+- It sends no user data.
+- It is off when `TASTEKIT_NO_UPDATE_CHECK`, `VERCEL` or `CI` is set.
+- Code: `src/lib/update-check.ts`.
+
+**npm trusted publishing (OIDC), no tokens** (#42–#44).
+- The owner's npm tokens kept failing: granular-token expiry from January, 2FA prompts and stage settings. Trusted publishing removes the token entirely and adds provenance.
+- npmjs settings for `tastekit-mcp` → Trusted Publisher:
+  - GitHub Actions, user `Ubaidi5`, repo `TasteKit`, workflow `publish-npm.yml`, environment empty;
+  - **Allow npm publish** checked, dist-tag unchecked.
+- The workflow needs Node 24, `id-token: write`, **`registry-url: https://registry.npmjs.org`**, and no `NODE_AUTH_TOKEN`.
+
+**One version number, read from package.json** (#42).
+- `VERSION` comes from `createRequire(import.meta.url)("../package.json").version`.
+- `tastekit --version`, `/health` and the skill engine copy all agree, and a unit test enforces it.
+
+**Five engine rounds; round six was paused** (#28–#39).
+- Each round built six showcase sites from one-line briefs, wrote down what the engine got wrong in each site's `NOTES.md`, fixed the engine, and rebuilt the sites.
+- Round 1 (#28) fixed niche detection, palette per brief and motion intent words. Round 2 (#30) made recipes obey their own rules and gave AA text on every shade. Round 3 (#34) labelled content the brief lacks as a sample and gave hard rules priority over recipes.
+- Round 4 (#36) was niche routing: who or where words like "kids" or "home" no longer outweigh what is sold. It fixed 22 misroutes in a 64-brief probe.
+- Round 5 (#38): sections with no real data are redrawn, scores are placeholders and never numbers, and the accent goes to the main button.
+- Each round helped less than the one before. The owner said not to start round six until asked.
+
+**Honesty rules for demo content** (all showcase PRs).
+- Never invent figures, reviews or clients. Use labelled placeholders (`[REPLACE]`) and mark samples as samples.
+- Stock photos are marked as stand-ins. Wikimedia images are credited, and photos are checked by eye before use.
+- The engine enforces part of this: scores are placeholders, and content the brief lacks is labelled as a sample.
+
+## 4. How to
+
+**Test the engine** (run before every PR that touches `tastekit-mcp/`):
+
+```bash
+cd tastekit-mcp && npm ci && npm run build && node scripts/unit.mjs && node scripts/e2e.mjs
+```
+
+- Unit: 142 groups.
+- e2e runs stdio, HTTP, and the Vercel handler at `/`, `/mcp`, `/tastekit` and `/api/mcp`, with 28 tools each, plus the browser-redirect check.
+- Guards: the largest spec stays under 60k characters, and the playground engine under 160 KB gzip.
+- `scripts/decision-snapshot.json` (172 briefs) must stay byte-identical unless a decision change is intended. If one is intended, say which entries changed in the PR.
+- `npm run build` also regenerates every lab and the Playground. Commit those HTML files.
+
+**Release to npm:**
+1. Run `cd tastekit-mcp && npm version X.Y.Z --no-git-tag-version`, add the release to `CHANGELOG.md`, open a PR and merge it.
+2. On GitHub, go to Releases → Draft a new release, create tag `vX.Y.Z` on `main`, and publish.
+3. The workflow checks that the tag matches package.json and that the version isn't on npm yet, runs the tests, and publishes.
+4. To verify, run `npx -y -p tastekit-mcp@latest tastekit --version`. To test a release without publishing, run the workflow manually with `dry_run`.
+
+**Deploy the hosted server:** it deploys on its own when a merge changes `tastekit-mcp/`.
+- Check `https://mcp.karachisol.com/health`, which returns `{"name":"tastekit-mcp","version":…}`.
+- Deploy status shows as the "Vercel" commit status on GitHub.
+- Vercel settings: preset **Other**, root `tastekit-mcp`. `vercel.json` sets the rest:
+  - build `npm run build:server` (just `tsc`), output `public/`;
+  - the function includes `{dist,library}/**`;
+  - an ignoreCommand skips builds when nothing under `tastekit-mcp/` changed.
+
+**Change an address.** Every place that holds a URL:
+- `MCP_URL` in `scripts/build-gallery.mjs`;
+- the footer in `scripts/shell.mjs`, then run `npm run build`;
+- both READMEs;
+- `tastekit-mcp/public/index.html`;
+- the MCP paths in `src/http-handler.ts` and the rewrites in `vercel.json`;
+- in the KarachiSol repo, the two constants at the top of `src/components/products/tastekit.tsx`.
+
+**Re-shoot gallery previews** after a site or lab changes: run `node scripts/build-previews.mjs --only <dir>` from the repo root. It needs Playwright, Python and Pillow.
+
+## 5. Traps already hit
+
+- **Claude sessions can't push git tags.** The session's git proxy blocks tag pushes and the refs API. The owner creates tags through GitHub Releases. Triggering a workflow with `gh api .../dispatches` and `rerun-failed-jobs` both work.
+- **`ENEEDAUTH` on publish** means `registry-url` is missing from `setup-node`, so the OIDC exchange never ran.
+- **`404 package not found` during publish** means the npmjs trusted-publisher fields don't match, or "Allow npm publish" is unchecked.
+- **Vercel `STATIC_BUILD_EMPTY_OUT_DIR`:** Vercel refuses an empty output directory. That is why `public/index.html` exists. Reproduce it locally with `npx vercel build`.
+- **Vercel's Node runtime may pre-parse `req.body`** and drain the stream. `readJson` in `http-handler.ts` handles both cases.
+- **A text-only fetch of a web page misses visual elements.** The tastekit.dev "Buy me a coffee" button was missed this way. Take a screenshot when the look matters.
+- **Labs are generated.** A hand edit to `hero-lab/index.html` is lost on the next build.
+- **Vercel Hobby is for non-commercial use.** Move the `taste-kit` project to Vercel Pro before TasteKit Pro charges money.
+
+## 6. How to work in this repo
+
+These are the owner's standing preferences:
+- Reply in Roman Urdu, short and plain.
+- **Never add co-author lines to commits.** `gh` and `vercel` are available on the CLI.
+- **Branch names describe the feature** (e.g. `feature/karachisol-subdomains-and-hire-link`). Never use a `claude/` prefix or a random name.
+- **Plans and docs get descriptive file names**, so they are easy to find later.
+- **TasteKit:** one PR per task, then merge it into `main` without waiting for approval. Never push straight to `main`.
+- **KarachiSol site (`Ubaidi5/karachisol`):** open the PR but **don't merge it**. It is the live company site, and the owner reviews it.
+- No stray files in the repo root. Screenshots and scratch files go in the session scratchpad.
+- **Owner-only steps:** releases and tags, DNS, the Vercel and npmjs dashboards, and merging KarachiSol PRs. Give exact click-by-click steps.
+
+## 7. Open items
+
+- **KarachiSol PR #27:** the product page moves to version 0.3.2 and the new subdomain URLs. Waiting for the owner to merge.
+- **Optional, KarachiSol look for the showroom.** The tokens, from the KarachiSol codebase:
+  - fonts: Newsreader (display, italic), Inter Tight (text), Geist Mono (labels);
+  - colours: canvas `#ececee`, surface `#f4f4f6`, ink `#15171c`, ink-soft `#4b4f58`, cobalt `#2346e0` (interactive), sol `#f26a2e` (logo sun only);
+  - radii 28/22/20/14px;
+  - the dashed "01 /" section label.
+
+  Today the showroom keeps its own look, with the KarachiSol endorsement in titles and the footer.
+- **Blind comparisons page:** the same brief built with and without TasteKit, side by side. This is the proof that would sell Pro.
+- **Engine round six** (only when the owner asks). The remaining issues are listed under "Remaining engine issues" in each showcase site's `NOTES.md`.
+- **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.
