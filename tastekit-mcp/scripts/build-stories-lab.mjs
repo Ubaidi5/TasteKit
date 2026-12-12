@@ -135,7 +135,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Motion Stories Lab · TasteKit</title>
+<title>Motion Stories Lab · TasteKit by KarachiSol</title>
 <meta name="description" content="${RECIPES.length} scroll-driven product stories in ${FAMILIES.length} families, each a working demo on desktop and on a phone: ingredients falling into a bowl, a burger building itself, a can turning through its flavours, a colourway slider, a film scrubbed on a canvas, a villa walked room by room. With the asset prompts to make each one, a no-AI version, a phone plan and a reduced-motion plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">

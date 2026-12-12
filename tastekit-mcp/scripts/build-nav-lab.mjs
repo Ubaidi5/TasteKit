@@ -131,7 +131,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nav Lab · TasteKit</title>
+<title>Nav Lab · TasteKit by KarachiSol</title>
 <meta name="description" content="${RECIPES.length} header recipes in ${FAMILIES.length} families, rendered live on desktop over a bit of the hero and on a phone with the menu closed and open: the bar, how it behaves on scroll, what opens from it, and a menu that works for keyboard, screen readers and thumbs.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">

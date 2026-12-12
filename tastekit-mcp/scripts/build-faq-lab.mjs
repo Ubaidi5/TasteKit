@@ -128,7 +128,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ Lab · TasteKit</title>
+<title>FAQ Lab · TasteKit by KarachiSol</title>
 <meta name="description" content="${RECIPES.length} FAQ recipes in ${FAMILIES.length} families, rendered live on desktop and on a phone: what carries the questions, how they are arranged, how the disclosure works for everyone, and how it rebuilds at 375px.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
