@@ -324,7 +324,7 @@ npm run build                      # compile, regenerate skills/, labs and the p
 npm test                           # build, unit tests, MCP end-to-end (stdio and HTTP)
 ```
 
-The gallery (`node scripts/build-gallery.mjs`, run by the Pages workflow) shows each site and lab card as a still from `previews/<dir>.jpg`, and a live iframe for one that has none yet. After a site or lab changes, re-run `node scripts/build-previews.mjs` (or `--only <dir>`; needs Playwright and Python, runs locally, not in CI) and commit the new image.
+The gallery (`node scripts/build-gallery.mjs`, run by the Pages workflow) shows each site card as a still from `previews/<dir>.jpg`, served as `previews/<dir>-540.webp` / `-1080.webp` with the JPEG as fallback, each lab in the labs carousel as `previews/<dir>-top-480.webp` / `-960.webp`, and a live iframe for a site that has no still yet. After a site or lab changes, re-run `node scripts/build-previews.mjs` (or `--only <dir>`; needs Playwright and Python with Pillow, runs locally, not in CI). It also makes the WebP copies (`scripts/preview-variants.py`). Commit the new images.
 
 ### Releasing to npm
 
