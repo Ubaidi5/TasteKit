@@ -1,17 +1,19 @@
-// Takes the still previews the gallery shows for each site and lab card: previews/<dir>.jpg.
+// Takes the still previews the gallery shows for each site and lab card: previews/<dir>.jpg,
+// then the smaller WebP copies the gallery serves with srcset (scripts/preview-variants.py).
 // The gallery falls back to a live iframe for a site that has no preview yet, so this is run by hand
 // (it needs Playwright and Python), not in CI. Re-run it after a site changes.
 //   node scripts/build-previews.mjs             every site and lab card
 //   node scripts/build-previews.mjs --only safar
 // Each page is served from the repo over http on a free local port and shot at 1440 px wide and
-// 3200 px down, at 0.75x: a 1080 × 2400 JPEG.
-import { spawn } from "node:child_process";
+// 3200 px down, at 0.75x: a 1080 × 2400 JPEG. Site cards get <dir>-540/-1080.webp of the whole still;
+// lab cards (the labs carousel) get <dir>-top-480/-960.webp of the first screen.
+import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { cardDirs } from "./sites.mjs";
+import { LABS, cardDirs } from "./sites.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "previews");
@@ -54,6 +56,7 @@ for (let i = 0; ; i++) {
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 let failed = 0;
+const shot = [];
 try {
   for (const dir of dirs) {
     const ctx = await browser.newContext({ viewport: { width: W, height: VIEW_H }, deviceScaleFactor: SCALE, reducedMotion: "reduce" });
@@ -74,6 +77,7 @@ try {
       const file = join(OUT, `${dir}.jpg`);
       await page.screenshot({ path: file, type: "jpeg", quality: QUALITY, fullPage: true, clip: { x: 0, y: 0, width: W, height: H } });
       console.log(`${dir.padEnd(20)} ${(statSync(file).size / 1024).toFixed(0).padStart(4)} KB`);
+      shot.push(dir);
     } catch (e) {
       failed++;
       console.error(`${dir}: ${e.message}`);
@@ -84,5 +88,10 @@ try {
 } finally {
   await browser.close();
   stop();
+}
+if (shot.length) {
+  const top = shot.filter((d) => LABS[d]);
+  const r = spawnSync("python3", [join(ROOT, "scripts/preview-variants.py"), ...(top.length ? ["--top", top.join(",")] : []), ...shot], { stdio: "inherit" });
+  if (r.status !== 0) failed++;
 }
 if (failed) process.exit(1);
