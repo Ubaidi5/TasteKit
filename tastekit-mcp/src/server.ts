@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { takeUpdateNotice } from "./lib/update-check.js";
 import { z } from "zod";
 import { BRIEF_QUESTIONS, INTERVIEW_RULES } from "./data/brief.js";
 import { DIRECTIONS, getDirection } from "./data/directions.js";
@@ -43,7 +44,11 @@ Use start_design_brief + recommend_directions + get_design_spec only when the us
 Focused tools when you only need one layer: get_hero_catalog, get_features_catalog, get_testimonials_catalog, get_process_catalog, get_pricing_catalog, get_stats_catalog, get_work_catalog, get_team_catalog, get_faq_catalog, get_contact_catalog, get_story_catalog, get_background_catalog, get_nav_catalog, get_footer_catalog, get_niche_playbook, get_typography, get_color_palette, get_layout_patterns, get_imagery, get_copy_guide, get_visual_style.
 Visual styles (glass, bento, neubrutalism…) are optional: apply one only when the user asks for it; most brands need none.`;
 
-const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
+// The first answer after a newer release is found carries a one-line update notice (local installs only).
+const text = (t: string) => {
+  const notice = takeUpdateNotice();
+  return { content: [{ type: "text" as const, text: notice ? `${notice}\n\n${t}` : t }] };
+};
 
 export function createServer(): McpServer {
   const server = new McpServer({ name: "tastekit", version: VERSION }, { instructions: INSTRUCTIONS });

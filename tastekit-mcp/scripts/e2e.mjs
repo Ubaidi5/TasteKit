@@ -233,7 +233,7 @@ async function exercise(client, label) {
 
 // stdio
 const stdio = new Client({ name: "e2e", version: "1" });
-await stdio.connect(new StdioClientTransport({ command: "node", args: ["dist/index.js"], stderr: "ignore" }));
+await stdio.connect(new StdioClientTransport({ command: "node", args: ["dist/index.js"], stderr: "ignore", env: { ...process.env, TASTEKIT_NO_UPDATE_CHECK: "1" } }));
 const spec = await exercise(stdio, "stdio");
 await stdio.close();
 
@@ -248,6 +248,39 @@ try {
   await http.close();
 } finally {
   proc.kill();
+}
+
+// the hosted (Vercel) function: the same handler behind api/mcp.js, at /mcp and at the rewrite target /api/mcp
+{
+  const { createServer: createHttp } = await import("node:http");
+  const { default: vercelHandler } = await import("../api/mcp.js");
+  // /api/mcp also plays Vercel's runtime, which hands the function an already-parsed req.body
+  const srv = createHttp(async (req, res) => {
+    if (req.url.startsWith("/api/mcp") && req.method === "POST") {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      req.body = JSON.parse(Buffer.concat(chunks).toString() || "{}");
+    }
+    vercelHandler(req, res);
+  });
+  await new Promise((r) => srv.listen(0, r));
+  const port = srv.address().port;
+  try {
+    const health = await (await fetch(`http://localhost:${port}/`)).json();
+    assert.equal(health.mcp, "/mcp", "health check at /");
+    for (const path of ["/mcp", "/api/mcp"]) {
+      const c = new Client({ name: "e2e", version: "1" });
+      await c.connect(new StreamableHTTPClientTransport(new URL(`http://localhost:${port}${path}`)));
+      const { tools } = await c.listTools();
+      assert.equal(tools.length, 28, `vercel ${path}: 28 tools`);
+      const r = await c.callTool({ name: "decide_design", arguments: { request: "Smash burger joint in Karachi, order on WhatsApp" } });
+      assert.match(r.content[0].text, /Restaurant/, `vercel ${path}: decide_design answers`);
+      await c.close();
+    }
+    console.log("✔ vercel handler: /, /mcp and /api/mcp (28 tools, decide_design)");
+  } finally {
+    srv.close();
+  }
 }
 
 if (process.argv.includes("--print-spec")) console.log("\n" + spec);

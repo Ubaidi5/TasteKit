@@ -2993,4 +2993,30 @@ t("round five, lint: honest stand-in captions are not ', not X'; a footnote list
   });
 }
 
+{
+  const uc = await import("../dist/lib/update-check.js");
+  assert.equal(uc.isNewer("0.4.0", "0.3.0"), true);
+  assert.equal(uc.isNewer("0.3.10", "0.3.9"), true, "numeric, not string, compare");
+  assert.equal(uc.isNewer("1.0.0", "0.9.9"), true);
+  assert.equal(uc.isNewer("0.3.0", "0.3.0"), false);
+  assert.equal(uc.isNewer("0.2.0", "0.3.0"), false);
+  assert.equal(uc.isNewer("0.4.0-beta.1", "0.3.0"), false, "pre-releases never nag");
+  for (const k of ["TASTEKIT_NO_UPDATE_CHECK", "VERCEL", "CI"]) assert.equal(uc.updateCheckDisabled({ [k]: "1" }), true, `${k} turns it off`);
+  assert.equal(uc.updateCheckDisabled({}), false);
+  assert.match(uc.updateMessage("0.4.0", "0.3.0"), /TasteKit 0\.4\.0 is available.*this is 0\.3\.0.*npx -y tastekit-mcp@latest/);
+  // the check itself, with the registry stubbed (env may disable it, e.g. in CI)
+  const saved = { ...process.env };
+  delete process.env.CI; delete process.env.VERCEL; delete process.env.TASTEKIT_NO_UPDATE_CHECK;
+  try {
+    await uc.startUpdateCheck("0.3.0", async () => "0.4.0");
+    assert.match(uc.takeUpdateNotice() ?? "", /0\.4\.0/, "the notice is ready after the check");
+    assert.equal(uc.takeUpdateNotice(), null, "and given once");
+    await uc.startUpdateCheck("0.3.0", async () => "9.9.9");
+    assert.equal(uc.takeUpdateNotice(), null, "one check per process");
+  } finally {
+    Object.assign(process.env, saved);
+  }
+  t("update notice: a newer release is said once, never blocks, off when hosted or opted out", () => {});
+}
+
 console.log(`✔ unit: ${n} regression groups passed`);
