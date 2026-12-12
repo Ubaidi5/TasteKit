@@ -35,11 +35,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Trusted publishing needs npm 11.5.1+ (Node 24 ships it). No registry-url here: setup-node would
-      # write an auth-token line to .npmrc, and npm would try that empty token instead of OIDC.
+      # Trusted publishing needs npm 11.5.1+ (Node 24 ships it) and registry-url, as in npm's own example:
+      # without it npm has no registry to exchange the OIDC token with and fails with ENEEDAUTH.
+      # Never set NODE_AUTH_TOKEN or NPM_TOKEN in the publish step: a token there replaces OIDC.
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          registry-url: https://registry.npmjs.org
           cache: npm
           cache-dependency-path: tastekit-mcp/package-lock.json
 
@@ -73,7 +75,7 @@ jobs:
 
       - name: Publish (trusted publishing, no token)
         if: github.event_name == 'push' || inputs.dry_run == false
-        run: npm publish --access public
+        run: npm publish --access public --loglevel verbose
 
       - name: Summary
         if: success()
