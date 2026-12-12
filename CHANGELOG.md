@@ -1,5 +1,19 @@
 # Changelog
 
+## Releases (npm: `tastekit-mcp`)
+
+- **0.3.0** — everything below from #6 to #41. Compared with 0.2.0, which had 13 tools:
+  - 28 MCP tools. `decide_design` turns a one-line brief into a full decision and spec.
+  - Section catalogs for nav, hero, features, how-it-works, stats, work, team, testimonials, pricing, FAQ, contact and footer.
+  - Motion Stories and Backgrounds.
+  - Five rounds of engine fixes, and the `niche` field and `--niche` flag.
+  - `tastekit --version`.
+  - Docs install with `npx -y tastekit-mcp@latest`, so clients don't keep an old cached copy.
+  - Released by the tag-triggered publish workflow (#42).
+- **0.2.0** — first npm release (5 December 2026): the interview flow (`start_design_brief` → `recommend_directions` → `get_design_spec`), the design libraries and `audit_ui`.
+
+## Pull requests
+
 Changes merged to `main`, by pull request (titles as merged; newest first within each group).
 
 ## Engine and spec
@@ -21,6 +35,8 @@ Changes merged to `main`, by pull request (titles as merged; newest first within
 
 ## Site and playground
 
+- **#42** Release 0.3.0: version from `package.json` everywhere, a tag-triggered npm publish workflow with provenance, and update instructions in the READMEs.
+- **#41** Gallery: still full-page previews instead of live iframes (30 MB → 7.8 MB when the whole page is scrolled).
 - **#35** Site QA sweep: every page checked at six widths. Fixes: the lab footer's copy button, anchors hidden under the sticky filter, card previews hidden from screen readers, overflow at 320px, 44px tap targets, and lazy-loaded demo images. Report in `docs/qa/site-qa-2026-12.md`.
 - **#33** Docs refresh: the READMEs list all 28 tools, the CLI commands, brief fields, labs and showcase sites; this changelog added.
 - **#26** Backgrounds: 24 surfaces that recolour from the palette + Backgrounds Lab (`get_background_catalog`, brief field `background`).

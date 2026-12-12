@@ -1,0 +1,85 @@
+name: Publish tastekit-mcp to npm
+
+# Publishes tastekit-mcp when a version tag is pushed:
+#   1. bump "version" in tastekit-mcp/package.json (e.g. 0.3.0) and merge it to main
+#   2. git tag v0.3.0 && git push origin v0.3.0
+# The tag must match package.json. Needs the repository secret NPM_TOKEN
+# (an npm "Automation" or granular access token that can publish tastekit-mcp).
+# Run it by hand from the Actions tab with dry_run on to check a release without publishing.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build, test and pack only; do not publish"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write # npm provenance: links the published package to this workflow run
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tastekit-mcp
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+          cache: npm
+          cache-dependency-path: tastekit-mcp/package-lock.json
+
+      - name: Check the version
+        id: version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${VERSION}. Tag v${VERSION}, or bump package.json first."
+            exit 1
+          fi
+          if npm view "tastekit-mcp@${VERSION}" version >/dev/null 2>&1; then
+            echo "::error::tastekit-mcp@${VERSION} is already on npm. Bump the version in tastekit-mcp/package.json."
+            exit 1
+          fi
+          echo "Releasing tastekit-mcp@${VERSION}"
+
+      - run: npm ci
+
+      - name: Build and test (unit + MCP over stdio and http)
+        run: npm test
+
+      - name: Pack
+        run: npm pack --dry-run
+
+      - name: Publish
+        if: github.event_name == 'push' || inputs.dry_run == false
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::The NPM_TOKEN secret is not set. Add it under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          npm publish --provenance --access public
+
+      - name: Summary
+        if: success()
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.dry_run }}" = "false" ]; then
+            echo "Published **tastekit-mcp@${{ steps.version.outputs.version }}**. Users get it with \`npx -y tastekit-mcp@latest\`." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Dry run: tastekit-mcp@${{ steps.version.outputs.version }} built, tested and packed. Nothing was published." >> "$GITHUB_STEP_SUMMARY"
+          fi
