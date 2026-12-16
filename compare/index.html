@@ -238,11 +238,11 @@ main { display: block; }
     <p class="cmp-lede">Each brief below was built twice by the same AI model, under the same written rules. One build first asked TasteKit for a design decision; the other designed on its own. A coin flip decided which build is A and which is B. Look at both, pick the one you think used TasteKit, then see.</p>
     <ul class="rules">
       <li><b>Same model, same rules</b>One self-contained page, no photos for either, no invented reviews, numbers or contacts. <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/PROMPTS.md" rel="noopener">The exact prompts&nbsp;↗</a></li>
-      <li><b>One take each</b>Each build checked its page once at desktop and phone width and stopped. Nothing was edited afterwards.</li>
+      <li><b>One take each</b>Each build checked its page once at desktop and phone width and stopped. Nothing was edited afterwards. We then ran one overflow check on every build at 320, 390 and 1440px; what it found is noted under the build after you guess.</li>
       <li><b>Nothing left out</b>Every build made for this page is shown, whichever way it went.</li>
       <li><b>The only difference</b>The TasteKit build ran <code>tastekit decide</code> (tastekit-mcp@0.3.2) and built from that spec.</li>
     </ul>
-    <nav class="jump" aria-label="Briefs on this page"><a class="u" href="#bakery">Bakery ↓</a><a class="u" href="#physio">Physiotherapy clinic ↓</a><a class="u" href="#invoicing">SaaS app ↓</a></nav>
+    <nav class="jump" aria-label="Briefs on this page"><a class="u" href="#bakery">Bakery ↓</a><a class="u" href="#physio">Physiotherapy clinic ↓</a><a class="u" href="#invoicing">SaaS app ↓</a><a class="u" href="#lawfirm">Law firm ↓</a><a class="u" href="#gym">Gym ↓</a></nav>
   </section>
 
   <section class="pair" id="bakery" aria-labelledby="bakery-title" data-tastekit="a">
@@ -322,7 +322,7 @@ main { display: block; }
             <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build A, phone, full page (scrolls)"><img src="invoicing/a-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
           </div>
           <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/invoicing/a/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a></p>
-          
+          <p class="side-note" data-files hidden>Our check after the build: at 320px the sign-up form runs 10px past the right edge of the screen. Shown as built.</p>
         </figure>
         <figure class="side" data-side="b">
           <figcaption class="side-head"><span class="side-letter">B</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="invoicing/b/index.html">Open B live&nbsp;↗</a></figcaption>
@@ -332,6 +332,70 @@ main { display: block; }
           </div>
           <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/invoicing/b/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a> · <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/invoicing/b/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a></p>
           
+        </figure>
+      </div>
+      <div class="guess" data-guess>
+        <p class="guess-q">Which one used TasteKit?</p>
+        <div class="guess-btns"><button type="button" class="btn" data-pick="a">A</button><button type="button" class="btn" data-pick="b">B</button><button type="button" class="guess-skip u" data-pick="">Just show me</button></div>
+        <p class="guess-out" data-out aria-live="polite"></p>
+      </div>
+    </section>
+
+  <section class="pair" id="lawfirm" aria-labelledby="lawfirm-title" data-tastekit="a">
+      <header class="pair-head">
+        <p class="mono">Law firm</p>
+        <h2 id="lawfirm-title">“Family and property law firm in Islamabad, book a consultation online”</h2>
+      </header>
+      <div class="sides">
+        <figure class="side" data-side="a">
+          <figcaption class="side-head"><span class="side-letter">A</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="lawfirm/a/index.html">Open A live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build A for “Family and property law firm in Islamabad, book a consultation online”, desktop, full page (scrolls)"><img src="lawfirm/a-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build A, phone, full page (scrolls)"><img src="lawfirm/a-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/lawfirm/a/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a> · <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/lawfirm/a/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a></p>
+          
+        </figure>
+        <figure class="side" data-side="b">
+          <figcaption class="side-head"><span class="side-letter">B</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="lawfirm/b/index.html">Open B live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build B for “Family and property law firm in Islamabad, book a consultation online”, desktop, full page (scrolls)"><img src="lawfirm/b-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build B, phone, full page (scrolls)"><img src="lawfirm/b-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/lawfirm/b/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a></p>
+          
+        </figure>
+      </div>
+      <div class="guess" data-guess>
+        <p class="guess-q">Which one used TasteKit?</p>
+        <div class="guess-btns"><button type="button" class="btn" data-pick="a">A</button><button type="button" class="btn" data-pick="b">B</button><button type="button" class="guess-skip u" data-pick="">Just show me</button></div>
+        <p class="guess-out" data-out aria-live="polite"></p>
+      </div>
+    </section>
+
+  <section class="pair" id="gym" aria-labelledby="gym-title" data-tastekit="b">
+      <header class="pair-head">
+        <p class="mono">Gym</p>
+        <h2 id="gym-title">“Strength and conditioning gym in Karachi with monthly memberships”</h2>
+      </header>
+      <div class="sides">
+        <figure class="side" data-side="a">
+          <figcaption class="side-head"><span class="side-letter">A</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="gym/a/index.html">Open A live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build A for “Strength and conditioning gym in Karachi with monthly memberships”, desktop, full page (scrolls)"><img src="gym/a-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build A, phone, full page (scrolls)"><img src="gym/a-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/gym/a/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a></p>
+          
+        </figure>
+        <figure class="side" data-side="b">
+          <figcaption class="side-head"><span class="side-letter">B</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="gym/b/index.html">Open B live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build B for “Strength and conditioning gym in Karachi with monthly memberships”, desktop, full page (scrolls)"><img src="gym/b-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build B, phone, full page (scrolls)"><img src="gym/b-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/gym/b/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a> · <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/gym/b/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>Our check after the build: at 1440px the last membership card runs past the right edge of the screen and is cut off. Shown as built.</p>
         </figure>
       </div>
       <div class="guess" data-guess>

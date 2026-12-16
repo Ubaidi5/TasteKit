@@ -1,7 +1,7 @@
 // The with/without comparison page (compare/index.html): the same one-line brief built twice by the same
 // model under the same rules, once with TasteKit and once without, shown blind as A and B.
 //   node scripts/build-compare.mjs           write compare/index.html from compare/compare.json
-//   node scripts/build-compare.mjs --shots   first take the stills (Playwright + Pillow, run by hand, not in CI):
+//   node scripts/build-compare.mjs --shots [--only bakery,gym]   first take the stills (all briefs, or only these) (Playwright + Pillow, run by hand, not in CI):
 //                                            compare/<slug>/<a|b>-desktop.webp (1440 wide, shown at half size)
 //                                            compare/<slug>/<a|b>-phone.webp   (390 wide)
 // Which letter used TasteKit was decided by a coin flip per brief and is stored in compare.json ("tastekit").
@@ -149,7 +149,7 @@ ${bar("compare", "..")}
     <p class="cmp-lede">Each brief below was built twice by the same AI model, under the same written rules. One build first asked TasteKit for a design decision; the other designed on its own. A coin flip decided which build is A and which is B. Look at both, pick the one you think used TasteKit, then see.</p>
     <ul class="rules">
       <li><b>Same model, same rules</b>One self-contained page, no photos for either, no invented reviews, numbers or contacts. <a class="u" href="${GH}/PROMPTS.md" rel="noopener">The exact prompts&nbsp;↗</a></li>
-      <li><b>One take each</b>Each build checked its page once at desktop and phone width and stopped. Nothing was edited afterwards.</li>
+      <li><b>One take each</b>Each build checked its page once at desktop and phone width and stopped. Nothing was edited afterwards. We then ran one overflow check on every build at 320, 390 and 1440px; what it found is noted under the build after you guess.</li>
       <li><b>Nothing left out</b>Every build made for this page is shown, whichever way it went.</li>
       <li><b>The only difference</b>The TasteKit build ran <code>tastekit decide</code> (${esc(data.engine)}) and built from that spec.</li>
     </ul>
@@ -191,7 +191,8 @@ async function shoot() {
   const VIEWS = { desktop: { width: 1440, height: 900, scale: 0.5, maxH: 16000 }, phone: { width: 390, height: 844, scale: 1, maxH: 16000 } };
   const jpgs = [];
   try {
-    for (const b of data.briefs) for (const s of SIDES) for (const [kind, v] of Object.entries(VIEWS)) {
+    const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1].split(",") : null;
+    for (const b of data.briefs.filter((b) => !only || only.includes(b.slug))) for (const s of SIDES) for (const [kind, v] of Object.entries(VIEWS)) {
       const ctx = await browser.newContext({ viewport: { width: v.width, height: v.height }, deviceScaleFactor: v.scale, reducedMotion: "reduce" });
       const page = await ctx.newPage();
       await page.goto(`${base}/compare/${b.slug}/${s}/index.html`, { waitUntil: "load", timeout: 60_000 });
