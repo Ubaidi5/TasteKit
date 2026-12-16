@@ -163,6 +163,7 @@ export const bar = (active, base = ".") => {
   const toFirst = `<a class="here-step" href="${base}/${all[0].href}/index.html" aria-label="Next: ${all[0].name}" title="${all[0].name}">→</a>`;
   const here = cur ? `<div class="here">${step(prev, "prev")}<p class="here-now" aria-label="You are on ${cur.name}"><b>${cur.name.replace(/ Lab$/, "")}</b><i>LAB</i></p>${step(next, "next")}</div>`
     : active === "playground" ? `<div class="here"><a class="here-step" href="${base}/index.html" aria-label="Previous: all work" title="All work">←</a><p class="here-now" aria-label="You are on the Brief Playground"><b>Playground</b><i>LIVE</i></p>${toFirst}</div>`
+    : active === "compare" ? `<div class="here"><a class="here-step" href="${base}/index.html" aria-label="Previous: all work" title="All work">←</a><p class="here-now" aria-label="You are on With or without"><b>With or without</b></p>${toFirst}</div>`
     : `<div class="here"><p class="here-now"><b>All work</b></p>${toFirst}</div>`;
   return `<a class="skip-link" href="#main">Skip to content</a>
 <header class="bar" id="bar">
@@ -211,7 +212,7 @@ export const foot = (base = ".", active = "") => `<footer class="foot">
         <p class="foot-sub"><b>${ALL_LABS.length} labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
       </div>
       <div class="foot-cmd"><span class="mono">Add it to Claude Code · nothing to install</span><div><code data-cmd>claude mcp add --transport http tastekit https://mcp.karachisol.com/tastekit</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div><p class="foot-cmd-alt">Other clients: add <code>https://mcp.karachisol.com/tastekit</code> as a custom connector. Prefer it local? <code>npx -y tastekit-mcp@latest</code></p></div>
-      <div class="foot-links"><a class="u" href="${base}/playground/index.html"${active === "playground" ? ' aria-current="page"' : ""}>Try a brief</a><a class="u" href="${base}/index.html#work">All work</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
+      <div class="foot-links"><a class="u" href="${base}/playground/index.html"${active === "playground" ? ' aria-current="page"' : ""}>Try a brief</a><a class="u" href="${base}/index.html#work">All work</a><a class="u" href="${base}/compare/index.html"${active === "compare" ? ' aria-current="page"' : ""}>With or without</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
       <p class="foot-hire">TasteKit is free. Want the site built for you?<br><a class="u" href="https://karachisol.com/contact?topic=project">Hire KarachiSol&nbsp;↗</a> <a class="u" href="https://karachisol.com/contact?topic=tastekit">Send feedback&nbsp;↗</a></p>
     </div>
     <nav class="foot-map" aria-label="All labs, in page order">

@@ -7,7 +7,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { FONTS_HREF, LABS as LAB_LIST, SHELL_CSS, SHELL_JS, bar, esc, foot } from "./shell.mjs";
-import { LABS, PLAYGROUND, siteDirs } from "./sites.mjs";
+import { COMPARE, LABS, PLAYGROUND, siteDirs } from "./sites.mjs";
 
 // The hosted MCP server. One place to change it when the domain moves.
 const MCP_URL = "https://mcp.karachisol.com/tastekit";
@@ -92,7 +92,8 @@ const sites = siteDirs(ROOT)
       ...fontsOf(html), palette: paletteOf(html), lab: LABS[d] ?? 0,
     };
   });
-const work = sites.filter((s) => !s.lab && s.dir !== PLAYGROUND);
+const work = sites.filter((s) => !s.lab && s.dir !== PLAYGROUND && s.dir !== COMPARE);
+const compare = sites.some((s) => s.dir === COMPARE);
 const showcase = SHOWCASE.map((d) => work.find((s) => s.dir === d)).filter(Boolean);
 const earlier = work.filter((s) => !SHOWCASE.includes(s.dir));
 const playground = sites.some((s) => s.dir === PLAYGROUND);
@@ -289,6 +290,13 @@ ${SHELL_CSS}
 }
 
 /* add it to your AI tool: tabs, one snippet each; without script every panel shows, stacked */
+.cmp-band { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px 24px; align-items: end; padding: clamp(48px, 7vw, 96px) var(--gutter); border-top: 1px solid var(--rule); }
+.cmp-band > .mono { grid-column: 1 / span 3; color: var(--muted); margin: 0; align-self: start; padding-top: .9em; }
+.cmp-band h2 { grid-column: 4 / span 6; margin: 0; font: 400 clamp(34px, 4vw, 60px)/1 var(--serif); letter-spacing: -.03em; }
+.cmp-band h2 em { color: var(--muted); }
+.cmp-band > p:not(.mono) { grid-column: 4 / span 5; margin: 0; color: var(--ink-2); max-width: 46ch; }
+.cmp-band .btn { grid-column: 10 / -1; justify-self: start; }
+@media (max-width: 860px) { .cmp-band > *, .cmp-band > p:not(.mono), .cmp-band .btn { grid-column: 1 / -1; } }
 .install { background: var(--paper-2); padding: clamp(64px, 9vw, 128px) var(--gutter); }
 .tabs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
 .tablist { grid-column: 1 / span 4; display: flex; flex-direction: column; border-top: 1px solid var(--rule-strong); }
@@ -396,7 +404,13 @@ ${earlier.map(card(SIZES.earlier, showcase.length)).join("\n")}
     </ol>` : ""}
   </section>
 
-  <section class="install" id="install" aria-labelledby="install-title">
+${compare ? `  <section class="cmp-band" aria-labelledby="cmp-band-title">
+    <p class="mono">With or without</p>
+    <h2 id="cmp-band-title">Does it actually help? <em>See it blind.</em></h2>
+    <p>The same brief, built twice by the same AI: once with TasteKit, once without, shown as A and B. Guess which is which.</p>
+    <a class="btn" href="${COMPARE}/index.html">Compare the builds <i aria-hidden="true">→</i></a>
+  </section>
+` : ""}  <section class="install" id="install" aria-labelledby="install-title">
     <div class="sec-head"><p class="mono">Install · ${toolCount} tools</p><h2 id="install-title">Add it to <em>your AI tool.</em></h2><p>Hosted, nothing to install. Any other MCP client: <code>${MCP_URL}</code></p></div>
     ${install}
   </section>
