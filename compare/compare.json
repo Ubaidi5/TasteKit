@@ -23,6 +23,18 @@
       "niche": "SaaS app",
       "brief": "Invoicing and expense app for small creative agencies",
       "tastekit": "b"
+    },
+    {
+      "slug": "lawfirm",
+      "niche": "Law firm",
+      "brief": "Family and property law firm in Islamabad, book a consultation online",
+      "tastekit": "a"
+    },
+    {
+      "slug": "gym",
+      "niche": "Gym",
+      "brief": "Strength and conditioning gym in Karachi with monthly memberships",
+      "tastekit": "b"
     }
   ]
 }
