@@ -349,7 +349,7 @@ ${list(d.fonts.rules)}`;
 - Setting: display weight ${st.displayWeight ?? 400}, tracking ${st.displayTracking ?? "-0.01em"}, case ${st.displayCase ?? "none"} · body ${st.bodySize ?? "17px"} / ${st.bodyLineHeight ?? 1.6}${st.labelStyle ? ` · labels: ${st.labelStyle}` : ""}
 - Type scale: ${ty.scale.id} (ratio ${ty.scale.ratio}) — ${ty.scale.use}
 - Load:
-${ty.cssLinks.map((l) => "  `" + l + "`").join("\n")}${tailwind ? "\n  (Next.js: prefer `next/font/google` / `next/font/local` with the same families)" : ""}${loadedLine(ty.loaded)}
+${ty.cssLinks.map((l) => "  `" + l + "`").join("\n")}${tailwind ? "\n  (Next.js: prefer `next/font/google` / `next/font/local` with the same families)" : ""}${ty.googleSwap ? `\n- **Google Fonts only?** ${ty.googleSwap.names.join(", ")} (same role, close shape; Fontshare is free but some stacks and rules can't load it). Load instead: \`${ty.googleSwap.link}\`` : ""}${loadedLine(ty.loaded)}
 
 ${ty.system ? systemBlock(ty.system, dna) : `Headline treatments to use (pick one as the page's signature, use it max 2–3 times):
 ${ty.treatments.map((t) => `- **${t.name}** — ${t.description}`).join("\n")}

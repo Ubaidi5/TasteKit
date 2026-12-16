@@ -48,6 +48,9 @@ export interface Brief {
 
 export type MotionLevel = "none" | "subtle" | "expressive" | "cinematic";
 
+/** A bakery, sweet shop or dessert bar: filed under "restaurant" but sells over the counter and to order, with no table to book. */
+export const COUNTER_SHOP = /\b(?:bak(?:ery|eries|er|e shop)|cakes?|patisseri?e?s?|pastr(?:y|ies)|mithai|sweets? shop|desserts?|donuts?|doughnuts?|cookies)\b/i;
+
 export function motionLevel(brief: Brief): MotionLevel {
   const raw = (brief.motion ?? "").toLowerCase().trim();
   if (!raw) return "subtle";

@@ -62,6 +62,19 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 
 Newest first. Each entry gives the decision, the reason and the PR.
 
+**Engine round six: the goal is what the brief says, and fonts load from Google when asked** (#63).
+- Evidence came from the five comparison specs (#61, #62), not from new showcase sites:
+  - the gym got "Claim a free first class" and the law firm "Book a free consultation": offers nobody made;
+  - the invoicing spec printed "**Stated price:** free trial", read back from its own invented goal;
+  - the invoicing and physio specs picked Fontshare fonts, though the builders were told "Google Fonts only" (the physio builder broke that rule);
+  - the bakery got the restaurant goal "Book a table".
+- What changed:
+  - `briefActions()` in `decide.ts`: an action the brief names ("custom cake orders on WhatsApp", "book online", "book a table") becomes the goal, word for word.
+  - Niche goals no longer promise an offer. A niche may hold one in `offer`, used only when the brief itself says free, trial or complimentary.
+  - A bakery, sweet shop or dessert bar (`COUNTER_SHOP` in `brief-utils.ts`) is a counter shop: goal "Order ahead or visit the shop", its own audience line, a visit contact block, and "Order ahead" or "Order on WhatsApp" in place of "Reserve a table" in recipe copy.
+  - Every Fontshare family has a close Google family in `src/data/font-alternatives.ts`. A spec with a Fontshare pick adds a "Google Fonts only?" line with the swap and its link. A brief that says "Google Fonts only" or `next/font/google` gets Google fonts only.
+- 39 of 172 snapshot entries changed, all from the new goals: the bakery's contact (table/private hire → visit block), the SaaS FAQ that only existed to answer the invented free trial, and Attar House's pricing, which had come from the word "bag" in the old goal.
+
 **With/without comparison: blind, one take each, nothing left out** (#61, #62).
 - This is the proof TasteKit was missing. The showroom only showed TasteKit builds, so nobody could see what difference it makes.
 - The method, which also answers "how do I know this is fair?":
@@ -149,12 +162,12 @@ Newest first. Each entry gives the decision, the reason and the PR.
 - `VERSION` comes from `createRequire(import.meta.url)("../package.json").version`.
 - `tastekit --version`, `/health` and the skill engine copy all agree, and a unit test enforces it.
 
-**Five engine rounds; round six was paused** (#28–#39).
+**Five engine rounds from showcase sites** (#28–#39); round six came later from the comparison (#63).
 - Each round built six showcase sites from one-line briefs, wrote down what the engine got wrong in each site's `NOTES.md`, fixed the engine, and rebuilt the sites.
 - Round 1 (#28) fixed niche detection, palette per brief and motion intent words. Round 2 (#30) made recipes obey their own rules and gave AA text on every shade. Round 3 (#34) labelled content the brief lacks as a sample and gave hard rules priority over recipes.
 - Round 4 (#36) was niche routing: who or where words like "kids" or "home" no longer outweigh what is sold. It fixed 22 misroutes in a 64-brief probe.
 - Round 5 (#38): sections with no real data are redrawn, scores are placeholders and never numbers, and the accent goes to the main button.
-- Each round helped less than the one before. The owner said not to start round six until asked.
+- Each round helped less than the one before. Round six (#63) was started by the owner and took its evidence from the with/without comparison instead.
 
 **Honesty rules for demo content** (all showcase PRs).
 - Never invent figures, reviews or clients. Use labelled placeholders (`[REPLACE]`) and mark samples as samples.
@@ -260,5 +273,6 @@ No local state is needed: clone, install and test (section 4) and you have every
 
   Today the showroom keeps its own look, with the KarachiSol endorsement in titles and the footer.
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
-- **Engine round six** (only when the owner asks). The remaining issues are listed under "Remaining engine issues" in each showcase site's `NOTES.md`.
+- **Release round six, then redo the comparison.** Bump to 0.3.3, the owner publishes the GitHub Release, then rebuild the five briefs on 0.3.3 the same way. Keep the 0.3.2 results and date both.
+- **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.

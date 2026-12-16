@@ -4,6 +4,7 @@
 // Anything the user did say always wins; every decision comes with its reason.
 import { DIRECTIONS, getDirection } from "../data/directions.js";
 import { composeDNA } from "./compose.js";
+import { COUNTER_SHOP } from "./brief-utils.js";
 import { detectNiche, resolveNiche } from "./library.js";
 import { recommend } from "./recommend.js";
 import { rng, seedFrom } from "./seed.js";
@@ -21,17 +22,17 @@ const CALLS = {
     jewelry: { vibes: ["calm, luxurious, timeless", "moody, cinematic, elegant", "editorial, minimal, modern"], motion: "expressive", goal: "Shop or book a consultation", pageType: "E-commerce / product page" },
     "furniture-home": { vibes: ["calm, crafted, editorial", "warm, earthy, minimal", "modern, precise, calm"], motion: "expressive", goal: "Shop the pieces", pageType: "E-commerce / product page" },
     "kids-toys": { vibes: ["playful, warm, friendly", "handmade, cute, bold", "calm, soft, natural"], motion: "expressive", goal: "Shop by age", pageType: "E-commerce / product page" },
-    saas: { vibes: ["confident, clean, precise", "friendly, modern, bold", "calm, technical, minimal"], motion: "expressive", goal: "Start a free trial", pageType: "Landing page" },
+    saas: { vibes: ["confident, clean, precise", "friendly, modern, bold", "calm, technical, minimal"], motion: "expressive", goal: "Sign up", offer: "Start a free trial", pageType: "Landing page" },
     "ai-product": { vibes: ["precise, minimal, confident", "futuristic, calm, technical", "editorial, serious, clean"], motion: "expressive", goal: "Try it now", pageType: "Landing page" },
     "developer-tool": { vibes: ["technical, precise, minimal", "bold, raw, technical", "retro, technical, playful"], motion: "subtle", goal: "Install it or get an API key", pageType: "Landing page" },
     fintech: { vibes: ["trustworthy, calm, modern", "confident, precise, clean", "friendly, bold, modern"], motion: "subtle", goal: "Open an account", pageType: "Landing page" },
     automotive: { vibes: ["cinematic, bold, precise", "calm, luxurious, modern", "sporty, energetic, bold"], motion: "cinematic", goal: "Book a test drive", pageType: "Landing page" },
     "health-clinic": { vibes: ["calm, warm, trustworthy", "clean, friendly, modern", "soft, calm, natural"], motion: "subtle", goal: "Book an appointment", pageType: "Landing page" },
-    "fitness-gym": { vibes: ["bold, energetic, raw", "confident, sporty, modern", "calm, minimal, premium"], motion: "expressive", goal: "Claim a free first class", pageType: "Landing page" },
+    "fitness-gym": { vibes: ["bold, energetic, raw", "confident, sporty, modern", "calm, minimal, premium"], motion: "expressive", goal: "Book a first class", offer: "Claim a free first class", pageType: "Landing page" },
     "real-estate": { vibes: ["calm, luxurious, editorial", "modern, precise, confident", "warm, local, friendly"], motion: "expressive", goal: "Book a viewing", pageType: "Full marketing site" },
-    "law-consulting": { vibes: ["serious, calm, precise", "editorial, confident, timeless", "modern, clean, trustworthy"], motion: "subtle", goal: "Book a free consultation", pageType: "Landing page" },
+    "law-consulting": { vibes: ["serious, calm, precise", "editorial, confident, timeless", "modern, clean, trustworthy"], motion: "subtle", goal: "Book a consultation", offer: "Book a free consultation", pageType: "Landing page" },
     nonprofit: { vibes: ["human, warm, editorial", "bold, urgent, confident", "handmade, warm, playful"], motion: "subtle", goal: "Donate", pageType: "Landing page" },
-    edtech: { vibes: ["friendly, playful, clear", "confident, modern, warm", "editorial, calm, clean"], motion: "expressive", goal: "Start learning free", pageType: "Landing page" },
+    edtech: { vibes: ["friendly, playful, clear", "confident, modern, warm", "editorial, calm, clean"], motion: "expressive", goal: "Start learning", offer: "Start learning free", pageType: "Landing page" },
     "architecture-studio": { vibes: ["minimal, precise, calm", "editorial, confident, modern", "warm, crafted, calm"], motion: "expressive", goal: "Send a project enquiry", pageType: "Portfolio" },
     "photographer-portfolio": { vibes: ["cinematic, moody, editorial", "calm, minimal, timeless", "bold, editorial, confident"], motion: "cinematic", goal: "Book a shoot", pageType: "Portfolio" },
     "designer-portfolio": { vibes: ["editorial, confident, creative", "playful, bold, quirky", "minimal, precise, calm"], motion: "cinematic", goal: "Be impressed by the work (portfolio)", pageType: "Portfolio" },
@@ -39,6 +40,39 @@ const CALLS = {
     "music-artist": { vibes: ["moody, cinematic, bold", "playful, retro, loud", "raw, gritty, energetic"], motion: "cinematic", goal: "Stream the new release", pageType: "Landing page" },
 };
 const FALLBACK = { vibes: ["confident, clean, warm", "bold, modern, playful", "calm, editorial, precise"], motion: "expressive", goal: "Get in touch", pageType: "Landing page" };
+/** An offer the brief itself names. "gluten-free", "hands-free" and "freelancers" are not offers. */
+const OFFER_WORDS = /(?<![-\w])(?:free|trial|complimentary)(?![-\w])/i;
+const CHANNEL = { whatsapp: "WhatsApp", instagram: "Instagram", facebook: "Facebook", phone: "the phone", "the phone": "the phone", email: "email", online: "online" };
+const BOOKABLE = "consultations?|appointments?|tables?|sessions?|class(?:es)?|visits?|viewings?|calls?|demos?|trials?|stays?|rooms?|shoots?|test drives?|tours?|lessons?|fittings?|check-?ups?|cleanings?|treatments?|massages?|haircuts?";
+const STOP = /^(?:takes?|taking|accepts?|accepting|for|and|with|that|who|also|we|our|your|their)$/i;
+const article = (w) => (/^[aeiou]/i.test(w) ? "an" : "a");
+/**
+ * The actions the brief itself names, in the order it names them: "takes custom cake orders on WhatsApp" →
+ * "Order a custom cake on WhatsApp", "book a consultation online" → "Book a consultation online". The page's goal is
+ * what the client asked visitors to do, before any niche default.
+ */
+export function briefActions(request) {
+    const t = request.replace(/\s+/g, " ");
+    const found = [];
+    const add = (at, text) => { if (!found.some((f) => f.text.toLowerCase() === text.toLowerCase()))
+        found.push({ at, text }); };
+    for (const m of t.matchAll(/\b((?:[a-z][\w-]* ){0,3})orders? (?:on|via|through|over|by) (whatsapp|instagram|facebook|the phone|phone|email)\b/gi)) {
+        const item = m[1].trim().split(" ").filter((w) => w && !STOP.test(w)).slice(-2).join(" ");
+        add(m.index, item ? `Order ${article(item)} ${item} on ${CHANNEL[m[2].toLowerCase()]}` : `Order on ${CHANNEL[m[2].toLowerCase()]}`);
+    }
+    for (const m of t.matchAll(/\b(order|book)(?:ing)? (?:on |via |through )?(whatsapp|instagram|online)\b/gi)) {
+        add(m.index, `${m[1][0].toUpperCase()}${m[1].slice(1).toLowerCase()} ${m[2].toLowerCase() === "online" ? "online" : `on ${CHANNEL[m[2].toLowerCase()]}`}`);
+    }
+    for (const m of t.matchAll(new RegExp(String.raw `\b(book|reserve|schedule)(?:ing)? (an? |your |the |a free )?((?:[a-z-]+ )?(?:${BOOKABLE}))\b( online| on whatsapp)?`, "gi"))) {
+        const noun = m[3].toLowerCase();
+        const art = (m[2] ?? "").trim().toLowerCase();
+        const a = art === "your" || art === "the" ? art : art === "a free" ? "a free" : /s$/.test(noun) && !/(?:class|glass)$/.test(noun) ? "" : article(noun);
+        add(m.index, `${m[1][0].toUpperCase()}${m[1].slice(1).toLowerCase()} ${a ? `${a} ` : ""}${noun}${m[4] ? (m[4].trim().toLowerCase() === "online" ? " online" : " on WhatsApp") : ""}`);
+    }
+    // "book on WhatsApp" inside "book a table on WhatsApp" says the same thing twice: keep the longer one.
+    const kept = found.filter((f) => !found.some((g) => g !== f && g.text.length > f.text.length && Math.abs(g.at - f.at) < 4));
+    return kept.sort((a, b) => a.at - b.at).slice(0, 2).map((f, i) => (i ? f.text[0].toLowerCase() + f.text.slice(1) : f.text));
+}
 const firstSentence = (s = "") => (s.match(/^[^.!?]+[.!?]?/)?.[0] ?? s).trim();
 const MOTION_WORDS = /\b(?:no (?:animation|motion)s?|static|subtle|expressive|cinematic|wow|scroll[- ]?(?:driven|story|telling)|immersive|lots of animation)\b/i;
 /** Words that ask to see motion without naming a level. Negated phrases ("no scroll animation") never count. */
@@ -69,8 +103,16 @@ export function decide(request, given = {}, variant = 0) {
     const said = vibeWordsIn(request);
     const vibeChoice = said.length >= 2 ? said.slice(0, 3).join(", ") : call.vibes[Math.floor(rand() * call.vibes.length)];
     const vibe = keep("vibe", vibeChoice, said.length >= 2 ? "the words you used" : niche ? `one of the feels that work for ${niche.name.toLowerCase()} sites, chosen for this brand (re-roll for another)` : "a feel that suits most small brands");
-    const audience = keep("audience", niche ? firstSentence(niche.audienceExpectations) : "People hearing about this for the first time, on a phone", niche ? "from the niche research" : "a safe default");
-    const goal = keep("goal", call.goal, niche ? `what converts in this niche: ${firstSentence(niche.conversion?.[0] ?? "")}` : "the simplest next step");
+    // A bakery, sweet shop or dessert bar sits under "restaurant" but sells over the counter and to order: no table to book.
+    const counter = niche?.id === "restaurant" && COUNTER_SHOP.test(request);
+    const audience = counter
+        ? keep("audience", "Walk-in locals want the address, opening hours and what's fresh today within seconds on a phone; others want to order a cake or a box ahead.", "a counter shop, not a dining room: people come by or order ahead")
+        : keep("audience", niche ? firstSentence(niche.audienceExpectations) : "People hearing about this for the first time, on a phone", niche ? "from the niche research" : "a safe default");
+    const actions = briefActions(request);
+    const offered = call.offer && OFFER_WORDS.test(request);
+    const goal = actions.length
+        ? keep("goal", actions.join(" or "), "the action your brief names")
+        : keep("goal", counter ? "Order ahead or visit the shop" : offered ? call.offer : call.goal, niche ? `what converts in this niche: ${firstSentence(niche.conversion?.[0] ?? "")}${call.offer && !offered ? ` (no offer assumed: the brief names none, so the button asks for the step itself, not "${call.offer.toLowerCase()}")` : ""}` : "the simplest next step");
     const pageType = keep("pageType", call.pageType, "fits what this kind of business needs");
     const asksMotion = request.match(MOTION_WORDS)?.[0];
     // "scroll animation", "3D", "animated": the user wants to see motion, so the page gets at least expressive motion

@@ -12,7 +12,7 @@ import { pickWeighted } from "./seed.js";
 import { groupFit, vibeGroups } from "./taste.js";
 const lc = (xs) => xs.map((x) => x.toLowerCase());
 /** Words that say the brief wants a contact / booking section. */
-export const CONTACT_ASK = /\b(?:contact (?:us|form|section|page|details)|get in touch|book (?:an? |your )?(?:appointment|consultation|visit|call|demo|table|test drive|viewing|slot|session|class|trial)|booking (?:form|section|widget)|online booking|appointments?|reserv(?:e|ations?)(?: a table)?|enquir(?:y|ies) form|inquiry form|whats ?app (?:us|button|chat|booking|orders?)|chat (?:with us|on whats ?app)|visit us|find us|come (?:by|and see us)|our (?:branches|locations|showroom)|store locator|branch(?:es)? (?:list|finder)|rsvp|donate (?:now|online|button|form)|donation form|project brief|request a quote|get a quote)\b/i;
+export const CONTACT_ASK = /\b(?:contact (?:us|form|section|page|details)|get in touch|book (?:an? |your )?(?:appointment|consultation|visit|call|demo|table|test drive|viewing|slot|session|class|trial)|booking (?:form|section|widget)|online booking|book(?:ings?)? online|(?:book|order)(?:ing)? (?:on|via) whats ?app|appointments?|reserv(?:e|ations?)(?: a table)?|enquir(?:y|ies) form|inquiry form|whats ?app (?:us|button|chat|booking|orders?)|chat (?:with us|on whats ?app)|visit us|find us|come (?:by|and see us)|our (?:branches|locations|showroom)|store locator|branch(?:es)? (?:list|finder)|rsvp|donate (?:now|online|button|form)|donation form|project brief|request a quote|get a quote)\b/i;
 /** The brief says no contact section. */
 export const CONTACT_NO = /\b(?:no (?:contact|booking|enquiry) (?:section|form|page)|without (?:a |the )?contact (?:section|form)|skip (?:the )?contact (?:section|form)|drop (?:the )?contact (?:section|form))\b/i;
 const RX = {
@@ -73,7 +73,7 @@ const ACTION_WORDS = [
     ["book", /\b(?:book(?:ings?)? (?:online|an? (?:appointment|consultation|visit|call|demo|class|trial|session|cleaning))|appointments?|schedule a (?:call|demo)|book a (?:call|demo)|demo calls?|free consultation|consultations?)\b/i],
     ["brief", /\b(?:project brief|request a quote|get a quote|quote|new projects?|commissions?|start a project|tell us about your project)\b/i],
     ["chat", /\bwhats\s?app\b/i],
-    ["visit", /\b(?:visit us|find us|come (?:by|in|and see)|walk[- ]ins?|showroom|our (?:branches|locations)|store locator|opening hours)\b/i],
+    ["visit", /\b(?:visit us|visit (?:the|our) (?:shop|store|bakery|counter)|order ahead|find us|come (?:by|in|and see)|walk[- ]ins?|showroom|our (?:branches|locations)|store locator|opening hours)\b/i],
     ["call", /\b(?:call us|phone (?:orders|bookings))\b/i],
 ];
 /** What the visitor usually does when the brief doesn't say. */
@@ -109,7 +109,7 @@ const HINTS = {
     "listing-enquiry": /\b(?:listings?|for sale|for rent|enquir\w+ (?:about|per) (?:listing|property|car))\b/i,
     "viewing-slots": /\b(?:viewings?|test drives?)\b/i,
     "project-brief-steps": /\b(?:project brief|request a quote|budget|multi-?step)\b/i,
-    "visit-block": /\b(?:visit us|find us|come by|address|opening hours|parking|directions)\b/i,
+    "visit-block": /\b(?:visit us|visit (?:the|our) (?:shop|store|bakery|counter)|find us|come by|address|opening hours|parking|directions)\b/i,
     "branch-list": /\b(?:branches|locations|store locator|clubs|outlets)\b/i,
     "offices-clocks": /\b(?:offices in|studios in|time zones?)\b/i,
     "rsvp-card": /\b(?:rsvp|guest list|invitation)\b/i,
