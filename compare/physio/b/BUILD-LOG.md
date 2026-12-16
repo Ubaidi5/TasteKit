@@ -1,0 +1,10 @@
+# Build log: physiotherapy clinic in Karachi (with TasteKit)
+
+- Built a single-file landing page (`index.html`): floating capsule nav, olive brand-field hero, 7 numbered chapters (treatments, patient letter, home-visit steps, physiotherapists, price menu, before-you-come FAQ, booking request), big sign-off and a dark footer with a drawn dusk band.
+- Spec from `tastekit decide` → Warm Organic direction: Recia (serif) + Ranade (sans) from Fontshare, one olive hue ramp with terracotta only on booking buttons, pill buttons, 28px cards, paper-grain page texture, side-column chapter labels, ghost numerals in the steps.
+- Recipes fetched with the CLI (`nav`, `hero`, `features`, `testimonials`, `process`, `team`, `pricing`, `faq`, `contact`, `footer`, `backgrounds`, `recipes`); stats and accreditation sections dropped since the brief has no real figures or badges.
+- No photos: the hero "object" is an SVG spine drawn as stacked stones; treatments use a sticky SVG figure whose numbered markers follow the list (the motion signature); home visits use a drawn clinic→home route in an arch; the footer band is a drawn horizon.
+- Honesty: name, prices, durations, hours, address, registration, clinicians, letter and areas all shown as visible [REPLACE] chips; the slot picker became a request form (day strip + morning/afternoon/evening) because no booking system exists; emergency disclaimer has no invented numbers.
+- Motion is subtle (underline draw, 6s float, marker swap) and switched off under prefers-reduced-motion; price and FAQ groups become accordions on phones.
+- Commands: `npx -y -p tastekit-mcp@0.3.2 tastekit decide …`, the recipe commands above, `tastekit audit index.html --fonts "Recia,Ranade"` (fixed 2 warnings + 1 note, then clean), Playwright screenshots at 1440/390 plus an overflow check at 320 (`_check/shot.js`).
+- Fixes after the browser check: nav link wrapping, invisible placeholder chips in hero cards, oversized desktop hero, mobile headline alignment, route-caption overlap and 320px overflow.

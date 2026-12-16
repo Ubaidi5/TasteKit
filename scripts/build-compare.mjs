@@ -6,7 +6,7 @@
 //                                            compare/<slug>/<a|b>-phone.webp   (390 wide)
 // Which letter used TasteKit was decided by a coin flip per brief and is stored in compare.json ("tastekit").
 // The builds, their prompts and logs live next to the page: compare/<slug>/<a|b>/index.html, BUILD-LOG.md,
-// compare/<slug>/tastekit-spec.md (the TasteKit side's spec) and compare/PROMPTS.md.
+// tastekit-spec.md next to the TasteKit build, and compare/PROMPTS.md.
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -33,7 +33,8 @@ const side = (b, s) => `<figure class="side" data-side="${s}">
             ${has(still(b, s, "desktop")) ? `<div class="shot shot--desk" tabindex="0" role="img" aria-label="Build ${s.toUpperCase()} for “${esc(b.brief)}”, desktop, full page (scrolls)"><img src="${still(b, s, "desktop")}" alt="" width="720" loading="lazy" decoding="async"></div>` : `<a class="shot shot--desk shot--none" href="${b.slug}/${s}/index.html">Open the live page</a>`}
             ${has(still(b, s, "phone")) ? `<div class="shot shot--phone" tabindex="0" role="img" aria-label="Build ${s.toUpperCase()}, phone, full page (scrolls)"><img src="${still(b, s, "phone")}" alt="" width="390" loading="lazy" decoding="async"></div>` : ""}
           </div>
-          <p class="side-files mono" data-files hidden><a class="u" href="${GH}/${b.slug}/${s}/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a>${s === b.tastekit ? ` · <a class="u" href="${GH}/${b.slug}/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a>` : ""}</p>
+          <p class="side-files mono" data-files hidden><a class="u" href="${GH}/${b.slug}/${s}/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a>${s === b.tastekit ? ` · <a class="u" href="${GH}/${b.slug}/${s}/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a>` : ""}</p>
+          ${b.notes?.[s] ? `<p class="side-note" data-files hidden>${esc(b.notes[s])}</p>` : ""}
         </figure>`;
 
 const pair = (b) => `<section class="pair" id="${b.slug}" aria-labelledby="${b.slug}-title" data-tastekit="${b.tastekit}">
@@ -86,6 +87,7 @@ main { display: block; }
 .shot--none { display: grid; place-items: center; min-height: 240px; font-weight: 500; }
 .side-files { margin: 12px 0 0; color: var(--muted); }
 .side-files a { padding-block: 8px; display: inline-block; color: var(--ink); }
+.side-note { margin: 6px 0 0; font-size: 14px; color: var(--muted); max-width: 52ch; }
 .guess { margin-top: clamp(24px, 4vh, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .guess-q { margin: 0; font: 400 clamp(22px, 2.2vw, 30px)/1.1 var(--serif); }
 .guess-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
@@ -114,7 +116,7 @@ document.querySelectorAll('.pair').forEach((pair) => {
     pair.querySelectorAll('.side').forEach((s) => {
       const tag = s.querySelector('[data-tag]'), mine = s.dataset.side === tk;
       tag.textContent = mine ? 'With TasteKit' : 'Without TasteKit'; tag.classList.toggle('is-tk', mine); tag.hidden = false;
-      s.querySelector('[data-files]').hidden = false;
+      s.querySelectorAll('[data-files]').forEach((el) => { el.hidden = false; });
     });
     out.textContent = (pick ? 'You picked ' + pick.toUpperCase() + (pick === tk ? '. Right: ' : '. Not this time: ') : '')
       + tk.toUpperCase() + ' was built with TasteKit, ' + (tk === 'a' ? 'B' : 'A') + ' without it.';
@@ -186,7 +188,7 @@ async function shoot() {
     await new Promise((r) => setTimeout(r, 100));
   }
   const browser = await chromium.launch();
-  const VIEWS = { desktop: { width: 1440, height: 900, scale: 0.5, maxH: 9000 }, phone: { width: 390, height: 844, scale: 1, maxH: 9000 } };
+  const VIEWS = { desktop: { width: 1440, height: 900, scale: 0.5, maxH: 16000 }, phone: { width: 390, height: 844, scale: 1, maxH: 16000 } };
   const jpgs = [];
   try {
     for (const b of data.briefs) for (const s of SIDES) for (const [kind, v] of Object.entries(VIEWS)) {

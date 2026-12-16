@@ -2,7 +2,7 @@
 
 The one page to read before working on TasteKit. It covers what TasteKit is, where each part lives, what was decided and **why**, how to release and deploy, the traps already hit, and what is still open.
 
-Last updated: 12 December 2026 (after PR #59; KarachiSol PRs #27 and #29 merged and live). When something here changes, update this page in the same PR.
+Last updated: 16 December 2026 (after PR #61, the with/without comparison page). When something here changes, update this page in the same PR.
 
 Older documents give more detail but are snapshots:
 - [`CHANGELOG.md`](../../CHANGELOG.md): every PR, grouped.
@@ -61,6 +61,25 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 ## 3. Decisions and the reasons for them
 
 Newest first. Each entry gives the decision, the reason and the PR.
+
+**With/without comparison: blind, one take each, nothing left out** (#61).
+- This is the proof TasteKit was missing. The showroom only showed TasteKit builds, so nobody could see what difference it makes.
+- The method, which also answers "how do I know this is fair?":
+  - three one-line briefs in different niches;
+  - each built twice by a fresh agent, same model, same written rules (one HTML file, Google Fonts only, no photos, no invented facts, one browser check, then stop);
+  - the only difference: the TasteKit agent ran the published `tastekit-mcp@0.3.2` CLI (`decide`, recipes, `audit`);
+  - the agents worked in empty folders and were told not to look at this repo or the other builds;
+  - a coin flip set A/B before the builds were seen;
+  - nothing was edited afterwards, and every build is shown.
+- Honest result: the builds without TasteKit are good too, because current models design well on their own. The page lets visitors judge, and claims nothing.
+- One TasteKit build broke a rule (it loaded fonts from Fontshare). That is said on the page; the build was not fixed.
+- Files:
+  - builds in `compare/<brief>/<a|b>/` (`index.html`, `BUILD-LOG.md`, and `tastekit-spec.md` on the TasteKit side);
+  - the mapping and notes in `compare/compare.json`;
+  - prompts in `compare/PROMPTS.md`;
+  - page builder `scripts/build-compare.mjs`.
+- `compare` is a page, not a work card (`COMPARE` in `scripts/sites.mjs`).
+- Repeat it when the engine changes a lot (a new round or a major version): new folders or a new date, the same prompts, a new coin flip, and keep the old results.
 
 **Support link: "Hire KarachiSol", not Buy Me a Coffee** (#56).
 - Buy Me a Coffee pays out through Stripe, and Stripe doesn't support Pakistan, so donations might never be withdrawable.
@@ -176,6 +195,8 @@ cd tastekit-mcp && npm ci && npm run build && node scripts/unit.mjs && node scri
 - the MCP paths in `src/http-handler.ts` and the rewrites in `vercel.json`;
 - in the KarachiSol repo, the two constants at the top of `src/components/products/tastekit.tsx`.
 
+**Rebuild the comparison page:** run `node scripts/build-compare.mjs`. Add `--shots` to re-take the desktop and phone stills (`compare/<brief>/<a|b>-desktop|phone.webp`), which needs Playwright and Pillow. To add a brief, run the two builds with the prompts in `compare/PROMPTS.md`, put them in `a`/`b` by coin flip, and add an entry to `compare.json`.
+
 **Re-shoot gallery previews** after a site or lab changes: run `node scripts/build-previews.mjs --only <dir>` from the repo root. It needs Playwright, Python and Pillow.
 
 ## 5. Traps already hit
@@ -204,11 +225,12 @@ These are the owner's standing preferences:
 
 ## 7. Starting a new chat
 
-Everything up to 12 December 2026 is done and live:
+Everything up to 16 December 2026 is done and live:
 - the domains;
 - the Hire and Feedback links;
 - npm 0.3.2, with the hosted server on 0.3.2;
 - the showroom redesign;
+- the with/without comparison page (https://tastekit.karachisol.com/compare/);
 - the KarachiSol product page (karachisol.com/products/tastekit), which shows 0.3.2 and links to both subdomains (KarachiSol PRs #27 and #29);
 - this knowledge base.
 
@@ -230,6 +252,6 @@ No local state is needed: clone, install and test (section 4) and you have every
   - the dashed "01 /" section label.
 
   Today the showroom keeps its own look, with the KarachiSol endorsement in titles and the footer.
-- **Blind comparisons page:** the same brief built with and without TasteKit, side by side. This is the proof that would sell Pro.
+- **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
 - **Engine round six** (only when the owner asks). The remaining issues are listed under "Remaining engine issues" in each showcase site's `NOTES.md`.
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.

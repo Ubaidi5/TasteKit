@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physiotherapy in Karachi — at our clinic or at your home</title>
+<meta name="description" content="Physiotherapy clinic in Karachi that also visits patients at home. Assessment, treatment and a clear recovery plan — wherever moving is easier for you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F0E7;
+  --paper-2:#ECE4D6;
+  --card:#FBF8F2;
+  --ink:#152620;
+  --ink-2:#3C4C45;
+  --muted:#5F6E67;
+  --green:#1E5A4B;
+  --green-d:#123D33;
+  --sage:#D3DFD2;
+  --clay:#B9542F;
+  --clay-l:#F2D9C9;
+  --sun:#E8B54A;
+  --line:rgba(21,38,32,.14);
+  --r:22px;
+  --r-s:14px;
+  --wrap:1200px;
+  --pad:clamp(20px,4vw,40px);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --urdu:"Noto Nastaliq Urdu",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.08;letter-spacing:-.015em;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+
+/* placeholder marker */
+.ph{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78em;font-weight:600;letter-spacing:0;color:var(--clay);background:rgba(185,84,47,.08);border:1.5px dashed rgba(185,84,47,.55);border-radius:6px;padding:.05em .45em;line-height:1.5;vertical-align:baseline;white-space:normal;overflow-wrap:anywhere}
+.on-dark .ph{color:#FFD2BC;background:rgba(255,210,188,.08);border-color:rgba(255,210,188,.5)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.on-dark .eyebrow{color:var(--sun)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease;font-family:var(--sans)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--clay);color:#fff}
+.btn-primary:hover{background:#9E4424;transform:translateY(-2px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-light:hover{background:#fff;transform:translateY(-2px)}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(245,240,231,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.site-header.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand-mark{width:40px;height:40px;flex:none}
+.brand-name{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-name strong{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.brand-name small{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink-2)}
+.nav-links a:hover{color:var(--clay)}
+.nav-links a.nav-cta{min-height:44px;padding:0 20px;font-size:15px;color:#fff}
+.nav-links a.nav-cta:hover{color:#fff}
+.menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);align-items:center;justify-content:center;cursor:pointer;flex:none}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:transform .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);transition:transform .2s,top .2s}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(56px,8vw,104px);position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,84px);margin:22px 0 0}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.28em;overflow:visible}
+.hero-lede{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:34em;margin-top:24px}
+.urdu{font-family:var(--urdu);font-size:20px;line-height:2.1;color:var(--green);margin-top:14px;direction:rtl;text-align:left}
+.urdu span{display:inline-block}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+.hero-meta li{display:flex;align-items:center;gap:8px}
+.hero-meta svg{width:18px;height:18px;color:var(--green);flex:none}
+.hero-meta{list-style:none;padding-left:0;margin-bottom:0}
+
+.hero-art{position:relative;aspect-ratio:1/1.02;width:100%;max-width:560px;justify-self:end}
+.map-card{position:absolute;inset:0;background:var(--sage);border-radius:32px;overflow:hidden}
+.map-card svg{width:100%;height:100%}
+.chip{position:absolute;background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:0 12px 30px -12px rgba(21,38,32,.3);display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3;max-width:calc(100% - 24px)}
+.chip b{display:block;font-size:15px}
+.chip small{color:var(--muted);font-size:12.5px}
+.chip .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.chip .dot svg{width:20px;height:20px}
+.chip-a{left:-18px;top:12%}
+.chip-a .dot{background:var(--green);color:#fff}
+.chip-b{right:-14px;bottom:10%}
+.chip-b .dot{background:var(--clay);color:#fff}
+.route-dot{offset-path:path("M118 402 C 170 330, 150 270, 236 250 S 360 230, 380 150 S 420 96, 452 104");animation:travel 7s ease-in-out infinite alternate}
+@keyframes travel{from{offset-distance:0%}to{offset-distance:100%}}
+
+/* section base */
+section{position:relative}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.sec-head h2{font-size:clamp(34px,4.4vw,58px);margin-top:16px}
+.sec-head p{color:var(--ink-2);font-size:18px;max-width:32em}
+
+/* two ways */
+.ways{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ways-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.way{border-radius:var(--r);padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+.way-clinic{background:var(--paper);border:1px solid var(--line)}
+.way-home{background:var(--green);color:#F3EEE4}
+.way-tag{display:inline-flex;align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--sage);color:var(--green-d)}
+.way-home .way-tag{background:var(--sun);color:var(--ink)}
+.way h3{font-size:clamp(28px,3vw,40px)}
+.way > p{color:var(--ink-2);max-width:30em}
+.way-home > p{color:#D6E2DA}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks svg{width:22px;height:22px;flex:none;margin-top:2px;color:var(--green)}
+.way-home .ticks svg{color:var(--sun)}
+.way .btn{align-self:flex-start;margin-top:auto}
+.way-art{position:absolute;right:-30px;top:-30px;width:170px;height:170px;opacity:.9;pointer-events:none}
+.way-head{display:flex;flex-direction:column;gap:14px;padding-right:110px}
+
+/* conditions */
+.cond-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cond{background:var(--paper);padding:28px 26px 30px;display:flex;flex-direction:column;gap:12px;transition:background-color .25s}
+.cond:hover{background:var(--card)}
+.cond-ic{width:48px;height:48px;border-radius:14px;background:var(--sage);display:grid;place-items:center;color:var(--green-d)}
+.cond-ic svg{width:26px;height:26px}
+.cond h3{font-size:22px;margin-top:6px}
+.cond p{font-size:15px;color:var(--muted)}
+.note{margin-top:20px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.note svg{width:18px;height:18px;flex:none;margin-top:3px}
+
+/* home visit steps */
+.home{background:var(--ink);color:#EDE7DC}
+.home .sec-head p{color:#B9C6BF}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding:28px 24px 28px;border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);counter-increment:s}
+.step::before{content:"0" counter(s);font-family:var(--display);font-size:52px;line-height:1;color:var(--sun);display:block;margin-bottom:22px;font-weight:400}
+.step h3{font-size:23px;color:#fff;margin-bottom:10px}
+.step p{font-size:15.5px;color:#B9C6BF}
+.kit{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(28px,4vw,48px);border-radius:var(--r);background:#1D3A31}
+.kit h3{font-size:clamp(26px,2.8vw,36px);color:#fff}
+.kit > div > p{color:#B9C6BF;margin-top:14px}
+.who{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.who li{background:rgba(255,255,255,.06);border-radius:var(--r-s);padding:16px 18px;font-size:15.5px;color:#E3EAE5;display:flex;gap:12px;align-items:flex-start}
+.who li svg{width:20px;height:20px;flex:none;color:var(--sun);margin-top:2px}
+
+/* first session */
+.session-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:start}
+.session-intro{position:sticky;top:110px}
+.session-intro h2{font-size:clamp(34px,4.4vw,58px);margin-top:16px}
+.session-intro p{color:var(--ink-2);margin-top:20px;font-size:18px}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:10px}
+.timeline li{position:relative;padding:0 0 40px 36px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--clay)}
+.timeline .t-label{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.timeline h3{font-size:clamp(24px,2.4vw,30px);margin:6px 0 10px}
+.timeline p{color:var(--ink-2)}
+
+/* team */
+.team{background:var(--paper-2)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.member{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.portrait{aspect-ratio:4/3.4;position:relative;display:grid;place-items:center;overflow:hidden}
+.portrait svg.fig{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:62%;height:auto}
+.portrait .ph{position:absolute;top:14px;left:14px;background:var(--card)}
+.p1{background:linear-gradient(160deg,#D3DFD2,#B7CCBB)}
+.p2{background:linear-gradient(160deg,#F2D9C9,#E6BFA6)}
+.p3{background:linear-gradient(160deg,#EADFC5,#DCCB9F)}
+.member-body{padding:22px 24px 26px;display:grid;gap:8px}
+.member-body h3{font-size:24px}
+.member-body p{font-size:15px;color:var(--muted)}
+
+/* stories */
+.stories-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.quote{margin:0;border-radius:var(--r);padding:clamp(28px,4vw,52px);background:var(--card);border:1.5px dashed rgba(185,84,47,.45);display:flex;flex-direction:column;gap:22px}
+.quote-mark{font-family:var(--display);font-size:90px;line-height:.6;color:var(--clay);height:40px}
+.quote blockquote{margin:0;font-family:var(--display);font-size:clamp(22px,2.4vw,32px);line-height:1.3;color:var(--ink-2)}
+.quote figcaption{font-size:15px;color:var(--muted)}
+.quote-side{display:grid;gap:24px}
+.quote-sm blockquote{font-size:clamp(19px,1.8vw,22px)}
+.policy{font-size:14px;color:var(--muted);margin-top:18px}
+
+/* practicals */
+.prac{background:var(--card);border-top:1px solid var(--line)}
+.prac-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prac-card{border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;background:var(--paper);display:flex;flex-direction:column;gap:12px}
+.prac-card .k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.prac-card .v{font-family:var(--display);font-size:24px;line-height:1.25}
+.prac-card p{font-size:14.5px;color:var(--muted)}
+.areas{margin-top:22px;border-radius:var(--r);padding:clamp(24px,3.5vw,40px);background:var(--sage);display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:center}
+.areas h3{font-size:clamp(24px,2.6vw,32px)}
+.areas p{color:var(--ink-2);margin-top:10px;font-size:16px}
+.area-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.area-chips li{background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,80px);align-items:start}
+.faq-grid h2{font-size:clamp(34px,4.4vw,58px);margin-top:16px}
+.faq-grid > div > p{color:var(--ink-2);margin-top:20px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 48px 24px 0;position:relative;font-family:var(--display);font-size:clamp(19px,1.8vw,23px);line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-10px;border-right:2px solid var(--clay);border-bottom:2px solid var(--clay);transform:rotate(45deg);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-3px}
+.faq .ans{padding:0 0 26px;color:var(--ink-2);max-width:40em}
+
+/* book */
+.book{background:var(--green);color:#F1ECE2;overflow:hidden}
+.book-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,80px);align-items:start;position:relative;z-index:1}
+.book h2{font-size:clamp(38px,5vw,66px);color:#fff;margin-top:16px}
+.book-lede{color:#D3E0D8;font-size:18px;margin-top:20px;max-width:28em}
+.contact-list{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:16px}
+.contact-list li{display:flex;gap:14px;align-items:flex-start}
+.contact-list .ci{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.contact-list .ci svg{width:20px;height:20px;color:var(--sun)}
+.contact-list small{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#A9C1B5;font-weight:700}
+.contact-list div{min-width:0}
+.form{background:var(--paper);color:var(--ink);border-radius:28px;padding:clamp(24px,3.5vw,40px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.form h3{font-size:28px}
+.form > p{color:var(--muted);font-size:15px;margin-top:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 4px;padding:6px;background:var(--paper-2);border-radius:16px;border:0}
+.seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;text-align:center;padding:4px 8px;transition:background-color .2s,color .2s}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.seg label:has(input:checked){background:var(--ink);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--clay);outline-offset:2px}
+.field{display:grid;gap:6px;margin-top:16px}
+.field label{font-size:14px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px;transition:border-color .2s}
+.field textarea{min-height:100px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(30,90,75,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form .btn{width:100%;margin-top:22px}
+.form-msg{margin-top:14px;font-size:14.5px;color:var(--green);font-weight:600;min-height:1em}
+.addr-field[hidden]{display:none}
+.book-bg{position:absolute;right:-120px;bottom:-140px;width:520px;height:520px;opacity:.12;pointer-events:none}
+
+/* footer */
+footer{background:var(--ink);color:#B9C6BF;padding:56px 0 40px;font-size:15px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.foot .brand-name strong{color:#fff}
+.foot .brand-name small{color:#8FA197}
+.foot h4{font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff}
+.foot-bottom{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13.5px}
+.disclaimer{max-width:46em;margin-top:16px;font-size:14px;color:#8FA197}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1080px){
+  .nav-links{gap:22px}
+  .cond-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .prac-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:920px){
+  .menu-btn{display:inline-flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px var(--pad) 20px;display:none}
+  .nav-links.open{display:flex}
+  .nav-links li a{display:block;padding:14px 0;font-size:18px;border-bottom:1px solid var(--line)}
+  .nav-links li:last-child a{border:0;margin-top:14px;display:flex}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{justify-self:center;max-width:520px;margin-top:8px}
+  .sec-head{grid-template-columns:1fr}
+  .ways-grid{grid-template-columns:1fr}
+  .kit{grid-template-columns:1fr}
+  .session-grid{grid-template-columns:1fr}
+  .session-intro{position:static}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .stories-grid{grid-template-columns:1fr}
+  .areas{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .book-grid{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot > div:first-child{grid-column:1/-1}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .nav-cta-wrap{display:none}
+  .chip-a{left:10px;top:12px}
+  .chip-b{right:10px;bottom:12px}
+  .cond-grid{grid-template-columns:1fr}
+  .cond{display:grid;grid-template-columns:44px 1fr;column-gap:16px;row-gap:4px;padding:22px 20px}
+  .cond-ic{grid-row:span 2;width:44px;height:44px}
+  .cond h3{margin-top:0;font-size:20px}
+  .portrait{aspect-ratio:16/10}
+  .portrait svg.fig{width:44%}
+  .steps{grid-template-columns:1fr}
+  .who{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .prac-grid{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .way-head{padding-right:0}
+  .way-art{width:120px;height:120px;right:-34px;top:-34px;opacity:.5}
+  .hero-actions .btn{flex:1 1 100%}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:380px){
+  .brand-name small{display:none}
+  .brand-name strong{font-size:17px}
+  .chip{padding:10px 12px;font-size:13px}
+  .chip b{font-size:14px}
+  .chip .dot{width:32px;height:32px}
+  .seg label{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .route-dot{offset-distance:62%}
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- inline icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clinic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 005.5 5.5l1.3-2 4 1.5v2.6A2.1 2.1 0 0117.4 18.5 14.5 14.5 0 014.5 5.6 2.1 2.1 0 016.6 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.9-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Clinic home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#1E5A4B"/>
+        <path d="M12 28c3-7 6-9 8-15M20 13c2 6 5 8 8 15" fill="none" stroke="#F5F0E7" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="20" cy="10.5" r="2.6" fill="#E8B54A"/>
+      </svg>
+      <span class="brand-name"><strong>Clinic name <span class="ph" style="font-size:10px">REPLACE</span></strong><small>Physiotherapy · Karachi</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#ways">Clinic &amp; home</a></li>
+        <li><a href="#treat">What we treat</a></li>
+        <li><a href="#home-visits">Home visits</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li class="nav-cta-wrap"><a class="btn btn-primary nav-cta" href="#book">Book a session</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Physiotherapy in Karachi</span>
+      <h1>Get moving again — at our clinic, or <em class="u">at&nbsp;home.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 10" fill="none" stroke="#B9542F" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+      <p class="hero-lede">Hands-on assessment, treatment and a plan you can follow. Come to the clinic when you can — and when getting out is the hard part, a physiotherapist comes to you.</p>
+      <p class="urdu" lang="ur"><span>کلینک میں یا گھر پر — فزیوتھراپی</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#book">Book a session <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#home-visits">How home visits work</a>
+      </div>
+      <ul class="hero-meta">
+        <li><svg aria-hidden="true"><use href="#i-clinic"/></svg>Clinic sessions</li>
+        <li><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home visits across Karachi <span class="ph">REPLACE: areas</span></span></li>
+      </ul>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="map-card">
+        <svg viewBox="0 0 560 572" preserveAspectRatio="xMidYMid slice">
+          <rect width="560" height="572" fill="#D3DFD2"/>
+          <!-- abstract street grid -->
+          <g stroke="#F5F0E7" stroke-width="14" stroke-linecap="round" fill="none" opacity=".9">
+            <path d="M-20 120 L 600 60"/>
+            <path d="M-20 300 L 600 250"/>
+            <path d="M-20 470 L 600 430"/>
+            <path d="M90 -20 L 140 600"/>
+            <path d="M300 -20 L 320 600"/>
+            <path d="M470 -20 L 500 600"/>
+          </g>
+          <g stroke="#F5F0E7" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7">
+            <path d="M-20 200 L 600 160"/><path d="M-20 380 L 600 345"/><path d="M200 -20 L 225 600"/><path d="M390 -20 L 410 600"/>
+          </g>
+          <!-- park blocks -->
+          <rect x="330" y="275" width="60" height="60" rx="10" fill="#B7CCBB"/>
+          <rect x="160" y="80" width="30" height="74" rx="8" fill="#B7CCBB"/>
+          <!-- sea edge -->
+          <path d="M0 520 C 120 500, 220 560, 340 530 S 520 500, 560 520 L 560 572 L 0 572Z" fill="#A9C6C4"/>
+          <path d="M0 540 C 120 520, 220 575, 340 548 S 520 520, 560 540" fill="none" stroke="#F5F0E7" stroke-width="2" opacity=".6"/>
+          <!-- route -->
+          <path d="M118 402 C 170 330, 150 270, 236 250 S 360 230, 380 150 S 420 96, 452 104" fill="none" stroke="#1E5A4B" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+          <!-- clinic pin -->
+          <g transform="translate(118 402)">
+            <circle r="30" fill="#1E5A4B" opacity=".15"/>
+            <circle r="18" fill="#1E5A4B"/>
+            <path d="M-6 0h12M0 -6v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- home pin -->
+          <g transform="translate(452 104)">
+            <circle r="32" fill="#B9542F" opacity=".16"/>
+            <circle r="19" fill="#B9542F"/>
+            <path d="M-8 1 L0 -7 L8 1 M-5 -1 V8 H5 V-1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <!-- moving therapist dot -->
+          <g class="route-dot" style="offset-rotate:0deg">
+            <circle r="11" fill="#E8B54A" stroke="#152620" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="chip chip-a">
+        <span class="dot"><svg><use href="#i-clinic"/></svg></span>
+        <span><b>At the clinic</b><small>Full equipment &amp; space</small></span>
+      </div>
+      <div class="chip chip-b">
+        <span class="dot"><svg><use href="#i-home"/></svg></span>
+        <span><b>At your home</b><small>Therapist brings the kit</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TWO WAYS -->
+<section class="sec ways" id="ways">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Two ways to be treated</span>
+        <h2>Same therapist. Same plan. You choose the room.</h2>
+      </div>
+      <p>Many people start at home after surgery or a fall, then move to the clinic as they get stronger. You can switch between the two whenever it suits your recovery.</p>
+    </div>
+    <div class="ways-grid">
+      <article class="way way-clinic reveal">
+        <svg class="way-art" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="85" fill="#D3DFD2"/><rect x="58" y="58" width="54" height="54" rx="12" fill="none" stroke="#1E5A4B" stroke-width="5"/><path d="M85 72v26M72 85h26" stroke="#1E5A4B" stroke-width="5" stroke-linecap="round"/></svg>
+        <div class="way-head">
+          <span class="way-tag">At the clinic</span>
+          <h3>For when you can get here</h3>
+        </div>
+        <p>Room to move, equipment for progressing strength and balance, and a quiet space to focus on the work.</p>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Treatment space with exercise equipment <span class="ph">REPLACE: confirm equipment</span></span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Good for sports injuries, desk-related pain and later-stage rehab</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Fixed appointment times, minimal waiting</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="#book" data-mode="clinic">Book at the clinic <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="way way-home on-dark reveal">
+        <svg class="way-art" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="85" fill="#2A6D5C"/><path d="M55 88 L85 62 L115 88 M64 81 V112 H106 V81 M78 112 V96 H92 V112" fill="none" stroke="#E8B54A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="way-head">
+          <span class="way-tag">At your home</span>
+          <h3>For when getting out is the hard part</h3>
+        </div>
+        <p>A physiotherapist visits you, assesses how you move in your own space, and treats you where you'll actually be doing the exercises.</p>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>No traffic, no stairs to the car, no waiting room</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Suited to older adults, post-surgery and stroke recovery</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Family can watch and learn how to help between visits</span></li>
+        </ul>
+        <a class="btn btn-light" href="#book" data-mode="home">Request a home visit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE TREAT -->
+<section class="sec" id="treat">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">What we treat</span>
+        <h2>Pain, injury, surgery, and the long road back.</h2>
+      </div>
+      <p>Physiotherapy helps with far more than sports injuries. These are the areas we most often see — if yours isn't listed, ask us.</p>
+    </div>
+    <div class="cond-grid reveal">
+      <article class="cond">
+        <div class="cond-ic"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 3v20"/><path d="M9 6h8M8.5 10h9M8.5 14h9M9 18h8"/></g></svg></div>
+        <h3>Back &amp; neck pain</h3>
+        <p>Long hours at a desk, lifting, driving, or pain that just won't settle.</p>
+      </article>
+      <article class="cond">
+        <div class="cond-ic"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3l2 8-3 5 2 7"/><path d="M17 3l-2 8 3 5-2 7"/><circle cx="13" cy="13" r="2.4"/></g></svg></div>
+        <h3>Joint &amp; arthritis pain</h3>
+        <p>Knees, hips and shoulders — easing stiffness and keeping you mobile.</p>
+      </article>
+      <article class="cond">
+        <div class="cond-ic"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="5" r="2.2"/><path d="M8 12l4-3 3 3 4 1M12 9l-1 6 4 3v5M11 15l-5 4"/></g></svg></div>
+        <h3>Sports injuries</h3>
+        <p>Sprains, strains, ligament and tendon injuries — back to the game safely.</p>
+      </article>
+      <article class="cond">
+        <div class="cond-ic"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20l4-4M7 22l-4-4"/><path d="M9 16l8-8 3 3-8 8z"/><path d="M16 5l5 5"/></g></svg></div>
+        <h3>After surgery</h3>
+        <p>Knee and hip replacements, fracture repair, spinal and shoulder surgery.</p>
+      </article>
+      <article class="cond">
+        <div class="cond-ic"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 22c-5-3-8-6.5-8-11a5 5 0 0110 0"/><path d="M13 22c5-3 8-6.5 8-11a5 5 0 00-6-4.9"/><path d="M9 12h3l1.5-3 2 6 1.5-3h2"/></g></svg></div>
+        <h3>Stroke &amp; neuro rehab</h3>
+        <p>Rebuilding movement, balance and everyday independence, step by step.</p>
+      </article>
+      <article class="cond">
+        <div class="cond-ic"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4.5" r="2.2"/><path d="M11 8v7l-2 7M11 15l3 7M8 11h6"/><path d="M18 10v12"/></g></svg></div>
+        <h3>Balance &amp; falls</h3>
+        <p>Strength and confidence for older adults, so walking feels safe again.</p>
+      </article>
+      <article class="cond">
+        <div class="cond-ic"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="5" r="2.2"/><path d="M13 8c-3 0-4 3-4 6 0 2 2 3 4 3s4-1 4-3c0-3-1-6-4-6zM11 17l-1 5M15 17l1 5"/></g></svg></div>
+        <h3>Pregnancy &amp; postnatal</h3>
+        <p>Back and pelvic pain during pregnancy, and recovery after birth.</p>
+      </article>
+      <article class="cond">
+        <div class="cond-ic"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3 0 4-8 9-8s6 8 9 8"/><path d="M4 22h18"/><circle cx="13" cy="5" r="2"/></g></svg></div>
+        <h3>Posture &amp; repetitive strain</h3>
+        <p>Wrist, elbow and shoulder pain from work, phones and daily habits.</p>
+      </article>
+    </div>
+    <p class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Final list of services to be confirmed by the clinic <span class="ph">REPLACE: confirm services offered</span></span></p>
+  </div>
+</section>
+
+<!-- HOME VISITS -->
+<section class="sec home on-dark" id="home-visits">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Home visits</span>
+        <h2>Physiotherapy that comes to your door.</h2>
+      </div>
+      <p>For a parent after a hip operation, or a family member recovering from a stroke, the trip to a clinic can be the hardest part of treatment. Here is how a home visit works.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <h3>Tell us what's going on</h3>
+        <p>Call, message or fill in the form. A short chat about the problem, any reports, and where you are in Karachi.</p>
+      </li>
+      <li class="step reveal">
+        <h3>We confirm a time</h3>
+        <p>We agree a visit slot that works for you and your family, and tell you who is coming.</p>
+      </li>
+      <li class="step reveal">
+        <h3>Assessment at home</h3>
+        <p>The physiotherapist looks at how you move — in bed, on the stairs, to the bathroom — and starts treatment.</p>
+      </li>
+      <li class="step reveal">
+        <h3>A plan for between visits</h3>
+        <p>Simple exercises written down for you, with family shown how to help safely until the next session.</p>
+      </li>
+    </ol>
+
+    <div class="kit reveal">
+      <div>
+        <h3>Who home visits are especially good for</h3>
+        <p>If leaving the house is painful, risky or simply exhausting, start at home. Move to the clinic when you're ready — or don't.</p>
+      </div>
+      <ul class="who">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Older adults with limited mobility</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>The first weeks after surgery</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Stroke and other neurological conditions</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Bed-bound or recently hospitalised patients</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>New mothers who can't easily travel</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Anyone short on time or transport</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FIRST SESSION -->
+<section class="sec" id="first-session">
+  <div class="wrap session-grid">
+    <div class="session-intro reveal">
+      <span class="eyebrow">Your first session</span>
+      <h2>No mystery. Here's what happens.</h2>
+      <p>Whether at the clinic or at home, the first appointment follows the same shape. Bring any X-rays, scans or doctor's notes you have.</p>
+      <p class="note" style="margin-top:20px"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Session length: <span class="ph">REPLACE: e.g. minutes per session</span></span></p>
+    </div>
+    <ol class="timeline">
+      <li class="reveal">
+        <span class="t-label">Listen</span>
+        <h3>We hear the whole story</h3>
+        <p>When it started, what makes it worse, what you need to get back to — work, prayer, stairs, cricket, carrying your child.</p>
+      </li>
+      <li class="reveal">
+        <span class="t-label">Assess</span>
+        <h3>We look at how you move</h3>
+        <p>Range of movement, strength, balance and the specific movements that hurt, so treatment targets the cause and not just the pain.</p>
+      </li>
+      <li class="reveal">
+        <span class="t-label">Treat</span>
+        <h3>We start straight away</h3>
+        <p>Hands-on treatment, guided exercise and, where appropriate, other techniques — explained as we go.</p>
+      </li>
+      <li class="reveal">
+        <span class="t-label">Plan</span>
+        <h3>You leave with a clear plan</h3>
+        <p>What to do at home, what to avoid, and roughly how many sessions we expect — reviewed as you improve.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec team" id="team">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">The team</span>
+        <h2>The people who'll be treating you.</h2>
+      </div>
+      <p>Names, qualifications and photos to be added by the clinic. Placeholders are shown below.</p>
+    </div>
+    <div class="team-grid">
+      <article class="member reveal">
+        <div class="portrait p1">
+          <span class="ph">PHOTO — REPLACE</span>
+          <svg class="fig" viewBox="0 0 200 190" aria-hidden="true"><circle cx="100" cy="62" r="36" fill="#1E5A4B" opacity=".85"/><path d="M28 190c4-52 36-78 72-78s68 26 72 78z" fill="#1E5A4B" opacity=".85"/></svg>
+        </div>
+        <div class="member-body">
+          <h3><span class="ph">REPLACE: Name</span></h3>
+          <p>Physiotherapist · <span class="ph">REPLACE: qualifications</span></p>
+          <p><span class="ph">REPLACE: special interest, e.g. post-surgical rehab</span></p>
+        </div>
+      </article>
+      <article class="member reveal">
+        <div class="portrait p2">
+          <span class="ph">PHOTO — REPLACE</span>
+          <svg class="fig" viewBox="0 0 200 190" aria-hidden="true"><circle cx="100" cy="62" r="36" fill="#B9542F" opacity=".85"/><path d="M28 190c4-52 36-78 72-78s68 26 72 78z" fill="#B9542F" opacity=".85"/></svg>
+        </div>
+        <div class="member-body">
+          <h3><span class="ph">REPLACE: Name</span></h3>
+          <p>Physiotherapist · <span class="ph">REPLACE: qualifications</span></p>
+          <p><span class="ph">REPLACE: special interest</span></p>
+        </div>
+      </article>
+      <article class="member reveal">
+        <div class="portrait p3">
+          <span class="ph">PHOTO — REPLACE</span>
+          <svg class="fig" viewBox="0 0 200 190" aria-hidden="true"><circle cx="100" cy="62" r="36" fill="#7A6326" opacity=".8"/><path d="M28 190c4-52 36-78 72-78s68 26 72 78z" fill="#7A6326" opacity=".8"/></svg>
+        </div>
+        <div class="member-body">
+          <h3><span class="ph">REPLACE: Name</span></h3>
+          <p>Home-visit physiotherapist · <span class="ph">REPLACE: qualifications</span></p>
+          <p><span class="ph">REPLACE: special interest</span></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="sec" id="stories">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Patient stories</span>
+        <h2>In their own words.</h2>
+      </div>
+      <p>We'll only publish real patient stories, shared with their permission. These spaces are reserved for them.</p>
+    </div>
+    <div class="stories-grid">
+      <figure class="quote reveal">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <blockquote><span class="ph">REPLACE: real patient quote, used with written consent</span></blockquote>
+        <figcaption><span class="ph">REPLACE: first name or initials</span> · <span class="ph">REPLACE: clinic or home visit, condition</span></figcaption>
+      </figure>
+      <div class="quote-side">
+        <figure class="quote quote-sm reveal">
+          <blockquote><span class="ph">REPLACE: short patient quote</span></blockquote>
+          <figcaption><span class="ph">REPLACE: name / initials</span></figcaption>
+        </figure>
+        <figure class="quote quote-sm reveal">
+          <blockquote><span class="ph">REPLACE: short quote from a family member of a home-visit patient</span></blockquote>
+          <figcaption><span class="ph">REPLACE: name / initials</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICALS -->
+<section class="sec prac" id="practical">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">The practical bits</span>
+        <h2>Fees, hours and where we go.</h2>
+      </div>
+      <p>Clear up front, so there are no surprises. Details to be filled in by the clinic.</p>
+    </div>
+    <div class="prac-grid">
+      <div class="prac-card reveal">
+        <span class="k">Clinic session</span>
+        <span class="v"><span class="ph">REPLACE: fee (PKR)</span></span>
+        <p>Per session, including assessment on the first visit <span class="ph">REPLACE: confirm</span></p>
+      </div>
+      <div class="prac-card reveal">
+        <span class="k">Home visit</span>
+        <span class="v"><span class="ph">REPLACE: fee (PKR)</span></span>
+        <p>Per visit. Any travel charge by area <span class="ph">REPLACE: confirm</span></p>
+      </div>
+      <div class="prac-card reveal">
+        <span class="k">Clinic hours</span>
+        <span class="v"><span class="ph">REPLACE: days &amp; times</span></span>
+        <p>Home-visit slots <span class="ph">REPLACE: days &amp; times</span></p>
+      </div>
+      <div class="prac-card reveal">
+        <span class="k">Insurance &amp; panels</span>
+        <span class="v"><span class="ph">REPLACE: yes / no</span></span>
+        <p>Corporate or insurance panels accepted <span class="ph">REPLACE: list</span></p>
+      </div>
+    </div>
+    <div class="areas reveal">
+      <div>
+        <h3>Home-visit areas in Karachi</h3>
+        <p>Not sure if we reach you? Message us your area and we'll tell you straight away.</p>
+      </div>
+      <ul class="area-chips">
+        <li><span class="ph">REPLACE: area</span></li>
+        <li><span class="ph">REPLACE: area</span></li>
+        <li><span class="ph">REPLACE: area</span></li>
+        <li><span class="ph">REPLACE: area</span></li>
+        <li><span class="ph">REPLACE: area</span></li>
+        <li><span class="ph">REPLACE: area</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <span class="eyebrow">Questions</span>
+      <h2>Things people ask before booking.</h2>
+      <p>Anything else? Send us a message — a physiotherapist will answer.</p>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Do I need a doctor's referral?</summary>
+        <div class="ans"><p>Policy to be confirmed by the clinic <span class="ph">REPLACE: referral needed yes/no</span>. Either way, please bring any reports, scans or discharge notes you already have — they help us plan your treatment.</p></div>
+      </details>
+      <details>
+        <summary>What do I need for a home visit?</summary>
+        <div class="ans"><p>Just a little space to move, a firm bed or mat, and comfortable clothes. The physiotherapist brings what's needed for the session. It helps if a family member can be there for the first visit.</p></div>
+      </details>
+      <details>
+        <summary>Is home-visit treatment as good as at the clinic?</summary>
+        <div class="ans"><p>For many conditions, yes — especially early recovery, balance work and everyday movement, which are best practised where you live. Some later-stage rehab benefits from clinic equipment, so your physiotherapist may suggest moving to the clinic when you're ready.</p></div>
+      </details>
+      <details>
+        <summary>Can I request a female physiotherapist?</summary>
+        <div class="ans"><p>Please mention it when you book. Availability to be confirmed by the clinic <span class="ph">REPLACE: confirm</span>.</p></div>
+      </details>
+      <details>
+        <summary>How many sessions will I need?</summary>
+        <div class="ans"><p>It depends on the problem and how long you've had it. After your first assessment we'll give you an honest estimate and review it as you progress.</p></div>
+      </details>
+      <details>
+        <summary>How do I pay?</summary>
+        <div class="ans"><p><span class="ph">REPLACE: payment methods, e.g. cash / bank transfer / card</span></p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="sec book on-dark" id="book">
+  <svg class="book-bg" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#fff" stroke-width="2"/><circle cx="100" cy="100" r="70" fill="none" stroke="#fff" stroke-width="2"/><circle cx="100" cy="100" r="44" fill="none" stroke="#fff" stroke-width="2"/></svg>
+  <div class="wrap book-grid">
+    <div class="reveal">
+      <span class="eyebrow">Book a session</span>
+      <h2>Tell us where it hurts. We'll take it from there.</h2>
+      <p class="book-lede">Choose the clinic or a home visit, leave your number, and we'll call back to arrange a time.</p>
+      <ul class="contact-list">
+        <li><span class="ci"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><div><small>Call</small><span class="ph">REPLACE: phone number</span></div></li>
+        <li><span class="ci"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><div><small>WhatsApp</small><span class="ph">REPLACE: WhatsApp number / link</span></div></li>
+        <li><span class="ci"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><small>Clinic address</small><span class="ph">REPLACE: street, area, Karachi</span></div></li>
+        <li><span class="ci"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><small>Hours</small><span class="ph">REPLACE: opening hours</span></div></li>
+      </ul>
+    </div>
+
+    <form class="form reveal" id="book-form" novalidate>
+      <h3>Request an appointment</h3>
+      <p>We'll call you back to confirm.</p>
+      <fieldset class="seg">
+        <legend>Where would you like treatment?</legend>
+        <label><input type="radio" name="mode" value="clinic" checked> At the clinic</label>
+        <label><input type="radio" name="mode" value="home"> Home visit</label>
+      </fieldset>
+      <div class="row2">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone / WhatsApp</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+      </div>
+      <div class="field addr-field" id="area-field" hidden>
+        <label for="f-area">Your area in Karachi</label>
+        <input id="f-area" name="area" type="text" autocomplete="address-level2">
+      </div>
+      <div class="field">
+        <label for="f-for">Who is the appointment for?</label>
+        <select id="f-for" name="for">
+          <option>Myself</option>
+          <option>A parent or older relative</option>
+          <option>My spouse or partner</option>
+          <option>My child</option>
+          <option>Someone else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-msg">What's the problem? <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
+        <textarea id="f-msg" name="message" placeholder="e.g. knee replacement three weeks ago, finding stairs difficult"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Request a call back <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="on-dark">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1E5A4B"/><path d="M12 28c3-7 6-9 8-15M20 13c2 6 5 8 8 15" fill="none" stroke="#F5F0E7" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="10.5" r="2.6" fill="#E8B54A"/></svg>
+          <span class="brand-name"><strong>Clinic name <span class="ph" style="font-size:10px">REPLACE</span></strong><small>Physiotherapy · Karachi</small></span>
+        </a>
+        <p class="disclaimer">Physiotherapy at our Karachi clinic and in your home. This page gives general information and is not a substitute for a medical assessment. In an emergency, go to the nearest hospital.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><span class="ph">REPLACE: clinic address</span></li>
+          <li><span class="ph">REPLACE: hours</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><span class="ph">REPLACE: phone</span></li>
+          <li><span class="ph">REPLACE: email</span></li>
+          <li><a href="#book">Book a session →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> <span class="ph">REPLACE: clinic legal name</span></span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+  var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
+
+  // header border on scroll
+  var hdr=document.querySelector('.site-header');
+  var onScroll=function(){hdr.classList.toggle('scrolled',window.scrollY>8)};
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // mobile menu
+  var btn=document.querySelector('.menu-btn'), links=document.getElementById('nav-links');
+  btn.addEventListener('click',function(){
+    var open=btn.getAttribute('aria-expanded')==='true';
+    btn.setAttribute('aria-expanded',String(!open));
+    btn.setAttribute('aria-label',open?'Open menu':'Close menu');
+    links.classList.toggle('open',!open);
+  });
+  links.addEventListener('click',function(e){
+    if(e.target.closest('a')){btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');links.classList.remove('open');}
+  });
+
+  // booking mode
+  var form=document.getElementById('book-form'), area=document.getElementById('area-field');
+  function setMode(m){
+    var r=form.querySelector('input[name="mode"][value="'+m+'"]'); if(r) r.checked=true;
+    area.hidden = m!=='home';
+  }
+  form.addEventListener('change',function(e){ if(e.target.name==='mode') setMode(e.target.value); });
+  document.querySelectorAll('[data-mode]').forEach(function(a){
+    a.addEventListener('click',function(){ setMode(a.getAttribute('data-mode')); });
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var msg=document.getElementById('form-msg');
+    var name=form.elements.name.value.trim(), phone=form.elements.phone.value.trim();
+    if(!name||!phone){ msg.textContent='Please add your name and a phone number so we can call you back.'; msg.style.color='#B9542F'; return; }
+    msg.style.color='';
+    msg.textContent='Thanks, '+name+'. This demo form is not connected yet [REPLACE: connect to email / WhatsApp / booking system].';
+  });
+
+  // reveal on scroll (skipped for reduced motion)
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver' in window)){ els.forEach(function(el){el.classList.add('in')}); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
