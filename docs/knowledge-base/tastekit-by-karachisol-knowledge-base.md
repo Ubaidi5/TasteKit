@@ -2,7 +2,7 @@
 
 The one page to read before working on TasteKit. It covers what TasteKit is, where each part lives, what was decided and **why**, how to release and deploy, the traps already hit, and what is still open.
 
-Last updated: 16 December 2026 (after PR #61, the with/without comparison page). When something here changes, update this page in the same PR.
+Last updated: 16 December 2026 (after PR #62, five briefs on the with/without page). When something here changes, update this page in the same PR.
 
 Older documents give more detail but are snapshots:
 - [`CHANGELOG.md`](../../CHANGELOG.md): every PR, grouped.
@@ -62,10 +62,10 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 
 Newest first. Each entry gives the decision, the reason and the PR.
 
-**With/without comparison: blind, one take each, nothing left out** (#61).
+**With/without comparison: blind, one take each, nothing left out** (#61, #62).
 - This is the proof TasteKit was missing. The showroom only showed TasteKit builds, so nobody could see what difference it makes.
 - The method, which also answers "how do I know this is fair?":
-  - three one-line briefs in different niches;
+  - five one-line briefs in different niches (bakery, physio clinic, invoicing app, law firm, gym);
   - each built twice by a fresh agent, same model, same written rules (one HTML file, Google Fonts only, no photos, no invented facts, one browser check, then stop);
   - the only difference: the TasteKit agent ran the published `tastekit-mcp@0.3.2` CLI (`decide`, recipes, `audit`);
   - the agents worked in empty folders and were told not to look at this repo or the other builds;
@@ -73,6 +73,8 @@ Newest first. Each entry gives the decision, the reason and the PR.
   - nothing was edited afterwards, and every build is shown.
 - Honest result: the builds without TasteKit are good too, because current models design well on their own. The page lets visitors judge, and claims nothing.
 - One TasteKit build broke a rule (it loaded fonts from Fontshare). That is said on the page; the build was not fixed.
+- After the builds, one overflow check (`scripts/check-compare-overflow.mjs`) was run on every build at 320, 390 and 1440px. The builders' own checks compared `scrollWidth` only, which misses boxes cut off by `overflow-x: clip`. It found one problem on each side: invoicing A (without) at 320px, and gym B (with) at 1440px. Both are noted under the build, not fixed.
+- Rule for notes: only rule breaks and findings of a check run the same way on every build. Never add a one-off criticism of one side.
 - Files:
   - builds in `compare/<brief>/<a|b>/` (`index.html`, `BUILD-LOG.md`, and `tastekit-spec.md` on the TasteKit side);
   - the mapping and notes in `compare/compare.json`;
@@ -195,7 +197,12 @@ cd tastekit-mcp && npm ci && npm run build && node scripts/unit.mjs && node scri
 - the MCP paths in `src/http-handler.ts` and the rewrites in `vercel.json`;
 - in the KarachiSol repo, the two constants at the top of `src/components/products/tastekit.tsx`.
 
-**Rebuild the comparison page:** run `node scripts/build-compare.mjs`. Add `--shots` to re-take the desktop and phone stills (`compare/<brief>/<a|b>-desktop|phone.webp`), which needs Playwright and Pillow. To add a brief, run the two builds with the prompts in `compare/PROMPTS.md`, put them in `a`/`b` by coin flip, and add an entry to `compare.json`.
+**Rebuild the comparison page:** run `node scripts/build-compare.mjs`. Add `--shots` to re-take the desktop and phone stills (`compare/<brief>/<a|b>-desktop|phone.webp`), which needs Playwright and Pillow. To add a brief:
+1. Flip a coin for A/B and add the entry to `compare.json` before the builds are seen.
+2. Run the two builds with the prompts in `compare/PROMPTS.md`, each in its own empty folder outside the repo.
+3. Copy `index.html`, `BUILD-LOG.md` and `tastekit-spec.md` into `compare/<brief>/<a|b>/`.
+4. Run `node scripts/build-compare.mjs --shots --only <brief>`.
+5. Run `node scripts/check-compare-overflow.mjs` and put what it finds in `notes`.
 
 **Re-shoot gallery previews** after a site or lab changes: run `node scripts/build-previews.mjs --only <dir>` from the repo root. It needs Playwright, Python and Pillow.
 

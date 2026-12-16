@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[REPLACE: Gym name] · Strength &amp; Conditioning in Karachi</title>
+<meta name="description" content="A strength and conditioning gym in Karachi. Coached barbell training, conditioning and monthly memberships.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121211;
+  --ink-2:#1c1c1a;
+  --ink-3:#2a2a27;
+  --chalk:#f2efe8;
+  --chalk-2:#e6e1d6;
+  --mute:#8d897f;
+  --mute-ink:#5b5850;
+  --signal:#ff5b1f;
+  --signal-ink:#c63d08;
+  --rep:#ffe14d;
+  --line-d:rgba(242,239,232,.14);
+  --line-l:rgba(18,18,17,.14);
+  --wrap:1240px;
+  --gut:clamp(20px,4vw,48px);
+  --display:"Archivo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--chalk);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.55;font-stretch:100%;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:800;line-height:.95;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--rep);color:var(--ink);padding:10px 14px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+
+/* placeholder marker */
+.rp{display:inline-block;font-family:var(--mono);font-size:.78em;font-weight:600;letter-spacing:.02em;text-transform:none;background:var(--rep);color:var(--ink);padding:.08em .4em;border-radius:3px;line-height:1.35;vertical-align:baseline}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:15px 22px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;border:2px solid currentColor;border-radius:2px;transition:transform .18s ease,background .18s ease,color .18s ease;cursor:pointer}
+.btn svg{width:18px;height:18px;transition:transform .18s ease}
+.btn:hover svg{transform:translateX(3px)}
+.btn-signal{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.btn-signal:hover{background:var(--chalk);border-color:var(--chalk)}
+.btn-ghost{background:transparent;color:var(--chalk)}
+.btn-ghost:hover{background:var(--chalk);color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--chalk);border-color:var(--ink)}
+.btn-ink:hover{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(18,18,17,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--chalk);border-bottom:1px solid var(--line-d)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand-name{font-weight:900;font-size:18px;letter-spacing:.02em;text-transform:uppercase;font-stretch:115%;white-space:nowrap}
+.brand-name .rp{font-size:11px;margin-left:4px;vertical-align:middle}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(242,239,232,.78)}
+.nav a:hover{color:var(--chalk)}
+.nav .btn{padding:10px 16px;font-size:13px;color:var(--ink)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-d);color:var(--chalk);width:44px;height:44px;border-radius:2px;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:currentColor;position:relative;content:""}
+.menu-btn span::before{position:absolute;top:-6px}
+.menu-btn span::after{position:absolute;top:6px}
+
+/* hero */
+.hero{background:var(--ink);color:var(--chalk);position:relative;overflow:hidden;border-bottom:1px solid var(--line-d)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,transparent 0 79px,rgba(242,239,232,.035) 79px 80px),
+  repeating-linear-gradient(0deg,transparent 0 79px,rgba(242,239,232,.035) 79px 80px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(56px,7vw,96px);align-items:center}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--signal);margin-bottom:28px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(52px,10.5vw,148px);font-stretch:72%;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.015em}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px var(--chalk)}
+.hero h1 .sig{color:var(--signal)}
+.hero-lede{margin-top:30px;max-width:520px;font-size:clamp(17px,1.5vw,19px);color:rgba(242,239,232,.8)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line-d);color:rgba(242,239,232,.6)}
+.hero-meta b{color:var(--chalk);font-weight:600}
+
+.rack{position:relative;aspect-ratio:4/5;border:1px solid var(--line-d);background:linear-gradient(180deg,#1a1a18,#141413);overflow:hidden}
+.rack svg{position:absolute;inset:0;width:100%;height:100%}
+.rack-tag{position:absolute;left:14px;top:14px;color:rgba(242,239,232,.55)}
+.rack-tag2{position:absolute;right:14px;bottom:14px;color:rgba(242,239,232,.55);text-align:right}
+.bar-lift{transform-origin:center;animation:lift 5.5s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes lift{0%,18%{transform:translateY(0)}42%,60%{transform:translateY(-22%)}84%,100%{transform:translateY(0)}}
+
+/* ticker */
+.ticker{background:var(--signal);color:var(--ink);overflow:hidden;border-bottom:1px solid var(--ink)}
+.ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker ul{display:flex;list-style:none;margin:0;padding:16px 0;gap:0}
+.ticker li{font-weight:900;font-size:clamp(18px,2.2vw,26px);text-transform:uppercase;font-stretch:80%;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:44px}
+.ticker li::after{content:"";width:10px;height:10px;background:var(--ink);transform:rotate(45deg);margin-left:22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{scroll-margin-top:68px}
+.sec{padding:clamp(72px,10vw,136px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.sec-num{color:var(--signal-ink);margin-bottom:18px;display:block}
+.sec h2{font-size:clamp(40px,6.4vw,88px);font-stretch:75%;font-weight:900;text-transform:uppercase;line-height:.9}
+.sec-intro{font-size:clamp(17px,1.4vw,19px);color:var(--mute-ink);max-width:520px}
+.dark{background:var(--ink);color:var(--chalk)}
+.dark .sec-intro{color:rgba(242,239,232,.7)}
+.dark .sec-num{color:var(--signal)}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-left:1px solid var(--line-l)}
+.pillar{padding:32px 26px 36px;border-right:1px solid var(--line-l);border-bottom:1px solid var(--line-l);display:flex;flex-direction:column;gap:18px;position:relative;transition:background .2s ease}
+.pillar:hover{background:var(--chalk-2)}
+.pillar .ix{color:var(--mute-ink)}
+.pillar svg{width:64px;height:64px}
+.pillar h3{font-size:30px;font-stretch:80%;text-transform:uppercase}
+.pillar p{color:var(--mute-ink);font-size:16px}
+.pillar ul{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px dashed var(--line-l);display:flex;flex-direction:column;gap:6px}
+.pillar li{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.pillar li::before{content:"+ ";color:var(--signal-ink)}
+
+/* method / steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.step{padding:28px 28px 32px 0;position:relative;border-top:1px solid var(--line-d)}
+.step + .step{padding-left:28px;border-left:1px solid var(--line-d)}
+.step .n{font-size:clamp(64px,7vw,104px);font-weight:900;font-stretch:70%;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--signal);display:block;margin-bottom:26px}
+.step h3{font-size:24px;text-transform:uppercase;font-stretch:85%;margin-bottom:12px}
+.step p{color:rgba(242,239,232,.7);font-size:16px}
+.week{margin-top:clamp(56px,7vw,88px);border:1px solid var(--line-d);display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr)}
+.week-side{padding:28px;border-right:1px solid var(--line-d);display:flex;flex-direction:column;gap:14px}
+.week-side h3{font-size:28px;text-transform:uppercase;font-stretch:80%}
+.week-side p{color:rgba(242,239,232,.65);font-size:15px}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.day{padding:18px 12px;border-right:1px solid var(--line-d);display:flex;flex-direction:column;gap:10px;min-height:200px}
+.day:last-child{border-right:0}
+.day .d{color:rgba(242,239,232,.5)}
+.blk{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:8px;border-radius:2px;line-height:1.3}
+.blk.s{background:var(--signal);color:var(--ink)}
+.blk.c{background:transparent;border:1px solid var(--signal);color:var(--signal)}
+.blk.m{background:var(--ink-3);color:rgba(242,239,232,.8)}
+.blk.r{border:1px dashed var(--line-d);color:rgba(242,239,232,.45)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:rgba(242,239,232,.6);margin-top:auto}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;display:inline-block}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line-l);padding:32px 28px;display:flex;flex-direction:column;gap:22px;position:relative}
+.plan.feat{background:var(--ink);color:var(--chalk);border-color:var(--ink)}
+.plan .badge{position:absolute;top:-1px;right:-1px;background:var(--signal);color:var(--ink);padding:7px 12px}
+.plan h3{font-size:34px;text-transform:uppercase;font-stretch:78%}
+.plan .for{color:var(--mute-ink);font-size:15.5px;min-height:3.1em}
+.plan.feat .for{color:rgba(242,239,232,.68)}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;padding:18px 0;border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l)}
+.plan.feat .price{border-color:var(--line-d)}
+.price .cur{font-family:var(--mono);font-size:13px;letter-spacing:.06em}
+.price .amt{font-size:40px;font-weight:900;font-stretch:75%;line-height:1}
+.price .amt .rp{font-size:20px;vertical-align:middle}
+.price .per{font-family:var(--mono);font-size:12.5px;color:var(--mute-ink);letter-spacing:.04em}
+.plan.feat .price .per{color:rgba(242,239,232,.6)}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15.5px}
+.plan li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start}
+.plan li svg{width:18px;height:18px;margin-top:3px;color:var(--signal-ink)}
+.plan.feat li svg{color:var(--signal)}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.feat .btn-ink{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.plan.feat .btn-ink:hover{background:var(--chalk);border-color:var(--chalk)}
+.plans-note{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mute-ink)}
+.plans-note span{display:inline-flex;gap:8px;align-items:center}
+
+/* space / placeholders */
+.space-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:14px}
+.ph{position:relative;background:var(--ink-2);color:rgba(242,239,232,.7);overflow:hidden;border:1px solid var(--ink-3);min-height:180px}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph .cap{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.ph .cap .rp{font-size:11px}
+.ph-a{grid-column:span 7;grid-row:span 2}
+.ph-b{grid-column:span 5}
+.ph-c{grid-column:span 5}
+.ph-d{grid-column:span 4}
+.ph-e{grid-column:span 4}
+.ph-f{grid-column:span 4}
+.kit{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.kit div{padding:20px 18px 20px 0;border-bottom:1px solid var(--line-l)}
+.kit div + div{padding-left:18px;border-left:1px solid var(--line-l)}
+.kit b{display:block;font-size:20px;text-transform:uppercase;font-stretch:85%;margin-bottom:6px}
+.kit span{color:var(--mute-ink);font-size:15px}
+
+/* voices */
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.voice{border:1px dashed rgba(242,239,232,.3);padding:28px;display:flex;flex-direction:column;gap:22px;min-height:260px}
+.voice .q{font-size:64px;line-height:.6;color:var(--signal);font-weight:900;height:28px}
+.voice p{font-size:19px;line-height:1.45;color:rgba(242,239,232,.85)}
+.voice .who{margin-top:auto;display:flex;align-items:center;gap:12px}
+.voice .av{width:40px;height:40px;border-radius:50%;background:var(--ink-3);border:1px dashed rgba(242,239,232,.35);flex:none}
+.voice .who small{display:block;color:rgba(242,239,232,.5)}
+
+/* faq */
+.faq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+.faq details{border-top:1px solid var(--line-l)}
+.faq details:last-child{border-bottom:1px solid var(--line-l)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:clamp(19px,1.8vw,23px);font-weight:700;font-stretch:92%}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{width:30px;height:30px;flex:none;border:1.5px solid var(--ink);border-radius:50%;position:relative;transition:background .2s,transform .25s}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.faq summary .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary .pm{background:var(--signal);border-color:var(--signal);transform:rotate(45deg)}
+.faq .a{padding:0 48px 26px 0;color:var(--mute-ink);max-width:640px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line-d)}
+.visit-info{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:28px;border-right:1px solid var(--line-d)}
+.visit-info dl{margin:0;display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px 20px}
+.visit-info dt{color:rgba(242,239,232,.5);padding-top:3px}
+.visit-info dd{margin:0;font-size:17px}
+.map{position:relative;min-height:220px;border:1px solid var(--line-d);background:#171716;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .cap{position:absolute;left:12px;bottom:12px;color:rgba(242,239,232,.6)}
+form.enq{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+form.enq h3{font-size:34px;text-transform:uppercase;font-stretch:78%}
+form.enq p.sub{color:rgba(242,239,232,.65);font-size:15.5px;margin-top:-6px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{color:rgba(242,239,232,.6)}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;background:transparent;border:0;border-bottom:1.5px solid rgba(242,239,232,.3);color:var(--chalk);padding:10px 0;border-radius:0;width:100%}
+.field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--chalk) 50%),linear-gradient(135deg,var(--chalk) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.field select option{color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--signal)}
+.field textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.form-msg{min-height:1.4em;color:var(--rep);font-size:14.5px}
+
+/* footer */
+.ftr{background:var(--ink);color:rgba(242,239,232,.6);border-top:1px solid var(--line-d)}
+.ftr-big{font-size:clamp(48px,12vw,180px);font-weight:900;font-stretch:65%;text-transform:uppercase;line-height:.82;color:var(--chalk);padding:clamp(48px,7vw,88px) 0 32px;letter-spacing:-.01em}
+.ftr-big span{color:var(--signal)}
+.ftr-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;padding:24px 0 36px;border-top:1px solid var(--line-d)}
+.ftr-row a{text-decoration:none}
+.ftr-row a:hover{color:var(--chalk)}
+.ftr-links{display:flex;flex-wrap:wrap;gap:12px 24px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1080px){
+  .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:nth-child(3){padding-left:0;border-left:0}
+  .week{grid-template-columns:minmax(0,1fr)}
+  .week-side{border-right:0;border-bottom:1px solid var(--line-d)}
+}
+@media (max-width:920px){
+  .nav{position:fixed;inset:68px 0 auto 0;background:var(--ink);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gut) 24px;border-bottom:1px solid var(--line-d);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+  .nav.open{opacity:1;transform:none;visibility:visible}
+  .nav a{padding:16px 0;border-bottom:1px solid var(--line-d);font-size:15px}
+  .nav .btn{margin-top:16px;justify-content:center;padding:15px;border-bottom:2px solid var(--signal)}
+  .menu-btn{display:inline-flex}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .rack{aspect-ratio:16/11;max-height:420px}
+  .sec-head{grid-template-columns:minmax(0,1fr)}
+  .plans{grid-template-columns:minmax(0,1fr);max-width:560px}
+  .plan .for{min-height:0}
+  .space-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ph-a{grid-column:span 2;grid-row:auto;min-height:280px}
+  .ph-b,.ph-c,.ph-d,.ph-e,.ph-f{grid-column:span 1}
+  .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kit div:nth-child(3){padding-left:0;border-left:0}
+  .voices{grid-template-columns:minmax(0,1fr)}
+  .voice{min-height:0}
+  .faq-wrap{grid-template-columns:minmax(0,1fr);gap:24px}
+  .visit{grid-template-columns:minmax(0,1fr)}
+  .visit-info{border-right:0;border-bottom:1px solid var(--line-d)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .pillars{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step,.step + .step{padding:24px 0 28px;border-left:0}
+  .week-grid{grid-template-columns:minmax(0,1fr)}
+  .day{flex-direction:row;flex-wrap:wrap;align-items:center;min-height:0;border-right:0;border-bottom:1px solid var(--line-d);padding:14px 16px}
+  .day:last-child{border-bottom:0}
+  .day .d{width:44px}
+  .space-grid{grid-template-columns:minmax(0,1fr)}
+  .ph-a,.ph-b,.ph-c,.ph-d,.ph-e,.ph-f{grid-column:auto}
+  .ph-a{min-height:240px}
+  .kit{grid-template-columns:minmax(0,1fr)}
+  .kit div,.kit div + div{padding:18px 0;border-left:0}
+  .visit-info dl{grid-template-columns:minmax(0,1fr);gap:4px}
+  .visit-info dd{margin-bottom:12px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .hero h1 .out{-webkit-text-stroke-width:1.5px}
+  .faq .a{padding-right:0}
+}
+@media (max-width:380px){
+  .brand-name{font-size:15px}
+  .brand-mark{width:28px;height:28px}
+  .brand{gap:8px}
+  .btn{padding:14px 16px;font-size:14px}
+  .hero-cta .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .ticker-track{width:auto}
+  .ticker ul[aria-hidden]{display:none}
+  .ticker ul{flex-wrap:wrap;justify-content:center;row-gap:6px}
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Home">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true">
+        <rect x="1" y="1" width="32" height="32" fill="none" stroke="#f2efe8" stroke-width="1.5"/>
+        <rect x="6" y="10" width="4" height="14" fill="#ff5b1f"/>
+        <rect x="24" y="10" width="4" height="14" fill="#ff5b1f"/>
+        <rect x="10" y="16" width="14" height="2" fill="#f2efe8"/>
+      </svg>
+      <span class="brand-name">Gym Name<span class="rp">[REPLACE]</span></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#training">Training</a>
+      <a href="#method">How it works</a>
+      <a href="#memberships">Memberships</a>
+      <a href="#space">The floor</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-signal" href="#visit">Enquire</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow mono">Strength &amp; Conditioning · Karachi</p>
+      <h1>Get <span class="sig">strong.</span><br><span class="out">Stay</span> strong.</h1>
+      <p class="hero-lede">A coached strength and conditioning gym in Karachi. Barbells, engine work and a plan for every session, on a simple monthly membership.</p>
+      <div class="hero-cta">
+        <a class="btn btn-signal" href="#memberships">See memberships
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        <a class="btn btn-ghost" href="#visit">Book a visit</a>
+      </div>
+      <div class="hero-meta mono">
+        <span><b>Billing</b> · Monthly</span>
+        <span><b>Area</b> · <span class="rp">[REPLACE: neighbourhood]</span></span>
+        <span><b>Hours</b> · <span class="rp">[REPLACE]</span></span>
+      </div>
+    </div>
+
+    <div class="rack" role="img" aria-label="Illustration of a loaded barbell on a squat rack">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="tread" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="16" height="16" fill="#191918"/><rect width="8" height="2" fill="#232321"/>
+          </pattern>
+        </defs>
+        <!-- floor -->
+        <rect x="0" y="400" width="400" height="100" fill="url(#tread)"/>
+        <rect x="0" y="398" width="400" height="2" fill="#2e2e2b"/>
+        <!-- platform -->
+        <rect x="40" y="392" width="320" height="10" fill="#2a2a27"/>
+        <rect x="130" y="392" width="140" height="10" fill="#3a2a1e"/>
+        <!-- rack uprights -->
+        <g fill="#2f2f2c">
+          <rect x="88" y="70" width="14" height="324"/>
+          <rect x="298" y="70" width="14" height="324"/>
+          <rect x="80" y="64" width="240" height="12"/>
+        </g>
+        <g fill="#141413">
+          <circle cx="95" cy="120" r="2.2"/><circle cx="95" cy="140" r="2.2"/><circle cx="95" cy="160" r="2.2"/><circle cx="95" cy="180" r="2.2"/><circle cx="95" cy="200" r="2.2"/><circle cx="95" cy="220" r="2.2"/><circle cx="95" cy="240" r="2.2"/><circle cx="95" cy="260" r="2.2"/><circle cx="95" cy="280" r="2.2"/><circle cx="95" cy="300" r="2.2"/>
+          <circle cx="305" cy="120" r="2.2"/><circle cx="305" cy="140" r="2.2"/><circle cx="305" cy="160" r="2.2"/><circle cx="305" cy="180" r="2.2"/><circle cx="305" cy="200" r="2.2"/><circle cx="305" cy="220" r="2.2"/><circle cx="305" cy="240" r="2.2"/><circle cx="305" cy="260" r="2.2"/><circle cx="305" cy="280" r="2.2"/><circle cx="305" cy="300" r="2.2"/>
+        </g>
+        <!-- j-hooks -->
+        <rect x="100" y="246" width="14" height="6" fill="#3d3d39"/>
+        <rect x="286" y="246" width="14" height="6" fill="#3d3d39"/>
+        <!-- barbell group -->
+        <g class="bar-lift">
+          <rect x="10" y="238" width="380" height="6" rx="3" fill="#b9b4a8"/>
+          <rect x="150" y="238" width="100" height="6" fill="#8d897f"/>
+          <!-- left plates -->
+          <rect x="62" y="186" width="20" height="110" rx="3" fill="#ff5b1f"/>
+          <rect x="44" y="196" width="16" height="90" rx="3" fill="#f2efe8"/>
+          <rect x="32" y="210" width="10" height="62" rx="2" fill="#2f6bff"/>
+          <rect x="84" y="232" width="8" height="18" rx="1" fill="#d7d2c6"/>
+          <!-- right plates -->
+          <rect x="318" y="186" width="20" height="110" rx="3" fill="#ff5b1f"/>
+          <rect x="340" y="196" width="16" height="90" rx="3" fill="#f2efe8"/>
+          <rect x="358" y="210" width="10" height="62" rx="2" fill="#2f6bff"/>
+          <rect x="308" y="232" width="8" height="18" rx="1" fill="#d7d2c6"/>
+        </g>
+        <!-- kettlebell -->
+        <g transform="translate(296 340)">
+          <path d="M14 0a16 16 0 0 1 28 0" fill="none" stroke="#3d3d39" stroke-width="7"/>
+          <ellipse cx="28" cy="34" rx="28" ry="26" fill="#2f2f2c"/>
+          <rect x="8" y="56" width="40" height="4" fill="#232321"/>
+        </g>
+        <!-- chalk dust -->
+        <g fill="#f2efe8" opacity=".25">
+          <circle cx="150" cy="380" r="2"/><circle cx="162" cy="386" r="1.4"/><circle cx="140" cy="388" r="1.2"/><circle cx="240" cy="384" r="1.6"/>
+        </g>
+      </svg>
+      <span class="rack-tag mono">Fig. 01 — The rack</span>
+      <span class="rack-tag2 mono">Illustration · replace with<br>a real photo of your floor</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-label="What we train">
+  <div class="ticker-track">
+    <ul>
+      <li>Squat</li><li>Deadlift</li><li>Press</li><li>Carry</li><li>Sprint</li><li>Row</li><li>Sled</li><li>Mobility</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>Squat</li><li>Deadlift</li><li>Press</li><li>Carry</li><li>Sprint</li><li>Row</li><li>Sled</li><li>Mobility</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TRAINING -->
+<section class="sec" id="training">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="sec-num mono">01 / Training</span>
+        <h2>Built on the basics. Done properly.</h2>
+      </div>
+      <p class="sec-intro rv">No gimmicks and no machines-only circuits. We teach the lifts that build real strength, then pair them with conditioning that holds up in Karachi heat and in everyday life.</p>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar rv">
+        <span class="ix mono">A</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 32h52"/><rect x="12" y="18" width="7" height="28" fill="#ff5b1f" stroke="none"/><rect x="45" y="18" width="7" height="28" fill="#ff5b1f" stroke="none"/><rect x="5" y="24" width="5" height="16"/><rect x="54" y="24" width="5" height="16"/></svg>
+        <h3>Strength</h3>
+        <p>Barbell squat, hinge, press and pull, coached rep by rep and loaded with a plan, not a guess.</p>
+        <ul><li>Technique-first coaching</li><li>Progressive loading</li><li>Logged sessions</li></ul>
+      </article>
+      <article class="pillar rv">
+        <span class="ix mono">B</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 40h10l6-18 9 30 8-24 5 12h18"/><circle cx="50" cy="16" r="6" fill="#ff5b1f" stroke="none"/></svg>
+        <h3>Conditioning</h3>
+        <p>Intervals on rowers, bikes, sleds and carries to build an engine that lasts longer than one set.</p>
+        <ul><li>Intervals &amp; circuits</li><li>Sled &amp; carries</li><li>Scaled to you</li></ul>
+      </article>
+      <article class="pillar rv">
+        <span class="ix mono">C</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="32" cy="12" r="6"/><path d="M32 18v18M32 36l-12 20M32 36l12 20M14 28l18-4 18 4"/><path d="M10 58h44" stroke="#ff5b1f"/></svg>
+        <h3>Movement</h3>
+        <p>Mobility, positions and trunk work so you can train hard for years without breaking down.</p>
+        <ul><li>Warm-up systems</li><li>Joint prep</li><li>Core &amp; stability</li></ul>
+      </article>
+      <article class="pillar rv">
+        <span class="ix mono">D</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="12" y="8" width="40" height="50" rx="2"/><path d="M20 20h24M20 30h24M20 40h14"/><path d="M38 44l5 5 9-11" stroke="#ff5b1f"/></svg>
+        <h3>Coaching</h3>
+        <p>A coach on the floor every session, with programming written in cycles so each month builds on the last.</p>
+        <ul><li>Assessment on joining</li><li>Monthly cycles</li><li>Form feedback</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="sec dark" id="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="sec-num mono">02 / How it works</span>
+        <h2>From first visit to first PR.</h2>
+      </div>
+      <p class="sec-intro rv">Joining is simple and month to month. Here is what the first weeks look like.</p>
+    </div>
+
+    <ol class="steps" style="list-style:none;margin:0;padding:0">
+      <li class="step rv"><span class="n" aria-hidden="true">01</span><h3>Visit</h3><p>Come see the floor, meet a coach and tell us what you want from training.</p></li>
+      <li class="step rv"><span class="n" aria-hidden="true">02</span><h3>Assess</h3><p>A movement and strength check so we know where to start and what to fix first.</p></li>
+      <li class="step rv"><span class="n" aria-hidden="true">03</span><h3>Train</h3><p>Follow a structured plan, coached on the floor, with every session logged.</p></li>
+      <li class="step rv"><span class="n" aria-hidden="true">04</span><h3>Review</h3><p>Each month we look at your numbers, adjust the plan and set the next target.</p></li>
+    </ol>
+
+    <div class="week rv">
+      <div class="week-side">
+        <span class="mono" style="color:var(--signal)">Sample week</span>
+        <h3>What a training week can look like</h3>
+        <p>An example layout only. Your actual plan depends on your goals and schedule. <span class="rp">[REPLACE with your real timetable]</span></p>
+        <div class="legend mono">
+          <span><i style="background:var(--signal)"></i>Strength</span>
+          <span><i style="border:1px solid var(--signal)"></i>Conditioning</span>
+          <span><i style="background:var(--ink-3)"></i>Movement</span>
+        </div>
+      </div>
+      <div class="week-grid">
+        <div class="day"><span class="d mono">Mon</span><span class="blk s">Squat + pull</span><span class="blk m">Core</span></div>
+        <div class="day"><span class="d mono">Tue</span><span class="blk c">Intervals</span><span class="blk m">Mobility</span></div>
+        <div class="day"><span class="d mono">Wed</span><span class="blk s">Press + hinge</span></div>
+        <div class="day"><span class="d mono">Thu</span><span class="blk c">Sled + carry</span></div>
+        <div class="day"><span class="d mono">Fri</span><span class="blk s">Deadlift + row</span><span class="blk m">Core</span></div>
+        <div class="day"><span class="d mono">Sat</span><span class="blk c">Team engine</span></div>
+        <div class="day"><span class="d mono">Sun</span><span class="blk r">Rest</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIPS -->
+<section class="sec" id="memberships">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="sec-num mono">03 / Memberships</span>
+        <h2>Monthly. Simple. Pick your level.</h2>
+      </div>
+      <p class="sec-intro rv">Every membership is billed monthly. Choose how much coaching you want and change plans as your training changes.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan rv">
+        <span class="mono" style="color:var(--mute-ink)">Plan 01</span>
+        <h3>Open Gym</h3>
+        <p class="for">For experienced lifters who run their own program and want a proper place to train.</p>
+        <div class="price"><span class="cur">PKR</span><span class="amt"><span class="rp">[REPLACE]</span></span><span class="per">/ month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>Full floor access during open hours</span></li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>Racks, platforms and conditioning kit</span></li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>Induction session on joining</span></li>
+        </ul>
+        <a class="btn btn-ink" href="#visit" data-plan="Open Gym">Enquire</a>
+      </article>
+
+      <article class="plan feat rv">
+        <span class="badge mono">Start here</span>
+        <span class="mono" style="color:rgba(242,239,232,.5)">Plan 02</span>
+        <h3>Coached Classes</h3>
+        <p class="for">For most members. Small-group strength and conditioning sessions led by a coach.</p>
+        <div class="price"><span class="cur">PKR</span><span class="amt"><span class="rp">[REPLACE]</span></span><span class="per">/ month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>Coached group sessions: <span class="rp">[REPLACE: number per week]</span></span></li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>Monthly programme cycles</span></li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>Starting assessment and monthly review</span></li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>Open gym access included</span></li>
+        </ul>
+        <a class="btn btn-ink" href="#visit" data-plan="Coached Classes">Enquire</a>
+      </article>
+
+      <article class="plan rv">
+        <span class="mono" style="color:var(--mute-ink)">Plan 03</span>
+        <h3>1:1 Coaching</h3>
+        <p class="for">For specific goals, returning from a layoff, or anyone who wants a coach's full attention.</p>
+        <div class="price"><span class="cur">PKR</span><span class="amt"><span class="rp">[REPLACE]</span></span><span class="per">/ month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>Private sessions: <span class="rp">[REPLACE: number per month]</span></span></li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>Individual programme</span></li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg><span>Open gym access included</span></li>
+        </ul>
+        <a class="btn btn-ink" href="#visit" data-plan="1:1 Coaching">Enquire</a>
+      </article>
+    </div>
+    <p class="plans-note mono">
+      <span>Joining fee: <span class="rp">[REPLACE or remove]</span></span>
+      <span>Notice to cancel: <span class="rp">[REPLACE]</span></span>
+      <span>Payment methods: <span class="rp">[REPLACE]</span></span>
+    </p>
+  </div>
+</section>
+
+<!-- SPACE -->
+<section class="sec" id="space" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="sec-num mono">04 / The floor</span>
+        <h2>Room to lift. Room to move.</h2>
+      </div>
+      <p class="sec-intro rv">The spaces below are placeholders. Swap each one for a real photo of the gym before launch.</p>
+    </div>
+
+    <div class="space-grid">
+      <figure class="ph ph-a rv" style="margin:0">
+        <svg viewBox="0 0 700 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="700" height="420" fill="#1c1c1a"/>
+          <g stroke="#2e2e2b" stroke-width="2">
+            <path d="M0 300L700 300"/><path d="M100 300L0 420M250 300L200 420M400 300L420 420M550 300L640 420"/>
+          </g>
+          <g fill="#2a2a27"><rect x="80" y="90" width="12" height="210"/><rect x="200" y="90" width="12" height="210"/><rect x="74" y="84" width="144" height="10"/>
+          <rect x="300" y="90" width="12" height="210"/><rect x="420" y="90" width="12" height="210"/><rect x="294" y="84" width="144" height="10"/>
+          <rect x="520" y="90" width="12" height="210"/><rect x="640" y="90" width="12" height="210"/><rect x="514" y="84" width="144" height="10"/></g>
+          <g fill="#ff5b1f"><rect x="60" y="180" width="14" height="70" rx="2"/><rect x="218" y="180" width="14" height="70" rx="2"/></g>
+          <rect x="50" y="212" width="192" height="5" fill="#8d897f"/>
+        </svg>
+        <figcaption class="cap mono"><span>Lifting platforms</span><span class="rp">[REPLACE: photo]</span></figcaption>
+      </figure>
+      <figure class="ph ph-b rv" style="margin:0">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="200" fill="#1c1c1a"/>
+          <g fill="#2a2a27"><rect x="40" y="110" width="50" height="40" rx="18"/><rect x="110" y="104" width="56" height="46" rx="20"/><rect x="186" y="96" width="62" height="54" rx="22"/><rect x="268" y="88" width="70" height="62" rx="24"/></g>
+          <g fill="none" stroke="#3a3a36" stroke-width="7"><path d="M52 112a13 13 0 0 1 26 0"/><path d="M124 106a14 14 0 0 1 28 0"/><path d="M200 98a17 17 0 0 1 34 0"/><path d="M284 90a19 19 0 0 1 38 0"/></g>
+          <rect x="0" y="150" width="400" height="3" fill="#2e2e2b"/>
+        </svg>
+        <figcaption class="cap mono"><span>Kettlebells &amp; dumbbells</span><span class="rp">[REPLACE: photo]</span></figcaption>
+      </figure>
+      <figure class="ph ph-c rv" style="margin:0">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="200" fill="#1c1c1a"/>
+          <g stroke="#2e2e2b" stroke-width="2"><path d="M0 140h400"/><path d="M0 170h400" stroke-dasharray="14 10"/></g>
+          <g transform="translate(140 92)"><path d="M0 48h90l20-40" stroke="#ff5b1f" stroke-width="6" fill="none"/><rect x="0" y="24" width="80" height="24" fill="#2f2f2c"/><rect x="10" y="10" width="8" height="16" fill="#3d3d39"/></g>
+        </svg>
+        <figcaption class="cap mono"><span>Sled lane</span><span class="rp">[REPLACE: photo]</span></figcaption>
+      </figure>
+      <figure class="ph ph-d rv" style="margin:0">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="300" height="200" fill="#1c1c1a"/>
+          <g transform="translate(80 70)"><circle cx="30" cy="50" r="30" fill="none" stroke="#3a3a36" stroke-width="6"/><path d="M30 50L120 50M120 50L140 20" stroke="#2f2f2c" stroke-width="8"/><rect x="100" y="56" width="50" height="10" fill="#2a2a27"/></g>
+        </svg>
+        <figcaption class="cap mono"><span>Rowers &amp; bikes</span><span class="rp">[REPLACE: photo]</span></figcaption>
+      </figure>
+      <figure class="ph ph-e rv" style="margin:0">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="300" height="200" fill="#1c1c1a"/>
+          <g fill="none" stroke="#2e2e2b" stroke-width="2"><rect x="40" y="40" width="220" height="120"/><path d="M40 100h220M150 40v120"/></g>
+          <circle cx="150" cy="100" r="22" fill="none" stroke="#ff5b1f" stroke-width="3"/>
+        </svg>
+        <figcaption class="cap mono"><span>Turf &amp; open floor</span><span class="rp">[REPLACE: photo]</span></figcaption>
+      </figure>
+      <figure class="ph ph-f rv" style="margin:0">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="300" height="200" fill="#1c1c1a"/>
+          <g fill="#2a2a27"><rect x="50" y="40" width="40" height="120"/><rect x="100" y="40" width="40" height="120"/><rect x="150" y="40" width="40" height="120"/><rect x="200" y="40" width="40" height="120"/></g>
+          <g fill="#3d3d39"><circle cx="82" cy="100" r="2.5"/><circle cx="132" cy="100" r="2.5"/><circle cx="182" cy="100" r="2.5"/><circle cx="232" cy="100" r="2.5"/></g>
+        </svg>
+        <figcaption class="cap mono"><span>Changing rooms</span><span class="rp">[REPLACE: photo / confirm]</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="kit">
+      <div class="rv"><b>Racks</b><span><span class="rp">[REPLACE: count]</span> squat racks with platforms</span></div>
+      <div class="rv"><b>Barbells</b><span>Power and Olympic bars <span class="rp">[REPLACE: confirm]</span></span></div>
+      <div class="rv"><b>Engine</b><span>Rowers, bikes, sleds <span class="rp">[REPLACE: confirm]</span></span></div>
+      <div class="rv"><b>Comfort</b><span>Air-conditioning, parking <span class="rp">[REPLACE: confirm]</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="sec dark" id="members">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="sec-num mono">05 / Members</span>
+        <h2>In their words.</h2>
+      </div>
+      <p class="sec-intro rv">Real member quotes go here once collected, with permission. Until then these cards stay empty on purpose.</p>
+    </div>
+    <div class="voices">
+      <figure class="voice rv" style="margin:0"><span class="q" aria-hidden="true">“</span><p><span class="rp">[REPLACE: real member quote]</span></p><figcaption class="who"><span class="av" aria-hidden="true"></span><span>Member name <small class="mono">[REPLACE]</small></span></figcaption></figure>
+      <figure class="voice rv" style="margin:0"><span class="q" aria-hidden="true">“</span><p><span class="rp">[REPLACE: real member quote]</span></p><figcaption class="who"><span class="av" aria-hidden="true"></span><span>Member name <small class="mono">[REPLACE]</small></span></figcaption></figure>
+      <figure class="voice rv" style="margin:0"><span class="q" aria-hidden="true">“</span><p><span class="rp">[REPLACE: real member quote]</span></p><figcaption class="who"><span class="av" aria-hidden="true"></span><span>Member name <small class="mono">[REPLACE]</small></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="rv">
+      <span class="sec-num mono">06 / Questions</span>
+      <h2>Before you join.</h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>I've never lifted a barbell. Is this for me?<span class="pm" aria-hidden="true"></span></summary><p class="a">Yes. Every new member starts with an assessment, and coaches teach each lift from the ground up before adding weight. Beginners are scaled to their level.</p></details>
+      <details class="rv"><summary>How does the monthly membership work?<span class="pm" aria-hidden="true"></span></summary><p class="a">You pay month by month for the plan you choose. Notice period, joining fee and payment details: <span class="rp">[REPLACE]</span></p></details>
+      <details class="rv"><summary>Can I try a session before I sign up?<span class="pm" aria-hidden="true"></span></summary><p class="a"><span class="rp">[REPLACE: trial policy]</span> You are always welcome to visit, see the floor and talk to a coach first.</p></details>
+      <details class="rv"><summary>Are there women-only sessions or timings?<span class="pm" aria-hidden="true"></span></summary><p class="a"><span class="rp">[REPLACE: confirm availability and timings]</span></p></details>
+      <details class="rv"><summary>What should I bring?<span class="pm" aria-hidden="true"></span></summary><p class="a">Comfortable training clothes, flat-soled shoes, a water bottle and a towel.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="sec dark" id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="sec-num mono">07 / Visit</span>
+        <h2>Come see the floor.</h2>
+      </div>
+      <p class="sec-intro rv">Drop in during open hours or send an enquiry and a coach will get back to you.</p>
+    </div>
+    <div class="visit rv">
+      <div class="visit-info">
+        <dl class="mono">
+          <dt>Address</dt><dd><span class="rp">[REPLACE: street, area], Karachi</span></dd>
+          <dt>Hours</dt><dd><span class="rp">[REPLACE: days and times]</span></dd>
+          <dt>Phone</dt><dd><span class="rp">[REPLACE: phone / WhatsApp]</span></dd>
+          <dt>Email</dt><dd><span class="rp">[REPLACE: email]</span></dd>
+        </dl>
+        <div class="map" role="img" aria-label="Map placeholder">
+          <svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke="#262624" stroke-width="10" fill="none"><path d="M-10 80h520"/><path d="M-10 190h520"/><path d="M120-10v280"/><path d="M330-10v280"/><path d="M-10 260L300-10"/></g>
+            <g stroke="#2f2f2c" stroke-width="3" fill="none"><path d="M-10 135h520"/><path d="M220-10v280"/><path d="M420-10v280"/></g>
+            <path d="M260 92c-14 0-24 10-24 23 0 18 24 41 24 41s24-23 24-41c0-13-10-23-24-23z" fill="#ff5b1f"/>
+            <circle cx="260" cy="115" r="8" fill="#121211"/>
+          </svg>
+          <span class="cap mono"><span class="rp">[REPLACE: map embed]</span></span>
+        </div>
+      </div>
+      <form class="enq" id="enq" novalidate>
+        <h3>Send an enquiry</h3>
+        <p class="sub">Tell us a little about yourself. No commitment.</p>
+        <div class="row2">
+          <div class="field"><label class="mono" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label class="mono" for="f-phone">Phone / WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label class="mono" for="f-plan">Interested in</label>
+          <select id="f-plan" name="plan"><option>Not sure yet</option><option>Open Gym</option><option>Coached Classes</option><option>1:1 Coaching</option></select></div>
+        <div class="field"><label class="mono" for="f-goal">Your goal (optional)</label><textarea id="f-goal" name="goal" placeholder="Get stronger, lose fat, return from injury…"></textarea></div>
+        <button class="btn btn-signal" type="submit" style="align-self:flex-start">Send enquiry
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+        <p class="form-msg mono" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p class="ftr-big" aria-hidden="true">Lift.<br>Breathe. <span>Repeat.</span></p>
+    <div class="ftr-row mono">
+      <span>© <span id="yr"></span> <span class="rp">[REPLACE: Gym name]</span> · Karachi</span>
+      <span class="ftr-links"><a href="#training">Training</a><a href="#memberships">Memberships</a><a href="#visit">Visit</a><span>Instagram <span class="rp">[REPLACE]</span></span></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.body; b.classList.remove('no-js');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // mobile menu
+  var btn=document.querySelector('.menu-btn'), nav=document.getElementById('nav');
+  function setMenu(open){nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close menu':'Open menu');}
+  btn.addEventListener('click',function(){setMenu(!nav.classList.contains('open'));});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  // plan buttons preselect enquiry
+  document.querySelectorAll('[data-plan]').forEach(function(a){
+    a.addEventListener('click',function(){document.getElementById('f-plan').value=a.dataset.plan;});
+  });
+
+  // reveal on scroll
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el);});
+  }
+
+  // enquiry form (no backend yet)
+  var f=document.getElementById('enq'), msg=f.querySelector('.form-msg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.name.value.trim()||!f.phone.value.trim()){msg.textContent='Please add your name and a phone number.';return;}
+    msg.textContent='Thanks. This form is not connected yet [REPLACE: connect to email / WhatsApp / CRM].';
+    f.reset();
+  });
+})();
+</script>
+</body>
+</html>
