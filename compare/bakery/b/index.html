@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[REPLACE: Bakery name] | Custom cakes in Lahore, ordered on WhatsApp</title>
+<meta name="description" content="A neighbourhood bakery in Lahore baking custom cakes to order. Tell us the occasion on WhatsApp and we'll bake it.">
+<meta name="theme-color" content="#FBF4EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF4EA;
+  --paper:#F4E7D5;
+  --paper-2:#EEDCC4;
+  --ink:#2A1912;
+  --ink-soft:#5B463B;
+  --brick:#A93E27;
+  --brick-deep:#8A2F1C;
+  --rose:#EBA9A1;
+  --rose-soft:#F6D4CE;
+  --pista:#B5C78A;
+  --pista-deep:#4F6334;
+  --saffron:#E3A33A;
+  --wa:#167C45;
+  --wa-deep:#0F5E33;
+  --line:rgba(42,25,18,.14);
+  --radius:22px;
+  --pad:clamp(20px,5vw,64px);
+  --max:1200px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --urdu:"Noto Nastaliq Urdu",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.06;letter-spacing:-.015em;margin:0}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:6px}
+
+/* Placeholder marks */
+.rep{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78em;font-weight:600;letter-spacing:0;background:#FFF1B8;color:#6B4A00;border:1px dashed #C99A1E;border-radius:6px;padding:.08em .4em;white-space:normal;word-break:break-word}
+.ph{position:relative;border:1.5px dashed rgba(42,25,18,.35);border-radius:var(--radius);background:repeating-linear-gradient(135deg,rgba(42,25,18,.04) 0 10px,transparent 10px 20px)}
+.ph-label{position:absolute;left:12px;bottom:12px;right:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.35;color:#6B4A00;background:#FFF1B8;border:1px dashed #C99A1E;border-radius:8px;padding:6px 8px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:600 16px/1 var(--sans);text-decoration:none;border-radius:999px;padding:16px 24px;border:2px solid transparent;cursor:pointer;transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease;min-height:52px}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px -12px rgba(15,94,51,.7)}
+.btn-wa:hover{background:var(--wa-deep);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+.btn-sm{padding:11px 16px;font-size:14.5px;min-height:44px}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(251,244,234,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.site-head.scrolled{border-bottom-color:var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-mark{width:40px;height:40px;flex:none}
+.brand-name{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-name .rep{font-size:12.5px}
+.nav{display:flex;gap:28px;font-weight:600;font-size:15px}
+.nav a{text-decoration:none;color:var(--ink-soft);position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--brick);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+@media (max-width:900px){.nav{display:none}}
+@media (max-width:420px){.head-cta .lbl-long{display:none}}
+@media (min-width:421px){.head-cta .lbl-short{display:none}}
+
+/* Hero */
+.hero{position:relative;padding:clamp(36px,6vw,80px) 0 clamp(56px,8vw,110px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,5vw,72px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(42px,7.2vw,96px);margin:18px 0 0;font-weight:600}
+.hero h1 em{font-style:italic;color:var(--brick);font-weight:400}
+.hero h1 .squig{position:relative;white-space:nowrap}
+.hero h1 .squig svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.28em;overflow:visible}
+.urdu{font-family:var(--urdu);direction:rtl;text-align:left;font-size:clamp(20px,2.4vw,26px);line-height:2.1;color:var(--pista-deep);margin-top:18px}
+.hero-lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-soft);max-width:34em;margin-top:10px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-note{margin-top:18px;font-size:14px;color:var(--ink-soft);display:flex;gap:8px;align-items:flex-start;max-width:36em}
+.hero-note svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--wa)}
+
+.hero-art{position:relative;aspect-ratio:1/1.04;max-width:540px;width:100%;justify-self:center}
+.hero-disc{position:absolute;inset:6% 4% 0 4%;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;background:radial-gradient(circle at 30% 25%,#F8D9C9 0,#F0C2B2 45%,#E6A99A 100%)}
+.hero-arch{position:absolute;inset:0 10% 8% 10%;border:2px solid rgba(169,62,39,.35);border-radius:999px 999px 28px 28px}
+.hero-art .cake{position:absolute;left:8%;right:8%;bottom:4%;width:84%}
+.sticker{position:absolute;background:var(--cream);border:1.5px solid var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-size:13.5px;line-height:1.2;box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;gap:8px}
+.sticker.s1{top:8%;left:-2%;transform:rotate(-6deg)}
+.sticker.s2{top:34%;right:-3%;transform:rotate(5deg);background:var(--pista)}
+.sticker .dot{width:9px;height:9px;border-radius:50%;background:var(--wa);flex:none}
+.art-cap{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:12px;color:var(--ink-soft)}
+
+@media (max-width:900px){
+  .hero > .sprinkle{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{max-width:440px;margin-top:10px}
+}
+@media (max-width:480px){
+  .sticker{font-size:12px;padding:8px 12px}
+  .sticker.s1{left:0}
+  .sticker.s2{right:0}
+}
+
+/* Sprinkles */
+.sprinkle{position:absolute;width:10px;height:26px;border-radius:6px;opacity:.9}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+.sprinkle{animation:floaty 6s ease-in-out infinite;transform:rotate(var(--r,0deg))}
+@keyframes flick{0%,100%{transform:scale(1,1)}40%{transform:scale(.92,1.08) translateY(-1px)}70%{transform:scale(1.05,.95)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite}
+
+/* Marquee */
+.band{background:var(--ink);color:var(--cream);overflow:hidden;border-block:1px solid var(--ink)}
+.marquee{display:flex;width:max-content;animation:scroll 38s linear infinite}
+.marquee ul{display:flex;gap:0;list-style:none;margin:0;padding:18px 0}
+.marquee li{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,28px);padding:0 22px;display:flex;align-items:center;gap:44px;white-space:nowrap}
+.marquee li::after{content:"";width:12px;height:12px;background:var(--saffron);border-radius:3px;transform:rotate(45deg);margin-left:22px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{scroll-margin-top:84px}
+.sec{padding:clamp(72px,10vw,140px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head h2{font-size:clamp(34px,5vw,64px)}
+.sec-head p{color:var(--ink-soft);font-size:18px;max-width:32em}
+@media (max-width:800px){.sec-head{grid-template-columns:1fr}}
+
+/* How it works */
+.how{background:var(--paper)}
+.how-grid{display:grid;grid-template-columns:1fr minmax(280px,380px);gap:clamp(32px,6vw,90px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;padding:26px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps .n{grid-row:span 2;font-family:var(--serif);font-size:clamp(40px,4.4vw,56px);line-height:.9;color:var(--brick);font-weight:400;font-style:italic;min-width:1.3em}
+.steps h3{font-size:clamp(22px,2.2vw,28px)}
+.steps p{color:var(--ink-soft)}
+
+.phone{position:sticky;top:100px;background:var(--ink);border-radius:42px;padding:12px;box-shadow:0 40px 60px -30px rgba(42,25,18,.55)}
+.phone-screen{background:#ECE3D6;border-radius:32px;overflow:hidden}
+.chat-top{background:var(--wa-deep);color:#fff;display:flex;align-items:center;gap:12px;padding:16px 18px 14px}
+.chat-av{width:38px;height:38px;border-radius:50%;background:var(--rose);display:grid;place-items:center;flex:none}
+.chat-av svg{width:24px;height:24px}
+.chat-top b{display:block;font-size:14.5px;line-height:1.2}
+.chat-top small{font-size:12px;opacity:.85}
+.chat-body{padding:16px 12px 18px;display:flex;flex-direction:column;gap:8px;background-image:radial-gradient(rgba(42,25,18,.06) 1px,transparent 1px);background-size:14px 14px}
+.bub{max-width:84%;padding:9px 12px 18px;border-radius:14px;font-size:14px;line-height:1.45;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bub time{position:absolute;right:10px;bottom:4px;font-size:10.5px;color:rgba(42,25,18,.5)}
+.bub.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.bub.out{background:#D6F2C8;align-self:flex-end;border-top-right-radius:4px}
+.bub.img{padding:6px 6px 18px}
+.bub.img .ph{border-radius:10px;height:110px;width:190px;max-width:100%;display:grid;place-items:center;font-size:11.5px;color:var(--ink-soft);text-align:center;padding:8px}
+.chat-note{font-size:12px;color:var(--ink-soft);text-align:center;padding:10px 14px 2px}
+@media (max-width:860px){.how-grid{grid-template-columns:1fr}.phone{position:relative;top:0;max-width:380px;width:100%;margin:0 auto}}
+
+/* Occasions / cakes */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border-radius:var(--radius);padding:26px 26px 28px;display:flex;flex-direction:column;gap:12px;min-height:280px;position:relative;overflow:hidden;border:1px solid var(--line);background:#fff8ef;transition:transform .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(42,25,18,.45)}
+.card h3{font-size:26px}
+.card p{color:var(--ink-soft);font-size:15.5px}
+.card .ic{width:112px;height:112px;margin:-10px 0 auto -14px}
+.card.c1{background:var(--rose-soft)}
+.card.c2{background:#E6EDCF}
+.card.c3{background:#F7E2BA}
+.card.c4{background:#F1DED0}
+.card.c5{background:#E2D7EA}
+.card.c6{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.card.c6 p{color:rgba(251,244,234,.8)}
+.card.c6 .btn{margin-top:auto;align-self:flex-start}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}.card{min-height:0}}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,14vw,190px);gap:16px}
+.g{position:relative;border-radius:var(--radius);overflow:hidden;display:grid;place-items:center}
+.g svg.mini{width:58%;height:auto;max-height:78%}
+.g1{grid-column:span 5;grid-row:span 2;background:#F2C9C0}
+.g2{grid-column:span 4;background:#E0E7C5}
+.g3{grid-column:span 3;grid-row:span 2;background:#F3DDB0}
+.g4{grid-column:span 4;background:#E4D5E9}
+.g5{grid-column:span 7;background:#EFD9C6}
+.g6{grid-column:span 5;background:#D9E4E8}
+.g .ph-label{z-index:2}
+.g::before{content:"";position:absolute;inset:0;border:1.5px dashed rgba(42,25,18,.3);border-radius:inherit;pointer-events:none}
+@media (max-width:820px){
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+  .g1,.g2,.g3,.g4,.g5,.g6{grid-column:span 1;grid-row:span 1}
+  .g1,.g5{grid-column:span 2}
+}
+@media (max-width:420px){.gallery{grid-template-columns:1fr}.g1,.g5{grid-column:span 1}}
+
+/* Order builder */
+.order{background:var(--brick);color:var(--cream);position:relative;overflow:hidden}
+.order .eyebrow{color:var(--saffron)}
+.order .sec-head p{color:rgba(251,244,234,.86)}
+.order-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:start}
+.form{background:var(--cream);color:var(--ink);border-radius:28px;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label,.field legend{font-weight:700;font-size:14px}
+.field small{font-weight:500;color:var(--ink-soft);font-size:12.5px}
+.field input,.field select,.field textarea{font:500 16px/1.4 var(--sans);color:var(--ink);background:#fff;border:1.5px solid rgba(42,25,18,.22);border-radius:14px;padding:13px 14px;width:100%;min-width:0;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brick);box-shadow:0 0 0 4px rgba(169,62,39,.15)}
+fieldset.field{border:0;padding:0;margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;font-weight:600;font-size:14.5px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-block;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(42,25,18,.22);background:#fff;cursor:pointer;transition:all .2s}
+.seg input:checked+span{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--saffron);outline-offset:2px}
+.form .btn{grid-column:1/-1;justify-self:start}
+.form-foot{grid-column:1/-1;font-size:13px;color:var(--ink-soft)}
+@media (max-width:620px){.form{grid-template-columns:1fr}}
+
+.preview{position:sticky;top:100px}
+.preview h3{font-size:22px;margin-bottom:14px;color:var(--cream)}
+.preview-chat{background:#ECE3D6;border-radius:24px;padding:18px 14px;background-image:radial-gradient(rgba(42,25,18,.07) 1px,transparent 1px);background-size:14px 14px}
+.preview-chat .bub{max-width:100%;white-space:pre-wrap;color:var(--ink);font-size:14.5px;word-break:break-word}
+.checklist{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:15px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;color:rgba(251,244,234,.92)}
+.checklist svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--saffron)}
+@media (max-width:900px){.order-grid{grid-template-columns:1fr}.preview{position:relative;top:0}}
+
+/* Good to know */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff8ef}
+.fact{padding:28px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.fact:last-child{border-right:0}
+.fact svg{width:34px;height:34px;color:var(--brick)}
+.fact h3{font-size:21px}
+.fact p{font-size:15px;color:var(--ink-soft)}
+@media (max-width:980px){.facts{grid-template-columns:1fr 1fr}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.facts{grid-template-columns:1fr}.fact{border-right:0;border-bottom:1px solid var(--line)}.fact:last-child{border-bottom:0}}
+
+/* Words */
+.words{background:var(--paper)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quote{background:var(--cream);border-radius:var(--radius);padding:30px 28px;display:flex;flex-direction:column;gap:18px;border:1.5px dashed rgba(42,25,18,.3)}
+.quote .qm{font-family:var(--serif);font-size:64px;line-height:.5;color:var(--brick);height:28px}
+.quote blockquote{margin:0;font-family:var(--serif);font-size:21px;line-height:1.35;font-style:italic}
+.quote cite{font-style:normal;font-size:14px;color:var(--ink-soft)}
+@media (max-width:900px){.quotes{grid-template-columns:1fr}}
+
+/* Visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:stretch}
+.map{min-height:380px;overflow:hidden;background:#EFE4D2}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.details{display:grid;gap:0;align-content:start}
+.details dl{margin:0;display:grid;grid-template-columns:140px 1fr;border-top:1px solid var(--line)}
+.details dt,.details dd{padding:20px 0;border-bottom:1px solid var(--line);margin:0}
+.details dt{font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--brick);padding-top:23px}
+.details dd{font-size:17px}
+.details .btn{margin-top:28px;justify-self:start}
+@media (max-width:860px){.visit-grid{grid-template-columns:1fr}.map{min-height:280px}}
+@media (max-width:480px){.details dl{grid-template-columns:1fr}.details dt{border-bottom:0;padding-bottom:0}.details dd{padding-top:6px}}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-family:var(--serif);font-size:clamp(19px,2vw,23px);font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);flex:none;position:relative;transition:transform .3s,background .3s}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.faq summary .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.faq details[open] .pm{background:var(--ink)}
+.faq details[open] .pm::before{background:var(--cream)}
+.faq details[open] .pm::after{transform:translate(-50%,-50%) rotate(0);background:var(--cream)}
+.faq details p{padding:0 48px 24px 0;color:var(--ink-soft)}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr}.faq details p{padding-right:0}}
+
+/* CTA + footer */
+.final{background:var(--ink);color:var(--cream);text-align:center;padding:clamp(80px,11vw,150px) 0;position:relative;overflow:hidden}
+.final h2{font-size:clamp(40px,7vw,96px);max-width:12em;margin:0 auto}
+.final h2 em{color:var(--rose);font-weight:400}
+.final p{color:rgba(251,244,234,.8);margin:22px auto 34px;max-width:30em;font-size:18px}
+.final .urdu{color:var(--pista);margin-top:0;text-align:center}
+footer{background:var(--ink);color:rgba(251,244,234,.72);font-size:14px;border-top:1px solid rgba(251,244,234,.14)}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-block:28px}
+footer a{color:var(--cream)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .marquee{width:auto;flex-wrap:wrap;justify-content:center}
+  .marquee ul[aria-hidden]{display:none}
+  .marquee ul{flex-wrap:wrap;justify-content:center}
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l4.5 4.5 10.5-11"/></symbol>
+    <!-- Mini cake, colours via CSS custom properties -->
+    <symbol id="mini-cake" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="182" rx="84" ry="10" fill="rgba(42,25,18,.12)"/>
+      <rect x="22" y="168" width="156" height="10" rx="5" fill="#fff"/>
+      <rect x="34" y="104" width="132" height="66" rx="10" fill="var(--c1)"/>
+      <path d="M34 114c0-6 4-10 10-10h112c6 0 10 4 10 10v6c-8 0-8 14-16 14s-8-10-16-10-8 18-16 18-8-12-16-12-8 8-16 8-8-14-16-14-8 12-16 12-8-8-16-8-8 6-12 6z" fill="var(--c2)"/>
+      <rect x="56" y="58" width="88" height="48" rx="9" fill="var(--c3)"/>
+      <path d="M56 66c0-5 4-8 9-8h70c5 0 9 3 9 8v4c-6 0-6 10-12 10s-6-8-12-8-6 12-12 12-6-10-12-10-6 8-12 8-6-8-12-8-5 5-8 5z" fill="var(--c2)"/>
+      <circle cx="100" cy="50" r="9" fill="var(--c4)"/>
+      <rect x="99" y="30" width="2" height="12" fill="rgba(42,25,18,.4)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#A93E27"/>
+        <rect x="10" y="20" width="20" height="10" rx="2.5" fill="#FBF4EA"/>
+        <rect x="13" y="13" width="14" height="8" rx="2" fill="#EBA9A1"/>
+        <path d="M10 22.5c2 0 2 2.5 4 2.5s2-2.5 4-2.5 2 2.5 4 2.5 2-2.5 4-2.5 2 2.5 4 2.5v-3H10z" fill="#EBA9A1"/>
+        <rect x="19.3" y="7" width="1.4" height="6" fill="#FBF4EA"/>
+        <ellipse cx="20" cy="6" rx="1.6" ry="2.2" fill="#E3A33A"/>
+      </svg>
+      <span class="brand-name"><span class="rep">[REPLACE: Bakery name]</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How to order</a>
+      <a href="#cakes">Cakes</a>
+      <a href="#build">Plan your cake</a>
+      <a href="#visit">Find us</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-wa btn-sm head-cta js-wa" href="https://wa.me/" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg>
+      <span class="lbl-long">Order on WhatsApp</span><span class="lbl-short">Order</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <span class="sprinkle" style="background:#E3A33A;top:12%;left:46%;--r:28deg" aria-hidden="true"></span>
+    <span class="sprinkle" style="background:#B5C78A;top:72%;left:3%;--r:-20deg;animation-delay:-2s" aria-hidden="true"></span>
+    <span class="sprinkle" style="background:#EBA9A1;top:86%;left:52%;--r:62deg;animation-delay:-4s" aria-hidden="true"></span>
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Neighbourhood bakery &middot; Lahore</span>
+        <h1 id="hero-title">Your cake, <em>your way.</em> Just send us a <span class="squig">WhatsApp.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12c30-10 50 8 80 0s50-10 80 0 50 8 80 0 40-6 52-2" fill="none" stroke="#E3A33A" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+        <p class="urdu" lang="ur">آپ کا کیک، آپ کی مرضی</p>
+        <p class="hero-lead">We bake custom cakes to order, right here in the neighbourhood. Birthdays, weddings, Eid, a Tuesday that needs cheering up. Tell us the occasion, the flavour and the look, and we take it from there.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa js-wa" href="https://wa.me/" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg> Start your order
+          </a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg>
+          <span>WhatsApp: <span class="rep">[REPLACE: +92 number]</span> &middot; Orders need <span class="rep">[REPLACE: X days]</span> notice.</span>
+        </p>
+      </div>
+
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="hero-disc"></div>
+        <div class="hero-arch"></div>
+        <svg class="cake" viewBox="0 0 420 420">
+          <!-- stand -->
+          <ellipse cx="210" cy="398" rx="150" ry="14" fill="rgba(42,25,18,.18)"/>
+          <path d="M180 360h60l14 34h-88z" fill="#FBF4EA" stroke="#2A1912" stroke-width="3"/>
+          <rect x="60" y="350" width="300" height="16" rx="8" fill="#FBF4EA" stroke="#2A1912" stroke-width="3"/>
+          <!-- bottom tier -->
+          <rect x="80" y="250" width="260" height="102" rx="14" fill="#FBF4EA" stroke="#2A1912" stroke-width="3"/>
+          <path d="M80 266c0-9 7-16 16-16h228c9 0 16 7 16 16v10c-11 0-11 22-22 22s-11-16-22-16-11 30-22 30-11-20-22-20-11 14-22 14-11-24-22-24-11 18-22 18-11-12-22-12-11 22-22 22-11-16-22-16-11 8-22 8-8-6-12-6z" fill="#A93E27" stroke="#2A1912" stroke-width="3" stroke-linejoin="round"/>
+          <g fill="#E3A33A"><circle cx="120" cy="330" r="5"/><circle cx="170" cy="338" r="5"/><circle cx="220" cy="330" r="5"/><circle cx="270" cy="338" r="5"/><circle cx="310" cy="328" r="5"/></g>
+          <!-- middle tier -->
+          <rect x="116" y="168" width="188" height="84" rx="12" fill="#EBA9A1" stroke="#2A1912" stroke-width="3"/>
+          <path d="M116 200h188" stroke="#FBF4EA" stroke-width="8" stroke-dasharray="2 14" stroke-linecap="round"/>
+          <path d="M116 226h188" stroke="#2A1912" stroke-width="3" stroke-dasharray="1 0" opacity=".12"/>
+          <!-- top tier -->
+          <rect x="150" y="104" width="120" height="66" rx="10" fill="#B5C78A" stroke="#2A1912" stroke-width="3"/>
+          <path d="M150 116c0-7 5-12 12-12h96c7 0 12 5 12 12v6c-8 0-8 16-16 16s-8-12-16-12-8 18-16 18-8-14-16-14-8 10-16 10-8-12-16-12-8 8-12 8z" fill="#FBF4EA" stroke="#2A1912" stroke-width="3" stroke-linejoin="round"/>
+          <!-- rosettes -->
+          <g fill="#FBF4EA" stroke="#2A1912" stroke-width="2.5"><circle cx="130" cy="252" r="9"/><circle cx="160" cy="252" r="9"/><circle cx="190" cy="252" r="9"/><circle cx="220" cy="252" r="9"/><circle cx="250" cy="252" r="9"/><circle cx="280" cy="252" r="9"/></g>
+          <!-- candles -->
+          <rect x="186" y="60" width="10" height="46" rx="3" fill="#FBF4EA" stroke="#2A1912" stroke-width="2.5"/>
+          <rect x="224" y="68" width="10" height="38" rx="3" fill="#E3A33A" stroke="#2A1912" stroke-width="2.5"/>
+          <path class="flame" d="M191 58c-7-8-2-16 0-22 3 6 8 14 0 22z" fill="#E3A33A" stroke="#2A1912" stroke-width="2"/>
+          <path class="flame" style="animation-delay:-.6s" d="M229 66c-7-8-2-16 0-22 3 6 8 14 0 22z" fill="#E3A33A" stroke="#2A1912" stroke-width="2"/>
+          <!-- topper -->
+          <path d="M252 104c0-22 10-34 22-40" fill="none" stroke="#2A1912" stroke-width="2.5"/>
+          <path d="M270 52l14 6-6 14-14-6z" fill="#A93E27" stroke="#2A1912" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="sticker s1"><span class="dot"></span> Custom orders on WhatsApp</span>
+        <span class="sticker s2">Baked to order</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="band" aria-label="Occasions we bake for">
+    <div class="marquee">
+      <ul>
+        <li>Birthdays</li><li>Mehndi &amp; baraat</li><li>Eid</li><li>Anniversaries</li><li>Aqiqah</li><li>Results day</li><li>Office farewells</li><li>Just because</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>Birthdays</li><li>Mehndi &amp; baraat</li><li>Eid</li><li>Anniversaries</li><li>Aqiqah</li><li>Results day</li><li>Office farewells</li><li>Just because</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HOW -->
+  <section class="sec how" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">How to order</span>
+          <h2 id="how-title" style="margin-top:14px">No forms, no apps. One chat.</h2>
+        </div>
+        <p>Ordering a custom cake should feel like asking a friend who bakes. You message us, we ask a few questions, and you get a cake made for your day.</p>
+      </div>
+
+      <div class="how-grid">
+        <ol class="steps reveal">
+          <li><span class="n">01</span><h3>Say salam on WhatsApp</h3><p>Message us with the occasion and the date. Voice notes are fine too.</p></li>
+          <li><span class="n">02</span><h3>Share your idea</h3><p>Send a reference photo, a colour, a theme or just a feeling. Tell us how many people the cake should serve and the flavour you like.</p></li>
+          <li><span class="n">03</span><h3>We confirm the details</h3><p>We'll reply with the size, design and price before we bake anything. Advance policy: <span class="rep">[REPLACE: e.g. deposit terms]</span></p></li>
+          <li><span class="n">04</span><h3>Pick up, or we deliver</h3><p>Collect it from the bakery, or ask about delivery in <span class="rep">[REPLACE: delivery areas]</span>.</p></li>
+        </ol>
+
+        <div class="phone reveal" aria-label="Example WhatsApp conversation">
+          <div class="phone-screen">
+            <div class="chat-top">
+              <span class="chat-av" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="12" width="14" height="7" rx="1.5" fill="#FBF4EA"/><rect x="7.5" y="7.5" width="9" height="5" rx="1.2" fill="#A93E27"/><rect x="11.5" y="4" width="1" height="3.5" fill="#2A1912"/></svg>
+              </span>
+              <span><b>[Bakery name]</b><small>online</small></span>
+            </div>
+            <div class="chat-body">
+              <p class="bub out">Assalam o alaikum! Need a cake for my daughter's birthday this Saturday.<time>10:41</time></p>
+              <p class="bub in">Walaikum assalam! Happy early birthday to her. How many people, and any theme in mind?<time>10:43</time></p>
+              <p class="bub out">Around 20. She loves butterflies, pink and lilac.<time>10:44</time></p>
+              <div class="bub out img"><div class="ph">reference photo from customer</div><time>10:44</time></div>
+              <p class="bub in">Lovely. We can do a two-tier with butterflies on top. Chocolate or vanilla inside?<time>10:46</time></p>
+            </div>
+            <p class="chat-note">Example conversation for illustration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAKES -->
+  <section class="sec" id="cakes" aria-labelledby="cakes-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">What we bake</span>
+          <h2 id="cakes-title" style="margin-top:14px">Made for the moment, not off a shelf.</h2>
+        </div>
+        <p>Every cake starts with your occasion. A few ideas to get you going; the full menu and flavours are <span class="rep">[REPLACE: confirm your list]</span>.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card c1 reveal">
+          <svg class="ic" style="--c1:#FBF4EA;--c2:#E07F72;--c3:#F6D4CE;--c4:#E3A33A" aria-hidden="true"><use href="#mini-cake"/></svg>
+          <h3>Birthday cakes</h3>
+          <p>Names, numbers, cartoon characters or a favourite colour. Tell us who it's for and what they love.</p>
+        </article>
+        <article class="card c2 reveal">
+          <svg class="ic" style="--c1:#FBF4EA;--c2:#8FA562;--c3:#FBF4EA;--c4:#E3A33A" aria-hidden="true"><use href="#mini-cake"/></svg>
+          <h3>Wedding &amp; mehndi</h3>
+          <p>Tiered cakes for the big days, styled to match your colours and the décor of the event.</p>
+        </article>
+        <article class="card c3 reveal">
+          <svg class="ic" style="--c1:#FBF4EA;--c2:#C7832A;--c3:#F7E2BA;--c4:#A93E27" aria-hidden="true"><use href="#mini-cake"/></svg>
+          <h3>Eid &amp; festive</h3>
+          <p>Cakes for family gatherings, and for the boxes you send to relatives and neighbours.</p>
+        </article>
+        <article class="card c4 reveal">
+          <svg class="ic" style="--c1:#6B3A28;--c2:#3E2015;--c3:#8C5236;--c4:#EBA9A1" aria-hidden="true"><use href="#mini-cake"/></svg>
+          <h3>Anniversaries</h3>
+          <p>Something quieter and more grown-up, with a message piped exactly how you want it.</p>
+        </article>
+        <article class="card c5 reveal">
+          <svg class="ic" style="--c1:#FBF4EA;--c2:#9C86B8;--c3:#E2D7EA;--c4:#E3A33A" aria-hidden="true"><use href="#mini-cake"/></svg>
+          <h3>Kids' theme cakes</h3>
+          <p>Bring the picture from your child's favourite show and we'll talk you through what's possible.</p>
+        </article>
+        <article class="card c6 reveal">
+          <h3>Something else in mind?</h3>
+          <p>Office celebrations, results day, a surprise for your ammi. If it calls for cake, ask us.</p>
+          <a class="btn btn-wa btn-sm js-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Ask on WhatsApp</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="sec" style="padding-top:0" aria-labelledby="gal-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">From our counter</span>
+          <h2 id="gal-title" style="margin-top:14px">Recent cakes</h2>
+        </div>
+        <p>Photos of real orders go here. Until then, these drawings are holding their places.</p>
+      </div>
+      <div class="gallery reveal">
+        <figure class="g g1 ph" style="margin:0"><svg class="mini" style="--c1:#FBF4EA;--c2:#A93E27;--c3:#F6D4CE;--c4:#E3A33A" aria-hidden="true"><use href="#mini-cake"/></svg><figcaption class="ph-label">[REPLACE] Photo of a recent birthday cake</figcaption></figure>
+        <figure class="g g2 ph" style="margin:0"><svg class="mini" style="--c1:#FBF4EA;--c2:#4F6334;--c3:#FBF4EA;--c4:#E3A33A" aria-hidden="true"><use href="#mini-cake"/></svg><figcaption class="ph-label">[REPLACE] Wedding cake photo</figcaption></figure>
+        <figure class="g g3 ph" style="margin:0"><svg class="mini" style="--c1:#6B3A28;--c2:#3E2015;--c3:#8C5236;--c4:#E3A33A" aria-hidden="true"><use href="#mini-cake"/></svg><figcaption class="ph-label">[REPLACE] Close-up of a cake detail</figcaption></figure>
+        <figure class="g g4 ph" style="margin:0"><svg class="mini" style="--c1:#FBF4EA;--c2:#9C86B8;--c3:#E2D7EA;--c4:#EBA9A1" aria-hidden="true"><use href="#mini-cake"/></svg><figcaption class="ph-label">[REPLACE] Kids' theme cake photo</figcaption></figure>
+        <figure class="g g5 ph" style="margin:0"><svg class="mini" style="--c1:#FBF4EA;--c2:#C7832A;--c3:#F7E2BA;--c4:#A93E27" aria-hidden="true"><use href="#mini-cake"/></svg><figcaption class="ph-label">[REPLACE] Wide shot of the bakery counter</figcaption></figure>
+        <figure class="g g6 ph" style="margin:0"><svg class="mini" style="--c1:#FBF4EA;--c2:#5E8AA0;--c3:#D9E4E8;--c4:#E3A33A" aria-hidden="true"><use href="#mini-cake"/></svg><figcaption class="ph-label">[REPLACE] Eid order photo</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER BUILDER -->
+  <section class="sec order" id="build" aria-labelledby="build-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Plan your cake</span>
+          <h2 id="build-title" style="margin-top:14px">Write your order in a minute.</h2>
+        </div>
+        <p>Fill in what you know and leave the rest. We'll turn it into a WhatsApp message you can send as it is, or edit first.</p>
+      </div>
+
+      <div class="order-grid">
+        <form class="form reveal" id="orderForm" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" placeholder="e.g. Ayesha">
+          </div>
+          <div class="field">
+            <label for="f-occ">Occasion</label>
+            <select id="f-occ" name="occasion">
+              <option value="">Choose one</option>
+              <option>Birthday</option><option>Wedding / mehndi</option><option>Eid</option><option>Anniversary</option><option>Kids' theme</option><option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-date">Date needed</label>
+            <input id="f-date" name="date" type="date">
+          </div>
+          <div class="field">
+            <label for="f-serves">Roughly how many people?</label>
+            <select id="f-serves" name="serves">
+              <option value="">Not sure yet</option>
+              <option>Up to 10</option><option>10 to 20</option><option>20 to 40</option><option>40 or more</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-flav">Flavour <small>(if you have one in mind)</small></label>
+            <input id="f-flav" name="flavour" placeholder="e.g. chocolate, vanilla, pineapple">
+          </div>
+          <div class="field full">
+            <label for="f-msg">Writing on the cake</label>
+            <input id="f-msg" name="message" placeholder="e.g. Happy 6th Birthday Zara">
+          </div>
+          <div class="field full">
+            <label for="f-idea">Design idea</label>
+            <textarea id="f-idea" name="idea" placeholder="Colours, theme, characters. You can send a photo in the chat."></textarea>
+          </div>
+          <fieldset class="field full">
+            <legend>Pick up or delivery?</legend>
+            <div class="seg" style="margin-top:7px">
+              <label><input type="radio" name="handover" value="Pick up from the bakery" checked><span>Pick up</span></label>
+              <label><input type="radio" name="handover" value="Delivery, please"><span>Delivery</span></label>
+              <label><input type="radio" name="handover" value="Not sure yet"><span>Not sure</span></label>
+            </div>
+          </fieldset>
+          <button class="btn btn-wa" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg> Send on WhatsApp</button>
+          <p class="form-foot">Opens WhatsApp with your message ready. Nothing is stored on this page. <span class="rep">[REPLACE: set the bakery's number in the script]</span></p>
+        </form>
+
+        <aside class="preview reveal" aria-live="polite">
+          <h3>Your message</h3>
+          <div class="preview-chat"><p class="bub out" id="preview"></p></div>
+          <ul class="checklist">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Order early for weddings and Eid. Notice needed: <span class="rep">[REPLACE: X days]</span></span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Got a picture? Attach it in the chat after sending.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>We'll confirm price and design before baking.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOD TO KNOW -->
+  <section class="sec" aria-labelledby="know-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Good to know</span>
+          <h2 id="know-title" style="margin-top:14px">The practical bits.</h2>
+        </div>
+        <p>Fill these in once and customers won't have to ask.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+          <h3>Notice</h3>
+          <p>Custom cakes need <span class="rep">[REPLACE: X days]</span>; tiered cakes <span class="rep">[REPLACE]</span>.</p>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4" stroke-linecap="round"/></svg>
+          <h3>Payment</h3>
+          <p><span class="rep">[REPLACE: e.g. advance, cash, bank transfer, wallets]</span></p>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+          <h3>Delivery</h3>
+          <p>Areas and charges: <span class="rep">[REPLACE]</span></p>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c3 3 6 6 6 10a6 6 0 0 1-12 0c0-4 3-7 6-10z" stroke-linejoin="round"/></svg>
+          <h3>Dietary</h3>
+          <p>Eggless or other options: <span class="rep">[REPLACE: what you can offer]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORDS -->
+  <section class="sec words" aria-labelledby="words-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Kind words</span>
+          <h2 id="words-title" style="margin-top:14px">From the neighbourhood.</h2>
+        </div>
+        <p>Paste in real messages from customers, with their permission. Please don't publish made-up reviews.</p>
+      </div>
+      <div class="quotes">
+        <figure class="quote reveal" style="margin:0"><span class="qm" aria-hidden="true">&ldquo;</span><blockquote>[REPLACE: a real customer review, in their words]</blockquote><figcaption><cite>[REPLACE: first name, area]</cite></figcaption></figure>
+        <figure class="quote reveal" style="margin:0"><span class="qm" aria-hidden="true">&ldquo;</span><blockquote>[REPLACE: a real customer review, in their words]</blockquote><figcaption><cite>[REPLACE: first name, area]</cite></figcaption></figure>
+        <figure class="quote reveal" style="margin:0"><span class="qm" aria-hidden="true">&ldquo;</span><blockquote>[REPLACE: a real customer review, in their words]</blockquote><figcaption><cite>[REPLACE: first name, area]</cite></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="sec" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Find us</span>
+          <h2 id="visit-title" style="margin-top:14px">Round the corner, in Lahore.</h2>
+        </div>
+        <p>Come by to collect your order, or to talk through a big one in person.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="map ph reveal" role="img" aria-label="Map placeholder">
+          <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="420" fill="#EFE4D2"/>
+            <g fill="#E3D3BB"><rect x="30" y="30" width="150" height="100" rx="8"/><rect x="210" y="30" width="170" height="100" rx="8"/><rect x="410" y="30" width="170" height="100" rx="8"/><rect x="30" y="170" width="150" height="110" rx="8"/><rect x="410" y="170" width="170" height="110" rx="8"/><rect x="30" y="320" width="150" height="80" rx="8"/><rect x="210" y="320" width="170" height="80" rx="8"/><rect x="410" y="320" width="170" height="80" rx="8"/></g>
+            <rect x="210" y="170" width="170" height="110" rx="8" fill="#D6E0B8"/>
+            <path d="M0 150h600M0 300h600M195 0v420M395 0v420" stroke="#FBF4EA" stroke-width="16"/>
+            <path d="M0 150h600M195 0v420" stroke="#E3A33A" stroke-width="2" stroke-dasharray="10 10" opacity=".7"/>
+            <g transform="translate(295 210)">
+              <circle r="38" fill="#A93E27" opacity=".15"/>
+              <path d="M0 18c-14-14-22-24-22-34a22 22 0 0 1 44 0c0 10-8 20-22 34z" fill="#A93E27" stroke="#2A1912" stroke-width="2.5"/>
+              <circle cy="-16" r="8" fill="#FBF4EA"/>
+            </g>
+          </svg>
+          <span class="ph-label">[REPLACE] Embed your Google Maps pin here</span>
+        </div>
+        <div class="details reveal">
+          <dl>
+            <dt>Address</dt><dd><span class="rep">[REPLACE: street, area], Lahore</span></dd>
+            <dt>Hours</dt><dd><span class="rep">[REPLACE: days and opening hours]</span></dd>
+            <dt>WhatsApp</dt><dd><span class="rep">[REPLACE: +92 number]</span></dd>
+            <dt>Instagram</dt><dd><span class="rep">[REPLACE: @handle, if any]</span></dd>
+          </dl>
+          <a class="btn btn-wa js-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Message us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap faq-grid">
+      <div class="reveal">
+        <span class="eyebrow">Questions</span>
+        <h2 id="faq-title" style="margin-top:14px;font-size:clamp(34px,5vw,64px)">Before you message.</h2>
+      </div>
+      <div class="reveal">
+        <details>
+          <summary>How far ahead should I order?<span class="pm" aria-hidden="true"></span></summary>
+          <p>As early as you can, especially for weddings and around Eid. Our usual notice is <span class="rep">[REPLACE: X days]</span>. For something last-minute, message us anyway and we'll tell you honestly if we can do it.</p>
+        </details>
+        <details>
+          <summary>Can you copy a cake from a picture?<span class="pm" aria-hidden="true"></span></summary>
+          <p>Send us the picture on WhatsApp. We'll tell you what we can recreate closely and where we'd suggest our own take.</p>
+        </details>
+        <details>
+          <summary>How much does a custom cake cost?<span class="pm" aria-hidden="true"></span></summary>
+          <p>It depends on size, flavour and how detailed the design is. We'll quote you on WhatsApp before baking. Starting prices: <span class="rep">[REPLACE: add if you want to show them]</span></p>
+        </details>
+        <details>
+          <summary>Do you deliver?<span class="pm" aria-hidden="true"></span></summary>
+          <p><span class="rep">[REPLACE: delivery areas, charges, or "pick-up only"]</span></p>
+        </details>
+        <details>
+          <summary>Can I order in Urdu?<span class="pm" aria-hidden="true"></span></summary>
+          <p>Of course. Message us in Urdu, English or a mix of both, whatever is easiest for you.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" aria-labelledby="final-title">
+    <span class="sprinkle" style="background:#E3A33A;top:18%;left:10%;--r:30deg" aria-hidden="true"></span>
+    <span class="sprinkle" style="background:#EBA9A1;top:70%;left:86%;--r:-24deg;animation-delay:-3s" aria-hidden="true"></span>
+    <span class="sprinkle" style="background:#B5C78A;top:22%;left:82%;--r:70deg;animation-delay:-1.5s" aria-hidden="true"></span>
+    <div class="wrap reveal">
+      <p class="urdu" lang="ur">میٹھا منہ کروائیں</p>
+      <h2 id="final-title">Got a day worth <em>celebrating?</em></h2>
+      <p>Tell us about it on WhatsApp. We'll handle the cake.</p>
+      <a class="btn btn-wa js-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Start your order</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>&copy; <span id="yr"></span> <span class="rep">[REPLACE: Bakery name]</span>, Lahore</span>
+    <span>Custom cakes to order &middot; <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // [REPLACE] Put the bakery's WhatsApp number here in international format, digits only, e.g. "923001234567".
+  var WA_NUMBER = "";
+  var base = "https://wa.me/" + WA_NUMBER;
+  var greeting = "Assalam o alaikum! I'd like to order a custom cake.";
+
+  document.body.classList.remove("no-js");
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  document.querySelectorAll(".js-wa").forEach(function(a){
+    a.href = base + "?text=" + encodeURIComponent(greeting);
+  });
+
+  // Header border on scroll
+  var head = document.querySelector(".site-head");
+  var onScroll = function(){ head.classList.toggle("scrolled", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  // Reveal on scroll
+  var els = document.querySelectorAll(".reveal");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    els.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {rootMargin:"0px 0px -8% 0px", threshold:0.08});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  // Order builder
+  var form = document.getElementById("orderForm");
+  var preview = document.getElementById("preview");
+  var dateEl = document.getElementById("f-date");
+  var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
+  dateEl.min = t.toISOString().slice(0,10);
+
+  function fmtDate(v){
+    if(!v) return "";
+    var d = new Date(v + "T00:00:00");
+    return d.toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  }
+  function build(){
+    var f = new FormData(form), lines = [greeting, ""];
+    var add = function(label, val){ if (val && String(val).trim()) lines.push(label + ": " + String(val).trim()); };
+    add("Name", f.get("name"));
+    add("Occasion", f.get("occasion"));
+    add("Date", fmtDate(f.get("date")));
+    add("For", f.get("serves") ? f.get("serves") + " people" : "");
+    add("Flavour", f.get("flavour"));
+    add("Writing on cake", f.get("message"));
+    add("Design", f.get("idea"));
+    add("Handover", f.get("handover"));
+    if (lines.length === 2) lines.push("(Fill in the form and your details will appear here.)");
+    return lines.join("\n");
+  }
+  function render(){ preview.textContent = build(); }
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var msg = build().replace("\n(Fill in the form and your details will appear here.)", "");
+    window.open(base + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+  render();
+})();
+</script>
+</body>
+</html>

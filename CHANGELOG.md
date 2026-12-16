@@ -42,6 +42,7 @@ Changes merged to `main`, by pull request (titles as merged; newest first within
 
 ## Site and playground
 
+- **#61** With or without (`compare/`): three briefs (a Lahore bakery, a Karachi physio clinic and an invoicing app for agencies), each built twice by fresh agents on the same model under the same written rules, once with `tastekit-mcp@0.3.2` and once without. They are shown blind as A/B by coin flip, with a guess-then-reveal step, full-page desktop and phone stills, the build logs, the specs and the prompts (`compare/PROMPTS.md`). One TasteKit build loaded fonts from Fontshare against the rules; this is noted on the page and the build is shown as made. A "With or without" link was added to the shared footer and a band to the showroom home. The page is not a work card.
 - **#60** Knowledge base: KarachiSol PR #29 is merged, so karachisol.com/products/tastekit links to both subdomains. The pending item and the new-chat step that checked it are removed.
 - **#59** Knowledge base: restore the "Open items" heading.
 - **#58** Knowledge base: a "Starting a new chat" section (check the live state, check KarachiSol PR #29, pick the next task with the owner, update this page at the end). The open items now show KarachiSol PR #27 merged and #29 (subdomain links) open.

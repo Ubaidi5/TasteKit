@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio: invoicing and expenses for small creative agencies</title>
+<meta name="description" content="Folio sends quotes, invoices and reminders, and logs every receipt your team spends on a job, so each project shows what it billed and what it cost.">
+<!-- "Folio" is a working product name. [REPLACE] with the real brand name. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Host+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #CC1945;
+  --secondary: #AE521F;
+  --neutral-tint: #898065;
+  --primary-50: #FFF4F4; --primary-100: #FEE8E9; --primary-200: #FFD1D2; --primary-300: #FFAEB2; --primary-400: #FF7C88;
+  --primary-500: #F24763; --primary-600: #CC1945; --primary-700: #AA0235; --primary-800: #840127; --primary-900: #5F011A; --primary-950: #39000C;
+  --secondary-50: #FFF4F0; --secondary-100: #FFE9E0; --secondary-200: #FFD3BF; --secondary-300: #F9B696; --secondary-400: #E89269;
+  --secondary-500: #D17242; --secondary-600: #AE521F; --secondary-700: #913F0D; --secondary-800: #722D02; --secondary-900: #521E00; --secondary-950: #300F00;
+  --neutral-50: #FBFAF7; --neutral-100: #F4F2EE; --neutral-200: #DEDCD6; --neutral-300: #C9C7C1; --neutral-400: #A4A19B;
+  --neutral-500: #7D7A73; --neutral-600: #605D56; --neutral-700: #47453E; --neutral-800: #2D2B25; --neutral-900: #191713; --neutral-950: #0C0B08;
+  --bg: var(--neutral-100);
+  --surface: var(--neutral-50);
+  --text: var(--neutral-900);
+  --muted: var(--neutral-600);
+  --border: var(--neutral-900);
+  --accent: var(--neutral-900);
+  --accent-text: var(--neutral-100);
+  --highlight: var(--primary-600);
+  --accent-ink: var(--neutral-900);
+}
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.012) h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.024) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.052) h);
+    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.095) h);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.159) h);
+    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.239) h);
+    --primary-600: var(--primary);
+    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.187) h);
+    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.155) h);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.123) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.087) h);
+    --secondary-50: oklch(from var(--secondary) 0.975 min(calc(c * 0.12), 0.013) h);
+    --secondary-100: oklch(from var(--secondary) 0.95 min(calc(c * 0.22), 0.027) h);
+    --secondary-200: oklch(from var(--secondary) 0.9 min(calc(c * 0.42), 0.056) h);
+    --secondary-300: oklch(from var(--secondary) 0.83 min(calc(c * 0.66), 0.101) h);
+    --secondary-400: oklch(from var(--secondary) 0.74 min(calc(c * 0.88), 0.169) h);
+    --secondary-500: oklch(from var(--secondary) 0.65 min(calc(c * 1), 0.182) h);
+    --secondary-600: var(--secondary);
+    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.132) h);
+    --secondary-800: oklch(from var(--secondary) 0.39 min(calc(c * 0.8), 0.109) h);
+    --secondary-900: oklch(from var(--secondary) 0.31 min(calc(c * 0.68), 0.087) h);
+    --secondary-950: oklch(from var(--secondary) 0.22 min(calc(c * 0.55), 0.061) h);
+    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.004 h);
+    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0065 h);
+    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.008 h);
+    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.009 h);
+    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.01 h);
+    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.011 h);
+    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.012 h);
+    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.012 h);
+    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.011 h);
+    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.009 h);
+    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0075 h);
+  }
+}
+:root {
+  /* Fonts: Google-hosted stand-ins for the spec's Fontshare pair (Supreme / Switzer); one grotesk family + the mono accent. */
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-body: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "Azeret Mono", ui-monospace, monospace;
+  --radius: 0px;
+  --radius-pill: 999px;
+  --control-sm: 36px;
+  --control-md: 40px;
+  --control-lg: 48px;
+  --touch-min: 44px;
+  --space-section: 96px;
+  --space-section-sm: 56px;
+  --ease: cubic-bezier(.19, 1, .22, 1);
+  --nav-h: 60px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 1.45; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; font-synthesis: none; }
+h2 .then { display: block; color: var(--muted); }
+h1 em, h1 i, h2 em, h2 i { font-style: normal; }
+@media (max-width: 767px) { h2 { line-height: 1.25; letter-spacing: 0; } }
+:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; }
+
+.container { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 24px; }
+@media (max-width: 639px) { .container { padding-inline: 20px; } }
+.sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--text); color: var(--bg); padding: 12px 16px; text-decoration: none; }
+.skip:focus { top: 16px; }
+
+/* Labels and placeholders */
+.mono { font: 500 12px/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.fig { font: 500 .75rem/1.3 var(--font-mono); letter-spacing: .04em; color: var(--neutral-600); font-variant-numeric: tabular-nums; }
+.fig b { font-weight: 500; color: var(--text); }
+.rp { font: 500 .78em/1.2 var(--font-mono); letter-spacing: .02em; background: var(--secondary-100); color: var(--secondary-800); padding: .12em .35em; white-space: nowrap; }
+.sample-tag { display: inline-block; font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; padding: 4px 6px; }
+
+/* Buttons */
+.btn { --h: var(--control-lg); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--h); padding: 0 24px;
+  font: 500 16px/1 var(--font-body); text-decoration: none; border: 1px solid var(--border); background: var(--text); color: var(--bg); border-radius: 0; cursor: pointer;
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .15s cubic-bezier(.4,0,.2,1); }
+.btn:hover { background: transparent; color: var(--text); }
+.btn:active { transform: scale(.97); transition-duration: .05s; }
+.btn--accent { background: var(--primary-600); border-color: var(--primary-600); color: #fff; }
+.btn--accent:hover { background: var(--primary-700); border-color: var(--primary-700); color: #fff; }
+.btn--ghost { background: transparent; color: var(--text); }
+.btn--ghost:hover { background: var(--text); color: var(--bg); }
+.btn--sm { --h: var(--control-sm); padding: 0 16px; font-size: 14px; }
+.btn--sm::before { content: ""; position: absolute; inset: -4px 0; }
+.btn .arr { transition: transform .3s var(--ease); }
+.btn:hover .arr { transform: translateX(3px); }
+.textlink { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.textlink:hover { text-decoration-thickness: 2px; }
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+
+/* ---------- Nav: floating bar (square, per the direction) ---------- */
+.site-header { position: fixed; z-index: 50; top: 16px; left: 50%; transform: translateX(-50%); width: min(760px, calc(100% - 32px));
+  background: color-mix(in oklch, var(--bg) 82%, transparent); border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header { background: var(--bg); } }
+.nav-bar { display: flex; align-items: center; gap: 8px; height: var(--nav-h); padding: 0 8px 0 16px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font: 600 19px/1 var(--font-display); letter-spacing: -0.03em; margin-right: auto; }
+.logo-mark { width: 18px; height: 22px; border: 1.5px solid var(--text); position: relative; }
+.logo-mark::after { content: ""; position: absolute; left: 3px; right: 3px; top: 5px; height: 1.5px; background: var(--text); box-shadow: 0 5px 0 var(--text), 0 10px 0 var(--text); }
+.nav-links { display: flex; gap: 4px; margin-right: 8px; }
+.nav-links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; font-weight: 500; text-decoration: none; }
+.nav-links a::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: var(--radius-pill); background: var(--text); transform: scale(0); transition: transform .2s var(--ease); }
+.nav-links a[aria-current="true"]::after, .nav-links a:hover::after { transform: scale(1); }
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--border); background: transparent; cursor: pointer; align-items: center; justify-content: center; }
+.menu-btn .bars { width: 16px; height: 10px; position: relative; }
+.menu-btn .bars::before, .menu-btn .bars::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: var(--text); transition: transform .2s var(--ease), top .2s var(--ease); }
+.menu-btn .bars::before { top: 1px; } .menu-btn .bars::after { top: 8px; }
+.menu-btn[aria-expanded="true"] .bars::before { top: 4.5px; transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] .bars::after { top: 4.5px; transform: rotate(-45deg); }
+.menu-panel { display: none; }
+@media (max-width: 767px) {
+  .nav-links { display: none; }
+  .menu-btn { display: inline-flex; }
+  .nav-bar .btn--sm { padding: 0 12px; }
+  .menu-panel { border-top: 1px solid var(--border); padding: 8px 8px 12px; }
+  .menu-panel a.row { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 8px; font-size: 18px; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--neutral-300); }
+  .menu-panel a.row[aria-current="true"]::after { content: "Current"; font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .menu-panel .btn { width: 100%; margin-top: 12px; }
+  .site-header.is-open .menu-panel { display: block; animation: menu-in .18s cubic-bezier(.16,1,.3,1); }
+  .site-header.is-open { background: var(--bg); }
+}
+@media (max-width: 359px) { .nav-bar .btn--sm { display: none; } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } }
+
+/* ---------- Hero ---------- */
+.bg { position: relative; isolation: isolate; overflow: clip; background: var(--bg); color: var(--text); }
+.bg > .bg-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.bg-dot-grid > .bg-art { background: radial-gradient(circle, color-mix(in oklch, var(--text) 26%, transparent) 1px, transparent 1.6px) 0 0 / 22px 22px;
+  -webkit-mask: radial-gradient(ellipse 85% 75% at 50% 35%, #000 30%, transparent 85%); mask: radial-gradient(ellipse 85% 75% at 50% 35%, #000 30%, transparent 85%); }
+@media (max-width: 600px) { .bg-dot-grid > .bg-art { background-size: 18px 18px; -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); } }
+
+.hero { min-height: 100svh; display: flex; align-items: center; padding: 136px 0 72px; border-bottom: 1px solid var(--border); }
+.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; }
+.hero-copy { grid-column: 1 / span 7; }
+.hero-visual { grid-column: 8 / span 5; }
+.chip { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 14px 4px 4px; border: 1px solid var(--border); background: var(--surface); text-decoration: none; font-size: 14px; font-weight: 500; }
+.chip .new { background: var(--text); color: var(--bg); font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 10px 8px; }
+.chip .chev { transition: transform .3s var(--ease); }
+.chip:hover .chev { transform: translateX(3px); }
+.hero h1 { margin-top: 28px; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.8rem, 5.5vw, 5rem); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; font-synthesis: none; }
+.hero-lead { margin-top: 24px; max-width: 50ch; font-size: 18px; line-height: 1.5; color: var(--muted); }
+.hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.hero-note { margin-top: 16px; color: var(--muted); }
+
+.line-reveal > span { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.line-reveal > span > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .line-reveal > span > span { transform: translateY(105%); transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+  .js .line-reveal.is-in > span > span { transform: none; }
+  .js .line-reveal.is-in > span:nth-child(2) > span { transition-delay: .1s; }
+  .js .line-reveal.is-in > span:nth-child(3) > span { transition-delay: .2s; }
+}
+
+/* Isometric stage */
+.stage { position: relative; width: 100%; max-width: 520px; margin-inline: auto; aspect-ratio: 560 / 470; }
+.stage svg.iso { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ui-card { position: absolute; background: var(--surface); border: 1px solid var(--border); padding: 12px 14px; font-size: 13px; line-height: 1.35; width: 52%; }
+.ui-card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ui-card .k { font: 500 11px/1.2 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.ui-card .amt { font: 500 22px/1.1 var(--font-display); letter-spacing: -0.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.ui-card .meta { margin-top: 6px; color: var(--muted); }
+.ui-card .status { font: 500 10px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--border); padding: 4px 6px; }
+.ui-card .row2 { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.c1 { left: 0; top: 4%; }
+.c2 { right: 0; top: 30%; width: 50%; }
+.c3 { left: 4%; bottom: 2%; width: 44%; }
+.stamp { position: absolute; right: 9%; bottom: 13%; background: var(--primary-600); color: #fff; font: 500 13px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; padding: 10px 12px; transform: rotate(-8deg); }
+.stage-cap { margin-top: 16px; text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .ui-card, .stamp { animation: rise .9s var(--ease) both; }
+  .c1 { animation-delay: .15s; } .c2 { animation-delay: .3s; } .c3 { animation-delay: .45s; }
+  .stamp { animation-name: stamp; animation-delay: .7s; }
+}
+@keyframes rise { from { transform: translateY(36px) scale(.96); } }
+@keyframes stamp { from { transform: rotate(-8deg) scale(1.25); } to { transform: rotate(-8deg); } }
+
+@media (max-width: 1023px) {
+  .hero-copy { grid-column: 1 / span 7; }
+  .hero-visual { grid-column: 8 / span 5; }
+  .ui-card { font-size: 12px; }
+  .ui-card .amt { font-size: 18px; }
+}
+@media (max-width: 767px) {
+  .hero { min-height: auto; padding: 104px 0 56px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hero-copy, .hero-visual { grid-column: 1; }
+  .hero h1 { font-size: clamp(2.25rem, 10.5vw, 3.2rem); line-height: 1.08; margin-top: 20px; max-width: none; }
+  .hero-lead { font-size: 16px; }
+  .hero-actions .btn { width: 100%; }
+  .stage { max-width: 360px; }
+  .c3 { display: none; }
+  .c1 { width: 58%; } .c2 { width: 54%; top: 36%; }
+}
+
+/* ---------- Customers ---------- */
+.section { padding: var(--space-section) 0; }
+@media (max-width: 767px) { .section { padding: var(--space-section-sm) 0; } }
+.split-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: end; }
+.split-head > :first-child { grid-column: 1 / span 7; }
+.split-head > :last-child { grid-column: 8 / span 5; }
+.split-head p { color: var(--muted); max-width: 46ch; }
+@media (max-width: 767px) { .split-head { grid-template-columns: minmax(0, 1fr); gap: 16px; } .split-head > :first-child, .split-head > :last-child { grid-column: 1; } }
+
+.story-links { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border); }
+.story-links li { border-bottom: 1px solid var(--border); }
+.story-links li + li { border-left: 1px solid var(--border); }
+.story-links a { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 140px; padding: 20px; text-decoration: none; transition: background-color .3s var(--ease), color .3s var(--ease); }
+.story-links a:hover { background: var(--text); color: var(--bg); }
+.story-links a:hover .rp { background: var(--neutral-800); color: var(--neutral-100); }
+.story-links .name { font: 500 24px/1.1 var(--font-display); letter-spacing: -0.02em; }
+.story-links .go { font: 500 12px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.story-foot { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: center; color: var(--muted); font-size: 14px; }
+@media (max-width: 767px) {
+  .story-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-links li + li { border-left: 0; }
+  .story-links li:nth-child(even) { border-left: 1px solid var(--border); }
+  .story-links a { min-height: 112px; padding: 16px; }
+  .story-links .name { font-size: 20px; }
+}
+
+/* ---------- Features: stacked sticky panels ---------- */
+.stack-panel { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; background: var(--bg); border-top: 1px solid var(--border); }
+.stack-panel:nth-child(even) { background: var(--surface); }
+.stack-panel.is-tall { position: relative; }
+.stack-inner { padding-block: 112px 64px; }
+@media (prefers-reduced-motion: reduce) { .stack-panel { position: relative; } }
+@media (max-width: 767px) { .stack-panel { position: relative; min-height: 0; } .stack-inner { padding-block: 56px; } }
+
+.feat { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; }
+.feat-copy { grid-column: 1 / span 5; }
+.feat-vis { grid-column: 6 / span 7; }
+.feat.swap .feat-copy { grid-column: 8 / span 5; grid-row: 1; }
+.feat.swap .feat-vis { grid-column: 1 / span 7; grid-row: 1; }
+.feat-copy .fig { margin-bottom: 20px; }
+.feat-copy p.lead { margin-top: 20px; max-width: 46ch; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.ticks { margin-top: 28px; border-top: 1px solid var(--border); }
+.ticks li { display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--neutral-300); font-weight: 500; }
+.ticks li::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--text); transform: translateY(-1px); }
+@media (max-width: 1023px) {
+  .feat, .feat.swap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .feat-copy, .feat-vis, .feat.swap .feat-copy, .feat.swap .feat-vis { grid-column: 1; grid-row: auto; }
+}
+
+/* Product mocks */
+.mock { background: var(--surface); border: 1px solid var(--border); font-size: 14px; }
+.stack-panel:nth-child(even) .mock { background: var(--bg); }
+.mock-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.mock-body { padding: 20px; }
+.inv-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.inv-head .big { font: 500 28px/1.1 var(--font-display); letter-spacing: -0.02em; }
+.inv-head .who { color: var(--muted); margin-top: 4px; }
+.track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 20px 0; border: 1px solid var(--border); }
+.track li { padding: 8px 10px; font: 500 11px/1.2 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.track li + li { border-left: 1px solid var(--border); }
+.track li.done { color: var(--text); }
+.track li.now { background: var(--text); color: var(--bg); }
+.lines { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lines th { text-align: left; font: 500 11px/1.2 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 0 0 8px; border-bottom: 1px solid var(--border); }
+.lines td { padding: 12px 0; border-bottom: 1px solid var(--neutral-300); vertical-align: top; }
+.lines td small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.lines .num { text-align: right; white-space: nowrap; padding-left: 16px; }
+.lines tfoot td { border-bottom: 0; padding-top: 10px; }
+.lines tfoot tr.total td { font: 500 22px/1.1 var(--font-display); border-top: 1px solid var(--border); padding-top: 14px; }
+.tag-x { display: inline-block; margin-left: 6px; font: 500 10px/1 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--border); padding: 3px 5px; vertical-align: 2px; }
+
+.exp { display: grid; grid-template-columns: 0.8fr auto 1.2fr; gap: 20px; align-items: center; }
+.receipt { position: relative; background: var(--neutral-50); border: 1px solid var(--border); border-bottom: 0; padding: 18px 16px 26px; font: 400 12px/1.6 var(--font-mono); transform: rotate(-2deg); }
+.stack-panel:nth-child(even) .receipt { background: var(--neutral-100); }
+.receipt::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -8px; height: 10px;
+  background: linear-gradient(135deg, var(--border) 25%, transparent 25%) 0 0 / 10px 10px, linear-gradient(225deg, var(--border) 25%, transparent 25%) 0 0 / 10px 10px; }
+.receipt .rh { text-align: center; font-weight: 500; letter-spacing: .08em; padding-bottom: 8px; border-bottom: 1px dashed var(--border); margin-bottom: 8px; }
+.receipt .rl { display: flex; justify-content: space-between; gap: 8px; }
+.receipt .rt { border-top: 1px dashed var(--border); margin-top: 8px; padding-top: 8px; font-weight: 500; }
+.exp-arrow { width: 56px; }
+.exp-card .mock-body > * + * { margin-top: 14px; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--neutral-300); font-variant-numeric: tabular-nums; }
+.kv span:first-child { color: var(--muted); }
+.switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.switch i { width: 30px; height: 16px; border: 1px solid var(--border); background: var(--text); position: relative; }
+.switch i::after { content: ""; position: absolute; right: 2px; top: 2px; width: 10px; height: 10px; background: var(--bg); }
+@media (max-width: 639px) {
+  .exp { grid-template-columns: minmax(0, 1fr); }
+  .receipt { max-width: 240px; }
+  .exp-arrow { transform: rotate(90deg); margin: -4px 0 -4px 40px; width: 40px; }
+  .mock-body { padding: 16px; }
+  .inv-head .big { font-size: 22px; }
+  .lines td small { display: none; }
+}
+
+/* Spec grid */
+.spec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: end; }
+.spec-head > div:first-child { grid-column: 1 / span 7; }
+.spec-head > p { grid-column: 8 / span 5; color: var(--muted); }
+.spec-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.spec-grid li { padding: 32px; border-top: 1px solid var(--border); }
+.spec-grid li:nth-child(3n+2), .spec-grid li:nth-child(3n+3) { border-left: 1px solid var(--border); }
+.spec-grid li:nth-child(3n+1) { padding-left: 0; }
+.spec-grid h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.spec-grid p { margin-top: 8px; font-size: 15px; color: var(--muted); max-width: 36ch; }
+@media (max-width: 1023px) {
+  .spec-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .spec-head > div:first-child, .spec-head > p { grid-column: 1; }
+  .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spec-grid li { padding: 24px; border-left: 0 !important; }
+  .spec-grid li:nth-child(even) { border-left: 1px solid var(--border) !important; }
+  .spec-grid li:nth-child(odd) { padding-left: 0; }
+}
+@media (max-width: 639px) {
+  .spec-grid { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+  .spec-grid li, .spec-grid li:nth-child(even) { padding: 20px 0 !important; border-left: 0 !important; }
+}
+
+/* ---------- Results (inverted band) ---------- */
+.band-dark { background: var(--neutral-900); color: var(--neutral-100); --muted: var(--neutral-400); --border: var(--neutral-700); }
+.band-dark :focus-visible { outline-color: var(--neutral-100); }
+.results-row { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.r-card { display: flex; flex-direction: column; border: 1px solid var(--border); padding: 28px; min-height: 420px; }
+.r-card.inv { background: var(--neutral-100); color: var(--neutral-900); --muted: var(--neutral-600); --border: var(--neutral-900); border-color: var(--neutral-100); }
+.r-card .r-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.r-card .result { font: 500 clamp(2rem, 3.4vw, 3.25rem)/1 var(--font-display); letter-spacing: -0.03em; }
+.r-card .result .rp { font-size: .5em; vertical-align: middle; }
+.r-card .r-label { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.r-card blockquote { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.5; flex: 1; }
+.r-card figcaption { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+.r-card figcaption .role { color: var(--muted); display: block; }
+.logo-ph { flex: none; width: 64px; height: 28px; border: 1px dashed currentColor; display: grid; place-items: center; font: 500 9px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.row-ctrl { display: none; }
+@media (max-width: 1023px) {
+  .results-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r-card.inv { grid-column: 1 / -1; min-height: 0; }
+}
+@media (max-width: 767px) {
+  .results-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 4px; }
+  .results-row::-webkit-scrollbar { display: none; }
+  .r-card, .r-card.inv { grid-column: auto; scroll-snap-align: start; min-height: 0; padding: 20px; }
+  .row-ctrl { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
+  .row-ctrl button { width: 44px; height: 44px; border: 1px solid var(--neutral-400); background: transparent; color: inherit; cursor: pointer; }
+  .row-ctrl button:disabled { opacity: .4; cursor: default; }
+  .row-ctrl output { font: 500 13px/1 var(--font-mono); margin-left: 4px; font-variant-numeric: tabular-nums; }
+}
+
+/* ---------- Pricing ---------- */
+.price-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+.bill { display: inline-flex; border: 1px solid var(--border); padding: 3px; }
+.bill label { position: relative; }
+.bill input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.bill span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; font-size: 14px; font-weight: 500; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.bill input:checked + span { background: var(--text); color: var(--bg); }
+.bill input:focus-visible + span { outline: 2px solid var(--highlight); outline-offset: 2px; }
+.price-note { margin-top: 16px; color: var(--muted); font-size: 14px; }
+
+.ptable { margin-top: 40px; width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.ptable col.f { width: 25%; }
+.ptable thead th { position: sticky; top: 92px; z-index: 2; vertical-align: top; text-align: left; padding: 20px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-weight: 400; }
+.ptable thead th:first-child { background: var(--bg); padding-left: 0; }
+.ptable .t1 { background: var(--neutral-50); }
+.ptable .t2 { background: var(--neutral-200); }
+.ptable .t3 { background: var(--secondary-50); }
+.ptable th + th, .ptable td { border-left: 1px solid var(--border); }
+.plan-name { font: 500 20px/1.2 var(--font-display); letter-spacing: -0.01em; }
+.plan-for { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); min-height: 2.9em; }
+.plan-price { display: block; margin-top: 16px; font: 500 36px/1 var(--font-display); letter-spacing: -0.02em; }
+.plan-price .rp { font-size: 15px; vertical-align: middle; }
+.plan-per { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+.ptable thead .btn { margin-top: 16px; width: 100%; padding: 0 12px; font-size: 15px; }
+.ptable tbody th[scope="row"] { text-align: left; font-weight: 400; font-size: 15px; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--neutral-300); }
+.ptable tbody td { padding: 14px 20px; font-size: 15px; border-bottom: 1px solid var(--neutral-300); }
+.ptable tbody tr.grp th { padding: 28px 0 10px; text-align: left; font: 500 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+.ptable tbody tr.grp td { border-bottom: 1px solid var(--border); }
+.yes, .no { display: inline-block; vertical-align: middle; }
+.yes { width: 14px; height: 8px; border-left: 2px solid var(--text); border-bottom: 2px solid var(--text); transform: rotate(-45deg) translate(1px, -2px); }
+.no { width: 12px; height: 2px; background: var(--neutral-500); }
+.ptabs { display: none; }
+@media (max-width: 1023px) {
+  .ptable thead th, .ptable tbody td { padding-inline: 14px; }
+  .plan-price { font-size: 30px; }
+}
+@media (max-width: 767px) {
+  .js .ptable { display: none; }
+  html:not(.js) .ptable-wrap { overflow-x: auto; }
+  .js .ptabs { display: block; margin-top: 28px; }
+  .ptab-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--border); position: sticky; top: 88px; z-index: 2; background: var(--bg); }
+  .ptab-list button { min-height: 44px; border: 0; background: transparent; font-weight: 500; font-size: 15px; cursor: pointer; }
+  .ptab-list button + button { border-left: 1px solid var(--border); }
+  .ptab-list button[aria-selected="true"] { background: var(--text); color: var(--bg); }
+  .ptab-panel { border: 1px solid var(--border); border-top: 0; padding: 20px; }
+  .ptab-panel .btn { width: 100%; margin-top: 16px; }
+  .ptab-panel h4 { margin-top: 24px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font: 500 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .ptab-panel li { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--neutral-300); font-size: 15px; }
+  .ptab-panel li > span:last-child { text-align: right; flex: none; max-width: 55%; }
+}
+
+/* FAQ under the prices */
+.doubts { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 32px; }
+.doubts h3 { font: 500 20px/1.2 var(--font-display); letter-spacing: -0.01em; }
+.doubts dl { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+.doubts dt { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.doubts dd { margin-top: 6px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 1023px) { .doubts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .doubts { margin-top: 40px; }
+  .doubts dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .doubts dl > div { padding: 20px 0; border-bottom: 1px solid var(--neutral-300); }
+  .doubts dd { font-size: 16px; }
+}
+
+/* ---------- Footer on a drawn horizon ---------- */
+.site-footer { background: linear-gradient(var(--bg), var(--secondary-50) 55%, var(--primary-50)); border-top: 1px solid var(--border); overflow: clip; }
+.close-band { padding-top: 120px; text-align: center; }
+.close-band h2 { font-size: clamp(2.4rem, 6.4vw, 5.5rem); line-height: 1; letter-spacing: -0.035em; max-width: 18ch; margin-inline: auto; }
+.close-band p { margin: 24px auto 0; max-width: 52ch; color: var(--muted); font-size: 17px; }
+.close-actions { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.foot-grid { margin-top: 112px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
+.brand-block { grid-column: 1 / span 4; }
+.brand-block .tag { margin-top: 12px; font: 400 13px/1.5 var(--font-mono); color: var(--muted); max-width: 30ch; }
+.brand-block .contact { margin-top: 20px; font-size: 16px; }
+.foot-nav { grid-column: 6 / span 7; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.foot-nav summary { list-style: none; font: 500 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding-bottom: 12px; color: var(--muted); }
+.foot-nav summary::-webkit-details-marker { display: none; }
+.foot-nav a { display: inline-flex; align-items: center; min-height: 36px; font-size: 15px; text-decoration: none; }
+.foot-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot-bottom { margin-top: 64px; padding-top: 16px; padding-bottom: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 400 12px/1.5 var(--font-mono); color: var(--muted); }
+.scene { position: relative; height: clamp(240px, 24vw, 340px); margin-top: -1px; }
+.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene .wordmark { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.05em; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  @supports (animation-timeline: view()) {
+    .s-sun { animation: sunrise linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    .s-walk { animation: walk linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+  }
+}
+@keyframes sunrise { from { transform: translateY(24px); } }
+@keyframes walk { from { transform: translateX(-8px); } }
+@media (max-width: 1023px) {
+  .brand-block { grid-column: 1 / -1; }
+  .foot-nav { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .close-band { padding-top: 72px; }
+  .close-band h2 { font-size: clamp(2.25rem, 11vw, 3.25rem); line-height: 1.05; }
+  .close-actions { flex-direction: column; align-items: stretch; }
+  .close-actions .btn--accent { min-height: 52px; }
+  .close-actions .btn--ghost { border: 0; background: transparent; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+  .foot-grid { margin-top: 64px; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+  .foot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+  .foot-nav details { border-top: 1px solid var(--neutral-300); }
+  .foot-nav summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0; cursor: pointer; }
+  .foot-nav summary::after { content: "+"; font-size: 16px; }
+  .foot-nav details[open] summary::after { content: "\2212"; }
+  .foot-nav a { min-height: 44px; }
+  .foot-nav ul { padding-bottom: 12px; }
+  .scene { height: 240px; }
+  .scene .wordmark { display: none; }
+}
+@media (min-width: 768px) { .foot-nav summary { pointer-events: none; } }
+
+/* Demo sheet (drawer) */
+.ds { margin: auto auto 0; width: min(560px, 100%); max-width: none; border: 1px solid var(--border); border-bottom: 0; border-radius: 0; padding: 28px 24px calc(24px + env(safe-area-inset-bottom)); background: var(--surface); color: var(--text);
+  transform: translateY(100%); transition: transform .5s cubic-bezier(.32,.72,0,1), overlay .5s allow-discrete, display .5s allow-discrete; }
+.ds[open] { transform: none; }
+@starting-style { .ds[open] { transform: translateY(100%); } }
+.ds::backdrop { background: rgb(0 0 0 / 0); transition: background .5s, overlay .5s allow-discrete, display .5s allow-discrete; }
+.ds[open]::backdrop { background: rgb(0 0 0 / .4); }
+@starting-style { .ds[open]::backdrop { background: rgb(0 0 0 / 0); } }
+.ds h2 { font-size: 28px; }
+.ds p { margin-top: 12px; color: var(--muted); }
+.ds .row { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+@media (prefers-reduced-motion: reduce) { .ds, .ds::backdrop { transition: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top-bar">
+  <nav aria-label="Main">
+    <div class="nav-bar">
+      <a class="logo" href="#main" aria-label="Folio, back to top"><span class="logo-mark" aria-hidden="true"></span>Folio</a>
+      <ul class="nav-links">
+        <li><a href="#invoices">Invoices</a></li>
+        <li><a href="#expenses">Expenses</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <a class="btn btn--sm" href="#pricing">Free trial</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+    </div>
+    <div class="menu-panel" id="menu">
+      <ul>
+        <li><a class="row" href="#invoices">Invoices</a></li>
+        <li><a class="row" href="#expenses">Expenses</a></li>
+        <li><a class="row" href="#results">Results</a></li>
+        <li><a class="row" href="#pricing">Pricing</a></li>
+      </ul>
+      <a class="btn btn--accent" href="#pricing">Start your free trial</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- HERO -->
+  <section class="hero bg bg-dot-grid" aria-labelledby="hero-title">
+    <div class="bg-art" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <a class="chip" href="#expenses"><span class="new">New</span>Rebill expenses with a markup <span class="chev" aria-hidden="true">&rarr;</span></a>
+        <h1 id="hero-title" class="line-reveal" data-reveal="load"><span><span>Invoicing and</span></span><span><span>expenses for small</span></span><span><span>creative agencies</span></span></h1>
+        <p class="hero-lead">Folio sends quotes, invoices and payment reminders, and logs every receipt your team spends on a job, so each project shows what it billed and what it cost.</p>
+        <div class="hero-actions">
+          <a class="btn btn--accent" href="#pricing">Start your free trial <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="textlink" href="#invoices">See a sample invoice</a>
+        </div>
+        <p class="hero-note mono">Free trial &middot; length and card terms <span class="rp" data-replace="Trial length and whether a card is needed">[REPLACE]</span></p>
+      </div>
+
+      <div class="hero-visual">
+        <figure>
+          <div class="stage" role="img" aria-label="Illustration: an open file box with invoices inside. Three Folio cards rise out of it: a sent invoice, a receipt matched to a project, and a monthly retainer. A red stamp reads Paid.">
+            <svg class="iso" viewBox="0 0 560 470" aria-hidden="true">
+              <defs><clipPath id="rim"><polygon points="280,150 487.8,270 332,360 124.1,240"/></clipPath></defs>
+              <g stroke="var(--text)" stroke-width="1.5" stroke-linejoin="round">
+                <g clip-path="url(#rim)">
+                  <polygon points="280,240 124.1,330 124.1,240 280,150" fill="var(--neutral-300)"/>
+                  <polygon points="280,240 487.8,360 487.8,270 280,150" fill="var(--neutral-200)"/>
+                  <polygon points="280,240 487.8,360 332,450 124.1,330" fill="var(--neutral-400)"/>
+                </g>
+                <!-- papers standing in the box -->
+                <polygon points="236.7,305 375.3,385 375.3,235 236.7,155" fill="var(--neutral-50)"/>
+                <g stroke-width="1" stroke="var(--neutral-500)">
+                  <line x1="254" y1="185" x2="332" y2="230"/><line x1="254" y1="200" x2="357.9" y2="260"/><line x1="254" y1="215" x2="357.9" y2="275"/><line x1="254" y1="230" x2="314.6" y2="265"/>
+                </g>
+                <polygon points="193.4,310 332,390 332,270 193.4,190" fill="var(--surface)"/>
+                <g stroke-width="1" stroke="var(--neutral-500)">
+                  <line x1="210.7" y1="220" x2="271.3" y2="255"/><line x1="210.7" y1="235" x2="314.6" y2="295"/><line x1="210.7" y1="250" x2="314.6" y2="310"/>
+                </g>
+                <!-- front faces -->
+                <polygon points="124.1,330 332,450 332,360 124.1,240" fill="var(--neutral-50)"/>
+                <polygon points="487.8,360 332,450 332,360 487.8,270" fill="var(--neutral-200)"/>
+                <polygon points="158.8,295 219.4,330 219.4,355 158.8,320" fill="none" stroke-width="1"/>
+              </g>
+            </svg>
+            <div class="ui-card c1" aria-hidden="true">
+              <div class="top"><span class="k">INV-0142</span><span class="status">Sent</span></div>
+              <div class="amt">4,486.20</div>
+              <div class="meta">Spring campaign &middot; due in 14 days</div>
+            </div>
+            <div class="ui-card c2" aria-hidden="true">
+              <div class="top"><span class="k">Expense</span><span class="status">Billable</span></div>
+              <div class="row2"><strong>Prop hire</strong><span>242.00</span></div>
+              <div class="meta">Receipt matched &middot; +10% markup</div>
+            </div>
+            <div class="ui-card c3" aria-hidden="true">
+              <div class="top"><span class="k">Retainer</span><span class="status">Monthly</span></div>
+              <div class="meta">Next invoice goes out on the 1st</div>
+            </div>
+            <div class="stamp" aria-hidden="true">Paid</div>
+          </div>
+          <figcaption class="fig stage-cap"><b>Fig. 01</b> &middot; Folio on a studio project, sample data</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMERS -->
+  <section class="section" id="customers" aria-labelledby="cust-title">
+    <div class="container">
+      <div class="split-head">
+        <h2 id="cust-title">Customers</h2>
+        <p>Studios that bill through Folio, each linked to its own case study. A name goes up here only after the studio has read and approved its story.</p>
+      </div>
+      <ul class="story-links">
+        <li><a href="#" data-replace="Customer studio name + case study link"><span class="name"><span class="rp">[REPLACE]</span> Studio name</span><span class="go">Case study &rarr;</span></a></li>
+        <li><a href="#" data-replace="Customer studio name + case study link"><span class="name"><span class="rp">[REPLACE]</span> Studio name</span><span class="go">Case study &rarr;</span></a></li>
+        <li><a href="#" data-replace="Customer studio name + case study link"><span class="name"><span class="rp">[REPLACE]</span> Studio name</span><span class="go">Case study &rarr;</span></a></li>
+        <li><a href="#" data-replace="Customer studio name + case study link"><span class="name"><span class="rp">[REPLACE]</span> Studio name</span><span class="go">Case study &rarr;</span></a></li>
+      </ul>
+      <div class="story-foot">
+        <span>Four approved customer stories go here.</span>
+        <a class="textlink" href="#" data-replace="Link to all case studies">All case studies <span class="rp">[REPLACE]</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES: stacked sticky panels -->
+  <div class="stack">
+    <section class="stack-panel" id="invoices" aria-labelledby="inv-title">
+      <div class="stack-inner container">
+        <div class="feat">
+          <div class="feat-copy">
+            <p class="fig"><b>Fig. 02</b> &middot; One invoice, start to paid</p>
+            <h2 id="inv-title">Invoices</h2>
+            <p class="lead">Start from the quote the client approved, pull in fixed fees, logged hours and rebilled expenses as line items, and send one link the client can read and pay from. Reminders go out on the days you choose.</p>
+            <ul class="ticks">
+              <li>Quotes turn into invoices in one step</li>
+              <li>Retainers bill themselves every month</li>
+              <li>Late payers get reminders you wrote once</li>
+            </ul>
+          </div>
+          <div class="feat-vis">
+            <div class="mock" role="img" aria-label="Sample Folio invoice INV-0142 for a spring campaign: a fixed fee, twelve hours of art direction and a rebilled prop hire expense, with a status track showing it has been sent and viewed.">
+              <div class="mock-bar" aria-hidden="true"><span class="mono">Invoice</span><span class="sample-tag">Sample data</span></div>
+              <div class="mock-body" aria-hidden="true">
+                <div class="inv-head">
+                  <div><div class="big">INV-0142</div><div class="who">Spring campaign &middot; Client studio</div></div>
+                  <div class="mono" style="text-align:right">Due in 14 days</div>
+                </div>
+                <ol class="track"><li class="done">Draft</li><li class="done">Sent</li><li class="now">Viewed</li><li>Paid</li></ol>
+                <table class="lines">
+                  <thead><tr><th>Item</th><th class="num">Amount</th></tr></thead>
+                  <tbody>
+                    <tr><td>Brand identity, phase 2<small>Fixed fee from quote Q-0087</small></td><td class="num">3,200.00</td></tr>
+                    <tr><td>Art direction<small>12 h at 85.00</small></td><td class="num">1,020.00</td></tr>
+                    <tr><td>Prop hire <span class="tag-x">Expense</span><small>242.00 + 10% markup</small></td><td class="num">266.20</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><td>Tax at your rate</td><td class="num">0.00</td></tr>
+                    <tr class="total"><td>Total</td><td class="num">4,486.20</td></tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack-panel" id="expenses" aria-labelledby="exp-title">
+      <div class="stack-inner container">
+        <div class="feat swap">
+          <div class="feat-copy">
+            <p class="fig"><b>Fig. 03</b> &middot; A receipt on its way to an invoice</p>
+            <h2 id="exp-title">Expenses</h2>
+            <p class="lead">Photograph the receipt on the shoot, tag it to the client project and mark it billable, and Folio adds it to that client's next invoice at cost or with the markup you set. Studio costs stay on the project for the profit report.</p>
+            <ul class="ticks">
+              <li>Receipts read from a phone photo</li>
+              <li>Billable or studio cost, line by line</li>
+              <li>Markup set per client or per project</li>
+            </ul>
+          </div>
+          <div class="feat-vis">
+            <div class="exp" role="img" aria-label="Sample receipt for a prop hire becoming a billable Folio expense with a ten percent markup, queued for invoice INV-0142.">
+              <div class="receipt" aria-hidden="true">
+                <div class="rh">PROP HOUSE</div>
+                <div class="rl"><span>Backdrop hire</span><span>180.00</span></div>
+                <div class="rl"><span>Stands x2</span><span>62.00</span></div>
+                <div class="rl rt"><span>Total</span><span>242.00</span></div>
+              </div>
+              <svg class="exp-arrow" viewBox="0 0 56 20" aria-hidden="true"><path d="M0 10h52M44 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              <div class="mock exp-card" aria-hidden="true">
+                <div class="mock-bar"><span class="mono">New expense</span><span class="sample-tag">Sample data</span></div>
+                <div class="mock-body">
+                  <div class="kv"><span>Item</span><strong>Prop hire</strong></div>
+                  <div class="kv"><span>Project</span><span>Spring campaign</span></div>
+                  <div class="kv"><span>Billable to client</span><span class="switch"><i></i>Yes</span></div>
+                  <div class="kv"><span>Markup</span><span>10% &rarr; 266.20</span></div>
+                  <div class="kv" style="border:0;padding:0"><span>Goes on</span><strong>INV-0142</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack-panel" id="details" aria-labelledby="det-title">
+      <div class="stack-inner container">
+        <div class="spec-head">
+          <div>
+            <p class="fig"><b>Fig. 04</b> &middot; The rest of the billing week</p>
+            <h2 id="det-title">Details<span class="then">Six things studios check before they move their billing.</span></h2>
+          </div>
+          <p>Everything here comes with every plan unless the pricing table below says otherwise, and none of it needs a bookkeeper to set up.</p>
+        </div>
+        <ul class="spec-grid">
+          <li><h3>Invoice in the client's currency</h3><p>Set a currency per client; reports convert back to your home currency.</p></li>
+          <li><h3>See profit per project</h3><p>Billed, spent and hours logged on one line, per project and per client.</p></li>
+          <li><h3>Track time against the quote</h3><p>Hours logged on a job sit next to what the quote allowed for it.</p></li>
+          <li><h3>Approve team spending</h3><p>Expenses over a limit you set wait for an owner to approve them.</p></li>
+          <li><h3>Hand the books to your accountant</h3><p>Read-only access for your accountant, plus exports to <span class="rp" data-replace="Accounting tools Folio connects to">[REPLACE] accounting tools</span>.</p></li>
+          <li><h3>Keep client data private</h3><p>Security details go here: <span class="rp" data-replace="Hosting region, encryption, two-factor sign-in">[REPLACE] hosting, encryption, 2FA</span>.</p></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- RESULTS (inverted band) -->
+  <section class="section band-dark" id="results" aria-labelledby="res-title">
+    <div class="container">
+      <div class="split-head">
+        <h2 id="res-title">Results<span class="then">Measured by the studios themselves, approved before they appear here.</span></h2>
+        <p>Each card opens with one number a customer tracked over a set period, such as days from invoice to payment or hours a month spent on billing, then their own words on how it happened.</p>
+      </div>
+      <div class="results-row" id="results-row" tabindex="0" aria-label="Customer results, scroll sideways for more">
+        <figure class="r-card inv" data-replace="Approved customer result, quote, name, role, logo">
+          <div class="r-top"><div class="result"><span class="rp">[REPLACE]</span></div><span class="sample-tag">Placeholder</span></div>
+          <p class="r-label">Measured result and period, e.g. days from invoice to payment over 3 months</p>
+          <blockquote><p><span class="rp">[REPLACE]</span> A three-to-four line quote from the studio lead that explains how they got the result, naming the team and a concrete change in how they bill.</p></blockquote>
+          <figcaption><span><strong>Name</strong> <span class="rp">[REPLACE]</span><span class="role">Role, studio</span></span><span class="logo-ph">Logo</span></figcaption>
+        </figure>
+        <figure class="r-card" data-replace="Approved customer result, quote, name, role, logo">
+          <div class="r-top"><div class="result"><span class="rp">[REPLACE]</span></div><span class="sample-tag">Placeholder</span></div>
+          <p class="r-label">Measured result and period, e.g. hours a month spent on billing</p>
+          <blockquote><p><span class="rp">[REPLACE]</span> A quote from a producer or studio manager about what changed, with one specific detail from their week.</p></blockquote>
+          <figcaption><span><strong>Name</strong> <span class="rp">[REPLACE]</span><span class="role">Role, studio</span></span><span class="logo-ph">Logo</span></figcaption>
+        </figure>
+        <figure class="r-card" data-replace="Approved customer result, quote, name, role, logo">
+          <div class="r-top"><div class="result"><span class="rp">[REPLACE]</span></div><span class="sample-tag">Placeholder</span></div>
+          <p class="r-label">Measured result and period, e.g. share of expenses rebilled to clients</p>
+          <blockquote><p><span class="rp">[REPLACE]</span> A quote from a founder about expenses that used to go unbilled and how the studio catches them now.</p></blockquote>
+          <figcaption><span><strong>Name</strong> <span class="rp">[REPLACE]</span><span class="role">Role, studio</span></span><span class="logo-ph">Logo</span></figcaption>
+        </figure>
+      </div>
+      <div class="row-ctrl">
+        <button type="button" data-dir="-1" aria-label="Previous result">&larr;</button>
+        <button type="button" data-dir="1" aria-label="Next result">&rarr;</button>
+        <output id="results-count" aria-live="polite">1 / 3</output>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing" aria-labelledby="price-title">
+    <div class="container">
+      <div class="price-head">
+        <h2 id="price-title">Pricing<span class="then">Every plan starts with a free trial.</span></h2>
+        <fieldset class="bill" style="margin:0">
+          <legend class="sr">Billing period</legend>
+          <label><input type="radio" name="billing" value="monthly" checked><span>Monthly</span></label>
+          <label><input type="radio" name="billing" value="yearly"><span>Yearly</span></label>
+        </fieldset>
+      </div>
+      <p class="price-note">Plan names, prices and limits below are a draft structure. <span class="rp" data-replace="Real plan names, prices with currency, and limits">[REPLACE]</span> each value before launch. Tax terms <span class="rp" data-replace="How tax is shown and charged">[REPLACE]</span>.</p>
+
+      <div class="ptable-wrap">
+        <table class="ptable" id="ptable">
+          <caption class="sr">Folio plans compared feature by feature</caption>
+          <colgroup><col class="f"><col><col><col></colgroup>
+          <thead>
+            <tr>
+              <th scope="col"><span class="mono" style="color:var(--muted)">Compare plans</span></th>
+              <th scope="col" class="t1" data-plan="Solo"><span class="plan-name">Solo</span><span class="plan-for">One person billing their own clients</span><span class="plan-price"><span class="rp">[REPLACE]</span></span><span class="plan-per" data-per>per month</span><a class="btn" href="#" data-replace="Trial sign-up link, Solo">Try Solo free</a></th>
+              <th scope="col" class="t2" data-plan="Studio"><span class="plan-name">Studio</span><span class="plan-for">A small team sharing clients and expenses</span><span class="plan-price"><span class="rp">[REPLACE]</span></span><span class="plan-per" data-per>per month</span><a class="btn" href="#" data-replace="Trial sign-up link, Studio">Try Studio free</a></th>
+              <th scope="col" class="t3" data-plan="Agency"><span class="plan-name">Agency</span><span class="plan-for">Several teams, approvals and an accountant</span><span class="plan-price"><span class="rp">[REPLACE]</span></span><span class="plan-per" data-per>per month</span><a class="btn" href="#" data-replace="Trial sign-up link, Agency">Try Agency free</a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="grp"><th scope="colgroup" colspan="1">Billing</th><td class="t1"></td><td class="t2"></td><td class="t3"></td></tr>
+            <tr><th scope="row">Quotes and invoices</th><td class="t1"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t2"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t3"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td></tr>
+            <tr><th scope="row">Retainer and recurring invoices</th><td class="t1"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t2"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t3"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td></tr>
+            <tr><th scope="row">Payment reminders</th><td class="t1"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t2"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t3"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td></tr>
+            <tr><th scope="row">Invoices in the client's currency</th><td class="t1"><span class="no" aria-hidden="true"></span><span class="sr">Not included</span></td><td class="t2"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t3"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td></tr>
+            <tr class="grp"><th scope="colgroup" colspan="1">Expenses</th><td class="t1"></td><td class="t2"></td><td class="t3"></td></tr>
+            <tr><th scope="row">Receipt capture from a phone</th><td class="t1"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t2"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t3"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td></tr>
+            <tr><th scope="row">Rebill expenses with markup</th><td class="t1"><span class="no" aria-hidden="true"></span><span class="sr">Not included</span></td><td class="t2"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t3"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td></tr>
+            <tr><th scope="row">Spending approvals</th><td class="t1"><span class="no" aria-hidden="true"></span><span class="sr">Not included</span></td><td class="t2"><span class="no" aria-hidden="true"></span><span class="sr">Not included</span></td><td class="t3"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td></tr>
+            <tr class="grp"><th scope="colgroup" colspan="1">Team</th><td class="t1"></td><td class="t2"></td><td class="t3"></td></tr>
+            <tr><th scope="row">People</th><td class="t1">1</td><td class="t2"><span class="rp">[REPLACE]</span></td><td class="t3"><span class="rp">[REPLACE]</span></td></tr>
+            <tr><th scope="row">Project profit reports</th><td class="t1"><span class="no" aria-hidden="true"></span><span class="sr">Not included</span></td><td class="t2"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t3"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td></tr>
+            <tr><th scope="row">Accountant access</th><td class="t1"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t2"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td><td class="t3"><span class="yes" aria-hidden="true"></span><span class="sr">Included</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ptabs" id="ptabs"></div>
+
+      <div class="doubts" id="faq" aria-labelledby="faq-title">
+        <h3 id="faq-title">Questions about plans, trials and cancelling</h3>
+        <dl>
+          <div><dt>Is there a free trial?</dt><dd>Yes, on every plan. Length <span class="rp">[REPLACE]</span> days; card needed: <span class="rp">[REPLACE]</span>.</dd></div>
+          <div><dt>Can I cancel at any time?</dt><dd>Yes, from Settings. Notice period and what happens to your data: <span class="rp">[REPLACE]</span>.</dd></div>
+          <div><dt>Are there setup fees?</dt><dd>Setup fee and how tax is added at checkout: <span class="rp">[REPLACE]</span>.</dd></div>
+          <div><dt>Can I move clients and invoices from my old tool?</dt><dd>Yes, clients and open invoices import from a spreadsheet. Direct imports: <span class="rp">[REPLACE]</span>.</dd></div>
+          <div><dt>Can I change plans later?</dt><dd>Yes, up or down from Settings. How the change is charged: <span class="rp">[REPLACE]</span>.</dd></div>
+          <div><dt>Does my accountant need a paid seat?</dt><dd>No. Accountant access is read-only and comes with every plan.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container close-band">
+    <h2 class="line-reveal" data-reveal><span><span>Send your next invoice</span></span><span><span>from Folio</span></span></h2>
+    <p>Add your studio, one client and one project, and the first invoice can go out in the same sitting. Free trial terms: <span class="rp">[REPLACE]</span>.</p>
+    <div class="close-actions">
+      <a class="btn btn--accent" href="#pricing">Start your free trial <span class="arr" aria-hidden="true">&rarr;</span></a>
+      <button class="btn btn--ghost" type="button" id="demo-open">Book a demo</button>
+    </div>
+  </div>
+
+  <div class="container foot-grid">
+    <div class="brand-block">
+      <a class="logo" href="#main"><span class="logo-mark" aria-hidden="true"></span>Folio</a>
+      <p class="tag">Invoices and expenses for creative studios.</p>
+      <p class="contact"><span class="rp" data-replace="Real contact email">[REPLACE] hello@your-domain</span></p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <details open><summary>Product</summary><ul><li><a href="#invoices">Invoices</a></li><li><a href="#expenses">Expenses</a></li><li><a href="#details">Details</a></li><li><a href="#pricing">Pricing</a></li></ul></details>
+      <details open><summary>Customers</summary><ul><li><a href="#customers">Case studies</a></li><li><a href="#results">Results</a></li><li><a href="#faq">Plan questions</a></li></ul></details>
+      <details open><summary>Resources</summary><ul><li><a href="#" data-replace="Help centre URL">Help centre</a></li><li><a href="#" data-replace="Changelog URL">Changelog</a></li><li><a href="#" data-replace="Status page URL">Status</a></li></ul></details>
+      <details open><summary>Legal</summary><ul><li><a href="#" data-replace="Privacy policy URL">Privacy</a></li><li><a href="#" data-replace="Terms URL">Terms</a></li><li><a href="#" data-replace="Security page URL">Security</a></li></ul></details>
+    </nav>
+  </div>
+
+  <div class="container foot-bottom">
+    <span>&copy; 2026 Folio &middot; company name <span class="rp" data-replace="Legal company name">[REPLACE]</span></span>
+    <span>Made with care in <span class="rp" data-replace="City">[REPLACE]</span></span>
+  </div>
+
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice">
+      <circle class="s-sun" cx="860" cy="170" r="84" fill="var(--primary-200)"/>
+      <text class="wordmark" x="720" y="300" text-anchor="middle" font-size="290" fill="var(--secondary-100)">Folio</text>
+      <path d="M0 214 C 180 176, 360 166, 520 196 S 860 236, 1040 190 S 1320 156, 1440 180 V340 H0Z" fill="var(--secondary-200)"/>
+      <path d="M0 256 C 200 222, 420 232, 600 254 S 980 276, 1180 238 S 1380 222, 1440 228 V340 H0Z" fill="var(--primary-100)"/>
+      <path d="M0 280 C 300 270, 560 278, 720 276 S 1160 266, 1440 274 V340 H0Z" fill="var(--secondary-300)"/>
+      <path d="M712 276 L728 276 L860 340 L580 340Z" fill="var(--neutral-50)"/>
+      <g class="s-walk" fill="var(--neutral-800)">
+        <g transform="translate(716 284) scale(.6)"><circle cx="0" cy="-14" r="3"/><rect x="-2.5" y="-10" width="5" height="12"/></g>
+        <g transform="translate(728 296) scale(.8)"><circle cx="0" cy="-14" r="3"/><rect x="-2.5" y="-10" width="5" height="12"/></g>
+        <g transform="translate(700 312) scale(1)"><circle cx="0" cy="-14" r="3"/><rect x="-2.5" y="-10" width="5" height="12"/></g>
+        <g transform="translate(748 326) scale(1.2)"><circle cx="0" cy="-14" r="3"/><rect x="-2.5" y="-10" width="5" height="12"/></g>
+      </g>
+    </svg>
+  </div>
+</footer>
+
+<dialog class="ds" id="demo" aria-labelledby="demo-title">
+  <h2 id="demo-title">Book a demo</h2>
+  <p>A short call where we set up one of your real projects in Folio with you. The booking link and the length of the call go here: <span class="rp" data-replace="Demo booking link and call length">[REPLACE]</span>.</p>
+  <div class="row">
+    <a class="btn" href="#" data-replace="Demo booking link">Pick a time</a>
+    <button class="btn btn--ghost" type="button" id="demo-close">Close</button>
+  </div>
+</dialog>
+
+<script>
+document.documentElement.classList.add('js');
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Headline line reveal: hero on load (max 1.2s wait for fonts), closing headline on view */
+  const hero = document.querySelector('[data-reveal="load"]');
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1200))]).then(() => hero && hero.classList.add('is-in'));
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-reveal]:not([data-reveal="load"])').forEach((el) => io.observe(el));
+
+  /* Phone menu: top sheet with focus trap, Esc, scroll lock */
+  const header = document.getElementById('top-bar');
+  const btn = header.querySelector('.menu-btn');
+  const main = document.getElementById('main');
+  const foot = document.querySelector('.site-footer');
+  const setMenu = (open) => {
+    header.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close' : 'Menu');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    main.inert = open; foot.inert = open;
+    if (open) header.querySelector('#menu a').focus(); else btn.focus();
+  };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  header.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => { if (header.classList.contains('is-open')) { header.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu'); document.documentElement.style.overflow = ''; main.inert = false; foot.inert = false; } }));
+  header.addEventListener('keydown', (e) => {
+    if (!header.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { setMenu(false); return; }
+    if (e.key !== 'Tab') return;
+    const f = [...header.querySelectorAll('a, button')].filter((el) => el.offsetParent !== null);
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  matchMedia('(min-width: 768px)').addEventListener('change', (m) => { if (m.matches && header.classList.contains('is-open')) setMenu(false); });
+
+  /* Current section in the nav (marked with a dot / the word Current) */
+  const links = [...document.querySelectorAll('.nav-links a, .menu-panel a.row')];
+  const ids = ['invoices', 'expenses', 'results', 'pricing'];
+  const spy = () => {
+    let cur = null;
+    for (const id of ids) { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = id; }
+    const p = document.getElementById('pricing'); if (p && p.getBoundingClientRect().bottom < 0) cur = null;
+    links.forEach((a) => { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', spy, { passive: true }); spy();
+
+  /* Stacked panels: panels taller than the screen scroll normally */
+  const panels = document.querySelectorAll('.stack-panel');
+  const check = () => panels.forEach((p) => p.classList.toggle('is-tall', p.scrollHeight > innerHeight + 2));
+  addEventListener('resize', check); addEventListener('load', check); check();
+
+  /* Results swipe row: count + previous / next */
+  const row = document.getElementById('results-row');
+  const out = document.getElementById('results-count');
+  const cards = [...row.children];
+  const ctrls = document.querySelectorAll('.row-ctrl button');
+  const idx = () => { let best = 0, d = Infinity; cards.forEach((c, i) => { const x = Math.abs(c.offsetLeft - row.offsetLeft - row.scrollLeft); if (x < d) { d = x; best = i; } }); return best; };
+  const upd = () => { const i = idx(); out.textContent = (i + 1) + ' / ' + cards.length; ctrls[0].disabled = i === 0; ctrls[1].disabled = i === cards.length - 1; };
+  row.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+  ctrls.forEach((b) => b.addEventListener('click', () => { const i = Math.max(0, Math.min(cards.length - 1, idx() + Number(b.dataset.dir))); row.scrollTo({ left: cards[i].offsetLeft - row.offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' }); }));
+  upd();
+
+  /* Billing switch */
+  document.querySelectorAll('input[name="billing"]').forEach((r) => r.addEventListener('change', () => {
+    const yearly = document.querySelector('input[name="billing"]:checked').value === 'yearly';
+    document.querySelectorAll('[data-per]').forEach((el) => { el.textContent = yearly ? 'per year, billed once' : 'per month'; });
+  }));
+
+  /* Phone pricing: one plan at a time, built from the table */
+  const table = document.getElementById('ptable');
+  const tabsHost = document.getElementById('ptabs');
+  const plans = [...table.querySelectorAll('thead th[data-plan]')];
+  const list = document.createElement('div'); list.className = 'ptab-list'; list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', 'Plans');
+  tabsHost.appendChild(list);
+  const panelsP = plans.map((th, i) => {
+    const name = th.dataset.plan;
+    const tab = document.createElement('button'); tab.type = 'button'; tab.setAttribute('role', 'tab'); tab.id = 'ptab-' + i; tab.textContent = name; tab.setAttribute('aria-controls', 'ppanel-' + i);
+    list.appendChild(tab);
+    const panel = document.createElement('div'); panel.className = 'ptab-panel'; panel.id = 'ppanel-' + i; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tab.id);
+    const headClone = th.cloneNode(true); headClone.querySelector('.btn').remove();
+    panel.innerHTML = headClone.innerHTML;
+    const b = th.querySelector('.btn').cloneNode(true); panel.appendChild(b);
+    let ul = null;
+    table.querySelectorAll('tbody tr').forEach((tr) => {
+      if (tr.classList.contains('grp')) { const h = document.createElement('h4'); h.textContent = tr.querySelector('th').textContent; panel.appendChild(h); ul = document.createElement('ul'); panel.appendChild(ul); return; }
+      const li = document.createElement('li');
+      li.innerHTML = '<span>' + tr.querySelector('th').innerHTML + '</span><span>' + tr.querySelectorAll('td')[i].innerHTML + '</span>';
+      ul.appendChild(li);
+    });
+    tabsHost.appendChild(panel);
+    return { tab, panel };
+  });
+  const pick = (n, focus) => panelsP.forEach(({ tab, panel }, i) => { const on = i === n; tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1; panel.hidden = !on; if (on && focus) tab.focus(); });
+  panelsP.forEach(({ tab }, i) => {
+    tab.addEventListener('click', () => pick(i));
+    tab.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') pick((i + 1) % panelsP.length, true); if (e.key === 'ArrowLeft') pick((i + panelsP.length - 1) % panelsP.length, true); });
+  });
+  pick(1);
+
+  /* Footer link groups: open on wide screens, folded on phones */
+  const wide = matchMedia('(min-width: 768px)');
+  const groups = document.querySelectorAll('.foot-nav details');
+  const setGroups = () => groups.forEach((d) => { d.open = wide.matches; });
+  wide.addEventListener('change', setGroups); setGroups();
+
+  /* Demo sheet */
+  const ds = document.getElementById('demo');
+  document.getElementById('demo-open').addEventListener('click', () => ds.showModal());
+  document.getElementById('demo-close').addEventListener('click', () => ds.close());
+  ds.addEventListener('click', (e) => { if (e.target === ds) ds.close(); });
+})();
+</script>
+</body>
+</html>

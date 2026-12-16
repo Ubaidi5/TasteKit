@@ -1,0 +1,10 @@
+# Build log: Lahore neighbourhood bakery (TasteKit)
+
+- Built one self-contained `index.html` (inline CSS/JS, Google Fonts only) from the TasteKit spec: Warm Organic direction, Young Serif + Figtree, olive/terracotta palette on cream, paper grain, colour chapters per section.
+- Sections: sticky header (phone: bottom Call / Directions / WhatsApp bar and a fullscreen dialog menu), filmstrip hero with five numbered tiles, a pinned scroll story where a cake builds layer by layer as the four WhatsApp order steps play, a heritage block with layered rise, a dotted-leader menu with allergen note, a reviews block left as a placeholder, a WhatsApp order form, and a footer with a drawn map and hours table.
+- Changed the restaurant spec to fit the brief: "Reserve" became "Order a cake on WhatsApp", the private-dining enquiry became a cake order form that writes the WhatsApp message (wa.me link, no fake number), and the ingredient-drop story became cake layers stacking one per order step.
+- No photos: every image slot is an SVG drawing in palette colours or a labelled placeholder frame, each tagged "[REPLACE] photo".
+- Nothing invented: name, address, phone, hours, prices, founding year, flavours, ratings and reviews are all visible `[REPLACE]` chips. A `BAKERY` config at the top of the script turns the WhatsApp, call and maps links on once real details are added.
+- Motion: pinned story (CSS scroll timeline with a JS fallback), layered rise, a 40px drift on the hero strip, one word-rise heading, a gentle float on the order chips, a one-time pin drop and press feedback. With reduced motion, the story shows as a still image with a plain list and nothing else moves.
+- Tools: `npx -y -p tastekit-mcp@0.3.2 tastekit decide …` (spec in `tastekit-spec.md`), `tastekit nav/hero/story/contact/footer/backgrounds/recipes …` for recipes, `tastekit audit index.html` (result: 0 errors, 0 warnings, 1 note about corner radii).
+- Checked with Playwright/Chromium at 1440, 390 and 320px: no horizontal overflow. Fixed the header tint, an invisible footer button label, the rating placeholder and wrapping footer buttons. Screenshots are in `_check/`.

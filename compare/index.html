@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>With or without TasteKit · TasteKit by KarachiSol</title>
+<meta name="description" content="The same one-line brief, built twice by the same AI model under the same rules: once with TasteKit, once without. Shown blind as A and B. Guess which is which.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+
+:root {
+  --paper: #f1eee7; --paper-2: #e8e3d8; --paper-3: #ddd6c8; --ink: #15130f; --ink-2: #3b372f; --muted: #756e60;
+  --rule: rgba(21, 19, 15, .14); --rule-strong: rgba(21, 19, 15, .32); --accent: #d24f29;
+  --night: #121110; --night-2: #1d1b17; --night-rule: rgba(241, 238, 231, .14); --night-muted: #a59e8f;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif; --sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gutter: clamp(20px, 4vw, 64px); --ease: cubic-bezier(.22, 1, .36, 1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+::selection { background: var(--accent); color: var(--paper); }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; font-feature-settings: "tnum"; }
+.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; transform: translateY(-160%); transition: transform .25s var(--ease); }
+.skip-link:focus { transform: none; }
+.u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 2px; }
+.u:hover, .u:focus-visible, .u[aria-current="page"] { background-size: 100% 1px; }
+
+/* top bar: one calm row (mark, where you are with previous/next, the labs button), and every lab one click away in a panel */
+.bar { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
+  min-height: 64px; padding: 8px var(--gutter); background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid transparent; transition: border-color .4s var(--ease), background .3s; }
+.bar.is-stuck, .bar.is-open { border-bottom-color: var(--rule); }
+.bar.is-open { background: var(--paper); }
+.mark { justify-self: start; display: inline-flex; align-items: baseline; gap: 10px; font: 400 27px/1 var(--serif); letter-spacing: -.01em; padding-block: 9px; }
+.mark sup { font: 500 10px/1 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.here { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.here-step { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 17px; color: var(--muted); transition: background .3s, color .3s; }
+.here-step:hover, .here-step:focus-visible { background: var(--paper-2); color: var(--ink); }
+.here-step[aria-disabled="true"] { opacity: .3; pointer-events: none; }
+.here-now { display: inline-flex; align-items: baseline; gap: 10px; padding: 0 6px; white-space: nowrap; }
+.here-now span { font: 500 10px/1 var(--mono); color: var(--muted); letter-spacing: .04em; }
+.here-now b { font: 400 22px/1 var(--serif); letter-spacing: -.005em; }
+.here-now i { font: 500 10px/1 var(--mono); color: var(--muted); font-style: normal; letter-spacing: .04em; }
+.bar-end { justify-self: end; display: flex; gap: 8px 20px; align-items: center; }
+.bar-end > a { font-size: 14px; font-weight: 500; padding-block: 12px; }
+.try { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .3s var(--ease); }
+.try i { font-style: normal; transition: transform .4s var(--ease); }
+.try:hover, .try:focus-visible { background: var(--accent); }
+.try:hover i { transform: translateX(3px); }
+.try[aria-current="page"] { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
+.labs-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 18px; border: 1px solid var(--rule-strong); border-radius: 999px; background: transparent; cursor: pointer; font-size: 14px; font-weight: 500; transition: background .3s, color .3s, border-color .3s; }
+.labs-btn span { font: 500 10px/1 var(--mono); color: var(--muted); }
+.labs-btn svg { width: 12px; height: 12px; transition: transform .45s var(--ease); }
+.labs-btn:hover { border-color: var(--ink); }
+.bar.is-open .labs-btn { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.bar.is-open .labs-btn span { color: var(--paper-3); }
+.bar.is-open .labs-btn svg { transform: rotate(45deg); }
+.labs-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: 0 30px 60px -30px rgba(21, 19, 15, .35);
+  padding: 28px var(--gutter) 34px; max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
+.labs-panel[hidden] { display: none; }
+.bar.is-open .labs-panel { animation: labs-in .45s var(--ease); }
+@keyframes labs-in { from { opacity: 0; transform: translateY(-8px); } }
+.labs-in { display: grid; grid-template-columns: 200px repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 44px); }
+.labs-intro { display: flex; flex-direction: column; gap: 14px; }
+.labs-intro p { margin: 0; color: var(--muted); font-size: 14px; max-width: 24ch; }
+.labs-intro a { font-size: 14px; font-weight: 500; padding-block: 6px; align-self: start; }
+.labs-intro a[aria-current="page"] { color: var(--accent); }
+.labs-intro a.labs-try { font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.05; padding: 8px 0 10px; }
+.labs-intro a.labs-try small { display: block; font: 400 10.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; margin-top: 4px; }
+.labs-g h3 { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font: 400 21px/1.1 var(--serif); }
+.labs-g h3 em { color: var(--muted); }
+.labs-g a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-items: baseline; padding: 9px 0; min-height: 44px; }
+.labs-g a span { font: 500 10px/1 var(--mono); color: var(--muted); grid-row: span 2; padding-top: 3px; }
+.labs-g a b { font-weight: 500; font-size: 15px; transition: transform .4s var(--ease); }
+.labs-g a small { font: 400 10.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.labs-g a:hover b, .labs-g a:focus-visible b { transform: translateX(5px); }
+.labs-g a[aria-current="page"] b { color: var(--accent); }
+.labs-g a[aria-current="page"] small::after { content: " · you are here"; color: var(--accent); }
+.labs-scrim { position: fixed; inset: 0; z-index: 49; background: rgba(21, 19, 15, .28); opacity: 0; pointer-events: none; transition: opacity .35s var(--ease); }
+.bar.is-open + .labs-scrim { opacity: 1; pointer-events: auto; }
+@media (max-width: 1100px) { .labs-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; } .labs-intro { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; } .labs-intro p { max-width: none; flex-basis: 100%; } }
+@media (max-width: 860px) {
+  .bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .here { display: none; }
+  .bar-end > a:not(.try) { display: none; }
+  .bar-end { gap: 8px; }
+  .labs-panel { height: calc(100dvh - 64px); padding-bottom: 48px; }
+  .labs-in { grid-template-columns: minmax(0, 1fr); }
+  .labs-intro > a { display: none; }
+  .labs-intro a.labs-all, .labs-intro a.labs-try { display: block; }
+}
+@media (max-width: 430px) { .mark sup { display: none; } .try { padding: 0 14px; } .labs-btn { padding: 0 14px; } .labs-btn span { display: none; } }
+@media (max-width: 340px) { .try i { display: none; } }
+
+/* reveal */
+.rv { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; }
+.rv-clip { clip-path: inset(12% 0 0 0 round 12px); transition: clip-path 1.3s var(--ease); transition-delay: var(--d, 0s); }
+.rv-clip.in { clip-path: inset(0 0 0 0 round 12px); }
+@media (prefers-reduced-motion: reduce) { .rv, .rv-clip { opacity: 1; transform: none; clip-path: none; transition: none; } }
+
+/* footer: the labs read top to bottom as one page, with the page drawn beside them */
+.foot { background: var(--night); color: var(--paper); padding: clamp(64px, 9vw, 128px) var(--gutter) 0; overflow: hidden; }
+.foot-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) 24px; padding-bottom: clamp(48px, 5vw, 80px); }
+.foot-intro { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 28px; }
+.foot-lede { font: 400 clamp(32px, 3.4vw, 52px)/1.04 var(--serif); letter-spacing: -.012em; margin: 0; max-width: 13ch; }
+.foot-lede em { color: var(--night-muted); }
+.foot-sub { margin: 0; max-width: 36ch; color: var(--night-muted); font-size: 15px; }
+.foot-sub b { color: var(--paper); font-weight: 500; }
+.foot-cmd { display: grid; gap: 10px; max-width: 520px; }
+.foot-cmd .mono { color: var(--night-muted); }
+.foot-cmd-alt { margin: 0; color: var(--night-muted); font-size: 13px; line-height: 1.5; }
+.foot-cmd-alt code { font: 400 12px/1.4 var(--mono); color: var(--paper); overflow-wrap: anywhere; }
+.foot-cmd div { display: flex; align-items: center; gap: 8px; border: 1px solid var(--night-rule); border-radius: 10px; background: var(--night-2); padding: 6px 6px 6px 14px; min-width: 0; }
+.foot-cmd div code { flex: 1; min-width: 0; font: 400 12.5px/1.5 var(--mono); white-space: normal; overflow-wrap: anywhere; padding-block: 8px; }
+.foot-cmd button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--paper); color: var(--night); font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.foot-links a { padding-block: 11px; font-size: 15px; }
+.foot-hire { margin: 0; color: var(--night-muted); font-size: 14px; line-height: 1.6; }
+.foot-hire a { color: var(--paper); display: inline-block; padding-block: 8px; margin-right: 18px; }
+.foot-map { grid-column: 6 / -1; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
+.foot-map > .mono { grid-column: 1 / -1; color: var(--night-muted); display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--night-rule); }
+.foot-page { margin-top: 26px; align-self: start; position: sticky; top: 120px; display: grid; gap: 4px; padding: 10px 8px; border: 1px solid var(--night-rule); border-radius: 12px; }
+.foot-page i { display: block; height: var(--h); border-radius: 3px; background: rgba(241, 238, 231, .13); transition: background .35s var(--ease), transform .35s var(--ease); }
+.foot-page i.on { background: rgba(241, 238, 231, .42); }
+.foot-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); }
+.foot-g { padding-top: 26px; }
+.foot-g + .foot-g { padding-top: 40px; }
+.foot-g h3 { margin: 0 0 6px; font: 400 22px/1.1 var(--serif); }
+.foot-g h3 em { color: var(--night-muted); }
+.foot-g a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 10px; min-height: 44px; padding-block: 11px; border-bottom: 1px solid var(--night-rule); }
+.foot-g a span:first-child { font: 500 10px/1 var(--mono); color: var(--night-muted); }
+.foot-g a b { font-weight: 500; font-size: 15.5px; transition: transform .45s var(--ease), color .3s; }
+.foot-g a small { font: 400 11px/1 var(--mono); color: var(--night-muted); letter-spacing: .02em; }
+.foot-g a:hover b, .foot-g a:focus-visible b { transform: translateX(6px); color: #fff; }
+.foot-g a[aria-current="page"] b { color: var(--accent); }
+.foot-g a[aria-current="page"] small::after { content: " · here"; color: var(--accent); }
+.foot-word { font: 400 clamp(110px, 27vw, 430px)/.72 var(--serif); letter-spacing: -.045em; margin: 0; padding-top: .12em; white-space: nowrap; transform: translateY(.1em); border-top: 1px solid var(--night-rule); }
+.foot-meta { display: flex; justify-content: space-between; gap: 10px 24px; padding: 22px 0 26px; color: var(--night-muted); border-top: 1px solid var(--night-rule); position: relative; z-index: 1; background: var(--night); flex-wrap: wrap; }
+@media (max-width: 1180px) { .foot-intro { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } .foot-map { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .foot-intro { display: flex; align-items: stretch; }
+  .foot-cmd div code { white-space: normal; overflow-wrap: anywhere; }
+  .foot-cmd button { min-height: 44px; padding: 0 14px; }
+  .foot-map { grid-template-columns: minmax(0, 1fr); }
+  .foot-page { display: none; }
+  .foot-groups { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+main { display: block; }
+.cmp-intro { padding: clamp(32px, 6vh, 80px) var(--gutter) clamp(32px, 5vh, 64px); }
+.cmp-intro .intro-k { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; color: var(--muted); padding-bottom: 18px; margin: 0 0 clamp(24px, 4.5vh, 52px); border-bottom: 1px solid var(--rule); }
+.cmp-intro h1 { margin: 0; font: 400 clamp(44px, 7vw, 116px)/.94 var(--serif); letter-spacing: -.035em; max-width: 14ch; }
+.cmp-intro h1 em { color: var(--muted); }
+.cmp-lede { margin: clamp(20px, 3vh, 32px) 0 0; max-width: 58ch; font-size: clamp(17px, 1.4vw, 19px); color: var(--ink-2); }
+.rules { margin: clamp(28px, 4vh, 44px) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 32px; border-top: 1px solid var(--rule); }
+.rules li { padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
+.rules b { display: block; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.rules code { font: 400 13px/1.4 var(--mono); }
+.jump { margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.jump a { padding-block: 10px; font-size: 15px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; min-width: 64px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; font-size: 16px; font-weight: 500; cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease); }
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--paper); }
+
+.pair { padding: clamp(40px, 7vh, 88px) var(--gutter); border-top: 1px solid var(--rule); }
+.pair-head { display: grid; gap: 10px; margin-bottom: clamp(24px, 4vh, 40px); }
+.pair-head .mono { color: var(--muted); margin: 0; }
+.pair-head h2 { margin: 0; font: 400 clamp(28px, 3.6vw, 52px)/1.04 var(--serif); letter-spacing: -.02em; max-width: 24ch; }
+.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+.side { margin: 0; min-width: 0; }
+.side-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.side-letter { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 400 24px/1 var(--serif); }
+.side-tag { padding: 7px 10px; border-radius: 999px; border: 1px solid var(--rule-strong); color: var(--ink-2); }
+.side-tag.is-tk { background: var(--accent); border-color: var(--accent); color: #fff; }
+.side-open { margin-left: auto; font-size: 15px; font-weight: 500; padding-block: 10px; }
+.shots { display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 24%, 160px); gap: 12px; align-items: start; }
+.shot { overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-2); scrollbar-width: thin; }
+.shot img { width: 100%; height: auto; }
+.shot--desk, .shot--phone { height: clamp(360px, 62vh, 640px); }
+.shot--phone { border-radius: 18px; }
+.shot--none { display: grid; place-items: center; min-height: 240px; font-weight: 500; }
+.side-files { margin: 12px 0 0; color: var(--muted); }
+.side-files a { padding-block: 8px; display: inline-block; color: var(--ink); }
+.side-note { margin: 6px 0 0; font-size: 14px; color: var(--muted); max-width: 52ch; }
+.guess { margin-top: clamp(24px, 4vh, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.guess-q { margin: 0; font: 400 clamp(22px, 2.2vw, 30px)/1.1 var(--serif); }
+.guess-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.guess-skip { border: 0; background: none; padding: 12px 2px; font-size: 15px; color: var(--muted); cursor: pointer; }
+.guess-out { flex-basis: 100%; margin: 0; font-size: 16px; color: var(--ink-2); }
+.guess-out:empty { display: none; }
+.guess.is-done .guess-btns { display: none; }
+
+.cmp-end { padding: clamp(40px, 7vh, 88px) var(--gutter); border-top: 1px solid var(--rule); display: grid; gap: 16px; }
+.cmp-end h2 { margin: 0; font: 400 clamp(30px, 4vw, 56px)/1 var(--serif); letter-spacing: -.02em; }
+.cmp-end p { margin: 0; max-width: 60ch; color: var(--ink-2); }
+.cmp-end .jump a { font-weight: 500; }
+
+@media (max-width: 860px) {
+  .sides { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .shot--desk, .shot--phone { height: clamp(320px, 56vh, 520px); }
+}
+@media (max-width: 420px) { .shots { grid-template-columns: minmax(0, 1fr) 92px; gap: 8px; } }
+
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar" id="bar">
+  <a class="mark" href="../index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
+  <div class="here"><a class="here-step" href="../index.html" aria-label="Previous: all work" title="All work">←</a><p class="here-now" aria-label="You are on With or without"><b>With or without</b></p><a class="here-step" href="../nav-lab/index.html" aria-label="Next: Nav Lab" title="Nav Lab">→</a></div>
+  <div class="bar-end"><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a><a class="try" href="../playground/index.html">Try a brief <i aria-hidden="true">→</i></a><button class="labs-btn" type="button" aria-expanded="false" aria-controls="labs-panel" data-labs>All labs <span>15</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></div>
+  <nav class="labs-panel" id="labs-panel" aria-label="All labs, in page order" hidden>
+    <div class="labs-in">
+      <div class="labs-intro"><a class="labs-try u" href="../playground/index.html">Try a brief →<small>Type one line, see every pick live</small></a><p>Every section of a page, each a catalog of recipes with a desktop and a phone plan. In page order.</p><a class="u labs-all" href="../index.html#work">All work →</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a></div>
+      <div class="labs-g"><h3>Top of <em>the page</em></h3><a href="../nav-lab/index.html"><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html"><b>Hero Lab</b><small>29 heroes</small></a><a href="../motion-stories-lab/index.html"><b>Motion Stories Lab</b><small>21 stories</small></a><a href="../backgrounds-lab/index.html"><b>Backgrounds Lab</b><small>24 surfaces</small></a></div>
+      <div class="labs-g"><h3>What <em>it is</em></h3><a href="../stats-lab/index.html"><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html"><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html"><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html"><b>How It Works Lab</b><small>23 recipes</small></a></div>
+      <div class="labs-g"><h3>Why <em>trust it</em></h3><a href="../team-lab/index.html"><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html"><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html"><b>Testimonials Lab</b><small>23 recipes</small></a></div>
+      <div class="labs-g"><h3>Close <em>the page</em></h3><a href="../faq-lab/index.html"><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html"><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html"><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html"><b>Moments Lab</b><small>8 moments</small></a></div>
+    </div>
+  </nav>
+</header>
+<div class="labs-scrim" data-labs-close aria-hidden="true"></div>
+<main id="main">
+  <section class="cmp-intro" aria-labelledby="cmp-title">
+    <p class="intro-k mono"><span>With or without</span><span>tastekit-mcp@0.3.2 · 16 December 2026</span></p>
+    <h1 id="cmp-title">Same brief, same AI. <em>One had TasteKit.</em></h1>
+    <p class="cmp-lede">Each brief below was built twice by the same AI model, under the same written rules. One build first asked TasteKit for a design decision; the other designed on its own. A coin flip decided which build is A and which is B. Look at both, pick the one you think used TasteKit, then see.</p>
+    <ul class="rules">
+      <li><b>Same model, same rules</b>One self-contained page, no photos for either, no invented reviews, numbers or contacts. <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/PROMPTS.md" rel="noopener">The exact prompts&nbsp;↗</a></li>
+      <li><b>One take each</b>Each build checked its page once at desktop and phone width and stopped. Nothing was edited afterwards.</li>
+      <li><b>Nothing left out</b>Every build made for this page is shown, whichever way it went.</li>
+      <li><b>The only difference</b>The TasteKit build ran <code>tastekit decide</code> (tastekit-mcp@0.3.2) and built from that spec.</li>
+    </ul>
+    <nav class="jump" aria-label="Briefs on this page"><a class="u" href="#bakery">Bakery ↓</a><a class="u" href="#physio">Physiotherapy clinic ↓</a><a class="u" href="#invoicing">SaaS app ↓</a></nav>
+  </section>
+
+  <section class="pair" id="bakery" aria-labelledby="bakery-title" data-tastekit="a">
+      <header class="pair-head">
+        <p class="mono">Bakery</p>
+        <h2 id="bakery-title">“Neighbourhood bakery in Lahore that takes custom cake orders on WhatsApp”</h2>
+      </header>
+      <div class="sides">
+        <figure class="side" data-side="a">
+          <figcaption class="side-head"><span class="side-letter">A</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="bakery/a/index.html">Open A live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build A for “Neighbourhood bakery in Lahore that takes custom cake orders on WhatsApp”, desktop, full page (scrolls)"><img src="bakery/a-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build A, phone, full page (scrolls)"><img src="bakery/a-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/bakery/a/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a> · <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/bakery/a/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a></p>
+          
+        </figure>
+        <figure class="side" data-side="b">
+          <figcaption class="side-head"><span class="side-letter">B</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="bakery/b/index.html">Open B live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build B for “Neighbourhood bakery in Lahore that takes custom cake orders on WhatsApp”, desktop, full page (scrolls)"><img src="bakery/b-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build B, phone, full page (scrolls)"><img src="bakery/b-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/bakery/b/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a></p>
+          
+        </figure>
+      </div>
+      <div class="guess" data-guess>
+        <p class="guess-q">Which one used TasteKit?</p>
+        <div class="guess-btns"><button type="button" class="btn" data-pick="a">A</button><button type="button" class="btn" data-pick="b">B</button><button type="button" class="guess-skip u" data-pick="">Just show me</button></div>
+        <p class="guess-out" data-out aria-live="polite"></p>
+      </div>
+    </section>
+
+  <section class="pair" id="physio" aria-labelledby="physio-title" data-tastekit="b">
+      <header class="pair-head">
+        <p class="mono">Physiotherapy clinic</p>
+        <h2 id="physio-title">“Physiotherapy clinic in Karachi that also does home visits”</h2>
+      </header>
+      <div class="sides">
+        <figure class="side" data-side="a">
+          <figcaption class="side-head"><span class="side-letter">A</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="physio/a/index.html">Open A live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build A for “Physiotherapy clinic in Karachi that also does home visits”, desktop, full page (scrolls)"><img src="physio/a-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build A, phone, full page (scrolls)"><img src="physio/a-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/physio/a/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a></p>
+          
+        </figure>
+        <figure class="side" data-side="b">
+          <figcaption class="side-head"><span class="side-letter">B</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="physio/b/index.html">Open B live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build B for “Physiotherapy clinic in Karachi that also does home visits”, desktop, full page (scrolls)"><img src="physio/b-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build B, phone, full page (scrolls)"><img src="physio/b-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/physio/b/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a> · <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/physio/b/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>This build broke one rule: it loaded its two fonts from Fontshare instead of Google Fonts. It is shown as built.</p>
+        </figure>
+      </div>
+      <div class="guess" data-guess>
+        <p class="guess-q">Which one used TasteKit?</p>
+        <div class="guess-btns"><button type="button" class="btn" data-pick="a">A</button><button type="button" class="btn" data-pick="b">B</button><button type="button" class="guess-skip u" data-pick="">Just show me</button></div>
+        <p class="guess-out" data-out aria-live="polite"></p>
+      </div>
+    </section>
+
+  <section class="pair" id="invoicing" aria-labelledby="invoicing-title" data-tastekit="b">
+      <header class="pair-head">
+        <p class="mono">SaaS app</p>
+        <h2 id="invoicing-title">“Invoicing and expense app for small creative agencies”</h2>
+      </header>
+      <div class="sides">
+        <figure class="side" data-side="a">
+          <figcaption class="side-head"><span class="side-letter">A</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="invoicing/a/index.html">Open A live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build A for “Invoicing and expense app for small creative agencies”, desktop, full page (scrolls)"><img src="invoicing/a-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build A, phone, full page (scrolls)"><img src="invoicing/a-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/invoicing/a/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a></p>
+          
+        </figure>
+        <figure class="side" data-side="b">
+          <figcaption class="side-head"><span class="side-letter">B</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="invoicing/b/index.html">Open B live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build B for “Invoicing and expense app for small creative agencies”, desktop, full page (scrolls)"><img src="invoicing/b-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build B, phone, full page (scrolls)"><img src="invoicing/b-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/invoicing/b/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a> · <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/invoicing/b/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a></p>
+          
+        </figure>
+      </div>
+      <div class="guess" data-guess>
+        <p class="guess-q">Which one used TasteKit?</p>
+        <div class="guess-btns"><button type="button" class="btn" data-pick="a">A</button><button type="button" class="btn" data-pick="b">B</button><button type="button" class="guess-skip u" data-pick="">Just show me</button></div>
+        <p class="guess-out" data-out aria-live="polite"></p>
+      </div>
+    </section>
+
+  <section class="cmp-end" aria-labelledby="cmp-end-title">
+    <h2 id="cmp-end-title">Try it on your own brief.</h2>
+    <p>Add TasteKit to your AI tool and ask for a site in one line, or see what it decides for your brief right here in the browser.</p>
+    <div class="jump"><a class="u" href="../index.html#install">Add it to your AI tool →</a><a class="u" href="../playground/index.html">Try a brief →</a><a class="u" href="../index.html#work">All sites →</a></div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-intro">
+      <p class="foot-lede">One line of brief in, <em>a designed site out.</em></p>
+      <div>
+        <p class="foot-sub"><b>15 labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
+      </div>
+      <div class="foot-cmd"><span class="mono">Add it to Claude Code · nothing to install</span><div><code data-cmd>claude mcp add --transport http tastekit https://mcp.karachisol.com/tastekit</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div><p class="foot-cmd-alt">Other clients: add <code>https://mcp.karachisol.com/tastekit</code> as a custom connector. Prefer it local? <code>npx -y tastekit-mcp@latest</code></p></div>
+      <div class="foot-links"><a class="u" href="../playground/index.html">Try a brief</a><a class="u" href="../index.html#work">All work</a><a class="u" href="../compare/index.html" aria-current="page">With or without</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
+      <p class="foot-hire">TasteKit is free. Want the site built for you?<br><a class="u" href="https://karachisol.com/contact?topic=project">Hire KarachiSol&nbsp;↗</a> <a class="u" href="https://karachisol.com/contact?topic=tastekit">Send feedback&nbsp;↗</a></p>
+    </div>
+    <nav class="foot-map" aria-label="All labs, in page order">
+      <p class="mono"><span>The labs, in page order</span><span>15 labs</span></p>
+      <div class="foot-page" aria-hidden="true"><i data-k="nav" style="--h:12px"></i><i data-k="heroes" style="--h:60px"></i><i data-k="stories" style="--h:48px"></i><i data-k="stats" style="--h:18px"></i><i data-k="gallery" style="--h:40px"></i><i data-k="features" style="--h:44px"></i><i data-k="process" style="--h:28px"></i><i data-k="team" style="--h:28px"></i><i data-k="pricing" style="--h:36px"></i><i data-k="testimonials" style="--h:28px"></i><i data-k="faq" style="--h:24px"></i><i data-k="contact" style="--h:28px"></i><i data-k="footers" style="--h:24px"></i></div>
+      <div class="foot-groups"><div>
+        <div class="foot-g"><h3>Top of <em>the page</em></h3><a href="../nav-lab/index.html" data-k="nav"><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html" data-k="heroes"><b>Hero Lab</b><small>29 heroes</small></a><a href="../motion-stories-lab/index.html" data-k="stories"><b>Motion Stories Lab</b><small>21 stories</small></a><a href="../backgrounds-lab/index.html" data-k="backgrounds"><b>Backgrounds Lab</b><small>24 surfaces</small></a></div>
+        <div class="foot-g"><h3>What <em>it is</em></h3><a href="../stats-lab/index.html" data-k="stats"><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html" data-k="gallery"><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html" data-k="features"><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html" data-k="process"><b>How It Works Lab</b><small>23 recipes</small></a></div></div><div>
+        <div class="foot-g"><h3>Why <em>trust it</em></h3><a href="../team-lab/index.html" data-k="team"><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html" data-k="pricing"><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html" data-k="testimonials"><b>Testimonials Lab</b><small>23 recipes</small></a></div>
+        <div class="foot-g"><h3>Close <em>the page</em></h3><a href="../faq-lab/index.html" data-k="faq"><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html" data-k="contact"><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html" data-k="footers"><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html" data-k="moments"><b>Moments Lab</b><small>8 moments</small></a></div></div>
+      </div>
+    </nav>
+  </div>
+  <p class="foot-word" aria-hidden="true">TasteKit</p>
+  <div class="foot-meta mono"><span>© 2026 TasteKit by <a class="u" href="https://karachisol.com/products/tastekit">KarachiSol</a></span><span>26 niche studies · 82 measured sites · 30 templates</span><span>Every preview is the live page</span><span>Set in Instrument Serif &amp; Sans</span></div>
+</footer>
+<script>
+
+(() => {
+  const bar = document.getElementById('bar');
+  const onScroll = () => bar && bar.classList.toggle('is-stuck', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const btn = document.querySelector('[data-labs]'), panel = document.getElementById('labs-panel');
+  if (btn && panel && bar) {
+    const set = (open, focusBack) => {
+      btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; bar.classList.toggle('is-open', open);
+      document.documentElement.style.overflow = open && matchMedia('(max-width: 860px)').matches ? 'hidden' : '';
+      if (open) { const cur = panel.querySelector('[aria-current="page"]') || panel.querySelector('a'); cur && cur.focus({ preventScroll: true }); }
+      else if (focusBack) btn.focus();
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.querySelectorAll('[data-labs-close]').forEach((x) => x.addEventListener('click', () => set(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) set(false, true); });
+    bar.addEventListener('focusout', (e) => { if (!panel.hidden && e.relatedTarget && !bar.contains(e.relatedTarget)) set(false); });
+  }
+  const clock = document.querySelector('[data-clock]');
+  if (clock) { const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    const tick = () => { clock.textContent = 'LHR ' + f.format(new Date()); }; tick(); setInterval(tick, 1000); }
+  const page = document.querySelector('.foot-page');
+  if (page) document.querySelectorAll('.foot-g a[data-k]').forEach((a) => {
+    const block = page.querySelector('[data-k="' + a.dataset.k + '"]'); if (!block) return;
+    const on = () => block.style.background = 'var(--accent)', off = () => block.style.background = '';
+    a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); a.addEventListener('focus', on); a.addEventListener('blur', off);
+  });
+  const copy = document.querySelector('.foot [data-foot-copy]'), cmd = document.querySelector('.foot [data-cmd]');
+  if (copy && cmd) copy.addEventListener('click', () => {
+    const done = (t) => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(cmd.textContent).then(() => done('Copied'), () => done('Select it'));
+    else done('Select it');
+  });
+  const filt = document.querySelector('.hl-filter, .bk-bar');
+  if (filt) {
+    const stick = () => document.documentElement.style.setProperty('--hl-stick', (getComputedStyle(filt).position === 'sticky' ? filt.offsetHeight + 16 : 16) + 'px');
+    stick(); addEventListener('resize', stick);
+    const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) addEventListener('load', () => t.scrollIntoView(), { once: true });
+  }
+  const els = document.querySelectorAll('.rv, .rv-clip');
+  if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((e) => io.observe(e));
+})();
+
+document.querySelectorAll('.pair').forEach((pair) => {
+  const tk = pair.dataset.tastekit, guess = pair.querySelector('[data-guess]'), out = pair.querySelector('[data-out]');
+  pair.querySelectorAll('[data-pick]').forEach((btn) => btn.addEventListener('click', () => {
+    const pick = btn.dataset.pick;
+    pair.querySelectorAll('.side').forEach((s) => {
+      const tag = s.querySelector('[data-tag]'), mine = s.dataset.side === tk;
+      tag.textContent = mine ? 'With TasteKit' : 'Without TasteKit'; tag.classList.toggle('is-tk', mine); tag.hidden = false;
+      s.querySelectorAll('[data-files]').forEach((el) => { el.hidden = false; });
+    });
+    out.textContent = (pick ? 'You picked ' + pick.toUpperCase() + (pick === tk ? '. Right: ' : '. Not this time: ') : '')
+      + tk.toUpperCase() + ' was built with TasteKit, ' + (tk === 'a' ? 'B' : 'A') + ' without it.';
+    guess.classList.add('is-done'); out.setAttribute('tabindex', '-1'); out.focus({ preventScroll: true });
+  }));
+});
+
+</script>
+</body>
+</html>
