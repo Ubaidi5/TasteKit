@@ -2,8 +2,11 @@
 // mostly from restaurants and charities, so some recipe copy says "Reserve a table", "date, guests" or "[GIVE NOW]";
 // on a fragrance shop, an estate agency or a law firm those words are wrong. The spec rewrites them into the page's
 // own action, and adds the cautions a niche's rules or a missing detail call for.
+import { COUNTER_SHOP } from "./brief-utils.js";
 /** Niches whose own action is reserving a table. */
 const TABLE_NICHES = new Set(["restaurant", "coffee-cafe"]);
+/** A table niche, unless the brief is a counter shop (a bakery under "restaurant" has no table to book). */
+const tables = (nicheId, brief) => TABLE_NICHES.has(nicheId ?? "") && !COUNTER_SHOP.test(brief.product ?? "");
 const ACTIONS = {
     "hotel-travel": "Check dates",
     "real-estate": "Book a viewing",
@@ -29,13 +32,15 @@ export function pageAction(nicheId, brief) {
         return (t.match(/\bbook a (?:call|consultation|viewing|visit|sitting|class|session|demo|test drive)\b/i)[0]).replace(/^./, (c) => c.toUpperCase());
     if (/\bfree trial\b/i.test(t))
         return "Start free trial";
-    if (/\b(?:order|buy) (?:online|on whatsapp|now)\b|\bwhatsapp\b/i.test(t) && !TABLE_NICHES.has(nicheId ?? ""))
+    if (/\b(?:order|buy) (?:online|on whatsapp|now)\b|\bwhatsapp\b/i.test(t) && !tables(nicheId, brief))
         return /whatsapp/i.test(t) ? "Order on WhatsApp" : "Order";
+    if (/\border ahead\b/i.test(t))
+        return "Order ahead";
     if (/\bdonat\w*|\bzakat\b/i.test(t))
         return "Donate";
     if (nicheId && ACTIONS[nicheId])
         return ACTIONS[nicheId];
-    if (nicheId && TABLE_NICHES.has(nicheId))
+    if (tables(nicheId, brief))
         return "Reserve a table";
     if (/\b(?:shop|store|order|buy)\b/i.test(t) || ["beauty-skincare", "fashion-ecommerce", "jewelry", "furniture-home", "kids-toys"].includes(nicheId ?? ""))
         return "Order";
@@ -45,7 +50,7 @@ export function pageAction(nicheId, brief) {
 export function localize(text, nicheId, brief) {
     const action = pageAction(nicheId, brief);
     let t = text.replace(/\[\s*Main action\s*\]/g, `[ ${action} ]`);
-    if (TABLE_NICHES.has(nicheId ?? "") || action === "Reserve a table")
+    if (tables(nicheId, brief) || action === "Reserve a table")
         return t;
     const estate = nicheId === "real-estate";
     t = t

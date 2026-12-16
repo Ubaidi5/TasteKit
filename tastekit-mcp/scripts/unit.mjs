@@ -3019,4 +3019,57 @@ t("round five, lint: honest stand-in captions are not ', not X'; a footnote list
   t("update notice: a newer release is said once, never blocks, off when hosted or opted out", () => {});
 }
 
+{
+  const { briefActions } = await import("../dist/lib/decide.js");
+  const { pageAction } = await import("../dist/lib/wording.js");
+  const { GOOGLE_ALTERNATIVE, GOOGLE_ONLY } = await import("../dist/data/font-alternatives.js");
+  const { getFont } = await import("../dist/lib/library-core.js");
+  t("round 6: the goal is the action the brief names; no offer the brief doesn't make", () => {
+    assert.deepEqual(briefActions("home bakery in Karachi, custom cake orders on WhatsApp"), ["Order a custom cake on WhatsApp"]);
+    assert.deepEqual(briefActions("Smash Bros burgers: order on WhatsApp or book a table"), ["Order on WhatsApp", "book a table"]);
+    assert.deepEqual(briefActions("website for my bakery in Lahore"), []);
+    const gym = decide("website for my gym in Lahore").brief.goal, law = decide("website for a law firm in Karachi").brief.goal;
+    assert.ok(!/free/i.test(gym) && !/free/i.test(law), `invented offer: ${gym} / ${law}`);
+    assert.match(decide("website for my gym, first class free").brief.goal, /free/i, "an offer the brief makes is kept");
+    assert.equal(decide("simple invoicing app for freelancers").brief.goal, "Sign up");
+    const inv = decide("simple invoicing app for freelancers");
+    assert.ok(!/\*\*Stated price:\*\*/.test(buildSpec(inv.direction, inv.brief, composeDNA(inv.brief, inv.direction))), "a stated price from an invented goal");
+  });
+  t("round 6: a bakery is a counter shop, not a dining room", () => {
+    const b = decide("website for my bakery in Lahore");
+    assert.equal(b.brief.goal, "Order ahead or visit the shop");
+    assert.equal(pageAction("restaurant", b.brief), "Order ahead");
+    assert.equal(pageAction("restaurant", decide("home bakery in Karachi, custom cake orders on WhatsApp").brief), "Order on WhatsApp");
+    assert.equal(pageAction("restaurant", decide("Smash Bros burgers: order on WhatsApp or book a table").brief), "Reserve a table", "a real restaurant keeps its table");
+    for (let v = 0; v < 3; v++) {
+      const x = decide("website for my bakery in Lahore", {}, v);
+      const spec = buildSpec(x.direction, x.brief, composeDNA(x.brief, x.direction));
+      assert.ok(!/\(`private-hire-enquiry`|\(`table-reservation`|Reserve a table/.test(spec), `bakery got a dining room (variant ${v})`);
+    }
+  });
+  t("round 6: every Fontshare family has a Google alternative in the library; 'Google Fonts only' means none", () => {
+    const fontshare = library().fonts.filter((f) => f.source === "fontshare").map((f) => f.family);
+    for (const f of fontshare) {
+      assert.ok(GOOGLE_ALTERNATIVE[f], `no Google alternative for ${f}`);
+      assert.equal(getFont(GOOGLE_ALTERNATIVE[f])?.source, "google", `${f} → ${GOOGLE_ALTERNATIVE[f]} is not a Google font in the library`);
+    }
+    assert.ok(GOOGLE_ONLY.test("Next.js with next/font/google") && GOOGLE_ONLY.test("Google Fonts only") && !GOOGLE_ONLY.test("a google-style search page"));
+    for (let v = 0; v < 6; v++) {
+      const ty = composeDNA({ product: `invoicing app for freelancers, Google Fonts only`, brand: `Ledger${v}`, vibe: "clean, modern, friendly" }).typography;
+      for (const f of [ty.display, ty.body, ty.accent].filter(Boolean)) assert.equal(getFont(f.family)?.source, "google", `${f.family} is not on Google Fonts`);
+      assert.equal(ty.googleSwap, undefined);
+    }
+    let swap = false;
+    for (const q of ["simple invoicing app for freelancers", "physiotherapy clinic in Lahore", "a design studio in Karachi"]) for (let v = 0; v < 8 && !swap; v++) {
+      const x = decide(q, {}, v);
+      const dna = composeDNA(x.brief, x.direction);
+      if (!dna.typography.googleSwap) continue;
+      swap = true;
+      assert.match(dna.typography.googleSwap.link, /fonts\.googleapis\.com/);
+      assert.match(buildSpec(x.direction, x.brief, dna), /\*\*Google Fonts only\?\*\* .*→ \*\*/);
+    }
+    assert.ok(swap, "no Fontshare pick in 24 tries to test the swap line on");
+  });
+}
+
 console.log(`✔ unit: ${n} regression groups passed`);

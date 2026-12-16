@@ -2,6 +2,7 @@
 // it picks typography, colour, layout and motion from the library with
 // seeded variation, so every brand gets its own combination.
 
+import { GOOGLE_ALTERNATIVE, GOOGLE_ONLY } from "../data/font-alternatives.js";
 import { MOMENTS } from "../data/moments.js";
 import { closesThePage, footerAsPattern, pickFooter, type FooterDNA } from "./footer.js";
 import { featuresAsPattern, pickFeatures, type FeaturesDNA } from "./features.js";
@@ -52,6 +53,8 @@ export interface DesignDNA {
     scale: { id: string; ratio: number; use: string };
     alternatives: Pairing[];
     fromBrand: boolean;
+    /** Google stand-ins for any Fontshare face, with their load link. */
+    googleSwap?: { names: string[]; link: string };
   } | null;
   color: PaletteResult;
   colorSystem: ColorSystem | null;
@@ -218,6 +221,7 @@ export function pickTypography(brief: Brief, words: string[], niche: Niche | und
   const dirTags = direction ? expandVibe(direction.keywords.join(" ")) : [];
   // The brand name carries an all-caps acronym (AI, DHA, PK): display faces with odd capitals are out.
   const acronym = /\b[A-Z]{2,4}\b/.test(brandKeyRaw(brief));
+  const googleOnly = GOOGLE_ONLY.test([brief.brand, brief.product, brief.content, brief.references].filter(Boolean).join(" "));
   const scored = lib.pairings
     .map((p) => {
       const d = getFont(p.display);
@@ -243,7 +247,9 @@ export function pickTypography(brief: Brief, words: string[], niche: Niche | und
       if (d.capsCaution && acronym) s -= 12;
       return { item: p, score: s, clash };
     })
-    .filter((x) => x.score > -Infinity);
+    .filter((x) => x.score > -Infinity)
+    // "Google Fonts only" in the brief: every pairing with a Fontshare or other face is out.
+    .filter((x) => !googleOnly || [x.item.display, x.item.body, x.item.accent].every((f) => !f || getFont(f)?.source === "google"));
 
   // Brand fonts override everything.
   const bf = brandFonts(brief);
@@ -347,6 +353,11 @@ export function pickTypography(brief: Brief, words: string[], niche: Niche | und
     }
   }
   const loaded = Object.fromEntries(families.map((f) => [f.family, neededWeights(f, wanted[f.family] ?? [400, 500, 700])]));
+  // A Fontshare face gets its Google stand-in (same role, close shape) for stacks that only load Google Fonts.
+  const swaps = families.filter((f) => f.source !== "google" && GOOGLE_ALTERNATIVE[f.family]).map((f) => ({ from: f, to: getFont(GOOGLE_ALTERNATIVE[f.family]) })).filter((x): x is { from: Font; to: Font } => !!x.to && x.to.source === "google");
+  const googleSwap = swaps.length
+    ? { names: swaps.map((x) => `${x.from.family} → **${x.to.family}**`), link: fontCss(swaps.map((x) => x.to), Object.fromEntries(swaps.map((x) => [x.to.family, loaded[x.from.family] ?? [400, 500, 700]])))[0] }
+    : undefined;
   return {
     pairing,
     display,
@@ -355,6 +366,7 @@ export function pickTypography(brief: Brief, words: string[], niche: Niche | und
     mono,
     cssLinks: fontCss(families, wanted),
     loaded,
+    googleSwap,
     treatments,
     system,
     scale,
