@@ -62,6 +62,21 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 
 Newest first. Each entry gives the decision, the reason and the PR.
 
+**TasteKit 0.4.1: the client's answers count** (#71).
+- **Why.** Comparison round 2 showed that 0.4.0 read only part of what the client gave. Photo links, attributed quotes, the phone number, email and Instagram in `content` were all missed. So every spec asked for them again, and the footers said "no phone", "no email" and "no social accounts". It also picked sections whose content the client didn't have: a founder's letter with no letter, press covers with no press, and a directory for a bakery because a quote said "fed 200 people".
+- **What changed.**
+  - `briefFacts` (`exclusions.ts`) now reads the client's answers the way they come in:
+    - image links, photo hosts and shared folders, or a "Photos:" line, count as the client's own photos (`clientPhotos`);
+    - a quote with a dash and a name counts as a quote;
+    - "none" said about testimonials, reviews, case studies or logos is honoured (`saidNone`, `noLogos`).
+  - `localFooter` reads a real number, address or handle from `content`. Only real ones count: "reminders go by email" is not an address.
+  - New rules: `no-press`, `no-awards`, `no-founder-words` and `no-logos`, plus `no-reviews` on the rating breakdown. A proof slot whose niche patterns are all ruled out is left out. It is not filled from other niches, which had put accreditation badges on a bakery.
+  - The spec splits its section-code list into calls of four (the tool's limit), and the CLI `code` answers any number.
+  - Fed the round-2 fact sheets, the five specs ask nothing (checked by running `decide` with each `compare/v2/facts/*.md` as `--content`).
+- **Tried and dropped.** A `no-accreditations` rule took the badges off law firms, clinics and accountants. Their licences are a given, so it was too strict.
+- **Snapshot.** 40 of 172 entries changed, all in proof or team picks.
+- **Still open:** specs can still ask for a CDN library or a QR code on a single-file page (the gym spec), and a pinned ingredient story whose cut-outs the client lacks.
+
 **With/without, round 2: the client's facts for both** (#70, 17 December 2026).
 - **Setup.** The same five briefs. Each got a made-up client fact sheet (`compare/v2/facts/<brief>.md`: name, prices, hours, contacts, quotes where the client has them, five to eight Unsplash photos checked by eye; the invoicing app has none). Both sides got the same sheet and the same rules as round 1, plus "use only the client's photos" and "[REPLACE] what's missing". New coin flips before the builds (`compare/v2/compare.json`). The TasteKit side ran the published `tastekit-mcp@0.4.0` CLI: `decide --content`, `code`, `audit --brief`, `check`. Prompts: `compare/v2/PROMPTS.md`.
 - **Result.** The sides split more clearly than in round 1. The TasteKit builds used the lab compositions the engine picked (law firm: a flow-line hero with the four booking steps; bakery: the order steps as a WhatsApp chat; gym: pinned numbered steps over photos). Afterwards `tastekit check` and the lint were run on all ten: the TasteKit builds have no errors or warnings; all five builds without TasteKit use AI-default fonts (Fraunces, Manrope, Outfit, Inter) and the one-word accent headline, and physio B is 2px off-screen at 320px. The lint is part of TasteKit, so only one side was fixed against it; the summary on the page says so. The builds without TasteKit are still polished, so the page claims nothing beyond the notes.
@@ -336,6 +351,6 @@ No local state is needed: clone, install and test (section 4) and you have every
 
   Today the showroom keeps its own look, with the KarachiSol endorsement in titles and the footer.
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
-- **TasteKit 0.4.1 (next).** Fix the three bugs round 2 found (see its entry in section 3): recognise photo links and quotes in the client's facts, let one `code` call answer every id the spec names, and redraw recipes that need content the client lacks (`founder-letter` with no letter, a press row with no press). Plan: `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After that: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
+- **Release 0.4.1.** #71 is merged; the owner publishes the GitHub Release `v0.4.1` (the tag-triggered workflow publishes to npm), then check npm and the hosted server's `/health`. After that: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
 - **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.

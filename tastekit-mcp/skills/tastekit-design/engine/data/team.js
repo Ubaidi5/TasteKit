@@ -472,6 +472,7 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat`,
     {
         id: "founder-letter",
         family: "founder",
+        excludeWhen: ["no-founder-words"],
         name: "Letter from the founder",
         summary: "A short letter in the founder's own voice, set like a page: greeting, three or four paragraphs on why the business exists, a handwritten signature with the name and date, and one portrait (or none) beside it.",
         show: "letter",

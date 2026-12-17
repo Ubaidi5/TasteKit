@@ -2,6 +2,10 @@
 
 ## Releases (npm: `tastekit-mcp`)
 
+- **0.4.1**
+  - **The client's answers count** (#71): photo links and a "Photos:" line count as the client's own photos; attributed quotes and "what patients said" count as reviews; a phone number, email address or @handle in the answers reaches the footer. "Testimonials: none", "no case studies" and "no customer logos" leave those sections and recipes out instead of asking again.
+  - **Nothing page-sized left empty** (#71): the founder's letter needs the founder's words; press covers, awards and a rating breakdown need press, awards and reviews. A proof section with nothing true to show is left out.
+  - **Section code in calls that work** (#71): the spec splits its `get_section_code` list into calls of four, and `tastekit code` answers every id at once.
 - **0.4.0**
   - **Ask first** (#65): `decide_design` opens with at most six questions for facts the page needs and the brief lacks.
   - **Section code** (#66): `get_section_code`, the 29th tool (CLI `code`). It returns the lab's working HTML/CSS for all 274 section recipes, desktop and phone, and the spec names the calls.
@@ -31,6 +35,20 @@ Changes merged to `main`, by pull request (titles as merged; newest first within
 
 ## Engine and spec
 
+- **#71** TasteKit 0.4.1, from comparison round 2. Every bug the five TasteKit builds reported is fixed. Fed the round-2 fact sheets, the five specs now ask nothing. (0.4.0 asked again for photos and reviews, and said there was no phone, email or Instagram.)
+  - **Facts (`exclusions.ts`):**
+    - `clientPhotos()` reads image links, photo hosts and shared folders, and a "Photos:" line; "none yet" still means none.
+    - Quotes with a dash and a name count as quotes.
+    - New facts: `press`, `awards`, `founderWords`, `noLogos`.
+    - `teamSize` ignores counts inside quotes ("fed 200 people") and class sizes ("6 people max").
+  - **Sections the client said it can't fill** (`saidNone`): testimonials and case studies are left out with a "Left out" line.
+  - **Footer (`localFooter`):** reads a real number, address or handle from `content`.
+  - **Questions:** no team question when the answers name people with a role; no reviews question when the client said none.
+  - **New exclusion rules:** `no-press`, `no-awards`, `no-founder-words` and `no-logos`, on `founder-letter`, the press and awards proof patterns, the logo recipes and patterns, and `proof-guest-rating-breakdown` (`no-reviews`).
+  - **Proof slots:** when every niche pattern for a slot is ruled out, the section is left out rather than filled from other niches.
+  - **Portfolio photos:** a portfolio's per-item motion pattern now gets its photos.
+  - **Section code:** the spec splits the list into calls of four ids; `tastekit code` answers all at once.
+  - **Snapshot:** 40 of 172 entries changed, all in proof or team picks. One unit group was added.
 - **#67** TasteKit 0.4, step 3: check the built page. `audit_ui` takes `brief` (CLI `--brief`) and flags `invented-figure` for counts, ratings, prices, percentages, 'since' years and phone numbers that the client never gave; honest placeholders are left alone. `tastekit check <file|url>` opens the page at 320, 768 and 1440px and lists sideways scroll, boxes off screen or cut by their parent, `[REPLACE]` in display type and broken images (needs Playwright; `--script` prints the browser JS). The skill runs both until clean.
 - **#66** TasteKit 0.4, step 2: real code per section. `get_section_code` (29th tool; CLI `tastekit code`) returns the lab's own working HTML/CSS for any of the 274 section recipes, desktop and phone, generated into `library/renders.json` from the lab render scripts. The spec names the calls for the page's sections, and the skill builds each section from its code: keep the composition, swap the tokens and content.
 - **#65** TasteKit 0.4, step 1: ask the client first. `decide_design` (and `tastekit decide`) opens with at most six questions for the facts the page needs and the brief lacks: the name, photos or screenshots, prices, how to reach the business, address and hours, reviews, figures, the team and past work. The builder asks once, then calls again with the answers. The spec and the decision table are unchanged. Plan: `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`.
