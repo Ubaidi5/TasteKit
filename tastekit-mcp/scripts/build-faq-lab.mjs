@@ -201,18 +201,18 @@ ${families}
     <p class="mono">Using a recipe</p>
     <h2 id="hl-use-title">Let TasteKit choose, <em>or name the one you want.</em></h2>
     <div class="hl-use-body">
-      <div><p>A brief with real questions (a clinic's insurance, a store's returns, a trial that can be cancelled, a class with things to bring) gets an FAQ, with a recipe picked for its niche, its feel and what the questions are, plus two alternatives. No real questions, no section.</p><code>decide_design({
+      <details class="hl-use-item"><summary>It picks one from your brief</summary><div><p>A brief with real questions (a clinic's insurance, a store's returns, a trial that can be cancelled, a class with things to bring) gets an FAQ, with a recipe picked for its niche, its feel and what the questions are, plus two alternatives. No real questions, no section.</p><code>decide_design({
   request: "clinic, we take insurance"
-})</code></div>
-      <div><p>Ask for a recipe or a whole family by id. The spec then carries its FAQ block.</p><code>decide_design({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Ask for one by name</summary><div><p>Ask for a recipe or a whole family by id. The spec then carries its FAQ block.</p><code>decide_design({
   request: "…",
   faq: "policy-table"
-})</code></div>
-      <div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_faq_catalog({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Read the full recipe</summary><div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_faq_catalog({
   id: "topic-tabs"
 })
 node engine/cli.js \
-  faq topic-tabs</code></div>
+  faq topic-tabs</code></div></details>
     </div>
   </section>
 </main>

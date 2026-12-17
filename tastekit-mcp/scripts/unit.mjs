@@ -2079,13 +2079,16 @@ t("backgrounds: the runtime pauses off screen and in a hidden tab, caps the pixe
     assert.ok(n > 300, `${n} prompts`);
     assert.equal(askPrompt("hero section", "x"), 'Use TasteKit to add the "x" hero section to my site: call get_section_code with ids "x", build it the way the recipe says, phone version included, and use my brand, fonts and content.');
   });
-  t("labs: the long intro waits in an accordion; its first sentence stays", () => {
+  t("labs: the long intro and the Using a recipe band wait in accordions; the intro's first sentence stays", () => {
     for (const d of dirs.filter((x) => x !== "moments-lab")) {
       const html = readFileSync(new URL(`../../${d}/index.html`, import.meta.url), "utf8");
       const side = html.match(/<div class="hl-side[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
       const first = side.match(/^<p>([^<]+)<\/p>/)?.[1] ?? "";
       assert.ok(first && first.split(/\s+/).length <= 45, `${d}: first sentence shown (${first.split(/\s+/).length} words)`);
       assert.match(side, /<details class="lab-more"><summary>/, `${d}: the rest is in an accordion`);
+      const use = html.match(/<div class="hl-use-body">([\s\S]*?)<\/section>/)?.[1] ?? "";
+      assert.deepEqual([...use.matchAll(/<details class="hl-use-item"><summary>([^<]+)<\/summary>/g)].map((m) => m[1]), ["It picks one from your brief", "Ask for one by name", "Read the full recipe"], `${d}: "Using a recipe" is three accordions`);
+      assert.doesNotMatch(use, /<details(?![^>]*class="hl-use-item")[^>]*>|^\s*<div><p>/m, `${d}: nothing left outside them`);
     }
   });
 }

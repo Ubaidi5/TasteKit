@@ -172,15 +172,15 @@ ${families}
     <p class="mono">Using a recipe</p>
     <h2 id="hl-use-title">Let TasteKit choose, <em>or name the one you want.</em></h2>
     <div class="hl-use-body">
-      <div><p>Every brief gets a hero picked for its niche, feel and fonts, plus two alternatives from other families.</p><code>decide_design({
+      <details class="hl-use-item"><summary>It picks one from your brief</summary><div><p>Every brief gets a hero picked for its niche, feel and fonts, plus two alternatives from other families.</p><code>decide_design({
   request: "dental clinic in Karachi"
-})</code></div>
-      <div><p>Ask for a recipe or a whole family by id. The spec then carries its full Hero block.</p><code>decide_design({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Ask for one by name</summary><div><p>Ask for a recipe or a whole family by id. The spec then carries its full Hero block.</p><code>decide_design({
   request: "…",
   hero: "photo-annotation-pin"
-})</code></div>
-      <div><p>Browse the catalog from the tool or the bundled engine, filtered by recipe, family or niche.</p><code>get_hero_catalog({ id: "dental" })
-node engine/cli.js heroes dental</code></div>
+})</code></div></details>
+      <details class="hl-use-item"><summary>Read the full recipe</summary><div><p>Browse the catalog from the tool or the bundled engine, filtered by recipe, family or niche.</p><code>get_hero_catalog({ id: "dental" })
+node engine/cli.js heroes dental</code></div></details>
     </div>
   </section>
 </main>

@@ -197,19 +197,19 @@ ${families}
     <p class="mono">Using a recipe</p>
     <h2 id="hl-use-title">Let TasteKit choose, <em>or name the one you want.</em></h2>
     <div class="hl-use-body">
-      <div><p>Most briefs get a contact section from their niche; asking for one ('book an appointment', 'WhatsApp us', 'visit us', 'RSVP') adds it. The recipe is picked for what the visitor does and the channels the brief really has, plus two alternatives. 'No contact section' drops it and keeps one way to reach the business in the footer.</p><code>decide_design({
+      <details class="hl-use-item"><summary>It picks one from your brief</summary><div><p>Most briefs get a contact section from their niche; asking for one ('book an appointment', 'WhatsApp us', 'visit us', 'RSVP') adds it. The recipe is picked for what the visitor does and the channels the brief really has, plus two alternatives. 'No contact section' drops it and keeps one way to reach the business in the footer.</p><code>decide_design({
   request: "café, Gulberg, open 8–11,
     WhatsApp 0300 5550142"
-})</code></div>
-      <div><p>Ask for a recipe or a whole family by id. The spec then carries its Contact block.</p><code>decide_design({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Ask for one by name</summary><div><p>Ask for a recipe or a whole family by id. The spec then carries its Contact block.</p><code>decide_design({
   request: "…",
   contact: "slot-picker"
-})</code></div>
-      <div><p>Read the full recipe, with its fields, states, wireframe and phone plan, from the tool or the bundled engine.</p><code>get_contact_catalog({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Read the full recipe</summary><div><p>Read the full recipe, with its fields, states, wireframe and phone plan, from the tool or the bundled engine.</p><code>get_contact_catalog({
   id: "whatsapp-first"
 })
 node engine/cli.js \\
-  contact whatsapp-first</code></div>
+  contact whatsapp-first</code></div></details>
     </div>
   </section>
 </main>

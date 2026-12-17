@@ -192,18 +192,18 @@ ${families}
     <p class="mono">Using a recipe</p>
     <h2 id="hl-use-title">Let TasteKit choose, <em>or name the one you want.</em></h2>
     <div class="hl-use-body">
-      <div><p>Every brief whose page has a how-it-works slot gets a recipe picked for its niche, its feel and what the brand can honestly supply (screens, photos, real times, a CLI), plus two alternatives.</p><code>decide_design({
+      <details class="hl-use-item"><summary>It picks one from your brief</summary><div><p>Every brief whose page has a how-it-works slot gets a recipe picked for its niche, its feel and what the brand can honestly supply (screens, photos, real times, a CLI), plus two alternatives.</p><code>decide_design({
   request: "a dental clinic in Lahore"
-})</code></div>
-      <div><p>Ask for a recipe or a whole family by id. The spec then carries its How it works block.</p><code>decide_design({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Ask for one by name</summary><div><p>Ask for a recipe or a whole family by id. The spec then carries its How it works block.</p><code>decide_design({
   request: "…",
   process: "day-schedule"
-})</code></div>
-      <div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_process_catalog({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Read the full recipe</summary><div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_process_catalog({
   id: "status-tracker"
 })
 node engine/cli.js \
-  process status-tracker</code></div>
+  process status-tracker</code></div></details>
     </div>
   </section>
 </main>

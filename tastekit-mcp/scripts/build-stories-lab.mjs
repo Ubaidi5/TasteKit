@@ -276,19 +276,19 @@ ${families}
     <p class="mono">Using a story</p>
     <h2 id="hl-use-title">Let TasteKit offer one, <em>or name the one you want.</em></h2>
     <div class="hl-use-body">
-      <div><p>A story is offered only when the brief has a product, dish or place to stage, the niche suits one, and the motion level is expressive or cinematic. A subtle brief gets its gentle, unpinned version; a clinic, a law firm or a SaaS with nothing physical gets none, and asking anyway is answered with the reason.</p><code>decide_design({
+      <details class="hl-use-item"><summary>It picks one from your brief</summary><div><p>A story is offered only when the brief has a product, dish or place to stage, the niche suits one, and the motion level is expressive or cinematic. A subtle brief gets its gentle, unpinned version; a clinic, a law firm or a SaaS with nothing physical gets none, and asking anyway is answered with the reason.</p><code>decide_design({
   request: "bakery in Gulberg, croissants
     with desi butter, scroll animation"
-})</code></div>
-      <div><p>Ask for a story or a whole family by id. The spec then carries its Motion story block, right after the hero; 'none' leaves it out.</p><code>decide_design({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Ask for one by name</summary><div><p>Ask for a story or a whole family by id. The spec then carries its Motion story block, right after the hero; 'none' leaves it out.</p><code>decide_design({
   request: "…",
   story: "flavour-spin"
-})</code></div>
-      <div><p>Read the full recipe, with its build, budget, phone plan and every asset prompt, from the tool or the bundled engine.</p><code>get_story_catalog({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Read the full recipe</summary><div><p>Read the full recipe, with its build, budget, phone plan and every asset prompt, from the tool or the bundled engine.</p><code>get_story_catalog({
   id: "layer-stack"
 })
 node engine/cli.js \\
-  story layer-stack</code></div>
+  story layer-stack</code></div></details>
     </div>
   </section>
 </main>

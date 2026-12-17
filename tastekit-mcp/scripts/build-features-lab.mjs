@@ -187,15 +187,15 @@ ${families}
     <p class="mono">Using a recipe</p>
     <h2 id="hl-use-title">Let TasteKit choose, <em>or name the one you want.</em></h2>
     <div class="hl-use-body">
-      <div><p>Every brief with a features slot gets a recipe picked for its niche, its feel and what it has to show, plus two alternatives. Only one section per page may pin the screen.</p><code>decide_design({
+      <details class="hl-use-item"><summary>It picks one from your brief</summary><div><p>Every brief with a features slot gets a recipe picked for its niche, its feel and what it has to show, plus two alternatives. Only one section per page may pin the screen.</p><code>decide_design({
   request: "invoicing app for freelancers"
-})</code></div>
-      <div><p>Ask for a recipe or a whole family by id. The spec then carries its Features block.</p><code>decide_design({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Ask for one by name</summary><div><p>Ask for a recipe or a whole family by id. The spec then carries its Features block.</p><code>decide_design({
   request: "…",
   features: "amenity-ledger"
-})</code></div>
-      <div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_features_catalog({ id: "switcher" })
-node engine/cli.js features switcher</code></div>
+})</code></div></details>
+      <details class="hl-use-item"><summary>Read the full recipe</summary><div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_features_catalog({ id: "switcher" })
+node engine/cli.js features switcher</code></div></details>
     </div>
   </section>
 </main>
