@@ -11,7 +11,7 @@ import { PRICE_BASE_CSS as FEAT_BASE_CSS, RENDERS } from "./pricing-renders.mjs"
 import { TESTI_FONTS } from "./testimonials-renders.mjs";
 import { PHONE_CSS } from "./hero-phone-renders.mjs";
 import { BASE_CSS, LAB_FONTS } from "./hero-renders.mjs";
-import { LAB_CSS, PREVIEW_JS } from "./lab-shared.mjs";
+import { ASK_CSS, ASK_JS, LAB_CSS, PREVIEW_JS, askButton, askNote, introText } from "./lab-shared.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "../../pricing-lab/index.html");
@@ -65,11 +65,12 @@ const card = (f) => {
       <div class="hl-shot rv-clip" data-shot aria-hidden="true">${r ? r.html : `<div class="stage"></div>`}</div>
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true">${p ? p.html : ""}</div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R${pad(n)}</span><button class="hl-copy" type="button" data-copy='pricing: "${f.id}"' aria-label="Copy pricing id ${f.id}">${f.id}<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R${pad(n)}</span><code class="hl-id">${f.id}</code></div>
         <h3 class="hl-name">${esc(f.name)}</h3>
         <p class="hl-sum">${esc(f.summary)}</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>${esc(CARRIER[f.show][0])}</li><li>${esc(INTER[f.interaction])}</li><li>${esc(STAGE[f.stage])}</li><li>${f.holds[0] === f.holds[1] ? f.holds[0] : `${f.holds[0]}–${f.holds[1]}`} price${f.holds[1] > 1 ? "s" : ""}</li><li class="hl-tphone">Phone · ${esc(PHONE_NAME[m.layout])}</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ${f.bestFor.map((b) => esc(nice(b))).join(", ")}</p>
+        ${askButton("pricing section", f.id, f.name)}
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="${f.id}">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -131,6 +132,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <style>
 ${SHELL_CSS}
 ${LAB_CSS}
+${ASK_CSS}
 .hl-dlist.fl-closings { grid-template-columns: repeat(${CARRIERS.length}, minmax(0, 1fr)); }
 .df-bar { left: 10%; height: 7%; border-radius: 3px; background: var(--accent); }
 .df-rule2 { left: 10%; right: 10%; height: 1px; background: var(--ink); opacity: .25; }
@@ -158,7 +160,8 @@ ${bar("pricing", "..")}
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Pricing Lab</span><span>${FEATURES.length} recipes · ${FEATURE_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[FEATURES.length] ?? FEATURES.length} ways</span><em>to show what it costs.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A pricing section is not three equal cards with the middle one raised. Each recipe here was studied from 792 Dribbble shots (about 190 looked at closely) and shaped by how a business really charges: by the shop or the seat, by the project, by size, by the class, by the ticket window, once a year, or as a list of treatments read like a menu. Each names what it needs from the client and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief that has the section; you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s">${introText("A pricing section is not three equal cards with the middle one raised. Each recipe here was studied from 792 Dribbble shots (about 190 looked at closely) and shaped by how a business really charges: by the shop or the seat, by the project, by size, by the class, by the ticket window, once a year, or as a list of treatments read like a menu. Each names what it needs from the client and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief that has the section; you can also ask for one by name.")}</div>
+    ${askNote("recipe")}
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -213,6 +216,7 @@ node engine/cli.js \
 ${foot("..", "pricing")}
 <script>
 ${SHELL_JS}
+${ASK_JS}
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 ${PREVIEW_JS}
@@ -246,9 +250,6 @@ ${PREVIEW_JS}
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

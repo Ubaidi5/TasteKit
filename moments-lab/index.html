@@ -149,6 +149,29 @@ button { font: inherit; color: inherit; }
   .foot-groups { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
+
 :root { --bg: var(--paper); --surface: var(--paper-2); --text: var(--ink); --border: #d3ccbd; --primary-200: #d9cbb8;
   --neutral-50: #f7f5f0; --neutral-950: var(--night); --radius-image: 4px; }
 /* the bar steps aside while a moment pins the screen, and comes back on the way up */
@@ -345,6 +368,7 @@ code { font: 13px var(--mono); }
     <p class="ml-k mono rv"><span>Moments Lab</span><span>8 moments · 4 pin the screen</span></p>
     <h1 id="ml-title" class="rv"><span>Eight moments</span><em>worth scrolling for.</em></h1>
     <p class="ml-side rv" style="--d:.15s">The memorable part of a page, running on the exact code TasteKit hands to the builder. Scroll slowly, then fast, then back up. Try a phone width and reduced motion too.</p>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any moment and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
   <nav class="ml-index" aria-label="Moments">
     <div class="ml-th mono" aria-hidden="true"><span>No.</span><span>Moment</span><span>Screen</span><span>Motion</span><span>Needs</span><span></span></div>
@@ -369,6 +393,7 @@ code { font: 13px var(--mono); }
     <div><dt class="mono">Phone</dt><dd>Below 900px it never pins: the row becomes a native swipe strip with scroll-snap (what phone users expect).</dd></div>
     <div><dt class="mono">Best for</dt><dd>restaurant, fashion ecommerce, furniture home, music artist</dd></div>
   </dl>
+  <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;horizontal-rail&quot; scroll moment to my site: call get_motion_recipes with ids [&quot;horizontal-rail&quot;], build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Horizontal rail scroll moment"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
 </header>
 <section class="rail" aria-labelledby="rail-title">
   <div class="rail-pin">
@@ -387,6 +412,7 @@ code { font: 13px var(--mono); }
     <div><dt class="mono">Phone</dt><dd>Pinned on phones too, because full-screen photos are the point; one swipe moves the wipe continuously. The scrim keeps captions readable on any photo.</dd></div>
     <div><dt class="mono">Best for</dt><dd>hotel travel, photographer portfolio, real estate, architecture studio, wedding</dd></div>
   </dl>
+  <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;pinned-image-sequence&quot; scroll moment to my site: call get_motion_recipes with ids [&quot;pinned-image-sequence&quot;], build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Pinned photo stack scroll moment"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
 </header>
 <section class="seq" aria-label="Photo stack" style="--seq-pace: 1">
   <div class="seq-stage">
@@ -410,6 +436,7 @@ code { font: 13px var(--mono); }
     <div><dt class="mono">Phone</dt><dd>Works on phones; the start frame is narrower (8% inset) so the photo is still big.</dd></div>
     <div><dt class="mono">Best for</dt><dd>hotel travel, real estate, automotive, architecture studio, fashion ecommerce</dd></div>
   </dl>
+  <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;zoom-through-hero&quot; scroll moment to my site: call get_motion_recipes with ids [&quot;zoom-through-hero&quot;], build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Zoom-through hero scroll moment"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
 </header>
 <section class="zoom" aria-labelledby="zoom-title">
   <div class="zoom-stage">
@@ -428,6 +455,7 @@ code { font: 13px var(--mono); }
     <div><dt class="mono">Phone</dt><dd>Works on phones; panels taller than the screen fall back to normal scrolling.</dd></div>
     <div><dt class="mono">Best for</dt><dd>saas, fintech, fitness gym, edtech, ai product</dd></div>
   </dl>
+  <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;stacked-sticky-sections&quot; scroll moment to my site: call get_motion_recipes with ids [&quot;stacked-sticky-sections&quot;], build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Stacked sticky sections scroll moment"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
 </header>
 <div class="stack">
   <section class="stack-panel" aria-labelledby="s0"><div class="stack-inner"><p class="lab">01</p><h2 id="s0" style="font-size:clamp(2rem,6vw,5rem)">Brief</h2><p>Each panel slides over the last one like a card.</p></div></section>
@@ -446,6 +474,7 @@ code { font: 13px var(--mono); }
     <div><dt class="mono">Phone</dt><dd>Single column, image under the copy, travel halved. Blocks stay inside the section (overflow clipped), so nothing scrolls sideways.</dd></div>
     <div><dt class="mono">Best for</dt><dd>designer portfolio, creative agency, photographer portfolio, architecture studio, fashion ecommerce</dd></div>
   </dl>
+  <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;layered-rise&quot; scroll moment to my site: call get_motion_recipes with ids [&quot;layered-rise&quot;], build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Layered rise scroll moment"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
 </header>
 <section class="rise" aria-labelledby="rise-title">
   <div class="rise-copy"><p class="lab">Case study · 2026</p><h2 id="rise-title" style="font-size:clamp(2rem,5vw,4.5rem)">Layered rise</h2><p>The photo rises from below and lands on two colour blocks that arrive a beat earlier. Scroll back up and it plays in reverse.</p></div>
@@ -466,6 +495,7 @@ code { font: 13px var(--mono); }
     <div><dt class="mono">Phone</dt><dd>Two columns, half the drift; the third column is hidden, so put the least important images there.</dd></div>
     <div><dt class="mono">Best for</dt><dd>photographer portfolio, designer portfolio, creative agency, fashion ecommerce, wedding</dd></div>
   </dl>
+  <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;counter-columns&quot; scroll moment to my site: call get_motion_recipes with ids [&quot;counter-columns&quot;], build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Counter-scrolling columns scroll moment"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
 </header>
 <section class="drift" aria-label="Counter-scrolling gallery">
   <div class="drift-col"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1688850771112-57db075cca0c?auto=format&fit=crop&w=900&q=72&h=1125" alt=""></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=900&q=72&h=900" alt=""></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&w=900&q=72&h=1200" alt=""></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=900&q=72&h=1125" alt=""></figure></div>
@@ -483,6 +513,7 @@ code { font: 13px var(--mono); }
     <div><dt class="mono">Phone</dt><dd>Works on phones; the sentence wraps and still lights up word by word.</dd></div>
     <div><dt class="mono">Best for</dt><dd>creative agency, designer portfolio, ai product, saas, architecture studio</dd></div>
   </dl>
+  <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;scrubbed-statement&quot; scroll moment to my site: call get_motion_recipes with ids [&quot;scrubbed-statement&quot;], build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Scrubbed statement scroll moment"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
 </header>
 <section class="scrub" aria-labelledby="scrub-label">
   <div class="scrub-stage"><p class="scrub-label" id="scrub-label">What we believe</p>
@@ -499,6 +530,7 @@ code { font: 13px var(--mono); }
     <div><dt class="mono">Phone</dt><dd>No floating image (no pointer): each row shows a 64px thumbnail on the right. Under 480px the meta wraps under the name and the thumbnail is 48px.</dd></div>
     <div><dt class="mono">Best for</dt><dd>designer portfolio, creative agency, architecture studio, photographer portfolio, restaurant</dd></div>
   </dl>
+  <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;hover-preview-index&quot; scroll moment to my site: call get_motion_recipes with ids [&quot;hover-preview-index&quot;], build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Index with floating preview scroll moment"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
 </header>
 <section class="index" aria-labelledby="index-title">
   <h2 id="index-title" style="font-size:clamp(2rem,5vw,4rem)">Selected work</h2>
@@ -585,6 +617,23 @@ code { font: 13px var(--mono); }
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
+})();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
 })();
 (() => {
   const bar = document.getElementById('bar'); let last = scrollY;

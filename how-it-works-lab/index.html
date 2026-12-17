@@ -246,10 +246,6 @@ button { font: inherit; color: inherit; }
 .hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-.hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
-.hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
-.hl-copy.is-done { color: var(--accent); }
-@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -300,6 +296,29 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
+
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
 
 .hl-dlist.fl-closings { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .df-bar { left: 10%; height: 7%; border-radius: 3px; background: var(--accent); }
@@ -907,7 +926,8 @@ button { font: inherit; color: inherit; }
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>How It Works Lab</span><span>23 recipes · 7 families · 5 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to show what happens next.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A how-it-works section is not three icon circles joined by a dotted line. Each recipe here was studied from 813 Dribbble shots (about 310 looked at closely): what carries each step (the number set large, a line to follow, the product at that step, the clock or the calendar, a diagram, photos or drawings, a tracker), what it needs from the client, and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief that has the section; you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s"><p>A how-it-works section is not three icon circles joined by a dotted line.</p><details class="lab-more"><summary>More about these recipes</summary><p>Each recipe here was studied from 813 Dribbble shots (about 310 looked at closely): what carries each step (the number set large, a line to follow, the product at that step, the clock or the calendar, a diagram, photos or drawings, a tracker), what it needs from the client, and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief that has the section; you can also ask for one by name.</p></details></div>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any recipe and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -965,11 +985,12 @@ button { font: inherit; color: inherit; }
   <li><div class="tp"><span class="n">04</span><span class="cap">Launch</span><span class="cap wk">Wk 8</span></div><h3>Go live and train your team</h3><p class="sb"><span>A 60-minute handover, recorded</span></p></li>
   </ol><span class="full">Book a call</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P01</span><button class="hl-copy" type="button" data-copy='process: "index-rows"' aria-label="Copy process id index-rows">index-rows<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P01</span><code class="hl-id">index-rows</code></div>
         <h3 class="hl-name">Numbered index rows</h3>
         <p class="hl-sum">Each step is a full-width row held by hairlines: a big numeral, the phase in caps, a one-line heading and the three or four things that actually happen, listed small.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The number, set large</li><li>Still</li><li>dark</li><li>3–5 steps</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, designer portfolio, architecture studio, law consulting, developer tool, saas, ai product, photographer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;index-rows&quot; how-it-works section to my site: call get_section_code with ids &quot;index-rows&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Numbered index rows how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="index-rows">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1020,11 +1041,12 @@ DESIGN  people actually use    · visual design
     <li><div class="fr"><img class="" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=72&h=875&crop=focalpoint&fp-x=.8" alt="" loading="lazy" decoding="async"><b>03</b><h3>Treatment</h3></div><p>Fillings or a crown, in one or two visits.</p><span class="cap">1–2 visits</span></li>
   </ol><div class="cnt"><span>01 / 04</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P02</span><button class="hl-copy" type="button" data-copy='process: "giant-numeral-slider"' aria-label="Copy process id giant-numeral-slider">giant-numeral-slider<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P02</span><code class="hl-id">giant-numeral-slider</code></div>
         <h3 class="hl-name">Giant numeral slider</h3>
         <p class="hl-sum">One step at a time over a full-width photo of that moment: a huge numeral cropped by the edge, the step name large beside it, a sentence of detail, and arrows with a counter to move on.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A photo of each step</li><li>Click to switch</li><li>on a photo</li><li>3–5 steps</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, beauty skincare, automotive, fitness gym, hotel travel, real estate, wedding</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;giant-numeral-slider&quot; how-it-works section to my site: call get_section_code with ids &quot;giant-numeral-slider&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Giant numeral slider how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="giant-numeral-slider">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1076,11 +1098,12 @@ DESIGN  people actually use    · visual design
   <li><span class="no cap">03</span><div><h3>Advice and representation</h3><p>Written advice, drafting, and every hearing.</p><span class="cap">As needed</span></div></li></ol>
   <span class="full">Send an enquiry</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P03</span><button class="hl-copy" type="button" data-copy='process: "serif-steps-photo"' aria-label="Copy process id serif-steps-photo">serif-steps-photo<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P03</span><code class="hl-id">serif-steps-photo</code></div>
         <h3 class="hl-name">Serif steps beside a photo</h3>
         <p class="hl-sum">A tall photo of the place on one side and, on the other, a serif head ('From first enquiry to hearing') above three or four quiet numbered steps, each one line of what happens and who does it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A photo of each step</li><li>Still</li><li>light</li><li>3–4 steps</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> law consulting, architecture studio, health clinic, real estate, jewelry, wedding, furniture home, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;serif-steps-photo&quot; how-it-works section to my site: call get_section_code with ids &quot;serif-steps-photo&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Serif steps beside a photo how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="serif-steps-photo">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1135,11 +1158,12 @@ DESIGN  people actually use    · visual design
   <div class="nds" role="tablist" aria-label="Steps"><button class="dn" type="button" role="tab" aria-selected="false" aria-label="Step 1: Heat">1</button><button class="on" type="button" role="tab" aria-selected="true" aria-label="Step 2: Grind">2</button><button type="button" role="tab" aria-selected="false" aria-label="Step 3: Bloom">3</button><button type="button" role="tab" aria-selected="false" aria-label="Step 4: Pour">4</button></div>
   <h3>Grind</h3><p class="tx">18 g, medium-fine, like coarse sand. Grind it just before you brew.</p><p class="mt cap">Step 2 of 4 · 30 seconds</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P04</span><button class="hl-copy" type="button" data-copy='process: "stepper-line"' aria-label="Copy process id stepper-line">stepper-line<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P04</span><code class="hl-id">stepper-line</code></div>
         <h3 class="hl-name">Stepper on a line</h3>
         <p class="hl-sum">A horizontal line with a numbered node for each step; the chosen node fills and stretches into a pill with the step's name, and a picture above the line shows that step.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The thing as it changes</li><li>Click to switch</li><li>light</li><li>3–5 steps</li><li class="hl-tphone">Phone · One at a time</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> beauty skincare, coffee cafe, kids toys, fashion ecommerce, edtech, saas, fintech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;stepper-line&quot; how-it-works section to my site: call get_section_code with ids &quot;stepper-line&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Stepper on a line how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="stepper-line">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1195,11 +1219,12 @@ DESIGN  people actually use    · visual design
     <li><span class="sp"><svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke="#2b2118" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 70V38h46v32"/><path d="M56 48h16l10 12v10H56"/><circle cx="26" cy="72" r="7"/><circle cx="70" cy="72" r="7"/><path d="M62 50v8h14"/><path d="M18 46h28"/><path d="M6 84h88"/></svg></span><div><h3>Delivery &amp; installation</h3><p>Two of us carry it in and take the packaging away.</p><span class="cap">Week 5</span></div></li>
   </ol></div><span class="full">Book a home visit</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P05</span><button class="hl-copy" type="button" data-copy='process: "drawn-path"' aria-label="Copy process id drawn-path">drawn-path<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P05</span><code class="hl-id">drawn-path</code></div>
         <h3 class="hl-name">Hand-drawn path</h3>
         <p class="hl-sum">A loose hand-drawn line wanders across the section, through a small drawing for each step (the home visit, the workshop, the van at the door), with the step's name and one line under each drawing.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A drawing</li><li>Still</li><li>light</li><li>3–5 steps</li><li class="hl-tphone">Phone · A rail down the left</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> kids toys, furniture home, edtech, coffee cafe, nonprofit, restaurant, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;drawn-path&quot; how-it-works section to my site: call get_section_code with ids &quot;drawn-path&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Hand-drawn path how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="drawn-path">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1253,11 +1278,12 @@ DESIGN  people actually use    · visual design
     <li><span class="dt">3</span><h3>Send an invoice, get paid</h3><p>The money lands in two working days.</p><span class="cap">2 days</span><div class="ui" aria-hidden="true"><b>Payout sent · Tue</b><p class="big tn">Rs 184,500</p></div></li>
   </ol></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P06</span><button class="hl-copy" type="button" data-copy='process: "centre-timeline"' aria-label="Copy process id centre-timeline">centre-timeline<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P06</span><code class="hl-id">centre-timeline</code></div>
         <h3 class="hl-name">Centre timeline</h3>
         <p class="hl-sum">A vertical line down the middle of the section that fills with colour as you scroll; steps sit alternately left and right of it, each with a small picture, and the numbered dot lights up as its step arrives.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The real screen</li><li>Moves on scroll</li><li>light</li><li>3–6 steps</li><li class="hl-tphone">Phone · A rail down the left</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, health clinic, real estate, nonprofit, edtech, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;centre-timeline&quot; how-it-works section to my site: call get_section_code with ids &quot;centre-timeline&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Centre timeline how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="centre-timeline">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1309,11 +1335,12 @@ DESIGN  people actually use    · visual design
   <li><span class="dt">2</span><h3>Cleanse &amp; treat</h3><p>An enzyme peel and a mask chosen for you.</p><span class="cap">45 min</span></li>
   <li><span class="dt">3</span><h3>Your routine</h3><p>A written routine to take home.</p><span class="cap">15 min</span></li></ol><span class="full">Book a facial</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P07</span><button class="hl-copy" type="button" data-copy='process: "arc-steps"' aria-label="Copy process id arc-steps">arc-steps<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P07</span><code class="hl-id">arc-steps</code></div>
         <h3 class="hl-name">Steps around an arc</h3>
         <p class="hl-sum">A round photo or drawing of the treatment, the product or the room at the centre, with the steps placed along a thin semicircle around it, each a small number, a name and a line.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A photo of each step</li><li>Still</li><li>light</li><li>3–5 steps</li><li class="hl-tphone">Phone · A rail down the left</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> beauty skincare, health clinic, architecture studio, coffee cafe, hotel travel, jewelry, ai product</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;arc-steps&quot; how-it-works section to my site: call get_section_code with ids &quot;arc-steps&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Steps around an arc how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="arc-steps">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1384,11 +1411,12 @@ in minutes.          ╱
   <li><h3><span>03</span>Approve the month's payroll</h3><p>One screen, one button, by the 28th.</p></li>
   <li><h3><span>04</span>Everyone is paid on the 1st</h3><p>Payslips go out by SMS and email.</p></li></ol></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P08</span><button class="hl-copy" type="button" data-copy='process: "list-and-visual"' aria-label="Copy process id list-and-visual">list-and-visual<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P08</span><code class="hl-id">list-and-visual</code></div>
         <h3 class="hl-name">Steps list beside one visual</h3>
         <p class="hl-sum">The steps as a short list on the left with a bar marking the current one; one large visual on the right shows that step (a screen, a photo), and it changes as you scroll through the list or click a step.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The real screen</li><li>Moves on scroll · pins</li><li>light</li><li>3–5 steps</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, fintech, developer tool, edtech, health clinic</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;list-and-visual&quot; how-it-works section to my site: call get_section_code with ids &quot;list-and-visual&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Steps list beside one visual how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="list-and-visual">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1438,11 +1466,12 @@ in minutes.          ╱
     <li><div class="pnl" style="background:#fbeedd"><div class="ui" aria-hidden="true"><b>Buy · limit</b><div class="fl tn">Rs 212.50<span>Price</span></div><div class="bt">Place order</div></div></div><div class="tx"><span class="cap">Step 3 · 1 min</span><h3>Place your first order</h3><p>Pick a price and a quantity.</p></div></li>
   </ol><div class="cnt"><span>1 / 3</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P09</span><button class="hl-copy" type="button" data-copy='process: "screen-cards"' aria-label="Copy process id screen-cards">screen-cards<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P09</span><code class="hl-id">screen-cards</code></div>
         <h3 class="hl-name">A screen for every step</h3>
         <p class="hl-sum">Three or four cards in a row, each showing a cropped piece of the real product at that step (the form, the match, the payout), with the step number, its name and one line under the crop.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The real screen</li><li>Still</li><li>light</li><li>3–4 steps</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, fintech, edtech, developer tool</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;screen-cards&quot; how-it-works section to my site: call get_section_code with ids &quot;screen-cards&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the A screen for every step how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="screen-cards">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1492,11 +1521,12 @@ in minutes.          ╱
     <li><div class="ob"><span class="cap">03</span><svg viewBox="0 0 220 220" width="200" height="200" aria-hidden="true"><defs><linearGradient id="gold-200" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d58f"/><stop offset=".55" stop-color="#c8963e"/><stop offset="1" stop-color="#8a6224"/></linearGradient></defs><ellipse cx="110" cy="132" rx="66" ry="56" fill="none" stroke="url(#gold-200)" stroke-width="14"/><path d="M92 72l18-24 18 24-18 13z" fill="#eef4f7" stroke="#b9c8d0" stroke-width="1.2"/><path d="M92 72h36M110 48v37M101 72l9-24 9 24" stroke="#c9d6dd" stroke-width="1" fill="none"/><circle cx="150" cy="104" r="2.5" fill="#fff"/></svg></div><div class="tx"><h3>Fitted &amp; delivered</h3><p>Sized on your finger, polished and boxed.</p><span class="cap">Week 4</span></div></li>
   </ol><div class="cnt"><span>1 / 3</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P10</span><button class="hl-copy" type="button" data-copy='process: "changing-object"' aria-label="Copy process id changing-object">changing-object<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P10</span><code class="hl-id">changing-object</code></div>
         <h3 class="hl-name">The object, step by step</h3>
         <p class="hl-sum">The same object shown once per step as it changes (the blank card, the card with your art, the card in its sleeve; the rough stone, the cut, the ring), in a row of tall cards each with the step under it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The thing as it changes</li><li>Hover</li><li>dark</li><li>3–4 steps</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> jewelry, fashion ecommerce, coffee cafe, furniture home, fintech, automotive, beauty skincare</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;changing-object&quot; how-it-works section to my site: call get_section_code with ids &quot;changing-object&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the The object, step by step how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="changing-object">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1558,11 +1588,12 @@ in minutes.          ╱
   <li><span class="cap">03</span><h3>Ship it</h3><p>Every push to main deploys again.</p><div class="cb"><pre><code><span class="pr">$</span> pipeyard deploy
 <span class="ok">✓ live in 41s</span></code></pre><button class="cp" type="button" aria-label="Copy step 3 command"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="10" height="11" rx="2"/><path d="M4 13V4a1 1 0 011-1h8"/></svg></button></div></li></ol></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P11</span><button class="hl-copy" type="button" data-copy='process: "terminal-run"' aria-label="Copy process id terminal-run">terminal-run<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P11</span><code class="hl-id">terminal-run</code></div>
         <h3 class="hl-name">Three commands in a terminal</h3>
         <p class="hl-sum">For developer tools: a terminal window where each step is a real command and its output (install, init, deploy), numbered in the gutter, with a one-line note beside each command.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The real screen</li><li>Still</li><li>dark</li><li>3–4 steps</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> developer tool, ai product, saas</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;terminal-run&quot; how-it-works section to my site: call get_section_code with ids &quot;terminal-run&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Three commands in a terminal how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="terminal-run">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1625,11 +1656,12 @@ in minutes.          ╱
     <li><time class="t tn" datetime="23:30">11:30<small>PM</small></time><div><h3>Rukhsati</h3><p>The goodbye, shot quietly with no flash.</p></div></li>
   </ol></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P12</span><button class="hl-copy" type="button" data-copy='process: "day-schedule"' aria-label="Copy process id day-schedule">day-schedule<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P12</span><code class="hl-id">day-schedule</code></div>
         <h3 class="hl-name">The day, hour by hour</h3>
         <p class="hl-sum">The process is one day, and the section is its clock: four or five times set large in a row (8:00, 11:00, 2:00, 5:00), each with what happens then and a small photo, so the visitor can picture the day.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The number, set large</li><li>Still</li><li>dark</li><li>3–6 steps</li><li class="hl-tphone">Phone · A rail down the left</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> wedding, event conference, health clinic, furniture home, automotive, photographer portfolio, fitness gym, beauty skincare</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;day-schedule&quot; how-it-works section to my site: call get_section_code with ids &quot;day-schedule&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the The day, hour by hour how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="day-schedule">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1683,11 +1715,12 @@ in minutes.          ╱
   <li><div class="tp"><b>Build</b><span class="cap">Weeks 5–7</span></div><p>A staging link to click through every page.</p><div class="sp" aria-hidden="true"><i style="left:50%;width:37.5%"></i></div></li>
   </ol><p class="ho">Week 8 · handover and a 60-minute training</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P13</span><button class="hl-copy" type="button" data-copy='process: "week-gantt"' aria-label="Copy process id week-gantt">week-gantt<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P13</span><code class="hl-id">week-gantt</code></div>
         <h3 class="hl-name">Weeks as bars</h3>
         <p class="hl-sum">The project laid out like a planner: weeks across the top, each phase a coloured bar from its start week to its end, with milestones as small flags and the final handover marked.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A diagram or a calendar</li><li>Hover</li><li>brand colour</li><li>3–6 steps</li><li class="hl-tphone">Phone · A rail down the left</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, architecture studio, developer tool, saas, law consulting, real estate, designer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;week-gantt&quot; how-it-works section to my site: call get_section_code with ids &quot;week-gantt&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Weeks as bars how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="week-gantt">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1742,11 +1775,12 @@ LAUNCH                                ███ ⚑ Handover</pre></dd></div>
   <details class="ac"><summary><span><em style="background:#dcdad4"></em>Closed <small>Dec–Feb</small></span><i aria-hidden="true"></i></summary><div class="ab"><p>The roads are snowed in. We open again on 1 March.</p></div></details>
   <span class="full">Check dates</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P14</span><button class="hl-copy" type="button" data-copy='process: "season-ribbon"' aria-label="Copy process id season-ribbon">season-ribbon<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P14</span><code class="hl-id">season-ribbon</code></div>
         <h3 class="hl-name">The year as a ribbon</h3>
         <p class="hl-sum">Twelve months in one ribbon across the section, each month shaded for what happens then (harvest, high season, enrolment, planting); choosing a month opens what to expect and what to book.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A diagram or a calendar</li><li>Hover</li><li>light</li><li>3–12 steps</li><li class="hl-tphone">Phone · Accordion</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> hotel travel, coffee cafe, restaurant, wedding, edtech, nonprofit, event conference, music artist</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;season-ribbon&quot; how-it-works section to my site: call get_section_code with ids &quot;season-ribbon&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the The year as a ribbon how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="season-ribbon">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1815,11 +1849,12 @@ LAUNCH                                ███ ⚑ Handover</pre></dd></div>
     <li><span class="dt">4</span><div class="bx"><span class="cap">Step</span><h3>Signed &amp; filed</h3><p>E-signed and saved in your vault.</p><span class="wh">Us · same day</span></div></li>
   </ol></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P15</span><button class="hl-copy" type="button" data-copy='process: "flow-chart"' aria-label="Copy process id flow-chart">flow-chart<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P15</span><code class="hl-id">flow-chart</code></div>
         <h3 class="hl-name">Flowchart with branches</h3>
         <p class="hl-sum">The process drawn as a real flowchart: boxes for steps joined by elbow connectors, a diamond where it branches (approved / needs changes), and the happy path picked out in the accent.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A diagram or a calendar</li><li>Still</li><li>light</li><li>4–7 steps</li><li class="hl-tphone">Phone · A rail down the left</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ai product, developer tool, saas, fintech, law consulting, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;flow-chart&quot; how-it-works section to my site: call get_section_code with ids &quot;flow-chart&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Flowchart with branches how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="flow-chart">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1887,11 +1922,12 @@ LAUNCH                                ███ ⚑ Handover</pre></dd></div>
   <li><span class="tg">3</span><div><h3>Roof, walls &amp; glazing</h3><p>Double glazing on the south side.</p><span class="cap">Weeks 9–16</span></div></li>
   <li><span class="tg">4</span><div><h3>Finishes &amp; handover</h3><p>A snag list closed before you move in.</p><span class="cap">Weeks 17–20</span></div></li></ol></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P16</span><button class="hl-copy" type="button" data-copy='process: "blueprint-callouts"' aria-label="Copy process id blueprint-callouts">blueprint-callouts<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P16</span><code class="hl-id">blueprint-callouts</code></div>
         <h3 class="hl-name">Drawing with numbered tags</h3>
         <p class="hl-sum">One technical drawing or photo of the thing being made or treated, with numbered tags pinned to its parts in order (1 the foundation, 2 the frame, 3 the glazing), and each tag's step written in a list beside it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A drawing</li><li>Hover</li><li>light</li><li>3–6 steps</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> architecture studio, automotive, furniture home, beauty skincare, health clinic, jewelry, real estate</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;blueprint-callouts&quot; how-it-works section to my site: call get_section_code with ids &quot;blueprint-callouts&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Drawing with numbered tags how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="blueprint-callouts">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1956,11 +1992,12 @@ part by part                   │   ①──┐           │
     <p class="ar" style="border-left-style:dashed"><i>4</i><span><b>Rs 43,600 back to you</b>Month 6 · your money plus 9%</span></p>
   </div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P17</span><button class="hl-copy" type="button" data-copy='process: "system-map"' aria-label="Copy process id system-map">system-map<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P17</span><code class="hl-id">system-map</code></div>
         <h3 class="hl-name">Who hands what to whom</h3>
         <p class="hl-sum">The parties in the process drawn as blocks (you, us, the bank, the farmer) with the money, goods or data moving between them as labelled arrows, numbered in the order they happen.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A diagram or a calendar</li><li>Still</li><li>light</li><li>3–6 steps</li><li class="hl-tphone">Phone · A rail down the left</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fintech, ai product, saas, nonprofit, developer tool, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;system-map&quot; how-it-works section to my site: call get_section_code with ids &quot;system-map&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Who hands what to whom how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="system-map">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2020,11 +2057,12 @@ part by part                   │   ①──┐           │
     <li><div class="fr"><img class="" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=72&h=750" alt="A turquoise lake with a rowing boat" loading="lazy" decoding="async"><b>04</b></div><span class="cap d">Day 4</span><h3>A day on the water</h3><p>Back by four.</p></li>
   </ol><div class="cnt"><span>1 / 4</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P18</span><button class="hl-copy" type="button" data-copy='process: "photo-columns"' aria-label="Copy process id photo-columns">photo-columns<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P18</span><code class="hl-id">photo-columns</code></div>
         <h3 class="hl-name">A photo for every step</h3>
         <p class="hl-sum">Three or four tall photos side by side, each of that step happening (the guide at the airport, the jeep on the pass, the guesthouse door), with a number on the photo and the step under it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A photo of each step</li><li>Still</li><li>light</li><li>3–4 steps</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> hotel travel, restaurant, nonprofit, fitness gym, real estate, wedding, coffee cafe, automotive, music artist</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;photo-columns&quot; how-it-works section to my site: call get_section_code with ids &quot;photo-columns&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the A photo for every step how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="photo-columns">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2077,11 +2115,12 @@ arrivals Babusar   in Karimabad lake day</pre></dd></div>
     <li><div class="dr"><svg viewBox="0 0 200 160" width="190" height="152" fill="none" stroke="#2a2420" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 118v-30h96v30"/><path d="M24 100h96"/><path d="M34 88V74h76v14"/><path d="M28 118v10M116 118v10"/><path d="M150 128V54"/><path d="M134 54h32l-6-22h-20z"/><path d="M136 128h28"/><path d="M40 22h50v40H40z"/><path d="M65 22v40M40 42h50"/><path d="M76 32a6 6 0 1 0 6 8 5 5 0 0 1-6-8z"/></svg></div><span class="cap">Chapter 4</span><h3>The first night</h3><p>Movers, a plumber and an electrician we trust.</p><span class="sg">WEEK 10</span></li>
   </ol><div class="cnt"><span>1 / 4</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P19</span><button class="hl-copy" type="button" data-copy='process: "illustrated-chapters"' aria-label="Copy process id illustrated-chapters">illustrated-chapters<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P19</span><code class="hl-id">illustrated-chapters</code></div>
         <h3 class="hl-name">Illustrated chapters</h3>
         <p class="hl-sum">The process told as a short illustrated book: tall line-drawn panels side by side, each a chapter with a big serif title ('The heart of the home awaits'), a short paragraph and the stage it covers.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A drawing</li><li>Still</li><li>light</li><li>3–5 steps</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> real estate, wedding, nonprofit, edtech, law consulting, health clinic, kids toys</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;illustrated-chapters&quot; how-it-works section to my site: call get_section_code with ids &quot;illustrated-chapters&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Illustrated chapters how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="illustrated-chapters">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2134,11 +2173,12 @@ arrivals Babusar   in Karimabad lake day</pre></dd></div>
     <li class="nt" style="background:#d6f3c6;transform:rotate(1.5deg)"><b>4</b><p>It goes live on your blog.</p><span class="cap">Us · same day</span></li>
   </ol><div class="cnt"><span>1 / 4</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P20</span><button class="hl-copy" type="button" data-copy='process: "pinned-notes"' aria-label="Copy process id pinned-notes">pinned-notes<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P20</span><code class="hl-id">pinned-notes</code></div>
         <h3 class="hl-name">Notes on a board</h3>
         <p class="hl-sum">The steps as numbered paper notes pinned on a board in a loose line, each slightly turned, with tape or a pin, a hand-lettered number and a short note in the brand's voice.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The thing as it changes</li><li>Hover</li><li>dark</li><li>3–5 steps</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, designer portfolio, kids toys, edtech, coffee cafe, music artist, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;pinned-notes&quot; how-it-works section to my site: call get_section_code with ids &quot;pinned-notes&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Notes on a board how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="pinned-notes">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2206,11 +2246,12 @@ arrivals Babusar   in Karimabad lake day</pre></dd></div>
     <li class="rw"><span>Keys<small>End of March</small></span><span class="ch x">Next</span></li>
   </ol></div><span class="full">Check your eligibility</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P21</span><button class="hl-copy" type="button" data-copy='process: "status-tracker"' aria-label="Copy process id status-tracker">status-tracker<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P21</span><code class="hl-id">status-tracker</code></div>
         <h3 class="hl-name">Track it like an order</h3>
         <p class="hl-sum">The process shown as the tracker the customer will see after they start: phases listed with Done, Now and Next chips, the current one expanded in a card with its dates and who is on it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The real screen</li><li>Click to switch</li><li>light</li><li>4–6 steps</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fintech, real estate, law consulting, health clinic, furniture home, automotive, fashion ecommerce, jewelry</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;status-tracker&quot; how-it-works section to my site: call get_section_code with ids &quot;status-tracker&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Track it like an order how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="status-tracker">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2264,11 +2305,12 @@ is.                         │ Documents    ✓ Done   4 Mar   │
     <li><span class="ck"></span><span>Add your first client</span><small>2 min</small></li>
     <li><span class="ck"></span><span>Send your first invoice</span><small>2 min</small></li></ul></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P22</span><button class="hl-copy" type="button" data-copy='process: "setup-checklist"' aria-label="Copy process id setup-checklist">setup-checklist<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P22</span><code class="hl-id">setup-checklist</code></div>
         <h3 class="hl-name">Setup checklist</h3>
         <p class="hl-sum">The getting-started checklist from inside the product, shown on the page: a progress bar ('2 of 5 done, about 8 minutes left'), ticked rows, and the next row open with its one button.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The real screen</li><li>Click to switch</li><li>light</li><li>4–6 steps</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, developer tool, edtech, fintech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;setup-checklist&quot; how-it-works section to my site: call get_section_code with ids &quot;setup-checklist&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Setup checklist how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="setup-checklist">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2324,11 +2366,12 @@ sending invoices.          │ ██████░░░░░░░░  ~8 mi
     <details class="ac"><summary><span><small>5</small>Handover</span><em>1 hour</em><i aria-hidden="true"></i></summary><div class="ab"><dl><div><dt>WE DO</dt><dd>Wash, a 20 km road test and a printed report.</dd></div><div class="you"><dt>YOU DO</dt><dd>Collect it.</dd></div></dl></div></details>
   </div><p class="tt"><span>Total</span><span>~9 days · two decisions</span></p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>P23</span><button class="hl-copy" type="button" data-copy='process: "step-table"' aria-label="Copy process id step-table">step-table<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>P23</span><code class="hl-id">step-table</code></div>
         <h3 class="hl-name">Step table</h3>
         <p class="hl-sum">The process as a ruled table: one row per step, columns for what we do, what you do and how long, so the visitor sees their part and the time before they commit.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The number, set large</li><li>Still</li><li>light</li><li>4–7 steps</li><li class="hl-tphone">Phone · Accordion</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> law consulting, automotive, health clinic, architecture studio, real estate, fintech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;step-table&quot; how-it-works section to my site: call get_section_code with ids &quot;step-table&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Step table how-it-works section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="step-table">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2463,6 +2506,23 @@ node engine/cli.js   process status-tracker</code></div>
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
 })();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
+})();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 
@@ -2512,9 +2572,6 @@ node engine/cli.js   process status-tracker</code></div>
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

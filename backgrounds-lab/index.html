@@ -244,10 +244,6 @@ button { font: inherit; color: inherit; }
 .hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-.hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
-.hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
-.hl-copy.is-done { color: var(--accent); }
-@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -298,6 +294,29 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
+
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
 
 .hl-k { flex-wrap: wrap; gap: 6px 24px; }
 .bk-law { padding: 0 var(--gutter) clamp(56px, 8vw, 110px); }
@@ -571,7 +590,8 @@ button { font: inherit; color: inherit; }
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Backgrounds Lab</span><span>24 surfaces · 8 families · 7 living</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-four surfaces</span><em>a section sits on.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">The background is the surface under the content: a grain you only notice when it is gone, a wash of light, a grid, a sky that follows the clock, or colour that moves on the GPU. Every tile below runs the recipe's own code, coloured only by the palette's tokens: switch the palette and every surface follows. Studied from 731 Dribbble shots in 25 searches (175 looked at closely), then rebuilt in CSS, SVG, canvas and plain WebGL with no library. TasteKit picks a quiet one by default, offers a living one only at expressive or cinematic motion or when the brief asks, puts at most one on a page, and never under a motion story or a pinned moment.</p>
+    <div class="hl-side rv" style="--d:.15s"><p>The background is the surface under the content: a grain you only notice when it is gone, a wash of light, a grid, a sky that follows the clock, or colour that moves on the GPU.</p><details class="lab-more"><summary>More about these recipes</summary><p>Every tile below runs the recipe's own code, coloured only by the palette's tokens: switch the palette and every surface follows. Studied from 731 Dribbble shots in 25 searches (175 looked at closely), then rebuilt in CSS, SVG, canvas and plain WebGL with no library. TasteKit picks a quiet one by default, offers a living one only at expressive or cinematic motion or when the brief asks, puts at most one on a page, and never under a motion story or a pinned moment.</p></details></div>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any recipe and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
 
   <section class="bk-law" aria-labelledby="bk-law-title">
@@ -765,13 +785,14 @@ const BG = (() =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B01</span><button class="hl-copy" type="button" data-copy='background: "paper-grain"' aria-label="Copy background id paper-grain">paper-grain<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B01</span><code class="hl-id">paper-grain</code></div>
           <h3 class="hl-name">Paper grain</h3>
           <p class="hl-sum">The page colour with a fine grain in the ink colour at 8%: flat colour stops looking like a screen and starts looking printed.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>SVG</li><li>No cost</li><li>Offered by default</li><li>Page · Hero</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Almost every brand: editorial, crafted, calm and warm directions, light or dark. The safest surface there is, and the one most pages should get.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Flat, material or neumorphic styles that need perfectly clean planes; grain on top of photos or inside small cards.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;paper-grain&quot; background to my site: call get_background_catalog with id &quot;paper-grain&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Paper grain background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -817,13 +838,14 @@ const BG = (() =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B02</span><button class="hl-copy" type="button" data-copy='background: "halftone-ramp"' aria-label="Copy background id halftone-ramp">halftone-ramp<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B02</span><code class="hl-id">halftone-ramp</code></div>
           <h3 class="hl-name">Halftone ramp</h3>
           <p class="hl-sum">Dots on a press grid that grow from nothing to large toward one corner, like a newspaper's halftone screen.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>CSS</li><li>No cost</li><li>Offered when it fits</li><li>Section · Hero</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Zine, gig poster, comic and print-shop directions: a music release, a festival, a kids' brand, a studio with a graphic voice.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Luxury, clinical and legal briefs (it reads as cheap print); behind body text in its dense corner.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;halftone-ramp&quot; background to my site: call get_background_catalog with id &quot;halftone-ramp&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Halftone ramp background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -885,13 +907,14 @@ const BG = (() =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B03</span><button class="hl-copy" type="button" data-copy='background: "tonal-wash"' aria-label="Copy background id tonal-wash">tonal-wash<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B03</span><code class="hl-id">tonal-wash</code></div>
           <h3 class="hl-name">Tonal wash</h3>
           <p class="hl-sum">The page colour lit from above: a breath of the accent at the top fading into a slightly deeper tone at the bottom. You notice the light, not a gradient.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>CSS</li><li>No cost</li><li>Offered by default</li><li>Page · Hero</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Trust-first and clean directions (clinic, fintech, SaaS, law, skincare): it gives the hero light without adding a single object.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Raw, brutalist and print directions that want flat ink and paper.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;tonal-wash&quot; background to my site: call get_background_catalog with id &quot;tonal-wash&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Tonal wash background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -942,13 +965,14 @@ const BG = (() =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B04</span><button class="hl-copy" type="button" data-copy='background: "mesh-gradient"' aria-label="Copy background id mesh-gradient">mesh-gradient<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B04</span><code class="hl-id">mesh-gradient</code></div>
           <h3 class="hl-name">Soft mesh</h3>
           <p class="hl-sum">Three soft pools of the brand's colours meeting across the surface, under a fine grain so the blends never band. Static.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>CSS</li><li>No cost</li><li>Offered when it fits</li><li>Hero · Page · Section</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Soft product, friendly SaaS, skincare and wedding directions with a real brand hue: colour as atmosphere, still enough to read on.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Ink-only or grey palettes (it turns to mud), serious legal and architecture briefs, and a page that already has an aurora or a photo hero.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;mesh-gradient&quot; background to my site: call get_background_catalog with id &quot;mesh-gradient&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Soft mesh background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -996,13 +1020,14 @@ const BG = (() =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B05</span><button class="hl-copy" type="button" data-copy='background: "sky-time"' aria-label="Copy background id sky-time">sky-time<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B05</span><code class="hl-id">sky-time</code></div>
           <h3 class="hl-name">Sky by the clock</h3>
           <p class="hl-sum">A sky gradient that matches the visitor's own time of day: pale dawn, clear day, warm dusk or night with a moon, set once on load.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>css-js</li><li>No cost</li><li>Offered when it fits</li><li>Hero · Section</li></ul>
           <span class="bk-x" role="group" aria-label="Time of day"><button class="chip" type="button" data-sky="dawn" aria-pressed="false">Dawn</button><button class="chip" type="button" data-sky="day" aria-pressed="true">Day</button><button class="chip" type="button" data-sky="dusk" aria-pressed="false">Dusk</button><button class="chip" type="button" data-sky="night" aria-pressed="false">Night</button></span>
           <p class="hl-for"><span class="mono">Fits</span> Places and moments: a hotel, a resort, a café's opening hours, a wedding venue; anything that is about being somewhere at a certain hour.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Software and finance (a sky is decoration there), and pages whose hero is already a photo of a sky.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;sky-time&quot; background to my site: call get_background_catalog with id &quot;sky-time&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Sky by the clock background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1070,13 +1095,14 @@ document.querySelectorAll('.bg-sky-time').forEach((el) =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B06</span><button class="hl-copy" type="button" data-copy='background: "dot-grid"' aria-label="Copy background id dot-grid">dot-grid<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B06</span><code class="hl-id">dot-grid</code></div>
           <h3 class="hl-name">Fading dot grid</h3>
           <p class="hl-sum">A field of fine dots on a 22px pitch that fades out toward the edges and under the text, like engineering paper.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>CSS</li><li>No cost</li><li>Offered when it fits</li><li>Hero · Page · Section</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Technical and precise directions (dev tools, SaaS, AI, architecture): structure without decoration.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Warm, luxurious or romantic briefs; never the glowing purple version behind a centred hero (the AI SaaS cliché).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;dot-grid&quot; background to my site: call get_background_catalog with id &quot;dot-grid&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Fading dot grid background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1121,13 +1147,14 @@ document.querySelectorAll('.bg-sky-time').forEach((el) =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B07</span><button class="hl-copy" type="button" data-copy='background: "blueprint"' aria-label="Copy background id blueprint">blueprint<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B07</span><code class="hl-id">blueprint</code></div>
           <h3 class="hl-name">Blueprint</h3>
           <p class="hl-sum">The brand's darkest shade as drafting paper: a fine 24px grid, a heavier 120px grid and one technical drawing in hairlines at the edge.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>SVG</li><li>No cost</li><li>Offered when it fits</li><li>Section · Hero</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Engineering, architecture, hardware and dev-tool briefs: a 'how it's built' band, a specs section, a studio's process.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Food, beauty, weddings and kids; and as a whole-page surface (it is a band).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;blueprint&quot; background to my site: call get_background_catalog with id &quot;blueprint&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Blueprint background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1177,13 +1204,14 @@ document.querySelectorAll('.bg-sky-time').forEach((el) =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B08</span><button class="hl-copy" type="button" data-copy='background: "contour-lines"' aria-label="Copy background id contour-lines">contour-lines<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B08</span><code class="hl-id">contour-lines</code></div>
           <h3 class="hl-name">Contour lines</h3>
           <p class="hl-sum">Topographic contour rings around a few hills in hairlines of the ink colour: land, distance, terrain.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>SVG</li><li>No cost</li><li>Offered when it fits</li><li>Section · Hero · Page</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Outdoor, travel, land and place: a trekking company, a resort, a farm-to-cup coffee origin story, a site plan.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Beauty and jewellery (it reads as hiking gear), and behind dense text in a small section.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;contour-lines&quot; background to my site: call get_background_catalog with id &quot;contour-lines&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Contour lines background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1237,13 +1265,14 @@ document.querySelectorAll('.bg-sky-time').forEach((el) =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B09</span><button class="hl-copy" type="button" data-copy='background: "spotlight-cursor"' aria-label="Copy background id spotlight-cursor">spotlight-cursor<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B09</span><code class="hl-id">spotlight-cursor</code></div>
           <h3 class="hl-name">Spotlight on the pointer</h3>
           <p class="hl-sum">A soft pool of accent light follows the pointer across a faint dot field and lights the dots under it; on a phone it rests in one place.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Answers the pointer</li><li>css-js</li><li>Low cost</li><li>Offered when it fits</li><li>Hero · Section · Cards</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Dev tools, AI products and studios that want the hero to answer the pointer; also a single card or pricing panel.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Trust-first and warm briefs, and any page where the visitor mostly reads.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;spotlight-cursor&quot; background to my site: call get_background_catalog with id &quot;spotlight-cursor&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Spotlight on the pointer background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1305,13 +1334,14 @@ document.querySelectorAll('.bg-spotlight-cursor').forEach((el) =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B10</span><button class="hl-copy" type="button" data-copy='background: "product-glow"' aria-label="Copy background id product-glow">product-glow<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B10</span><code class="hl-id">product-glow</code></div>
           <h3 class="hl-name">Glow behind the product</h3>
           <p class="hl-sum">A soft conic glow in the brand's colours sits right behind the product shot, with a shadow pool under it, like a lit stage.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>CSS</li><li>Low cost</li><li>Offered when it fits</li><li>Hero · Section · Cards</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> A product launch, a bottle, a watch, a car, a device: one object that deserves a stage.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Pages with no single product, services, and a glow behind every card (it stops meaning anything).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;product-glow&quot; background to my site: call get_background_catalog with id &quot;product-glow&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Glow behind the product background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1360,13 +1390,14 @@ document.querySelectorAll('.bg-spotlight-cursor').forEach((el) =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B11</span><button class="hl-copy" type="button" data-copy='background: "light-rays"' aria-label="Copy background id light-rays">light-rays<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B11</span><code class="hl-id">light-rays</code></div>
           <h3 class="hl-name">Rays from above</h3>
           <p class="hl-sum">Soft rays of light fanning down from above the frame on a dark ground, like light through a high window or stage lights.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>CSS</li><li>Low cost</li><li>Offered when it fits</li><li>Hero · Section</li></ul>
           <span class="bk-x"><button class="chip" type="button" data-toggle="is-swaying" aria-pressed="false">Slow sway</button></span>
           <p class="hl-for"><span class="mono">Fits</span> Cinematic and dramatic directions: a release, a launch night, a gala, a hotel at night, a luxury reveal.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Trust-first and everyday briefs; light themes (rays read on dark).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;light-rays&quot; background to my site: call get_background_catalog with id &quot;light-rays&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Rays from above background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1419,13 +1450,14 @@ document.querySelectorAll('.bg-spotlight-cursor').forEach((el) =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B12</span><button class="hl-copy" type="button" data-copy='background: "window-light"' aria-label="Copy background id window-light">window-light<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B12</span><code class="hl-id">window-light</code></div>
           <h3 class="hl-name">Window light on a wall</h3>
           <p class="hl-sum">Late sun through a four-pane window falls across a soft wall, blurred and skewed, with a hint of leaf shadow. Calm, warm, real.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>CSS</li><li>Low cost</li><li>Offered when it fits</li><li>Hero · Section · Page</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Slow, warm, premium-natural directions: skincare, interiors, a boutique stay, a calm clinic or a café in the morning.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Dark themes (it is daylight), techy and loud briefs.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;window-light&quot; background to my site: call get_background_catalog with id &quot;window-light&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Window light on a wall background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1485,13 +1517,14 @@ document.querySelectorAll('.bg-spotlight-cursor').forEach((el) =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B13</span><button class="hl-copy" type="button" data-copy='background: "aurora-blobs"' aria-label="Copy background id aurora-blobs">aurora-blobs<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B13</span><code class="hl-id">aurora-blobs</code></div>
           <h3 class="hl-name">Drifting colour fields</h3>
           <p class="hl-sum">Three large soft fields of the brand's colours drift slowly behind the content under a fine grain, never quite repeating.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Living</li><li>CSS</li><li>Low cost</li><li>Living: expressive and up</li><li>Hero · Section</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> An AI product, a launch, a festival or a release with a strong hue, when the brief asks for aurora or glow, or with the aurora style.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Every calm or serious brief, and as the default 'modern' look: blurred blobs are the most recognisable AI-landing-page surface. Only when asked or clearly earned.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;aurora-blobs&quot; background to my site: call get_background_catalog with id &quot;aurora-blobs&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Drifting colour fields background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1548,13 +1581,14 @@ document.querySelectorAll('.bg-aurora-blobs').forEach((el) =&gt; BG.css(el));
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B14</span><button class="hl-copy" type="button" data-copy='background: "liquid-gradient"' aria-label="Copy background id liquid-gradient">liquid-gradient<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B14</span><code class="hl-id">liquid-gradient</code></div>
           <h3 class="hl-name">Liquid gradient</h3>
           <p class="hl-sum">The brand's colours flowing like ink in water on the GPU: domain-warped noise, slow, never repeating, with a static mesh as its poster.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Living</li><li>WebGL</li><li>Medium cost</li><li>Living: expressive and up</li><li>Hero · Section</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> AI products, studios, a release or a launch at expressive or cinematic motion: the 'shader gradient' hero, done in the brand's colours.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Law, clinics, finance, nonprofits, food: an animated shader there reads as a tech template, not trust.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;liquid-gradient&quot; background to my site: call get_background_catalog with id &quot;liquid-gradient&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Liquid gradient background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1621,13 +1655,14 @@ void main(){
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B15</span><button class="hl-copy" type="button" data-copy='background: "silk-folds"' aria-label="Copy background id silk-folds">silk-folds<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B15</span><code class="hl-id">silk-folds</code></div>
           <h3 class="hl-name">Silk or metal folds</h3>
           <p class="hl-sum">A sheet of silk in the brand's darkest shades folding slowly under a soft light, with a sheen on the crests; `is-metal` turns it to brushed steel.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Living</li><li>WebGL</li><li>Medium cost</li><li>Living: expressive and up</li><li>Hero · Section</li></ul>
           <span class="bk-x"><button class="chip" type="button" data-toggle="is-metal" aria-pressed="false">Brushed metal</button></span>
           <p class="hl-for"><span class="mono">Fits</span> Luxury, fashion, fragrance, a car launch or an AI product's cinematic hero: material and light instead of a photo.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Light, friendly and trust-first briefs; a page that has a product photo hero (it competes).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;silk-folds&quot; background to my site: call get_background_catalog with id &quot;silk-folds&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Silk or metal folds background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1705,13 +1740,14 @@ void main(){
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B16</span><button class="hl-copy" type="button" data-copy='background: "starfield"' aria-label="Copy background id starfield">starfield<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B16</span><code class="hl-id">starfield</code></div>
           <h3 class="hl-name">Starfield</h3>
           <p class="hl-sum">A night sky of a few hundred stars at three depths, drifting very slowly with a faint twinkle over a deep brand-tinted ground.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Living</li><li>Canvas 2D</li><li>Low cost</li><li>Living: expressive and up</li><li>Hero · Section</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Space, data, AI and developer briefs with a dark direction; a launch countdown; an observatory or a night event.</p>
           <p class="hl-for"><span class="mono">Wrong</span> A bakery, a café, a clinic or a law firm: stars say 'tech template' there.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;starfield&quot; background to my site: call get_background_catalog with id &quot;starfield&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Starfield background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1780,13 +1816,14 @@ document.querySelectorAll('.bg-starfield').forEach((el) =&gt; BG.canvas(el, {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B17</span><button class="hl-copy" type="button" data-copy='background: "dither-field"' aria-label="Copy background id dither-field">dither-field<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B17</span><code class="hl-id">dither-field</code></div>
           <h3 class="hl-name">Dithered field</h3>
           <p class="hl-sum">A slow cloud of noise drawn in a 4×4 ordered dither with two brand shades, in 3px pixels: a retro screen, alive but quiet.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Living</li><li>WebGL</li><li>Low cost</li><li>Living: expressive and up</li><li>Hero · Section</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Dev tools, terminal and data directions, studios with a digital-raw voice: texture that admits it is a screen.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Anything soft, warm, luxurious or trust-first.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;dither-field&quot; background to my site: call get_background_catalog with id &quot;dither-field&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Dithered field background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1853,13 +1890,14 @@ void main(){
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B18</span><button class="hl-copy" type="button" data-copy='background: "ascii-field"' aria-label="Copy background id ascii-field">ascii-field<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B18</span><code class="hl-id">ascii-field</code></div>
           <h3 class="hl-name">ASCII field</h3>
           <p class="hl-sum">A grid of monospace characters whose density follows a slowly moving noise: a breathing field of code-texture in the ink colour.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Living</li><li>Canvas 2D</li><li>Low cost</li><li>Living: expressive and up</li><li>Hero · Section</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Developer tools, CLIs, AI products and studios with a terminal voice; light or dark pages.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Anything that isn't about software or making things on a screen.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;ascii-field&quot; background to my site: call get_background_catalog with id &quot;ascii-field&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the ASCII field background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -1941,13 +1979,14 @@ document.querySelectorAll('.bg-ascii-field').forEach((el) =&gt; BG.canvas(el, {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B19</span><button class="hl-copy" type="button" data-copy='background: "duotone-photo"' aria-label="Copy background id duotone-photo">duotone-photo<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B19</span><code class="hl-id">duotone-photo</code></div>
           <h3 class="hl-name">Brand duotone photo</h3>
           <p class="hl-sum">The client's own photo mapped to two brand shades, shadows in the darkest and highlights in a mid shade, so any photo looks like the brand.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>CSS</li><li>Low cost</li><li>Only when asked</li><li>Hero · Section</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Campaigns, causes, a festival, a band, a studio: mixed photos that need to read as one brand.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Anything where the true colour of the thing sells it (food, skincare, fashion, rooms).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;duotone-photo&quot; background to my site: call get_background_catalog with id &quot;duotone-photo&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Brand duotone photo background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           <p class="hl-for bk-credit"><span class="mono">Sample</span> Photo: Unsplash (mountains above the clouds): in a build, the client's own.</p>
         </div>
         <div class="bk-side">
@@ -1996,13 +2035,14 @@ document.querySelectorAll('.bg-ascii-field').forEach((el) =&gt; BG.canvas(el, {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B20</span><button class="hl-copy" type="button" data-copy='background: "photo-wash"' aria-label="Copy background id photo-wash">photo-wash<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B20</span><code class="hl-id">photo-wash</code></div>
           <h3 class="hl-name">Photo under a wash</h3>
           <p class="hl-sum">The client's own full-colour photo edge to edge, with a gradient wash of the darkest neutral rising from where the text sits.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>CSS</li><li>Low cost</li><li>Only when asked</li><li>Hero · Section</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Places, food, events and people where the real photo is the selling point: a resort, a listing, a restaurant room, a wedding.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Software (a photo of people at laptops), and a page whose hero is already a photo (one photo surface per page).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;photo-wash&quot; background to my site: call get_background_catalog with id &quot;photo-wash&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Photo under a wash background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           <p class="hl-for bk-credit"><span class="mono">Sample</span> Photo: Unsplash (a resort pool): in a build, the client's own.</p>
         </div>
         <div class="bk-side">
@@ -2054,13 +2094,14 @@ document.querySelectorAll('.bg-ascii-field').forEach((el) =&gt; BG.canvas(el, {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B21</span><button class="hl-copy" type="button" data-copy='background: "video-scrim"' aria-label="Copy background id video-scrim">video-scrim<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B21</span><code class="hl-id">video-scrim</code></div>
           <h3 class="hl-name">Film under a scrim</h3>
           <p class="hl-sum">A short silent loop of the client's own footage behind the hero, under the same wash, with a poster, a pause button and no autoplay when motion is reduced.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Living</li><li>Video</li><li>Medium cost</li><li>Only when asked</li><li>Hero</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> When the client has real footage: a resort's morning, a car on the road, a kitchen on a Friday night, a race, a venue.</p>
           <p class="hl-for"><span class="mono">Wrong</span> No real footage (stock clips read as stock), trust-first briefs, and any page that already has a living background or a motion story.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;video-scrim&quot; background to my site: call get_background_catalog with id &quot;video-scrim&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Film under a scrim background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           <p class="hl-for bk-credit"><span class="mono">Sample</span> Film: MDN's CC0 sample clip: in a build, the client's own.</p>
         </div>
         <div class="bk-side">
@@ -2142,13 +2183,14 @@ document.querySelectorAll('.bg-video-scrim').forEach((el) =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B22</span><button class="hl-copy" type="button" data-copy='background: "frosted-panel"' aria-label="Copy background id frosted-panel">frosted-panel<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B22</span><code class="hl-id">frosted-panel</code></div>
           <h3 class="hl-name">Frosted glass over colour</h3>
           <p class="hl-sum">Still fields of the brand's colours behind one frosted panel that carries the content; opaque when transparency is reduced.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>CSS</li><li>Low cost</li><li>Offered when it fits</li><li>Hero · Cards · Section</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> With the glassmorphism or liquid-glass style, or a product that wants one panel (a sign-up, a price, an app preview) floating over colour.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Serious and print directions; glass on every card (real glass is one or two elements).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;frosted-panel&quot; background to my site: call get_background_catalog with id &quot;frosted-panel&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Frosted glass over colour background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -2197,13 +2239,14 @@ document.querySelectorAll('.bg-video-scrim').forEach((el) =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B23</span><button class="hl-copy" type="button" data-copy='background: "terrazzo"' aria-label="Copy background id terrazzo">terrazzo<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B23</span><code class="hl-id">terrazzo</code></div>
           <h3 class="hl-name">Terrazzo</h3>
           <p class="hl-sum">Stone chips in three brand shades scattered over a pale ground, like a terrazzo floor; the content sits on a solid card on top.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>SVG</li><li>No cost</li><li>Offered when it fits</li><li>Section · Cards</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Interiors, a café or ice-cream shop, a ceramics studio, a kids' brand: a material with personality, in a band or framing a card.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Finance, law, clinics and software; behind text without a card.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;terrazzo&quot; background to my site: call get_background_catalog with id &quot;terrazzo&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Terrazzo background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -2252,13 +2295,14 @@ document.querySelectorAll('.bg-video-scrim').forEach((el) =&gt; {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B24</span><button class="hl-copy" type="button" data-copy='background: "marble"' aria-label="Copy background id marble">marble<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B24</span><code class="hl-id">marble</code></div>
           <h3 class="hl-name">Marble</h3>
           <p class="hl-sum">A pale stone with soft clouds and fine veins in the ink colour, generated in SVG: no photo, no seams, any palette.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Still</li><li>SVG</li><li>Low cost</li><li>Offered when it fits</li><li>Hero · Section · Cards</li></ul>
           
           <p class="hl-for"><span class="mono">Fits</span> Quiet luxury: jewellery, skincare, a hotel lobby, a wedding venue, a heritage firm; as a hero or behind one product.</p>
           <p class="hl-for"><span class="mono">Wrong</span> Techy, sporty and playful briefs (it reads as a bathroom catalogue there).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;marble&quot; background to my site: call get_background_catalog with id &quot;marble&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Marble background"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
           
         </div>
         <div class="bk-side">
@@ -2395,6 +2439,23 @@ node engine/cli.js \
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
+})();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
 })();
 // TasteKit background runtime. Mount with BG.webgl(el, opts), BG.canvas(el, opts) or BG.css(el).
 // Starts only when the section is near the screen, pauses off screen and in a hidden tab, caps the frame rate and the
@@ -2763,7 +2824,6 @@ function bgDoc(d, base, runtime, vars, o) {
 
   // copy
   const copy = async (b, t) => { try { await navigator.clipboard.writeText(t); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {} };
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copy(b, b.dataset.copy)));
   document.querySelectorAll('[data-copy-code]').forEach((b) => b.addEventListener('click', () => {
     const pre = b.nextElementSibling;
     let t = pre.textContent.replace('<style>\n', '<style>\n' + BASE + '\n\n');

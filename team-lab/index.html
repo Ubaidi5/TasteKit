@@ -246,10 +246,6 @@ button { font: inherit; color: inherit; }
 .hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-.hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
-.hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
-.hl-copy.is-done { color: var(--accent); }
-@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -300,6 +296,29 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
+
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
 
 .hl-dlist.fl-closings { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 .df-bar { left: 10%; height: 7%; border-radius: 3px; background: var(--accent); }
@@ -730,7 +749,8 @@ button { font: inherit; color: inherit; }
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Team Lab</span><span>23 recipes · 7 families · 8 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to show who is behind it.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A team section is not a grid of smiling stock faces with 'Our Amazing Team' over it. Each recipe here was studied from 836 Dribbble shots (about 140 looked at closely) and shaped by who is really behind the business: a solo founder who writes, two partners, a clinic whose doctors carry a registration number, a law firm's partners with their bar enrolment, a chef at the pass, a family business across the years, a studio that would rather show its work. Each names what it needs from the client (real names, real roles, real credentials, real photos or none at all), how it works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px. With no photos, TasteKit picks initials, drawn portraits or words, never invented faces. It only adds the section when the brief says who the people are, and picks one; you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s"><p>A team section is not a grid of smiling stock faces with 'Our Amazing Team' over it.</p><details class="lab-more"><summary>More about these recipes</summary><p>Each recipe here was studied from 836 Dribbble shots (about 140 looked at closely) and shaped by who is really behind the business: a solo founder who writes, two partners, a clinic whose doctors carry a registration number, a law firm's partners with their bar enrolment, a chef at the pass, a family business across the years, a studio that would rather show its work. Each names what it needs from the client (real names, real roles, real credentials, real photos or none at all), how it works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px. With no photos, TasteKit picks initials, drawn portraits or words, never invented faces. It only adds the section when the brief says who the people are, and picks one; you can also ask for one by name.</p></details></div>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any recipe and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -794,11 +814,12 @@ button { font: inherit; color: inherit; }
   <span class="kqx-btn kq-all">Show all 12</span>
   <div class="kqx-sheet" role="dialog" aria-label="Hamza Qureshi"><span class="kqx-x">✕</span><div class="kq-sh"><span class="kq-f"><img class="" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=160&q=72&h=200&crop=faces" alt="" loading="lazy" decoding="async"></span><div><h3>Hamza Qureshi</h3><p>Head of support · Lahore</p></div></div><p class="kq-b">Answers every bank-reconciliation ticket himself before it reaches an engineer. Six years on a Lahore bank's help desk.</p></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R01</span><button class="hl-copy" type="button" data-copy='team: "portrait-grid-sheet"' aria-label="Copy Team id portrait-grid-sheet">portrait-grid-sheet<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R01</span><code class="hl-id">portrait-grid-sheet</code></div>
         <h3 class="hl-name">Portrait grid, bios in a sheet</h3>
         <p class="hl-sum">A grid of matching 4:5 portraits, four across, with name and role under each; clicking a person opens their bio, credentials and links in a side sheet, so the grid stays calm.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Portraits</li><li>Tap to open a bio</li><li>light</li><li>Needs real photos</li><li>4–16 people</li><li class="hl-tphone">Phone · Two across</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, developer tool, fintech, real estate, edtech, event conference, fitness gym, ai product</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;portrait-grid-sheet&quot; team section to my site: call get_section_code with ids &quot;portrait-grid-sheet&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Portrait grid, bios in a sheet team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="portrait-grid-sheet">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -845,11 +866,12 @@ support   lead       engineer            │ reconciliation...  │</pre></dd></
   <div class="kq-g"><div class="kq-col"><figure><img class="" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Omer Khalid, Motion" loading="lazy" decoding="async"><figcaption>Omer Khalid<span>Motion</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Sana Mirza, Writing" loading="lazy" decoding="async"><figcaption>Sana Mirza<span>Writing</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Amna Riaz, Studio lead" loading="lazy" decoding="async"><figcaption>Amna Riaz<span>Studio lead</span></figcaption></figure></div><div class="kq-col"><figure><img class="" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Ali Raza, Identity" loading="lazy" decoding="async"><figcaption>Ali Raza<span>Identity</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Hiba Noor, Design" loading="lazy" decoding="async"><figcaption>Hiba Noor<span>Design</span></figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=320&q=72&h=400&crop=faces" alt="Fawad Ali, Type" loading="lazy" decoding="async"><figcaption>Fawad Ali<span>Type</span></figcaption></figure></div></div>
   <span class="kqx-btn">Studio and careers</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R02</span><button class="hl-copy" type="button" data-copy='team: "offset-portrait-wall"' aria-label="Copy Team id offset-portrait-wall">offset-portrait-wall<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R02</span><code class="hl-id">offset-portrait-wall</code></div>
         <h3 class="hl-name">Offset wall of portraits</h3>
         <p class="hl-sum">Tall black-and-white portraits in three or four columns that start at different heights, with a large statement in the empty corner; each portrait carries the name and role in small caps on the photo's edge.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Portraits</li><li>Read only</li><li>light</li><li>Needs real photos</li><li>5–12 people</li><li class="hl-tphone">Phone · Two across</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, architecture studio, music artist, designer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;offset-portrait-wall&quot; team section to my site: call get_section_code with ids &quot;offset-portrait-wall&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Offset wall of portraits team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="offset-portrait-wall">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -893,11 +915,12 @@ no account managers.     ┌────┐  │    │  ┌────┐
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq03"><p class="kqx-cap">Kaarkhana · people</p><h2>Who you'll work with</h2>
   <div class="kq-l"><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Sana Mirza</b><span>Writer · Lahore</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Ali Raza</b><span>Identity · Karachi</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Omer Khalid</b><span>Motion · Lahore</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Hiba Noor</b><span>Design · Lahore</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Fawad Ali</b><span>Type · Islamabad</span></div><span class="kqx-go">›</span></div><div class="kqx-row" role="button"><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Amna Riaz</b><span>Studio lead · Lahore</span></div><span class="kqx-go">›</span></div></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R03</span><button class="hl-copy" type="button" data-copy='team: "hover-name-list"' aria-label="Copy Team id hover-name-list">hover-name-list<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R03</span><code class="hl-id">hover-name-list</code></div>
         <h3 class="hl-name">Name list that shows each face</h3>
         <p class="hl-sum">A big ruled list of names in the display face with role and city in columns; moving to a name (mouse or keyboard focus) shows that person's portrait beside the list. Without photos, the list stands on its own.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A list</li><li>Hover / tap to reveal</li><li>dark</li><li>Photos optional</li><li>5–20 people</li><li class="hl-tphone">Phone · Rows into a sheet</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, architecture studio, designer portfolio, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;hover-name-list&quot; team section to my site: call get_section_code with ids &quot;hover-name-list&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Name list that shows each face team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="hover-name-list">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -945,11 +968,12 @@ Omer Khalid             MOTION    LAHORE    Ali leads identity.</pre></dd></div>
   <div class="kqx-sw" data-swipe><article><img class="" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Dr Ayesha Malik" loading="lazy" decoding="async"><div class="kq-b"><h3>Dr Ayesha Malik</h3><p class="kq-cr">Orthodontist · BDS, FCPS<br>PMDC 00000-D</p><blockquote>"Half my braces patients are over thirty."</blockquote><span class="kqx-btn">Book with Dr Ayesha</span></div></article><article><img class="" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Dr Imran Bashir" loading="lazy" decoding="async"><div class="kq-b"><h3>Dr Imran Bashir</h3><p class="kq-cr">Implantologist · BDS, MSc<br>PMDC 00000-D</p><blockquote>"An implant is a small operation. I explain every step."</blockquote><span class="kqx-btn">Book with Dr Imran</span></div></article><article><img class="" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Dr Sara Iqbal" loading="lazy" decoding="async"><div class="kq-b"><h3>Dr Sara Iqbal</h3><p class="kq-cr">Periodontist · BDS, MDS<br>PMDC 00000-D</p><blockquote>"Most gum disease is caught too late."</blockquote><span class="kqx-btn">Book with Dr Sara</span></div></article></div>
   <div class="kqx-cnt"><span>1 / 4</span><span class="kqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R04</span><button class="hl-copy" type="button" data-copy='team: "spotlight-slider"' aria-label="Copy Team id spotlight-slider">spotlight-slider<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R04</span><code class="hl-id">spotlight-slider</code></div>
         <h3 class="hl-name">One person at a time</h3>
         <p class="hl-sum">A numbered list of names on the left; the chosen person fills the right with a large portrait, their credentials and a quote in their own words, so each senior person gets a full introduction.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Portraits</li><li>Click to switch</li><li>light</li><li>Needs real photos</li><li>2–6 people</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, law consulting, beauty skincare, edtech, real estate</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;spotlight-slider&quot; team section to my site: call get_section_code with ids &quot;spotlight-slider&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the One person at a time team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="spotlight-slider">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -997,11 +1021,12 @@ Omer Khalid             MOTION    LAHORE    Ali leads identity.</pre></dd></div>
   <p class="kq-3">Maryam Tariq · Usman Ghani · Rabia Noor · Saad Haroon · Nimra Ali · and 14 more</p>
   <span class="kqx-btn">Full schedule</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R05</span><button class="hl-copy" type="button" data-copy='team: "speaker-lineup"' aria-label="Copy Team id speaker-lineup">speaker-lineup<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R05</span><code class="hl-id">speaker-lineup</code></div>
         <h3 class="hl-name">Line-up by billing</h3>
         <p class="hl-sum">Speakers or artists set like a festival poster: the headliners large with their portraits, the rest in descending sizes, each with the talk or set title and the day; faces optional, the billing carries it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type</li><li>Read only</li><li>dark</li><li>Photos optional</li><li>6–40 people</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> event conference, music artist, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;speaker-lineup&quot; team section to my site: call get_section_code with ids &quot;speaker-lineup&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Line-up by billing team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="speaker-lineup">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1054,11 +1079,12 @@ Talha · Maryam · Usman · Rabia · Saad · Nimra · and 14 more</pre></dd></di
   <article class="kq-c"><div class="kq-top"><img class="" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=160&q=72&h=200&crop=faces" alt="Dr Ayesha Malik" loading="lazy" decoding="async"><div><h3>Dr Ayesha Malik</h3><p class="kq-q">BDS (KEMU), FCPS Orthodontics</p></div></div><p class="kq-reg">PMDC 00000-D</p><div class="kq-chips"><span class="kqx-chip">Braces</span><span class="kqx-chip">Clear aligners</span></div><p class="kq-meta"><b>Speaks</b> Urdu, English, Punjabi<br><b>Sees patients</b> Mon, Wed, Sat · 4–8 pm</p><span class="kqx-btn">Book with Dr Ayesha</span></article><article class="kq-c"><div class="kq-top"><span class="kqx-ini" style="background:#cfe5df;color:#1f6b5d" aria-hidden="true">AN</span><div><h3>Dr Ahmed Nawaz</h3><p class="kq-q">BDS, MSc Endodontics (UK)</p></div></div><p class="kq-reg">PMDC 00000-D</p><div class="kq-chips"><span class="kqx-chip">Root canals</span><span class="kqx-chip">Re-treatment</span></div><p class="kq-meta"><b>Speaks</b> Urdu, English<br><b>Sees patients</b> Tue, Thu · 10 am–2 pm</p><span class="kqx-btn">Book with Dr Ahmed</span></article>
   <span class="kq-call">All three dentists · call 042 3571 8800</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R06</span><button class="hl-copy" type="button" data-copy='team: "clinician-cards"' aria-label="Copy Team id clinician-cards">clinician-cards<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R06</span><code class="hl-id">clinician-cards</code></div>
         <h3 class="hl-name">Doctor cards with registration and booking</h3>
         <p class="hl-sum">One card per doctor: photo or initials, name with title, qualifications, the PMDC registration number, specialities as chips, languages, the days they see patients, and a 'Book with Dr …' button.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Cards</li><li>Book this person</li><li>light</li><li>Photos optional</li><li>2–8 people</li><li class="hl-tphone">Phone · Card stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, beauty skincare</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;clinician-cards&quot; team section to my site: call get_section_code with ids &quot;clinician-cards&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Doctor cards with registration and booking team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="clinician-cards">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1105,11 +1131,12 @@ Talha · Maryam · Usman · Rabia · Saad · Nimra · and 14 more</pre></dd></di
     <dl><dt>Leads on</dt><dd>Banking disputes, arbitration, debt recovery</dd><dt>Education</dt><dd>LLB (Punjab), LLM (UCL)</dd></dl>
     <div class="kq-act"><span class="kqx-btn">Call</span><span class="kqx-btn">Email</span></div></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R07</span><button class="hl-copy" type="button" data-copy='team: "partner-profiles"' aria-label="Copy Team id partner-profiles">partner-profiles<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R07</span><code class="hl-id">partner-profiles</code></div>
         <h3 class="hl-name">Partner profiles in ruled rows</h3>
         <p class="hl-sum">Each partner in a wide ruled row: a sober portrait, name, title, bar enrolment with year, practice areas, education, and direct email and phone; the firm's seniority reads top to bottom.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A list</li><li>Tap to open a bio</li><li>light</li><li>Photos optional</li><li>2–8 people</li><li class="hl-tphone">Phone · Rows into a sheet</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> law consulting, fintech, architecture studio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;partner-profiles&quot; team section to my site: call get_section_code with ids &quot;partner-profiles&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Partner profiles in ruled rows team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="partner-profiles">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1159,11 +1186,12 @@ Talha · Maryam · Usman · Rabia · Saad · Nimra · and 14 more</pre></dd></di
   <div class="kq-l"><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Dr Imran Bashir</b><span>Cardiologist · FCPS · Lahore</span></div><span class="kq-bk">Book</span></div><div class="kqx-row"><span class="kqx-ini" style="background:#e3e9f6;color:#2a4a9a" aria-hidden="true">RS</span><div><b>Dr Rabia Saeed</b><span>Paediatrician · MRCPCH · Isb</span></div><span class="kq-bk">Book</span></div><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Dr Hina Javed</b><span>Dermatologist · FCPS · Lahore</span></div><span class="kq-bk">Book</span></div><div class="kqx-row"><span class="kqx-ini" style="background:#e3e9f6;color:#2a4a9a" aria-hidden="true">KY</span><div><b>Dr Kamran Yousaf</b><span>Orthopaedics · FRCS · Lahore</span></div><span class="kq-bk">Book</span></div></div>
   <span class="kqx-btn kq-more">Show more</span><p class="kq-c">Showing 4 of 46</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R08</span><button class="hl-copy" type="button" data-copy='team: "specialist-directory"' aria-label="Copy Team id specialist-directory">specialist-directory<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R08</span><code class="hl-id">specialist-directory</code></div>
         <h3 class="hl-name">Directory with filters</h3>
         <p class="hl-sum">A searchable, filterable directory of everyone: chips for speciality and location, a search field, and compact rows or cards with face, name, speciality, credential and the one action; built for 12 to 200 people.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A list</li><li>Filter by speciality</li><li>light</li><li>Photos optional</li><li>12–200 people</li><li class="hl-tphone">Phone · Chips over a list</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, real estate, law consulting, automotive, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;specialist-directory&quot; team section to my site: call get_section_code with ids &quot;specialist-directory&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Directory with filters team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="specialist-directory">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1211,11 +1239,12 @@ Talha · Maryam · Usman · Rabia · Saad · Nimra · and 14 more</pre></dd></di
   <h3>Dentists<span>3</span></h3><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Dr Ayesha Malik</b><span>Orthodontist · FCPS</span></div></div><div class="kqx-row"><span class="kqx-ini" style="background:#f3d6c3;color:#9a4423" aria-hidden="true">AN</span><div><b>Dr Ahmed Nawaz</b><span>Endodontist · MSc</span></div></div><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Dr Sara Iqbal</b><span>Periodontist · MDS</span></div></div><h3>Hygienists<span>2</span></h3><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Usman Shah</b><span>Dental hygienist · 9 years</span></div></div><div class="kqx-row"><span class="kqx-ini" style="background:#f3d6c3;color:#9a4423" aria-hidden="true">MB</span><div><b>Mariam Butt</b><span>Dental hygienist · 4 years</span></div></div><h3>Front desk<span>3</span></h3><div class="kqx-row"><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async"><div><b>Amna Yousaf</b><span>Answers 042 3571 8800</span></div></div><div class="kqx-row"><span class="kqx-ini" style="background:#f3d6c3;color:#9a4423" aria-hidden="true">FA</span><div><b>Faisal Ali</b><span>Insurance and billing</span></div></div>
   <span class="kqx-btn">Book an appointment</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R09</span><button class="hl-copy" type="button" data-copy='team: "care-team-by-role"' aria-label="Copy Team id care-team-by-role">care-team-by-role<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R09</span><code class="hl-id">care-team-by-role</code></div>
         <h3 class="hl-name">Team grouped by role</h3>
         <p class="hl-sum">Staff grouped as the visitor meets them (Dentists, Hygienists, Front desk), each group a labelled row of small faces with name and one credential line.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Portraits</li><li>Read only</li><li>brand colour</li><li>Photos optional</li><li>6–24 people</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, nonprofit, fitness gym, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;care-team-by-role&quot; team section to my site: call get_section_code with ids &quot;care-team-by-role&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Team grouped by role team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="care-team-by-role">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1274,11 +1303,12 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
   <div class="kq-l"><p>Dear reader,</p><p>I started Kaghaz in my mother's garage in 2017 with one screen printer and a list of forty Lahore cafés that I thought deserved better menus. Eleven said yes that first year.</p><p>We are six people now, and we still print every order in Lahore. If a card arrives smudged, I want to hear it from you.</p></div>
   <p class="kq-sig">Hina Javed</p><p class="kq-by">Founder · Lahore, March 2025</p><p class="kq-ps">P.S. I read every email: <a>hina@kaghaz.pk</a></p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R10</span><button class="hl-copy" type="button" data-copy='team: "founder-letter"' aria-label="Copy Team id founder-letter">founder-letter<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R10</span><code class="hl-id">founder-letter</code></div>
         <h3 class="hl-name">Letter from the founder</h3>
         <p class="hl-sum">A short letter in the founder's own voice, set like a page: greeting, three or four paragraphs on why the business exists, a handwritten signature with the name and date, and one portrait (or none) beside it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A letter</li><li>Read only</li><li>light</li><li>Photos optional</li><li>1–2 people</li><li class="hl-tphone">Phone · Story stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> designer portfolio, photographer portfolio, beauty skincare, fashion ecommerce, kids toys, jewelry, furniture home, coffee cafe, ai product, nonprofit, wedding, health clinic</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;founder-letter&quot; team section to my site: call get_section_code with ids &quot;founder-letter&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Letter from the founder team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="founder-letter">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1326,11 +1356,12 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
   <ol><li><i>01</i><p><b>Zain</b>, <span>roasts every batch, 6 am</span></p></li><li><i>02</i><p><b>Mahnoor</b>, <span>front of house</span></p></li><li><i>03</i><p><b>Faisal</b>, <span>pastry, his nani's recipes</span></p></li><li><i>04</i><p><b>Iqra</b>, <span>barista</span></p></li></ol>
   <p class="kq-note">And Hassan, who does the deliveries and took this photo.</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R11</span><button class="hl-copy" type="button" data-copy='team: "small-team-photo"' aria-label="Copy Team id small-team-photo">small-team-photo<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R11</span><code class="hl-id">small-team-photo</code></div>
         <h3 class="hl-name">One group photo with every name</h3>
         <p class="hl-sum">One wide photo of the whole small team together, with every person named left to right under it (or numbered pins on the photo), and a two-line note on who they are.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A real photo</li><li>Read only</li><li>on a photo</li><li>Needs real photos</li><li>2–10 people</li><li class="hl-tphone">Phone · Story stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> coffee cafe, restaurant, wedding, architecture studio, hotel travel, automotive, kids toys, fitness gym, fashion ecommerce, beauty skincare</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;small-team-photo&quot; team section to my site: call get_section_code with ids &quot;small-team-photo&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the One group photo with every name team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="small-team-photo">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1380,11 +1411,12 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
   <div class="kq-who"><p><b>Ali</b> shoots the baraat, portraits and dance floor.</p><p><b>Sana</b> plans your day, then edits every frame.</p></div>
   <span class="kqx-btn">Check our 2025 dates</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R12</span><button class="hl-copy" type="button" data-copy='team: "duo-portrait-note"' aria-label="Copy Team id duo-portrait-note">duo-portrait-note<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R12</span><code class="hl-id">duo-portrait-note</code></div>
         <h3 class="hl-name">Two people and a shared note</h3>
         <p class="hl-sum">Two partners (a photographer couple, two architects, a husband-and-wife practice) in one portrait or two side by side, with a short note in both their voices and who does what.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A real photo</li><li>Read only</li><li>light</li><li>Needs real photos</li><li>2–3 people</li><li class="hl-tphone">Phone · Story stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> wedding, photographer portfolio, architecture studio, designer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;duo-portrait-note&quot; team section to my site: call get_section_code with ids &quot;duo-portrait-note&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Two people and a shared note team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="duo-portrait-note">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1442,11 +1474,12 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
   <div class="kqx-sw" data-swipe><figure><img class="" src="https://images.unsplash.com/photo-1622021142947-da7dedc7c39a?auto=format&fit=crop&w=600&q=72&h=450" alt="Bilal at the prep line, 6 am" loading="lazy" decoding="async"><figcaption>Bilal at the prep line, 6 am</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=600&q=72&h=450" alt="Hamid plating the nalli" loading="lazy" decoding="async"><figcaption>Hamid plating the nalli</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=72&h=450" alt="Staff meal before service" loading="lazy" decoding="async"><figcaption>Staff meal before service</figcaption></figure></div>
   <div class="kqx-cnt"><span>1 / 3</span><span class="kqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div><span class="kqx-btn">Book a table</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R13</span><button class="hl-copy" type="button" data-copy='team: "kitchen-story"' aria-label="Copy Team id kitchen-story">kitchen-story<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R13</span><code class="hl-id">kitchen-story</code></div>
         <h3 class="hl-name">The chef and the kitchen</h3>
         <p class="hl-sum">A big photo of the chef at work, the story of the food in their words (where they trained, what they cook and why), and a strip of kitchen photos with captions naming the people in them.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A story</li><li>Read only</li><li>dark</li><li>Needs real photos</li><li>1–5 people</li><li class="hl-tphone">Phone · Story stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> restaurant, coffee cafe, hotel travel, furniture home</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;kitchen-story&quot; team section to my site: call get_section_code with ids &quot;kitchen-story&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the The chef and the kitchen team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="kitchen-story">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1496,11 +1529,12 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
   <div class="kq-g"><figure class="kq-wide"><img class="" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=760&q=72&h=570" alt="Sana mapping a client workshop" loading="lazy" decoding="async"><figcaption>Sana mapping the Haveli workshop, Oct 2024</figcaption></figure>
   <figure><img class="" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=380&q=72&h=380" alt="Hiba sorting interview notes" loading="lazy" decoding="async"><figcaption>Hiba sorting interview notes</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=380&q=72&h=380" alt="Omer on the dielines" loading="lazy" decoding="async"><figcaption>Omer on the dielines</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=380&q=72&h=380" alt="Zoya, heads down" loading="lazy" decoding="async"><figcaption>Zoya, heads down</figcaption></figure><figure><img class="" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=380&q=72&h=380" alt="Launch dinner for Rozgar" loading="lazy" decoding="async"><figcaption>Launch dinner for Rozgar</figcaption></figure></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R14</span><button class="hl-copy" type="button" data-copy='team: "work-collage"' aria-label="Copy Team id work-collage">work-collage<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R14</span><code class="hl-id">work-collage</code></div>
         <h3 class="hl-name">The team at work, as a collage</h3>
         <p class="hl-sum">A loose collage of candid photos of the team working (whiteboards, the bench, a site visit, the offsite), different sizes on a grid, each with a small caption naming who and what; a line of copy sits in the middle.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A real photo</li><li>Read only</li><li>light</li><li>Needs real photos</li><li>4–30 people</li><li class="hl-tphone">Phone · Two across</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, saas, ai product, nonprofit, furniture home, jewelry, fashion ecommerce, developer tool</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;work-collage&quot; team section to my site: call get_section_code with ids &quot;work-collage&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the The team at work, as a collage team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="work-collage">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1544,11 +1578,12 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
   <div class="kqx-sw" data-swipe><article><img class="" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=72&h=510" alt="Ali Khan coaching" loading="lazy" decoding="async"><div class="kq-b"><h3>Ali Khan</h3><div class="kq-ch"><span class="kqx-chip">Strength</span><span class="kqx-chip">Powerlifting</span></div><p class="kq-cert">REPs Level 3 · 8 years</p><p class="kq-cls">Strength · Mon 7 am<br>Lifting 101 · Thu 6 pm</p><span class="kqx-btn">Train with Ali</span></div></article><article><img class="" src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=600&q=72&h=510" alt="Hira Shah coaching" loading="lazy" decoding="async"><div class="kq-b"><h3>Hira Shah</h3><div class="kq-ch"><span class="kqx-chip">Conditioning</span><span class="kqx-chip">Core</span></div><p class="kq-cert">NASM CPT · 5 years</p><p class="kq-cls">HIIT · Tue 6 pm<br>Core · Sat 9 am</p><span class="kqx-btn">Train with Hira</span></div></article><article><img class="" src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=600&q=72&h=510" alt="Mina Rauf coaching" loading="lazy" decoding="async"><div class="kq-b"><h3>Mina Rauf</h3><div class="kq-ch"><span class="kqx-chip">Yoga</span><span class="kqx-chip">Mobility</span></div><p class="kq-cert">RYT 200 · 4 years</p><p class="kq-cls">Mobility · Mon 8 am<br>Vinyasa · Fri 7 pm</p><span class="kqx-btn">Train with Mina</span></div></article></div>
   <div class="kqx-cnt"><span>1 / 6</span><span class="kqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R15</span><button class="hl-copy" type="button" data-copy='team: "trainer-cards"' aria-label="Copy Team id trainer-cards">trainer-cards<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R15</span><code class="hl-id">trainer-cards</code></div>
         <h3 class="hl-name">Meet your trainer</h3>
         <p class="hl-sum">One card per trainer with an action photo, their specialities, real certifications, the classes they teach this week with times, and 'Train with Ali'; a swipe row of tall cards.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Cards</li><li>Swipe</li><li>dark</li><li>Needs real photos</li><li>3–12 people</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fitness gym, edtech, beauty skincare</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;trainer-cards&quot; team section to my site: call get_section_code with ids &quot;trainer-cards&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Meet your trainer team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="trainer-cards">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1611,11 +1646,12 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
   <li><b>2009</b><p>The <strong>Gulberg branch</strong> opens. The Anarkali counter stays where it was.</p></li>
   <li class="on"><b>2024</b><p><strong>Hamza Rauf</strong> takes orders online; the same karigars, now six, make every piece.</p></li></ol></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R16</span><button class="hl-copy" type="button" data-copy='team: "company-timeline"' aria-label="Copy Team id company-timeline">company-timeline<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R16</span><code class="hl-id">company-timeline</code></div>
         <h3 class="hl-name">The years, and who shaped them</h3>
         <p class="hl-sum">A horizontal timeline of the business's real years: each year with what happened, a photo where one exists, and the person who made it happen; reads like a family album for a family business.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A story</li><li>Swipe</li><li>light</li><li>Photos optional</li><li>3–8 people</li><li class="hl-tphone">Phone · Rail</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> jewelry, restaurant, furniture home, law consulting, automotive, hotel travel, nonprofit, real estate, coffee cafe</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;company-timeline&quot; team section to my site: call get_section_code with ids &quot;company-timeline&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the The years, and who shaped them team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="company-timeline">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1660,11 +1696,12 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
   <div class="kqx-sw" data-swipe><span><img class="" src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Sana</span><span><img class="" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Ali</span><span><img class="" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Omer</span><span><img class="" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Hiba</span><span><img class="" src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Zoya</span><span><img class="" src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Fawad</span><span><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=120&q=72&h=150&crop=faces" alt="" loading="lazy" decoding="async">Amna</span></div>
   <span class="kqx-btn">Meet everyone</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R17</span><button class="hl-copy" type="button" data-copy='team: "values-and-team"' aria-label="Copy Team id values-and-team">values-and-team<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R17</span><code class="hl-id">values-and-team</code></div>
         <h3 class="hl-name">Values, then the people</h3>
         <p class="hl-sum">A studio's about section that leads with three to five numbered beliefs, each a short sentence with one line of proof, and the team as a single strip of small portraits or names under them.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type</li><li>Read only</li><li>light</li><li>Photos optional</li><li>3–15 people</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, architecture studio, saas, nonprofit, designer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;values-and-team&quot; team section to my site: call get_section_code with ids &quot;values-and-team&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Values, then the people team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="values-and-team">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1716,11 +1753,12 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph kq18"><p class="kq-hd">KAARKHANA · THE STUDIO · 2025</p>
   <dl><dt>Direction</dt><dd>Amna Riaz</dd><dt>Identity</dt><dd>Ali Raza<br>Hiba Noor</dd><dt>Writing</dt><dd>Sana Mirza</dd><dt>Motion</dt><dd>Omer Khalid</dd><dt>Type</dt><dd>Fawad Ali</dd><dt>Production</dt><dd>Daniyal Sheikh</dd><dt>With</dt><dd>Raza Haider<span>photography, freelance</span></dd></dl></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R18</span><button class="hl-copy" type="button" data-copy='team: "credits-roster"' aria-label="Copy Team id credits-roster">credits-roster<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R18</span><code class="hl-id">credits-roster</code></div>
         <h3 class="hl-name">A roster set like credits</h3>
         <p class="hl-sum">The team as film credits: roles in small caps on the left, names in a large serif on the right, centred or ruled; no faces at all, because the names are the point.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type</li><li>Read only</li><li>dark</li><li>No faces</li><li>5–40 people</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, music artist, wedding, designer portfolio, photographer portfolio, architecture studio, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;credits-roster&quot; team section to my site: call get_section_code with ids &quot;credits-roster&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the A roster set like credits team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="credits-roster">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1764,11 +1802,12 @@ Front desk    [face] Amna — answers 042 3571 8800, Mon–Sat</pre></dd></div>
   <div class="kq-g"><div class="kq-p" role="button"><span class="kqx-ini kq-t" style="background:#dfe9f7;color:#244a86" aria-hidden="true">HQ</span><b>Hamza Qureshi</b><span>Support</span></div><div class="kq-p" role="button"><span class="kqx-ini kq-t" style="background:#f6e3d3;color:#9a4a1c" aria-hidden="true">MA</span><b>Mehwish Anjum</b><span>Product</span></div><div class="kq-p" role="button"><span class="kqx-ini kq-t" style="background:#e1efe2;color:#2c6a37" aria-hidden="true">BR</span><b>Bilal Raza</b><span>Backend</span></div><div class="kq-p" role="button"><span class="kqx-ini kq-t" style="background:#efe3f1;color:#743a7c" aria-hidden="true">ZK</span><b>Zara Khan</b><span>Design</span></div></div>
   <div class="kqx-sheet" role="dialog" aria-label="Hamza Qureshi"><span class="kqx-x">✕</span><div class="kq-sh"><span class="kqx-ini" style="background:#dfe9f7;color:#244a86" aria-hidden="true">HQ</span><div><h3>Hamza Qureshi</h3><p>Head of support · Lahore</p></div></div><p class="kq-bio">Answers every reconciliation ticket before it reaches an engineer.</p></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R19</span><button class="hl-copy" type="button" data-copy='team: "initials-monograms"' aria-label="Copy Team id initials-monograms">initials-monograms<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R19</span><code class="hl-id">initials-monograms</code></div>
         <h3 class="hl-name">Initials in monograms</h3>
         <p class="hl-sum">Each person as a coloured monogram tile with their initials set large, name, role and one line on what they do; honest and even when there are no photos, and never a grey silhouette.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Cards</li><li>Tap to open a bio</li><li>light</li><li>No faces</li><li>3–16 people</li><li class="hl-tphone">Phone · Two across</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, developer tool, ai product, fintech, nonprofit, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;initials-monograms&quot; team section to my site: call get_section_code with ids &quot;initials-monograms&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Initials in monograms team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="initials-monograms">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1868,11 +1907,12 @@ Support   Product    Backend  Design</pre></dd></div>
 </svg></span><b>Junaid Shah</b><span class="kq-r">Deliveries</span></div></div>
   <div class="kqx-cnt"><span>1 / 4</span><span class="kqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div><p class="kq-by">Drawn by Maham Zaidi, who draws our boxes too.</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R20</span><button class="hl-copy" type="button" data-copy='team: "drawn-portraits"' aria-label="Copy Team id drawn-portraits">drawn-portraits<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R20</span><code class="hl-id">drawn-portraits</code></div>
         <h3 class="hl-name">Portraits drawn in one hand</h3>
         <p class="hl-sum">Each person as a commissioned line drawing in one consistent style (same pen, same crop), with name and role; friendly and even, for teams that won't do a photoshoot.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Portraits</li><li>Read only</li><li>brand colour</li><li>No faces</li><li>3–12 people</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> kids toys, edtech, event conference, designer portfolio, saas</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;drawn-portraits&quot; team section to my site: call get_section_code with ids &quot;drawn-portraits&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Portraits drawn in one hand team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="drawn-portraits">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1929,11 +1969,12 @@ Support   Product    Backend  Design</pre></dd></div>
   <h3>Angel investors</h3><p class="kq-p"><b>Aisha Chaudhry</b>founded a hiring marketplace</p><p class="kq-p"><b>Omar Siddiqui</b>former CTO of a ride-hailing app</p>
   <h3>Advisors</h3><p class="kq-p"><b>Dr Faisal Khan</b>14 years on payment systems at the State Bank</p><p class="kq-p"><b>Nida Rauf</b>fintech compliance lawyer</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R21</span><button class="hl-copy" type="button" data-copy='team: "backers-row"' aria-label="Copy Team id backers-row">backers-row<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R21</span><code class="hl-id">backers-row</code></div>
         <h3 class="hl-name">Advisors and investors</h3>
         <p class="hl-sum">A quiet row that says who stands behind the team: fund logos in greyscale, angel investors by name with what they did, and advisors with one credential each; under the team, never above it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Logos</li><li>Read only</li><li>light</li><li>No faces</li><li>3–16 people</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, ai product, developer tool, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;backers-row&quot; team section to my site: call get_section_code with ids &quot;backers-row&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Advisors and investors team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="backers-row">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1980,11 +2021,12 @@ Omar Siddiqui, CTO of a ride-hailing app   Nida Rauf, fintech compliance lawyer<
   <p class="kq-gh" role="button" aria-expanded="false"><span style="width:auto;text-align:left;font:400 21px/1.1 Fraunces">Leadership<small>4 PEOPLE</small></span><span>+</span></p>
   <p class="kq-gh" role="button" aria-expanded="false"><span style="width:auto;text-align:left;font:400 21px/1.1 Fraunces">Field staff<small>34 TEACHERS AND COORDINATORS</small></span><span>+</span></p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R22</span><button class="hl-copy" type="button" data-copy='team: "board-directory"' aria-label="Copy Team id board-directory">board-directory<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R22</span><code class="hl-id">board-directory</code></div>
         <h3 class="hl-name">Board and staff, grouped</h3>
         <p class="hl-sum">A nonprofit's or company's governance laid out plainly: Board of trustees, Leadership, Staff, each group with names, roles, terms or years, and optional small faces; folding groups for long lists.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A list</li><li>Tap to open a bio</li><li>light</li><li>Photos optional</li><li>8–60 people</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> nonprofit, fintech, law consulting, health clinic, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;board-directory&quot; team section to my site: call get_section_code with ids &quot;board-directory&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Board and staff, grouped team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="board-directory">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2030,11 +2072,12 @@ FIELD STAFF (34)   +</pre></dd></div>
   <div class="kq-l"><div class="kq-r"><div><b>Senior backend engineer</b><span>Payments · Lahore · Full-time</span></div><i aria-hidden="true">→</i></div><div class="kq-r"><div><b>Product designer</b><span>Core app · Remote (PK) · Full-time</span></div><i aria-hidden="true">→</i></div><div class="kq-r"><div><b>Support lead, Urdu and English</b><span>Support · Karachi · Full-time</span></div><i aria-hidden="true">→</i></div></div>
   <span class="kqx-btn">See all roles</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R23</span><button class="hl-copy" type="button" data-copy='team: "careers-teaser"' aria-label="Copy Team id careers-teaser">careers-teaser<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R23</span><code class="hl-id">careers-teaser</code></div>
         <h3 class="hl-name">We're hiring</h3>
         <p class="hl-sum">A short band after the team: one line on what it's like to work there, a strip of real candids or faces, and the open roles as rows with team, city and type, each linking to the role.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A list</li><li>Read only</li><li>brand colour</li><li>Photos optional</li><li>1–8 people</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, developer tool, ai product, creative agency, fintech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;careers-teaser&quot; team section to my site: call get_section_code with ids &quot;careers-teaser&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the We're hiring team section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="careers-teaser">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2167,6 +2210,23 @@ node engine/cli.js   team clinician-cards</code></div>
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
 })();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
+})();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 
@@ -2216,9 +2276,6 @@ node engine/cli.js   team clinician-cards</code></div>
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

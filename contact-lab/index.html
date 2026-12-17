@@ -245,10 +245,6 @@ button { font: inherit; color: inherit; }
 .hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-.hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
-.hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
-.hl-copy.is-done { color: var(--accent); }
-@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -299,6 +295,29 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
+
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
 
 .hl-k { flex-wrap: wrap; gap: 6px 24px; }
 .hl-dlist.fl-closings { grid-template-columns: repeat(7, minmax(0, 1fr)); }
@@ -763,7 +782,8 @@ button { font: inherit; color: inherit; }
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Contact Lab</span><span>23 recipes · 8 families · 8 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to be reached, honestly.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A contact section is not a twelve-field form beside '123 Main Street' and a made-up phone number. Each recipe here was studied from 762 Dribbble shots in 25 searches (175 looked at closely) and shaped by what the visitor has come to do: write, call, chat on WhatsApp, book a time, reserve a table, ask about one house or car, brief a project, find the door, RSVP or give. TasteKit reads that from the brief, along with the channels it really has (email, phone, WhatsApp, address, hours, a booking system, branches) and never invents the rest; with none, it is an honest short form with a reply promise. Every form has real labels, the right keyboard, inline errors and a privacy note, and every recipe is rebuilt for a thumb at 375px: tap-to-call and WhatsApp buttons with the number written out, 44px targets, days as a contained swipe row, a sticky button that names the booking, a static map with Open in Maps. Contact usually sits last, just before the footer.</p>
+    <div class="hl-side rv" style="--d:.15s"><p>A contact section is not a twelve-field form beside '123 Main Street' and a made-up phone number.</p><details class="lab-more"><summary>More about these recipes</summary><p>Each recipe here was studied from 762 Dribbble shots in 25 searches (175 looked at closely) and shaped by what the visitor has come to do: write, call, chat on WhatsApp, book a time, reserve a table, ask about one house or car, brief a project, find the door, RSVP or give. TasteKit reads that from the brief, along with the channels it really has (email, phone, WhatsApp, address, hours, a booking system, branches) and never invents the rest; with none, it is an honest short form with a reply promise. Every form has real labels, the right keyboard, inline errors and a privacy note, and every recipe is rebuilt for a thumb at 375px: tap-to-call and WhatsApp buttons with the number written out, 44px targets, days as a contained swipe row, a sticky button that names the booking, a static map with Open in Maps. Contact usually sits last, just before the footer.</p></details></div>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any recipe and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -825,11 +845,12 @@ button { font: inherit; color: inherit; }
   <div class="cn-ch"><span class="cnx-tap"><span class="cnx-btn wa"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg> WhatsApp us</span><small>0300 555 0142 · fastest for order status</small></span><span class="cnx-tap"><span class="cnx-btn">☏ Call 042 3500 0142</span><small>10 am – 7 pm</small></span></div>
   <div class="cn-fm"><div class="cnx-f"><span class="cnx-l">Name</span><span class="cnx-i">Hira Saleem</span></div><div class="cnx-f"><span class="cnx-l">Mobile</span><span class="cnx-i err">0300 12345</span><span class="cnx-e">Add the 11-digit number, e.g. 0300 1234567</span></div><div class="cnx-f"><span class="cnx-l">What is it about?</span><span class="cnx-i sel">An order I placed</span></div><div class="cnx-f"><span class="cnx-l">Message</span><span class="cnx-i ta">Order KP-20418 hasn't arrived.</span></div><p class="cnx-note">We only use this to reply. No newsletter.</p><span class="cnx-btn cn-go">Send message</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R01</span><button class="hl-copy" type="button" data-copy='contact: "split-form-details"' aria-label="Copy Contact id split-form-details">split-form-details<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R01</span><code class="hl-id">split-form-details</code></div>
         <h3 class="hl-name">Form beside the details</h3>
         <p class="hl-sum">A short form on one side and, on the other, the head, the reply promise and only the channels the client really has (phone, WhatsApp, email, address, hours) as working links.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A form</li><li>Write · Call · Book · Enquire</li><li>light</li><li>No photos</li><li class="hl-tphone">Phone · Stacked form</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, edtech, ai product, developer tool, kids toys, fashion ecommerce, jewelry, furniture home, beauty skincare, health clinic, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;split-form-details&quot; contact section to my site: call get_section_code with ids &quot;split-form-details&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Form beside the details contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="split-form-details">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -881,11 +902,12 @@ We reply within one working day.   │ Name                       │
   <blockquote>“Tell me what you’re facing. I read every message myself.”</blockquote><span class="cnx-btn cn-dl">☏ Direct line 042 3500 0177</span>
   <div class="cn-fm"><div class="cnx-f"><span class="cnx-l">Your name</span><span class="cnx-i">Sadia Rehman</span></div><div class="cnx-f"><span class="cnx-l">Mobile</span><span class="cnx-i">0321 4455102</span></div><div class="cnx-f"><span class="cnx-l">What happened, in a few lines</span><span class="cnx-i ta">Custody question after a divorce…</span></div><div class="cnx-f"><span class="cnx-l">Best time to call</span><div class="cnx-wrap"><span class="cnx-chip">Morning</span><span class="cnx-chip on">Afternoon</span><span class="cnx-chip">Evening</span></div></div><span class="cnx-btn cn-go">Send to Ayesha</span><p class="cnx-note">Only Ayesha reads this. Nothing is shared.</p></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R02</span><button class="hl-copy" type="button" data-copy='contact: "person-and-form"' aria-label="Copy Contact id person-and-form">person-and-form<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R02</span><code class="hl-id">person-and-form</code></div>
         <h3 class="hl-name">The person who will answer</h3>
         <p class="hl-sum">A real photo (or initials) of the partner, agent or founder who reads the messages, with their name, role and direct line, beside a three-field form signed by them.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A form</li><li>Write · Call · Book</li><li>light</li><li>1 photo</li><li class="hl-tphone">Phone · Stacked form</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> law consulting, real estate, creative agency, architecture studio, fintech, wedding, designer portfolio, photographer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;person-and-form&quot; contact section to my site: call get_section_code with ids &quot;person-and-form&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the The person who will answer contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="person-and-form">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -931,11 +953,12 @@ We reply within one working day.   │ Name                       │
   <div class="cn-s"><div class="cnx-f"><span class="cn-w">Hi, I’m</span><span class="cnx-i">Hamza</span></div><div class="cnx-f"><span class="cn-w">I’d like help with</span><span class="cnx-i sel">a new identity</span></div><div class="cnx-f"><span class="cn-w">around</span><span class="cnx-i sel">Rs 5–10 lakh</span></div><div class="cnx-f"><span class="cn-w">Reach me at</span><span class="cnx-i pl on">your email</span></div></div>
   <span class="cnx-btn cn-go">Send →</span><p class="cnx-note">We reply within two working days. We only use this to reply.</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R03</span><button class="hl-copy" type="button" data-copy='contact: "sentence-form"' aria-label="Copy Contact id sentence-form">sentence-form<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R03</span><code class="hl-id">sentence-form</code></div>
         <h3 class="hl-name">Fill in the sentence</h3>
         <p class="hl-sum">The form is one sentence the visitor completes in large type: 'Hi, I'm ___. I'd like help with ___ around ___. Reach me at ___.' each blank a real labelled field.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A form</li><li>Brief a project · Write</li><li>light</li><li>No photos</li><li class="hl-tphone">Phone · Stacked form</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, designer portfolio, photographer portfolio, music artist, architecture studio, wedding</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;sentence-form&quot; contact section to my site: call get_section_code with ids &quot;sentence-form&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Fill in the sentence contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="sentence-form">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -986,11 +1009,12 @@ We reply within two working days. We only use this to reply.</pre></dd></div>
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph cn04"><p class="cnx-cap">Noor Architects · New work</p><p class="cn-a"><span>studio@</span><span>noorarchitects.pk</span></p>
   <div class="cn-b"><span class="cnx-btn s">Email us</span><span class="cnx-btn">Copy</span></div><p class="cn-p">Tell us the site, the brief and the timing. We reply within two working days.</p><span class="cnx-btn cn-ph">☏ 042 3500 0142</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R04</span><button class="hl-copy" type="button" data-copy='contact: "big-email-statement"' aria-label="Copy Contact id big-email-statement">big-email-statement<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R04</span><code class="hl-id">big-email-statement</code></div>
         <h3 class="hl-name">The address, set huge</h3>
         <p class="hl-sum">The email (or the number) is the section: one line in display type across the page, a copy button beside it, and a short line about what to write.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A statement</li><li>Write · Call</li><li>dark</li><li>No photos</li><li class="hl-tphone">Phone · Statement, wrapped</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, designer portfolio, photographer portfolio, architecture studio, music artist, developer tool</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;big-email-statement&quot; contact section to my site: call get_section_code with ids &quot;big-email-statement&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the The address, set huge contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="big-email-statement">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1033,11 +1057,12 @@ Tell us the site, the brief and the timing. We reply within two days.
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph cn05"><h2>Talk to Shifa Dental the way you like.</h2><p class="cn-s">WhatsApp gets the fastest reply</p>
   <div class="cn-l"><span class="cnx-tap"><span class="cnx-btn wa"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg> Chat on WhatsApp</span><small>0300 555 0142 · 9 am – 9 pm, every day</small></span><span class="cnx-tap"><span class="cnx-btn ">☏ Call the clinic</span><small>042 3500 0142 · 10 am – 8 pm, Mon–Sat</small></span><span class="cnx-tap"><span class="cnx-btn ">✉ Write an email</span><small>care@shifadental.pk · reply within a day</small></span><span class="cnx-tap"><span class="cnx-btn ">⌂ Get directions</span><small>14-C Gulberg III, opposite Hafeez Centre</small></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R05</span><button class="hl-copy" type="button" data-copy='contact: "channel-cards"' aria-label="Copy Contact id channel-cards">channel-cards<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R05</span><code class="hl-id">channel-cards</code></div>
         <h3 class="hl-name">One card per real channel</h3>
         <p class="hl-sum">Two to four equal cards, one for each way the business really answers (Call, WhatsApp, Email, Visit), each with when it answers and one button that opens that channel.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Buttons</li><li>Call · Chat · Write · Visit</li><li>light</li><li>No photos</li><li class="hl-tphone">Phone · Tap buttons</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, hotel travel, fintech, edtech, saas, automotive, furniture home, kids toys, beauty skincare</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;channel-cards&quot; contact section to my site: call get_section_code with ids &quot;channel-cards&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the One card per real channel contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="channel-cards">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1079,11 +1104,12 @@ Tell us the site, the brief and the timing. We reply within two days.
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph cn06"><h2>Who to write to</h2><p class="cn-p">Every inbox is read by a person. Replies within a working day.</p>
   <ul><li><b>Sales</b><p>Plans, demos, invoices for teams</p><span class="cnx-btn">sales@ledgerly.pk</span></li><li><b>Support</b><p>Account access, bugs, refunds</p><span class="cnx-btn">help.ledgerly.pk</span></li><li><b>Press</b><p>Interviews, logos, founder photos</p><span class="cnx-btn">press@ledgerly.pk</span></li><li><b>Careers</b><p>Open roles in Lahore and remote</p><span class="cnx-btn">ledgerly.pk/careers</span></li></ul></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R06</span><button class="hl-copy" type="button" data-copy='contact: "department-split"' aria-label="Copy Contact id department-split">department-split<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R06</span><code class="hl-id">department-split</code></div>
         <h3 class="hl-name">Who to write to</h3>
         <p class="hl-sum">A short directory (sales, support, press, careers) with what each handles and its own address, so the visitor writes to the right person the first time.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A statement</li><li>Write</li><li>light</li><li>No photos</li><li class="hl-tphone">Phone · Tap buttons</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, ai product, developer tool, fashion ecommerce, event conference, nonprofit, edtech, music artist</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;department-split&quot; contact section to my site: call get_section_code with ids &quot;department-split&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Who to write to contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="department-split">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1124,11 +1150,12 @@ Careers      Open roles in Lahore and remote      ledgerly.pk/careers →</pre><
   <div class="cb-ft"><span>Shifa Dental · 14-C Gulberg III, Lahore</span><span>Footer follows ↓</span></div></div></div>
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph cn07"><h2>Book a first visit <em>this week.</em></h2><span class="cnx-btn">Book a cleaning · Rs 4,000</span><span class="cn-l">or call 042 3500 0142</span><p class="cn-n">Next free: Tue 10:30 with Dr Sana</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R07</span><button class="hl-copy" type="button" data-copy='contact: "closing-band"' aria-label="Copy Contact id closing-band">closing-band<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R07</span><code class="hl-id">closing-band</code></div>
         <h3 class="hl-name">One last action</h3>
         <p class="hl-sum">A full-width band just before the footer with one sentence and one button that does the page's main job (book, reserve, start, call), plus the reply time or the next free slot under it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A card</li><li>Book · Write · Call · Reserve · Donate</li><li>brand colour</li><li>No photos</li><li class="hl-tphone">Phone · Statement, wrapped</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, ai product, developer tool, edtech, nonprofit, kids toys, fashion ecommerce, beauty skincare, jewelry, health clinic</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;closing-band&quot; contact section to my site: call get_section_code with ids &quot;closing-band&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the One last action contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="closing-band">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1182,11 +1209,12 @@ Careers      Open roles in Lahore and remote      ledgerly.pk/careers →</pre><
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph cn08"><p class="cnx-cap" style="color:#1a8d4f">Smile Studio · DHA Lahore</p><h2>Message us on WhatsApp.</h2><p class="cn-w">Sana at the front desk replies 9 am – 9 pm, usually within 15 minutes.</p>
   <span class="cnx-btn cn-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg> Chat on WhatsApp</span><p class="cn-m">Hi, I’d like to book a cleaning this week.<small>FILLED IN FOR YOU · YOU CAN EDIT IT</small></p><p class="cn-n">0300 555 0142</p><span class="cnx-btn cn-c">☏ Call 042 3500 0142</span><p class="cn-h">No QR code on phones: the button opens WhatsApp directly.</p><div class="cnx-sticky"><span style="background:#1a8d4f;color:#fff"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg>&nbsp; WhatsApp the clinic</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R08</span><button class="hl-copy" type="button" data-copy='contact: "whatsapp-first"' aria-label="Copy Contact id whatsapp-first">whatsapp-first<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R08</span><code class="hl-id">whatsapp-first</code></div>
         <h3 class="hl-name">WhatsApp first</h3>
         <p class="hl-sum">One big 'Chat on WhatsApp' button with the message already written, the number written out, who replies and when, a QR code for desktop and calling as the second way.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Buttons</li><li>Chat · Call · Book · Enquire</li><li>light</li><li>No photos</li><li class="hl-tphone">Phone · Tap buttons</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, restaurant, coffee cafe, real estate, automotive, beauty skincare, fashion ecommerce, fitness gym, wedding, hotel travel, kids toys, jewelry, furniture home, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;whatsapp-first&quot; contact section to my site: call get_section_code with ids &quot;whatsapp-first&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the WhatsApp first contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="whatsapp-first">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1231,11 +1259,12 @@ or call 042 3500 0142</pre></dd></div>
   <div class="cnx-wrap"><span class="cnx-chip">Book a cleaning</span><span class="cnx-chip on">Price of braces</span><span class="cnx-chip">Insurance panels</span><span class="cnx-chip">Tooth pain today</span><span class="cnx-chip">Kids’ check-up</span><span class="cnx-chip">Something else</span></div>
   <p class="cn-b">Hi, I’d like to ask about the price of braces for my daughter (14).<em>Ready to send</em></p><span class="cnx-btn cn-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg> Chat on WhatsApp</span><p class="cnx-note">Replies 9 am – 9 pm · 0300 555 0142</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R09</span><button class="hl-copy" type="button" data-copy='contact: "whatsapp-topics"' aria-label="Copy Contact id whatsapp-topics">whatsapp-topics<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R09</span><code class="hl-id">whatsapp-topics</code></div>
         <h3 class="hl-name">Pick a topic, open the chat</h3>
         <p class="hl-sum">Three to six chips for what people usually ask ('Price of braces', 'Book a cleaning'); each opens WhatsApp with that question already typed.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Buttons</li><li>Chat · Book · Enquire</li><li>light</li><li>No photos</li><li class="hl-tphone">Phone · Tap buttons</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, beauty skincare, real estate, automotive, edtech, fashion ecommerce, restaurant, hotel travel, fitness gym</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;whatsapp-topics&quot; contact section to my site: call get_section_code with ids &quot;whatsapp-topics&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Pick a topic, open the chat contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="whatsapp-topics">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1291,11 +1320,12 @@ Replies 9 am–9 pm · 0300 555 0142</pre></dd></div>
   <p class="cn-n">2 · DAY AND TIME</p><div class="cnx-days" data-swipe><span class="cnx-day">Mon<b>13</b></span><span class="cnx-day on">Tue<b>14</b></span><span class="cnx-day">Wed<b>15</b></span><span class="cnx-day">Thu<b>16</b></span><span class="cnx-day">Fri<b>17</b></span><span class="cnx-day">Sat<b>18</b></span><span class="cnx-day">Mon<b>20</b></span></div><div class="cnx-times"><span class="">10:00</span><span class="on">10:30</span><span class="">11:00</span><span class="x">11:30</span><span class="x">12:00</span><span class="">12:30</span><span class="">15:00</span><span class="">15:30</span><span class="">16:00</span></div>
   <p class="cn-n">3 · YOUR DETAILS</p><div class="cn-fm"><div class="cnx-f"><span class="cnx-l">Name</span><span class="cnx-i">Bilal Ahmed</span></div><div class="cnx-f"><span class="cnx-l">Mobile<small>for the reminder</small></span><span class="cnx-i">0300 1234567</span></div></div><div class="cnx-sticky"><span style="background:#0d6e8a;color:#fff">Book Tue 14 Oct, 10:30</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R10</span><button class="hl-copy" type="button" data-copy='contact: "slot-picker"' aria-label="Copy Contact id slot-picker">slot-picker<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R10</span><code class="hl-id">slot-picker</code></div>
         <h3 class="hl-name">Service, day, time</h3>
         <p class="hl-sum">The service with its length and price, a day from a two-week strip, a time from a grid of real free slots, then name and mobile; the button names the choice.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Slots</li><li>Book</li><li>light</li><li>No photos</li><li class="hl-tphone">Phone · Day strip and times</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, beauty skincare, fitness gym, law consulting, automotive, photographer portfolio, furniture home</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;slot-picker&quot; contact section to my site: call get_section_code with ids &quot;slot-picker&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Service, day, time contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="slot-picker">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1339,11 +1369,12 @@ Replies 9 am–9 pm · 0300 555 0142</pre></dd></div>
   <div class="cn-c"><div class="cn-t"><img class="" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=216&q=72&h=216&crop=faces" alt="" width="72" height="72" loading="lazy" decoding="async" style="width:72px;height:72px;border-radius:50%;object-fit:cover"><div><b>Dr Sana Rafiq</b><span>Orthodontist</span><small>PMDC 00000-D · Rs 3,000 · Urdu, English</small></div></div><div class="cnx-times"><span class="">Today 5:30</span><span class="on">Tue 10:00</span><span class="">Tue 11:30</span></div><span class="cn-m">More times →</span></div><div class="cn-c"><div class="cn-t"><img class="" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=216&q=72&h=216&crop=faces" alt="" width="72" height="72" loading="lazy" decoding="async" style="width:72px;height:72px;border-radius:50%;object-fit:cover"><div><b>Dr Omar Farooq</b><span>Implants and surgery</span><small>PMDC 00000-D · Rs 3,500 · Urdu, Punjabi</small></div></div><div class="cnx-times"><span class="">Wed 4:00</span><span class="">Thu 10:30</span><span class="">Thu 12:00</span></div><span class="cn-m">More times →</span></div><div class="cn-c"><div class="cn-t"><span class="cn-ini">SN</span><div><b>Dr Saira Naqvi</b><span>Children’s dentist</span><small>PMDC 00000-D · Rs 2,500 · Urdu, English</small></div></div><div class="cnx-times"><span class="">Tue 3:00</span><span class="">Tue 3:30</span><span class="">Fri 11:00</span></div><span class="cn-m">More times →</span></div>
   <div class="cnx-sticky"><span style="background:#1d4e89;color:#fff">Book Dr Sana, Tue 10:00</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R11</span><button class="hl-copy" type="button" data-copy='contact: "provider-first"' aria-label="Copy Contact id provider-first">provider-first<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R11</span><code class="hl-id">provider-first</code></div>
         <h3 class="hl-name">Choose the person, then the time</h3>
         <p class="hl-sum">Cards for each doctor, stylist or trainer (real photo or initials, speciality, languages, fee) with their next three free slots as buttons; picking a slot opens the short booking form.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Slots</li><li>Book</li><li>light</li><li>3 photos</li><li class="hl-tphone">Phone · Day strip and times</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, beauty skincare, fitness gym, law consulting, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;provider-first&quot; contact section to my site: call get_section_code with ids &quot;provider-first&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Choose the person, then the time contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="provider-first">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1391,11 +1422,12 @@ Replies 9 am–9 pm · 0300 555 0142</pre></dd></div>
   <div class="cn-z"><div class="cnx-f"><span class="cnx-l">Time zone</span><span class="cnx-i sel">Asia/Karachi (PKT)</span></div></div><div class="cnx-days" data-swipe><span class="cnx-day">Wed<b>14</b></span><span class="cnx-day">Thu<b>15</b></span><span class="cnx-day on">Fri<b>16</b></span><span class="cnx-day">Sat<b>17</b></span><span class="cnx-day">Mon<b>20</b></span><span class="cnx-day">Tue<b>21</b></span></div><div class="cnx-times"><span class="">11:00</span><span class="">12:30</span><span class="on">3:30</span><span class="">4:00</span><span class="">5:30</span></div>
   <div class="cn-fm"><div class="cnx-f"><span class="cnx-l">Name</span><span class="cnx-i">Hamza Ali</span></div><div class="cnx-f"><span class="cnx-l">Work email</span><span class="cnx-i">hamza@daftar.pk</span></div></div><div class="cnx-sticky"><span style="background:#5146d8;color:#fff">Confirm Fri 16 Oct, 3:30 pm</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R12</span><button class="hl-copy" type="button" data-copy='contact: "book-a-call"' aria-label="Copy Contact id book-a-call">book-a-call<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R12</span><code class="hl-id">book-a-call</code></div>
         <h3 class="hl-name">Book a call on the calendar</h3>
         <p class="hl-sum">For demos and consultations: the host, how long and what you'll cover beside a calendar and the day's free times, in the visitor's time zone.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Slots</li><li>Book · Write</li><li>light</li><li>1 photo</li><li class="hl-tphone">Phone · Day strip and times</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, developer tool, fintech, creative agency, law consulting, edtech, designer portfolio, architecture studio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;book-a-call&quot; contact section to my site: call get_section_code with ids &quot;book-a-call&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Book a call on the calendar contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="book-a-call">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1457,11 +1489,12 @@ Replies 9 am–9 pm · 0300 555 0142</pre></dd></div>
   <div class="cn-fm"><div class="cnx-f"><span class="cnx-l">Name</span><span class="cnx-i">Ali Raza</span></div><div class="cnx-f"><span class="cnx-l">Mobile</span><span class="cnx-i">0333 2211009</span></div></div><p class="cn-b">We hold the table 15 minutes. No deposit.</p><span class="cnx-btn cn-c">9 or more? Call 042 3500 0188</span>
   <div class="cnx-sticky"><span style="background:#e0a96d;color:#1a1410">Reserve for 4 · tomorrow 8:00</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R13</span><button class="hl-copy" type="button" data-copy='contact: "table-reservation"' aria-label="Copy Contact id table-reservation">table-reservation<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R13</span><code class="hl-id">table-reservation</code></div>
         <h3 class="hl-name">A table for how many, when</h3>
         <p class="hl-sum">A small card that asks only what the kitchen needs: party size, date and time as chips, then name and mobile; larger parties and private dining get a phone line instead of a form.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A card</li><li>Reserve · Call</li><li>dark</li><li>1 photo</li><li class="hl-tphone">Phone · Sticky bar, bottom sheet</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> restaurant, coffee cafe, hotel travel</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;table-reservation&quot; contact section to my site: call get_section_code with ids &quot;table-reservation&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the A table for how many, when contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="table-reservation">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1508,11 +1541,12 @@ Replies 9 am–9 pm · 0300 555 0142</pre></dd></div>
   <div class="cn-sh"><div class="cn-gr"></div><b>Check availability</b><div class="cn-fm"><div class="cnx-f"><span class="cnx-l">Check in</span><span class="cnx-i">Fri 17 Oct</span></div><div class="cnx-f"><span class="cnx-l">Check out</span><span class="cnx-i">Sun 19 Oct</span></div></div><div class="cn-st"><span>Adults</span><div><i>−</i>2<i>+</i></div></div><div class="cn-st"><span>Children</span><div><i>−</i>1<i>+</i></div></div></div>
   <div class="cnx-sticky"><span style="background:#b5652f;color:#fff">Check availability · 2 nights</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R14</span><button class="hl-copy" type="button" data-copy='contact: "availability-bar"' aria-label="Copy Contact id availability-bar">availability-bar<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R14</span><code class="hl-id">availability-bar</code></div>
         <h3 class="hl-name">Check availability bar</h3>
         <p class="hl-sum">One bar with the fields that decide availability (dates, guests, court or room) and a 'Check availability' button, docked over a photo of the place.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A form</li><li>Reserve · Book</li><li>on a photo</li><li>1 photo</li><li class="hl-tphone">Phone · Sticky bar, bottom sheet</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> hotel travel, restaurant, fitness gym, event conference, automotive</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;availability-bar&quot; contact section to my site: call get_section_code with ids &quot;availability-bar&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Check availability bar contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="availability-bar">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1557,11 +1591,12 @@ Rooms from Rs 18,500 a night, breakfast included</pre></dd></div>
   <dl><div><dt>SEATED</dt><dd>40</dd></div><div><dt>STANDING</dt><dd>60</dd></div><div><dt>SET MENUS</dt><dd>from Rs 6,500</dd></div><div><dt>EXTRAS</dt><dd>Screen, mic</dd></div></dl>
   <div class="cn-fm"><div class="cnx-f"><span class="cnx-l">Occasion</span><span class="cnx-i sel">Office dinner</span></div><div class="cnx-f"><span class="cnx-l">Guests</span><span class="cnx-i">24</span></div><div class="cnx-f"><span class="cnx-l">Preferred date</span><span class="cnx-i">Fri 24 Oct</span></div><div class="cnx-f"><span class="cnx-l">Budget per head</span><span class="cnx-i sel">Rs 6,500 – 8,000</span></div><div class="cnx-f"><span class="cnx-l">Mobile</span><span class="cnx-i">0302 7788120</span></div><span class="cnx-btn cn-go">Send enquiry</span><p class="cnx-note">We WhatsApp menus and free dates within a day.</p></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R15</span><button class="hl-copy" type="button" data-copy='contact: "private-hire-enquiry"' aria-label="Copy Contact id private-hire-enquiry">private-hire-enquiry<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R15</span><code class="hl-id">private-hire-enquiry</code></div>
         <h3 class="hl-name">Enquire about the room</h3>
         <p class="hl-sum">For events and private dining: a photo of the room with its capacity and what's included, beside an enquiry form with the occasion, number of guests, preferred date and a budget band.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A form</li><li>Enquire · Reserve</li><li>light</li><li>1 photo</li><li class="hl-tphone">Phone · Stacked form</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> restaurant, hotel travel, wedding, event conference, coffee cafe</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;private-hire-enquiry&quot; contact section to my site: call get_section_code with ids &quot;private-hire-enquiry&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Enquire about the room contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="private-hire-enquiry">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1618,11 +1653,12 @@ Set menus from Rs 6,500    [ Send enquiry ]  Reply within a day</pre></dd></div>
   <p class="cn-or">OR SEND AN ENQUIRY</p><div class="cn-fm"><div class="cnx-f"><span class="cnx-l">Name</span><span class="cnx-i">Usman Tariq</span></div><div class="cnx-f"><span class="cnx-l">Mobile</span><span class="cnx-i">0300 9988776</span></div><div class="cnx-f"><span class="cnx-l">Message</span><span class="cnx-i ta">Is DHA-6-114 still available? I’d like to see it this week.</span></div><span class="cnx-btn cn-go">Send enquiry</span></div>
   <div class="cn-bar"><div><b>PKR 4.2 crore</b><small>DHA-6-114</small></div><span style="background:#1a8d4f;color:#fff">WhatsApp</span><span style="border:1px solid #191c1f">Call</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R16</span><button class="hl-copy" type="button" data-copy='contact: "listing-enquiry"' aria-label="Copy Contact id listing-enquiry">listing-enquiry<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R16</span><code class="hl-id">listing-enquiry</code></div>
         <h3 class="hl-name">Enquiry with the listing attached</h3>
         <p class="hl-sum">The form carries the item it's about: the listing's photo, price and reference pinned on top, the message prefilled, the agent with Call and WhatsApp beside it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A card</li><li>Enquire · Chat · Call</li><li>light</li><li>1 photo</li><li class="hl-tphone">Phone · Tap buttons</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> real estate, automotive, furniture home, jewelry</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;listing-enquiry&quot; contact section to my site: call get_section_code with ids &quot;listing-enquiry&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Enquiry with the listing attached contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="listing-enquiry">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1669,11 +1705,12 @@ Message [Is DHA-6-114 still available? I'd like to see it this week.]
   <p class="cn-n">DAY</p><div class="cnx-days" data-swipe><span class="cnx-day">Thu<b>16</b></span><span class="cnx-day">Fri<b>17</b></span><span class="cnx-day on">Sat<b>18</b></span><span class="cnx-day">Mon<b>20</b></span><span class="cnx-day">Tue<b>21</b></span></div><p class="cn-n">TEST DRIVE TIMES · 30 MIN</p><div class="cnx-times"><span class="">10:00</span><span class="on">11:00</span><span class="x">12:00</span><span class="">15:00</span><span class="">16:00</span><span class="">17:00</span></div>
   <div class="cn-fm"><div class="cnx-f"><span class="cnx-l">Name</span><span class="cnx-i">Fatima Zahid</span></div><div class="cnx-f"><span class="cnx-l">Mobile</span><span class="cnx-i">0345 1122334</span></div><span class="cn-ck"><i>✓</i>I have a valid driving licence</span></div><p class="cn-mt">Usman meets you at the front desk. Parking behind the Gulberg showroom.</p><div class="cnx-sticky"><span style="background:#15181d;color:#fff">Book Sat 18 Oct, 11:00</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R17</span><button class="hl-copy" type="button" data-copy='contact: "viewing-slots"' aria-label="Copy Contact id viewing-slots">viewing-slots<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R17</span><code class="hl-id">viewing-slots</code></div>
         <h3 class="hl-name">Book a viewing or test drive</h3>
         <p class="hl-sum">For one house or car: the item, the next five days and their free viewing times, then name and mobile; the confirmation names who meets them and where to park.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Slots</li><li>Book · Enquire</li><li>light</li><li>1 photo</li><li class="hl-tphone">Phone · Day strip and times</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> real estate, automotive, furniture home</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;viewing-slots&quot; contact section to my site: call get_section_code with ids &quot;viewing-slots&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Book a viewing or test drive contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="viewing-slots">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1718,11 +1755,12 @@ Message [Is DHA-6-114 still available? I'd like to see it this week.]
   <h3>What budget are you working with?</h3><div class="cn-o"><span><i></i>Under Rs 5 lakh</span><span class="on"><i></i>Rs 5 – 15 lakh</span><span><i></i>Rs 15 – 40 lakh</span><span><i></i>Not sure yet</span></div><p class="cn-e">Rather write? hello@kaarkhana.studio</p>
   <div class="cn-nv"><span>← Back</span><span class="cnx-btn">Next: timing →</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R18</span><button class="hl-copy" type="button" data-copy='contact: "project-brief-steps"' aria-label="Copy Contact id project-brief-steps">project-brief-steps<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R18</span><code class="hl-id">project-brief-steps</code></div>
         <h3 class="hl-name">A project brief in four steps</h3>
         <p class="hl-sum">The intake in four short steps (what, budget, timing, contact) with progress shown, Back that keeps answers and a summary before sending.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Steps</li><li>Brief a project · Write</li><li>dark</li><li>No photos</li><li class="hl-tphone">Phone · One step a screen</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, architecture studio, designer portfolio, developer tool, wedding, furniture home, photographer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;project-brief-steps&quot; contact section to my site: call get_section_code with ids &quot;project-brief-steps&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the A project brief in four steps contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="project-brief-steps">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1796,11 +1834,12 @@ hello@kaarkhana.studio              │ ( ) Rs 15 lakh+               │
   <table><tbody><tr class="t"><td>Friday (today)</td><td>8 am – 1 am</td></tr><tr><td>Mon – Thu</td><td>8 am – 11 pm</td></tr><tr><td>Sat – Sun</td><td>9 am – 1 am</td></tr></tbody></table><p class="cn-pk">Street parking; valet after 7 pm.</p>
   <div class="cn-en"><img class="cnx-cover" src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=700&q=72" alt="The café entrance and terrace" loading="lazy" decoding="async"></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R19</span><button class="hl-copy" type="button" data-copy='contact: "visit-block"' aria-label="Copy Contact id visit-block">visit-block<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R19</span><code class="hl-id">visit-block</code></div>
         <h3 class="hl-name">Address, hours and the last turn</h3>
         <p class="hl-sum">Everything for finding the door: a static map with 'Open in Maps', the address with its landmark, 'Open now' and the week's hours, parking and Directions.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A map</li><li>Visit · Call</li><li>light</li><li>1 photo</li><li class="hl-tphone">Phone · List, then map</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> coffee cafe, restaurant, health clinic, fitness gym, furniture home, hotel travel, beauty skincare, jewelry, automotive, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;visit-block&quot; contact section to my site: call get_section_code with ids &quot;visit-block&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Address, hours and the last turn contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="visit-block">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1853,11 +1892,12 @@ hello@kaarkhana.studio              │ ( ) Rs 15 lakh+               │
   <div class="cn-tg"><span class="on">List</span><span>Map</span></div>
   <ul><li><b><i>01</i>Gulberg</b><small>Main Boulevard, near MM Alam Road</small><small class="o">Open now · 6 am – 11 pm</small><div class="bt"><span>☏ Call</span><span>Directions</span></div></li><li><b><i>02</i>DHA Phase 5</b><small>Commercial Broadway</small><small class="o">Open now · closes 10 pm</small><div class="bt"><span>☏ Call</span><span>Directions</span></div></li><li><b><i>03</i>Johar Town</b><small>Block G1, above the bank</small><small class="c">Closes in 40 min</small><div class="bt"><span>☏ Call</span><span>Directions</span></div></li><li><b><i>04</i>Bahria Town</b><small>Sector C, Talha Block</small><small class="o">Open now · 24 hours</small><div class="bt"><span>☏ Call</span><span>Directions</span></div></li></ul></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R20</span><button class="hl-copy" type="button" data-copy='contact: "branch-list"' aria-label="Copy Contact id branch-list">branch-list<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R20</span><code class="hl-id">branch-list</code></div>
         <h3 class="hl-name">Every branch, open now</h3>
         <p class="hl-sum">A list of every branch with its area, open-now status, hours, phone and Directions, filtered by city chips, with a map beside it on desktop and a 'Map' toggle on phones.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A map</li><li>Visit · Call · Book</li><li>light</li><li>No photos</li><li class="hl-tphone">Phone · List, then map</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fitness gym, health clinic, coffee cafe, restaurant, automotive, fashion ecommerce, real estate, edtech, fintech, furniture home</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;branch-list&quot; contact section to my site: call get_section_code with ids &quot;branch-list&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Every branch, open now contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="branch-list">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1900,11 +1940,12 @@ hello@kaarkhana.studio              │ ( ) Rs 15 lakh+               │
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph cn21"><p class="cnx-cap">Noor Architects · Studios</p>
   <div class="cn-o"><div class="cn-t"><h3 class="on">Lahore</h3><span>16:42<small>PKT</small></span></div><address>12 Main Boulevard, Gulberg III</address><div class="cn-b"><span>✉ Email</span><span>Directions</span></div></div><div class="cn-o"><div class="cn-t"><h3 class="">Dubai</h3><span>15:42<small>GST</small></span></div><address>Office 1402, Bay Square 7, Business Bay</address><div class="cn-b"><span>✉ Email</span><span>Directions</span></div></div><div class="cn-o"><div class="cn-t"><h3 class="">London</h3><span>11:42<small>BST</small></span></div><address>2 Rivington Street, Shoreditch</address><div class="cn-b"><span>✉ Email</span><span>Directions</span></div></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R21</span><button class="hl-copy" type="button" data-copy='contact: "offices-clocks"' aria-label="Copy Contact id offices-clocks">offices-clocks<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R21</span><code class="hl-id">offices-clocks</code></div>
         <h3 class="hl-name">Offices and their local time</h3>
         <p class="hl-sum">Two to five offices in a row, each with the city in display type, the local time ticking beside it, the address and that office's email, so clients abroad know when someone is awake.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A statement</li><li>Write · Visit</li><li>dark</li><li>No photos</li><li class="hl-tphone">Phone · Tap buttons</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, architecture studio, law consulting, developer tool, saas, ai product</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;offices-clocks&quot; contact section to my site: call get_section_code with ids &quot;offices-clocks&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Offices and their local time contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="offices-clocks">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1959,11 +2000,12 @@ lahore@…          dubai@…           london@…</pre></dd></div>
   <div class="cn-ch"><span class="on">Joyfully attending</span><span>Regretfully declining</span></div><div class="cn-fm"><div class="cnx-f"><span class="cnx-l">Guests</span><span class="cn-st"><i>−</i>2<i>+</i></span></div><div class="cnx-f"><span class="cnx-l">Dietary needs<small>optional</small></span><span class="cnx-i">One vegetarian</span></div></div>
   <span class="cnx-btn cn-go">Send RSVP</span><p class="cn-by">Kindly reply by 1 November</p></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R22</span><button class="hl-copy" type="button" data-copy='contact: "rsvp-card"' aria-label="Copy Contact id rsvp-card">rsvp-card<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R22</span><code class="hl-id">rsvp-card</code></div>
         <h3 class="hl-name">RSVP on the invitation</h3>
         <p class="hl-sum">The invitation as a card (names, date, venue with Open in Maps, dress code) and under it a short RSVP: attending or not, how many, dietary needs, reply-by date.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A card</li><li>RSVP</li><li>brand colour</li><li>1 photo</li><li class="hl-tphone">Phone · Stacked form</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> wedding, event conference, music artist, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;rsvp-card&quot; contact section to my site: call get_section_code with ids &quot;rsvp-card&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the RSVP on the invitation contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="rsvp-card">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2017,11 +2059,12 @@ lahore@…          dubai@…           london@…</pre></dd></div>
   <div class="cn-fm"><span class="cn-z"><i>✓</i>Count as zakat</span><div class="cnx-f"><span class="cnx-l">Name</span><span class="cnx-i">Kamran Shah</span></div><div class="cnx-f"><span class="cnx-l">Email or mobile</span><span class="cnx-i pl">for your receipt</span></div><div class="cn-pm"><span class="on"><i></i>JazzCash</span><span><i></i>Easypaisa</span><span><i></i>Bank transfer</span></div></div>
   <div class="cnx-sticky"><span style="background:#23633a;color:#fff">Give Rs 2,500 monthly</span></div><p class="cn-c">Cancel any time by SMS or email.</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R23</span><button class="hl-copy" type="button" data-copy='contact: "donation-form"' aria-label="Copy Contact id donation-form">donation-form<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R23</span><code class="hl-id">donation-form</code></div>
         <h3 class="hl-name">Give, and see what it buys</h3>
         <p class="hl-sum">Once or monthly, amounts that each say what they pay for, an other-amount field, the real payment methods and the receipt note before the button.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A form</li><li>Donate</li><li>light</li><li>1 photo</li><li class="hl-tphone">Phone · Amount chips</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> nonprofit, edtech, event conference, music artist</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;donation-form&quot; contact section to my site: call get_section_code with ids &quot;donation-form&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Give, and see what it buys contact section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="donation-form">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2160,6 +2203,23 @@ node engine/cli.js \
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
 })();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
+})();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 
@@ -2209,9 +2269,6 @@ node engine/cli.js \
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

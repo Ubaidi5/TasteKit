@@ -10,7 +10,7 @@ import { FEAT_PHONE_CSS, PHONES } from "./features-phone-renders.mjs";
 import { FEAT_BASE_CSS, RENDERS } from "./features-renders.mjs";
 import { PHONE_CSS } from "./hero-phone-renders.mjs";
 import { BASE_CSS, LAB_FONTS } from "./hero-renders.mjs";
-import { LAB_CSS, PREVIEW_JS } from "./lab-shared.mjs";
+import { ASK_CSS, ASK_JS, LAB_CSS, PREVIEW_JS, askButton, askNote, introText } from "./lab-shared.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "../../features-lab/index.html");
@@ -64,11 +64,12 @@ const card = (f) => {
       <div class="hl-shot rv-clip" data-shot aria-hidden="true">${r ? r.html : `<div class="stage"></div>`}</div>
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true">${p ? p.html : ""}</div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>X${pad(n)}</span><button class="hl-copy" type="button" data-copy='features: "${f.id}"' aria-label="Copy features id ${f.id}">${f.id}<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>X${pad(n)}</span><code class="hl-id">${f.id}</code></div>
         <h3 class="hl-name">${esc(f.name)}</h3>
         <p class="hl-sum">${esc(f.summary)}</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>${esc(CARRIER[f.carrier][0])}</li><li>${esc(INTER[f.interaction])}${f.pins ? " · pins" : ""}</li><li>${esc(STAGE[f.stage])}</li><li>${f.items[0]}–${f.items[1]} items</li><li class="hl-tphone">Phone · ${esc(PHONE_NAME[m.layout])}</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ${f.bestFor.map((b) => esc(nice(b))).join(", ")}</p>
+        ${askButton("features section", f.id, f.name)}
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="${f.id}">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -128,6 +129,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <style>
 ${SHELL_CSS}
 ${LAB_CSS}
+${ASK_CSS}
 .hl-dlist.fl-closings { grid-template-columns: repeat(${CARRIERS.length}, minmax(0, 1fr)); }
 .df-bar { left: 10%; height: 7%; border-radius: 3px; background: var(--accent); }
 .df-rule2 { left: 10%; right: 10%; height: 1px; background: var(--ink); opacity: .25; }
@@ -153,7 +155,8 @@ ${bar("features", "..")}
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Features Lab</span><span>${FEATURES.length} recipes · ${FEATURE_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[FEATURES.length] ?? FEATURES.length} ways</span><em>to show what you get.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A features section is not three icon cards. Each recipe here was studied from about 500 Dribbble shots and real sites: what proves each feature (a crop of the product, a photo, a number, a drawing), how the list is laid out, what moves, and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s">${introText("A features section is not three icon cards. Each recipe here was studied from about 500 Dribbble shots and real sites: what proves each feature (a crop of the product, a photo, a number, a drawing), how the list is laid out, what moves, and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.")}</div>
+    ${askNote("recipe")}
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -205,6 +208,7 @@ node engine/cli.js features switcher</code></div>
 ${foot("..", "features")}
 <script>
 ${SHELL_JS}
+${ASK_JS}
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 ${PREVIEW_JS}
@@ -238,9 +242,6 @@ ${PREVIEW_JS}
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

@@ -2,7 +2,7 @@
 
 The one page to read before working on TasteKit. It covers what TasteKit is, where each part lives, what was decided and **why**, how to release and deploy, the traps already hit, and what is still open.
 
-Last updated: 17 December 2026 (after PR #73, the showroom on Astro). When something here changes, update this page in the same PR.
+Last updated: 17 December 2026 (after PR #74, the labs' Copy for your AI buttons). When something here changes, update this page in the same PR.
 
 Older documents give more detail but are snapshots:
 - [`CHANGELOG.md`](../../CHANGELOG.md): every PR, grouped.
@@ -68,6 +68,19 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 
 Newest first. Each entry gives the decision, the reason and the PR.
 
+**Labs: "Copy for your AI" instead of `id⧉`, and the long intro in an accordion** (#74).
+- **Why.** In the owner's words, nobody noticed the old button, and a copied id (`hero: "wordmark-subject-front"`) means nothing to someone who doesn't know the brief fields.
+- Every recipe card in all 15 labs (347 recipes, Moments Lab included) has a cobalt **Copy for your AI** button with "then paste it in your AI chat" beside it. It copies a prompt that names the recipe and the exact call that returns its code:
+  - the 12 section labs: `get_section_code` with the id;
+  - Motion Stories Lab: `get_story_catalog`;
+  - Backgrounds Lab: `get_background_catalog`;
+  - Moments Lab: `get_motion_recipes`.
+- The id stays on the card as plain text. The intro of each lab says once what the button does and links to the install steps (`#lab-ask-help`, which every button points to with `aria-describedby`).
+- The lab intro keeps its first sentence; the rest is under "More about these recipes".
+- The helpers (`askPrompt`, `askButton`, `askNote`, `introText`, `ASK_CSS`, `ASK_JS`) live in `tastekit-mcp/scripts/lab-shared.mjs`. The button colour is its own `--ask` (cobalt), because the Backgrounds Lab's palette switcher repaints `--accent`.
+- A unit group checks that every button's prompt resolves: the section id has code, the story and background exist, and the moment is a known motion recipe.
+- `tastekit check` finds nothing on the hero, backgrounds and moments labs at 320, 768 and 1440px. `audit` on a lab still reports the sample content inside the recipe demos, the same as before this change.
+
 **The showroom on Astro, in the KarachiSol look, with no playground** (#73). Plan: `docs/plans/tastekit-showroom-on-astro-and-vercel-plan.md`.
 - **Why Astro.** The owner wanted the best long-term base that scales and stays fast. Astro ships no JavaScript by default, builds static HTML, has first-class Vercel support, and lets the home page grow into more pages (docs, a blog) without a framework rewrite. The labs and the comparison stay as generated HTML, copied in as they are, so no address changes.
 - **The look was decided by TasteKit itself.** `decide` with the KarachiSol brand (Newsreader, Inter Tight, Geist Mono; `#ececee`, `#15171c`, cobalt `#2346e0`, sol `#f26a2e`) gave Dev Noir, light, with a `diagram-flow-line` hero and `bento-proof-tiles`. The tokens live in `scripts/shell.mjs`, so every lab took the new look on rebuild.
@@ -79,7 +92,7 @@ Newest first. Each entry gives the decision, the reason and the PR.
   - site cards: the preview, then the name with the colour dots on the same row, then one line. Type, Colour and Earlier rows are gone; showcase is two columns, older demos four;
   - the Brief Playground is removed (folder, builder, browser bundles, `esbuild`, 4 unit groups). `/playground` redirects home.
 - **Checked with TasteKit's own tools:** `tastekit check` found the bar 37px too wide at 320px (fixed) and `audit` flagged accent-word headlines and copy tells (fixed: muted second lines, plain lab group names). Final result: no findings, 0 errors, 0 warnings.
-- **Still open, next PR:** the labs' recipe copy buttons (today `id⧉`) get a clear label and a helper, and long lab text goes into accordions.
+- **Labs' copy buttons and accordions:** done in #74 (below).
 
 **TasteKit 0.4.1: the client's answers count** (#71).
 - **Why.** Comparison round 2 showed that 0.4.0 read only part of what the client gave. Photo links, attributed quotes, the phone number, email and Instagram in `content` were all missed. So every spec asked for them again, and the footers said "no phone", "no email" and "no social accounts". It also picked sections whose content the client didn't have: a founder's letter with no letter, press covers with no press, and a directory for a bakery because a quote said "fed 200 people".
@@ -279,7 +292,7 @@ Newest first. Each entry gives the decision, the reason and the PR.
 cd tastekit-mcp && npm ci && npm run build && node scripts/unit.mjs && node scripts/e2e.mjs
 ```
 
-- Unit: 146 groups.
+- Unit: 148 groups.
 - e2e runs stdio, HTTP, and the Vercel handler at `/`, `/mcp`, `/tastekit` and `/api/mcp`, with 29 tools each, plus the browser-redirect check.
 - Guard: the largest spec stays under 60k characters.
 - `scripts/decision-snapshot.json` (172 briefs) must stay byte-identical unless a decision change is intended. If one is intended, say which entries changed in the PR.
@@ -368,6 +381,6 @@ No local state is needed: clone, install and test (section 4) and you have every
 
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
 - **Owner: move the showroom to Vercel.** The Astro showroom is live on GitHub Pages. The steps to serve it from Vercel (new project, root `showroom`, the domain, the Cloudflare CNAME, then retire `pages.yml`) are in `docs/plans/tastekit-showroom-on-astro-and-vercel-plan.md`.
-- **Next: the labs' copy buttons and accordions.** Each recipe's `id⧉` button gets a clear label and helper text saying what it gives the AI, and the long lab text goes into accordions.
+- **Labs: the "Using a recipe" band** at the bottom of each lab is still three columns of text and code. It could fold into accordions too, if the owner wants the labs shorter still.
 - **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.

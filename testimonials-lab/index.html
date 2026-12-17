@@ -246,10 +246,6 @@ button { font: inherit; color: inherit; }
 .hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-.hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
-.hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
-.hl-copy.is-done { color: var(--accent); }
-@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -300,6 +296,29 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
+
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
 
 .hl-dlist.fl-closings { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .df-bar { left: 10%; height: 7%; border-radius: 3px; background: var(--accent); }
@@ -783,7 +802,8 @@ button { font: inherit; color: inherit; }
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Testimonials Lab</span><span>23 recipes · 8 families · 5 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to let customers speak.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A testimonials section is not three white cards with five gold stars. Each recipe here was studied from 808 Dribbble shots (about 360 looked at closely): what makes each voice believable (one quote set huge, a wall of many, a measured result, faces and videos, the letter or message it came on, a score with its source), what it needs from the client, and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s"><p>A testimonials section is not three white cards with five gold stars.</p><details class="lab-more"><summary>More about these recipes</summary><p>Each recipe here was studied from 808 Dribbble shots (about 360 looked at closely): what makes each voice believable (one quote set huge, a wall of many, a measured result, faces and videos, the letter or message it came on, a score with its source), what it needs from the client, and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.</p></details></div>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any recipe and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -835,11 +855,12 @@ button { font: inherit; color: inherit; }
   <blockquote>“Northline asked what we wanted the shop to feel like on a slow Tuesday afternoon, and that one question rewrote the whole brief for us.”</blockquote>
   <div class="sig"><img class="fc" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=120&q=72&h=120&crop=faces" alt="" width="40" height="40" loading="lazy" decoding="async"><div><b>Saima Rauf</b><span>Founder, Daftari Stationers</span><p class="wm">DAFTARI</p></div></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T01</span><button class="hl-copy" type="button" data-copy='testimonials: "giant-quote"' aria-label="Copy testimonials id giant-quote">giant-quote<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T01</span><code class="hl-id">giant-quote</code></div>
         <h3 class="hl-name">Giant quote</h3>
         <p class="hl-sum">One quote set across the full width in the display face, as big as a headline, with a small signature line and the client's logo under it, and nothing else in the section.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The words alone</li><li>Still</li><li>light</li><li>1 quote</li><li class="hl-tphone">Phone · One voice</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, designer portfolio, architecture studio, law consulting, saas, developer tool, ai product, photographer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;giant-quote&quot; testimonials section to my site: call get_section_code with ids &quot;giant-quote&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Giant quote testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="giant-quote">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -882,11 +903,12 @@ button { font: inherit; color: inherit; }
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph w2"><img class="ph-img" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=72&h=1000" alt="Two farmers walking through a ripe wheat field" loading="lazy" decoding="async">
   <div class="st"><blockquote>“The loan reached my account three days before sowing, so I bought seed at the March price instead of borrowing from the trader.”</blockquote><p class="cap">Rubina Bibi · 6 acres of wheat, Badin · member since 2024</p></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T02</span><button class="hl-copy" type="button" data-copy='testimonials: "photo-strip-quote"' aria-label="Copy testimonials id photo-strip-quote">photo-strip-quote<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T02</span><code class="hl-id">photo-strip-quote</code></div>
         <h3 class="hl-name">Photo with a quote strip</h3>
         <p class="hl-sum">A full-bleed photo of the customer where it happened (at the table, on the site, in the field) with one quote set on a solid strip along its bottom edge, like a documentary still with its subtitle.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A photo of where</li><li>Still</li><li>on a photo</li><li>1–2 quotes</li><li class="hl-tphone">Phone · One voice</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> restaurant, hotel travel, nonprofit, fitness gym, coffee cafe, automotive, real estate</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;photo-strip-quote&quot; testimonials section to my site: call get_section_code with ids &quot;photo-strip-quote&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Photo with a quote strip testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="photo-strip-quote">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -936,11 +958,12 @@ button { font: inherit; color: inherit; }
   <blockquote>“I'd put off the implant for six years. Dr Mehr showed me the scan, the plan and the full price on the first visit, and I booked before I left the chair.”</blockquote>
   <p class="who"><b>Naila Shah</b> <span>· implant, March 2026</span></p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T03</span><button class="hl-copy" type="button" data-copy='testimonials: "portrait-and-quote"' aria-label="Copy testimonials id portrait-and-quote">portrait-and-quote<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T03</span><code class="hl-id">portrait-and-quote</code></div>
         <h3 class="hl-name">Portrait and quote</h3>
         <p class="hl-sum">A large portrait on one side and a long serif quote on the other, with a row of 3–4 name tabs under the quote that swap both the person and their words.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A face</li><li>Click to switch</li><li>light</li><li>2–4 quotes</li><li class="hl-tphone">Phone · One at a time</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, law consulting, edtech, fitness gym, wedding, photographer portfolio, real estate, creative agency</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;portrait-and-quote&quot; testimonials section to my site: call get_section_code with ids &quot;portrait-and-quote&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Portrait and quote testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="portrait-and-quote">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -998,11 +1021,12 @@ button { font: inherit; color: inherit; }
   <figure class="cd"><div class="hd"><img class="fc" src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=96&q=72&h=96&crop=faces" alt="" width="32" height="32" loading="lazy" decoding="async"><div><b>Rabia Noor</b><span>@rabia.reads</span></div><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#111"/><path d="M5.5 5h2.6l6.4 10h-2.6z M14.2 5 5.8 15" stroke="#fff" stroke-width="1.4" fill="none"/></svg></div><p>The reading-age check showed me in September which children were behind.</p></figure>
   <details class="mr"><summary>Show 43 more</summary><div class="mb"><figure class="cd"><div class="hd"><img class="fc" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=96&q=72&h=96&crop=faces" alt="" width="32" height="32" loading="lazy" decoding="async"><div><b>Faisal Iqbal</b><span>Google review</span></div><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#f1f3f4"/><path d="M14.6 10.2c0-.4 0-.8-.1-1.1H10v2.1h2.6a2.3 2.3 0 01-1 1.5v1.2h1.6c.9-.9 1.4-2.1 1.4-3.7z" fill="#4285f4"/><path d="M10 15c1.3 0 2.4-.4 3.2-1.2l-1.6-1.2c-.4.3-1 .5-1.6.5-1.2 0-2.3-.8-2.6-2H5.7v1.3A5 5 0 0010 15z" fill="#34a853"/><path d="M7.4 11.1a3 3 0 010-2V7.8H5.7a5 5 0 000 4.6z" fill="#fbbc05"/><path d="M10 7c.7 0 1.3.2 1.8.7l1.4-1.4A5 5 0 005.7 7.8l1.7 1.3C7.7 7.9 8.8 7 10 7z" fill="#ea4335"/></svg></div><p>Works on the staffroom's old laptop and on slow Wi-Fi.</p></figure><figure class="cd"><div class="hd"><img class="fc" src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=96&q=72&h=96&crop=faces" alt="" width="32" height="32" loading="lazy" decoding="async"><div><b>Ali Haider</b><span>Google review</span></div><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#f1f3f4"/><path d="M14.6 10.2c0-.4 0-.8-.1-1.1H10v2.1h2.6a2.3 2.3 0 01-1 1.5v1.2h1.6c.9-.9 1.4-2.1 1.4-3.7z" fill="#4285f4"/><path d="M10 15c1.3 0 2.4-.4 3.2-1.2l-1.6-1.2c-.4.3-1 .5-1.6.5-1.2 0-2.3-.8-2.6-2H5.7v1.3A5 5 0 0010 15z" fill="#34a853"/><path d="M7.4 11.1a3 3 0 010-2V7.8H5.7a5 5 0 000 4.6z" fill="#fbbc05"/><path d="M10 7c.7 0 1.3.2 1.8.7l1.4-1.4A5 5 0 005.7 7.8l1.7 1.3C7.7 7.9 8.8 7 10 7z" fill="#ea4335"/></svg></div><p>One bank of 2,000 science questions for the whole department.</p></figure></div></details></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T04</span><button class="hl-copy" type="button" data-copy='testimonials: "masonry-wall"' aria-label="Copy testimonials id masonry-wall">masonry-wall<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T04</span><code class="hl-id">masonry-wall</code></div>
         <h3 class="hl-name">Masonry wall</h3>
         <p class="hl-sum">Twelve to eighteen short quotes of different lengths in a masonry of three or four columns, each marked with where it was said (a post, a Google review, an App Store review, an email) and fading out under a 'Show more' button.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The words alone</li><li>Still</li><li>light</li><li>9–18 quotes</li><li class="hl-tphone">Phone · Wall, then more</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, developer tool, edtech, kids toys, beauty skincare, coffee cafe, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;masonry-wall&quot; testimonials section to my site: call get_section_code with ids &quot;masonry-wall&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Masonry wall testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="masonry-wall">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1049,11 +1073,12 @@ button { font: inherit; color: inherit; }
   <div class="swipe"><figure class="ch"><img class="fc" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=84&q=72&h=84&crop=faces" alt="" width="28" height="28" loading="lazy" decoding="async"><div><p class="nm"><b>Nabeel</b> <span>@nabeel.dev</span></p><p>First deploy took 41 seconds, including reading the docs.</p></div></figure><figure class="ch"><img class="fc" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=84&q=72&h=84&crop=faces" alt="" width="28" height="28" loading="lazy" decoding="async"><div><p class="nm"><b>Theo</b> <span>@theo_b</span></p><p>Our bill went from $1,900 to $640 a month and nothing got slower.</p></div></figure><figure class="ch"><img class="fc" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=84&q=72&h=84&crop=faces" alt="" width="28" height="28" loading="lazy" decoding="async"><div><p class="nm"><b>Sara K</b> <span>@sarak</span></p><p>Rolled back a bad release from my phone in a taxi.</p></div></figure><figure class="ch"><img class="fc" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=84&q=72&h=84&crop=faces" alt="" width="28" height="28" loading="lazy" decoding="async"><div><p class="nm"><b>Ahsan</b> <span>@ahsan_k</span></p><p>Zero-downtime deploys for a Django monolith.</p></div></figure></div>
   <div class="cnt"><span>1 / 12</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div><a class="lk">Read all of them</a></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T05</span><button class="hl-copy" type="button" data-copy='testimonials: "drifting-rows"' aria-label="Copy testimonials id drifting-rows">drifting-rows<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T05</span><code class="hl-id">drifting-rows</code></div>
         <h3 class="hl-name">Drifting rows</h3>
         <p class="hl-sum">Two or three rows of short quote chips that drift slowly sideways in opposite directions, pausing when hovered or focused, under a one-line head; the volume reads at a glance.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The words alone</li><li>Drifts</li><li>dark</li><li>10–24 quotes</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, developer tool, music artist, event conference, fintech, fashion ecommerce</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;drifting-rows&quot; testimonials section to my site: call get_section_code with ids &quot;drifting-rows&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Drifting rows testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="drifting-rows">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1111,11 +1136,12 @@ button { font: inherit; color: inherit; }
     <div class="m"><span class="n" style="color:#5a8f3a">Faisal Rana</span>Ahmed stopped crying at homework time. That's the whole review from our house.<time>10:02 pm</time><span class="re" role="img" aria-label="4 stars, 9 hearts"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M10 2l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z" fill="#f2b22e"/></svg> 4 <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M10 17s-6.5-4-6.5-8.5A3.6 3.6 0 0110 6.4a3.6 3.6 0 016.5 2.1C16.5 13 10 17 10 17z" fill="#e0475b"/></svg> 9</span></div>
   </div></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T06</span><button class="hl-copy" type="button" data-copy='testimonials: "message-thread"' aria-label="Copy testimonials id message-thread">message-thread<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T06</span><code class="hl-id">message-thread</code></div>
         <h3 class="hl-name">Messages as they came</h3>
         <p class="hl-sum">Testimonials shown as the messages they really were: a chat thread of WhatsApp or Slack bubbles with times, emoji reactions and a voice note with its waveform, laid out like a phone or a channel.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The thing it came on</li><li>Still</li><li>light</li><li>4–8 quotes</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, developer tool, edtech, creative agency, kids toys, fitness gym</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;message-thread&quot; testimonials section to my site: call get_section_code with ids &quot;message-thread&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Messages as they came testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="message-thread">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1176,11 +1202,12 @@ button { font: inherit; color: inherit; }
     <figure class="cd"><p class="n">−31%</p><p class="l">late invoices in the first quarter</p><blockquote>“The reminders go out on their own, politely.”</blockquote><p class="w"><img class="fc" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=108&q=72&h=108&crop=faces" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Ali Raza</b>Developer</span></p></figure>
   </div><div class="cnt"><span>1 / 3</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T07</span><button class="hl-copy" type="button" data-copy='testimonials: "result-cards"' aria-label="Copy testimonials id result-cards">result-cards<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T07</span><code class="hl-id">result-cards</code></div>
         <h3 class="hl-name">Result cards</h3>
         <p class="hl-sum">Three or four cards, each opened by the customer's result in large type (8×, −31%, 12 hours a week) with a one-line label, then the quote that explains it, the name and the company's logo; one card inverted to dark.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A result</li><li>Still</li><li>light</li><li>3–4 quotes</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, ai product, developer tool, edtech, creative agency, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;result-cards&quot; testimonials section to my site: call get_section_code with ids &quot;result-cards&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Result cards testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="result-cards">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1240,11 +1267,12 @@ button { font: inherit; color: inherit; }
   <blockquote>“The books are closed by the 2nd and the board pack goes out on the 3rd.”</blockquote><p class="who"><b style="color:#181715">Hamid Akhtar</b> · CFO</p>
   <a class="rd">Read Daftar's story <span>→</span></a></div></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T08</span><button class="hl-copy" type="button" data-copy='testimonials: "case-story-panel"' aria-label="Copy testimonials id case-story-panel">case-story-panel<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T08</span><code class="hl-id">case-story-panel</code></div>
         <h3 class="hl-name">Case story panel</h3>
         <p class="hl-sum">One wide panel tells a single customer's story: their photo on one side, and on the other the logo, the result as the headline, three facts, a quote and a link to the full story; logos above it switch to the next customer.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A result</li><li>Click to switch</li><li>light</li><li>1–4 quotes</li><li class="hl-tphone">Phone · One at a time</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, ai product, creative agency, architecture studio, law consulting, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;case-story-panel&quot; testimonials section to my site: call get_section_code with ids &quot;case-story-panel&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Case story panel testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="case-story-panel">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1294,11 +1322,12 @@ button { font: inherit; color: inherit; }
   <article class="sy"><p class="nm"><img class="fc" src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=192&q=72&h=192&crop=faces" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>Sadia, 34</b>Koh Strength, Gulberg</span></p><div class="rs"><div class="r"><p class="cap">Deadlift</p><p class="ba"><span>60 →</span> <b>110</b> kg</p><i><b style="width:78%"></b></i></div><div class="r"><p class="cap">Resting HR</p><p class="ba"><span>82 →</span> <b>64</b> bpm</p><i><b style="width:64%"></b></i></div></div><blockquote>“I came for my back pain. I stayed for the 6 am group.”</blockquote></article>
   <article class="sy"><p class="nm"><img class="fc" src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=192&q=72&h=192&crop=faces" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>Bilal, 41</b>Koh Strength, DHA</span></p><div class="rs"><div class="r"><p class="cap">Waist</p><p class="ba"><span>102 →</span> <b>91</b> cm</p><i><b style="width:58%"></b></i></div><div class="r"><p class="cap">5 km</p><p class="ba"><span>34:10 →</span> <b>26:40</b> </p><i><b style="width:72%"></b></i></div></div><blockquote>“My doctor asked what I was doing differently.”</blockquote></article></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T09</span><button class="hl-copy" type="button" data-copy='testimonials: "before-after-readouts"' aria-label="Copy testimonials id before-after-readouts">before-after-readouts<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T09</span><code class="hl-id">before-after-readouts</code></div>
         <h3 class="hl-name">Before and after readouts</h3>
         <p class="hl-sum">Each story shows the person's own numbers before and after as readouts (blood pressure, deadlift, skin hydration, a test score) drawn like the instrument that measured them, beside their photo and a few lines in their words.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A result</li><li>Still</li><li>light</li><li>2–3 quotes</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, fitness gym, beauty skincare, edtech, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;before-after-readouts&quot; testimonials section to my site: call get_section_code with ids &quot;before-after-readouts&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Before and after readouts testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="before-after-readouts">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1353,11 +1382,12 @@ button { font: inherit; color: inherit; }
   <blockquote>“I failed maths in Class 9. I went to the Saturday sessions for one term and got an A in the boards.”</blockquote>
   <p class="who"><b>Hamza Ali</b> <span>· Class 10, Multan</span></p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T10</span><button class="hl-copy" type="button" data-copy='testimonials: "avatar-picker"' aria-label="Copy testimonials id avatar-picker">avatar-picker<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T10</span><code class="hl-id">avatar-picker</code></div>
         <h3 class="hl-name">Avatar picker</h3>
         <p class="hl-sum">One quote centred at a large size with the speaker's name under it, and a row of 6–10 round avatars below; the chosen face grows and gets a ring, and clicking another face swaps the quote.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A face</li><li>Click to switch</li><li>light</li><li>5–10 quotes</li><li class="hl-tphone">Phone · One at a time</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> edtech, saas, health clinic, beauty skincare, event conference, kids toys, hotel travel</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;avatar-picker&quot; testimonials section to my site: call get_section_code with ids &quot;avatar-picker&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Avatar picker testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="avatar-picker">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1410,11 +1440,12 @@ button { font: inherit; color: inherit; }
   <div class="bl"><blockquote>“First replies dropped from four hours to six minutes, and the team stopped working Sundays.”</blockquote><p class="who"><b style="color:#fff">Areeba Khan</b> · Head of Support, Tezpay</p>
   <div class="nums"><div><b>6 min</b><span>first reply</span></div><div><b>38%</b><span>solved by the assistant</span></div></div><a class="lk">Read Tezpay's story</a></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T11</span><button class="hl-copy" type="button" data-copy='testimonials: "logo-tabs-panel"' aria-label="Copy testimonials id logo-tabs-panel">logo-tabs-panel<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T11</span><code class="hl-id">logo-tabs-panel</code></div>
         <h3 class="hl-name">Logo tabs over a quote panel</h3>
         <p class="hl-sum">A row of customer logos works as tabs; the chosen one opens a two-part panel with the person's portrait on the left and their quote set large on a brand-colour block on the right, plus two numbers.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A face</li><li>Click to switch</li><li>brand colour</li><li>3–5 quotes</li><li class="hl-tphone">Phone · One at a time</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, developer tool, fintech, creative agency, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;logo-tabs-panel&quot; testimonials section to my site: call get_section_code with ids &quot;logo-tabs-panel&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Logo tabs over a quote panel testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="logo-tabs-panel">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1461,11 +1492,12 @@ button { font: inherit; color: inherit; }
   <div class="swipe"><figure class="cd" style="background:#fffaf2"><span class="qm">“</span><blockquote>We cried at the album. Sana caught my father fixing my dupatta before the rukhsati, a moment none of us saw happen.</blockquote><figcaption class="who"><img class="fc" src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=120&q=72&h=120&crop=faces" alt="" width="40" height="40" loading="lazy" decoding="async"><span><b>Amna &amp; Ali</b>Barat at Lahore Fort</span></figcaption></figure><figure class="cd" style="background:#efcfc0"><span class="qm">“</span><blockquote>She shot 40 cousins in 20 minutes and every single one of them looks good.</blockquote><figcaption class="who"><img class="fc" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=72&h=120&crop=faces" alt="" width="40" height="40" loading="lazy" decoding="async"><span><b>Mahnoor &amp; Saad</b>Mehndi in Islamabad</span></figcaption></figure><figure class="cd" style="background:#d9e2d0"><span class="qm">“</span><blockquote>We got the sneak peek the next morning, before the guests had even posted theirs.</blockquote><figcaption class="who"><img class="fc" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=120&q=72&h=120&crop=faces" alt="" width="40" height="40" loading="lazy" decoding="async"><span><b>Iqra &amp; Hassan</b>Walima at Bahria</span></figcaption></figure></div>
   <div class="cnt"><span>1 / 6</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T12</span><button class="hl-copy" type="button" data-copy='testimonials: "card-deck"' aria-label="Copy testimonials id card-deck">card-deck<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T12</span><code class="hl-id">card-deck</code></div>
         <h3 class="hl-name">Card deck</h3>
         <p class="hl-sum">Testimonials stacked like a deck of cards in the middle of the section: the top card readable, two behind it offset and turned a few degrees; arrows or a drag send the top card to the back.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The thing it came on</li><li>Click to switch</li><li>light</li><li>4–8 quotes</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> designer portfolio, creative agency, wedding, kids toys, coffee cafe, beauty skincare, photographer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;card-deck&quot; testimonials section to my site: call get_section_code with ids &quot;card-deck&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Card deck testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="card-deck">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1519,11 +1551,12 @@ button { font: inherit; color: inherit; }
   <div class="swipe"><figure><img class="" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Graham Holt" loading="lazy" decoding="async"><blockquote>“I was walking the Marina without a stick eleven weeks after the surgery.”</blockquote><p class="sg" aria-label="Graham Holt">Graham</p><p class="rl cap">Retired pilot · knee</p></figure><figure><img class="" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Lena Fischer" loading="lazy" decoding="async"><blockquote>“They gave me five exercises, not fifty, and checked I was doing them right.”</blockquote><p class="sg" aria-label="Lena Fischer">Lena</p><p class="rl cap">Teacher · shoulder</p></figure><figure><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Amara Okafor" loading="lazy" decoding="async"><blockquote>“Back to my Saturday 10 km before the season started.”</blockquote><p class="sg" aria-label="Amara Okafor">Amara</p><p class="rl cap">Runner · Achilles</p></figure><figure><img class="" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=600&q=72&h=750&crop=faces" alt="Imran Qadir" loading="lazy" decoding="async"><blockquote>“The first physio who asked how I sit at work.”</blockquote><p class="sg" aria-label="Imran Qadir">Imran</p><p class="rl cap">Engineer · back</p></figure></div>
   <div class="cnt"><span>1 / 4</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T13</span><button class="hl-copy" type="button" data-copy='testimonials: "portrait-row"' aria-label="Copy testimonials id portrait-row">portrait-row<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T13</span><code class="hl-id">portrait-row</code></div>
         <h3 class="hl-name">Portrait row</h3>
         <p class="hl-sum">Three or four tall portraits side by side, each with its person's quote under it and their name written as a handwritten signature, like a row of people standing behind what they said.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A face</li><li>Still</li><li>light</li><li>3–4 quotes</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> wedding, fitness gym, health clinic, hotel travel, restaurant, nonprofit, real estate, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;portrait-row&quot; testimonials section to my site: call get_section_code with ids &quot;portrait-row&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Portrait row testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="portrait-row">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1569,11 +1602,12 @@ button { font: inherit; color: inherit; }
   <figure class="v ft"><img class="" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=700&q=72&h=880&crop=faces" alt="Video of Mariam Saeed" loading="lazy" decoding="async"><div class="gr"></div><span class="play" style="width:56px;height:56px;background:#fff"><svg viewBox="0 0 20 20" width="20.16" height="20.16" aria-hidden="true"><path d="M6 3.5l11 6.5-11 6.5z" fill="#111"/></svg></span><span class="d">2:20</span><figcaption>“I passed the B2 exam on my first try and got the job in Riyadh.”<span>Mariam Saeed · Pharmacist · captions on</span></figcaption></figure>
   <div class="swipe"><figure class="v"><img class="" src="https://images.unsplash.com/photo-1628157588553-5eeea00af15c?auto=format&fit=crop&w=420&q=72&h=760&crop=faces" alt="Video of Jun Park" loading="lazy" decoding="async"><div class="gr"></div><span class="play" style="width:48px;height:48px;background:#fff"><svg viewBox="0 0 20 20" width="17.28" height="17.28" aria-hidden="true"><path d="M6 3.5l11 6.5-11 6.5z" fill="#111"/></svg></span><span class="d">1:12</span><figcaption>“I ordered coffee in Arabic on my first day in Amman.”<span>Jun Park</span></figcaption></figure><figure class="v"><img class="" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=420&q=72&h=760&crop=faces" alt="Video of Ama Mensah" loading="lazy" decoding="async"><div class="gr"></div><span class="play" style="width:48px;height:48px;background:#fff"><svg viewBox="0 0 20 20" width="17.28" height="17.28" aria-hidden="true"><path d="M6 3.5l11 6.5-11 6.5z" fill="#111"/></svg></span><span class="d">0:58</span><figcaption>“My patients' families finally talk to me.”<span>Ama Mensah</span></figcaption></figure><figure class="v"><img class="" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=420&q=72&h=760&crop=faces" alt="Video of Daniel Roy" loading="lazy" decoding="async"><div class="gr"></div><span class="play" style="width:48px;height:48px;background:#fff"><svg viewBox="0 0 20 20" width="17.28" height="17.28" aria-hidden="true"><path d="M6 3.5l11 6.5-11 6.5z" fill="#111"/></svg></span><span class="d">1:34</span><figcaption>“Eight months, twice a week, before my shift.”<span>Daniel Roy</span></figcaption></figure></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T14</span><button class="hl-copy" type="button" data-copy='testimonials: "video-wall"' aria-label="Copy testimonials id video-wall">video-wall<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T14</span><code class="hl-id">video-wall</code></div>
         <h3 class="hl-name">Video wall</h3>
         <p class="hl-sum">One featured video testimonial large on the left and three smaller portrait videos stacked or in a row beside it, each with a poster frame, a play button, the person's name and the one line they say that matters, as text.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A video</li><li>Plays video</li><li>dark</li><li>3–6 quotes</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, edtech, fitness gym, health clinic, event conference, real estate, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;video-wall&quot; testimonials section to my site: call get_section_code with ids &quot;video-wall&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Video wall testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="video-wall">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1618,11 +1652,12 @@ button { font: inherit; color: inherit; }
   <img class="pt" src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=700&q=72&h=880&crop=faces" alt="Laiba Tariq" loading="lazy" decoding="async">
   <blockquote>“They shot our nikah in the rain and the photos under the umbrellas are the best part of the album.”</blockquote><p class="who">Laiba Tariq · nikah in Model Town, July 2025</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T15</span><button class="hl-copy" type="button" data-copy='testimonials: "name-spines"' aria-label="Copy testimonials id name-spines">name-spines<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T15</span><code class="hl-id">name-spines</code></div>
         <h3 class="hl-name">Name spines</h3>
         <p class="hl-sum">A row of narrow vertical spines, each with a person's name set sideways like a book on a shelf; the chosen one opens wide into their portrait and quote while the others stay closed.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A face</li><li>Click to switch</li><li>dark</li><li>4–6 quotes</li><li class="hl-tphone">Phone · One at a time</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> photographer portfolio, designer portfolio, fashion ecommerce, music artist, creative agency, event conference, wedding</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;name-spines&quot; testimonials section to my site: call get_section_code with ids &quot;name-spines&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Name spines testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="name-spines">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1668,11 +1703,12 @@ button { font: inherit; color: inherit; }
   <blockquote>“We came up for a weekend in 2019 and now we bring the whole family every winter, because table 6 is still ours.”</blockquote><p class="who"><b style="color:#2a231b">The Qureshis</b>, Karachi</p>
   <div class="g"><figure><div class="fr" style="--m:#1b1915"><img class="" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=360&q=72&h=360" alt="Hira and Taimur, March" loading="lazy" decoding="async"></div><figcaption>Hira &amp; Taimur, March</figcaption></figure><figure><div class="fr" style="--m:#8a6a45"><img class="" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=360&q=72&h=360" alt="The view from table 6" loading="lazy" decoding="async"></div><figcaption>The view from table 6</figcaption></figure><figure><div class="fr" style="--m:#8a6a45"><img class="" src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=360&q=72&h=360" alt="Our 40th, by Asad" loading="lazy" decoding="async"></div><figcaption>Our 40th, by Asad</figcaption></figure><figure><div class="fr" style="--m:#1b1915"><img class="" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=360&q=72&h=360" alt="Snow day, January" loading="lazy" decoding="async"></div><figcaption>Snow day, January</figcaption></figure></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T16</span><button class="hl-copy" type="button" data-copy='testimonials: "framed-wall"' aria-label="Copy testimonials id framed-wall">framed-wall<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T16</span><code class="hl-id">framed-wall</code></div>
         <h3 class="hl-name">Framed photo wall</h3>
         <p class="hl-sum">Guests' own photos hung like a gallery wall in frames of different sizes, each with a handwritten caption, and one longer quote set beside the wall in a serif.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A photo of where</li><li>Still</li><li>light</li><li>1–6 quotes</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> wedding, hotel travel, restaurant, photographer portfolio, furniture home, coffee cafe, real estate</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;framed-wall&quot; testimonials section to my site: call get_section_code with ids &quot;framed-wall&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Framed photo wall testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="framed-wall">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1724,11 +1760,12 @@ button { font: inherit; color: inherit; }
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph w17"><p class="mh">Kind Words</p><p class="is cap">Hunza Serai · letters from guests · Spring 2026</p>
   <article><h3>Nine days instead of two</h3><p class="dl cap">Karachi, March</p><p class="t">We came for a weekend and stayed for nine days. Nobody minded rearranging three bookings so we could keep the corner room with the view of Rakaposhi.</p><p class="by">— The Qureshi family</p></article><article><h3>Bread from the clay oven</h3><p class="dl cap">Lahore, June</p><p class="t">Every morning there was bread from the tandoor in the courtyard and salt tea that the owner's mother makes herself.</p><p class="by">— Amna Rafiq</p></article><article><h3>They knew our names</h3><p class="dl cap">Dubai, October</p><p class="t">When the road to Khunjerab closed, they called a driver they trust and packed us lunch, then refused to bill it.</p><p class="by">— Faisal &amp; Noor Kazmi</p></article></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T17</span><button class="hl-copy" type="button" data-copy='testimonials: "newspaper-columns"' aria-label="Copy testimonials id newspaper-columns">newspaper-columns<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T17</span><code class="hl-id">newspaper-columns</code></div>
         <h3 class="hl-name">Newspaper columns</h3>
         <p class="hl-sum">Three quotes set like a newspaper page: each with its own serif headline taken from the quote, a dateline, and its text in justified columns with rules between, under a masthead line.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The words alone</li><li>Still</li><li>light</li><li>3–4 quotes</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> law consulting, architecture studio, hotel travel, restaurant, real estate, furniture home, jewelry, wedding</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;newspaper-columns&quot; testimonials section to my site: call get_section_code with ids &quot;newspaper-columns&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Newspaper columns testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="newspaper-columns">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1779,11 +1816,12 @@ button { font: inherit; color: inherit; }
   <blockquote>“Dear Sana, we have looked at our wedding album every night this week. My father, who never cries, held the photo of the mehndi for a long time and then asked for a copy for his office. Thank you for being quiet when we needed it and loud when the dhol started.”</blockquote>
   <p class="who"><img class="fc" src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=120&q=72&h=120&crop=faces" alt="" width="40" height="40" loading="lazy" decoding="async"><span>The Hashmi family<span>Wedding in Islamabad · May 2026</span></span></p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T18</span><button class="hl-copy" type="button" data-copy='testimonials: "framed-letter"' aria-label="Copy testimonials id framed-letter">framed-letter<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T18</span><code class="hl-id">framed-letter</code></div>
         <h3 class="hl-name">The letter itself</h3>
         <p class="hl-sum">One real thank-you letter or card from a client shown as the object it is (paper, handwriting, a fold, slightly turned) beside a small portrait, with its typed transcript and the client's name next to it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The thing it came on</li><li>Still</li><li>light</li><li>1–2 quotes</li><li class="hl-tphone">Phone · One voice</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> wedding, photographer portfolio, jewelry, architecture studio, real estate, nonprofit, health clinic</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;framed-letter&quot; testimonials section to my site: call get_section_code with ids &quot;framed-letter&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the The letter itself testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="framed-letter">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1826,11 +1864,12 @@ button { font: inherit; color: inherit; }
   <div class="swipe"><figure class="cl"><p class="mh">CITY FOOD REVIEW</p><p class="sec cap">Best of the old city</p><blockquote>“The best breakfast inside the walled city, and the only one with a queue at 6 am that moves this fast.”</blockquote><p class="by">Hamza Gilani · Mar 2025</p></figure><figure class="cl"><p class="mh">THE LAHORE LEDGER</p><p class="sec cap">Food, Sunday edition</p><blockquote>“The nihari is slow-cooked for eleven hours and tastes like it.”</blockquote><p class="by">Ayesha Siddiqa · Jan 2026</p></figure><figure class="cl"><p class="mh">TABLE MAGAZINE</p><p class="sec cap">Issue 41</p><blockquote>“A room full of families at midnight on a Tuesday, which tells you everything.”</blockquote><p class="by">Omar Latif · Aug 2025</p></figure></div>
   <div class="cnt"><span>1 / 4</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T19</span><button class="hl-copy" type="button" data-copy='testimonials: "press-clippings"' aria-label="Copy testimonials id press-clippings">press-clippings<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T19</span><code class="hl-id">press-clippings</code></div>
         <h3 class="hl-name">Press clippings</h3>
         <p class="hl-sum">What critics and magazines wrote, shown as clippings: each quote cut from its page with the publication's masthead, the date and a torn or ruled edge, laid in a loose row with one clipping larger.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The thing it came on</li><li>Still</li><li>light</li><li>3–5 quotes</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> restaurant, hotel travel, music artist, fashion ecommerce, jewelry, beauty skincare, coffee cafe, automotive</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;press-clippings&quot; testimonials section to my site: call get_section_code with ids &quot;press-clippings&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Press clippings testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="press-clippings">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1883,11 +1922,12 @@ button { font: inherit; color: inherit; }
   <div class="swipe"><figure class="nt" style="background:#ffe77a;transform:rotate(-2deg)"><p>I made the robot say my name and then it said my sister's name wrong on purpose!</p><span>Zara, 7</span></figure><figure class="nt" style="background:#ffc4d6;transform:rotate(2deg)"><p>We built the line-follower on Saturday and it went round the kitchen 40 times.</p><span>Musa's dad</span></figure><figure class="nt" style="background:#bdf0cf;transform:rotate(-1.5deg)"><p>First toy he hasn't got bored of by Eid.</p><span>Rabia, mum of 2</span></figure><figure class="nt" style="background:#ffe77a;transform:rotate(2.5deg)"><p>I can count to 100 in code now.</p><span>Aliza, 8</span></figure></div>
   <div class="cnt"><span>1 / 7</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T20</span><button class="hl-copy" type="button" data-copy='testimonials: "sticky-notes"' aria-label="Copy testimonials id sticky-notes">sticky-notes<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T20</span><code class="hl-id">sticky-notes</code></div>
         <h3 class="hl-name">Sticky notes</h3>
         <p class="hl-sum">Bright sticky notes, each turned a few degrees and handwritten-looking, piled loosely over a giant script word ('thank you', 'love notes') that runs behind them across the section.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>The thing it came on</li><li>Hover</li><li>brand colour</li><li>5–9 quotes</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> kids toys, coffee cafe, edtech, creative agency, designer portfolio, event conference, music artist</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;sticky-notes&quot; testimonials section to my site: call get_section_code with ids &quot;sticky-notes&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Sticky notes testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="sticky-notes">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1939,11 +1979,12 @@ button { font: inherit; color: inherit; }
   <div class="tabs" role="tablist"><button role="tab" aria-selected="false" aria-label="Customer 1"><img class="fc" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=132&q=72&h=132&crop=faces" alt="" width="44" height="44" loading="lazy" decoding="async"></button><button role="tab" aria-selected="true" aria-label="Customer 2"><img class="fc" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=132&q=72&h=132&crop=faces" alt="" width="44" height="44" loading="lazy" decoding="async"></button><button role="tab" aria-selected="false" aria-label="Customer 3"><img class="fc" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=132&q=72&h=132&crop=faces" alt="" width="44" height="44" loading="lazy" decoding="async"></button><button role="tab" aria-selected="false" aria-label="Customer 4"><img class="fc" src="https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=132&q=72&h=132&crop=faces" alt="" width="44" height="44" loading="lazy" decoding="async"></button><button role="tab" aria-selected="false" aria-label="Customer 5"><img class="fc" src="https://images.unsplash.com/photo-1628157588553-5eeea00af15c?auto=format&fit=crop&w=132&q=72&h=132&crop=faces" alt="" width="44" height="44" loading="lazy" decoding="async"></button><button role="tab" aria-selected="false" aria-label="Customer 6"><img class="fc" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=132&q=72&h=132&crop=faces" alt="" width="44" height="44" loading="lazy" decoding="async"></button></div>
   <figure class="qc"><blockquote>“We stopped holding Monday planning meetings. Everyone drags their week into Tidewell by 10.”</blockquote><p><b style="color:#eef0f4">Umer Farooq</b> · Product lead, Qissa</p></figure></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T21</span><button class="hl-copy" type="button" data-copy='testimonials: "avatar-orbit"' aria-label="Copy testimonials id avatar-orbit">avatar-orbit<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T21</span><code class="hl-id">avatar-orbit</code></div>
         <h3 class="hl-name">Avatar orbit</h3>
         <p class="hl-sum">The brand's mark in the centre with customers' faces orbiting it on two or three thin rings; hovering or focusing a face shows its quote in a card beside the orbit, and one quote shows by default.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A face</li><li>Hover</li><li>dark</li><li>5–12 quotes</li><li class="hl-tphone">Phone · One at a time</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, developer tool, event conference, edtech, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;avatar-orbit&quot; testimonials section to my site: call get_section_code with ids &quot;avatar-orbit&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Avatar orbit testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="avatar-orbit">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2000,11 +2041,12 @@ button { font: inherit; color: inherit; }
   <article class="rw"><span class="st" role="img" aria-label="4 out of 5"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="#c9822b" stroke="#c9822b" stroke-width="1.2"/></svg><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="#c9822b" stroke="#c9822b" stroke-width="1.2"/></svg><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="#c9822b" stroke="#c9822b" stroke-width="1.2"/></svg><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="#c9822b" stroke="#c9822b" stroke-width="1.2"/></svg><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="none" stroke="#c9822b" stroke-width="1.2"/></svg></span><h3>Solid on an uneven floor</h3><p class="meta">Usman Sheikh, Lahore · <span class="vf">Verified buyer</span><br>Walnut stain · single</p><p class="t">Solid and doesn't wobble on our uneven floor. Took 9 days instead of 7, but they called first.</p></article>
   <details class="mr"><summary>Show more reviews</summary><div class="mb"><article class="rw"><span class="st" role="img" aria-label="5 out of 5"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="#c9822b" stroke="#c9822b" stroke-width="1.2"/></svg><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="#c9822b" stroke="#c9822b" stroke-width="1.2"/></svg><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="#c9822b" stroke="#c9822b" stroke-width="1.2"/></svg><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="#c9822b" stroke="#c9822b" stroke-width="1.2"/></svg><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="#c9822b" stroke="#c9822b" stroke-width="1.2"/></svg></span><h3>Kids climb it, it holds</h3><p class="meta">Sana Javed, Islamabad · <span class="vf">Verified buyer</span><br>Sheesham · natural oil · 4 chairs</p><p class="t">Two years on our terrace with three boys, still solid.</p></article></div></details></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T22</span><button class="hl-copy" type="button" data-copy='testimonials: "rating-summary"' aria-label="Copy testimonials id rating-summary">rating-summary<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T22</span><code class="hl-id">rating-summary</code></div>
         <h3 class="hl-name">Rating summary</h3>
         <p class="hl-sum">The score in large type with its source and count, a bar for each star level, filters by topic, and a list of reviews that each carry a title, the product or size bought, a verified mark, the date and the customer's own photos.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A score with its source</li><li>Still</li><li>light</li><li>4–8 quotes</li><li class="hl-tphone">Phone · Wall, then more</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> beauty skincare, fashion ecommerce, jewelry, furniture home, kids toys, coffee cafe, restaurant, automotive</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;rating-summary&quot; testimonials section to my site: call get_section_code with ids &quot;rating-summary&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Rating summary testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="rating-summary">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2048,11 +2090,12 @@ button { font: inherit; color: inherit; }
   <div class="swipe"><figure class="cd"><img class="" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=640&q=72&h=480" alt="Guest photo: Sea-view room" loading="lazy" decoding="async"><div class="bd"><div class="chips"><span>March</span><span>3 nights</span><span>2 adults</span><span>Sea-view room</span></div><p class="s"><b>9/10</b> on Booking.com</p><p class="q">“Woke up to the sea every morning and my coffee was waiting by the pool.”</p><p class="n">Amna R., Lahore</p></div></figure><figure class="cd"><img class="" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=72&h=480" alt="Guest photo: Family villa" loading="lazy" decoding="async"><div class="bd"><div class="chips"><span>January</span><span>5 nights</span><span>2 adults, 2 kids</span><span>Family villa</span></div><p class="s"><b>10/10</b> on Google</p><p class="q">“The kids were in the water by 8 every day.”</p><p class="n">Faisal K., Dubai</p></div></figure><figure class="cd"><img class="" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=640&q=72&h=480" alt="Guest photo: Garden room" loading="lazy" decoding="async"><div class="bd"><div class="chips"><span>December</span><span>2 nights</span><span>2 adults</span><span>Garden room</span></div><p class="s"><b>9/10</b> on Tripadvisor</p><p class="q">“Grilled hamour on the roof at sunset.”</p><p class="n">Sarah M., London</p></div></figure></div>
   <div class="cnt"><span>1 / 3</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div><a class="all">Read all 640 reviews <span>→</span></a></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>T23</span><button class="hl-copy" type="button" data-copy='testimonials: "stay-reviews"' aria-label="Copy testimonials id stay-reviews">stay-reviews<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>T23</span><code class="hl-id">stay-reviews</code></div>
         <h3 class="hl-name">Reviews with the stay</h3>
         <p class="hl-sum">Review cards that carry the visit they came from: the guest's own photo, when they came, how long, who with and what they booked, a score out of 10 with its source, then their words.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A score with its source</li><li>Still</li><li>light</li><li>3–6 quotes</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> hotel travel, restaurant, real estate, wedding, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;stay-reviews&quot; testimonials section to my site: call get_section_code with ids &quot;stay-reviews&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Reviews with the stay testimonials section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="stay-reviews">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2186,6 +2229,23 @@ node engine/cli.js   testimonials card-deck</code></div>
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
 })();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
+})();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 
@@ -2235,9 +2295,6 @@ node engine/cli.js   testimonials card-deck</code></div>
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

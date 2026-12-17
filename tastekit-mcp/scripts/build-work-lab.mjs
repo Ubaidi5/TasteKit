@@ -11,7 +11,7 @@ import { WORK_PHONE_CSS as NUM_PHONE_CSS, PHONES } from "./work-phone-renders.mj
 import { WORK_BASE_CSS as NUM_BASE_CSS, RENDERS, WORK_FONTS as STATS_FONTS } from "./work-renders.mjs";
 import { PHONE_CSS } from "./hero-phone-renders.mjs";
 import { BASE_CSS, LAB_FONTS } from "./hero-renders.mjs";
-import { LAB_CSS, PREVIEW_JS } from "./lab-shared.mjs";
+import { ASK_CSS, ASK_JS, LAB_CSS, PREVIEW_JS, askButton, askNote, introText } from "./lab-shared.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "../../gallery-lab/index.html");
@@ -74,11 +74,12 @@ const card = (f) => {
       <div class="hl-shot rv-clip" data-shot aria-hidden="true">${r ? r.html : `<div class="stage"></div>`}</div>
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true">${p ? p.html : ""}</div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R${pad(n)}</span><button class="hl-copy" type="button" data-copy='work: "${f.id}"' aria-label="Copy Work id ${f.id}">${f.id}<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R${pad(n)}</span><code class="hl-id">${f.id}</code></div>
         <h3 class="hl-name">${esc(f.name)}</h3>
         <p class="hl-sum">${esc(f.summary)}</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>${esc(CARRIER[f.show][0])}</li><li>${esc(INTER[f.interaction])}</li><li>${esc(STAGE[f.stage])}</li><li>${esc(f.kinds.map((k) => KIND[k]).join(" · "))}</li><li>${f.holds[0]}–${f.holds[1]} items</li><li class="hl-tphone">Phone · ${esc(PHONE_NAME[m.layout])}</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ${f.bestFor.map((b) => esc(nice(b))).join(", ")}</p>
+        ${askButton("work section", f.id, f.name)}
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="${f.id}">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -142,6 +143,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <style>
 ${SHELL_CSS}
 ${LAB_CSS}
+${ASK_CSS}
 .hl-k { flex-wrap: wrap; gap: 6px 24px; }
 .hl-dlist.fl-closings { grid-template-columns: repeat(${CARRIERS.length}, minmax(0, 1fr)); }
 .df-bar { left: 10%; height: 7%; border-radius: 3px; background: var(--accent); }
@@ -171,7 +173,8 @@ ${bar("gallery", "..")}
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Gallery Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} ways</span><em>to show the real work.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A work section is not a grid of stock photos with 'Our Portfolio' over it. Each recipe here was studied from 888 Dribbble shots (about 150 looked at closely) and shaped by what the business really has to show: an architect's forty projects by year, an agency's four cases with the client's own figures, a photographer's series, a dealer's cars with their prices, a shop's new collection, a clinic's before and after with the patient's written consent, a restaurant's own plates, a charity's projects on a map. Each names what it needs from the client (real work, real prices, permission to name the client, consent), how it works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px: hover previews become thumbnails, filters a chip row, strips a contained swipe row, never a sideways page. TasteKit adds the section when the brief has work to show, picks one for what it is, and you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s">${introText("A work section is not a grid of stock photos with 'Our Portfolio' over it. Each recipe here was studied from 888 Dribbble shots (about 150 looked at closely) and shaped by what the business really has to show: an architect's forty projects by year, an agency's four cases with the client's own figures, a photographer's series, a dealer's cars with their prices, a shop's new collection, a clinic's before and after with the patient's written consent, a restaurant's own plates, a charity's projects on a map. Each names what it needs from the client (real work, real prices, permission to name the client, consent), how it works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px: hover previews become thumbnails, filters a chip row, strips a contained swipe row, never a sideways page. TasteKit adds the section when the brief has work to show, picks one for what it is, and you can also ask for one by name.")}</div>
+    ${askNote("recipe")}
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -227,6 +230,7 @@ node engine/cli.js \
 ${foot("..", "gallery")}
 <script>
 ${SHELL_JS}
+${ASK_JS}
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 ${PREVIEW_JS}
@@ -260,9 +264,6 @@ ${PREVIEW_JS}
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

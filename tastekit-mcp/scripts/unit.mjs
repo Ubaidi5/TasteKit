@@ -2048,6 +2048,48 @@ t("backgrounds: the runtime pauses off screen and in a hidden tab, caps the pixe
   assert.ok(BG_RUNTIME.length < 9000, `${BG_RUNTIME.length} chars`);
 });
 
+// ---------- labs: "Copy for your AI" hands over a prompt whose call returns that recipe's code ----------
+{
+  const { hasSectionCode } = await import("../dist/lib/section-code.js");
+  const { askPrompt } = await import("./lab-shared.mjs");
+  const dirs = ["nav-lab", "hero-lab", "motion-stories-lab", "backgrounds-lab", "moments-lab", "stats-lab", "gallery-lab", "features-lab", "how-it-works-lab", "team-lab", "pricing-lab", "testimonials-lab", "faq-lab", "contact-lab", "footer-lab"];
+  const unq = (v) => v.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  t("labs: every recipe card has a labelled Copy for your AI button, the old id button is gone, and the intro says what to do with it", () => {
+    let n = 0;
+    for (const d of dirs) {
+      const html = readFileSync(new URL(`../../${d}/index.html`, import.meta.url), "utf8");
+      const asks = [...html.matchAll(/data-ask="([^"]+)"/g)].map((m) => unq(m[1]));
+      assert.ok(asks.length >= 8, `${d}: ${asks.length} buttons`);
+      assert.doesNotMatch(html, /class="hl-copy"|data-copy='/, `${d}: no bare id buttons left`);
+      assert.match(html, /id="lab-ask-help"/, `${d}: the intro explains the button`);
+      assert.match(html, /href="\.\.\/index\.html#install"/, `${d}: and links to the install steps`);
+      assert.equal((html.match(/<span>Copy for your AI<\/span><\/button>/g) || []).length, asks.length, `${d}: every button says what it does`);
+      for (const p of asks) {
+        n++;
+        const id = p.match(/^Use TasteKit to add the "([^"]+)"/)?.[1];
+        assert.ok(id, `${d}: ${p.slice(0, 60)}`);
+        const call = p.match(/call (get_[a-z_]+) with/)?.[1];
+        if (call === "get_section_code") assert.ok(hasSectionCode(id), `${d}: get_section_code has ${id}`);
+        else if (call === "get_story_catalog") assert.match(storyCatalog(id), new RegExp(`\\(\`${id}\`\\)`), `${d}: story ${id}`);
+        else if (call === "get_background_catalog") assert.ok(getBackground(id) && backgroundCatalog(id).includes(id), `${d}: background ${id}`);
+        else if (call === "get_motion_recipes") assert.doesNotMatch(motionRecipesDoc([id]), /Unknown recipe/, `${d}: moment ${id}`);
+        else assert.fail(`${d}: ${id} names no known call`);
+      }
+    }
+    assert.ok(n > 300, `${n} prompts`);
+    assert.equal(askPrompt("hero section", "x"), 'Use TasteKit to add the "x" hero section to my site: call get_section_code with ids "x", build it the way the recipe says, phone version included, and use my brand, fonts and content.');
+  });
+  t("labs: the long intro waits in an accordion; its first sentence stays", () => {
+    for (const d of dirs.filter((x) => x !== "moments-lab")) {
+      const html = readFileSync(new URL(`../../${d}/index.html`, import.meta.url), "utf8");
+      const side = html.match(/<div class="hl-side[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+      const first = side.match(/^<p>([^<]+)<\/p>/)?.[1] ?? "";
+      assert.ok(first && first.split(/\s+/).length <= 45, `${d}: first sentence shown (${first.split(/\s+/).length} words)`);
+      assert.match(side, /<details class="lab-more"><summary>/, `${d}: the rest is in an accordion`);
+    }
+  });
+}
+
 // ---------- lab anchors: every recipe a plan names has its anchor in its lab ----------
 {
   const { run: nodeRun } = await import("../dist/browser/plan.js");

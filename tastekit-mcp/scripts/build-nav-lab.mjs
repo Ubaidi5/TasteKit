@@ -12,7 +12,7 @@ import { NAV_PHONE_CSS, PHONES } from "./nav-phone-renders.mjs";
 import { NAV_BASE_CSS, NAV_FONTS, RENDERS } from "./nav-renders.mjs";
 import { PHONE_CSS } from "./hero-phone-renders.mjs";
 import { BASE_CSS, LAB_FONTS } from "./hero-renders.mjs";
-import { LAB_CSS, PREVIEW_JS } from "./lab-shared.mjs";
+import { ASK_CSS, ASK_JS, LAB_CSS, PREVIEW_JS, askButton, askNote, introText } from "./lab-shared.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "../../nav-lab/index.html");
@@ -76,11 +76,12 @@ const card = (f) => {
       <div class="hl-shot rv-clip" data-shot aria-hidden="true">${r ? r.html : `<div class="stage"></div>`}</div>
       <div class="hl-pshot nl-pshot" data-pshot aria-hidden="true">${p ? p.html : ""}</div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R${pad(n)}</span><button class="hl-copy" type="button" data-copy='nav: "${f.id}"' aria-label="Copy nav id ${f.id}">${f.id}<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R${pad(n)}</span><code class="hl-id">${f.id}</code></div>
         <h3 class="hl-name">${esc(f.name)}</h3>
         <p class="hl-sum">${esc(f.summary)}</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>${esc(LAYOUT[f.layout][0])}</li><li>${esc(SCROLL[f.scroll])}</li><li>${esc(STAGE[f.stage])}</li><li>${f.links[0]}–${f.links[1]} links</li><li class="hl-tphone">Phone · ${esc(MENU_NAME[m.menu])}</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ${f.bestFor.map((b) => esc(nice(b))).join(", ")}</p>
+        ${askButton("header", f.id, f.name)}
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="${f.id}">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -141,6 +142,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <style>
 ${SHELL_CSS}
 ${LAB_CSS}
+${ASK_CSS}
 .hl-use-body > div { min-width: 0; }
 .hl-dlist.nl-layouts { grid-template-columns: repeat(${Math.min(LAYOUTS.length, 5)}, minmax(0, 1fr)); row-gap: 40px; }
 .nfx-rule { left: 6%; right: 6%; height: 1px; background: var(--ink); opacity: .25; }
@@ -166,7 +168,8 @@ ${bar("nav", "..")}
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Nav Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${MENUS.length} phone menus</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} headers</span><em>and the menus they open.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">Every page has a header, so TasteKit always picks one, together with the phone menu that pairs with it. Each recipe here was studied from 845 Dribbble shots (about 145 looked at closely) and shaped by what the visitor came to do: a store keeps search and the bag in reach, a clinic keeps the phone number and the Book button there, a studio lets the work fill the screen behind one word, a docs site puts search first, an app-like page puts the menu under the thumb. The renders open and close: click a Menu, a category or a search field.</p>
+    <div class="hl-side rv" style="--d:.15s">${introText("Every page has a header, so TasteKit always picks one, together with the phone menu that pairs with it. Each recipe here was studied from 845 Dribbble shots (about 145 looked at closely) and shaped by what the visitor came to do: a store keeps search and the bag in reach, a clinic keeps the phone number and the Book button there, a studio lets the work fill the screen behind one word, a docs site puts search first, an app-like page puts the menu under the thumb. The renders open and close: click a Menu, a category or a search field.")}</div>
+    ${askNote("recipe")}
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -222,6 +225,7 @@ node engine/cli.js \\
 ${foot("..", "nav")}
 <script>
 ${SHELL_JS}
+${ASK_JS}
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 ${PREVIEW_JS}
@@ -269,9 +273,6 @@ ${PREVIEW_JS}
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

@@ -10,7 +10,7 @@ import { FOOT_PHONE_CSS, PHONES } from "./footer-phone-renders.mjs";
 import { FOOT_BASE_CSS, RENDERS } from "./footer-renders.mjs";
 import { PHONE_CSS } from "./hero-phone-renders.mjs";
 import { BASE_CSS, LAB_FONTS } from "./hero-renders.mjs";
-import { LAB_CSS, PREVIEW_JS } from "./lab-shared.mjs";
+import { ASK_CSS, ASK_JS, LAB_CSS, PREVIEW_JS, askButton, askNote, introText } from "./lab-shared.mjs";
 // Footers sit far down every card: their photos load as they come near.
 const lazy = (html) => html.replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy"');
 
@@ -68,11 +68,12 @@ const card = (f) => {
       <div class="hl-shot rv-clip" data-shot aria-hidden="true">${r ? lazy(r.html) : `<div class="stage"></div>`}</div>
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true">${p ? lazy(p.html) : ""}</div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F${pad(n)}</span><button class="hl-copy" type="button" data-copy='footer: "${f.id}"' aria-label="Copy footer id ${f.id}">${f.id}<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F${pad(n)}</span><code class="hl-id">${f.id}</code></div>
         <h3 class="hl-name">${esc(f.name)}</h3>
         <p class="hl-sum">${esc(f.summary)}</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with ${esc(CLOSING[f.closing][0].toLowerCase())}</li><li>${esc(STAGE[f.stage])}</li><li>${esc(ASSETS[f.assets])}</li><li class="hl-tphone">Phone · ${esc(PHONE_NAME[m.layout])}</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ${f.bestFor.map((b) => esc(nice(b))).join(", ")}</p>
+        ${askButton("footer", f.id, f.name)}
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="${f.id}">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -132,6 +133,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <style>
 ${SHELL_CSS}
 ${LAB_CSS}
+${ASK_CSS}
 .hl-dlist.fl-closings { grid-template-columns: repeat(${CLOSINGS.length}, minmax(0, 1fr)); }
 .df-btn { width: 24%; height: 14px; border-radius: 7px; background: var(--accent); }
 .df-rule { left: 8%; right: 8%; bottom: 16%; height: 1px; background: var(--ink); opacity: .25; }
@@ -158,7 +160,8 @@ ${bar("footers", "..")}
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Footer Lab</span><span>${FOOTERS.length} recipes · ${FOOTER_FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[FOOTERS.length] ?? FOOTERS.length} ways</span><em>to close a page.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A footer is not four columns of links. Each recipe is the last thing the page asks for, the stage it sits on, how the links are grouped, what surrounds them, and how all of it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s">${introText("A footer is not four columns of links. Each recipe is the last thing the page asks for, the stage it sits on, how the links are grouped, what surrounds them, and how all of it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.")}</div>
+    ${askNote("recipe")}
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -210,6 +213,7 @@ node engine/cli.js footers restaurant</code></div>
 ${foot("..", "footers")}
 <script>
 ${SHELL_JS}
+${ASK_JS}
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 ${PREVIEW_JS}
@@ -243,9 +247,6 @@ ${PREVIEW_JS}
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';
