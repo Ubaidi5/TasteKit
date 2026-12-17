@@ -527,7 +527,7 @@ export const TESTIMONIALS = [
         bestFor: ["saas", "ai-product", "developer-tool", "fintech", "creative-agency", "law-consulting"],
         personality: ["confident", "corporate", "modern", "precise", "bold"],
         avoidWhen: "The customers are individuals, not companies; logos of people don't exist.",
-        excludeWhen: ["consumer-audience"],
+        excludeWhen: ["consumer-audience", "no-logos"],
         studiedFrom: "Company-logo tabs switching a portrait and a brand-colour quote panel; persona tabs (customer, partner, rider) switching quote cards.",
     },
     {

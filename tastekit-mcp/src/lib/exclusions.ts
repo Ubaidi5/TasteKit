@@ -47,7 +47,15 @@ export type ExcludeRule =
   /** a written case study per customer (a result, the facts, a link to the story): wrong when the brief has none */
   | "no-case-studies"
   /** a map of places with a count each: wrong when the brief names no places (one total is not "where") */
-  | "no-places";
+  | "no-places"
+  /** press coverage shown as covers, mastheads or pull quotes: wrong when the brief names no press */
+  | "no-press"
+  /** a ledger of awards with year and issuer: wrong when the brief names no awards */
+  | "no-awards"
+  /** customer logos: wrong when the client says it has none to show */
+  | "no-logos"
+  /** a letter in the founder's own words: wrong when the brief gives none (it would be a page-sized placeholder) */
+  | "no-founder-words";
 
 export const EXCLUDE_WHY: Record<ExcludeRule, string> = {
   "no-live-availability": "the brief has no live availability to check",
@@ -70,6 +78,10 @@ export const EXCLUDE_WHY: Record<ExcludeRule, string> = {
   "no-reviews": "the brief names no reviews (no score, count or source to cite)",
   "no-case-studies": "the brief has no written case studies to tell or link to",
   "no-places": "the brief names no places with their own figures (a total is not a map)",
+  "no-press": "the brief names no press coverage (no covers or mastheads to show)",
+  "no-awards": "the brief names no awards",
+  "no-founder-words": "the brief has no words from the founder to set as a letter",
+  "no-logos": "the client says it has no customer logos to show",
 };
 
 /** The one rule for a score, count or rating the brief doesn't give, wherever a section or a hero prints one. */
@@ -117,11 +129,21 @@ export interface BriefFacts {
   email: boolean;
   /** the brief names releases, a changelog or how often the product ships */
   releases: boolean;
+  /** the brief names press coverage: a magazine, a newspaper, "featured in" */
+  press: boolean;
+  /** the brief names awards */
+  awards: boolean;
+  /** the brief gives the founder's own words (a note, a letter, a first-person quote from them) */
+  founderWords: boolean;
+  /** the client says it has no customer logos (only said, never assumed: most briefs don't mention logos) */
+  noLogos: boolean;
 }
 
 /** How many people the brief says there are ("a team of 14", "40 staff", "four partners"), if it says. */
 const NUM_WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 export function teamSize(text: string): number | undefined {
+  // A customer's quote ("fed 200 people") and a class size ("6 people max") are not the team.
+  text = text.replace(/["“][^"”]*["”]/g, " ").replace(/\b\d{1,3}\s*people\s*(?:max(?:imum)?|per|a (?:session|class|group)|each)\b/gi, " ");
   const m = text.match(/\b(\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s*(?:people|staff|employees|doctors|dentists|lawyers|partners|chefs|trainers|coaches|instructors|consultants|agents|architects|designers|engineers|specialists|members of staff|team members|person team|-person team)\b/i) ?? text.match(/\bteam of (\d{1,3}|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/i);
   if (!m) return undefined;
   return /^\d+$/.test(m[1]) ? +m[1] : NUM_WORDS[m[1].toLowerCase()];
@@ -151,6 +173,15 @@ const PLAYFUL_FEEL = /\b(?:playful|fun|goofy|loud|quirky|cheeky|cinematic|moody)
  *  captioned as the charity's students is dishonest). Everywhere else free photos of the thing itself can stand in. */
 const NO_STOCK = new Set(["saas", "ai-product", "developer-tool", "fintech", "law-consulting", "nonprofit"]);
 const PHOTO_WORDS = /\b(?:(?:our|real|own|have|has|with|professional)\s+(?:\w+\s+)?(?:photos?|photography|pictures|images|shots)|photo ?shoot|lookbook|gallery)\b/i;
+/** Links to the client's own images: a file that is an image, or a photo host or shared folder. */
+export const IMAGE_LINK = /https?:\/\/\S+?\.(?:jpe?g|png|webp|avif|gif)\b|https?:\/\/(?:images\.unsplash\.com|images\.pexels\.com|res\.cloudinary\.com|i\.imgur\.com|drive\.google\.com|photos\.app\.goo\.gl|photos\.google\.com|(?:www\.)?dropbox\.com|we\.tl)\/\S+/i;
+/** A "Photos:" line that hands them over ("Photos. Ours, use as they are", "Photos: attached", "photos: https://…"). */
+const PHOTO_LABEL = /\b(?:photos?|pictures|images)(?:\s+(?:and|&)\s+\w+)?\s*\**\s*[:.–—-]\s*\**\s*(?:ours|attached|below|here|see (?:the )?(?:link|folder|drive)|in (?:the )?(?:link|folder|drive)|https?:)/i;
+const NO_PHOTOS = /\b(?:no (?:photos?|pictures|images|photography)(?: yet)?|without (?:photos?|pictures|images)|don'?t have (?:any )?(?:photos?|pictures)|(?:photos?|pictures|images)(?:\s+(?:and|&)\s+\w+)?\s*\**\s*[:.–—-]\s*\**\s*(?:none|no\b|not yet))/i;
+/** The client handed over photos of its own: said so, gave a "Photos:" line, or linked image files. */
+export function clientPhotos(text: string): boolean {
+  return (PHOTO_WORDS.test(text) || PHOTO_LABEL.test(text) || IMAGE_LINK.test(text)) && !NO_PHOTOS.test(text.replace(IMAGE_LINK, " "));
+}
 const LIVE = /\b(?:live availability|check availability|real[- ]time availability|availability calendar|booking (?:system|engine|calendar|widget)|book online|online booking|reserve online|instant booking|opentable|resy|calendly|cal\.com|booking\.com|airbnb calendar)\b/i;
 const CLASSES = /\b(?:class(?:es)?|sessions?|lessons?|drop-?ins?|passes|class packs?|batches|cohorts?)\b/i;
 const CLASS_NICHES = new Set(["fitness-gym", "edtech"]);
@@ -159,7 +190,22 @@ const PREMISES = /\b(?:visit us|walk[- ]?in|our (?:shop|store|office|clinic|bran
 const MANY_PLACES = /\b(?:branches|outlets|(?:two|three|four|five|six|\d+)\s+(?:offices|branches|locations|cities|outlets|stores|shops|clinics|campuses)|offices in \w+ (?:and|&) \w+|locations in)\b/i;
 const REVIEWS = /\b(?:reviews?|rated|ratings?|\d(?:\.\d)?\s?(?:stars?|★)|google rating|tripadvisor|trustpilot|yelp|daraz|app store rating|play store rating)\b/i;
 const CASES = /\b(?:case stud(?:y|ies)|client stories|customer stories|success stories|stories from (?:our )?(?:clients|customers)|results for|clients? (?:like|include)|worked with)\b/i;
-const QUOTES = /\b(?:testimonials?|quotes? from|reviews?|what (?:our )?(?:clients|customers|guests|parents|students|patients|donors) say|kind words|feedback from)\b/i;
+/** The client says it has none: "Testimonials: none", "no customer logos or reviews yet". */
+const NO_REVIEWS = /\bno (?:\w+ )?(?:\w+ )?(?:or |and )?(?:reviews?|testimonials?|quotes)(?: yet)?\b|\b(?:reviews?|testimonials?)\s*\**\s*[:.–—-]\s*\**\s*(?:none|not yet|no\b)/i;
+const NO_CASES = /\bno (?:\w+ )?(?:case stud(?:y|ies)|client stories|portfolio)(?: yet)?\b|\bcase stud(?:y|ies)\s*\**\s*[:.–—-]\s*\**\s*(?:none|not yet)|\b(?:clients?'?s?|their) (?:matters|cases|work) (?:are|is|stay) (?:private|confidential)\b/i;
+/** Sections the client says it can't fill ("Testimonials: none", "no case studies"): left out, never sampled. */
+export function saidNone(b: Brief): Array<{ slot: string; why: string }> {
+  const text = [b.product, b.content].filter(Boolean).join(" ");
+  const out: Array<{ slot: string; why: string }> = [];
+  if (NO_REVIEWS.test(text)) out.push({ slot: "testimonials", why: "the client has no reviews or testimonials to quote; add it back when there are real ones" });
+  if (NO_CASES.test(text)) out.push({ slot: "case-study", why: "the client has no case studies it can show; add it back when there is one" });
+  return out;
+}
+const NO_LOGOS = /\bno (?:\w+ )?(?:customer |client )?logos\b|\blogos\s*\**\s*[:.–—-]\s*\**\s*(?:none|not yet)/i;
+const QUOTES = /\b(?:testimonials?|quotes? from|reviews?|what (?:our )?(?:clients|customers|guests|parents|students|patients|donors|members|diners|buyers|users) (?:say|said|tell us|told us)|kind words|feedback from)\b|["“][^"”]{20,}["”]\s*\**\s*[—–-]{1,2}\s*\**\s*[A-Z]/i;
+const PRESS = /\b(?:featured in|as seen in|press (?:coverage|mentions?|features?)|in the press|written up in|wrote about us|magazine|newspaper|interviewed (?:in|by)|dawn|express tribune|the news|vogue|forbes|techcrunch|bbc|cnn)\b/i;
+const AWARDS = /\b(?:awards?|award-winning|winner of|won (?:the|a|best)|shortlisted|finalist)\b/i;
+const FOUNDER_WORDS = /\b(?:founder'?s? (?:letter|note|words)|letter from|note from (?:the )?(?:founder|owner)|in (?:my|her|his|their) own words|i started|i founded|i opened)\b|["“][^"”]{30,}["”]\s*\**\s*[—–-]{1,2}\s*\**\s*[A-Z][^,\n]{0,40},?\s*(?:the )?(?:founder|owner|co-founder)/i;
 const NUM = "(?:\\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)";
 const PLACES = new RegExp(`\\b(?:${NUM}\\s+(?:cities|towns|districts|provinces|regions|countries|branches|outlets|locations|campuses|offices)|(?:branches|outlets|offices|locations|campuses|clinics|schools|stores|shops) (?:in|across) [A-Z][a-z]+(?:,\\s*[A-Z][a-z]+)*,?\\s+(?:and|&)\\s+[A-Z][a-z]+|nationwide|chain of|across ${NUM} (?:cities|districts|provinces|countries))\\b`);
 const EMAIL = /\b[\w.+-]+@[\w-]+\.\w|\be-?mail\b/i;
@@ -177,7 +223,7 @@ export function briefFacts(b: Brief, nicheId?: string): BriefFacts {
     datedPoints: years.size,
     onlineOnly: ONLINE_ONLY.test(text) || (product && !PREMISES.test(text)),
     soldByClass: (!!nicheId && CLASS_NICHES.has(nicheId)) || CLASSES.test(text),
-    photos: PHOTO_WORDS.test(text) || !nicheId || !NO_STOCK.has(nicheId),
+    photos: clientPhotos(text) || !nicheId || !NO_STOCK.has(nicheId),
     locations: MANY_PLACES.test(text) ? 2 : 1,
     phone: PHONE.test(text),
     whatsapp: /\bwhats ?app\b/i.test(text),
@@ -190,13 +236,17 @@ export function briefFacts(b: Brief, nicheId?: string): BriefFacts {
     individuals: aud !== "b2b" && (aud === "consumer" || INDIVIDUALS.test([b.product, b.audience].filter(Boolean).join(" "))),
     pages: pageCount(text, nicheId),
     serious: (!!nicheId && SERIOUS_NICHES.has(nicheId) && !PLAYFUL_FEEL.test(b.vibe ?? "")) || SERIOUS_FEEL.test(b.vibe ?? ""),
-    reviews: REVIEWS.test(text),
+    reviews: REVIEWS.test(text) && !NO_REVIEWS.test(text),
     cases: CASES.test(text),
-    quotes: QUOTES.test(text),
+    quotes: QUOTES.test(text) && !NO_REVIEWS.test(text),
     places: PLACES.test(text) || MANY_PLACES.test(text),
-    ownPhotos: PHOTO_WORDS.test(text),
+    ownPhotos: clientPhotos(text),
     email: EMAIL.test([b.product, b.goal, b.content, b.nav].filter(Boolean).join(" ")),
     releases: RELEASES.test(text),
+    press: PRESS.test(text),
+    awards: AWARDS.test(text),
+    founderWords: FOUNDER_WORDS.test(text),
+    noLogos: NO_LOGOS.test(text),
   };
 }
 
@@ -223,6 +273,10 @@ export function excludedBy(rules: ExcludeRule[] | undefined, f: BriefFacts): Exc
     : r === "no-reviews" ? !f.reviews
     : r === "no-case-studies" ? !f.cases
     : r === "no-places" ? !f.places
+    : r === "no-press" ? !f.press
+    : r === "no-awards" ? !f.awards
+    : r === "no-founder-words" ? !f.founderWords
+    : r === "no-logos" ? f.noLogos
     : false);
 }
 
@@ -251,8 +305,17 @@ export const PATTERN_EXCLUDE: Record<string, ExcludeRule[]> = {
   // layout patterns
   "proof-customer-story-links": ["consumer-audience"],
   "proof-stat-row-four": ["no-figures"],
-  "proof-partner-count-logo-grid": ["no-figures"],
   "proof-customer-metric-list": ["no-figures"],
+  "proof-press-pull-quotes-logos": ["no-press", "no-logos"],
+  "proof-partner-count-logo-grid": ["no-logos", "no-figures"],
+  "proof-logo-strip": ["no-logos"],
+  "test-logo-quotes-with-claim": ["no-logos"],
+  "stats-count-with-logos": ["no-logos"],
+  "hero-logo-carousel-over-graphic": ["no-logos"],
+  "proof-tearsheet-cover-row": ["no-press"],
+  "proof-awards-ledger-year-issuer": ["no-awards"],
+  "proof-guest-rating-breakdown": ["no-reviews"],
+  "proof-clients-publications-wordlist": ["no-press"],
   // motion patterns
   "film-grain-static": ["serious-reading"],
   // emphasis devices (type system)

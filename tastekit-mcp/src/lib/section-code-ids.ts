@@ -24,7 +24,8 @@ export const hasLabCode = (id: string | undefined): boolean => !!id && IDS.has(i
 export function sectionCodeLine(ids: Array<string | undefined>): string {
   const list = [...new Set(ids.filter(hasLabCode) as string[])];
   if (!list.length) return "";
-  const calls: string[] = [];
-  for (let i = 0; i < list.length; i += 4) calls.push(`\`get_section_code({ ids: "${list.slice(i, i + 4).join(",")}" })\``);
-  return `**Section code (build from it).** Each of these sections has working HTML/CSS in the TasteKit lab, desktop and phone. Fetch it before building the section and keep its composition, with this spec's tokens and the client's content: ${calls.join(", ")} (engine: \`code ${list.join(",")}\`).`;
+  const chunks: string[] = [];
+  for (let i = 0; i < list.length; i += 4) chunks.push(list.slice(i, i + 4).join(","));
+  const calls = chunks.map((c) => `\`get_section_code({ ids: "${c}" })\``);
+  return `**Section code (build from it).** Each of these sections has working HTML/CSS in the TasteKit lab, desktop and phone. Fetch it before building the section and keep its composition, with this spec's tokens and the client's content: ${calls.length > 1 ? `${calls.length} calls of up to four ids: ` : ""}${calls.join(", ")} (engine, all at once: \`code ${list.join(",")}\`).`;
 }

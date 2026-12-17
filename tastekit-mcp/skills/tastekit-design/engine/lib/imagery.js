@@ -184,14 +184,16 @@ export function planShots(opts) {
             count = Math.max(count, 6);
         else if (moment === "zoom-through-hero")
             count = 1;
-        // No decorative photos on portfolios; a recipe carried by photos is fed the studio's own work instead.
-        if (portfolio && !isTile(slot) && slot !== "hero" && !moment && !carried(pattern))
+        // No decorative photos on portfolios; a recipe carried by photos, or a motion pattern that swaps a photo per item,
+        // is fed the studio's own work instead.
+        const fed = carried(pattern) || perItem.has(slot);
+        if (portfolio && !isTile(slot) && slot !== "hero" && !moment && !fed)
             count = 0;
         if (!count) {
             noImage.push(slot);
             continue;
         }
-        const subject = portfolio && carried(pattern) && slot !== "hero" && !isTile(slot) ? "the studio's own project photos (real work, never stock)"
+        const subject = portfolio && fed && slot !== "hero" && !isTile(slot) ? "the studio's own project photos (real work, never stock)"
             : slot === "hero" && UI_NICHES.has(opts.niche?.id ?? "") && /product renders? or studio shots?/.test(pattern.shot ?? "") ? UI_HERO_SHOT
                 : pattern.shot ?? needsOf(slot, pattern)?.shot ?? subjectFor(slot, opts.niche);
         shots.push({ slot, count, subject, query: queryOf(subject, nicheWord), aspect: moment === "pinned-image-sequence" ? "3:2, shown full-screen (pick photos with a clear subject away from the bottom-left caption area)" : ASPECT[slot] ?? "3:2" });

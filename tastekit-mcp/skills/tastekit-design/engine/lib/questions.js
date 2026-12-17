@@ -2,7 +2,7 @@
 // placeholders the same way. Before deciding the look, TasteKit lists the facts this page needs and the brief lacks,
 // so the builder asks once (one message, at most six questions) and builds on the answers.
 import { statedPrices } from "./brief-utils.js";
-import { briefFacts } from "./exclusions.js";
+import { briefFacts, saidNone } from "./exclusions.js";
 const MAX = 6;
 /** Niches that sell software: screenshots, plans and a sign-up link, not photos, menus and a phone number. */
 const SOFTWARE = new Set(["saas", "ai-product", "developer-tool", "fintech"]);
@@ -12,6 +12,14 @@ const PLACE_NAMES = /^(?:Lahore|Karachi|Islamabad|Rawalpindi|Peshawar|Quetta|Mul
 const ADDRESS = /\b(?:address|located (?:at|in)|road|street|block [a-z0-9]|phase \d|sector [a-z]-?\d|plot \d|shop (?:no\.?|#)\s?\d|floor|plaza|mall|market)\b/i;
 const HOURS = /\b(?:opening hours|open (?:daily|from|till|until|\d)|\d{1,2}\s?(?:am|pm)|\d{1,2}:\d{2}|closed on|24\/7|hours)\b/i;
 const CHANNEL = /\bwhats ?app\b|\be-?mail\b|[\w.+-]+@[\w-]+\.\w|\+?\d[\d\s-]{8,}\d|\b(?:call us|phone|instagram|facebook page)\b/i;
+/** The answers name people with a role: "Coaches: Usman Tariq (head coach)", "started by Amna Riaz", "Dr. Sana Mirza". */
+const ROLE = /\b(?:team|coach(?:es)?|trainers?|staff|partners?|founders?|founded by|started by|run by|owners?|chefs?|doctors?|dr\.?|barrister|advocate|mr\.?|ms\.?|mrs\.?)(?![\w])/gi;
+function namesPeople(text) {
+    for (const m of text.matchAll(ROLE))
+        if (/^[^.\n]{0,40}?\b[A-Z][a-z]+ [A-Z][a-z]+/.test(text.slice((m.index ?? 0) + m[0].length)))
+            return true;
+    return false;
+}
 const OFFER_LIST = /\b(?:menu|price list|rates?|packages?|plans?|memberships?|fees?|tiers?|services? (?:include|are)|we (?:sell|offer|make|bake|serve))\b[^.]*\d/i;
 /** True when the brief already names the business ("Attar House, …", "website for Chai Khana", "called Noor"). */
 export function namesTheBusiness(request, brand) {
@@ -47,11 +55,12 @@ export function clientQuestions(b, slots, nicheId, request = b.product ?? "") {
     const visit = !f.onlineOnly && ["restaurant", "coffee-cafe", "fitness-gym", "health-clinic", "beauty-skincare", "furniture-home", "jewelry", "hotel-travel"].includes(nicheId ?? "");
     if (visit && (!ADDRESS.test(text) || !HOURS.test(text)))
         out.push({ key: "place", ask: "Where are you, and what are your opening hours?", why: "the visit block, the map link and the footer show them; people who come by look for them first" });
-    if ((has("testimonials") || has("proof")) && !f.reviews && !f.quotes)
+    const noReviews = saidNone(b).some((n) => n.slot === "testimonials");
+    if ((has("testimonials") || has("proof")) && !f.reviews && !f.quotes && !noReviews)
         out.push({ key: "reviews", ask: "Any real reviews or customer words? Paste two or three with first names, or say where they are posted (Google, Instagram).", why: "the proof section quotes them; without them it shows a labelled sample and no star rating" });
     if (has("stats") && f.figures === 0)
         out.push({ key: "figures", ask: "Any real numbers worth showing: years open, customers served, orders a month?", why: "the numbers band uses them; without them it is left out or labelled, never invented" });
-    if (has("team") && !f.teamSize && !f.faces)
+    if (has("team") && !f.teamSize && !f.faces && !namesPeople(text))
         out.push({ key: "team", ask: "Who is on the team? Names, roles and a photo each, if you have them.", why: "the team section introduces them; without them it shows roles only" });
     if ((has("work-index") || has("case-study") || has("gallery")) && !f.cases && !f.ownPhotos && !CONFIDENTIAL.has(nicheId ?? ""))
         out.push({ key: "work", ask: "Which past projects or orders can we show? A name, a photo and one line on each.", why: "the work section is built from them; without them it shows marked samples" });

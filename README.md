@@ -156,7 +156,7 @@ Some clients cannot run `npx` directly on Windows. Run it through `cmd`:
 
 `npx -y tastekit-mcp@latest` fetches the newest release each time your client starts the server. If your config says `tastekit-mcp` without `@latest`, `npx` can keep running an old cached copy: add `@latest` and restart the client.
 
-To see which version you have, run `npx -y -p tastekit-mcp@latest tastekit --version` (it prints e.g. `0.4.0`), or ask your AI to list the TasteKit tools: 0.4.0 has 29, including `decide_design`, the section catalogs (`get_hero_catalog` and the rest) and `get_section_code`. If you only see 13, you are on 0.2.0.
+To see which version you have, run `npx -y -p tastekit-mcp@latest tastekit --version` (it prints e.g. `0.4.1`), or ask your AI to list the TasteKit tools: 0.4 has 29, including `decide_design`, the section catalogs (`get_hero_catalog` and the rest) and `get_section_code`. If you only see 13, you are on 0.2.0.
 
 When a newer release is out, a local TasteKit says so once, at the top of its first answer: "TasteKit 0.4.0 is available… use `npx -y tastekit-mcp@latest`". The check is a single request to the public npm registry at start-up and sends nothing about you or your brief. Turn it off with the environment variable `TASTEKIT_NO_UPDATE_CHECK=1`.
 
@@ -211,7 +211,7 @@ Full parameters are in [tastekit-mcp/README.md](tastekit-mcp/README.md#tools).
 | `get_footer_catalog` | Footer |
 | `get_story_catalog` | Motion stories: scroll-driven product stories with image and video prompts |
 | `get_background_catalog` | Backgrounds, from paper grain to living WebGL surfaces |
-| `get_section_code` | The lab's working HTML/CSS for any section recipe above, desktop and phone (up to four ids per call) |
+| `get_section_code` | The lab's working HTML/CSS for any section recipe above, desktop and phone (four ids per tool call; the CLI takes any number) |
 
 **Single layers**
 

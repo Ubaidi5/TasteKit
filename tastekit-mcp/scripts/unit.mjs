@@ -2272,7 +2272,7 @@ t("exclusions: a recipe is never picked against its own structured 'don't use wh
   assert.equal(excludedBy(["single-location"], f("offices in Lahore and Karachi", "law-consulting")), undefined);
   assert.equal(excludedBy(["no-phone"], f("book a call", "law-consulting")), "no-phone", "'book a call' is not a phone number");
   assert.equal(excludedBy(["no-phone"], f("WhatsApp 0300 5550188", "real-estate")), undefined);
-  assert.equal(Object.keys(EXCLUDE_WHY).length, 20);
+  assert.equal(Object.keys(EXCLUDE_WHY).length, 24);
   // the showcase picks the notes flagged
   assert.notEqual(SHOW.smashbros.dna.contact?.recipe.id, "availability-bar");
   assert.notEqual(SHOW.parhai.dna.stats?.recipe.id, "annotated-growth");
@@ -3074,6 +3074,53 @@ t("round five, lint: honest stand-in captions are not ', not X'; a footnote list
   });
 }
 
+t("0.4.1 the client's answers count: photo links, attributed quotes, a real phone, email and handle; no page-sized gaps", () => {
+  // the round-2 fact sheets: photos as links under a "Photos." line, quotes with a dash and a name
+  const facts = (content) => briefFacts({ product: "Physiotherapy clinic in Karachi", content }, "health-clinic");
+  const sheet = 'What patients said: "After my knee replacement I couldn\'t climb stairs. Six weeks and I\'m back." — Mrs. Rizvi, Clifton. Photos. Ours, use as they are: A session: https://images.unsplash.com/photo-1519823551278-64ac92734fb1 Book: WhatsApp +92 333 7120 445, or call 021 3584 1190. Email: hello@harkat.example. Instagram: @harkatphysio';
+  const f = facts(sheet);
+  assert.ok(f.ownPhotos && f.photos && f.quotes, JSON.stringify(f));
+  assert.ok(facts("Photos: https://drive.google.com/drive/folders/abc").ownPhotos, "a shared folder");
+  assert.ok(facts("hero shot https://example.com/img/front.jpg").ownPhotos, "an image file");
+  assert.ok(!facts("Expenses come from photos of receipts. Photos and screenshots: none yet.").ownPhotos, "photos as a feature, and 'none yet'");
+  assert.ok(!facts("No photos yet, see https://images.unsplash.com/photo-1 for the mood").ownPhotos, "a mood link is not the client's photos when they say none");
+  assert.ok(facts('"Best cake in Gulberg, every single birthday." — Hira').quotes);
+  const qs = clientQuestions({ product: "Physiotherapy clinic in Karachi", content: sheet, brand: "Harkat" }, ["hero", "testimonials", "team", "contact-booking", "footer"], "health-clinic");
+  assert.ok(!qs.some((q) => q.key === "photos" || q.key === "reviews"), JSON.stringify(qs.map((q) => q.key)));
+  // the footer reads real contacts from the answers, and only real ones: "reminders go by email" is not an address
+  const foot = "Phone and email in large type, with 3 social icons.";
+  const out = (content) => localFooter(foot, "health-clinic", { product: "physio clinic", content });
+  assert.doesNotMatch(out(sheet), /No phone|No email|No social/);
+  assert.match(out("Payment reminders go by email and WhatsApp."), /No phone[\s\S]*No social/);
+  assert.match(localFooter("Email in large type.", "saas", { product: "invoicing app", content: "Payment reminders go by email." }), /No email/);
+  assert.match(out("Email: consult@rsadvocates.example"), /No social/, "the @ of an email address is not a handle");
+  // recipes built on content the client hasn't given are left out: a founder's letter, press covers, awards, a score
+  const none = briefFacts({ product: "bakery in Lahore" }, "bakery");
+  for (const id of ["proof-tearsheet-cover-row", "proof-press-pull-quotes-logos", "proof-awards-ledger-year-issuer", "proof-guest-rating-breakdown"]) assert.ok(patternExcluded(id, none), id);
+  assert.equal(patternExcluded("proof-tearsheet-cover-row", briefFacts({ product: "bakery in Lahore, featured in Dawn and Vogue" }, "bakery")), undefined);
+  assert.equal(excludedBy(getTeam("founder-letter").excludeWhen, none), "no-founder-words");
+  assert.equal(excludedBy(getTeam("founder-letter").excludeWhen, briefFacts({ product: "bakery", content: "A note from the founder, in her own words: I started baking in 2011." }, "bakery")), undefined);
+  // what the client says it doesn't have is left out, not sampled, and not asked for again
+  const law = { product: "Family and property law firm in Islamabad", content: "Testimonials: none, the Bar Council's rules discourage them, and the clients' matters are private. Partners: Barrister Ayesha Rehman (family law)." };
+  const lawDna = composeDNA(law, getDirection("monochrome-ink"), 0);
+  assert.ok(!lawDna.layout.sections.some((x) => x.slot === "testimonials" || x.slot === "case-study"), lawDna.layout.sections.map((x) => x.slot).join(" "));
+  assert.deepEqual(lawDna.layout.leftOut?.filter((l) => ["testimonials", "case-study"].includes(l.slot)).map((l) => l.slot), ["testimonials", "case-study"]);
+  assert.ok(!clientQuestions(law, ["testimonials", "team"], "law-consulting").some((q) => q.key === "reviews" || q.key === "team"));
+  assert.equal(teamSize('"The walima cake fed 200 people and nobody left a slice." — Usman'), undefined, "a quote is not the team");
+  assert.equal(teamSize("3 coached sessions a week (6 people max)"), undefined, "a class size is not the team");
+  assert.equal(teamSize("a team of 14"), 14);
+  const app = briefFacts({ product: "invoicing app", content: "In public beta. No customer logos or reviews yet." }, "saas");
+  assert.ok(app.noLogos && !app.reviews && !app.quotes);
+  assert.equal(patternExcluded("proof-partner-count-logo-grid", app), "no-logos");
+  assert.equal(patternExcluded("proof-logo-strip", briefFacts({ product: "invoicing app" }, "saas")), undefined, "logos are ruled out only when the client says none");
+  // the spec splits the section code into calls the tool answers; the CLI takes them all at once
+  const d = decide("Strength and conditioning gym in Karachi with monthly memberships");
+  const spec = designAnswer(d, 0, "Strength and conditioning gym in Karachi with monthly memberships");
+  const line = spec.match(/\*\*Section code[^\n]*/)?.[0] ?? "";
+  for (const call of line.match(/ids: "([^"]+)"/g) ?? []) assert.ok(call.split(",").length <= 4, call);
+  assert.match(line, /engine, all at once: `code [a-z0-9-]+(?:,[a-z0-9-]+)*`/);
+});
+
 t("0.4 ask first: the answer opens with the facts the page needs and the brief lacks, at most six, and drops each once given", () => {
   const ask = (q, given = {}, v = 0) => { const d = decide(q, given, v); return clientQuestions(d.brief, composeDNA(d.brief, d.direction, v).layout.sections.map((s) => s.slot), d.niche?.id, q).map((x) => x.key); };
   const bare = ask("website for my bakery in Lahore");
@@ -3109,11 +3156,15 @@ t("0.4 ask first: the answer opens with the facts the page needs and the brief l
     assert.match(one, /## Shared lab CSS \(hero\)[\s\S]*\.stage \{[\s\S]*## `wordmark-subject-front` \(hero\): desktop[\s\S]*<style>[\s\S]*class="stage s1"[\s\S]*### `wordmark-subject-front`: phone, 375px/);
     const many = sectionCode("a-b-c, wordmark-subject-front,visit-block,bottom-tab-bar,visit-quote-band,strip-filmstrip-captions");
     assert.match(many, /No code for: `a-b-c`/);
-    assert.match(many, /Only the first 4 ids/);
+    assert.match(many, /answers 4 ids at a time\. Still to fetch: `get_section_code\(\{ ids: "strip-filmstrip-captions" \}\)`/);
     assert.equal((many.match(/: desktop, 1440×900 stage/g) ?? []).length, 4);
+    // the CLI answers every id in one go
+    const all = sectionCode("wordmark-subject-front,visit-block,bottom-tab-bar,visit-quote-band,strip-filmstrip-captions", Infinity);
+    assert.equal((all.match(/: desktop, 1440×900 stage/g) ?? []).length, 5);
+    assert.doesNotMatch(all, /Still to fetch/);
     assert.match(sectionCode(), /# Section code \(274 recipes\)[\s\S]*\*\*hero\*\* \(29\)/);
     assert.ok(hasLabCode("visit-block") && !hasLabCode("menu-dotted-leader") && !hasLabCode(undefined));
-    assert.match(sectionCodeLine(["bottom-tab-bar", "menu-dotted-leader", "a", "visit-block", "x", "wordmark-subject-front", "visit-quote-band", "strip-filmstrip-captions"]), /ids: "bottom-tab-bar,visit-block,wordmark-subject-front,visit-quote-band" \}\)`, `get_section_code\(\{ ids: "strip-filmstrip-captions" \}\)`/);
+    assert.match(sectionCodeLine(["bottom-tab-bar", "menu-dotted-leader", "a", "visit-block", "x", "wordmark-subject-front", "visit-quote-band", "strip-filmstrip-captions"]), /2 calls of up to four ids: `get_section_code\(\{ ids: "bottom-tab-bar,visit-block,wordmark-subject-front,visit-quote-band" \}\)`, `get_section_code\(\{ ids: "strip-filmstrip-captions" \}\)` \(engine, all at once: `code bottom-tab-bar,visit-block,wordmark-subject-front,visit-quote-band,strip-filmstrip-captions`\)/);
     assert.equal(sectionCodeLine(["menu-dotted-leader"]), "");
     const x = decide("website for my bakery in Lahore");
     assert.match(buildSpec(x.direction, x.brief, composeDNA(x.brief, x.direction)), /\*\*Section code \(build from it\)\.\*\*[\s\S]*get_section_code\(\{ ids: "bottom-tab-bar,/);

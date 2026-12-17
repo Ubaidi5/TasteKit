@@ -299,7 +299,7 @@ switch (cmd) {
     break;
   }
   case "code": {
-    out(sectionCode(pos.join(",") || flags.ids || flags.id || undefined));
+    out(sectionCode(pos.join(",") || flags.ids || flags.id || undefined, Infinity));
     break;
   }
   case "footers":
@@ -374,7 +374,7 @@ Section catalogs (no arg: the whole catalog; an id: one full recipe; a family or
   faq [id|family|niche]               FAQ
   contact [id|family|niche]           contact and booking
   footer [id|family|niche]            footers
-  code <id[,id…]>                     the lab's HTML/CSS for up to four section recipes (desktop + phone)
+  code <id[,id…]>                     the lab's HTML/CSS for every section recipe named (desktop + phone)
   backgrounds [id|family|niche|kind]  backgrounds catalog (paper grain … living shaders)
 Common: --variant N re-rolls choices for the same brand.`);
 }

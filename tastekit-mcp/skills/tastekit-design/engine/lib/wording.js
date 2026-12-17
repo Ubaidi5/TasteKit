@@ -121,6 +121,11 @@ const PHONE_IN = /(?:\+?\d[\d\s-]{8,}\d)|\b(?:call us|call now|phone|tel(?:ephon
 const EMAIL_IN = /\b[\w.+-]+@[\w-]+\.\w|\be-?mail\b/i;
 const SOCIAL_IN = /\b(?:instagram|insta|facebook|tiktok|youtube|linkedin|twitter|x\.com|threads|pinterest|social)\b|@\w{3,}/i;
 const REVIEWS_IN = /\b(?:reviews?|rated|ratings?|stars?|★|google rating|tripadvisor|trustpilot)\b/i;
+// The client's answers (`content`) hold whole sentences about the business ("reminders go by email"), so from them
+// only a real number, address or handle counts.
+const PHONE_GIVEN = /\+?\d[\d\s-]{8,}\d/;
+const EMAIL_GIVEN = /\b[\w.+-]+@[\w-]+\.\w/;
+const SOCIAL_GIVEN = /(?<![\w.])@[a-z][\w.]{2,}|\b(?:instagram|facebook|tiktok|youtube|linkedin|twitter|x)\.com\/\w/i;
 /** The email a footer shows when the brief gives none: plain text, never a mailto: link to an address that isn't real. */
 export const EMAIL_PLACEHOLDER = "`[REPLACE] hello@your-domain` (plain text with `data-replace`, not a mailto: link until the client gives the real address)";
 /** A footer that shows an email as contact (not a newsletter's email field). */
@@ -134,6 +139,10 @@ const FOOTER_GROUPS = {
 /** Footer recipes were studied from travel sites and practices with a phone line; rewrite what this brief does not have. */
 export function localFooter(text, nicheId, brief) {
     const said = [brief.product, brief.goal, brief.nav].filter(Boolean).join(" ");
+    const given = brief.content ?? "";
+    const phone = PHONE_IN.test(said) || PHONE_GIVEN.test(given);
+    const hasEmail = EMAIL_IN.test(said) || EMAIL_GIVEN.test(given);
+    const social = SOCIAL_IN.test(said) || SOCIAL_GIVEN.test(given);
     const notes = [];
     let t = text;
     if (nicheId !== "hotel-travel") {
@@ -150,9 +159,9 @@ export function localFooter(text, nicheId, brief) {
         if (t !== before)
             notes.push("No reviews in the brief, so no star rating: one real figure from the brief, or nothing.");
     }
-    if (!PHONE_IN.test(said)) {
+    if (!phone) {
         const action = pageAction(nicheId, brief);
-        const email = EMAIL_IN.test(said);
+        const email = hasEmail;
         const big = email ? `the main action ('${action}') and the email` : `the main action ('${action}')`;
         const before = t;
         t = t
@@ -164,7 +173,7 @@ export function localFooter(text, nicheId, brief) {
         if (t !== before)
             notes.push("No phone in the brief: the big contact slot carries the main action; never invent a number.");
     }
-    if (!EMAIL_IN.test(said)) {
+    if (!hasEmail) {
         const action = pageAction(nicheId, brief);
         // A footer whose headline IS the email: with no email the biggest line would be a placeholder, so the headline
         // becomes the main action and the email waits in the small row.
@@ -179,7 +188,7 @@ export function localFooter(text, nicheId, brief) {
         else if (showsEmail(t))
             notes.push(`No email in the brief: wherever this footer shows the email, set ${EMAIL_PLACEHOLDER}; never invent one.`);
     }
-    if (!SOCIAL_IN.test(said)) {
+    if (!social) {
         const before = t;
         t = t
             .replace(/\b(?:\d(?:–\d)?|three|four) (?:small |round |round outline )?social (?:icons|links)(?: as words)?(?: in soft tinted squares)?|\b(?:round )?social (?:icons|links)(?: as words)?|\bsocials?(?: as words)?\b/gi, "own channels")

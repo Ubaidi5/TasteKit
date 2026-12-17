@@ -36,8 +36,9 @@ const HOW = [
   "- **Rebuild, don't paste.** The stage uses fixed px and absolute positions so it can be drawn at one size. Rebuild it as a real section: fluid sizes (`clamp()`), grid or flow where the layout allows, real links and buttons, alt text, and the phone version below 640px.",
 ].join("\n");
 
-/** The code for one or more recipes (comma-separated ids, at most four), or a list of what exists. */
-export function sectionCode(ids?: string): string {
+/** The code for one or more recipes (comma-separated ids; the MCP tool answers four at a time, the CLI all), or a
+ *  list of what exists. */
+export function sectionCode(ids?: string, max = MAX_IDS): string {
   const all = renders();
   const want = (ids ?? "").split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
   if (!want.length) {
@@ -45,10 +46,12 @@ export function sectionCode(ids?: string): string {
     return [`# Section code (${Object.keys(all.recipes).length} recipes)`, "", "Pass a recipe id (the ids the spec names, e.g. `wordmark-subject-front`), or up to four separated by commas.", "", ...Object.entries(by).map(([c, list]) => `- **${c}** (${list.length}): ${list.join(", ")}`)].join("\n");
   }
   const unknown = want.filter((id) => !all.recipes[id]);
-  const known = want.filter((id) => all.recipes[id]).slice(0, MAX_IDS);
+  const found = [...new Set(want.filter((id) => all.recipes[id]))];
+  const known = found.slice(0, max);
+  const rest = found.slice(max);
   const parts: string[] = [];
   if (unknown.length) parts.push(`No code for: ${unknown.map((x) => `\`${x}\``).join(", ")}. Call get_section_code with no id for the list; motion stories and backgrounds come with their own code from get_story_catalog and get_background_catalog.`);
-  if (want.length > MAX_IDS) parts.push(`Only the first ${MAX_IDS} ids are answered; ask again for the rest.`);
+  if (rest.length) parts.push(`This call answers ${max} ids at a time. Still to fetch: \`get_section_code({ ids: "${rest.join(",")}" })\`.`);
   if (!known.length) return parts.join("\n\n");
   parts.push(HOW);
   const catalogs = [...new Set(known.map((id) => all.recipes[id]!.catalog))];

@@ -407,6 +407,7 @@ sessions               before and after`,
     },
     {
         id: "logo-results",
+        excludeWhen: ["no-logos"],
         family: "results",
         name: "Client and the one result",
         summary: "A grid of six tiles, each a client's logo with the one number they got from you and a link to their case; the logos are proof only because the numbers are.",

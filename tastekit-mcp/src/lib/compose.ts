@@ -20,7 +20,7 @@ import { WEBGL_SURFACE, pickBackground, type BackgroundDNA } from "./backgrounds
 import { TEAM_ASK, TEAM_NAMED, TEAM_NO, TEAM_SIGNAL, pickTeam, teamAsPattern, type TeamDNA } from "./team.js";
 import { pickUiSystem, type UiSystem } from "./ui-system.js";
 import { DIRECTION_GRID, HISTORY_IDS, directionBans } from "./consistency.js";
-import { briefFacts, patternExcluded } from "./exclusions.js";
+import { briefFacts, patternExcluded, saidNone } from "./exclusions.js";
 import { getDirection, type Direction, type Palette } from "../data/directions.js";
 import { type Brief, audienceType, motionLevel, statedPrices, themeChoice, tokenize, trackRecord } from "./brief-utils.js";
 import { buildPalette, contrast, resolveRoles, type RoleMap, MOODS, moodScore, paletteAffinity, hexToRgb, rgbToOklch, type ColorMood, type PaletteResult } from "./color.js";
@@ -612,6 +612,7 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
   const offer =slots ? { order, leftOut: [] } : dropUnofferedSections(order, niche?.id, brief);
   order = offer.order;
   offer.leftOut.push(...statsDrop);
+  if (!slots && brief) for (const none of saidNone(brief)) if (order.includes(none.slot)) { order = order.filter((x) => x !== none.slot); offer.leftOut.push(none); }
 
   // Patterns made for one kind of business inside a broad niche only compete when the brief is that business.
   const what = `${brief?.product ?? ""} ${brief?.content ?? ""}`;
@@ -654,12 +655,16 @@ export function pickLayout(words: string[], niche: Niche | undefined, rand: () =
       const extras = nicheExtras[slot] ?? [];
       // A niche pattern that also has a full recipe in the library competes once (as the niche's own).
       const fit = (niche ? lib_.filter((p) => p.bestFor.includes(niche.id)) : lib_).filter((p) => !extras.some((x) => x.id === p.id));
+      // The niche's own patterns for this slot were ruled out by what the brief lacks (no press, no reviews): the
+      // section has nothing true to show, so it is left out rather than filled from other niches' patterns.
+      const ruledOut = !!niche && !!facts && (lib.sections[slot] ?? []).some((p) => !p.generic && scoped(p) && p.bestFor.includes(niche.id) && !!patternExcluded(p.id, facts));
+      if (ruledOut && !fit.length && !extras.length) return undefined;
       let options: Array<{ item: SectionPattern; score: number }>;
       if (fit.length || extras.length) {
         // Only patterns that suit this niche compete; unrelated patterns can't win by personality alone.
         options = [...fit.map((p) => ({ item: p, score: 5 + scoreOf(p) })), ...extras.map((p) => ({ item: p, score: 6 + (p.seenOn?.length ? 1 : 0) + scoreOf(p) }))];
         // Every niche option is a bad fit for THIS brief (clashing vibe, B2B pattern for consumers): widen to all patterns.
-        if (Math.max(...options.map((o) => o.score)) < 3) {
+        if (Math.max(...options.map((o) => o.score)) < 3 && !(ruledOut && !fit.length)) {
           const seen = new Set(options.map((o) => o.item.id));
           // Only general-purpose patterns (fit 3+ niches): a coffee-club builder must not leak into fintech.
           options.push(...lib_.filter((p) => !seen.has(p.id) && p.bestFor.length >= 3).map((p) => ({ item: p, score: 2 + scoreOf(p) })));
