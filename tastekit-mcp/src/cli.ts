@@ -12,6 +12,7 @@
 //   tastekit recipes   [id id ...]
 //   tastekit audit     <file...> [--direction id] [--fonts "A,B"]
 
+import { CHECK_WIDTHS, PAGE_CHECK_JS, checkPage, formatCheck } from "./lib/page-check.js";
 import { sectionCode } from "./lib/section-code.js";
 import { designAnswer } from "./lib/answer.js";
 import { createRequire } from "node:module";
@@ -280,6 +281,23 @@ switch (cmd) {
     out(navCatalog(pos.join(" ") || undefined));
     break;
   }
+  case "check": {
+    if (flags.script !== undefined || pos[0] === "--script") { out(PAGE_CHECK_JS); break; }
+    if (!pos.length) fail("usage: check <file.html|url> [--widths 320,768,1440]   (or check --script for the browser JS)");
+    const widths = flags.widths ? flags.widths.split(",").map(Number).filter(Boolean) : CHECK_WIDTHS;
+    let failed = false;
+    for (const target of pos) {
+      try {
+        const r = await checkPage(target, widths);
+        out(formatCheck(target, r, widths));
+        if (r.length) failed = true;
+      } catch (e) {
+        fail((e as Error).message);
+      }
+    }
+    if (failed) process.exitCode = 1;
+    break;
+  }
   case "code": {
     out(sectionCode(pos.join(",") || flags.ids || flags.id || undefined));
     break;
@@ -321,7 +339,7 @@ switch (cmd) {
       }
     }
     const fonts = flags.fonts ? flags.fonts.split(",").map((s) => s.trim()) : undefined;
-    const r = audit(code, flags.direction, fonts);
+    const r = audit(code, flags.direction, fonts, flags.brief);
     out(formatAudit(r));
     if (r.issues.some((i) => i.severity === "error")) process.exitCode = 2;
     break;
@@ -340,7 +358,8 @@ switch (cmd) {
   decide "<request>" [--niche id]     decide the brief + direction, then the full spec (--niche forces the niche)
   spec --direction --product --vibe   full design spec (design DNA)
   recipes [ids...]                    motion recipes
-  audit <files> [--fonts "A,B"]       anti-slop audit
+  check <file|url> [--widths …]      open the page at 320, 768, 1440px: sideways scroll, boxes off screen, [REPLACE] in display type, broken images (needs Playwright; --script prints the browser JS)
+  audit <files> [--fonts "A,B"] [--brief "…"]  anti-slop audit; with --brief, flags figures the brief never gave
 Section catalogs (no arg: the whole catalog; an id: one full recipe; a family or niche id: filter):
   nav [id|family|niche]               navigation + phone menu
   hero [id|family|niche]              heroes

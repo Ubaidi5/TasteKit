@@ -18,7 +18,7 @@ Ask an AI tool for a website and you usually get the same page: a purple gradien
 1. **Decide.** You describe the business in one line. `decide_design` acts as the creative director: from its niche research it decides the audience, goal, page type, feel, motion level, theme, design direction, the recipe for every section and the background, seeded per brand, and shows the reason for each choice. Anything you already said wins. If you would rather choose yourself, say "ask me first" and it runs a short interview instead.
 2. **Spec.** It returns one build spec: fonts with load links, contrast-checked colour tokens and shade scales, type system, shape and component sizes, page composition with wireframes, the chosen nav, hero, section and footer recipes with their phone plans, motion, imagery plan, background, copy rules and a "never do" list. Full recipe details are fetched on demand with the tool the spec names (for example `get_nav_catalog({ id: "utility-strip" })`), which keeps the spec short.
 3. **Build.** The AI builds strictly from the spec.
-4. **Lint.** `audit_ui` checks the code for known AI-default patterns, motion and accessibility issues. It is a lint, not a quality score.
+4. **Lint and check.** `audit_ui` checks the code for known AI-default patterns, motion and accessibility issues. Given the brief and your answers, it also flags any number on the page you never gave. `tastekit check page.html` opens the page at 320, 768 and 1440px and lists what a visitor would hit: sideways scroll, cut-off boxes, `[REPLACE]` in headlines and broken images. These are lints, not a quality score.
 5. **Steer.** You change things in plain words ("calmer", "darker", "less motion") or ask for another take (`variant`).
 
 The same brand always gets the same design; two coffee shops get different ones.
@@ -270,7 +270,8 @@ npx -p tastekit-mcp@latest tastekit audit index.html --fonts "Display Font,Body 
 | `style [id] [--product … --vibe …]` | Visual styles: list, one recipe, or suggestions |
 | `recipes [ids…]` | Motion recipes |
 | `nav`, `hero`, `features`, `process`, `stats`, `work`, `team`, `pricing`, `testimonials`, `faq`, `contact`, `footer`, `story`, `backgrounds` `[id\|family\|niche]` | Section catalogs (the same as the MCP catalog tools) |
-| `audit <files> [--fonts "A,B"]` | Anti-slop lint; exits with code 2 on errors |
+| `audit <files> [--fonts "A,B"] [--brief "…"]` | Anti-slop lint, plus the facts check with `--brief`; exits with code 2 on errors |
+| `check <file\|url>` | Opens the page at 320, 768 and 1440px and lists sideways scroll, cut-off boxes, `[REPLACE]` in display type and broken images (needs Playwright; `--script` prints the browser JS) |
 
 `--variant N` re-rolls the choices for the same brand.
 

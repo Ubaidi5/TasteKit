@@ -3120,4 +3120,41 @@ t("0.4 ask first: the answer opens with the facts the page needs and the brief l
   });
 }
 
+{
+  const { inventedFacts } = await import("../dist/lib/facts-check.js");
+  const { PAGE_CHECK_JS, checkPage, formatCheck } = await import("../dist/lib/page-check.js");
+  t("0.4 facts check: numbers the brief never gave are flagged; honest placeholders and given facts are not", () => {
+    const page = `<html><head><title>x 2026</title><style>.a{width:100%}</style></head><body>
+<h1>Lahore's favourite bakery since 1998</h1><p>Trusted by 12,000+ happy customers · 4.9 ★ on Google · ★★★★★</p>
+<p>Chocolate cake Rs 1,800 per kg. Call +92 300 1234567. 30% off this Eid.</p>
+<p data-replace>Rated 4.8 by 300 reviews</p><!-- [REPLACE] real count --><span>500+ orders</span>
+<p>Rs 2,500 tiered cake, 4 steps, open 9am to 10pm, 2,500 m above sea level, © 2026. Call 042 0000 0000.</p></body></html>`;
+    const made = inventedFacts(page, "Bakery in Lahore. Tiered cake Rs 2,500. Open 9am to 10pm.").map((m) => `${m.kind}:${m.text}`);
+    assert.deepEqual(made, ["since:since 1998", "rating:4.9 ★", "rating:★★★★★", "count:12,000+", "percent:30%", "price:Rs 1,800 per kg", "phone:+92 300 1234567"]);
+    assert.deepEqual(inventedFacts(page, "since 1998, 12,000 customers, 4.9 on Google, rated 5 stars, Rs 1,800 per kg, +92 300 1234567, 30% Eid offer, Rs 2,500"), []);
+    const a = audit(page, undefined, undefined, "Bakery in Lahore");
+    assert.ok(a.issues.some((i) => i.rule === "invented-figure" && i.severity === "error"));
+    assert.ok(!audit(page).issues.some((i) => i.rule === "invented-figure"), "no brief, no facts check");
+  });
+  let chromium;
+  try { chromium = (await import("node:module")).createRequire(import.meta.url)("playwright").chromium; } catch { /* no browser here */ }
+  if (chromium) {
+    const dir = (await import("node:fs")).mkdtempSync((await import("node:path")).join((await import("node:os")).tmpdir(), "tk-check-"));
+    const file = (await import("node:path")).join(dir, "page.html");
+    (await import("node:fs")).writeFileSync(file, `<!doctype html><html><head><meta name="viewport" content="width=device-width"><style>body{margin:0;font:16px sans-serif} .wide{width:700px;height:40px;background:#ddd} .clip{overflow:clip;width:300px} .clip div{width:600px;height:30px;background:#eee} h1{font-size:48px}</style></head><body>
+<h1>[REPLACE: bakery name]</h1><div class="wide">too wide for a phone</div><div class="clip"><div>cut by its parent</div></div><p>Small label [REPLACE: hours]</p><img src="missing.png" alt=""></body></html>`);
+    const results = await checkPage(file, [320, 1440]);
+    const at = (w, k) => results.filter((r) => r.width === w && r.kind === k).length;
+    t("0.4 page check: sideways scroll, boxes off screen, [REPLACE] in display type and broken images, at each width", () => {
+      assert.ok(at(320, "sideways-scroll") === 1 && at(1440, "sideways-scroll") === 0, JSON.stringify(results));
+      assert.ok(at(320, "off-screen") >= 1);
+      assert.equal(at(320, "replace-in-display"), 1, "the small label is fine, the headline is not");
+      assert.equal(at(320, "broken-image"), 1);
+      assert.match(formatCheck(file, results, [320, 1440]), /finding\(s\) at 320, 1440px[\s\S]*\*\*sideways-scroll\*\*/);
+      assert.match(formatCheck(file, [], [320]), /Nothing found at 320px/);
+      assert.match(PAGE_CHECK_JS, /^\(\(\) => \{[\s\S]*\}\)\(\)$/);
+    });
+  } else console.log("  (page check skipped: Playwright isn't installed here)");
+}
+
 console.log(`✔ unit: ${n} regression groups passed`);

@@ -62,6 +62,24 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 
 Newest first. Each entry gives the decision, the reason and the PR.
 
+**TasteKit 0.4, step 3: check the built page** (#67).
+- **Why.** Builders say "checked at 320px" and still ship cut-off boxes. Their own scrollWidth checks missed the gym B card and the invoicing A form in the comparison. Invented figures are the other honesty gap.
+- **Facts check.** `audit_ui` takes `brief` (CLI `--brief`): the request plus the client's answers.
+  - `src/lib/facts-check.ts` reads the page's visible text and flags counts ("12,000+", "300 reviews"), ratings ("4.9 ★", "★★★★★"), percentages, prices, "since" years and phone numbers whose digits the brief doesn't hold.
+  - It is an `invented-figure` error.
+  - Text marked `data-replace`, `[REPLACE]`, "to come" or "sample", or that follows a `<!-- [REPLACE] -->` comment, is left alone, and so are all-zero placeholder phones.
+  - Without `brief` the check doesn't run.
+- **Page check.** `tastekit check <file|url>` (`src/lib/page-check.ts`) opens the page in Chromium at 320, 768 and 1440px. It reports:
+  - sideways scroll;
+  - boxes off the screen or cut by a clipping parent (the logic of `scripts/check-compare-overflow.mjs`);
+  - `[REPLACE]` in display type (h1–h3 or 28px+);
+  - broken images.
+
+  It exits with 1 on findings.
+  - Playwright is loaded at run time and is not a dependency. `check --script` prints the same check as browser JS, for agents with their own browser tool.
+  - There is no MCP tool: the hosted server can't open the builder's files.
+- **Skill.** Step 4 is now "Lint, check and look": the audit with `brief`, the page check until clean, then the eye check.
+
 **TasteKit 0.4, step 2: real code per section** (#66).
 - **Why.** The labs draw every section recipe as working HTML/CSS, desktop and phone, but the MCP only sent builders a description. A description gets a builder's usual page back; the code carries the composition that makes a recipe distinctive.
 - **What.**
@@ -302,7 +320,7 @@ No local state is needed: clone, install and test (section 4) and you have every
 
   Today the showroom keeps its own look, with the KarachiSol endorsement in titles and the footer.
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
-- **TasteKit 0.4 (in progress).** Step 1 (ask first) is #65, step 2 (section code) is #66. Next: the checks (`audit_ui` facts check, `tastekit check`), release 0.4.0, then comparison v2. See `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After 0.4: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
+- **TasteKit 0.4 (in progress).** Step 1 (ask first) is #65, step 2 (section code) is #66, step 3 (checks) is #67. Next: release 0.4.0, then comparison v2. See `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After 0.4: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
 - **Release round six, then redo the comparison.** Bump to 0.3.3, the owner publishes the GitHub Release, then rebuild the five briefs on 0.3.3 the same way. Keep the 0.3.2 results and date both.
 - **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.
