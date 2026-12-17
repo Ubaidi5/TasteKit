@@ -1,6 +1,6 @@
 {
   "name": "tastekit-mcp",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "description": "Free MCP server that turns a one-line brief into a researched design spec (niche, direction, fonts, palette, a recipe for every section, motion, backgrounds) and lints the result, so AI coding tools stop building generic UI.",
   "homepage": "https://karachisol.com/products/tastekit",
   "repository": {

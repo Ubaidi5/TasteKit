@@ -62,6 +62,15 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 
 Newest first. Each entry gives the decision, the reason and the PR.
 
+**0.4 pilot before release** (17 December 2026, not on the site).
+- **Setup.** One brief (the Lahore bakery) with a made-up client fact sheet (`CLIENT.md`: name, prices, hours, WhatsApp, three quotes, eight checked Unsplash photos), built twice by fresh agents with the same prompt. The TasteKit agent used the packed 0.4 build (`decide` with the facts, `code`, `audit --brief`, `check`).
+- **Result.**
+  - **With TasteKit:** the build used seven lab compositions: a peek-product-row hero, photo tiles with fact tiles, a founder letter, drawn object-tier prices, whatsapp-first contact and a dark map-and-hours footer. Audit was clean.
+  - **Without:** the build was polished but used the usual AI layout (an arch hero, a bento grid and chat mock-ups), with italic accent words in 8 headlines (`accent-word-headline` error).
+  - Both passed `tastekit check`.
+- **Seen in the pilot (for round 7).** The spec chose `founder-letter` though the client gave no letter, so the page carried a large `[REPLACE]` note and a monogram. Recipes that need content the brief lacks should be redrawn, as reviews are.
+- **Comparison v2.** Use this method: the client fact sheet with photos is given to both sides, and the rest of the rules are unchanged.
+
 **TasteKit 0.4, step 3: check the built page** (#67).
 - **Why.** Builders say "checked at 320px" and still ship cut-off boxes. Their own scrollWidth checks missed the gym B card and the invoicing A form in the comparison. Invented figures are the other honesty gap.
 - **Facts check.** `audit_ui` takes `brief` (CLI `--brief`): the request plus the client's answers.
@@ -295,7 +304,7 @@ These are the owner's standing preferences:
 Everything up to 16 December 2026 is done and live:
 - the domains;
 - the Hire and Feedback links;
-- npm 0.3.2, with the hosted server on `main` (engine round six, #63). 0.3.3 is merged (#64) and waits for the owner's GitHub Release (tag `v0.3.3`);
+- npm 0.3.2, with the hosted server on `main` (engine round six, #63). 0.4.0 is merged (#68) and waits for the owner's GitHub Release (tag `v0.4.0`);
 - the showroom redesign;
 - the with/without comparison page (https://tastekit.karachisol.com/compare/);
 - the KarachiSol product page (karachisol.com/products/tastekit), which shows 0.3.2 and links to both subdomains (KarachiSol PRs #27 and #29);
@@ -320,7 +329,7 @@ No local state is needed: clone, install and test (section 4) and you have every
 
   Today the showroom keeps its own look, with the KarachiSol endorsement in titles and the footer.
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
-- **TasteKit 0.4 (in progress).** Step 1 (ask first) is #65, step 2 (section code) is #66, step 3 (checks) is #67. Next: release 0.4.0, then comparison v2. See `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After 0.4: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
+- **TasteKit 0.4 (in progress).** Step 1 (ask first) is #65, step 2 (section code) is #66, step 3 (checks) is #67. Release PR #68. Next, once v0.4.0 is on npm: comparison v2 (the pilot below is the method). See `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After 0.4: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
 - **Release round six, then redo the comparison.** Bump to 0.3.3, the owner publishes the GitHub Release, then rebuild the five briefs on 0.3.3 the same way. Keep the 0.3.2 results and date both.
 - **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.

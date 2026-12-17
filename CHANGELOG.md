@@ -2,6 +2,10 @@
 
 ## Releases (npm: `tastekit-mcp`)
 
+- **0.4.0**
+  - **Ask first** (#65): `decide_design` opens with at most six questions for facts the page needs and the brief lacks.
+  - **Section code** (#66): `get_section_code`, the 29th tool (CLI `code`). It returns the lab's working HTML/CSS for all 274 section recipes, desktop and phone, and the spec names the calls.
+  - **Checks** (#67): the `audit_ui` facts check (`brief`) flags invented counts, ratings, prices and phone numbers. `tastekit check` opens the page at 320, 768 and 1440px.
 - **0.3.3**
   - Engine round six (#63): the goal is the action the brief names, with no invented offers; bakeries and sweet shops are counter shops; every Fontshare font has a Google alternative, and "Google Fonts only" in the brief is obeyed.
 - **0.3.2**
