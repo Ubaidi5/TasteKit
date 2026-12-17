@@ -2,6 +2,8 @@
 
 ## Releases (npm: `tastekit-mcp`)
 
+- **0.3.3**
+  - Engine round six (#63): the goal is the action the brief names, with no invented offers; bakeries and sweet shops are counter shops; every Fontshare font has a Google alternative, and "Google Fonts only" in the brief is obeyed.
 - **0.3.2**
   - Brand: TasteKit by KarachiSol. npm `homepage` → karachisol.com/products/tastekit, `author` KarachiSol, README headers.
   - The hosted server also answers at `/tastekit`.

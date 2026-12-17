@@ -248,7 +248,7 @@ These are the owner's standing preferences:
 Everything up to 16 December 2026 is done and live:
 - the domains;
 - the Hire and Feedback links;
-- npm 0.3.2, with the hosted server on 0.3.2;
+- npm 0.3.2, with the hosted server on `main` (engine round six, #63). 0.3.3 is merged (#64) and waits for the owner's GitHub Release (tag `v0.3.3`);
 - the showroom redesign;
 - the with/without comparison page (https://tastekit.karachisol.com/compare/);
 - the KarachiSol product page (karachisol.com/products/tastekit), which shows 0.3.2 and links to both subdomains (KarachiSol PRs #27 and #29);
