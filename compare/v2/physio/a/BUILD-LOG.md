@@ -1,0 +1,29 @@
+# Build log: Harkat Physiotherapy (with TasteKit 0.4.0)
+
+- Built one self-contained `index.html` from `tastekit decide` (direction Warm Organic, health-clinic niche). Section code fetched with `tastekit code …` in three calls, since the CLI answers only 4 ids per call. Motion came from `tastekit recipes link-underline-draw float-gentle`.
+- Tokens are used as given: an olive one-hue ramp, pill buttons, 28px cards and 24px images, paper grain and a tonal wash. Fonts use the spec's Google fallback (Literata + Mukta), because rule 1 allows only Google Fonts and Recia/Ranade are on Fontshare.
+- Sections keep each recipe's composition:
+  - utility-strip nav: hours in Karachi time, and a phone drawer with focus trap and Esc to close;
+  - arch hero: no cut-out photo exists, so it uses the "arch photo only" fallback, with the Rs 4,000 price beside the CTA;
+  - ruled-row figures: only the client's numbers;
+  - numbered-pillars: the 5 treatments;
+  - portrait-and-quote: initials instead of stock faces;
+  - status-tracker for the first visit;
+  - clinician-cards;
+  - service-menu price list;
+  - big sign-off;
+  - before-you-visit FAQ: columns on desktop, an accordion on phones;
+  - provider-first booking: a form that writes a WhatsApp message, because there is no booking system;
+  - visit-quote-band footer.
+- Added a "Home visits" band, which the spec lacked even though home visits are the brief's main point. Dropped the accreditation-badge section because the client gave no real badges.
+- Honesty: every fact comes from CLIENT.md. These gaps are marked [REPLACE]:
+  - registration numbers and days each physiotherapist sees patients;
+  - parking, what to bring, and the cancellation rule;
+  - reply time;
+  - payment methods.
+- Honesty, continued: the audit flagged a derived "Rs 2,750 a session", so I removed it. Photos are the client's 5 Unsplash links only.
+- Checks run:
+  - `tastekit audit`: 1 error found and fixed, then clean;
+  - `NODE_PATH=$(npm root -g) tastekit check`: found overflow at 320px (grid min-content and nowrap buttons), fixed, then clean;
+  - Playwright at 1440 and 390: fixed a pink cast on the sticky bar, inline tracker labels, an oversized sign-off, and the phone hero order and testimonial label order.
+- Spec quirk: `decide` still opened with "Ask the client first" (photos, reviews), and its imagery section said "no photos from the client", even though both were in `--content`.

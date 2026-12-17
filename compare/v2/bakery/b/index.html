@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sheereen Bakers · Custom cakes on WhatsApp · Gulberg II, Lahore</title>
+<meta name="description" content="Neighbourhood bakery in Gulberg II, Lahore, since 2011. Custom cakes for birthdays, mehndi, walima, Eid and office parties, ordered on WhatsApp. Cupcakes, cookies and fresh bread at the counter, 9 am to 11 pm every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Young+Serif:wght@400&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root {
+  --primary: #B86835;
+  --secondary: #3C9366;
+  --neutral-tint: #A27651;
+  --primary-50: #FFF5EF; --primary-100: #FEEADF; --primary-200: #FBD5C0; --primary-300: #F2B998; --primary-400: #E1976B;
+  --primary-500: #C97845; --primary-600: #B86835; --primary-700: #8B4513; --primary-800: #6C3206; --primary-900: #4F2201; --primary-950: #2F1100;
+  --secondary-50: #F0FAF3; --secondary-100: #E2F4E8; --secondary-200: #C6E8D3; --secondary-300: #A0D6B6; --secondary-400: #74BD94;
+  --secondary-500: #4DA375; --secondary-600: #3C9366; --secondary-700: #176B44; --secondary-800: #085332; --secondary-900: #013B22; --secondary-950: #002111;
+  --neutral-50: #FFF9F4; --neutral-100: #FBF0E8; --neutral-200: #E7DAD0; --neutral-300: #D3C4B9; --neutral-400: #AE9E92;
+  --neutral-500: #87776A; --neutral-600: #6B5A4D; --neutral-700: #514135; --neutral-800: #36281D; --neutral-900: #1F150D; --neutral-950: #110904;
+  --bg: var(--neutral-100);
+  --surface: var(--neutral-50);
+  --text: var(--neutral-900);
+  --muted: var(--neutral-600);
+  --border: var(--neutral-200);
+  --accent: var(--primary-600);
+  --accent-text: #000000;
+  --highlight: var(--secondary-700);
+  --accent-ink: var(--primary-700);
+}
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --primary-50: oklch(from var(--primary) 0.975 min(calc(c * 0.12), 0.013) h);
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.028) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.058) h);
+    --primary-300: oklch(from var(--primary) 0.83 min(calc(c * 0.66), 0.105) h);
+    --primary-400: oklch(from var(--primary) 0.74 min(calc(c * 0.88), 0.175) h);
+    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.169) h);
+    --primary-600: var(--primary);
+    --primary-700: oklch(from var(--primary) 0.47 min(calc(c * 0.92), 0.122) h);
+    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.101) h);
+    --primary-900: oklch(from var(--primary) 0.31 min(calc(c * 0.68), 0.08) h);
+    --primary-950: oklch(from var(--primary) 0.22 min(calc(c * 0.55), 0.057) h);
+    --secondary-700: oklch(from var(--secondary) 0.47 min(calc(c * 0.92), 0.11) h);
+    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.01 h);
+    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0163 h);
+    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.02 h);
+    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.0225 h);
+    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.025 h);
+    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.0275 h);
+    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.03 h);
+    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.03 h);
+    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.0275 h);
+    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.0225 h);
+    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0188 h);
+  }
+}
+:root {
+  --font-display: "Young Serif", Georgia, serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+  --radius: 28px; --radius-button: 999px; --radius-input: 12px; --radius-card: 28px; --radius-image: 24px; --radius-pill: 999px;
+  --control-sm: 36px; --control-md: 44px; --control-lg: 48px;
+  --touch-min: 44px;
+  --space-section: 128px; --space-section-sm: 80px;
+  --shadow-overlay: 0 12px 32px -12px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.06);
+  --shadow-soft: 0 20px 40px -20px rgb(80 50 20 / 0.25);
+  --ease: cubic-bezier(0.45, 0, 0.55, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --text-sm: 0.850rem; --text-base: 1.063rem; --text-lg: 1.328rem; --text-xl: 1.660rem; --text-2xl: 2.075rem;
+  --gutter: clamp(20px, 6vw, 96px);
+  --bar-h: 76px;
+  --phone-bar: 0px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 8px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; font-weight: 300; line-height: 1.45; -webkit-font-smoothing: antialiased; overflow-x: clip; padding-bottom: var(--phone-bar); }
+h1, .display { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 400; line-height: 1.05; letter-spacing: 0em; text-wrap: balance; font-synthesis: none; }
+h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 400; line-height: 1.1; letter-spacing: 0em; text-wrap: balance; font-synthesis: none; }
+h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: 1.25; margin: 0; }
+h1, h2, p, figure, ul, ol { margin: 0; }
+h1 em, h1 i, h2 em, h2 i { font-style: normal; }
+@media (max-width: 767px) {
+  h1, .display { line-height: 1.2; letter-spacing: 0; }
+  h2 { line-height: 1.24; letter-spacing: 0; }
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+strong, b { font-weight: 600; }
+:focus-visible { outline: 3px solid var(--primary-700); outline-offset: 3px; border-radius: 12px; }
+
+/* Background: tonal wash + paper grain (static) */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 70% at 20% 0%, var(--primary-50), transparent 60%), radial-gradient(90% 60% at 100% 40%, color-mix(in oklch, var(--primary-100) 60%, transparent), transparent 70%), var(--bg); }
+body::after { content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 200; background: var(--neutral-900); color: var(--neutral-50); padding: 12px 16px; border-radius: 12px; text-decoration: none; font-weight: 500; }
+.skip:focus { top: 12px; }
+.wrap { padding-inline: var(--gutter); max-width: 1440px; margin-inline: auto; }
+.section { padding-block: var(--space-section); }
+@media (max-width: 767px) { .section { padding-block: var(--space-section-sm); } }
+.muted { color: var(--muted); }
+.replace { display: inline-block; background: var(--primary-100); color: var(--primary-800); border: 1.5px dashed var(--primary-500); border-radius: 12px; padding: 2px 8px; font-size: .9em; font-weight: 500; }
+.tn { font-variant-numeric: tabular-nums; }
+.unit { color: var(--accent-ink); }
+
+/* Buttons */
+.btn { --h: var(--control-md); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--h); padding: 0 22px; border-radius: var(--radius-button); font: 600 1rem/1.15 var(--font-body); text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
+  transition: background-color .3s cubic-bezier(.25,1,.5,1), color .3s cubic-bezier(.25,1,.5,1), transform .15s cubic-bezier(.4,0,.2,1); }
+.btn:active { transform: scale(.97); transition-duration: .05s; }
+.btn--lg { --h: var(--control-lg); padding: 0 26px; font-size: 1.05rem; }
+.btn--primary { background: var(--primary-700); color: #fff; }
+.btn--primary:hover { background: var(--primary-800); }
+.btn--paper { background: var(--neutral-50); color: var(--neutral-900); }
+.btn--paper:hover { background: var(--primary-100); }
+.btn--ghost { border-color: currentColor; color: inherit; background: transparent; }
+.btn--ghost:hover { background: color-mix(in oklab, currentColor 8%, transparent); }
+.btn svg { width: 20px; height: 20px; flex: none; transition: transform .3s var(--spring); }
+.btn:hover svg.nudge { transform: translateX(3px); }
+.blr-in { display: block; overflow: clip; height: 1.15em; }
+.blr-in > span { display: block; transition: transform .45s cubic-bezier(.16,1,.3,1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .blr:hover .blr-in > span, .blr:focus-visible .blr-in > span { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+
+/* ---------- Nav (reserve-header) ---------- */
+.bar { position: sticky; top: 0; z-index: 50; background: color-mix(in oklch, var(--neutral-50) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.bar-in { height: var(--bar-h); display: flex; align-items: center; gap: clamp(16px, 2.6vw, 40px); }
+.logo { font: 400 1.6rem/1 var(--font-display); text-decoration: none; color: var(--primary-800); white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+.links { display: flex; gap: clamp(16px, 2vw, 32px); list-style: none; padding: 0; font-weight: 500; font-size: .98rem; }
+.links a { white-space: nowrap; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; position: relative; }
+.links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+.links a:hover::after, .links a[aria-current]::after { transform: scaleX(1); }
+.status { margin-left: auto; display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 16px; border-radius: var(--radius-pill); background: var(--primary-100); color: var(--neutral-800); font-size: .92rem; font-weight: 500; white-space: nowrap; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--neutral-500); flex: none; }
+.status.is-open i { background: var(--secondary-700); box-shadow: 0 0 0 4px color-mix(in oklch, var(--secondary-700) 22%, transparent); }
+.bar .tel { font-weight: 500; text-decoration: none; white-space: nowrap; font-size: .95rem; display: inline-flex; min-height: 44px; align-items: center; }
+.bar .tel:hover { text-decoration: underline; text-underline-offset: 4px; }
+.menu-btn { display: none; margin-left: auto; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 1.5px solid var(--neutral-900); background: transparent; color: var(--neutral-900); font: 600 1rem var(--font-body); cursor: pointer; }
+@media (max-width: 1279px) { .bar .tel, .bar .status { display: none; } .bar .order { margin-left: auto; } }
+@media (max-width: 1023px) {
+  .bar nav, .bar .status, .bar .order { display: none; }
+  .logo { font-size: clamp(1.3rem, 6vw, 1.6rem); }
+  .menu-btn { display: inline-flex; align-items: center; }
+  :root { --bar-h: 64px; --phone-bar: calc(68px + env(safe-area-inset-bottom)); }
+}
+/* phone fullscreen menu */
+.sheet { position: fixed; inset: 0; z-index: 80; background: var(--neutral-900); color: var(--neutral-50); padding: 0 var(--gutter) calc(var(--phone-bar) + 24px); display: flex; flex-direction: column; overflow-y: auto;
+  visibility: hidden; opacity: 0; transition: opacity .2s var(--ease), visibility 0s .2s; }
+.sheet[hidden] { display: none; }
+.sheet.is-open { visibility: visible; opacity: 1; transition: opacity .25s var(--ease); }
+.sheet-top { height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; flex: none; }
+.sheet .logo { color: var(--primary-300); }
+.sheet .menu-btn { display: inline-flex; align-items: center; border-color: var(--neutral-50); color: var(--neutral-50); margin-left: 0; }
+.sheet ul { list-style: none; padding: 0; margin-top: 16px; }
+.sheet ul a { display: flex; min-height: 56px; align-items: center; font: 400 2rem/1.2 var(--font-display); text-decoration: none; }
+.sheet .sheet-info { margin-top: auto; padding-top: 32px; font-size: 1rem; line-height: 1.7; color: var(--neutral-300); }
+.sheet .sheet-info b { color: var(--neutral-50); font-weight: 500; }
+.sheet .sheet-info a { color: var(--neutral-50); font-weight: 500; display: inline-flex; min-height: 44px; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet.is-open { transition: none; } }
+/* phone action bar */
+.actbar { display: none; }
+@media (max-width: 1023px) {
+  .actbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--neutral-900); border-top: 1px solid color-mix(in oklch, var(--neutral-50) 14%, transparent); }
+  .actbar a { min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 12px; color: var(--neutral-50); text-decoration: none; font-size: .8rem; font-weight: 500; }
+  .actbar a svg { width: 20px; height: 20px; }
+  .actbar a.go { flex-direction: row; gap: 8px; background: var(--neutral-50); color: var(--neutral-900); font-size: .98rem; font-weight: 600; }
+}
+
+/* ---------- Hero (peek-product-row) ---------- */
+.hero { position: relative; overflow: clip; padding-top: clamp(40px, 7vh, 88px); }
+.hero h1 { font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: 1; letter-spacing: -.01em; text-align: center; color: var(--neutral-900); max-width: 22ch; margin-inline: auto; padding-inline: 20px; text-wrap: balance; }
+.hero h1 span { display: block; color: var(--neutral-500); }
+.hero .lede { margin: 22px auto 0; max-width: 46ch; text-align: center; font-size: 1.1rem; color: var(--muted); padding-inline: 20px; }
+.shelf { position: relative; margin-top: clamp(28px, 5vh, 56px); display: flex; justify-content: center; align-items: flex-end; gap: clamp(14px, 2.2vw, 36px); padding-inline: var(--gutter); height: clamp(260px, 34vw, 470px); }
+.prod { position: relative; flex: 0 1 clamp(150px, 18vw, 270px); margin: 0 0 -40px; border-radius: 999px 999px 0 0 / 50% 50% 0 0; overflow: hidden; background: var(--neutral-200);
+  animation: rise .9s var(--spring) both; }
+.prod img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.92) sepia(.06) contrast(.98) brightness(1.02); }
+.prod:nth-child(1) { height: 78%; animation-delay: .05s; }
+.prod:nth-child(2) { height: 100%; animation-delay: .13s; }
+.prod:nth-child(3) { height: 88%; animation-delay: .21s; }
+.prod:nth-child(4) { height: 72%; animation-delay: .29s; }
+@keyframes rise { from { transform: translateY(26%); } to { transform: none; } }
+.sticker { position: absolute; z-index: 3; left: calc(50% + clamp(-40px, -2vw, -10px)); top: 6%; width: clamp(84px, 8vw, 112px); aspect-ratio: 1; border-radius: 50%; background: var(--primary-300); color: var(--neutral-900); display: grid; place-items: center; text-align: center; font: 600 .82rem/1.15 var(--font-body); transform: rotate(-10deg); padding: 10px; box-shadow: var(--shadow-soft); }
+.sticker b { display: block; font: 400 1.5rem/1 var(--font-display); }
+.counter { position: relative; z-index: 2; background: var(--neutral-900); color: var(--neutral-50); padding-block: clamp(22px, 3vw, 34px) clamp(28px, 4vw, 48px); }
+.counter-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: clamp(16px, 2.4vw, 40px); align-items: start; }
+.counter a.item { text-decoration: none; display: block; padding-top: 4px; min-height: 44px; }
+.counter a.item b { display: block; font: 400 clamp(1.2rem, 1.8vw, 1.6rem)/1.15 var(--font-display); margin-bottom: 6px; }
+.counter a.item span { color: var(--neutral-300); font-size: .98rem; }
+.counter a.item:hover b { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.counter .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.counter .cta small { color: var(--neutral-300); font-size: .9rem; }
+@media (max-width: 1023px) {
+  .counter-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .counter .cta { grid-column: 1 / -1; order: -1; }
+  .prod:nth-child(4) { display: none; }
+}
+@media (max-width: 639px) {
+  .hero { padding-top: 28px; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.08; }
+  .hero .lede { margin-top: 14px; }
+  .hero .lede { font-size: 1rem; }
+  .shelf { height: 196px; gap: 12px; padding-inline: 20px; margin-top: 22px; }
+  .prod { flex-basis: 42vw; }
+  .prod:nth-child(3) { display: none; }
+  .prod:nth-child(1) { height: 92%; } .prod:nth-child(2) { height: 100%; }
+  .sticker { left: auto; right: 14px; top: 0; width: 78px; font-size: .72rem; }
+  .sticker b { font-size: 1.2rem; }
+  .counter-in { grid-template-columns: 1fr; gap: 0; }
+  .counter .cta { margin-bottom: 14px; }
+  .counter .cta .btn { width: 100%; }
+  .counter a.item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid color-mix(in oklch, var(--neutral-50) 16%, transparent); }
+  .counter a.item b { font-size: 1.1rem; margin: 0; }
+  .counter a.item span { text-align: right; font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) { .prod { animation: none; } }
+
+/* ---------- Side-column section label ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 64px); }
+.split > .label h2 { font-size: clamp(1.9rem, 3.2vw, 2.75rem); }
+.split > .label p { margin-top: 16px; color: var(--muted); max-width: 34ch; }
+@media (max-width: 899px) { .split { grid-template-columns: 1fr; } }
+
+/* ---------- Order process (chat) ---------- */
+.chat { list-style: none; padding: 0; display: grid; gap: 14px; max-width: 760px; counter-reset: step; }
+.chat li { counter-increment: step; position: relative; max-width: min(520px, 92%); padding: 16px 20px 16px 58px; border-radius: 12px 24px 24px 24px; background: var(--surface); font-size: 1.05rem; line-height: 1.45; }
+.chat li::before { content: counter(step); position: absolute; left: 16px; top: 14px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-200); color: var(--neutral-900); font: 400 1rem/1 var(--font-display); }
+.chat li small { display: block; margin-top: 4px; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.chat li.us { justify-self: end; border-radius: 24px 12px 24px 24px; background: var(--primary-100); }
+.chat li.us::before { background: var(--primary-700); color: #fff; }
+.chat li:last-child { background: var(--neutral-900); color: var(--neutral-50); }
+.chat li:last-child small { color: var(--neutral-300); }
+.chat li:last-child::before { background: var(--neutral-50); color: var(--neutral-900); }
+.terms { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.terms span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--radius-pill); border: 1.5px solid var(--neutral-300); font-size: .95rem; font-weight: 500; }
+
+/* ---------- Story + founder letter (founder-letter + layered-rise) ---------- */
+.story { overflow: clip; }
+.story-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.rise-stage { --p: 1; --rise-dist: 45vh; position: relative; aspect-ratio: 4 / 5; width: min(100%, 520px); }
+.rise-block { position: absolute; border-radius: var(--radius-image); will-change: transform; }
+.rise-block--a { inset: 14% 22% -9% -9%; background: var(--primary-200); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .45), 0); }
+.rise-block--b { inset: -7% -7% 42% 46%; background: var(--primary-500); transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist) * .75), 0); }
+.rise-media { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: var(--radius-image);
+  transform: translate3d(0, calc((1 - var(--p)) * var(--rise-dist)), 0); clip-path: inset(calc((1 - var(--p)) * 35%) 0 0 0 round var(--radius-image)); }
+.rise-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.25 - .25 * var(--p))); filter: saturate(.92) sepia(.06) contrast(.98) brightness(1.02); }
+.photo-cap { margin-top: 28px; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.letter .cap { color: var(--accent-ink); font-weight: 600; letter-spacing: .02em; }
+.letter h2 { margin-top: 10px; }
+.letter .body { margin-top: 24px; font-size: clamp(1.08rem, 1.4vw, 1.28rem); line-height: 1.6; max-width: 60ch; }
+.letter .body p + p { margin-top: 16px; }
+.letter .sig { margin-top: 28px; font: 400 clamp(2.2rem, 4vw, 3.2rem)/1 var(--font-display); color: var(--primary-800); }
+.letter .by { margin-top: 8px; font-size: .95rem; color: var(--muted); }
+.letter .ps { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; }
+.letter .ps a { font-weight: 600; text-underline-offset: 4px; }
+.thumbs { margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; }
+.thumbs figure { aspect-ratio: 1; border-radius: 12px; overflow: hidden; position: relative; }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.16,1,.3,1); filter: saturate(.92) sepia(.06) contrast(.98) brightness(1.02); }
+.thumbs li:hover img { transform: scale(1.05); }
+.thumbs figcaption { margin-top: 8px; font-size: .9rem; color: var(--muted); }
+.thumbs li { min-width: 0; }
+@media (max-width: 899px) {
+  .story-grid { grid-template-columns: 1fr; }
+  .rise-stage { --rise-dist: 22vh; width: 82%; margin-inline: auto; order: 2; }
+  .story-photo { order: 2; }
+  .thumbs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; }
+  .thumbs li { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .thumbs img { transition: none; } }
+
+/* ---------- Counter (photo-tiles) ---------- */
+.tiles-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; }
+.tiles-hd p { color: var(--muted); max-width: 46ch; }
+.tiles { margin-top: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: 1.2fr 1fr 1.2fr 1fr; grid-template-rows: repeat(2, clamp(220px, 22vw, 330px)); gap: 12px; }
+.tiles > * { border-radius: var(--radius-image); overflow: hidden; position: relative; min-width: 0; }
+.tiles img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.92) sepia(.06) contrast(.98) brightness(1.02); }
+.tile { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(18px, 2vw, 28px); }
+.tile.ink { background: var(--neutral-900); color: var(--neutral-50); }
+.tile.clay { background: var(--primary-700); color: #fff; }
+.tile.soft { background: var(--primary-200); color: var(--neutral-900); }
+.tile b { font: 400 clamp(3.4rem, 6vw, 5.5rem)/.9 var(--font-display); font-variant-numeric: tabular-nums; }
+.tile p { font-size: 1.02rem; line-height: 1.35; font-weight: 400; }
+.tile p span { display: block; margin-top: 6px; font-size: .85rem; opacity: .82; }
+.tiles .wide { grid-column: span 3; }
+@media (max-width: 767px) {
+  .tiles { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 8px; }
+  .tiles > * { aspect-ratio: 1; border-radius: 12px; }
+  .tiles .wide { grid-column: span 2; aspect-ratio: 16 / 10; }
+  .tiles .full { grid-column: span 2; aspect-ratio: auto; min-height: 150px; }
+  .tile b { font-size: clamp(2.6rem, 13vw, 3.4rem); }
+  .tile p { font-size: .92rem; }
+  .tile { padding: 14px; }
+}
+
+/* ---------- Pricing (object-tiers) ---------- */
+.prices { background: var(--primary-200); }
+.prices-hd { text-align: left; max-width: 760px; }
+.prices-hd p { margin-top: 14px; font-size: 1.08rem; color: var(--neutral-800); }
+.shelf2 { margin-top: clamp(36px, 5vw, 64px); border-bottom: 3px solid var(--neutral-900); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; justify-items: center; min-height: 250px; }
+.shelf2 svg { display: block; height: auto; }
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; gap: 24px; }
+.tier { padding-top: 24px; display: flex; flex-direction: column; align-items: center; }
+.tier .art { display: none; }
+.tier h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
+.tier .pr { margin-top: 10px; font: 400 clamp(2rem, 3vw, 2.6rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.tier .pr small { font: 500 .95rem var(--font-body); color: var(--neutral-800); }
+.tier ul { list-style: none; padding: 0; margin-top: 12px; font-size: 1rem; color: var(--neutral-800); line-height: 1.6; }
+.tier .btn { margin-top: 18px; white-space: normal; text-align: center; padding-block: 8px; }
+.fine { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px clamp(24px, 5vw, 72px); }
+.leader-row { display: flex; align-items: baseline; gap: .5em; padding: 12px 0; font-size: 1.05rem; font-weight: 400; margin: 0; }
+.leader-row .leader { flex: 1; border-bottom: 1.5px dotted var(--neutral-500); translate: 0 -.3em; min-width: 24px; }
+.leader-row .val { font-variant-numeric: tabular-nums; color: var(--neutral-900); font-family: var(--font-display); font-size: 1.2rem; white-space: nowrap; }
+@media (max-width: 899px) {
+  .shelf2 { display: none; }
+  .tiers { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; gap: 14px; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 10px; }
+  .tier { flex: 0 0 min(78%, 320px); scroll-snap-align: start; background: var(--primary-100); border-radius: var(--radius-card); padding: 20px 18px 22px; }
+  .tier .art { display: flex; height: 160px; width: 100%; align-items: flex-end; justify-content: center; border-bottom: 2.5px solid var(--neutral-900); margin-bottom: 4px; }
+  .tier .art svg { height: auto; }
+  .tier .btn { width: 100%; }
+  .fine { grid-template-columns: 1fr; }
+  .swipe-count { display: block; }
+}
+.swipe-count { display: none; margin-top: 10px; font-size: .9rem; color: var(--neutral-800); }
+
+/* ---------- Quotes ---------- */
+.words .label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: clamp(40px, 5vw, 64px); }
+.words .label p { color: var(--muted); }
+.slips { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .85fr); gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.slip { background: var(--surface); padding: clamp(24px, 3vw, 36px); border-radius: 12px; position: relative; transform: rotate(var(--r, 0deg)); }
+.slip:nth-child(1) { --r: -1.2deg; }
+.slip:nth-child(2) { --r: .8deg; margin-top: 28px; background: var(--primary-100); box-shadow: var(--shadow-soft); }
+.slip:nth-child(3) { --r: -.5deg; }
+.slip::before { content: ""; position: absolute; left: 50%; top: -12px; width: 72px; height: 24px; margin-left: -36px; background: color-mix(in oklch, var(--primary-300) 70%, transparent); transform: rotate(-3deg); }
+.slip blockquote { margin: 0; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.45; font-weight: 400; }
+.slip figcaption { margin-top: 18px; font-size: .95rem; color: var(--muted); }
+.slip figcaption b { color: var(--text); font-weight: 600; }
+@media (max-width: 899px) {
+  .slips { grid-template-columns: 1fr; gap: 28px; }
+  .slip:nth-child(2) { margin-top: 0; }
+}
+
+/* ---------- Contact (whatsapp-first) ---------- */
+.wa-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.wa .cap { color: var(--accent-ink); font-weight: 600; }
+.wa h2 { margin-top: 12px; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.04; }
+.wa .who { margin-top: 20px; display: flex; gap: 12px; align-items: baseline; font-size: 1.08rem; color: var(--neutral-700); }
+.wa .who i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--secondary-700); transform: translateY(-1px); }
+.wa .go { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: center; }
+.wa .go .btn { --h: 60px; font-size: 1.1rem; padding: 0 30px; }
+.wa .num { font: 400 1.5rem/1.2 var(--font-display); text-decoration: none; display: inline-flex; flex-direction: column; min-height: 44px; justify-content: center; }
+.wa .num small { font: 400 .9rem var(--font-body); color: var(--muted); }
+.bubble { margin-top: 28px; max-width: 540px; background: var(--surface); padding: 14px 18px; border-radius: 0 24px 24px 24px; font-size: 1.05rem; font-weight: 400; }
+.bubble small { display: block; margin-top: 6px; font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.wa .alt { margin-top: 24px; font-size: 1.02rem; color: var(--neutral-700); }
+.wa .alt a { font-weight: 600; text-underline-offset: 4px; }
+.send-card { background: var(--surface); border-radius: var(--radius-card); padding: clamp(24px, 3vw, 40px); box-shadow: var(--shadow-soft); }
+.send-card h3 { font-size: 1.5rem; }
+.send-card ol { margin-top: 16px; padding: 0; list-style: none; counter-reset: s; }
+.send-card li { counter-increment: s; display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--border); font-size: 1.02rem; font-weight: 400; }
+.send-card li::before { content: counter(s); font: 400 1.2rem/1 var(--font-display); color: var(--accent-ink); min-width: 1ch; }
+.send-card p { margin-top: 16px; color: var(--muted); font-size: .95rem; }
+@media (max-width: 899px) {
+  .wa-grid { grid-template-columns: 1fr; }
+  .wa .go .btn { width: 100%; }
+}
+
+/* ---------- Footer (visit-map-hours) ---------- */
+.foot { background: var(--primary-950); color: var(--neutral-100); padding-block: clamp(64px, 9vw, 112px) 32px; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .9fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.foot h2 { font-size: clamp(3.2rem, 6.5vw, 6.5rem); line-height: .92; color: var(--neutral-50); }
+.foot .addr { margin-top: 22px; font-size: clamp(1.1rem, 1.6vw, 1.4rem); line-height: 1.5; font-style: normal; font-weight: 400; }
+.foot .open { margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; font-size: .95rem; font-weight: 500; color: var(--neutral-200); }
+.foot .open::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--neutral-400); }
+.foot .open.is-open::before { background: var(--secondary-300, #A0D6B6); box-shadow: 0 0 0 4px rgb(160 214 182 / .2); }
+.foot .btns { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+.foot .btn--ghost { color: var(--neutral-50); border-color: color-mix(in oklch, var(--neutral-50) 45%, transparent); }
+.map { width: 100%; height: auto; aspect-ratio: 420 / 380; border-radius: 24px; display: block; }
+.hours { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.hours caption { text-align: left; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--neutral-300); padding-bottom: 12px; font-weight: 500; }
+.hours td { padding: 11px 8px; border-top: 1px solid color-mix(in oklch, var(--neutral-50) 14%, transparent); font-variant-numeric: tabular-nums; vertical-align: top; }
+.hours td:last-child { text-align: right; }
+.hours tr.today td { background: color-mix(in oklch, var(--primary-500) 26%, transparent); color: var(--neutral-50); font-weight: 500; }
+.hours tr.today td:first-child { border-radius: 12px 0 0 12px; } .hours tr.today td:last-child { border-radius: 0 12px 12px 0; }
+.foot-links { margin-top: clamp(48px, 6vw, 80px); padding-top: 24px; border-top: 1px solid color-mix(in oklch, var(--neutral-50) 16%, transparent); display: flex; flex-wrap: wrap; gap: 4px clamp(20px, 3vw, 40px); align-items: center; list-style: none; padding-left: 0; }
+.foot-links a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; font-size: 1.05rem; }
+.foot-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot-links .wm { margin-left: auto; font: 400 clamp(1.8rem, 3vw, 2.6rem)/1 var(--font-display); color: var(--primary-300); }
+.meta { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: .85rem; color: var(--neutral-300); }
+@media (max-width: 1023px) {
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-grid > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .foot-grid { grid-template-columns: 1fr; }
+  .foot .btns { display: grid; grid-template-columns: 1fr 1fr; }
+  .foot .btns .btn { padding: 0 12px; }
+  .map { aspect-ratio: auto; height: 200px; }
+  .foot-links .wm { margin-left: 0; width: 100%; margin-top: 12px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="logo" href="#top" aria-label="Sheereen Bakers, back to top">Sheereen Bakers</a>
+    <nav aria-label="Main">
+      <ul class="links">
+        <li><a href="#cakes" aria-current="page">Cakes</a></li>
+        <li><a href="#how">How to order</a></li>
+        <li><a href="#counter">The counter</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <span class="status" data-status role="status"><i aria-hidden="true"></i><span data-status-text>Open daily · 9 am to 11 pm</span></span>
+    <a class="tel" href="https://wa.me/923214455712">+92 321 4455 712</a>
+    <a class="btn btn--primary order blr" href="https://wa.me/923214455712?text=Hi%20Sheereen%20Bakers%2C%20I%27d%20like%20to%20order%20a%20cake.%20Occasion%3A%20%20Date%3A%20%20Guests%3A%20"><span class="blr-in"><span>Order on WhatsApp</span><span aria-hidden="true">Order on WhatsApp</span></span></a>
+    <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet-top">
+    <a class="logo" href="#top" data-menu-link>Sheereen Bakers</a>
+    <button type="button" class="menu-btn" data-menu-close aria-controls="sheet">Close</button>
+  </div>
+  <nav aria-label="Main (phone)">
+    <ul>
+      <li><a href="#cakes" data-menu-link aria-current="page">Cakes</a></li>
+      <li><a href="#how" data-menu-link>How to order</a></li>
+      <li><a href="#counter" data-menu-link>The counter</a></li>
+      <li><a href="#story" data-menu-link>Since 2011</a></li>
+      <li><a href="#visit" data-menu-link>Visit</a></li>
+    </ul>
+  </nav>
+  <p class="sheet-info">
+    <b data-status-text>Open daily · 9 am to 11 pm</b><br>
+    Every day 9 am to 11 pm · Friday closed 1 pm to 2:30 pm<br>
+    22-C Main Market, Gulberg II, Lahore<br>
+    <a href="https://wa.me/923214455712">WhatsApp +92 321 4455 712</a> · <a href="https://www.instagram.com/sheereenbakers/">@sheereenbakers</a>
+  </p>
+</div>
+
+<nav class="actbar" aria-label="Quick actions">
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=22-C%20Main%20Market%2C%20Gulberg%20II%2C%20Lahore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11.2a6.5 6.5 0 0113 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>Directions</a>
+  <a href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Hours</a>
+  <a class="go" href="https://wa.me/923214455712?text=Hi%20Sheereen%20Bakers%2C%20I%27d%20like%20to%20order%20a%20cake.%20Occasion%3A%20%20Date%3A%20%20Guests%3A%20"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg>Order a cake</a>
+</nav>
+
+<main id="main">
+  <!-- Hero: peek-product-row -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <h1 id="hero-title">Custom cakes for birthdays, mehndi and Eid,<span>ordered on WhatsApp from Gulberg.</span></h1>
+    <p class="lede">Sheereen Bakers has baked in Lahore since 2011. Tell us the occasion, the date and how many guests, and we take it from there.</p>
+    <div class="shelf" aria-hidden="false">
+      <figure class="prod"><img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&amp;fit=crop&amp;w=600&amp;h=840&amp;q=80" width="600" height="840" alt="A pink kids' party cake" fetchpriority="high"></figure>
+      <figure class="prod"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=600&amp;h=840&amp;q=80" width="600" height="840" alt="A chocolate fudge cake, cut to show its layers" fetchpriority="high"></figure>
+      <figure class="prod"><img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&amp;fit=crop&amp;w=600&amp;h=840&amp;q=80" width="600" height="840" alt="A tiered white cake decorated with berries, wedding style"></figure>
+      <figure class="prod"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&amp;fit=crop&amp;w=600&amp;h=840&amp;q=80" width="600" height="840" alt="Cupcakes with swirled frosting"></figure>
+      <span class="sticker" aria-hidden="true"><span><b>3 days</b>notice for a custom cake</span></span>
+    </div>
+    <div class="counter">
+      <div class="wrap counter-in">
+        <div class="cta">
+          <a class="btn btn--paper btn--lg" href="https://wa.me/923214455712?text=Hi%20Sheereen%20Bakers%2C%20I%27d%20like%20to%20order%20a%20custom%20cake.%20Occasion%3A%20%20Date%3A%20%20Guests%3A%20">Order a cake on WhatsApp
+            <svg class="nudge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <small>From Rs 3,200 for 2 lb · 3 days' notice</small>
+        </div>
+        <a class="item" href="#cakes"><b>Custom cake</b><span class="tn">from Rs 3,200 · 2 lb</span></a>
+        <a class="item" href="#cakes"><b>Mehndi &amp; walima tiers</b><span class="tn">from Rs 9,500</span></a>
+        <a class="item" href="#counter"><b>Cupcakes</b><span class="tn">Rs 1,800 · box of 6</span></a>
+        <a class="item" href="#counter"><b>Cookies</b><span class="tn">Rs 950 · box of 12</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How an order works (in place of the pinned motion story) -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap split">
+      <div class="label">
+        <h2 id="how-title">How a cake order works</h2>
+        <p>Every custom cake starts as a WhatsApp message to +92 321 4455 712 and ends at our counter in Gulberg II or at your door anywhere in Lahore.</p>
+      </div>
+      <div>
+        <ol class="chat">
+          <li>You send the occasion, the date and the number of guests.<small>You, on WhatsApp</small></li>
+          <li class="us">We suggest a size and flavours that fit.<small>Sheereen Bakers</small></li>
+          <li>You send a picture or an idea for the design.<small>You</small></li>
+          <li class="us">We confirm the price and take a 50% advance.<small>Sheereen Bakers</small></li>
+          <li>You pick it up at the shop, or we deliver it in Lahore for Rs 300.<small>Collection day</small></li>
+        </ol>
+        <div class="terms" aria-label="Order terms">
+          <span>3 days' notice</span><span>50% advance confirms</span><span class="tn">Delivery Rs 300</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story + founder letter: founder-letter with the layered-rise moment -->
+  <section class="section story" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="story-photo">
+          <div class="rise-stage" data-rise>
+            <span class="rise-block rise-block--a" aria-hidden="true"></span>
+            <span class="rise-block rise-block--b" aria-hidden="true"></span>
+            <figure class="rise-media"><img src="https://images.unsplash.com/photo-1587241321921-91a834d6d191?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=80" width="900" height="1125" loading="lazy" decoding="async" alt="The bakery at night, a baker working behind the counter"></figure>
+          </div>
+          <p class="photo-cap">The shop at night · Main Market, Gulberg II</p>
+        </div>
+        <div class="letter">
+          <p class="cap">Since 2011</p>
+          <h2 id="story-title">Amna Riaz started Sheereen Bakers in her mother's kitchen in 2011.</h2>
+          <div class="body">
+            <p>Five years of orders later, in 2016, we opened the shop at 22-C Main Market, Gulberg II, where the glass case now holds cupcakes, cookies and fresh bread every day from 9 am to 11 pm, and the custom cakes for birthdays, mehndi, walima, Eid and office parties are still arranged one WhatsApp message at a time.</p>
+            <p><span class="replace">[REPLACE: two or three lines from Amna, in her own words, about why she bakes]</span></p>
+          </div>
+          <p class="sig">Amna Riaz</p>
+          <p class="by">Founder, Sheereen Bakers · Gulberg II, Lahore</p>
+          <p class="ps">P.S. Questions about an order? Message us: <a href="https://wa.me/923214455712">+92 321 4455 712</a></p>
+        </div>
+      </div>
+      <ul class="thumbs" aria-label="From the bakery">
+        <li><figure><img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=80" width="480" height="480" loading="lazy" decoding="async" alt="The glass counter case full of bread and pastries"></figure><p class="photo-cap" style="margin-top:8px">The counter</p></li>
+        <li><figure><img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=80" width="480" height="480" loading="lazy" decoding="async" alt="A cream cake topped with blackberries and flowers"></figure><p class="photo-cap" style="margin-top:8px">Cream &amp; blackberry</p></li>
+        <li><figure><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=80" width="480" height="480" loading="lazy" decoding="async" alt="A stack of freshly baked cookies"></figure><p class="photo-cap" style="margin-top:8px">Cookies</p></li>
+        <li><figure><img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=80" width="480" height="480" loading="lazy" decoding="async" alt="A tiered white cake with berries"></figure><p class="photo-cap" style="margin-top:8px">Walima tiers</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Counter: photo-tiles -->
+  <section class="section" id="counter" aria-labelledby="counter-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="tiles-hd">
+        <h2 id="counter-title">At the counter every day</h2>
+        <p>No order needed: cupcakes, cookies and fresh bread are in the glass case at 22-C Main Market from 9 am.</p>
+      </div>
+      <div class="tiles">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" width="800" height="600" loading="lazy" decoding="async" alt="Cupcakes with swirled frosting">
+        <div class="tile clay"><b class="tn">6</b><p>cupcakes in a box<span class="tn">Rs 1,800 a box</span></p></div>
+        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&amp;fit=crop&amp;w=800&amp;q=80" width="800" height="600" loading="lazy" decoding="async" alt="Freshly baked cookies">
+        <div class="tile soft"><b class="tn">12</b><p>cookies in a box<span class="tn">Rs 950 a box</span></p></div>
+        <div class="tile ink full"><b class="tn">9<span class="unit" style="color:var(--primary-300)">–</span>11</b><p>open every day, 9 am to 11 pm<span>Friday closed 1 pm to 2:30 pm</span></p></div>
+        <img class="wide" src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400" height="700" loading="lazy" decoding="async" alt="The glass counter case full of fresh bread and pastries">
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing: object-tiers -->
+  <section class="section prices" id="cakes" aria-labelledby="cakes-title">
+    <div class="wrap">
+      <div class="prices-hd">
+        <h2 id="cakes-title">Cake sizes and prices</h2>
+        <p>Every cake is made to order for your date, with 3 days' notice and a 50% advance; the final price depends on size, flavour and design, and we confirm it on WhatsApp before you pay anything.</p>
+      </div>
+      <div class="shelf2" aria-hidden="true">
+        <svg viewBox="0 0 120 100" width="150" height="125" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" style="color:var(--neutral-900)"><path d="M8 50h104v46H8z" fill="var(--primary-100)"/><path d="M8 50l10-12h84l10 12"/><path d="M22 50c0-12 6-18 14-18s14 6 14 18M50 50c0-12 6-18 14-18s14 6 14 18M78 50c0-12 6-18 14-18s14 6 14 18"/><path d="M27 38c3-6 15-6 18 0M55 38c3-6 15-6 18 0M83 38c3-6 15-6 18 0"/></svg>
+        <svg viewBox="0 0 120 100" width="210" height="175" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" style="color:var(--neutral-900)"><path d="M14 46v38c0 7 21 12 46 12s46-5 46-12V46" fill="var(--primary-300)"/><ellipse cx="60" cy="46" rx="46" ry="12" fill="var(--primary-100)"/><path d="M14 58c8 6 14 0 22 6s14-2 24 4 16-2 24-4 14 2 22-6"/><path d="M60 34V20M56 24c2-6 6-6 8 0"/><circle cx="60" cy="16" r="3" fill="var(--primary-500)"/></svg>
+        <svg viewBox="0 0 120 140" width="230" height="268" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" style="color:var(--neutral-900)"><path d="M12 100v28c0 6 22 10 48 10s48-4 48-10v-28" fill="var(--neutral-50)"/><ellipse cx="60" cy="100" rx="48" ry="10" fill="var(--neutral-50)"/><path d="M26 66v28c0 5 15 8 34 8s34-3 34-8V66" fill="var(--neutral-50)"/><ellipse cx="60" cy="66" rx="34" ry="8" fill="var(--neutral-50)"/><path d="M38 36v24c0 4 10 6 22 6s22-2 22-6V36" fill="var(--neutral-50)"/><ellipse cx="60" cy="36" rx="22" ry="6" fill="var(--neutral-50)"/><circle cx="52" cy="30" r="4" fill="var(--primary-500)"/><circle cx="62" cy="28" r="4" fill="var(--primary-700)"/><circle cx="70" cy="32" r="3.5" fill="var(--primary-500)"/><path d="M60 22c-2-6 2-10 6-12"/></svg>
+      </div>
+      <div class="tiers" aria-label="Cakes and boxes">
+        <div class="tier">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 120 100" width="110" height="92" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="color:var(--neutral-900)"><path d="M8 50h104v46H8z" fill="var(--primary-200)"/><path d="M8 50l10-12h84l10 12"/><path d="M22 50c0-12 6-18 14-18s14 6 14 18M50 50c0-12 6-18 14-18s14 6 14 18M78 50c0-12 6-18 14-18s14 6 14 18"/></svg></div>
+          <h3>Box of cupcakes</h3>
+          <p class="pr tn">Rs 1,800<small> a box</small></p>
+          <ul><li>6 cupcakes</li><li>From the counter, or with a cake order</li></ul>
+          <a class="btn btn--ghost" href="https://wa.me/923214455712?text=Hi%20Sheereen%20Bakers%2C%20I%27d%20like%20a%20box%20of%206%20cupcakes.">Ask for cupcakes on WhatsApp</a>
+        </div>
+        <div class="tier">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 120 100" width="150" height="125" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="color:var(--neutral-900)"><path d="M14 46v38c0 7 21 12 46 12s46-5 46-12V46" fill="var(--primary-300)"/><ellipse cx="60" cy="46" rx="46" ry="12" fill="var(--primary-50)"/><path d="M60 34V20"/><circle cx="60" cy="16" r="3" fill="var(--primary-500)"/></svg></div>
+          <h3>Custom cake</h3>
+          <p class="pr tn"><small>from </small>Rs 3,200</p>
+          <ul><li>2 lb, your flavours and design</li><li>Birthdays, Eid, office parties</li></ul>
+          <a class="btn btn--primary" href="https://wa.me/923214455712?text=Hi%20Sheereen%20Bakers%2C%20I%27d%20like%20a%20custom%20cake.%20Occasion%3A%20%20Date%3A%20%20Guests%3A%20">Order a custom cake</a>
+        </div>
+        <div class="tier">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 120 140" width="130" height="152" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="color:var(--neutral-900)"><path d="M12 100v28c0 6 22 10 48 10s48-4 48-10v-28" fill="var(--neutral-50)"/><ellipse cx="60" cy="100" rx="48" ry="10" fill="var(--neutral-50)"/><path d="M26 66v28c0 5 15 8 34 8s34-3 34-8V66" fill="var(--neutral-50)"/><ellipse cx="60" cy="66" rx="34" ry="8" fill="var(--neutral-50)"/><path d="M38 36v24c0 4 10 6 22 6s22-2 22-6V36" fill="var(--neutral-50)"/><ellipse cx="60" cy="36" rx="22" ry="6" fill="var(--neutral-50)"/><circle cx="56" cy="30" r="4" fill="var(--primary-500)"/><circle cx="66" cy="30" r="3.5" fill="var(--primary-700)"/></svg></div>
+          <h3>Mehndi &amp; walima tiers</h3>
+          <p class="pr tn"><small>from </small>Rs 9,500</p>
+          <ul><li>Tiered cake for the big day</li><li>Sized to your guest count</li></ul>
+          <a class="btn btn--ghost" href="https://wa.me/923214455712?text=Hi%20Sheereen%20Bakers%2C%20I%27d%20like%20a%20tiered%20cake%20for%20a%20mehndi%2Fwalima.%20Date%3A%20%20Guests%3A%20">Ask about a tiered cake</a>
+        </div>
+      </div>
+      <p class="swipe-count">Swipe for all three →</p>
+      <div class="fine">
+        <p class="leader-row"><span>Delivery anywhere in Lahore</span><span class="leader"></span><span class="val">Rs 300</span></p>
+        <p class="leader-row"><span>Notice for a custom cake</span><span class="leader"></span><span class="val">3 days</span></p>
+        <p class="leader-row"><span>Advance to confirm an order</span><span class="leader"></span><span class="val">50%</span></p>
+        <p class="leader-row"><span>Pick-up</span><span class="leader"></span><span class="val">22-C Main Market</span></p>
+        <p class="leader-row"><span>Flavours, eggless options and allergens</span><span class="leader"></span><span class="val"><span class="replace">[REPLACE]</span></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer words -->
+  <section class="section" id="words" aria-labelledby="words-title">
+    <div class="wrap words">
+      <div class="label">
+        <h2 id="words-title">What customers said</h2>
+        <p>From Model Town to DHA, in their own words.</p>
+      </div>
+      <ul class="slips">
+        <li class="slip"><figure><blockquote>“Ordered my daughter's unicorn cake two days before, still perfect.”</blockquote><figcaption><b>Hira</b> · Model Town</figcaption></figure></li>
+        <li class="slip"><figure><blockquote>“The walima cake fed 200 people and nobody left a slice.”</blockquote><figcaption><b>Usman</b> · DHA</figcaption></figure></li>
+        <li class="slip"><figure><blockquote>“Best chocolate fudge in Gulberg. I buy a box every Friday.”</blockquote><figcaption><b>Sana</b></figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact: whatsapp-first -->
+  <section class="section wa" id="order" aria-labelledby="order-title">
+    <div class="wrap wa-grid">
+      <div>
+        <p class="cap">Sheereen Bakers · Gulberg II, Lahore</p>
+        <h2 id="order-title">Message us on WhatsApp to order a cake.</h2>
+        <p class="who"><i aria-hidden="true"></i><span>Orders and questions on one number. We reply within <span class="replace">[REPLACE: usual reply time]</span>.</span></p>
+        <div class="go">
+          <a class="btn btn--primary" href="https://wa.me/923214455712?text=Hi%20Sheereen%20Bakers%2C%20I%27d%20like%20to%20order%20a%20cake.%20Occasion%3A%20%20Date%3A%20%20Guests%3A%20"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg>Chat on WhatsApp</a>
+          <a class="num tn" href="https://wa.me/923214455712">+92 321 4455 712<small>WhatsApp · orders and questions</small></a>
+        </div>
+        <p class="bubble">Hi Sheereen Bakers, I'd like to order a cake. Occasion: … Date: … Guests: …<small>This message is filled in for you · you can edit it</small></p>
+        <p class="alt">Or come to the counter at 22-C Main Market, Gulberg II · follow <a href="https://www.instagram.com/sheereenbakers/">@sheereenbakers</a> on Instagram</p>
+      </div>
+      <aside class="send-card" aria-labelledby="send-title">
+        <h3 id="send-title">What to send us</h3>
+        <ol>
+          <li>The occasion: birthday, mehndi, walima, Eid or an office party</li>
+          <li>The date, at least 3 days ahead</li>
+          <li>How many guests</li>
+          <li>A picture or an idea for the design</li>
+        </ol>
+        <p>We suggest the size and flavours, confirm the price, and a 50% advance books your date.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- Footer: visit-map-hours -->
+<footer class="foot" id="visit">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Find us</h2>
+        <address class="addr">22-C Main Market<br>Gulberg II, Lahore</address>
+        <p class="open" data-status-foot><span data-status-text>Open daily · 9 am to 11 pm</span></p>
+        <div class="btns">
+          <a class="btn btn--paper btn--lg" href="https://wa.me/923214455712?text=Hi%20Sheereen%20Bakers%2C%20I%27d%20like%20to%20order%20a%20cake.">Order a cake</a>
+          <a class="btn btn--ghost btn--lg" href="https://www.google.com/maps/search/?api=1&amp;query=22-C%20Main%20Market%2C%20Gulberg%20II%2C%20Lahore">Get directions ↗</a>
+        </div>
+      </div>
+      <svg class="map" viewBox="0 0 420 380" role="img" aria-label="Simple drawn map, not to scale, with a pin on Main Market, Gulberg II">
+        <rect width="420" height="380" fill="var(--primary-900)"/>
+        <path d="M0 120 H420 M0 270 H420 M120 0 V380 M300 0 V380" stroke="var(--primary-800)" stroke-width="18"/>
+        <path d="M0 40 L420 330" stroke="var(--primary-700)" stroke-width="24" opacity=".7"/>
+        <rect x="150" y="150" width="120" height="90" rx="10" fill="var(--primary-800)"/>
+        <text x="162" y="226" font-family="Figtree, sans-serif" font-size="13" font-weight="500" fill="var(--neutral-200)">MAIN MARKET</text>
+        <text x="20" y="360" font-family="Figtree, sans-serif" font-size="13" font-weight="500" fill="var(--neutral-300)">GULBERG II · NOT TO SCALE</text>
+        <g transform="translate(210 132)"><path d="M0 0 C -22 0 -30 22 -18 38 L0 62 L18 38 C30 22 22 0 0 0 Z" fill="var(--primary-400)"/><circle cy="22" r="8" fill="var(--primary-950)"/></g>
+      </svg>
+      <table class="hours">
+        <caption>Opening hours</caption>
+        <tbody>
+          <tr data-day="1"><td>Monday</td><td>9 am – 11 pm</td></tr>
+          <tr data-day="2"><td>Tuesday</td><td>9 am – 11 pm</td></tr>
+          <tr data-day="3"><td>Wednesday</td><td>9 am – 11 pm</td></tr>
+          <tr data-day="4"><td>Thursday</td><td>9 am – 11 pm</td></tr>
+          <tr data-day="5"><td>Friday</td><td>9 am – 1 pm<br>2:30 pm – 11 pm</td></tr>
+          <tr data-day="6"><td>Saturday</td><td>9 am – 11 pm</td></tr>
+          <tr data-day="0"><td>Sunday</td><td>9 am – 11 pm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="foot-links">
+      <li><a href="#cakes">Cakes &amp; prices</a></li>
+      <li><a href="#how">How to order</a></li>
+      <li><a href="https://wa.me/923214455712">WhatsApp +92 321 4455 712</a></li>
+      <li><a href="https://www.instagram.com/sheereenbakers/">Instagram @sheereenbakers</a></li>
+      <li class="wm" aria-hidden="true">Sheereen Bakers</li>
+    </ul>
+    <div class="meta"><span>© <span data-year>2026</span> Sheereen Bakers · Lahore</span><span>Baking since 2011 · the shop since 2016</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* Open-now status, in Lahore time */
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+  const get = (t) => parts.find((p) => p.type === t)?.value;
+  const day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+  const mins = Number(get('hour')) * 60 + Number(get('minute'));
+  let open = false, text = 'Open daily · 9 am to 11 pm';
+  if (day >= 0 && !Number.isNaN(mins)) {
+    if (mins < 540) text = 'Closed now · opens 9 am';
+    else if (mins >= 1380) text = 'Closed now · opens 9 am tomorrow';
+    else if (day === 5 && mins >= 780 && mins < 870) text = 'Friday break · back at 2:30 pm';
+    else if (day === 5 && mins < 780) { open = true; text = 'Open now · Friday break 1 to 2:30 pm'; }
+    else { open = true; text = 'Open now · until 11 pm'; }
+    document.querySelectorAll('[data-status-text]').forEach((el) => { el.textContent = text; });
+    document.querySelectorAll('[data-status], [data-status-foot]').forEach((el) => el.classList.toggle('is-open', open));
+    const row = document.querySelector('.hours tr[data-day="' + day + '"]');
+    if (row) { row.classList.add('today'); row.firstElementChild.insertAdjacentHTML('beforeend', ' <span style="opacity:.8">(today)</span>'); }
+  }
+  const y = document.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
+
+  /* Phone menu: focus trap, Esc, scroll lock */
+  const sheet = document.getElementById('sheet');
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const closeBtn = sheet.querySelector('[data-menu-close]');
+  const focusables = () => [...sheet.querySelectorAll('a[href], button')];
+  const openMenu = () => { sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add('is-open')); toggle.setAttribute('aria-expanded', 'true'); document.documentElement.style.overflow = 'hidden'; closeBtn.focus(); };
+  const closeMenu = (refocus = true) => { sheet.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = ''; setTimeout(() => { sheet.hidden = true; }, 220); if (refocus) toggle.focus(); };
+  toggle.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', () => closeMenu());
+  sheet.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => closeMenu(false)));
+  sheet.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+    if (e.key === 'Tab') { const f = focusables(); const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+  });
+
+  /* Broken photo -> branded placeholder */
+  document.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => { img.style.visibility = 'hidden'; if (img.parentElement) img.parentElement.style.background = 'var(--primary-100)'; }, { once: true }));
+
+  /* Layered rise (scroll-scrubbed), skipped for reduced motion */
+  const els = document.querySelectorAll('[data-rise]');
+  if (els.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ease = (t) => t * t * (3 - 2 * t);
+    let ticking = false;
+    const update = () => { ticking = false; els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.88)));
+      el.style.setProperty('--p', ease(t).toFixed(4)); }); };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+})();
+</script>
+</body>
+</html>

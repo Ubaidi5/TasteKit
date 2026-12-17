@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kharcha · Invoicing and expenses for creative agencies</title>
+<meta name="description" content="Kharcha is invoicing and expense tracking for design studios, video production houses and marketing agencies of 2 to 25 people. In public beta since September 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,500;1,500&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #BE4807;
+  --secondary: #9D6608;
+  --neutral-tint: #898065;
+  --primary-50: #FEF4F1; --primary-100: #FFE9E1; --primary-200: #FFD3C3; --primary-300: #FFB294; --primary-400: #F6895E;
+  --primary-500: #DF6632; --primary-600: #BE4807; --primary-700: #983701; --primary-800: #762901; --primary-900: #551B00; --primary-950: #320D00;
+  --neutral-50: #FBFAF7; --neutral-100: #F4F2EE; --neutral-200: #DEDCD6; --neutral-300: #C9C7C1; --neutral-400: #A4A19B;
+  --neutral-500: #7D7A73; --neutral-600: #605D56; --neutral-700: #47453E; --neutral-800: #2D2B25; --neutral-900: #191713; --neutral-950: #0C0B08;
+  --bg: var(--neutral-100);
+  --surface: var(--neutral-50);
+  --text: var(--neutral-900);
+  --muted: var(--neutral-600);
+  --border: var(--neutral-900);
+  --accent: var(--neutral-900);
+  --accent-text: var(--neutral-100);
+  --highlight: var(--primary-600);
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "Azeret Mono", ui-monospace, monospace;
+  --radius: 0px;
+  --radius-pill: 999px;
+  --control-sm: 36px; --control-md: 40px; --control-lg: 48px;
+  --touch-min: 44px;
+  --space-section: 96px;
+  --ease: cubic-bezier(.19, 1, .22, 1);
+  --shadow-overlay: 0 12px 32px -12px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.06);
+  --pad: clamp(20px, 4vw, 56px);
+  --max: 1280px;
+  --bar: 64px;
+}
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --primary-100: oklch(from var(--primary) 0.95 min(calc(c * 0.22), 0.026) h);
+    --primary-200: oklch(from var(--primary) 0.9 min(calc(c * 0.42), 0.054) h);
+    --primary-500: oklch(from var(--primary) 0.65 min(calc(c * 1), 0.196) h);
+    --primary-600: var(--primary);
+    --primary-800: oklch(from var(--primary) 0.39 min(calc(c * 0.8), 0.117) h);
+    --neutral-50: oklch(from var(--neutral-tint) 0.985 0.004 h);
+    --neutral-100: oklch(from var(--neutral-tint) 0.962 0.0065 h);
+    --neutral-200: oklch(from var(--neutral-tint) 0.895 0.008 h);
+    --neutral-300: oklch(from var(--neutral-tint) 0.83 0.009 h);
+    --neutral-400: oklch(from var(--neutral-tint) 0.71 0.01 h);
+    --neutral-500: oklch(from var(--neutral-tint) 0.58 0.011 h);
+    --neutral-600: oklch(from var(--neutral-tint) 0.48 0.012 h);
+    --neutral-700: oklch(from var(--neutral-tint) 0.39 0.012 h);
+    --neutral-800: oklch(from var(--neutral-tint) 0.29 0.011 h);
+    --neutral-900: oklch(from var(--neutral-tint) 0.205 0.009 h);
+    --neutral-950: oklch(from var(--neutral-tint) 0.15 0.0075 h);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--bar) + 8px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 1.45; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+p, h1, h2, h3, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+li { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; font-synthesis: none; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+h2 sup, .sup { font-family: var(--font-mono); font-size: .3em; font-weight: 500; letter-spacing: 0; vertical-align: top; position: relative; top: .25em; margin-left: .2em; }
+h1 em, h1 i, h2 em, h2 i { font-style: normal; }
+:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; }
+.mono { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
+.sec { padding: var(--space-section) 0; border-top: 1px solid var(--border); }
+.lede { margin-top: 16px; max-width: 56ch; color: var(--muted); font-size: clamp(1rem, .95rem + .25vw, 1.125rem); line-height: 1.5; }
+.tn { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -100px; z-index: 100; padding: 12px 16px; background: var(--text); color: var(--bg); text-decoration: none; }
+.skip:focus { top: 12px; }
+[data-replace] { outline: 1px dashed var(--primary-800); outline-offset: 2px; }
+
+/* Buttons: solid ink rectangles; the main action is the accent */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--control-md); padding: 0 20px; border: 1px solid var(--text); background: var(--text); color: var(--bg); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; transition: background-color .2s var(--ease), color .2s var(--ease), transform .15s cubic-bezier(.4,0,.2,1); }
+.btn:hover { background: var(--bg); color: var(--text); }
+.btn:active { transform: scale(.97); }
+.btn--lg { min-height: var(--control-lg); padding: 0 24px; font-size: 16px; }
+.btn--main { background: var(--primary-600); border-color: var(--primary-600); color: #fff; }
+.btn--main:hover { background: var(--primary-800); border-color: var(--primary-800); color: #fff; }
+.btn--ghost { background: transparent; color: var(--text); }
+.btn--ghost:hover { background: var(--text); color: var(--bg); }
+.tl { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.tl:hover { text-decoration-thickness: 2px; }
+
+/* Announcement */
+.note { background: var(--text); color: var(--bg); font-size: 14px; }
+.note .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.note p { padding: 8px 0; }
+.note a { text-underline-offset: 3px; }
+.note button { flex: none; width: 44px; height: 40px; display: grid; place-items: center; margin-right: -12px; }
+.note button svg { width: 16px; height: 16px; }
+
+/* Nav: mega-products */
+.bar { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border); }
+.bar .wrap { height: var(--bar); display: flex; align-items: center; gap: 36px; }
+.logo { font-family: var(--font-display); font-weight: 500; font-size: 24px; letter-spacing: -0.04em; text-decoration: none; display: inline-flex; align-items: baseline; gap: 2px; min-height: 44px; align-items: center; }
+.logo .sup { font-size: 10px; top: -.6em; color: var(--muted); }
+.links { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+.links a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.links a:hover, .dd:hover { text-decoration: underline; text-underline-offset: 6px; }
+.dd { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 500; }
+.dd svg { width: 15px; height: 15px; transition: transform .2s var(--ease); }
+.dd[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dd[aria-expanded="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.bar-end { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: 15px; font-weight: 500; }
+.bar-end a.tl { text-decoration: none; }
+.bar-end a.tl:hover { text-decoration: underline; }
+.mtg { display: none; min-width: 44px; height: 44px; align-items: center; justify-content: center; padding: 0 4px 0 10px; margin-right: -4px; font-weight: 600; font-size: 15px; }
+.panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-overlay); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .12s var(--ease), transform .12s var(--ease), visibility 0s .12s; }
+.panel.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .18s cubic-bezier(.16,1,.3,1), transform .18s cubic-bezier(.16,1,.3,1); }
+.panel .wrap { display: grid; grid-template-columns: 1fr 1fr 300px; gap: 4px 24px; padding-top: 24px; padding-bottom: 28px; }
+.pit { display: grid; grid-template-columns: 32px 1fr; gap: 2px 14px; min-height: 64px; padding: 12px; text-decoration: none; border: 1px solid transparent; }
+.pit:hover { background: var(--text); color: var(--bg); }
+.pit:hover small { color: var(--neutral-300); }
+.pit svg { grid-row: span 2; width: 32px; height: 32px; }
+.pit b { font-size: 15px; font-weight: 600; }
+.pit small { font-size: 13.5px; color: var(--muted); }
+.feat { grid-column: 3; grid-row: 1 / span 3; padding: 20px; background: var(--text); color: var(--bg); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; text-decoration: none; font-size: 14px; }
+.feat b { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.15; letter-spacing: -.01em; }
+.feat span { color: var(--neutral-300); }
+.feat:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.pfoot { grid-column: 1 / span 2; padding: 12px; border-top: 1px solid var(--neutral-200); font-size: 14px; font-weight: 600; }
+.pfoot a { text-underline-offset: 4px; }
+
+/* Phone menu */
+.mmenu { position: fixed; inset: var(--bar) 0 0 0; z-index: 49; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--pad) calc(24px + env(safe-area-inset-bottom)); display: none; flex-direction: column; }
+.mmenu.is-open { display: flex; animation: mfade .2s cubic-bezier(.16,1,.3,1); }
+@keyframes mfade { from { opacity: 0; transform: translateY(-6px); } }
+.mmenu details { border-bottom: 1px solid var(--neutral-300); }
+.mmenu summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 500; list-style: none; cursor: pointer; }
+.mmenu summary::-webkit-details-marker { display: none; }
+.mmenu summary svg { width: 18px; height: 18px; transition: transform .2s var(--ease); }
+.mmenu details[open] summary svg { transform: rotate(180deg); }
+.mmenu .mit { display: block; min-height: 56px; padding: 8px 0; text-decoration: none; }
+.mmenu .mit b { display: block; font-size: 16px; font-weight: 600; }
+.mmenu .mit small { display: block; font-size: 14px; color: var(--muted); }
+.mmenu ul a { min-height: 56px; display: flex; align-items: center; border-bottom: 1px solid var(--neutral-300); font-size: 18px; font-weight: 500; text-decoration: none; }
+.mmenu .mend { margin-top: auto; padding-top: 24px; display: grid; gap: 10px; }
+.mmenu .mend .btn { min-height: 52px; }
+html.locked { overflow: hidden; }
+
+/* Hero: diagram-flow-line */
+.hero { position: relative; isolation: isolate; overflow: clip; padding: clamp(56px, 9vw, 120px) 0 0; }
+.hero-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle, color-mix(in oklch, var(--text) 26%, transparent) 1px, transparent 1.6px) 0 0 / 22px 22px; -webkit-mask: radial-gradient(ellipse 85% 60% at 50% 30%, #000 30%, transparent 85%); mask: radial-gradient(ellipse 85% 60% at 50% 30%, #000 30%, transparent 85%); }
+.hcore { --h1: clamp(2.8rem, 6vw, 5.5rem); --gap: clamp(56px, 6vw, 84px); position: relative; text-align: center; }
+.hero h1 { font-size: var(--h1); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+.hero h1 > span { display: block; overflow: hidden; padding: 0 var(--pad) .08em; }
+.hero h1 > span + span { margin-top: calc(var(--gap) - .08em); color: var(--muted); }
+.hero h1 > span > span { display: block; }
+.js .hero h1 > span > span { transform: translateY(105%); transition: transform 1s cubic-bezier(.16, 1, .3, 1); }
+.js .hero h1.is-in > span > span { transform: none; }
+.js .hero h1.is-in > span:nth-child(2) > span { transition-delay: .1s; }
+.flow { position: absolute; left: 0; right: 0; top: calc(var(--h1) + var(--gap) / 2 - 22px); height: 44px; }
+.flow::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: repeating-linear-gradient(90deg, var(--primary-600) 0 12px, transparent 12px 20px); background-size: 20px 2px; animation: dash 1.2s linear infinite; }
+@keyframes dash { to { background-position: 20px 0; } }
+.flow li { position: absolute; top: 0; height: 44px; display: flex; align-items: center; gap: 10px; padding-right: 10px; background: var(--bg); }
+.flow li:nth-child(1) { left: 5%; } .flow li:nth-child(2) { left: 20%; } .flow li:nth-child(3) { right: 20%; } .flow li:nth-child(4) { right: 5%; }
+.flow li i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--primary-600); background: var(--bg); animation: node 4.8s steps(1) infinite; }
+.flow li:nth-child(2) i { animation-delay: .6s; } .flow li:nth-child(3) i { animation-delay: 1.2s; } .flow li:nth-child(4) i { animation-delay: 1.8s; }
+@keyframes node { 0% { background: var(--bg); } 10%, 80% { background: var(--primary-600); } 100% { background: var(--bg); } }
+.flow li span { display: grid; text-align: left; line-height: 1.25; }
+.flow li small { font-family: var(--font-body); font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; }
+.hsub { margin: 28px auto 0; max-width: 60ch; padding: 0 var(--pad); color: var(--muted); font-size: clamp(1rem, .95rem + .3vw, 1.1875rem); line-height: 1.5; }
+.hact { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 24px; padding: 0 var(--pad); }
+.hprice { margin-top: 14px; padding: 0 var(--pad); font-size: 14px; color: var(--muted); }
+
+/* Drawn product screen */
+.screen-wrap { margin-top: clamp(48px, 7vw, 88px); }
+.screen { position: relative; border: 1px solid var(--border); border-bottom: 0; background: var(--surface); display: grid; grid-template-columns: 200px 1fr 300px; min-height: 380px; font-size: 14px; }
+.screen-cap { position: absolute; right: 12px; top: -30px; color: var(--muted); }
+.s-side { border-right: 1px solid var(--neutral-300); padding: 20px 0; }
+.s-side b { display: block; padding: 0 20px 16px; font-family: var(--font-display); font-weight: 500; font-size: 18px; letter-spacing: -.03em; }
+.s-side span { display: flex; justify-content: space-between; padding: 9px 20px; color: var(--muted); }
+.s-side span.on { background: var(--text); color: var(--bg); }
+.s-main { padding: 24px 28px; min-width: 0; }
+.s-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.s-head h3 { font-size: 22px; letter-spacing: -.02em; }
+.chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--radius-pill); border: 1px solid var(--text); font-size: 12px; font-weight: 500; }
+.chip.dk { background: var(--text); color: var(--bg); }
+.s-meta { margin-top: 6px; color: var(--muted); }
+.s-tbl { width: 100%; margin-top: 20px; border-collapse: collapse; }
+.s-tbl th { text-align: left; font: 500 11px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 0 0 10px; border-bottom: 1px solid var(--text); }
+.s-tbl td { padding: 10px 0; border-bottom: 1px solid var(--neutral-300); }
+.s-tbl td:last-child, .s-tbl th:last-child { text-align: right; }
+.s-tbl tr.tot td { border-bottom: 0; font-weight: 600; font-size: 16px; }
+.s-act { border-left: 1px solid var(--neutral-300); padding: 24px 24px; display: flex; flex-direction: column; gap: 14px; background: var(--bg); }
+.s-act .btn { width: 100%; }
+.s-act ol { display: grid; gap: 0; }
+.s-act li { display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--neutral-300); }
+.s-act li span:last-child { color: var(--muted); }
+
+.sk { display: inline-block; vertical-align: middle; width: var(--w, 56px); height: .7em; background: currentColor; opacity: .28; }
+
+/* Agencies: head-beside-grid */
+.fit .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 48px clamp(32px, 6vw, 96px); align-items: start; }
+.fit dl { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); }
+.fit .c { padding: clamp(24px, 3vw, 44px) clamp(16px, 3vw, 40px) clamp(24px, 3vw, 40px) 0; display: flex; flex-direction: column; }
+.fit .c:nth-child(odd) { border-right: 1px solid var(--border); }
+.fit .c:nth-child(even) { padding-left: clamp(16px, 3vw, 40px); }
+.fit .c:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+.fit .c.on { background: var(--neutral-200); padding-left: clamp(16px, 3vw, 40px); }
+.fit dd.n { order: -1; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 5vw, 4.75rem); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.fit dt { margin-top: 14px; font-size: 16px; font-weight: 500; }
+.fit dd.p { margin-top: 8px; color: var(--muted); font-size: 12px; }
+
+/* Statement scrub */
+.scrub { --p: 1; --scrub-dim: .16; height: 240vh; height: 240svh; position: relative; border-top: 1px solid var(--border); }
+.scrub-stage { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100svh - var(--bar)); display: grid; align-content: center; gap: 2rem; }
+.scrub-label { color: var(--muted); }
+.scrub-text { max-width: 24ch; font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 5vw, 4.75rem); line-height: 1.05; letter-spacing: -.03em; }
+.scrub-text .w { opacity: clamp(var(--scrub-dim), calc(var(--p) * var(--n) - var(--i)), 1); }
+
+/* Product: bento-proof-tiles */
+.feat-h h2 span { display: block; color: var(--muted); }
+.bento { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.tile { position: relative; overflow: hidden; border: 1px solid var(--border); background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.tile .art { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.tile h3 { font-family: var(--font-body); font-weight: 600; font-size: 18px; line-height: 1.25; letter-spacing: -.01em; }
+.tile .tt p { margin-top: 6px; font-size: 15px; color: var(--muted); max-width: 46ch; }
+.tile .cap { color: var(--muted); font-size: 11px; }
+.t1 { grid-column: 1 / 6; grid-row: 1 / 4; background: var(--text); color: var(--bg); }
+.t1 .tt p, .t1 .cap { color: var(--neutral-300); }
+.t2 { grid-column: 6 / 9; grid-row: 1; }
+.t3 { grid-column: 9 / 13; grid-row: 1; }
+.t4 { grid-column: 6 / 11; grid-row: 2; }
+.t5 { grid-column: 11 / 13; grid-row: 2 / 4; }
+.t6 { grid-column: 6 / 11; grid-row: 3; }
+.big { font-family: var(--font-display); font-weight: 500; font-size: clamp(4rem, 7vw, 5.5rem); line-height: .9; letter-spacing: -.05em; }
+.big small { font-size: .3em; letter-spacing: -.01em; margin-left: 6px; }
+.curs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+/* t1: quote -> invoice */
+.qi { display: grid; gap: 12px; }
+.doc { border: 1px solid var(--neutral-600); padding: 16px; font-size: 13px; }
+.doc .dh { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 10px; }
+.doc .dh b { font-family: var(--font-display); font-weight: 500; font-size: 17px; letter-spacing: -.01em; }
+.doc .chip { border-color: var(--neutral-300); }
+.doc .chip.inv { background: var(--bg); color: var(--text); border-color: var(--bg); }
+.doc .ln { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--neutral-700); color: var(--neutral-300); }
+.doc .ln.t { color: var(--bg); font-weight: 600; }
+.arrow { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--neutral-300); }
+.arrow::before, .arrow::after { content: ""; flex: 1; height: 1px; background: var(--neutral-600); }
+.arrow b { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--bg); color: var(--bg); font-weight: 600; }
+.doc.inv { border-color: var(--bg); background: color-mix(in oklch, var(--bg) 6%, transparent); }
+/* t3: reminders */
+.msgs { display: grid; gap: 10px; font-size: 13.5px; }
+.msg { border: 1px solid var(--neutral-300); padding: 12px 14px; background: var(--bg); }
+.msg .mono { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10.5px; margin-bottom: 6px; }
+.msg.wa { margin-left: 18%; border-color: var(--text); }
+/* t4: profit bars */
+.pbars { display: grid; gap: 14px; }
+.pbar { display: grid; grid-template-columns: minmax(84px, 120px) 1fr; gap: 12px; align-items: center; font-size: 13.5px; }
+.pbar .track { display: flex; height: 18px; border: 1px solid var(--text); }
+.pbar .track i { display: block; height: 100%; }
+.pbar .h { background: var(--neutral-700); } .pbar .e { background: var(--neutral-400); } .pbar .pr { background: repeating-linear-gradient(315deg, var(--neutral-300) 0 1px, transparent 0 50%) 0 0 / 6px 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border: 1px solid var(--text); }
+/* t5: receipt */
+.rcpt { align-self: center; width: min(100%, 220px); margin: 0 auto; background: var(--bg); border: 1px solid var(--text); padding: 16px 14px 22px; font: 400 12px/1.5 var(--font-mono); transform: rotate(-2deg); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 90% 100%, 80% calc(100% - 8px), 70% 100%, 60% calc(100% - 8px), 50% 100%, 40% calc(100% - 8px), 30% 100%, 20% calc(100% - 8px), 10% 100%, 0 calc(100% - 8px)); }
+.rcpt p { display: flex; justify-content: space-between; align-items: center; gap: 6px; white-space: nowrap; }
+.rcpt .hr { border-top: 1px dashed var(--neutral-500); margin-top: 6px; padding-top: 6px; font-weight: 500; }
+.tag { margin: 14px auto 0; display: flex; justify-content: center; }
+.tag .chip { background: var(--text); color: var(--bg); }
+/* t6: calendar */
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; max-width: 360px; font: 500 12px/1 var(--font-mono); text-align: center; }
+.cal span { padding: 7px 0; border: 1px solid var(--neutral-300); }
+.cal span.h { border: 0; color: var(--muted); font-size: 10px; }
+.cal span.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.t6 { flex-direction: row; align-items: center; gap: 28px; }
+.t6 .art { flex: 0 1 360px; }
+
+/* Security: inverted band, numbered statements */
+.dark { background: var(--neutral-950); color: var(--neutral-100); border-top: 0; }
+.dark .lede { color: var(--neutral-300); }
+.secg { display: grid; grid-template-columns: 5fr 7fr; gap: 48px clamp(32px, 6vw, 96px); }
+.nums li { display: grid; grid-template-columns: auto 1fr; gap: 4px 24px; padding: 28px 0; border-top: 1px solid var(--neutral-700); }
+.nums li:last-child { border-bottom: 1px solid var(--neutral-700); }
+.nums .k { grid-row: span 2; font-family: var(--font-mono); font-size: 13px; color: var(--neutral-400); padding-top: 10px; }
+.nums b { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.05; letter-spacing: -.02em; }
+.nums p { color: var(--neutral-300); max-width: 52ch; }
+
+/* Beta: result-cards with honest placeholders */
+.cards { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { border: 1px solid var(--border); background: var(--surface); padding: 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.card.dk { background: var(--text); color: var(--bg); }
+.card.dk p { color: var(--neutral-300); }
+.card .r { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -.04em; }
+.card .rl { font-size: 14px; padding-bottom: 16px; border-bottom: 1px solid currentColor; }
+.card .ph { min-height: 64px; display: grid; place-items: end start; padding: 10px 12px; background: var(--primary-100); color: var(--primary-800); font: 500 12px/1.3 var(--font-mono); position: relative; }
+.card .ph::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(315deg, color-mix(in oklch, var(--primary-800) 16%, transparent) 0 1px, transparent 0 50%) 0 0 / 10px 10px; }
+.card .ph span { position: relative; }
+.card .q { color: var(--muted); font-size: 15px; }
+.card .who { margin-top: auto; font-size: 14px; }
+.card .who b { display: block; font-weight: 600; color: var(--text); }
+.card.dk .who b { color: var(--bg); }
+.card .lab { color: var(--primary-800); }
+
+/* Pricing: bill-preview */
+.price .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 48px clamp(32px, 6vw, 96px); align-items: start; }
+.ctrls { margin-top: 36px; display: grid; gap: 28px; }
+.ctl label, .ctl .lbl { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 500; }
+.ctl output { font-family: var(--font-mono); font-weight: 500; font-size: 15px; }
+.ctl output small { color: var(--muted); font-size: 12px; margin-left: 8px; }
+.row { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+.step { flex: none; width: 44px; height: 44px; border: 1px solid var(--text); display: grid; place-items: center; font-size: 20px; line-height: 1; }
+.step:hover { background: var(--text); color: var(--bg); }
+input[type="range"] { flex: 1; min-width: 0; height: 44px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(var(--text), var(--text)) 0 0 / var(--fill, 50%) 100% no-repeat, var(--neutral-300); }
+input[type="range"]::-moz-range-track { height: 2px; background: var(--neutral-300); }
+input[type="range"]::-moz-range-progress { height: 2px; background: var(--text); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -9px; border-radius: 50%; background: var(--text); border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--text); }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--text); border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--text); }
+.seg { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--text); }
+.seg label { position: relative; min-height: 44px; display: grid; place-items: center; font-weight: 500; font-size: 15px; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { position: absolute; inset: 0; display: grid; place-items: center; }
+.seg input:checked + span { background: var(--text); color: var(--bg); }
+.seg input:focus-visible + span { outline: 2px solid var(--highlight); outline-offset: 2px; }
+.chk { display: flex !important; justify-content: flex-start !important; align-items: center !important; gap: 12px; min-height: 44px; cursor: pointer; }
+.chk input { width: 20px; height: 20px; accent-color: var(--neutral-900); flex: none; margin: 0; }
+.bill { background: var(--surface); border: 1px solid var(--border); padding: clamp(24px, 3vw, 36px) clamp(20px, 3vw, 36px) 32px; font: 400 14px/1.5 var(--font-mono); }
+.bill .tp { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--text); }
+.bill .tp b { font: 500 22px/1 var(--font-display); letter-spacing: -.03em; }
+.bill table { width: 100%; margin-top: 8px; border-collapse: collapse; }
+.bill td { padding: 9px 0; vertical-align: top; border-bottom: 1px dashed var(--neutral-400); }
+.bill td:last-child { text-align: right; white-space: nowrap; padding-left: 12px; }
+.bill td small { display: block; color: var(--muted); font-size: 12px; }
+.bill .tot { margin-top: 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.bill .tot b { font: 500 clamp(2.5rem, 4vw, 3rem)/1 var(--font-display); letter-spacing: -.04em; }
+.bill .tot small { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
+.bill .btn { margin-top: 24px; width: 100%; white-space: normal; text-align: center; padding: 10px 20px; font-family: var(--font-body); }
+.bill .ft { margin-top: 12px; text-align: center; color: var(--muted); font-size: 12px; }
+.plans { margin-top: 40px; border-top: 1px solid var(--border); }
+.plans li { display: grid; grid-template-columns: 110px 120px 1fr; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--neutral-300); font-size: 15px; }
+.plans b { font-weight: 600; }
+.plans .pr { font-family: var(--font-mono); font-size: 14px; }
+.plans span:last-child { color: var(--muted); }
+
+/* Footer: statement-glow-panel */
+.foot { background: radial-gradient(60% 40% at 50% 0%, color-mix(in oklch, var(--primary-900, #551B00) 70%, var(--neutral-950)) 0%, var(--neutral-950) 70%); color: var(--neutral-100); padding: clamp(16px, 3vw, 40px) 0 calc(24px + env(safe-area-inset-bottom)); }
+.gpanel { position: relative; overflow: hidden; isolation: isolate; text-align: center; padding: clamp(72px, 10vw, 128px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 104px); background: radial-gradient(60% 70% at 50% 0%, color-mix(in oklch, var(--primary-500) 26%, transparent), transparent 70%), var(--neutral-950); border: 1px solid color-mix(in oklch, var(--primary-500) 22%, transparent); }
+.gpanel::before { content: ""; position: absolute; left: 50%; top: 0; width: 96px; height: 3px; margin-left: -48px; background: var(--primary-500); box-shadow: 0 0 24px 6px color-mix(in oklch, var(--primary-500) 55%, transparent); }
+.gpanel .arc { position: absolute; z-index: -1; width: 62%; aspect-ratio: 9 / 11; border-radius: 50%; border: 1.5px solid color-mix(in oklch, var(--primary-500) 40%, transparent); top: 18%; }
+.gpanel .arc.l { left: -44%; } .gpanel .arc.r { right: -44%; }
+.gpanel h2 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); line-height: 1.06; letter-spacing: -.03em; max-width: 18ch; margin: 0 auto; }
+.gpanel p { margin: 20px auto 0; max-width: 52ch; color: var(--neutral-300); font-size: clamp(1rem, .95rem + .3vw, 1.125rem); line-height: 1.6; }
+.gpanel .go { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 24px; }
+.gpanel .btn--main { box-shadow: inset 0 2px 0 rgb(255 255 255 / .22); }
+.gpanel .tl { color: var(--neutral-100); }
+.fcols { margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 32px; }
+.fcols .logo { font-size: 30px; }
+.fcols .desc { margin-top: 12px; color: var(--neutral-300); max-width: 34ch; }
+.fcols h3 { font-family: var(--font-body); font-weight: 600; font-size: 16px; margin-bottom: 8px; }
+.fcols ul a, .fcols ul span.x { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--neutral-300); text-decoration: none; }
+.fcols ul a:hover { color: var(--neutral-50); text-decoration: underline; text-underline-offset: 4px; }
+.fcols svg { width: 16px; height: 16px; color: var(--primary-500); flex: none; }
+.fcols [data-replace] { outline-color: var(--primary-400); }
+.copy { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--neutral-800); text-align: center; font-size: 14px; color: var(--neutral-400); }
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .links, .bar-end .tl { display: none; }
+  .mtg { display: inline-flex; }
+  .bar .wrap { gap: 12px; }
+  .bar-end { gap: 6px; }
+  .bar-end .btn { min-height: var(--control-sm); padding: 0 14px; position: relative; }
+  .bar-end .btn::after { content: ""; position: absolute; inset: -4px 0; }
+  .panel { display: none; }
+  .screen { grid-template-columns: 1fr 260px; }
+  .s-side { display: none; }
+  .bento { grid-template-columns: 1fr 1fr; }
+  .t1, .t4, .t6 { grid-column: 1 / -1; grid-row: auto; }
+  .t2, .t3, .t5 { grid-column: auto; grid-row: auto; }
+  .t1 .qi { grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .t1 .arrow { flex-direction: column; } .t1 .arrow::before, .t1 .arrow::after { width: 1px; height: 24px; flex: none; }
+  .fcols { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+  :root { --space-section: 56px; --bar: 60px; }
+  h2 { line-height: 1.25; letter-spacing: 0; }
+  .hcore { text-align: left; --h1: clamp(2.6rem, 12vw, 3.4rem); display: flex; flex-direction: column; }
+  .hcore .hsub { order: 1; } .hcore .flow { order: 2; } .hcore .hact { order: 3; } .hcore .hprice { order: 4; }
+  .hero { padding-top: 40px; }
+  .hero h1 { line-height: 1.05; }
+  .hero h1 > span + span { margin-top: 0; }
+  .hsub, .hact, .hprice { padding-left: var(--pad); padding-right: var(--pad); margin-left: 0; text-align: left; }
+  .hsub { margin-top: 16px; }
+  .flow { position: relative; top: auto; height: auto; margin: 24px var(--pad) 0; padding-left: 36px; display: grid; }
+  .flow::before { left: 10px; right: auto; top: 12px; bottom: -24px; width: 2px; height: auto; margin: 0; background: repeating-linear-gradient(180deg, var(--primary-600) 0 8px, transparent 8px 14px); background-size: 2px 14px; animation-name: dashv; }
+  @keyframes dashv { to { background-position: 0 14px; } }
+  .flow li { position: relative; left: auto !important; right: auto !important; height: auto; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--neutral-300); }
+  .flow li i { position: absolute; left: -36px; }
+  .flow li span { display: flex; justify-content: space-between; align-items: baseline; width: 100%; gap: 12px; }
+  .hact { justify-content: flex-start; margin-top: 24px; position: relative; }
+  .hact .btn--main { width: 100%; min-height: 52px; }
+  .screen-wrap { margin-top: 48px; }
+  .screen-wrap .wrap { padding: 0; }
+  .screen { grid-template-columns: 1fr; border-left: 0; border-right: 0; min-height: 0; }
+  .screen-cap { right: var(--pad); }
+  .s-main { padding: 20px var(--pad); }
+  .s-act { border-left: 0; border-top: 1px solid var(--neutral-300); padding: 20px var(--pad); }
+  .s-act ol { display: none; }
+  .s-tbl .hide { display: none; }
+  .fit .wrap, .secg, .price .wrap { grid-template-columns: 1fr; }
+  .fit dl { order: 0; }
+  .fit .c:nth-child(odd) { padding-right: 12px; }
+  .fit .c:nth-child(even) { padding-left: 14px; }
+  .fit .c.on { padding-left: 12px; }
+  .fit dd.n { font-size: clamp(2rem, 10vw, 2.6rem); }
+  .fit dt { font-size: 14px; margin-top: 8px; }
+  .fit dd.p { font-size: 10px; }
+  .bento { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .t1, .t3, .t4, .t6 { grid-column: 1 / -1; }
+  .t2 { order: -2; grid-column: 1 / -1; } .t1 { order: -1; }
+  .t5 { grid-column: 1 / -1; }
+  .tile { padding: 20px; }
+  .t1 .qi { grid-template-columns: 1fr; }
+  .t1 .arrow { flex-direction: row; } .t1 .arrow::before, .t1 .arrow::after { width: auto; height: 1px; flex: 1; }
+  .t1 .doc.q .ln:nth-of-type(n+3) { display: none; }
+  .t6 { flex-direction: column; align-items: stretch; }
+  .t6 .art { flex: none; }
+  .msg.wa { margin-left: 8%; }
+  .pbar { grid-template-columns: 1fr; gap: 6px; }
+  .cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; gap: 12px; margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); padding: 0 var(--pad) 4px; scroll-padding: 0 var(--pad); scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .cards .card { flex: none; width: 84%; scroll-snap-align: start; }
+  .count { display: flex !important; }
+  .plans li { grid-template-columns: 1fr auto; }
+  .plans span:last-child { grid-column: 1 / -1; }
+  .fcols { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .fcols .fb, .fcols .fc { grid-column: 1 / -1; }
+  .gpanel .btn--main { width: 100%; min-height: 52px; }
+  .gpanel h2 { font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.1; }
+}
+.count { display: none; justify-content: space-between; align-items: center; margin-top: 12px; font: 500 12px/1 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
+@media (max-width: 380px) {
+  .bar-end .btn { padding: 0 10px; font-size: 14px; }
+  .logo { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .flow::before { animation: none; }
+  .flow li i { animation: none; background: var(--primary-600); }
+  .js .hero h1 > span > span { transform: none; transition: none; }
+  .scrub { height: auto; }
+  .scrub-stage { position: static; height: auto; padding-block: 16vh; }
+  .scrub-text .w { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="note" id="note" role="region" aria-label="Announcement">
+  <div class="wrap">
+    <p>Kharcha has been in public beta since September 2026. <a href="https://cal.example/kharcha/demo">Book a demo</a></p>
+    <button type="button" aria-label="Dismiss announcement" data-dismiss><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</div>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="logo" href="#main" aria-label="Kharcha, back to top">Kharcha<span class="sup">beta</span></a>
+    <nav aria-label="Main">
+      <ul class="links">
+        <li><button type="button" class="dd" aria-expanded="false" aria-controls="product-panel" data-dd>Product<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></li>
+        <li><a href="#agencies">Who it's for</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+    </nav>
+    <div class="bar-end">
+      <a class="tl" href="https://cal.example/kharcha/demo">Book a demo</a>
+      <a class="btn" href="https://app.kharcha.example/signup">Start free</a>
+      <button type="button" class="mtg" aria-expanded="false" aria-controls="mmenu" data-menu><span data-menu-label>Menu</span></button>
+    </div>
+  </div>
+  <div class="panel" id="product-panel">
+    <div class="wrap">
+      <a class="pit" href="#product"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"/><path d="M19 4v5h5M12 15h8M12 19h8M12 23h5"/></svg><b>Quote to invoice</b><small>An accepted quote becomes an invoice in one click</small></a>
+      <a class="pit" href="#product"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="7" width="22" height="20"/><path d="M5 12h22M11 4v6M21 4v6M14 18h4v4h-4z"/></svg><b>Retainers</b><small>Recurring retainers bill on the date you set</small></a>
+      <a class="pit" href="#product"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h22v14H14l-6 5v-5H5z"/><path d="M10 13h12M10 17h8"/></svg><b>Reminders</b><small>Payment reminders by email and WhatsApp</small></a>
+      <a class="pit" href="#product"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 4h14v24l-3.5-2-3.5 2-3.5-2L9 28z"/><path d="M13 10h6M13 14h6M13 18h4"/></svg><b>Expenses</b><small>Receipt photos, tagged to a client project</small></a>
+      <a class="pit" href="#product"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 27h22M8 27V17M14 27V11M20 27V14M26 27V6"/></svg><b>Project profit</b><small>Billed, minus hours and expenses</small></a>
+      <a class="pit" href="#product"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c3.5 3.5 3.5 18.5 0 22M16 5c-3.5 3.5-3.5 18.5 0 22"/></svg><b>Currencies and tax</b><small>PKR, USD, GBP and AED, tax lines per invoice</small></a>
+      <a class="feat" href="#pricing"><span class="mono">Agency plan</span><b>Project profit reports and an accountant login, for up to 25 users.</b><span>USD 49 a month →</span></a>
+      <p class="pfoot"><a href="#product">See all six in action →</a></p>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menu">
+  <details open>
+    <summary>Product<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <a class="mit" href="#product"><b>Quote to invoice</b><small>One click from an accepted quote</small></a>
+    <a class="mit" href="#product"><b>Retainers</b><small>Bill on the date you set</small></a>
+    <a class="mit" href="#product"><b>Reminders</b><small>By email and WhatsApp</small></a>
+    <a class="mit" href="#product"><b>Expenses</b><small>Receipt photos, tagged to a project</small></a>
+    <a class="mit" href="#product"><b>Project profit</b><small>Billed, minus hours and expenses</small></a>
+  </details>
+  <ul>
+    <li><a href="#agencies">Who it's for</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <div class="mend">
+    <a class="btn btn--ghost btn--lg" href="https://cal.example/kharcha/demo">Book a demo</a>
+    <a class="btn btn--lg" href="https://app.kharcha.example/signup">Start free on Solo</a>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-art" aria-hidden="true"></div>
+    <div class="hcore">
+      <h1 id="hero-h" data-reveal><span><span>Invoices and expenses</span></span><span><span>for creative agencies</span></span></h1>
+      <ol class="flow" aria-label="How a project moves through Kharcha">
+        <li><i aria-hidden="true"></i><span class="mono">01 Quote<small>accepted</small></span></li>
+        <li><i aria-hidden="true"></i><span class="mono">02 Invoice<small>one click</small></span></li>
+        <li><i aria-hidden="true"></i><span class="mono">03 Reminder<small>email, WhatsApp</small></span></li>
+        <li><i aria-hidden="true"></i><span class="mono">04 Profit<small>per project</small></span></li>
+      </ol>
+      <p class="hsub">Kharcha turns an accepted quote into an invoice in one click, chases payment by email and WhatsApp, and shows what each client project earned after hours and expenses.</p>
+      <div class="hact">
+        <a class="btn btn--main btn--lg" href="https://app.kharcha.example/signup">Start free on Solo</a>
+        <a class="tl" href="https://cal.example/kharcha/demo">Book a demo</a>
+      </div>
+      <p class="hprice">Solo is free for 1 user and 5 invoices a month. Studio is USD 19 a month for up to 5 users.</p>
+    </div>
+
+    <div class="screen-wrap">
+      <div class="wrap">
+        <div class="screen" role="img" aria-label="Drawing of the Kharcha quote screen: an accepted quote with three line items and a tax line, and a button to convert it into an invoice.">
+          <span class="screen-cap mono" aria-hidden="true">Drawn screen · illustration</span>
+          <div class="s-side" aria-hidden="true">
+            <b>Kharcha</b>
+            <span class="on">Quotes <em class="tn">4</em></span><span>Invoices</span><span>Retainers</span><span>Expenses</span><span>Projects</span><span>Clients</span>
+          </div>
+          <div class="s-main" aria-hidden="true">
+            <div class="s-head"><h3>Quote Q-0142</h3><span class="chip dk">Accepted</span><span class="chip">PKR</span></div>
+            <p class="s-meta">Client project: brand film, phase 2</p>
+            <table class="s-tbl">
+              <thead><tr><th>Item</th><th class="hide">Qty</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Script and storyboard</td><td class="hide tn">1</td><td><i class="sk" style="--w:64px"></i></td></tr>
+                <tr><td>Shoot day</td><td class="hide tn">2</td><td><i class="sk" style="--w:64px"></i></td></tr>
+                <tr><td>Edit and colour grade</td><td class="hide tn">1</td><td><i class="sk" style="--w:64px"></i></td></tr>
+                <tr><td>Sales tax (rate per invoice)</td><td class="hide"></td><td><i class="sk" style="--w:56px"></i></td></tr>
+                <tr class="tot"><td>Total</td><td class="hide"></td><td>PKR <i class="sk" style="--w:80px"></i></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="s-act" aria-hidden="true">
+            <span class="btn">Convert to invoice</span>
+            <ol>
+              <li><span>Reminder</span><span>Email + WhatsApp</span></li>
+              <li><span>Currency</span><span>PKR</span></li>
+              <li><span>Project</span><span>Brand film</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec fit" id="agencies" aria-labelledby="fit-h">
+    <div class="wrap">
+      <div>
+        <h2 id="fit-h">Agencies<span class="sup">2–25</span></h2>
+        <p class="lede">Kharcha is built for design studios, video production houses and marketing agencies with 2 to 25 people, billing clients in PKR, USD, GBP or AED.</p>
+        <p class="lede">One person can run it on the free Solo plan; a team of five fits Studio, and Agency covers up to 25 people with an accountant login.</p>
+        <a class="tl" href="#pricing" style="margin-top:16px">Compare the three plans →</a>
+      </div>
+      <dl>
+        <div class="c on"><dt>people per agency</dt><dd class="n tn">2–25</dd><dd class="p mono">The team size Kharcha is made for</dd></div>
+        <div class="c"><dt>currencies</dt><dd class="n tn">4</dd><dd class="p mono">PKR · USD · GBP · AED</dd></div>
+        <div class="c"><dt>from quote to invoice</dt><dd class="n">1 click</dd><dd class="p mono">With tax lines per invoice</dd></div>
+        <div class="c"><dt>off when paid yearly</dt><dd class="n tn">20%</dd><dd class="p mono">Studio and Agency plans</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scrub" aria-labelledby="scrub-label">
+    <div class="scrub-stage wrap">
+      <p class="scrub-label mono" id="scrub-label">Why Kharcha</p>
+      <p class="scrub-text">An agency should know what each client project earned: the amount billed, minus the hours the team put in, minus every receipt paid along the way.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="product" aria-labelledby="prod-h">
+    <div class="wrap">
+      <div class="feat-h">
+        <h2 id="prod-h">Product<span class="sup" style="display:inline;color:var(--text)">06</span><span>Six jobs Kharcha does between the quote and the profit report.</span></h2>
+      </div>
+      <div class="bento">
+        <article class="tile t1">
+          <div class="art" aria-hidden="true">
+            <div class="qi">
+              <div class="doc q"><div class="dh"><b>Quote Q-0142</b><span class="chip">Accepted</span></div>
+                <p class="ln"><span>Script and storyboard</span><i class="sk" style="--w:56px"></i></p>
+                <p class="ln"><span>Shoot day × 2</span><i class="sk" style="--w:56px"></i></p>
+                <p class="ln"><span>Edit and grade</span><i class="sk" style="--w:56px"></i></p>
+              </div>
+              <p class="arrow"><b>Convert</b></p>
+              <div class="doc inv"><div class="dh"><b>Invoice INV-0089</b><span class="chip inv">Draft</span></div>
+                <p class="ln"><span>3 lines + tax</span><span class="tn">from Q-0142</span></p>
+                <p class="ln t"><span>Total</span><span>PKR <i class="sk" style="--w:64px"></i></span></p>
+              </div>
+            </div>
+            <p class="cap mono" style="margin-top:14px">Drawn screen · illustration</p>
+          </div>
+          <div class="tt"><h3>Turn a quote into an invoice</h3><p>An accepted quote becomes an invoice in one click, so nothing is typed twice.</p></div>
+        </article>
+
+        <article class="tile t2">
+          <div class="art"><p class="big tn">4<small>currencies</small></p>
+            <div class="curs"><span class="chip">PKR</span><span class="chip">USD</span><span class="chip">GBP</span><span class="chip">AED</span></div></div>
+          <div class="tt"><h3>Bill in the client's currency</h3><p>Each invoice carries its own currency and its own tax lines.</p></div>
+        </article>
+
+        <article class="tile t3">
+          <div class="art msgs" aria-hidden="true">
+            <div class="msg"><p class="mono"><span>Email</span><span>Sample</span></p>Reminder: invoice INV-0089 for the brand film is due.</div>
+            <div class="msg wa"><p class="mono"><span>WhatsApp</span><span>Sample</span></p>Hi, a reminder that INV-0089 is due. The payment link is in your email.</div>
+          </div>
+          <div class="tt"><h3>Send reminders by email and WhatsApp</h3><p>Payment reminders go out on both channels from the same invoice.</p></div>
+        </article>
+
+        <article class="tile t4">
+          <div class="art" aria-hidden="true">
+            <div class="pbars">
+              <div class="pbar"><span>Brand film</span><span class="track"><i class="h" style="width:38%"></i><i class="e" style="width:14%"></i><i class="pr" style="width:48%"></i></span></div>
+              <div class="pbar"><span>Web redesign</span><span class="track"><i class="h" style="width:55%"></i><i class="e" style="width:6%"></i><i class="pr" style="width:39%"></i></span></div>
+              <div class="pbar"><span>Launch campaign</span><span class="track"><i class="h" style="width:61%"></i><i class="e" style="width:27%"></i><i class="pr" style="width:12%"></i></span></div>
+            </div>
+            <p class="legend" style="margin-top:14px"><span><i style="background:var(--neutral-700)"></i>Hours</span><span><i style="background:var(--neutral-400)"></i>Expenses</span><span><i class="pr" style="background:repeating-linear-gradient(315deg, var(--neutral-300) 0 1px, transparent 0 50%) 0 0 / 6px 6px"></i>Profit</span><span class="mono" style="font-size:10.5px">Illustration</span></p>
+          </div>
+          <div class="tt"><h3>See each project's profit</h3><p>What you billed, minus the team's hours and the expenses, for every client project.</p></div>
+        </article>
+
+        <article class="tile t5">
+          <div class="art" aria-hidden="true">
+            <div class="rcpt"><p style="justify-content:center;font-weight:500">RECEIPT</p><p><span>Camera hire</span><i class="sk" style="--w:32px"></i></p><p><span>Lens kit</span><i class="sk" style="--w:32px"></i></p><p class="hr"><span>Total</span><span>PKR <i class="sk" style="--w:48px"></i></span></p></div>
+            <p class="tag"><span class="chip">Project: Brand film</span></p>
+          </div>
+          <div class="tt"><h3>Photograph a receipt</h3><p>Expenses come from receipt photos, tagged to the client project they belong to.</p></div>
+        </article>
+
+        <article class="tile t6">
+          <div class="art" aria-hidden="true">
+            <div class="cal">
+              <span class="h">M</span><span class="h">T</span><span class="h">W</span><span class="h">T</span><span class="h">F</span><span class="h">S</span><span class="h">S</span>
+              <span>1</span><span>2</span><span>3</span><span>4</span><span class="on">5</span><span>6</span><span>7</span>
+              <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+            </div>
+          </div>
+          <div class="tt"><p class="mono" style="color:var(--muted);margin-bottom:10px">Retainer · bills on the 5th (example)</p><h3>Bill retainers on your date</h3><p>Recurring retainers send their invoice on the date you set, without anyone remembering to.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="security" aria-labelledby="sec-h">
+    <div class="wrap secg">
+      <div>
+        <h2 id="sec-h">Security<span class="sup">03</span></h2>
+        <p class="lede">Client rates, invoices and receipts are an agency's most private numbers, so Kharcha keeps three plain promises about them.</p>
+      </div>
+      <ol class="nums">
+        <li><span class="k">01</span><b>Stored encrypted</b><p>Invoices, clients, expenses and receipt photos are stored encrypted.</p></li>
+        <li><span class="k">02</span><b>Export everything as CSV</b><p>Take all of your data out as CSV files at any time, from inside the app.</p></li>
+        <li><span class="k">03</span><b>No ads</b><p>Kharcha shows no ads. The plans below are how it is paid for.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="beta" aria-labelledby="beta-h">
+    <div class="wrap">
+      <h2 id="beta-h">Beta</h2>
+      <p class="lede">Kharcha opened its public beta in September 2026. The first agency results will go here once they are measured and the agencies approve them.</p>
+      <div class="cards" id="cards">
+        <article class="card dk">
+          <p class="r">Sep 2026</p>
+          <p class="rl">Public beta opened</p>
+          <p>The interface is being redesigned during the beta, so the screens on this page are drawings, not screenshots.</p>
+          <p class="who"><b>Kharcha</b>Invoicing and expenses for creative agencies</p>
+        </article>
+        <article class="card" data-replace="Beta: first customer result with the agency's approval">
+          <p class="mono lab">Placeholder</p>
+          <div class="ph"><span>[REPLACE] measured result, e.g. days to get paid, with its period</span></div>
+          <p class="q">[REPLACE] a 3–4 line quote from a beta agency explaining the result.</p>
+          <p class="who"><b>[REPLACE] Name, role</b>[REPLACE] Agency name and logo</p>
+        </article>
+        <article class="card" data-replace="Beta: second customer result with the agency's approval">
+          <p class="mono lab">Placeholder</p>
+          <div class="ph"><span>[REPLACE] measured result, e.g. hours saved a month on billing</span></div>
+          <p class="q">[REPLACE] a 3–4 line quote from a second beta agency.</p>
+          <p class="who"><b>[REPLACE] Name, role</b>[REPLACE] Agency name and logo</p>
+        </article>
+      </div>
+      <p class="count" aria-hidden="true"><span data-count>1 / 3</span><span>Swipe</span></p>
+    </div>
+  </section>
+
+  <section class="sec price" id="pricing" aria-labelledby="price-h">
+    <div class="wrap">
+      <div>
+        <h2 id="price-h">Pricing<span class="sup">03</span></h2>
+        <p class="lede">Set your team size and invoice count to see which plan fits and what the first bill would be, monthly or paid yearly at 20% off.</p>
+        <form class="ctrls" id="calc" onsubmit="return false">
+          <div class="ctl">
+            <label for="users">People using Kharcha <output for="users" id="users-o" class="tn">4</output></label>
+            <div class="row"><button type="button" class="step" data-step="users:-1" aria-label="One person fewer">−</button><input type="range" id="users" min="1" max="25" value="4"><button type="button" class="step" data-step="users:1" aria-label="One person more">+</button></div>
+          </div>
+          <div class="ctl">
+            <label for="inv">Invoices a month <output for="inv" id="inv-o" class="tn">12</output></label>
+            <div class="row"><button type="button" class="step" data-step="inv:-1" aria-label="One invoice fewer">−</button><input type="range" id="inv" min="1" max="60" value="12"><button type="button" class="step" data-step="inv:1" aria-label="One invoice more">+</button></div>
+          </div>
+          <div class="ctl">
+            <label class="chk" for="extra"><input type="checkbox" id="extra"> Project profit reports and an accountant login</label>
+          </div>
+          <fieldset class="ctl" style="border:0;margin:0;padding:0">
+            <legend class="lbl" style="font-weight:500">Billing</legend>
+            <div class="seg">
+              <label><input type="radio" name="cycle" value="m" checked><span>Monthly</span></label>
+              <label><input type="radio" name="cycle" value="y"><span>Yearly, 20% off</span></label>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <div>
+        <div class="bill" aria-live="polite">
+          <div class="tp"><b>Kharcha</b><span>Estimate</span></div>
+          <table><tbody id="lines"></tbody></table>
+          <div class="tot"><span>Total<small id="tot-note">a month, billed monthly</small></span><b class="tn" id="tot">USD 19</b></div>
+          <a class="btn btn--lg" id="plan-btn" href="https://app.kharcha.example/signup">Start on Studio · USD 19 a month</a>
+          <p class="ft">Prices in USD. Sales tax, if any, is not shown here. <span data-replace="Pricing: confirm whether tax is added to plan prices">[REPLACE]</span></p>
+        </div>
+        <ul class="plans" aria-label="All plans">
+          <li><b>Solo</b><span class="pr">Free</span><span>1 user, 5 invoices a month</span></li>
+          <li><b>Studio</b><span class="pr">USD 19 / mo</span><span>Up to 5 users, unlimited invoices</span></li>
+          <li><b>Agency</b><span class="pr">USD 49 / mo</span><span>Up to 25 users, project profit reports and an accountant login</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" aria-labelledby="foot-h">
+  <div class="wrap">
+    <div class="gpanel">
+      <span class="arc l" aria-hidden="true"></span><span class="arc r" aria-hidden="true"></span>
+      <h2 id="foot-h">Send the next client invoice from Kharcha.</h2>
+      <p>Solo is free for one person and five invoices a month. Studio and Agency are 20% off when paid yearly.</p>
+      <div class="go">
+        <a class="btn btn--main btn--lg" href="https://app.kharcha.example/signup">Start free on Solo</a>
+        <a class="tl" href="https://cal.example/kharcha/demo">Book a demo</a>
+      </div>
+    </div>
+
+    <div class="fcols">
+      <div class="fb">
+        <a class="logo" href="#main">Kharcha</a>
+        <p class="desc">Invoicing and expense tracking for design studios, video production houses and marketing agencies of 2 to 25 people.</p>
+      </div>
+      <nav aria-label="Product">
+        <h3>Product</h3>
+        <ul><li><a href="#product">Features</a></li><li><a href="#agencies">Who it's for</a></li><li><a href="#security">Security</a></li><li><a href="#pricing">Pricing</a></li></ul>
+      </nav>
+      <nav aria-label="Get started">
+        <h3>Get started</h3>
+        <ul><li><a href="https://app.kharcha.example/signup">Sign up</a></li><li><a href="https://cal.example/kharcha/demo">Book a demo</a></li><li><span class="x" data-replace="Footer: privacy policy link">[REPLACE] Privacy policy</span></li><li><span class="x" data-replace="Footer: terms of service link">[REPLACE] Terms</span></li></ul>
+      </nav>
+      <div class="fc">
+        <h3>Get in touch</h3>
+        <ul><li><a href="mailto:hello@kharcha.example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>hello@kharcha.example</a></li><li><a href="https://cal.example/kharcha/demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a demo call</a></li></ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Kharcha. In public beta since September 2026.</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Announcement dismiss
+  const note = document.getElementById('note');
+  note.querySelector('[data-dismiss]').addEventListener('click', () => { note.remove(); document.getElementById('bar').querySelector('.logo').focus(); });
+
+  // Hero headline: masked line reveal on load (never waits more than 1.2s)
+  const h1 = document.querySelector('[data-reveal]');
+  if (reduce) h1.classList.add('is-in');
+  else Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1200))]).then(() => requestAnimationFrame(() => h1.classList.add('is-in')));
+
+  // Desktop mega panel: click / Enter disclosure, Esc and outside click close
+  const dd = document.querySelector('[data-dd]');
+  const panel = document.getElementById('product-panel');
+  const setDD = (open, focusBack) => {
+    dd.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('is-open', open);
+    if (!open && focusBack) dd.focus();
+  };
+  dd.addEventListener('click', () => setDD(dd.getAttribute('aria-expanded') !== 'true'));
+  panel.addEventListener('click', (e) => { if (e.target.closest('a')) setDD(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('[data-dd]') && !e.target.closest('#product-panel')) setDD(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dd.getAttribute('aria-expanded') === 'true') setDD(false, true); });
+
+  // Phone menu: dialog with focus trap, Esc, scroll lock
+  const mt = document.querySelector('[data-menu]');
+  const mm = document.getElementById('mmenu');
+  const label = mt.querySelector('[data-menu-label]');
+  const main = document.getElementById('main');
+  const focusables = () => [mt, ...mm.querySelectorAll('a, summary, button')];
+  const setMenu = (open) => {
+    if (open) mm.style.top = Math.max(0, document.getElementById('bar').getBoundingClientRect().bottom) + 'px';
+    mt.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Close' : 'Menu';
+    mm.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('locked', open);
+    main.inert = open;
+    if (open) mm.querySelector('summary').focus(); else mt.focus();
+  };
+  mt.addEventListener('click', () => setMenu(mt.getAttribute('aria-expanded') !== 'true'));
+  mm.addEventListener('click', (e) => { if (e.target.closest('a')) { mt.setAttribute('aria-expanded', 'false'); label.textContent = 'Menu'; mm.classList.remove('is-open'); document.documentElement.classList.remove('locked'); main.inert = false; } });
+  document.addEventListener('keydown', (e) => {
+    if (mt.getAttribute('aria-expanded') !== 'true') return;
+    if (e.key === 'Escape') { setMenu(false); return; }
+    if (e.key === 'Tab') {
+      const f = focusables(); const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  matchMedia('(min-width: 1024px)').addEventListener('change', (m) => { if (m.matches && mt.getAttribute('aria-expanded') === 'true') setMenu(false); });
+
+  // Scrubbed statement
+  const scrub = document.querySelector('.scrub');
+  if (scrub && !reduce) {
+    const text = scrub.querySelector('.scrub-text');
+    const words = text.textContent.trim().split(/\s+/);
+    text.innerHTML = words.map((w, i) => '<span class="w" style="--i:' + i + '">' + w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]) + '</span>').join(' ');
+    text.style.setProperty('--n', words.length);
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = scrub.getBoundingClientRect(), run = r.height - innerHeight;
+      scrub.style.setProperty('--p', run > 0 ? Math.min(1, Math.max(0, -r.top / (run * 0.85))).toFixed(4) : '1');
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
+  // Beta cards count on phones
+  const cards = document.getElementById('cards'), count = document.querySelector('[data-count]');
+  cards.addEventListener('scroll', () => {
+    const w = cards.firstElementChild.getBoundingClientRect().width + 12;
+    count.textContent = Math.min(3, Math.round(cards.scrollLeft / w) + 1) + ' / 3';
+  }, { passive: true });
+
+  // Pricing: the first bill, from the client's own plans
+  const $ = (id) => document.getElementById(id);
+  const users = $('users'), inv = $('inv'), extra = $('extra');
+  const fmt = (n) => 'USD ' + (Number.isInteger(n) ? n : n.toFixed(2));
+  const render = () => {
+    const u = +users.value, n = +inv.value, yearly = document.querySelector('[name="cycle"]:checked').value === 'y';
+    $('users-o').textContent = u;
+    $('inv-o').textContent = n >= 60 ? '60+' : n;
+    for (const r of [users, inv]) r.style.setProperty('--fill', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+    let plan;
+    if (u > 5 || extra.checked) plan = { name: 'Agency', price: 49, cap: 25, note: 'up to 25 users' };
+    else if (u === 1 && n <= 5) plan = { name: 'Solo', price: 0, cap: 1, note: '1 user, 5 invoices a month' };
+    else plan = { name: 'Studio', price: 19, cap: 5, note: 'up to 5 users' };
+    const rows = [];
+    rows.push(['<span>' + plan.name + ' plan<small>' + plan.note + '</small></span>', plan.price ? fmt(plan.price) : 'Free']);
+    rows.push(['<span>Users<small>' + u + ' of ' + plan.cap + ' included</small></span>', 'Included']);
+    rows.push(['<span>Invoices<small>' + (n >= 60 ? '60+' : n) + ' a month</small></span>', plan.name === 'Solo' ? '5 included' : 'Unlimited']);
+    if (plan.name === 'Agency') rows.push(['<span>Project profit reports<small>and an accountant login</small></span>', 'Included']);
+    let monthly = plan.price;
+    if (yearly && plan.price) { const off = plan.price * 0.2; rows.push(['<span>Paid yearly<small>20% off</small></span>', '−' + fmt(off)]); monthly = plan.price - off; }
+    $('lines').innerHTML = rows.map(([a, b]) => '<tr><td>' + a + '</td><td class="tn">' + b + '</td></tr>').join('');
+    $('tot').textContent = fmt(monthly);
+    $('tot-note').textContent = !plan.price ? 'a month, no charge' : yearly ? 'a month, ' + fmt(monthly * 12) + ' billed yearly' : 'a month, billed monthly';
+    $('plan-btn').textContent = plan.price ? 'Start on ' + plan.name + ' · USD ' + plan.price + ' a month' + (yearly ? ', 20% off yearly' : '') : 'Start free on Solo';
+  };
+  [users, inv, extra].forEach((el) => el.addEventListener('input', render));
+  document.querySelectorAll('[name="cycle"]').forEach((el) => el.addEventListener('change', render));
+  document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    const [id, d] = b.dataset.step.split(':'); const el = $(id);
+    el.value = Math.min(+el.max, Math.max(+el.min, +el.value + +d)); render();
+  }));
+  render();
+})();
+</script>
+</body>
+</html>

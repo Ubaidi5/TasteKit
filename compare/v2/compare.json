@@ -1,0 +1,60 @@
+{
+  "engine": "tastekit-mcp@0.4.0",
+  "date": "17 December 2026",
+  "round": "Round 2",
+  "title": "The brief plus the client's real facts and photos.",
+  "summary": "Each build got the one-line brief plus the same client fact sheet: name, prices, team, hours and five to eight photos. With real content in hand, the two sides split more clearly than in round 1. The TasteKit builds followed the section designs the engine picked (a flow-line hero for the law firm, a WhatsApp chat for the bakery's order steps, pinned numbered steps for the gym) and finished with no lint errors or warnings (the lint is part of TasteKit, so only those builds were fixed against it). The builds without TasteKit were polished too, but all five used AI-default fonts and the one-word accent headline the lint flags. TasteKit 0.4.0 also got things wrong: it missed the photos and quotes in the facts and still asked the client for them, and its code line named more sections than one call returns. Both are fixes for 0.4.1.",
+  "note": "tastekit = the letter whose build used TasteKit, set by a coin flip per brief (python secrets.randbits) before the builds were seen.",
+  "briefs": [
+    {
+      "slug": "bakery",
+      "niche": "Bakery",
+      "brief": "Neighbourhood bakery in Lahore that takes custom cake orders on WhatsApp",
+      "tastekit": "b",
+      "notes": {
+        "b": "Lint after the build: no errors or warnings. TasteKit 0.4.0 missed the photos, quotes and Instagram in the facts and still asked for them. The builder swapped two picked sections that needed things the client doesn't have (a press row, a pinned ingredient story).",
+        "a": "Lint after the build: 1 error (one word styled differently in 10 headlines) and 2 warnings (AI-default fonts Outfit and Fraunces; copy patterns). Shown as built."
+      }
+    },
+    {
+      "slug": "physio",
+      "niche": "Physiotherapy clinic",
+      "brief": "Physiotherapy clinic in Karachi that also does home visits",
+      "tastekit": "a",
+      "notes": {
+        "a": "Lint after the build: no errors or warnings. TasteKit 0.4.0 missed the photos and the patient quotes in the facts and still asked for them.",
+        "b": "Our check after the build: at 320px the closing call-to-action box runs 2px past the right edge. Lint: 3 warnings (AI-default fonts, accent-word headline, three-card grid). Shown as built."
+      }
+    },
+    {
+      "slug": "invoicing",
+      "niche": "SaaS app",
+      "brief": "Invoicing and expense app for small creative agencies",
+      "tastekit": "a",
+      "notes": {
+        "a": "Lint after the build: no errors or warnings.",
+        "b": "Lint after the build: 2 errors (Inter; accent-word headlines) and 3 warnings. The drawn profit screen shows sample percentages the client never gave. Shown as built."
+      }
+    },
+    {
+      "slug": "lawfirm",
+      "niche": "Law firm",
+      "brief": "Family and property law firm in Islamabad, book a consultation online",
+      "tastekit": "b",
+      "notes": {
+        "b": "Lint after the build: no errors or warnings. TasteKit 0.4.0 missed the photos in the facts and its spec said the client gave no phone or email; the builder used the real ones from the facts.",
+        "a": "Lint after the build: 3 warnings (AI-default fonts Manrope and Fraunces, generic copy, accent-word headline). Shown as built."
+      }
+    },
+    {
+      "slug": "gym",
+      "niche": "Gym",
+      "brief": "Strength and conditioning gym in Karachi with monthly memberships",
+      "tastekit": "b",
+      "notes": {
+        "b": "Lint after the build: no errors or warnings. TasteKit 0.4.0 missed the photos and quotes in the facts. Its spec asked for a library from a CDN and a QR code, which the task rules forbid; the builder left both out.",
+        "a": "Lint after the build: 3 warnings (AI-default font Manrope, accent-word headline, three-card grid). Shown as built."
+      }
+    }
+  ]
+}

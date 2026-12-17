@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheereen Bakers · Custom cakes on WhatsApp · Gulberg, Lahore</title>
+<meta name="description" content="Neighbourhood bakery in Gulberg II, Lahore since 2011. Custom cakes for birthdays, mehndi, walima, Eid and office parties, ordered on WhatsApp. Daily cupcakes, cookies and fresh bread.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf5ec;
+  --paper:#fffaf3;
+  --ink:#2b1b17;
+  --ink-soft:#5c4740;
+  --rose:#b8475a;
+  --rose-deep:#8e2f42;
+  --blush:#f3dcd6;
+  --pistachio:#7d8f5a;
+  --butter:#f1d9a6;
+  --line:rgba(43,27,23,.14);
+  --wa:#1f8a4c;
+  --radius:22px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:min(1200px, 100% - 2.5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.015em}
+p{margin:0}
+.wrap{width:var(--wrap);margin-inline:auto}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--rose)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:1rem;top:1rem}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s ease, background .2s ease, box-shadow .2s ease;font-family:var(--sans);line-height:1.2;text-align:center}
+.btn svg{width:1.25rem;height:1.25rem;flex:none}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px -12px rgba(31,138,76,.8)}
+.btn-wa:hover{background:#176e3c;transform:translateY(-2px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(251,245,236,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.mark{font-family:var(--serif);font-size:1.5rem;font-weight:600;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:baseline;gap:.45rem;white-space:nowrap}
+.mark em{font-style:italic;font-weight:400;color:var(--rose)}
+.nav{display:flex;gap:1.8rem;align-items:center}
+.nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink-soft)}
+.nav a:hover{color:var(--rose)}
+.top .btn{padding:.6rem 1.1rem;font-size:.92rem}
+@media (max-width:900px){.nav{display:none}}
+@media (max-width:420px){.top .btn span{display:none}.top .btn{padding:.6rem .75rem}}
+
+/* hero */
+.hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,7vw,6rem);position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.4rem);margin:1rem 0 1.4rem}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--rose)}
+.hero .lede{font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--ink-soft);max-width:34rem}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.93rem;color:var(--ink-soft)}
+.facts b{color:var(--ink);font-weight:600}
+.collage{position:relative;aspect-ratio:1/1.05;min-height:0}
+.collage figure{margin:0;position:absolute;overflow:hidden;border-radius:var(--radius);box-shadow:0 30px 60px -30px rgba(43,27,23,.5)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.c1{inset:0 18% 16% 0;border-radius:200px 200px var(--radius) var(--radius) !important}
+.c2{width:46%;aspect-ratio:1;right:0;bottom:0;border:8px solid var(--cream)}
+.sticker{position:absolute;left:-4%;bottom:6%;width:120px;height:120px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:.95rem;line-height:1.15;transform:rotate(-10deg);box-shadow:0 14px 30px -14px rgba(142,47,66,.9)}
+.sticker b{display:block;font-size:2rem;font-weight:600}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .collage{max-width:520px;width:100%;margin-inline:auto}
+}
+@media (max-width:480px){.sticker{width:96px;height:96px;font-size:.8rem;left:0}.sticker b{font-size:1.6rem}}
+
+/* marquee band */
+.band{background:var(--ink);color:var(--butter);overflow:hidden;border-block:1px solid var(--ink)}
+.band-track{display:flex;gap:2.5rem;width:max-content;padding:1rem 0;animation:slide 38s linear infinite;font-family:var(--serif);font-style:italic;font-size:1.35rem;white-space:nowrap}
+.band-track span::after{content:"✦";font-style:normal;margin-left:2.5rem;color:var(--rose);font-size:.9rem;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{scroll-margin-top:80px}
+.sec{padding:clamp(4rem,9vw,7.5rem) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:clamp(2.2rem,5vw,3.5rem)}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.6rem);margin-top:.8rem}
+.sec-head h2 em{font-style:italic;font-weight:400;color:var(--rose)}
+.sec-head p{color:var(--ink-soft);max-width:30rem;justify-self:end}
+@media (max-width:760px){.sec-head{grid-template-columns:1fr}.sec-head p{justify-self:start}}
+
+/* occasions */
+.occ{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.occ article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease, box-shadow .3s ease}
+.occ article:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(43,27,23,.5)}
+.occ .ph{aspect-ratio:4/5;overflow:hidden;background:var(--blush)}
+.occ .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.occ article:hover .ph img{transform:scale(1.05)}
+.occ .ph.drawn{display:grid;place-items:center;background:linear-gradient(160deg,var(--butter),#e9c27e)}
+.occ .ph.drawn svg{width:62%;height:auto}
+.occ .body{padding:1.2rem 1.3rem 1.4rem}
+.occ h3{font-size:1.4rem}
+.occ p{font-size:.95rem;color:var(--ink-soft);margin-top:.4rem}
+@media (max-width:1000px){.occ{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.occ{grid-template-columns:1fr}.occ .ph{aspect-ratio:16/11}}
+
+/* prices */
+.menu-sec{background:var(--blush)}
+.menu{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.price-list{background:var(--paper);border-radius:var(--radius);padding:clamp(1.4rem,3.5vw,2.6rem);box-shadow:0 30px 60px -40px rgba(43,27,23,.45)}
+.price-list h3{font-size:1.15rem;font-family:var(--sans);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:.6rem}
+.price-list h3:not(:first-child){margin-top:2rem}
+.row{display:flex;align-items:baseline;gap:.6rem;padding:.85rem 0;border-bottom:1px dashed var(--line)}
+.row .n{font-family:var(--serif);font-size:1.2rem;font-weight:600}
+.row .n small{display:block;font-family:var(--sans);font-size:.88rem;font-weight:400;color:var(--ink-soft);margin-top:.1rem}
+.row .dots{flex:1;min-width:1rem}
+.row .p{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .p small{font-weight:400;color:var(--ink-soft);font-size:.82rem;margin-right:.25rem}
+.notes{display:grid;gap:1rem}
+.note{background:var(--ink);color:var(--cream);border-radius:var(--radius);padding:1.5rem 1.6rem;display:flex;gap:1rem;align-items:flex-start}
+.note svg{width:2.2rem;height:2.2rem;flex:none;color:var(--butter)}
+.note b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:600;margin-bottom:.2rem}
+.note p{font-size:.95rem;opacity:.85}
+.note.light{background:var(--paper);color:var(--ink)}
+.note.light svg{color:var(--rose)}
+.note.light p{color:var(--ink-soft);opacity:1}
+.menu-photos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.menu-photos img{border-radius:var(--radius);aspect-ratio:1;object-fit:cover;width:100%}
+@media (max-width:860px){.menu{grid-template-columns:1fr}}
+
+/* how it works */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;counter-reset:s;position:relative}
+.steps li{position:relative;padding:1.4rem 1.2rem 1.5rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--rose);color:#fff;font-family:var(--serif);font-weight:600;font-size:1.2rem;margin-bottom:1rem}
+.steps li:nth-child(even)::before{background:var(--pistachio)}
+.steps b{display:block;font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.2;margin-bottom:.35rem}
+.steps p{font-size:.93rem;color:var(--ink-soft)}
+@media (max-width:1000px){.steps{grid-template-columns:1fr 1fr}.steps li:last-child{grid-column:1/-1}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* order builder */
+.builder{margin-top:clamp(2.5rem,5vw,3.5rem);display:grid;grid-template-columns:1fr 1.1fr;border-radius:calc(var(--radius) + 6px);overflow:hidden;background:var(--ink);color:var(--cream)}
+.builder .intro{padding:clamp(1.6rem,4vw,3rem);background:radial-gradient(120% 90% at 0% 0%, #4a2b31 0%, var(--ink) 60%)}
+.builder .intro h3{font-size:clamp(1.8rem,3.2vw,2.5rem)}
+.builder .intro h3 em{font-style:italic;font-weight:400;color:var(--butter)}
+.builder .intro p{opacity:.82;margin-top:.9rem;max-width:28rem}
+.builder form{padding:clamp(1.6rem,4vw,3rem);display:grid;grid-template-columns:1fr 1fr;gap:1rem;background:#3a2622}
+.field{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--butter)}
+.field select,.field input,.field textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:2px solid transparent;border-radius:12px;padding:.75rem .9rem;width:100%;min-width:0}
+.field textarea{resize:vertical;min-height:84px}
+.field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--butter)}
+.builder .btn-wa{grid-column:1/-1;margin-top:.4rem}
+.builder .hint{grid-column:1/-1;font-size:.85rem;opacity:.7}
+@media (max-width:860px){.builder{grid-template-columns:1fr}}
+@media (max-width:480px){.builder form{grid-template-columns:1fr}}
+
+/* counter */
+.counter-sec{background:var(--paper);border-block:1px solid var(--line)}
+.counter{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.counter .big{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3.4}
+.counter .big img{width:100%;height:100%;object-fit:cover}
+.counter h2{font-size:clamp(2.1rem,4.4vw,3.4rem);margin:.8rem 0 1.1rem}
+.counter h2 em{font-style:italic;font-weight:400;color:var(--rose)}
+.counter > div > p{color:var(--ink-soft)}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.tags span{padding:.5rem 1rem;border-radius:999px;background:var(--blush);font-weight:500;font-size:.95rem}
+.tags span:nth-child(2){background:var(--butter)}
+.tags span:nth-child(3){background:#dfe5cf}
+@media (max-width:860px){.counter{grid-template-columns:1fr}}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.story h2{font-size:clamp(2.1rem,4.4vw,3.5rem);margin:.8rem 0 1.3rem}
+.story h2 em{font-style:italic;font-weight:400;color:var(--rose)}
+.story p{color:var(--ink-soft);margin-bottom:1rem;max-width:34rem}
+.timeline{display:flex;gap:1rem;margin-top:1.8rem;flex-wrap:wrap}
+.timeline div{flex:1 1 140px;border-top:3px solid var(--rose);padding-top:.8rem}
+.timeline div:nth-child(2){border-color:var(--pistachio)}
+.timeline div:nth-child(3){border-color:var(--ink)}
+.timeline b{font-family:var(--serif);font-size:2rem;font-weight:600;display:block;line-height:1}
+.timeline span{font-size:.92rem;color:var(--ink-soft)}
+.story-img{position:relative}
+.story-img img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%}
+.story-img figcaption{position:absolute;right:1rem;bottom:1rem;left:1rem;background:rgba(251,245,236,.94);border-radius:14px;padding:.8rem 1rem;font-size:.88rem;color:var(--ink-soft)}
+@media (max-width:860px){.story{grid-template-columns:1fr}.story-img{order:-1;max-width:520px}}
+
+/* testimonials */
+.quotes-sec{background:var(--ink);color:var(--cream)}
+.quotes-sec .eyebrow{color:var(--butter)}
+.quotes-sec .sec-head p{color:rgba(251,245,236,.75)}
+.quotes-sec .sec-head h2 em{color:var(--butter)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.quotes figure{margin:0;background:#3a2622;border-radius:var(--radius);padding:2rem 1.7rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;position:relative}
+.quotes figure::before{content:"\201C";font-family:var(--serif);font-size:5rem;line-height:.6;color:var(--rose);height:2rem}
+.quotes blockquote{margin:0;font-family:var(--serif);font-size:1.35rem;line-height:1.35}
+.quotes figcaption{font-size:.95rem;color:var(--butter);font-weight:500}
+.quotes figcaption span{color:rgba(251,245,236,.6);font-weight:400}
+@media (max-width:900px){.quotes{grid-template-columns:1fr}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(140px,18vw,230px);gap:1rem}
+.gallery figure{margin:0;border-radius:var(--radius);overflow:hidden;position:relative}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:.7rem;bottom:.7rem;background:rgba(251,245,236,.92);padding:.3rem .7rem;border-radius:999px;font-size:.82rem;font-weight:500}
+.g1{grid-column:span 2;grid-row:span 2}
+.g4{grid-column:span 2}
+@media (max-width:700px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.g1{grid-column:span 2;grid-row:span 2}.g4{grid-column:span 2}}
+
+/* visit */
+.visit-sec{background:var(--blush)}
+.visit{display:grid;grid-template-columns:1.1fr 1fr;gap:1.2rem}
+.card{background:var(--paper);border-radius:var(--radius);padding:clamp(1.5rem,3.5vw,2.5rem)}
+.card h3{font-size:1.6rem;margin-bottom:1rem}
+.card dl{margin:0;display:grid;gap:1.1rem}
+.card dt{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--rose)}
+.card dd{margin:.2rem 0 0;font-size:1.05rem}
+.card dd a{font-weight:600;text-decoration-color:var(--rose);text-underline-offset:3px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:.7rem 0;border-bottom:1px dashed var(--line);vertical-align:top}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours .muted{font-weight:400;color:var(--ink-soft);font-size:.9rem;display:block}
+.card .btn{margin-top:1.6rem;width:100%}
+.mapbox{grid-column:1/-1;border-radius:var(--radius);min-height:220px;background:
+  repeating-linear-gradient(0deg, transparent 0 46px, rgba(43,27,23,.06) 46px 48px),
+  repeating-linear-gradient(90deg, transparent 0 62px, rgba(43,27,23,.06) 62px 64px), var(--paper);
+  display:grid;place-items:center;text-align:center;padding:1.5rem;border:2px dashed rgba(184,71,90,.45)}
+.mapbox p{max-width:26rem;color:var(--ink-soft);font-size:.95rem}
+.ph-tag{display:inline-block;background:#fff3b0;color:#6b4e00;border:1px dashed #b08a00;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;padding:.15rem .5rem;border-radius:6px;font-weight:600;margin-bottom:.5rem}
+@media (max-width:860px){.visit{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--ink);color:rgba(251,245,236,.8);padding:3.5rem 0 6rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;align-items:flex-end}
+footer .mark{color:var(--cream);font-size:2.4rem}
+footer .mark em{color:var(--butter)}
+footer p{font-size:.92rem;margin-top:.5rem}
+footer nav{display:flex;flex-wrap:wrap;gap:1.2rem}
+footer nav a{text-decoration:none;font-size:.95rem}
+footer nav a:hover{color:var(--butter)}
+@media (min-width:861px){footer{padding-bottom:3.5rem}}
+
+/* floating whatsapp (mobile) */
+.fab{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;display:none}
+.fab .btn{width:100%;box-shadow:0 16px 30px -10px rgba(0,0,0,.45)}
+@media (max-width:860px){.fab{display:block;transform:translateY(160%);transition:transform .3s ease}.fab.show{transform:none}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+  .band-track{width:auto;flex-wrap:wrap;justify-content:center;padding-inline:1rem}
+  .band-track span[aria-hidden]{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23a7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Sheereen Bakers, home">Sheereen <em>Bakers</em></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#occasions">Occasions</a>
+      <a href="#prices">Prices</a>
+      <a href="#order">How to order</a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/923214455712" target="_blank" rel="noopener" aria-label="Order on WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg><span>Order on WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Gulberg II, Lahore · Since 2011</p>
+      <h1>Your cake, <em>exactly</em> the way you pictured it.</h1>
+      <p class="lede">Sheereen Bakers is a neighbourhood bakery making custom cakes for birthdays, mehndi and walima, Eid and office parties. Tell us the occasion on WhatsApp, send a picture of your idea, and we bake it.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/923214455712?text=Assalam%20o%20Alaikum%2C%20I%27d%20like%20to%20order%20a%20custom%20cake." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Start a cake order</a>
+        <a class="btn btn-ghost" href="#prices">See prices</a>
+      </div>
+      <div class="facts">
+        <span><b>From Rs 3,200</b> for a 2 lb custom cake</span>
+        <span><b>3 days'</b> notice</span>
+        <span><b>Open daily</b> 9 am – 11 pm</span>
+      </div>
+    </div>
+    <div class="collage reveal" aria-hidden="false">
+      <figure class="c1"><img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=80" alt="Tiered white cake decorated with fresh berries" fetchpriority="high"></figure>
+      <figure class="c2"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Slice of chocolate fudge cake"></figure>
+      <div class="sticker" aria-label="Baking since 2011">
+        <div><small>baking since</small><b>2011</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-label="What we bake">
+  <div class="band-track">
+    <span>Birthday cakes</span><span>Mehndi &amp; walima tiers</span><span>Eid cakes</span><span>Office parties</span><span>Cupcakes</span><span>Cookies</span><span>Fresh bread</span>
+    <span aria-hidden="true">Birthday cakes</span><span aria-hidden="true">Mehndi &amp; walima tiers</span><span aria-hidden="true">Eid cakes</span><span aria-hidden="true">Office parties</span><span aria-hidden="true">Cupcakes</span><span aria-hidden="true">Cookies</span><span aria-hidden="true">Fresh bread</span>
+  </div>
+</div>
+
+<section class="sec" id="occasions">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Custom cakes</p>
+        <h2>One cake for <em>every</em> occasion.</h2>
+      </div>
+      <p>Every custom cake is made to order. Share the date, the number of guests and your design idea, and we'll suggest the right size and flavours.</p>
+    </div>
+    <div class="occ">
+      <article class="reveal">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=700&q=80" alt="Pink kids' party cake"></div>
+        <div class="body"><h3>Birthdays</h3><p>Kids' party cakes, themes and characters, from your picture or idea.</p></div>
+      </article>
+      <article class="reveal">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=700&q=80" alt="Tiered white cake with berries"></div>
+        <div class="body"><h3>Mehndi &amp; walima</h3><p>Tiered cakes sized for your guest list. From Rs 9,500.</p></div>
+      </article>
+      <article class="reveal">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=700&q=80" alt="Cream cake with blackberries and flowers"></div>
+        <div class="body"><h3>Eid</h3><p>Cakes for the family table and for the visits that come with Eid.</p></div>
+      </article>
+      <article class="reveal">
+        <div class="ph drawn" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" stroke="#2b1b17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="14" y="62" width="92" height="38" rx="6" fill="#fffaf3"/>
+            <path d="M14 76c10 6 20 6 30 0s20-6 30 0 22 6 32 0" stroke="#b8475a"/>
+            <rect x="28" y="40" width="64" height="22" rx="5" fill="#f3dcd6"/>
+            <path d="M44 40V28M60 40V24M76 40V28" />
+            <path d="M44 22c-2 2-2 4 0 5 2-1 2-3 0-5ZM60 18c-2 2-2 4 0 5 2-1 2-3 0-5ZM76 22c-2 2-2 4 0 5 2-1 2-3 0-5Z" fill="#f1d9a6"/>
+            <path d="M6 100h108"/>
+          </svg>
+        </div>
+        <div class="body"><h3>Office parties</h3><p>Farewells, milestones and team celebrations, delivered across Lahore.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec menu-sec" id="prices">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Prices</p>
+        <h2>Clear prices, <em>no</em> guesswork.</h2>
+      </div>
+      <p>Starting prices below. Your final price depends on size and design, and we confirm it on WhatsApp before you pay anything.</p>
+    </div>
+    <div class="menu">
+      <div class="price-list reveal">
+        <h3>Custom cakes</h3>
+        <div class="row"><span class="n">Custom cake<small>2 lb, your design</small></span><span class="dots"></span><span class="p"><small>from</small>Rs 3,200</span></div>
+        <div class="row"><span class="n">Tiered cake<small>for mehndi or walima</small></span><span class="dots"></span><span class="p"><small>from</small>Rs 9,500</span></div>
+        <h3>From the counter</h3>
+        <div class="row"><span class="n">Cupcakes<small>box of 6</small></span><span class="dots"></span><span class="p">Rs 1,800</span></div>
+        <div class="row"><span class="n">Cookies<small>box of 12</small></span><span class="dots"></span><span class="p">Rs 950</span></div>
+        <h3>Delivery</h3>
+        <div class="row"><span class="n">Anywhere in Lahore</span><span class="dots"></span><span class="p">Rs 300</span></div>
+      </div>
+      <div class="notes">
+        <div class="note reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <div><b>3 days' notice</b><p>Custom cakes need at least three days, so message us as early as you can.</p></div>
+        </div>
+        <div class="note light reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor" opacity=".25"/></svg>
+          <div><b>50% advance</b><p>Half the price, paid in advance, confirms your order.</p></div>
+        </div>
+        <div class="menu-photos reveal">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=500&q=80" alt="Cupcakes with swirled frosting">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500&q=80" alt="Freshly baked cookies">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="order">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">How to order</p>
+        <h2>Five messages to <em>your</em> cake.</h2>
+      </div>
+      <p>Everything happens on WhatsApp, with no forms to fill in and no app to download.</p>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><b>Tell us the plan</b><p>Send the occasion, date and number of guests.</p></li>
+      <li class="reveal"><b>We suggest</b><p>We recommend a size and flavours to match.</p></li>
+      <li class="reveal"><b>Share the design</b><p>Send a picture or describe the idea you have in mind.</p></li>
+      <li class="reveal"><b>Confirm</b><p>We confirm the price and take the 50% advance.</p></li>
+      <li class="reveal"><b>Enjoy</b><p>Pick up at the shop in Gulberg, or we deliver in Lahore.</p></li>
+    </ol>
+
+    <div class="builder reveal">
+      <div class="intro">
+        <p class="eyebrow" style="color:var(--butter)">Quick start</p>
+        <h3>Write your first message <em>in seconds.</em></h3>
+        <p>Fill in what you know and we'll open WhatsApp with the message ready to send. Nothing is saved here, and nothing is ordered until you send it and we confirm.</p>
+      </div>
+      <form id="builder" novalidate>
+        <div class="field">
+          <label for="f-occ">Occasion</label>
+          <select id="f-occ">
+            <option>Birthday</option>
+            <option>Mehndi</option>
+            <option>Walima</option>
+            <option>Eid</option>
+            <option>Office party</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-date">Date needed</label>
+          <input id="f-date" type="date">
+        </div>
+        <div class="field">
+          <label for="f-guests">Number of guests</label>
+          <input id="f-guests" type="number" min="1" inputmode="numeric" placeholder="e.g. 25">
+        </div>
+        <div class="field">
+          <label for="f-get">Pickup or delivery</label>
+          <select id="f-get">
+            <option>Pick up at the shop</option>
+            <option>Deliver in Lahore</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="f-idea">Design idea (optional)</label>
+          <textarea id="f-idea" placeholder="Theme, colours, flavours, the name to write on it… you can send a picture in the chat."></textarea>
+        </div>
+        <p class="hint" id="f-hint" aria-live="polite">Custom cakes need 3 days' notice.</p>
+        <button class="btn btn-wa" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Open in WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec counter-sec" id="counter">
+  <div class="wrap counter">
+    <div class="big reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&fit=crop&w=1100&q=80" alt="The counter: a glass case full of bread and pastries"></div>
+    <div class="reveal">
+      <p class="eyebrow">The daily counter</p>
+      <h2>No order? <em>Just walk in.</em></h2>
+      <p>Not every day needs a custom cake. Our counter in Gulberg II is stocked every day with cupcakes, cookies and fresh bread, from 9 in the morning until 11 at night.</p>
+      <div class="tags"><span>Cupcakes · Rs 1,800 / 6</span><span>Cookies · Rs 950 / 12</span><span>Fresh bread</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="story">
+  <div class="wrap story">
+    <div class="reveal">
+      <p class="eyebrow">Our story</p>
+      <h2>It started in <em>Ammi's</em> kitchen.</h2>
+      <p>Amna Riaz began baking cakes to order in her mother's kitchen in 2011. In 2016 Sheereen Bakers opened its own shop on Main Market, Gulberg II.</p>
+      <p>We're still a neighbourhood bakery: the same counter, the same WhatsApp number, and cakes made for one occasion at a time.</p>
+      <div class="timeline">
+        <div><b>2011</b><span>First orders, from home</span></div>
+        <div><b>2016</b><span>The shop opens in Gulberg II</span></div>
+        <div><b>Today</b><span>Custom cakes and a daily counter</span></div>
+      </div>
+    </div>
+    <figure class="story-img reveal" style="margin:0">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1587241321921-91a834d6d191?auto=format&fit=crop&w=1000&q=80" alt="The shop at night, a baker at the counter">
+      <figcaption>The shop at night, 22-C Main Market, Gulberg II.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec quotes-sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Kind words</p>
+        <h2>From our <em>customers.</em></h2>
+      </div>
+      <p>What a few of the families and regulars who order from us have told us.</p>
+    </div>
+    <div class="quotes">
+      <figure class="reveal"><blockquote>Ordered my daughter's unicorn cake two days before, still perfect.</blockquote><figcaption>Hira <span>· Model Town</span></figcaption></figure>
+      <figure class="reveal"><blockquote>The walima cake fed 200 people and nobody left a slice.</blockquote><figcaption>Usman <span>· DHA</span></figcaption></figure>
+      <figure class="reveal"><blockquote>Best chocolate fudge in Gulberg. I buy a box every Friday.</blockquote><figcaption>Sana</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery" style="padding-top:clamp(4rem,9vw,7.5rem)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">From our kitchen</p>
+        <h2>A taste of <em>what we bake.</em></h2>
+      </div>
+      <p>More of our cakes on Instagram: <a href="https://instagram.com/sheereenbakers" target="_blank" rel="noopener"><b>@sheereenbakers</b></a></p>
+    </div>
+    <div class="gallery">
+      <figure class="g1 reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80" alt="Chocolate fudge cake"><figcaption>Chocolate fudge</figcaption></figure>
+      <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=500&q=80" alt="Cream cake with blackberries and flowers"><figcaption>Blackberry cream</figcaption></figure>
+      <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=500&q=80" alt="Cupcakes"><figcaption>Cupcakes</figcaption></figure>
+      <figure class="g4 reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&q=80" alt="Pink kids' party cake"><figcaption>Kids' party</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec visit-sec" id="visit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Visit &amp; contact</p>
+        <h2>Come say <em>salaam.</em></h2>
+      </div>
+      <p>Drop by the counter, collect your order, or just message us with a question.</p>
+    </div>
+    <div class="visit">
+      <div class="card reveal">
+        <h3>Find us</h3>
+        <dl>
+          <div><dt>Address</dt><dd>22-C Main Market, Gulberg II, Lahore</dd></div>
+          <div><dt>WhatsApp: orders &amp; questions</dt><dd><a href="https://wa.me/923214455712" target="_blank" rel="noopener">+92 321 4455 712</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://instagram.com/sheereenbakers" target="_blank" rel="noopener">@sheereenbakers</a></dd></div>
+        </dl>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=22-C%20Main%20Market%2C%20Gulberg%20II%2C%20Lahore" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <div class="card reveal">
+        <h3>Opening hours</h3>
+        <table class="hours">
+          <tbody>
+            <tr><td>Saturday – Thursday</td><td>9 am – 11 pm</td></tr>
+            <tr><td>Friday</td><td>9 am – 11 pm<span class="muted">closed 1 pm – 2:30 pm</span></td></tr>
+          </tbody>
+        </table>
+        <a class="btn btn-wa" href="https://wa.me/923214455712" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Message us on WhatsApp</a>
+      </div>
+      <div class="mapbox reveal" role="img" aria-label="Map placeholder">
+        <div><span class="ph-tag">[REPLACE]</span><p>Embed the Google Maps pin for 22-C Main Market, Gulberg II here once the client confirms the exact location.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="mark" href="#top">Sheereen <em>Bakers</em></a>
+      <p>Neighbourhood bakery · Gulberg II, Lahore · Since 2011</p>
+      <p>© <span id="yr">2026</span> Sheereen Bakers</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#occasions">Occasions</a>
+      <a href="#prices">Prices</a>
+      <a href="#order">How to order</a>
+      <a href="#visit">Visit</a>
+      <a href="https://instagram.com/sheereenbakers" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="fab"><a class="btn btn-wa" href="https://wa.me/923214455712?text=Assalam%20o%20Alaikum%2C%20I%27d%20like%20to%20order%20a%20custom%20cake." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Order a cake on WhatsApp</a></div>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // reveal on scroll (skipped for reduced motion)
+  var els = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    els.forEach(function(e){ io.observe(e); });
+  }
+
+  // floating WhatsApp bar: appear once the hero CTA has scrolled away
+  var fab = document.querySelector('.fab'), heroCta = document.querySelector('.hero .ctas');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(en){ fab.classList.toggle('show', !en[0].isIntersecting && en[0].boundingClientRect.top < 0); }).observe(heroCta);
+  } else { fab.classList.add('show'); }
+
+  // order message builder
+  var form = document.getElementById('builder');
+  var dateEl = document.getElementById('f-date');
+  var hint = document.getElementById('f-hint');
+  var min = new Date(); min.setDate(min.getDate() + 3);
+  function iso(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  dateEl.min = iso(min);
+  dateEl.addEventListener('change', function(){
+    if (dateEl.value && dateEl.value < dateEl.min) {
+      hint.textContent = 'That date is less than 3 days away. Custom cakes need 3 days\u2019 notice, but message us anyway and we\u2019ll tell you what we can do.';
+    } else {
+      hint.textContent = 'Custom cakes need 3 days\u2019 notice.';
+    }
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var occ = document.getElementById('f-occ').value;
+    var guests = document.getElementById('f-guests').value.trim();
+    var get = document.getElementById('f-get').value;
+    var idea = document.getElementById('f-idea').value.trim();
+    var lines = ['Assalam o Alaikum! I\u2019d like to order a custom cake.', '', 'Occasion: ' + occ];
+    if (dateEl.value) {
+      var d = new Date(dateEl.value + 'T00:00:00');
+      lines.push('Date: ' + d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'long', year:'numeric'}));
+    }
+    if (guests) lines.push('Guests: ' + guests);
+    lines.push(get);
+    if (idea) lines.push('Design idea: ' + idea);
+    window.open('https://wa.me/923214455712?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>

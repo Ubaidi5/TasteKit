@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehman &amp; Siddiqui Advocates | Family and property law, Islamabad</title>
+<meta name="description" content="Family and property law firm in Blue Area, Islamabad. Book a confidential first consultation online, in office or by video call, in Urdu or English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14201c;
+    --ink-2: #1d2d27;
+    --green: #1f3a32;
+    --paper: #f6f2ea;
+    --paper-2: #ede6d8;
+    --line: #d9cfbc;
+    --brass: #a87a3d;
+    --brass-2: #c79a5a;
+    --text: #23302b;
+    --muted: #5c6862;
+    --white: #fffdf8;
+    --radius: 4px;
+    --wrap: 1200px;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--paper);
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0; color: var(--ink); letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+  .eyebrow {
+    font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--brass); display: inline-flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--white); padding: 10px 16px; z-index: 100; }
+  .skip:focus { left: 8px; }
+  :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+  .replace {
+    display: inline-block; font-family: var(--sans); font-size: .82em; font-weight: 600;
+    background: #fff3c4; color: #6b4b00; border: 1px dashed #c9a227; padding: 1px 7px; border-radius: 3px;
+    letter-spacing: 0; text-transform: none;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: var(--sans); font-weight: 700; font-size: 15px; letter-spacing: .02em;
+    padding: 15px 26px; border-radius: var(--radius); text-decoration: none; border: 1px solid transparent;
+    transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+    text-align: center;
+  }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .btn-primary { background: var(--brass); color: #1a140b; }
+  .btn-primary:hover { background: var(--brass-2); }
+  .btn-ghost { border-color: rgba(255,253,248,.35); color: var(--white); }
+  .btn-ghost:hover { border-color: var(--white); background: rgba(255,253,248,.06); }
+  .btn-dark { background: var(--ink); color: var(--white); }
+  .btn-dark:hover { background: var(--green); }
+  .btn-outline { border-color: var(--ink); color: var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: var(--white); }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(20,32,28,.96);
+    backdrop-filter: saturate(140%) blur(8px);
+    -webkit-backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid rgba(255,253,248,.08);
+    color: var(--white);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); min-width: 0; }
+  .brand-mark {
+    width: 38px; height: 38px; flex: none; border: 1px solid var(--brass); display: grid; place-items: center;
+    font-family: var(--serif); font-size: 15px; color: var(--brass-2); letter-spacing: .02em;
+  }
+  .brand-name { font-family: var(--serif); font-size: 19px; line-height: 1.1; white-space: nowrap; }
+  .brand-name small { display: block; font-family: var(--sans); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,253,248,.6); margin-top: 3px; }
+  .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { text-decoration: none; font-size: 14.5px; font-weight: 500; color: rgba(255,253,248,.78); transition: color .2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { padding: 11px 18px; font-size: 14px; }
+  .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: #1a140b; font-weight: 700; }
+  .menu-btn {
+    display: none; background: none; border: 1px solid rgba(255,253,248,.25); color: var(--white);
+    width: 44px; height: 44px; border-radius: var(--radius); cursor: pointer; padding: 0; place-items: center;
+  }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after {
+    display: block; width: 18px; height: 1.5px; background: currentColor; position: relative; transition: transform .2s, opacity .2s;
+  }
+  .menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; }
+  .menu-btn span::before { top: -6px; } .menu-btn span::after { top: 6px; }
+  .menu-btn[aria-expanded="true"] span { background: transparent; }
+  .menu-btn[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+  /* Hero */
+  .hero { background: var(--ink); color: var(--white); position: relative; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; min-height: min(760px, calc(100vh - 72px)); }
+  .hero-copy { padding: clamp(56px, 8vw, 110px) clamp(20px, 4vw, 40px) clamp(56px, 7vw, 96px) 0; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+  .hero h1 { color: var(--white); font-size: clamp(40px, 5.6vw, 76px); margin: 22px 0 24px; font-weight: 400; }
+  .hero h1 em { font-style: italic; color: var(--brass-2); }
+  .hero-lead { font-size: clamp(17px, 1.5vw, 19px); color: rgba(255,253,248,.78); max-width: 34em; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 44px; padding-top: 26px; border-top: 1px solid rgba(255,253,248,.14); list-style: none; padding-left: 0; margin-bottom: 0; }
+  .hero-facts li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: rgba(255,253,248,.82); }
+  .hero-facts svg { width: 16px; height: 16px; color: var(--brass-2); flex: none; }
+  .hero-media { position: relative; margin-right: calc(-1 * max(0px, (100vw - var(--wrap)) / 2) - clamp(20px, 4vw, 40px)); }
+  .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-media::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--ink) 0%, rgba(20,32,28,.35) 28%, rgba(20,32,28,0) 60%);
+  }
+  .hero-card {
+    position: absolute; z-index: 2; left: 8%; bottom: 40px; background: var(--paper); color: var(--text);
+    padding: 22px 24px; max-width: 300px; border-top: 3px solid var(--brass); box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  }
+  .hero-card p { font-size: 14px; color: var(--muted); }
+  .hero-card strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--ink); margin-bottom: 6px; line-height: 1.2; }
+
+  /* Sections */
+  section { scroll-margin-top: 72px; }
+  .section { padding: clamp(72px, 10vw, 128px) 0; }
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; align-items: end; margin-bottom: clamp(40px, 6vw, 64px); }
+  .section-head h2 { font-size: clamp(32px, 4vw, 52px); margin-top: 16px; }
+  .section-head p { color: var(--muted); max-width: 32em; }
+
+  /* Practice */
+  .practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); background: var(--white); }
+  .practice { padding: clamp(28px, 4vw, 52px); }
+  .practice + .practice { border-left: 1px solid var(--line); }
+  .practice-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+  .practice h3 { font-size: clamp(26px, 2.6vw, 34px); }
+  .practice-icon { width: 52px; height: 52px; color: var(--brass); flex: none; }
+  .practice-lead { color: var(--muted); margin-bottom: 26px; font-size: 15.5px; }
+  .practice ul { list-style: none; margin: 0; padding: 0; }
+  .practice li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .practice li:last-child { border-bottom: 1px solid var(--line); }
+  .practice li .n { font-family: var(--serif); color: var(--brass); font-size: 15px; padding-top: 1px; }
+  .practice li strong { display: block; font-weight: 600; color: var(--ink); }
+  .practice li span.d { display: block; font-size: 14.5px; color: var(--muted); }
+  .courts {
+    margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 22px 28px;
+    background: var(--paper-2); border-left: 3px solid var(--brass);
+  }
+  .courts strong { font-family: var(--serif); font-weight: 500; font-size: 19px; color: var(--ink); }
+  .courts span { color: var(--muted); font-size: 15px; }
+
+  /* Band (statue) */
+  .band { position: relative; background: var(--green); color: var(--white); overflow: hidden; }
+  .band-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: stretch; }
+  .band-media { position: relative; min-height: 420px; }
+  .band-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .band-copy { padding: clamp(48px, 7vw, 96px) clamp(20px, 5vw, 80px); display: flex; flex-direction: column; justify-content: center; }
+  .band blockquote { margin: 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 40px); line-height: 1.25; color: var(--white); font-weight: 400; }
+  .band blockquote em { color: var(--brass-2); }
+  .band-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(255,253,248,.18); }
+  .band-points div strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 20px; color: var(--brass-2); margin-bottom: 4px; }
+  .band-points div span { font-size: 14.5px; color: rgba(255,253,248,.75); }
+
+  /* Partners */
+  .partners-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); }
+  .partner { background: var(--white); border: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; }
+  .partner-photo { aspect-ratio: 4 / 3.4; overflow: hidden; background: var(--paper-2); }
+  .partner-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+  .partner-body { padding: clamp(24px, 3vw, 36px); }
+  .partner-role { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+  .partner h3 { font-size: clamp(26px, 2.6vw, 32px); margin: 10px 0 18px; }
+  .partner dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; font-size: 15px; }
+  .partner dt { color: var(--muted); }
+  .partner dd { margin: 0; color: var(--ink); font-weight: 600; }
+
+  /* Process */
+  .process { background: var(--paper-2); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: step; position: relative; }
+  .step { padding: 0 24px 0 0; position: relative; }
+  .step-num {
+    width: 52px; height: 52px; border-radius: 50%; background: var(--paper); border: 1px solid var(--brass);
+    display: grid; place-items: center; font-family: var(--serif); font-size: 20px; color: var(--brass); position: relative; z-index: 1;
+  }
+  .step::before { content: ""; position: absolute; top: 26px; left: 52px; right: 0; height: 1px; background: var(--line); }
+  .step:last-child::before { display: none; }
+  .step h3 { font-size: 22px; margin: 24px 0 10px; }
+  .step p { font-size: 15.5px; color: var(--muted); }
+  .process-media { margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; background: var(--ink); color: var(--white); }
+  .process-media img { width: 100%; height: 100%; object-fit: cover; min-height: 300px; }
+  .process-media .pm-copy { padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .process-media h3 { color: var(--white); font-size: clamp(24px, 2.4vw, 30px); }
+  .process-media p { color: rgba(255,253,248,.75); font-size: 15.5px; }
+  .process-media ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
+  .process-media li { display: flex; gap: 10px; align-items: baseline; color: rgba(255,253,248,.88); overflow-wrap: anywhere; }
+  .process-media li::before { content: ""; width: 6px; height: 6px; background: var(--brass-2); flex: none; transform: translateY(-2px); }
+
+  /* Fees */
+  .fees-grid { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 20px; align-items: stretch; }
+  .fee { background: var(--white); border: 1px solid var(--line); padding: clamp(26px, 3vw, 38px); display: flex; flex-direction: column; }
+  .fee.featured { border-color: var(--ink); box-shadow: inset 0 3px 0 var(--brass); }
+  .fee-label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .fee-price { white-space: nowrap; font-family: var(--serif); font-size: clamp(36px, 3.6vw, 48px); color: var(--ink); line-height: 1; margin: 18px 0 6px; }
+  .fee-price small { font-family: var(--sans); font-size: 15px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+  .fee ul { list-style: none; margin: 22px 0 28px; padding: 0; display: grid; gap: 10px; font-size: 15px; }
+  .fee li { display: flex; gap: 10px; align-items: flex-start; }
+  .fee li svg { width: 16px; height: 16px; flex: none; color: var(--brass); margin-top: 4px; }
+  .fee .btn { margin-top: auto; }
+  .fee-note { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .fee-note h3 { color: var(--white); font-size: 26px; margin: 16px 0 14px; }
+  .fee-note p { color: rgba(255,253,248,.75); font-size: 15.5px; }
+  .fee-note p + p { margin-top: 14px; }
+  .fee-note .fee-label { color: var(--brass-2); }
+
+  /* Reviews note */
+  .note-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 36px 0; }
+  .note-strip .wrap { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
+  .note-strip svg { width: 44px; height: 44px; color: var(--brass); }
+  .note-strip p { font-size: 16px; color: var(--muted); max-width: 62em; }
+  .note-strip strong { color: var(--ink); }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .contact-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .contact-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .contact-photo figcaption { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--white); font-size: 13px; padding: 8px 14px; letter-spacing: .04em; }
+  .contact-list { display: grid; gap: 0; margin-top: 28px; }
+  .contact-row { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .contact-row:last-child { border-bottom: 1px solid var(--line); }
+  .contact-row dt { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .contact-row dd { margin: 0; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+  .contact-row dd a { text-decoration: none; border-bottom: 1px solid var(--brass); }
+  .contact-row dd a:hover { color: var(--brass); }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+  /* Final CTA */
+  .final { background: var(--ink); color: var(--white); position: relative; overflow: hidden; }
+  .final-inner { padding: clamp(72px, 9vw, 120px) 0; text-align: center; position: relative; z-index: 1; }
+  .final h2 { color: var(--white); font-size: clamp(34px, 4.6vw, 60px); max-width: 16em; margin: 18px auto 18px; font-weight: 400; }
+  .final p { color: rgba(255,253,248,.75); max-width: 36em; margin: 0 auto; }
+  .final .hero-actions { justify-content: center; }
+  .final-ornament { position: absolute; inset: 0; color: rgba(199,154,90,.08); pointer-events: none; }
+  .final-ornament svg { position: absolute; width: 520px; height: 520px; right: -120px; top: 50%; transform: translateY(-50%); }
+
+  /* Footer */
+  footer { background: #0f1815; color: rgba(255,253,248,.6); font-size: 14px; padding: 40px 0; }
+  .footer-grid { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+  footer a { color: rgba(255,253,248,.8); text-decoration: none; }
+  footer a:hover { color: var(--white); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+  /* Reveal */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .nav-links { gap: 22px; }
+    .fees-grid { grid-template-columns: 1fr 1fr; }
+    .fee-note { grid-column: 1 / -1; }
+  }
+  @media (max-width: 960px) {
+    .menu-btn { display: grid; }
+    .nav-links {
+      position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--ink); padding: 8px clamp(20px, 4vw, 40px) 24px; border-bottom: 1px solid rgba(255,253,248,.1);
+      display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li a { display: block; padding: 14px 0; border-bottom: 1px solid rgba(255,253,248,.08); font-size: 16px; }
+    .nav-links li:last-child a { border: 0; margin-top: 16px; display: flex; }
+    .hero-grid { grid-template-columns: 1fr; min-height: 0; }
+    .hero-copy { padding-right: 0; }
+    .hero-media { margin: 0 calc(-1 * clamp(20px, 4vw, 40px)); height: clamp(300px, 60vw, 460px); }
+    .hero-media::after { background: linear-gradient(180deg, var(--ink) 0%, rgba(20,32,28,0) 35%); }
+    .section-head { grid-template-columns: 1fr; }
+    .practice-grid { grid-template-columns: 1fr; }
+    .practice + .practice { border-left: 0; border-top: 1px solid var(--line); }
+    .band-grid { grid-template-columns: 1fr; }
+    .band-media { min-height: 300px; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+    .step::before { display: none; }
+    .process-media { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .brand-name small { display: none; }
+    .brand-name { font-size: 17px; }
+    .partners-grid { grid-template-columns: 1fr; }
+    .fees-grid { grid-template-columns: 1fr; }
+    .band-points { grid-template-columns: 1fr; gap: 16px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { padding: 0; display: grid; grid-template-columns: 52px 1fr; gap: 4px 18px; }
+    .step h3 { margin: 10px 0 6px; }
+    .step p { grid-column: 2; }
+    .hero-card { left: 20px; right: 20px; bottom: 20px; max-width: none; }
+    .hero-actions .btn { flex: 1 1 100%; }
+    .contact-row { grid-template-columns: 1fr; gap: 4px; }
+    .note-strip .wrap { grid-template-columns: 1fr; }
+    .final-ornament svg { width: 360px; height: 360px; right: -160px; }
+  }
+  @media (max-width: 380px) {
+    .nav-cta-wrap { display: none; }
+    .brand-mark { width: 34px; height: 34px; font-size: 13px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Rehman and Siddiqui Advocates, home">
+      <span class="brand-mark" aria-hidden="true">R&amp;S</span>
+      <span class="brand-name">Rehman &amp; Siddiqui<small>Advocates · Islamabad</small></span>
+    </a>
+    <nav aria-label="Main">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#practice">Practice</a></li>
+        <li><a href="#partners">Partners</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#fees">Fees</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-cta-wrap"><a class="btn btn-primary nav-cta" href="https://cal.example/rs-advocates">Book a consultation</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Family &amp; property law · Islamabad</span>
+        <h1>Clear advice on the matters that are <em>closest to home.</em></h1>
+        <p class="hero-lead">Rehman &amp; Siddiqui Advocates handle family and property cases before the Islamabad district courts and the Islamabad High Court. Book a confidential first consultation online, in our Blue Area office or by video call.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://cal.example/rs-advocates">
+            Book a consultation
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="tel:+92512804377">Call 051 2804 377</a>
+        </div>
+        <ul class="hero-facts">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Every consultation confidential</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12v7H6l-3 3v-3H2z"/></svg>Urdu or English</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>30 or 60 minutes, fixed fee</li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1400&q=80" alt="The firm's law library, shelves of bound law reports" fetchpriority="high">
+        <div class="hero-card">
+          <strong>In office or on video</strong>
+          <p>Choose a 30 or 60 minute slot online. Send the papers you have after booking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice areas -->
+  <section class="section" id="practice">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">What we do</span>
+          <h2>Two practices, each led by a partner.</h2>
+        </div>
+        <p>Family matters are led by Barrister Ayesha Rehman. Property matters are led by Mr. Bilal Siddiqui, Advocate High Court. Bring us the question; we will tell you where you stand.</p>
+      </div>
+
+      <div class="practice-grid reveal">
+        <article class="practice">
+          <div class="practice-top">
+            <h3>Family law</h3>
+            <svg class="practice-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M26 44S9 34 9 21a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 13-17 23-17 23z"/><path d="M19 24h14M26 17v14"/></svg>
+          </div>
+          <p class="practice-lead">Led by Barrister Ayesha Rehman.</p>
+          <ul>
+            <li><span class="n">01</span><div><strong>Khula and divorce</strong><span class="d">Dissolution of marriage and the steps that follow.</span></div></li>
+            <li><span class="n">02</span><div><strong>Child custody and guardianship</strong><span class="d">Custody, guardianship and access for children.</span></div></li>
+            <li><span class="n">03</span><div><strong>Maintenance</strong><span class="d">Claims for maintenance.</span></div></li>
+            <li><span class="n">04</span><div><strong>Inheritance (wirasat)</strong><span class="d">Succession and shares among heirs.</span></div></li>
+          </ul>
+        </article>
+        <article class="practice">
+          <div class="practice-top">
+            <h3>Property law</h3>
+            <svg class="practice-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 24 26 9l18 15"/><path d="M13 20v23h26V20"/><path d="M22 43V31h8v12"/></svg>
+          </div>
+          <p class="practice-lead">Led by Mr. Bilal Siddiqui, Advocate High Court.</p>
+          <ul>
+            <li><span class="n">01</span><div><strong>Buying checks</strong><span class="d">Title and fard verification before you buy.</span></div></li>
+            <li><span class="n">02</span><div><strong>Transfer</strong><span class="d">Transfer of property.</span></div></li>
+            <li><span class="n">03</span><div><strong>Possession disputes</strong><span class="d">When possession of a property is in dispute.</span></div></li>
+            <li><span class="n">04</span><div><strong>Partition among heirs</strong><span class="d">Dividing inherited property.</span></div></li>
+            <li><span class="n">05</span><div><strong>Rent disputes</strong><span class="d">Disputes between landlords and tenants.</span></div></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="courts reveal">
+        <strong>Where we appear</strong>
+        <span>Islamabad district courts</span>
+        <span aria-hidden="true">·</span>
+        <span>Islamabad High Court</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band -->
+  <section class="band" aria-label="Our approach">
+    <div class="band-grid">
+      <div class="band-media">
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80" alt="Statue of justice in the firm's office" loading="lazy">
+      </div>
+      <div class="band-copy reveal">
+        <span class="eyebrow">Our approach</span>
+        <blockquote style="margin-top:20px">Family and property matters are private. We keep them that way, and we tell you <em>plainly</em> what your options are.</blockquote>
+        <div class="band-points">
+          <div><strong>Confidential</strong><span>Every consultation, without exception.</span></div>
+          <div><strong>Your language</strong><span>Speak to us in Urdu or English.</span></div>
+          <div><strong>In writing</strong><span>Case fees quoted in writing after the first meeting.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="section" id="partners">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">The partners</span>
+          <h2>You meet a partner, not a junior.</h2>
+        </div>
+        <p>Each practice is led by one of the firm's two partners. Tell us which matter you have when you book, and we will put you with the right one.</p>
+      </div>
+      <div class="partners-grid">
+        <article class="partner reveal">
+          <div class="partner-photo">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80" alt="Portrait of Barrister Ayesha Rehman" loading="lazy">
+          </div>
+          <div class="partner-body">
+            <span class="partner-role">Partner · Family law</span>
+            <h3>Barrister Ayesha Rehman</h3>
+            <dl>
+              <dt>Practice</dt><dd>Family law</dd>
+              <dt>Called to the bar</dt><dd>2008</dd>
+            </dl>
+          </div>
+        </article>
+        <article class="partner reveal">
+          <div class="partner-photo">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1000&q=80" alt="Portrait of Mr. Bilal Siddiqui" loading="lazy">
+          </div>
+          <div class="partner-body">
+            <span class="partner-role">Partner · Property law</span>
+            <h3>Mr. Bilal Siddiqui</h3>
+            <dl>
+              <dt>Practice</dt><dd>Property law</dd>
+              <dt>Standing</dt><dd>Advocate High Court</dd>
+              <dt>Practising since</dt><dd>2005</dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section process" id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">How it works</span>
+          <h2>From booking to a written quote, in four steps.</h2>
+        </div>
+        <p>No obligation after the first meeting. If you want us to act, you get the fee in writing before anything starts.</p>
+      </div>
+      <ol class="steps reveal">
+        <li class="step">
+          <span class="step-num">1</span>
+          <h3>Book a slot</h3>
+          <p>Online: choose 30 or 60 minutes, in office or by video call.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">2</span>
+          <h3>Send your papers</h3>
+          <p>Email or WhatsApp the documents you have, after booking.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">3</span>
+          <h3>The meeting</h3>
+          <p>Your options, the likely timeline and the likely costs.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">4</span>
+          <h3>A written quote</h3>
+          <p>If you want us to act, we quote the case fee in writing.</p>
+        </li>
+      </ol>
+
+      <div class="process-media reveal">
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80" alt="Signing a document at the office" loading="lazy">
+        <div class="pm-copy">
+          <h3>Where to send documents</h3>
+          <p>Send whatever you have after you book. It does not need to be complete; we will tell you what is missing.</p>
+          <ul>
+            <li>Email: consult@rsadvocates.example</li>
+            <li>WhatsApp: <span class="replace">[REPLACE: WhatsApp number]</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fees -->
+  <section class="section" id="fees">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Fees</span>
+          <h2>A fixed fee for the first consultation.</h2>
+        </div>
+        <p>Paid when you book. You know the cost of the first meeting before you walk in or log on.</p>
+      </div>
+      <div class="fees-grid">
+        <article class="fee reveal">
+          <span class="fee-label">30 minute consultation</span>
+          <div class="fee-price">Rs 10,000<small>fixed</small></div>
+          <ul>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>In office or by video call</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Paid at booking</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Confidential, Urdu or English</li>
+          </ul>
+          <a class="btn btn-outline" href="https://cal.example/rs-advocates">Book 30 minutes</a>
+        </article>
+        <article class="fee featured reveal">
+          <span class="fee-label">60 minute consultation</span>
+          <div class="fee-price">Rs 18,000<small>fixed</small></div>
+          <ul>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>In office or by video call</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Paid at booking</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Confidential, Urdu or English</li>
+          </ul>
+          <a class="btn btn-dark" href="https://cal.example/rs-advocates">Book 60 minutes</a>
+        </article>
+        <article class="fee fee-note reveal">
+          <span class="fee-label">After the first meeting</span>
+          <h3>Case fees, quoted in writing.</h3>
+          <p>If you want us to take your matter on, we send you a written fee quote after the first consultation.</p>
+          <p>Nothing further is charged unless you agree to it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why no reviews -->
+  <div class="note-strip">
+    <div class="wrap">
+      <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M22 6v32M10 38h24M8 14h28M8 14l-5 11a5 5 0 0 0 10 0zM36 14l-5 11a5 5 0 0 0 10 0zM22 6l-2 4h4z"/></svg>
+      <p><strong>Why there are no client reviews here.</strong> The Pakistan Bar Council's rules discourage testimonials, and our clients' matters are private. We would rather you judge us at the first meeting.</p>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Visit or call</span>
+        <h2 style="font-size:clamp(32px,4vw,52px);margin-top:16px">Our office in Blue Area.</h2>
+        <dl class="contact-list">
+          <div class="contact-row"><dt>Address</dt><dd>Office 5, 2nd floor, Saeed Plaza,<br>Blue Area, Islamabad</dd></div>
+          <div class="contact-row"><dt>Hours</dt><dd>Monday to Friday, 9 am to 6 pm<br>Saturday by appointment</dd></div>
+          <div class="contact-row"><dt>Phone</dt><dd><a href="tel:+92512804377">051 2804 377</a></dd></div>
+          <div class="contact-row"><dt>Email</dt><dd><a href="mailto:consult@rsadvocates.example">consult@rsadvocates.example</a></dd></div>
+          <div class="contact-row"><dt>Map</dt><dd><span class="replace">[REPLACE: Google Maps link to Saeed Plaza]</span></dd></div>
+        </dl>
+        <div class="contact-actions">
+          <a class="btn btn-dark" href="https://cal.example/rs-advocates">Book a consultation</a>
+          <a class="btn btn-outline" href="mailto:consult@rsadvocates.example">Email us</a>
+        </div>
+      </div>
+      <figure class="contact-photo reveal" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="The office corridor at Saeed Plaza" loading="lazy">
+        <figcaption>Saeed Plaza, Blue Area</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final" aria-label="Book a consultation">
+    <div class="final-ornament" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1"><path d="M100 20v160M50 180h100M30 60h140M30 60l-20 45a20 20 0 0 0 40 0zM170 60l-20 45a20 20 0 0 0 40 0z"/><circle cx="100" cy="28" r="8"/></svg>
+    </div>
+    <div class="wrap final-inner reveal">
+      <span class="eyebrow">Book online</span>
+      <h2>Talk it through with a partner, in confidence.</h2>
+      <p>30 minutes for Rs 10,000 or 60 minutes for Rs 18,000. In office or by video call, in Urdu or English.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://cal.example/rs-advocates">Book a consultation</a>
+        <a class="btn btn-ghost" href="tel:+92512804377">Call 051 2804 377</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <span>© <span id="yr">2026</span> Rehman &amp; Siddiqui Advocates, Islamabad</span>
+    <div class="footer-links">
+      <a href="#practice">Practice</a>
+      <a href="#fees">Fees</a>
+      <a href="#contact">Contact</a>
+      <span class="replace">[REPLACE: privacy notice link]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  (function () {
+    var btn = document.querySelector('.menu-btn');
+    var links = document.getElementById('nav-links');
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      links.classList.toggle('open', open);
+    }
+    btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+    links.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    var items = document.querySelectorAll('.reveal');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>

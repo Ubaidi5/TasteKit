@@ -1,6 +1,9 @@
 {
   "engine": "tastekit-mcp@0.3.2",
   "date": "16 December 2026",
+  "round": "Round 1",
+  "title": "A one-line brief, nothing else.",
+  "summary": "Each build got only the one-line brief: no name, no prices, no photos. Both sides had to fill the gaps with [REPLACE] placeholders and drawings, so the pages came out alike. This round showed what TasteKit was missing, and round 2 is what changed.",
   "note": "tastekit = the letter whose build used TasteKit, set by a coin flip per brief (python secrets.randbits) before the builds were seen.",
   "briefs": [
     {

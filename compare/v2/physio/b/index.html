@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harkat Physiotherapy | Physio clinic in DHA Phase 6, Karachi, and home visits</title>
+<meta name="description" content="Harkat Physiotherapy: a physiotherapy clinic in DHA Phase 6, Karachi, with home visits for patients after surgery, older patients and stroke rehab. Book on WhatsApp +92 333 7120 445.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#132a26;
+    --ink-2:#2f4843;
+    --muted:#5b6f6a;
+    --paper:#f6f2ea;
+    --paper-2:#ece5d8;
+    --card:#fffdf8;
+    --teal:#1f5a50;
+    --teal-deep:#123b35;
+    --clay:#c4673f;
+    --clay-soft:#f1d9cb;
+    --line:rgba(19,42,38,.14);
+    --radius:22px;
+    --wrap:1200px;
+    --serif:"Fraunces", Georgia, "Times New Roman", serif;
+    --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.015em;margin:0}
+  p{margin:0}
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+  .eyebrow::before{content:"";width:26px;height:2px;background:currentColor;border-radius:2px}
+  .section{padding:112px 0}
+  .section-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+  .section-head h2{font-size:clamp(34px,4.6vw,58px);margin-top:16px}
+  .section-head p{color:var(--muted);max-width:46ch}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+  .skip:focus{left:8px}
+  :focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+  .replace{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.04em;color:#8a3b17;background:#fde7da;border:1px dashed #c4673f;border-radius:6px;padding:2px 8px;line-height:1.5}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;white-space:nowrap}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-deep);transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn-light{background:var(--paper);color:var(--ink)}
+  .btn-light:hover{background:#fff;transform:translateY(-1px)}
+  .btn-outline-light{border-color:rgba(255,255,255,.5);color:#fff}
+  .btn-outline-light:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s ease}
+  .site-header.scrolled{border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{width:38px;height:38px;flex:none}
+  .brand-name{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1}
+  .brand-name small{display:block;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .nav-links{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink-2);position:relative;padding:6px 0}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--clay);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-cta .btn{min-height:44px;padding:0 18px;font-size:15px}
+  .menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;align-items:center;justify-content:center}
+  .menu-btn span{display:block;width:18px;height:2px;background:var(--ink);position:relative}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);transition:transform .2s ease}
+  .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+  .menu-open .menu-btn span{background:transparent}
+  .menu-open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+  .menu-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+  .mobile-menu{display:none}
+
+  /* Hero */
+  .hero{padding:56px 0 96px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .hero h1{font-size:clamp(44px,6.6vw,92px);margin:22px 0 26px}
+  .hero h1 em{font-style:italic;color:var(--teal)}
+  .hero-lede{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:40ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .hero-note{margin-top:18px;font-size:14px;color:var(--muted)}
+  .hero-visual{position:relative}
+  .hero-photo{border-radius:220px 220px var(--radius) var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--paper-2)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover}
+  .hero-badge{position:absolute;left:-36px;bottom:44px;background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:0 18px 40px -18px rgba(19,42,38,.35);display:flex;gap:14px;align-items:center;max-width:320px}
+  .hero-badge .dot{width:44px;height:44px;border-radius:50%;background:var(--clay-soft);display:grid;place-items:center;flex:none}
+  .hero-badge .dot svg{width:22px;height:22px;color:var(--clay)}
+  .hero-badge strong{display:block;font-size:15px}
+  .hero-badge span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
+  .hero-wave{position:absolute;right:-20px;top:-26px;width:150px;color:var(--clay);opacity:.9}
+
+  .facts{margin-top:80px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .fact{padding:26px 24px 26px 0}
+  .fact + .fact{padding-left:24px;border-left:1px solid var(--line)}
+  .fact b{display:block;font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.25;margin-bottom:4px}
+  .fact span{font-size:14.5px;color:var(--muted)}
+
+  /* Two ways */
+  .ways{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .way{border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line)}
+  .way-photo{aspect-ratio:16/10;overflow:hidden;background:var(--paper-2)}
+  .way-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+  .way:hover .way-photo img{transform:scale(1.03)}
+  .way-body{padding:34px 34px 38px;display:flex;flex-direction:column;gap:16px;flex:1}
+  .way-tag{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  .way h3{font-size:clamp(28px,2.8vw,38px)}
+  .way p{color:var(--ink-2)}
+  .ticks{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:10px}
+  .ticks li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+  .ticks li svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--clay)}
+  .way.home{background:var(--teal-deep);color:#eef3ef;border-color:transparent}
+  .way.home .way-tag{color:#f3b597}
+  .way.home p{color:#cfdcd6}
+  .way.home .ticks li svg{color:#f3b597}
+
+  /* Treatments */
+  .treat-wrap{background:var(--paper-2)}
+  .treat-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+  .treat-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+  .treat-list li{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+  .treat-icon{width:56px;height:56px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--teal)}
+  .treat-icon svg{width:28px;height:28px}
+  .treat-list h3{font-size:clamp(22px,2.2vw,28px)}
+  .treat-list p{font-size:15px;color:var(--muted);margin-top:4px}
+  .treat-num{font-family:var(--serif);font-size:15px;color:var(--muted)}
+  .treat-photo{position:sticky;top:110px;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--paper)}
+  .treat-photo img{width:100%;height:100%;object-fit:cover}
+  .treat-photo figcaption{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,253,248,.94);border-radius:14px;padding:14px 18px;font-size:14.5px;color:var(--ink-2)}
+
+  /* Steps */
+  .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:step;position:relative}
+  .steps::before{content:"";position:absolute;top:27px;left:28px;width:80%;height:2px;background:repeating-linear-gradient(90deg,var(--clay) 0 8px,transparent 8px 16px);opacity:.55}
+  .step{position:relative;padding-right:22px}
+  .step-num{width:56px;height:56px;border-radius:50%;background:var(--paper);border:2px solid var(--clay);display:grid;place-items:center;font-family:var(--serif);font-size:22px;color:var(--clay);position:relative;z-index:1}
+  .step:last-child .step-num{background:var(--clay);color:#fff}
+  .step h3{font-size:22px;margin:22px 0 8px}
+  .step p{font-size:15px;color:var(--muted)}
+
+  /* Team */
+  .team-wrap{background:var(--card)}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .doc{display:flex;flex-direction:column}
+  .doc-photo{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:var(--paper-2);position:relative}
+  .doc-photo img{width:100%;height:100%;object-fit:cover}
+  .doc-mono{width:100%;height:100%;display:grid;place-items:center;position:relative}
+  .doc-mono .initials{font-family:var(--serif);font-size:clamp(72px,8vw,112px);color:var(--teal);opacity:.9;letter-spacing:-.04em}
+  .doc-mono svg{position:absolute;inset:0;width:100%;height:100%;color:var(--teal);opacity:.12}
+  .doc-mono .replace{position:absolute;left:16px;bottom:16px}
+  .doc.alt .doc-photo{background:var(--clay-soft)}
+  .doc.alt .doc-mono .initials{color:var(--clay)}
+  .doc.alt .doc-mono svg{color:var(--clay)}
+  .doc h3{font-size:28px;margin-top:22px}
+  .doc .role{font-weight:700;color:var(--teal);font-size:14.5px;margin-top:6px}
+  .doc p.bio{color:var(--muted);font-size:15.5px;margin-top:10px}
+  .doc .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+
+  /* Prices */
+  .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;display:flex;flex-direction:column;gap:10px}
+  .price .label{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .price h3{font-size:24px}
+  .price .amount{font-family:var(--serif);font-size:42px;line-height:1;margin-top:10px;letter-spacing:-.02em}
+  .price .amount small{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--muted);margin-right:6px;letter-spacing:0}
+  .price .detail{font-size:14.5px;color:var(--muted)}
+  .price .alt-amount{margin-top:auto;padding-top:16px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--ink-2)}
+  .price .alt-amount b{font-family:var(--serif);font-weight:500;font-size:20px}
+  .price.feature{background:var(--clay);color:#fff;border-color:transparent}
+  .price.feature .label,.price.feature .detail,.price.feature .amount small{color:#fbe3d7}
+  .price.feature .alt-amount{border-top-color:rgba(255,255,255,.35);color:#fff}
+  .price-foot{margin-top:26px;font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+
+  /* Quotes */
+  .quotes-wrap{background:var(--teal-deep);color:#eef3ef}
+  .quotes-wrap .section-head p{color:#b9cbc4}
+  .quotes-wrap .eyebrow{color:#f3b597}
+  .quotes{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+  .quote{border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:34px 30px;display:flex;flex-direction:column;gap:26px;margin:0}
+  .quote svg{width:34px;height:34px;color:#f3b597}
+  .quote blockquote{margin:0;font-family:var(--serif);font-size:clamp(20px,1.8vw,24px);line-height:1.38}
+  .quote:first-child blockquote{font-size:clamp(23px,2.3vw,31px)}
+  .quote figcaption{margin-top:auto;font-size:14.5px;color:#b9cbc4}
+  .quote figcaption b{display:block;color:#fff;font-size:15.5px}
+
+  /* Visit */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .visit-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:40px}
+  .visit-card h2{font-size:clamp(34px,4vw,52px);margin:16px 0 28px}
+  .rows{display:grid;gap:0}
+  .row{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+  .row dt{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  .row dd{margin:0;font-size:16.5px}
+  .row dd a{font-weight:700;text-decoration-color:var(--clay);text-underline-offset:4px}
+  .visit-side{display:grid;gap:24px}
+  .map{border-radius:var(--radius);overflow:hidden;position:relative;background:#e4ddcd;min-height:300px}
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .map .pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:8px}
+  .map .pin-label{background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap}
+  .map .pin svg{position:static;width:34px;height:44px}
+  .map .replace{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px)}
+  .desk-photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:16/8;background:var(--paper-2)}
+  .desk-photo img{width:100%;height:100%;object-fit:cover}
+
+  /* CTA band */
+  .cta-band{padding:0 0 112px}
+  .cta-inner{background:var(--teal);color:#fff;border-radius:32px;padding:72px 64px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+  .cta-inner h2{font-size:clamp(34px,4.4vw,60px)}
+  .cta-inner p{color:#cfe1db;margin-top:16px;max-width:44ch}
+  .cta-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch;position:relative;z-index:1}
+  .cta-lines{position:absolute;right:-40px;top:-40px;width:420px;color:#fff;opacity:.08;pointer-events:none}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;color:var(--muted)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+  .foot .brand{color:var(--ink)}
+  .foot nav{display:flex;flex-wrap:wrap;gap:20px}
+  .foot nav a{text-decoration:none;font-weight:600;color:var(--ink-2)}
+
+  /* Sticky mobile bar */
+  .mobile-bar{display:none}
+
+  /* Reveal */
+  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width:1100px){
+    .nav-links{gap:22px}
+    .price-grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(3,1fr);row-gap:44px}
+    .steps::before{display:none}
+    .hero-badge{left:-16px}
+  }
+  @media (max-width:960px){
+    .section{padding:84px 0}
+    .nav-links,.nav-cta .btn-ghost{display:none}
+    .menu-btn{display:inline-flex}
+    .mobile-menu{display:block;position:fixed;inset:76px 0 auto 0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 24px 24px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s ease, transform .2s ease, visibility .2s}
+    .menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
+    .mobile-menu a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--serif);font-size:24px}
+    .mobile-menu .btn{margin-top:18px;width:100%;font-family:var(--sans);font-size:16px;border-bottom:0}
+    .hero-grid,.section-head,.treat-grid,.visit,.cta-inner{grid-template-columns:1fr}
+    .section-head{gap:18px;margin-bottom:40px}
+    .hero-grid{gap:48px}
+    .hero-visual{max-width:560px}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .fact:nth-child(3){padding-left:0;border-left:0}
+    .fact:nth-child(n+3){border-top:1px solid var(--line)}
+    .ways{grid-template-columns:1fr}
+    .treat-photo{position:relative;top:0;aspect-ratio:16/11}
+    .team{grid-template-columns:1fr 1fr}
+    .quotes{grid-template-columns:1fr}
+    .cta-inner{padding:56px 40px}
+  }
+  @media (max-width:640px){
+    body{font-size:16px;padding-bottom:76px}
+    .wrap{padding:0 20px}
+    .section{padding:72px 0}
+    .nav{height:68px}
+    .mobile-menu{inset:68px 0 auto 0}
+    .nav-cta .btn-primary{display:none}
+    .hero{padding:28px 0 64px}
+    .hero h1{margin:18px 0 20px}
+    .hero-actions .btn{flex:1 1 100%}
+    .hero-photo{border-radius:160px 160px var(--radius) var(--radius)}
+    .hero-badge{left:12px;right:12px;bottom:12px;max-width:none}
+    .hero-wave{width:100px;right:-6px;top:-18px}
+    .facts{grid-template-columns:1fr;margin-top:56px}
+    .fact,.fact + .fact{padding:18px 0;border-left:0}
+    .fact + .fact{border-top:1px solid var(--line)}
+    .way-body{padding:26px 22px 30px}
+    .treat-list li{grid-template-columns:48px 1fr;gap:16px}
+    .treat-icon{width:48px;height:48px}
+    .treat-icon svg{width:24px;height:24px}
+    .treat-num{display:none}
+    .steps{grid-template-columns:1fr;row-gap:0}
+    .step{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:0 0 30px;position:relative}
+    .step:not(:last-child)::after{content:"";position:absolute;left:27px;top:60px;bottom:4px;width:2px;background:repeating-linear-gradient(180deg,var(--clay) 0 6px,transparent 6px 12px);opacity:.5}
+    .step h3{margin:12px 0 6px}
+    .team{grid-template-columns:1fr}
+    .doc-photo{aspect-ratio:5/4}
+    .price-grid{grid-template-columns:1fr}
+    .visit-card{padding:28px 22px}
+    .row{grid-template-columns:1fr;gap:4px}
+    .cta-band{padding-bottom:72px}
+    .cta-inner{padding:44px 24px;border-radius:24px}
+    .quote{padding:28px 22px}
+    .mobile-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(246,242,234,.96);border-top:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .mobile-bar .btn{min-height:50px;padding:0 12px;font-size:15px}
+  }
+  @media (max-width:360px){
+    .brand-name small{display:none}
+    .btn{padding:0 16px}
+    .mobile-bar .btn{font-size:14px;gap:6px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .js .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 3h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 14.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 32 32"><path fill="currentColor" d="M13 8C7.5 9.6 4 13.9 4 19.5 4 23 6.2 25 9 25c2.6 0 4.5-1.9 4.5-4.4 0-2.4-1.7-4.1-4-4.3.4-2.9 2.3-5 5-6.2L13 8Zm14 0c-5.5 1.6-9 5.9-9 11.5 0 3.5 2.2 5.5 5 5.5 2.6 0 4.5-1.9 4.5-4.4 0-2.4-1.7-4.1-4-4.3.4-2.9 2.3-5 5-6.2L27 8Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Harkat Physiotherapy, home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#1f5a50"/>
+        <path d="M8 24c3.5 0 4.5-8 8-8s4.5 8 8 8 4.5-8 8-8" fill="none" stroke="#f6f2ea" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Harkat<small>Physiotherapy</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#care">Clinic &amp; home</a></li>
+      <li><a href="#treatments">Treatments</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="tel:+922135841190"><svg aria-hidden="true"><use href="#i-phone"/></svg>021 3584 1190</a>
+      <a class="btn btn-primary" href="https://wa.me/923337120445" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="#care">Clinic &amp; home visits</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#first-visit">Your first visit</a>
+    <a href="#team">Team</a>
+    <a href="#prices">Prices</a>
+    <a href="#visit">Visit us</a>
+    <a class="btn btn-primary" href="https://wa.me/923337120445" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Book on WhatsApp</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Physiotherapy in DHA Phase 6, Karachi</span>
+          <h1>Get moving again, at our clinic <em>or at home.</em></h1>
+          <p class="hero-lede">Harkat is a physiotherapy clinic for back and neck pain, sports injuries, frozen shoulder and rehab after surgery or stroke. For patients who can&rsquo;t travel, our physiotherapists come to you.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/923337120445" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Book on WhatsApp</a>
+            <a class="btn btn-ghost" href="tel:+922135841190"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 021 3584 1190</a>
+          </div>
+          <p class="hero-note">First assessment: 45 minutes, Rs 4,000. You leave with a written plan.</p>
+        </div>
+        <div class="hero-visual reveal">
+          <svg class="hero-wave" viewBox="0 0 150 60" aria-hidden="true"><path d="M4 40c12 0 14-24 26-24s14 24 26 24 14-24 26-24 14 24 26 24 14-24 26-24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1100&q=80" alt="A physiotherapist working with her hands on a patient's back during a session" width="1100" height="1375" fetchpriority="high">
+          </div>
+          <div class="hero-badge">
+            <span class="dot"><svg aria-hidden="true"><use href="#i-home"/></svg></span>
+            <div><strong>Home visits, 8 am to 8 pm</strong><span>After surgery, older patients and stroke rehab</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="facts reveal">
+        <div class="fact"><b>Mon to Sat, 10 am to 8 pm</b><span>Clinic hours. Closed on Sunday.</span></div>
+        <div class="fact"><b>Three DPT physiotherapists</b><span>Led by Dr. Sana Mirza, 9 years&rsquo; practice</span></div>
+        <div class="fact"><b>Ground floor</b><span>Wheelchair access at the clinic</span></div>
+        <div class="fact"><b>Written plan</b><span>Exercises to do at home after your assessment</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two ways -->
+  <section class="section" id="care" style="padding-top:24px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Two ways to be seen</span>
+          <h2>Come to the clinic, or we come to you.</h2>
+        </div>
+        <p>Same physiotherapists, same careful assessment. Choose what suits the patient: our ground-floor clinic in Bukhari Commercial, or a session at home.</p>
+      </div>
+      <div class="ways">
+        <article class="way reveal">
+          <div class="way-photo"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80" alt="The front desk at the clinic, with notes and a stethoscope" loading="lazy" width="1200" height="750"></div>
+          <div class="way-body">
+            <span class="way-tag">At the clinic</span>
+            <h3>DHA Phase 6, ground floor</h3>
+            <p>For pain, injuries and rehab once you can travel. Your assessment, movement tests and follow-ups happen here.</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Monday to Saturday, 10 am to 8 pm</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Wheelchair access, no stairs</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Assessment Rs 4,000 &middot; follow-up Rs 3,000</li>
+            </ul>
+          </div>
+        </article>
+        <article class="way home reveal">
+          <div class="way-photo"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80" alt="A patient doing home exercises on a mat" loading="lazy" width="1200" height="750"></div>
+          <div class="way-body">
+            <span class="way-tag">Home visits</span>
+            <h3>For patients who can&rsquo;t travel</h3>
+            <p>After a knee or hip replacement, for older patients, and for stroke rehab. Dr. Hina Qureshi leads our home visits.</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Home visits from 8 am to 8 pm</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Clifton and DHA: Rs 5,500 a session</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Other areas of Karachi: Rs 6,500 a session</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Treatments -->
+  <section class="section treat-wrap" id="treatments">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">What we treat</span>
+          <h2>Five things we see every week.</h2>
+        </div>
+        <p>If your problem isn&rsquo;t listed, message us on WhatsApp and describe it before you book.</p>
+      </div>
+      <div class="treat-grid">
+        <ul class="treat-list">
+          <li class="reveal">
+            <span class="treat-icon"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3v22M10 6h8M9 10.5h10M9.5 15h9M10 19.5h8M11 24h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><h3>Back and neck pain</h3><p>Pain and stiffness in the back and neck.</p></div>
+            <span class="treat-num">01</span>
+          </li>
+          <li class="reveal">
+            <span class="treat-icon"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="17" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12l5-3 4 2 3 4M13 9l-2 7 4 3-1 6M11 16l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><h3>Sports injuries</h3><p>Getting back to sport after an injury, with Dr. Faraz Ali.</p></div>
+            <span class="treat-num">02</span>
+          </li>
+          <li class="reveal">
+            <span class="treat-icon"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M11 3v8.5a3 3 0 0 0 6 0V3M11 25v-8.5a3 3 0 0 1 6 0V25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="14" r="1.6" fill="currentColor"/></svg></span>
+            <div><h3>Post-surgery rehab</h3><p>Knee and hip replacements: from first steps to climbing stairs again.</p></div>
+            <span class="treat-num">03</span>
+          </li>
+          <li class="reveal">
+            <span class="treat-icon"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 24c-6-3.5-9.5-7.5-9.5-12A5 5 0 0 1 14 8.5 5 5 0 0 1 23.5 12c0 4.5-3.5 8.5-9.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 14h4l1.5-3 3 6 1.5-3h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><h3>Stroke rehab</h3><p>Neuro rehab at the clinic or at home, with Dr. Hina Qureshi.</p></div>
+            <span class="treat-num">04</span>
+          </li>
+          <li class="reveal">
+            <span class="treat-icon"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="10" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 9.5l7 2.5 3 6M20 12l-1 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18a8 8 0 0 1 4-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 3"/></svg></span>
+            <div><h3>Frozen shoulder</h3><p>Working back the movement a stiff shoulder has lost.</p></div>
+            <span class="treat-num">05</span>
+          </li>
+        </ul>
+        <figure class="treat-photo reveal" style="margin:0">
+          <img src="https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?auto=format&fit=crop&w=900&h=1125&q=80" alt="Strength work with dumbbells at the rehab stage" loading="lazy" width="900" height="1125">
+          <figcaption>Every treatment starts with a 45-minute assessment and movement tests, not a guess.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- First visit -->
+  <section class="section" id="first-visit">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Your first visit</span>
+          <h2>Simple from the first message.</h2>
+        </div>
+        <p>No online forms. You talk to a person, and you leave the assessment knowing exactly what to do next.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><span class="step-num">1</span><div><h3>Message or call</h3><p>WhatsApp +92 333 7120 445 or call 021 3584 1190.</p></div></li>
+        <li class="step reveal"><span class="step-num">2</span><div><h3>We ask and book</h3><p>We ask about the problem and book a slot at the clinic or at home.</p></div></li>
+        <li class="step reveal"><span class="step-num">3</span><div><h3>45-minute assessment</h3><p>A full assessment with movement tests.</p></div></li>
+        <li class="step reveal"><span class="step-num">4</span><div><h3>Your written plan</h3><p>A written plan with exercises to do at home.</p></div></li>
+        <li class="step reveal"><span class="step-num">5</span><div><h3>Follow-ups as needed</h3><p>Only as many sessions as your plan calls for.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section team-wrap" id="team">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">The team</span>
+          <h2>Three doctors of physiotherapy.</h2>
+        </div>
+        <p>Each of our physiotherapists holds a DPT, and each has their own focus.</p>
+      </div>
+      <div class="team">
+        <article class="doc reveal">
+          <div class="doc-photo">
+            <div class="doc-mono">
+              <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 150c25 0 30-40 55-40s30 40 55 40 30-40 55-40 30 40 55 40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+              <span class="initials" aria-hidden="true">SM</span>
+              <span class="replace">[REPLACE] portrait of Dr. Sana Mirza</span>
+            </div>
+          </div>
+          <h3>Dr. Sana Mirza</h3>
+          <p class="role">DPT &middot; Lead physiotherapist</p>
+          <p class="bio">Our lead physiotherapist, with nine years&rsquo; practice.</p>
+          <div class="chips"><span class="chip">9 years&rsquo; practice</span><span class="chip">Lead physiotherapist</span></div>
+        </article>
+        <article class="doc reveal">
+          <div class="doc-photo"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&h=1000&q=80" alt="Portrait of Dr. Faraz Ali" loading="lazy" width="800" height="1000"></div>
+          <h3>Dr. Faraz Ali</h3>
+          <p class="role">DPT &middot; Sports injuries</p>
+          <p class="bio">Focuses on sports injuries and getting you back to your game.</p>
+          <div class="chips"><span class="chip">Sports injuries</span></div>
+        </article>
+        <article class="doc alt reveal">
+          <div class="doc-photo">
+            <div class="doc-mono">
+              <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 150c25 0 30-40 55-40s30 40 55 40 30-40 55-40 30 40 55 40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+              <span class="initials" aria-hidden="true">HQ</span>
+              <span class="replace">[REPLACE] portrait of Dr. Hina Qureshi</span>
+            </div>
+          </div>
+          <h3>Dr. Hina Qureshi</h3>
+          <p class="role">DPT &middot; Neuro rehab and home visits</p>
+          <p class="bio">Leads stroke and neuro rehab, and the home visits for patients who can&rsquo;t come to the clinic.</p>
+          <div class="chips"><span class="chip">Neuro rehab</span><span class="chip">Home visits</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prices -->
+  <section class="section" id="prices">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Prices</span>
+          <h2>Clear prices, before you book.</h2>
+        </div>
+        <p>Per-session prices for the clinic and for home visits. Ask us on WhatsApp if you&rsquo;re unsure which option fits.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price reveal">
+          <span class="label">Start here</span>
+          <h3>First assessment</h3>
+          <div class="amount"><small>Rs</small>4,000</div>
+          <p class="detail">45 minutes, with movement tests and a written plan of home exercises.</p>
+        </div>
+        <div class="price reveal">
+          <span class="label">At the clinic</span>
+          <h3>Follow-up session</h3>
+          <div class="amount"><small>Rs</small>3,000</div>
+          <p class="detail">30 to 40 minutes.</p>
+        </div>
+        <div class="price feature reveal">
+          <span class="label">Package</span>
+          <h3>6 sessions</h3>
+          <div class="amount"><small>Rs</small>16,500</div>
+          <p class="detail">Six sessions in one package.</p>
+        </div>
+        <div class="price reveal">
+          <span class="label">At home</span>
+          <h3>Home visit</h3>
+          <div class="amount"><small>Rs</small>5,500</div>
+          <p class="detail">One session in Clifton and DHA.</p>
+          <p class="alt-amount">Other areas: <b>Rs 6,500</b></p>
+        </div>
+      </div>
+      <div class="price-foot reveal">
+        <span>Book by WhatsApp or phone. There is no online booking.</span>
+        <span class="replace">[REPLACE] payment methods accepted</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quotes -->
+  <section class="section quotes-wrap" id="stories">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">From our patients</span>
+          <h2>In their own words.</h2>
+        </div>
+        <p>Three patients, three very different problems: a knee replacement, a stroke, a cricket shoulder.</p>
+      </div>
+      <div class="quotes">
+        <figure class="quote reveal">
+          <svg aria-hidden="true"><use href="#i-quote"/></svg>
+          <blockquote>&ldquo;After my knee replacement I couldn&rsquo;t climb stairs. Six weeks with Dr. Sana and I&rsquo;m back on the stairs at home.&rdquo;</blockquote>
+          <figcaption><b>Mrs. Rizvi</b>Clifton &middot; post-surgery rehab</figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <svg aria-hidden="true"><use href="#i-quote"/></svg>
+          <blockquote>&ldquo;They came home for my father three times a week after his stroke. Patient, kind and always on time.&rdquo;</blockquote>
+          <figcaption><b>Kamran</b>PECHS &middot; home visits, stroke rehab</figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <svg aria-hidden="true"><use href="#i-quote"/></svg>
+          <blockquote>&ldquo;My cricket shoulder is fixed and I finally understand the exercises.&rdquo;</blockquote>
+          <figcaption><b>Ali, 19</b>Sports injury</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="section" id="visit">
+    <div class="wrap">
+      <div class="visit">
+        <div class="visit-card reveal">
+          <span class="eyebrow">Visit or book</span>
+          <h2>Find us in Bukhari Commercial.</h2>
+          <dl class="rows">
+            <div class="row"><dt>Address</dt><dd>Plot 14-C, Lane 7, Bukhari Commercial, DHA Phase 6, Karachi. Ground floor, wheelchair access.</dd></div>
+            <div class="row"><dt>Clinic</dt><dd>Monday to Saturday, 10 am to 8 pm.<br>Sunday closed.</dd></div>
+            <div class="row"><dt>Home visits</dt><dd>8 am to 8 pm.</dd></div>
+            <div class="row"><dt>WhatsApp</dt><dd><a href="https://wa.me/923337120445" target="_blank" rel="noopener">+92 333 7120 445</a></dd></div>
+            <div class="row"><dt>Phone</dt><dd><a href="tel:+922135841190">021 3584 1190</a></dd></div>
+            <div class="row"><dt>Email</dt><dd><span class="replace">[REPLACE] email address</span></dd></div>
+          </dl>
+        </div>
+        <div class="visit-side">
+          <div class="map reveal" role="img" aria-label="Illustrated map marker for Bukhari Commercial, DHA Phase 6">
+            <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="600" height="400" fill="#e4ddcd"/>
+              <g fill="#d9d0bd">
+                <rect x="30" y="30" width="140" height="90" rx="10"/><rect x="200" y="30" width="170" height="90" rx="10"/><rect x="400" y="30" width="170" height="90" rx="10"/>
+                <rect x="30" y="160" width="140" height="90" rx="10"/><rect x="400" y="160" width="170" height="90" rx="10"/>
+                <rect x="30" y="290" width="140" height="90" rx="10"/><rect x="200" y="290" width="170" height="90" rx="10"/><rect x="400" y="290" width="170" height="90" rx="10"/>
+              </g>
+              <rect x="200" y="160" width="170" height="90" rx="10" fill="#cfe0d6"/>
+              <g stroke="#f6f2ea" stroke-width="14" fill="none"><path d="M0 140h600M0 270h600M185 0v400M385 0v400"/></g>
+              <path d="M-20 360c80-30 140 20 220-10s150-60 240-20 120 30 180 10" fill="none" stroke="#c4673f" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".6"/>
+            </svg>
+            <div class="pin">
+              <span class="pin-label">Harkat &middot; Plot 14-C, Lane 7</span>
+              <svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43s15-14.5 15-26A15 15 0 0 0 2 17c0 11.5 15 26 15 26Z" fill="#c4673f"/><circle cx="17" cy="17" r="6" fill="#fff"/></svg>
+            </div>
+            <span class="replace">[REPLACE] Google Maps embed or link</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="cta-inner reveal">
+        <svg class="cta-lines" viewBox="0 0 420 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"><path d="M10 120c40 0 50-60 90-60s50 60 90 60 50-60 90-60 50 60 90 60"/><path d="M10 200c40 0 50-60 90-60s50 60 90 60 50-60 90-60 50 60 90 60"/><path d="M10 280c40 0 50-60 90-60s50 60 90 60 50-60 90-60 50 60 90 60"/></g></svg>
+        <div>
+          <h2>Tell us what hurts. We&rsquo;ll take it from there.</h2>
+          <p>Send a WhatsApp message describing the problem, or call during clinic hours. We&rsquo;ll book your 45-minute assessment at the clinic or at home.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light" href="https://wa.me/923337120445" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp +92 333 7120 445</a>
+          <a class="btn btn-outline-light" href="tel:+922135841190"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 021 3584 1190</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="Harkat Physiotherapy, back to top">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f5a50"/><path d="M8 24c3.5 0 4.5-8 8-8s4.5 8 8 8 4.5-8 8-8" fill="none" stroke="#f6f2ea" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span class="brand-name">Harkat<small>Physiotherapy</small></span>
+    </a>
+    <nav aria-label="Footer">
+      <a href="#treatments">Treatments</a><a href="#team">Team</a><a href="#prices">Prices</a><a href="#visit">Visit</a>
+    </nav>
+    <p>&copy; <span id="year">2026</span> Harkat Physiotherapy, Karachi.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="Quick booking">
+  <a class="btn btn-primary" href="https://wa.me/923337120445" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn btn-ghost" href="tel:+922135841190"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+
+  var header=document.querySelector('.site-header');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY>8); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  var btn=document.querySelector('.menu-btn');
+  function setMenu(open){
+    document.body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function(){ setMenu(!document.body.classList.contains('menu-open')); });
+  document.querySelectorAll('.mobile-menu a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') setMenu(false); });
+
+  var items=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

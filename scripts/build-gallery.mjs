@@ -407,7 +407,7 @@ ${earlier.map(card(SIZES.earlier, showcase.length)).join("\n")}
 ${compare ? `  <section class="cmp-band" aria-labelledby="cmp-band-title">
     <p class="mono">With or without</p>
     <h2 id="cmp-band-title">Does it actually help? <em>See it blind.</em></h2>
-    <p>The same brief, built twice by the same AI: once with TasteKit, once without, shown as A and B. Guess which is which.</p>
+    <p>The same brief and the same client facts, built twice by the same AI: once with TasteKit, once without, shown as A and B. Guess which is which.</p>
     <a class="btn" href="${COMPARE}/index.html">Compare the builds <i aria-hidden="true">→</i></a>
   </section>
 ` : ""}  <section class="install" id="install" aria-labelledby="install-title">
