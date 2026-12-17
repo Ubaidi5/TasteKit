@@ -1,6 +1,7 @@
 import { getDirection } from "../data/directions.js";
 import { library } from "./library.js";
 import { copyStats, detectCopyTells, notXCount } from "./copy.js";
+import { inventedFacts } from "./facts-check.js";
 
 export interface Issue {
   rule: string;
@@ -88,7 +89,7 @@ function tags(code: string, name: string): string[] {
 const PURPLE_RGB = /rgba?\(\s*(?:139\s*,\s*92\s*,\s*246|124\s*,\s*58\s*,\s*237|99\s*,\s*102\s*,\s*241|79\s*,\s*70\s*,\s*229|168\s*,\s*85\s*,\s*247|147\s*,\s*51\s*,\s*234|109\s*,\s*40\s*,\s*217)/i;
 const PURPLE_HEX = /#(?:8b5cf6|7c3aed|6366f1|4f46e5|a855f7|9333ea|6d28d9|818cf8|c084fc|a78bfa|7e22ce|4338ca)\b|\b(?:purple|indigo|violet|blueviolet|mediumpurple|rebeccapurple)\b/i;
 
-export function audit(rawCode: string, directionId?: string, fonts?: string[]) {
+export function audit(rawCode: string, directionId?: string, fonts?: string[], brief?: string) {
   const code = rawCode.length > MAX_INPUT ? rawCode.slice(0, MAX_INPUT) : rawCode;
   const issues: Issue[] = [];
   const lower = code.toLowerCase();
@@ -367,6 +368,14 @@ export function audit(rawCode: string, directionId?: string, fonts?: string[]) {
   const twFixed = tags(code, "h1").filter((t) => /(?<![\w:-])text-(?:[6-9]xl|\[(?:6[4-9]|[7-9]\d|1\d\d)px\])/.test(t) && !/\b(?:sm|md|lg|xl|2xl):text-/.test(t)).length;
   if ((fixedBig.length && !relieved) || twFixed)
     add({ rule: "fixed-display-size", severity: "warning", message: `The display headline has a fixed size of 64px or more${fixedBig.length ? ` (${fixedBig[0].body.match(/font-size\s*:\s*([^;]+)/)![1].trim()})` : ""} with no smaller phone size. At 375px it runs off the screen or breaks mid-word.`, fix: "Use the hero recipe's phone size: a clamp() whose middle value is in vw, or a smaller size under 768px (text-5xl md:text-8xl)." });
+
+  // --- Facts: every number on the page is the client's (only when the brief is passed) ---
+  if (brief?.trim()) {
+    const made = inventedFacts(code, brief);
+    const KIND: Record<string, string> = { count: "counts", rating: "ratings", percent: "percentages", price: "prices", since: "'since' years", phone: "phone numbers" };
+    if (made.length)
+      add({ rule: "invented-figure", severity: "error", message: `${made.length} figure(s) on the page that the brief doesn't give (${[...new Set(made.map((m) => KIND[m.kind]))].join(", ")}): ${made.slice(0, 8).map((m) => `"${m.text}"`).join(", ")}${made.length > 8 ? " …" : ""}.`, fix: "Use the client's real figure, or hold the gap with a labelled placeholder marked `data-replace` ('Count to come', 'Rating to come', 'Price on request'). Never invent a number, a rating, a price or a phone number.", evidence: made.slice(0, 8).map((m) => m.text).join(" | ") });
+  }
 
   return { issues };
 }

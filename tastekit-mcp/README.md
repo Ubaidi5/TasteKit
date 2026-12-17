@@ -9,7 +9,7 @@ Ask an AI for a page and you usually get the same thing: a purple gradient, the 
 0. **Ask.** When the request lacks facts the page needs (the name, photos, prices, channels, address and hours, reviews), `decide_design` opens with at most six questions for the client, to ask in one message before building. The answers go back in `content` and `brand`.
 1. **Decide.** `decide_design` takes the user's one-line request and decides the brief (audience, goal, page type, feel, motion, theme), one of 14 design directions, the recipe for every section and the background, from 26 researched niche playbooks. Choices are seeded per brand: the same brand always gets the same design, two coffee shops get different ones. Anything the user said wins.
 2. **Spec.** It returns the decision table and one build spec: fonts with load links, a contrast-checked palette with shade scales, the type system, shape and component sizes, page composition with wireframes, the chosen nav, hero, section and footer recipes with phone plans, motion, imagery, background, copy rules and "never do" lists. Recipe details are fetched on demand with the exact call the spec names, such as `get_story_catalog({ id: "pinned-chapters" })`.
-3. **Lint.** `audit_ui` checks the code for known AI-default patterns, motion and accessibility issues. It is a lint, not a quality score.
+3. **Lint and check.** `audit_ui` checks the code for known AI-default patterns, motion and accessibility issues. Given `brief` (the request plus the client's answers), it also flags figures the client never gave: counts, ratings, prices, percentages, 'since' years and phone numbers. `tastekit check page.html` opens the built page at 320, 768 and 1440px. It reports sideways scroll, boxes off the screen or cut by their parent, `[REPLACE]` in display type and broken images. It needs Playwright. These are lints, not a quality score.
 
 Works with any MCP client: Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Codex, Gemini CLI, Antigravity.
 
@@ -79,7 +79,7 @@ Ask for UI as usual: *"Build me a landing page for my bakery."* The AI calls Tas
 | `recommend_directions` | brief fields (`product`, `vibe` required) | The 2 best-fitting directions plus a wildcard, with fonts, colour mood and hero for each, and optional visual styles |
 | `list_directions` | none | Every direction with id, tagline and best use |
 | `get_design_spec` | `directionId`, `variant?`, brief fields (`product`, `vibe` required) | The full build spec for a chosen direction |
-| `audit_ui` | `code`, `directionId?`, `fonts?` | Lints UI code (HTML/JSX/CSS/Vue/Svelte) for AI-slop patterns, missing reduced motion and basic accessibility issues |
+| `audit_ui` | `code`, `directionId?`, `fonts?`, `brief?` | Lints UI code (HTML/JSX/CSS/Vue/Svelte) for AI-slop patterns, missing reduced motion and basic accessibility issues |
 
 ### Section catalogs
 
@@ -162,7 +162,8 @@ npx -p tastekit-mcp@latest tastekit audit index.html --fonts "Display Font,Body 
 | `style [id] [--product --vibe]` | Visual styles: list, one recipe, or suggestions |
 | `recipes [ids...]` | Motion recipes |
 | `nav`, `hero`, `features`, `process`, `stats`, `work`, `team`, `pricing`, `testimonials`, `faq`, `contact`, `footer`, `story`, `backgrounds` `[id\|family\|niche…]` | Section catalogs, with the same filters as the MCP tools |
-| `audit <files> [--fonts "A,B"]` | Anti-slop lint (exit code 2 on errors) |
+| `audit <files> [--fonts "A,B"] [--brief "…"]` | Anti-slop lint, plus the facts check with `--brief` (exit code 2 on errors) |
+| `check <file\|url> [--widths 320,768,1440]` | Opens the page in Chromium and lists sideways scroll, boxes off screen, `[REPLACE]` in display type and broken images (exit code 1 on findings; needs Playwright). `check --script` prints the same check as browser JS |
 
 `--variant N` re-rolls choices for the same brand. `tastekit` with no command prints the help.
 

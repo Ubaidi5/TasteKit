@@ -518,9 +518,10 @@ export function createServer(): McpServer {
         code: z.string().describe("The full UI code (concatenate files if several)"),
         directionId: z.string().optional().describe("The direction used, to check tokens were applied"),
         fonts: z.array(z.string()).optional().describe("The font families the spec chose, to check they were applied"),
+        brief: z.string().optional().describe("The user's request plus the client's answers (everything they told you). Counts, ratings, prices, percentages, 'since' years and phone numbers on the page that aren't in it are flagged as invented"),
       },
     },
-    async ({ code, directionId, fonts }) => text(formatAudit(audit(code, directionId, fonts))),
+    async ({ code, directionId, fonts, brief }) => text(formatAudit(audit(code, directionId, fonts, brief))),
   );
 
   server.registerPrompt(
