@@ -1,5 +1,5 @@
 // The engine's decisions for 34 briefs × 3 variants (and every direction × 5 products), reduced to what it picked:
-// the decision table decide_design prints, the Brief Playground's whole plan, and every recipe, font, colour and
+// the decision table decide_design prints, the whole plan (src/browser/plan.ts), and every recipe, font, colour and
 // motion id in the DNA. scripts/unit.mjs compares a fresh run with decision-snapshot.json, so a change that only
 // moves spec text (or trims the browser bundle) provably changes no decision. When a change is MEANT to change
 // picks, regenerate it on purpose: `node scripts/decision-snapshot.mjs --write` (after `tsc`), and say why.

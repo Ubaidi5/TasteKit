@@ -8,7 +8,7 @@ A free, open source (MIT) product from [KarachiSol](https://karachisol.com/produ
 
 Ask an AI tool for a website and you usually get the same page: a purple gradient, the Inter font, a centred hero with two buttons and three cards with icons in circles. TasteKit is a free, open source MCP server (also shipped as Claude skills and a CLI) that gives the AI a design process and a researched design library to build from.
 
-**Live site:** [tastekit.karachisol.com](https://tastekit.karachisol.com/) has the gallery of sites built with it, the [Brief Playground](https://tastekit.karachisol.com/playground/) and a lab for every section catalog.
+**Live site:** [tastekit.karachisol.com](https://tastekit.karachisol.com/) has the sites built with it, the install steps for 10 AI tools, the [with/without comparison](https://tastekit.karachisol.com/compare/) and a lab for every section catalog.
 
 > TasteKit is in beta. See the [roadmap](#roadmap) and the [changelog](CHANGELOG.md).
 
@@ -277,9 +277,7 @@ npx -p tastekit-mcp@latest tastekit audit index.html --fonts "Display Font,Body 
 
 ## Live site and examples
 
-On every push to `main`, a GitHub Pages workflow (`.github/workflows/pages.yml`) publishes every top-level folder with an `index.html`, plus a [gallery page](https://tastekit.karachisol.com/) that previews each one full length. To add a site, add a folder with an `index.html`. Locally, `node scripts/build-gallery.mjs` writes the same site to `_site/`.
-
-**[Brief Playground](https://tastekit.karachisol.com/playground/)** (`playground/`) runs the engine in the browser: type a one-line brief and see the niche and direction it decides with its reasons, every section in order with its recipe and phone plan, what it left out and why, and the type pairing and palette on the chosen background. `?q=` carries the brief, so a result can be shared.
+The showroom's [home page](https://tastekit.karachisol.com/) is an Astro site in `showroom/`: the sites in full, how TasteKit works, the install steps for 10 AI tools and the labs. Its build copies every top-level folder with an `index.html` (demo sites, labs, the comparison) in as it is, so to add a site, add a folder with an `index.html`. On every push to `main`, `.github/workflows/pages.yml` builds it; locally, run `cd showroom && npm ci && npm run build` (Node 22.23.4 or newer) and `npx astro preview`.
 
 **[With or without](https://tastekit.karachisol.com/compare/)** (`compare/`): five briefs (bakery, physio clinic, invoicing app, law firm, gym), each built twice by the same AI model under the same rules, once with TasteKit and once without. Round 2 (`compare/v2/`, 0.4.0) gave both builds the same client fact sheet and photos (`compare/v2/facts/`); round 1 (0.3.2) gave only the one-line brief. They are shown blind as A and B (a coin flip decided which is which), and you guess before seeing the answer. Every build is shown as made, with its build log, the TasteKit spec, and the exact prompts ([round 2](compare/v2/PROMPTS.md), [round 1](compare/PROMPTS.md)). `node scripts/build-compare.mjs` writes the page from `compare/v2/compare.json` and `compare/compare.json`; `--shots` first re-takes the stills, which needs Playwright and Pillow. `node scripts/check-compare-overflow.mjs` is the overflow check run on every build after it was made.
 
@@ -329,11 +327,11 @@ TasteKit is in **beta**.
 cd tastekit-mcp
 npm ci
 node scripts/import-research.mjs   # research/ → library/
-npm run build                      # compile, regenerate skills/, labs and the playground
+npm run build                      # compile, regenerate skills/ and the labs
 npm test                           # build, unit tests, MCP end-to-end (stdio and HTTP)
 ```
 
-The gallery (`node scripts/build-gallery.mjs`, run by the Pages workflow) shows each site card as a still from `previews/<dir>.jpg`, served as `previews/<dir>-540.webp` / `-1080.webp` with the JPEG as fallback, each lab in the labs carousel as `previews/<dir>-top-480.webp` / `-960.webp`, and a live iframe for a site that has no still yet. After a site or lab changes, re-run `node scripts/build-previews.mjs` (or `--only <dir>`; needs Playwright and Python with Pillow, runs locally, not in CI). It also makes the WebP copies (`scripts/preview-variants.py`). Commit the new images.
+The home page (`showroom/`) shows each site card as a still from `previews/<dir>.jpg`, served as `previews/<dir>-540.webp` / `-1080.webp` with the JPEG as fallback, each lab in the labs carousel as `previews/<dir>-top-480.webp` / `-960.webp`, and a live iframe for a site that has no still yet. After a site or lab changes, re-run `node scripts/build-previews.mjs` (or `--only <dir>`; needs Playwright and Python with Pillow, runs locally, not in CI). It also makes the WebP copies (`scripts/preview-variants.py`). Commit the new images.
 
 ### Releasing to npm
 

@@ -18,7 +18,6 @@ import { DIRECTIONS } from "../dist/data/directions.js";
 import { pickMoments } from "../dist/lib/motion-pick.js";
 import { copyBlock, detectCopyTells, notXCount, unansweredQuestions } from "../dist/lib/copy.js";
 import { readFileSync } from "node:fs";
-import { gzipSync } from "node:zlib";
 import { BUDGETS } from "../dist/lib/imagery.js";
 import { MOTIFS } from "../dist/data/motifs.js";
 import { TREATMENTS } from "../dist/data/imagery.js";
@@ -2049,49 +2048,14 @@ t("backgrounds: the runtime pauses off screen and in a hidden tab, caps the pixe
   assert.ok(BG_RUNTIME.length < 9000, `${BG_RUNTIME.length} chars`);
 });
 
-// ---------- Brief Playground: the engine in the browser ----------
+// ---------- lab anchors: every recipe a plan names has its anchor in its lab ----------
 {
-  const PG = new URL("../../playground/", import.meta.url);
   const { run: nodeRun } = await import("../dist/browser/plan.js");
-  const { formatDecisions } = await import("../dist/lib/decide.js");
-  const engine = await import(new URL("engine.js", PG).href);
-  const specBundle = await import(new URL("spec.js", PG).href);
-  engine.seed(JSON.parse(readFileSync(new URL("library.json", PG), "utf8")));
-  specBundle.seed(JSON.parse(readFileSync(new URL("library-full.json", PG), "utf8")));
   const BRIEFS = ["A new dental clinic in Lahore, patients book on WhatsApp", "Karachi restaurant, book a table online", "DHA Lahore real estate agency, plots and houses for sale",
     "Invoicing SaaS for freelancers, start a free trial", "Nonprofit building girls' schools in rural Sindh, donate", "Portfolio for a freelance product designer",
     "A gym in Islamabad with monthly membership plans", "Boutique hotel in Hunza, book your stay", "an architecture studio in Lahore, 40 projects since 2004",
     "glassmorphism landing page for an AI note-taking app, dark mode", "a law firm in Karachi, no FAQ, three partners", "something with no niche at all"];
-  t("playground: the browser bundle plans every brief exactly as node does (sections, recipes, reasons, type, colour)", () => {
-    for (const b of BRIEFS) for (const v of [0, 1, 2]) {
-      const web = engine.run(b, v), here = nodeRun(b, v);
-      assert.deepEqual(web.sections.map((x) => `${x.slot}:${x.id}`), here.sections.map((x) => `${x.slot}:${x.id}`), `${b} v${v}: section order and recipes`);
-      assert.deepEqual(web, here, `${b} v${v}: the whole plan`);
-    }
-  });
-  t("playground: the full answer built in the browser is decide_design's, word for word", () => {
-    for (const b of BRIEFS.slice(0, 6)) for (const v of [0, 1]) {
-      const d = decide(b, {}, v);
-      const mcp = designAnswer(d, v, b);
-      assert.equal(specBundle.decideDesignText(b, v), mcp, `${b} v${v}`);
-    }
-  });
-  t("playground: the bundles carry no node code and stay small", () => {
-    for (const f of ["engine.js", "spec.js"]) assert.doesNotMatch(readFileSync(new URL(f, PG), "utf8"), /["']node:|readFileSync|fileURLToPath/, `${f} has no filesystem`);
-    const gz = (f) => gzipSync(readFileSync(new URL(f, PG))).length;
-    assert.ok(gz("engine.js") < 160_000, `engine.js ${gz("engine.js")} B gzip`);
-    assert.ok(gz("library.json") < 240_000, `library.json ${gz("library.json")} B gzip`);
-    assert.ok(gz("backgrounds.js") < 40_000, `backgrounds.js ${gz("backgrounds.js")} B gzip`);
-    const bgjs = readFileSync(new URL("backgrounds.js", PG), "utf8");
-    for (const r of BG_RECIPES) assert.ok(bgjs.includes(JSON.stringify(r.id)), `backgrounds.js runs ${r.id}`);
-    assert.doesNotMatch(bgjs, /src=\\"…|loop\.webm/, "no placeholder media in the demos");
-    const html = readFileSync(new URL("index.html", PG), "utf8");
-    assert.match(html, /<label for="q">/, "the brief input has a label");
-    assert.match(html, /aria-live="polite"/, "results are announced");
-    assert.match(html, /src="app\.js"/);
-    assert.doesNotMatch(html, /src="\//, "assets load relative to the page (GitHub Pages serves it under /TasteKit/)");
-  });
-  t("playground: every recipe it links to has its anchor in its lab", () => {
+  t("labs: every recipe a plan links to has its anchor in its lab", () => {
     const LABS = [["nav-lab", NAV_RECIPES], ["hero-lab", HEROES], ["stats-lab", STATS_RECIPES], ["gallery-lab", WORK_RECIPES], ["features-lab", FEATURES], ["how-it-works-lab", PROCESS_RECIPES],
       ["team-lab", TEAM_RECIPES], ["pricing-lab", PRICING_RECIPES], ["testimonials-lab", TESTIMONIALS], ["faq-lab", FAQ_RECIPES], ["contact-lab", CONTACT_RECIPES], ["footer-lab", FOOTERS], ["moments-lab", MOMENTS], ["motion-stories-lab", STORY_RECIPES], ["backgrounds-lab", BG_RECIPES]];
     const html = Object.fromEntries(LABS.map(([dir]) => [dir, readFileSync(new URL(`../../${dir}/index.html`, import.meta.url), "utf8")]));
@@ -2946,7 +2910,7 @@ t("round five, lint: honest stand-in captions are not ', not X'; a footnote list
   assert.ok(r(`<style>.features{grid-template-columns:repeat(3,1fr)}.benefits{grid-template-columns:repeat(3,1fr)}</style>`).includes("three-card-grid"), "feature cards still flagged");
 });
 
-// ---------- headroom: moving spec text behind fetch calls and trimming the bundle change no decision ----------
+// ---------- headroom: moving spec text behind fetch calls changes no decision ----------
 {
   const { snapshot, savedSnapshot, SNAPSHOT_BRIEFS } = await import("./decision-snapshot.mjs");
   t("headroom: decision table, plan and every recipe pick are byte-identical to the snapshot (34 briefs × 3 variants + 14 directions × 5 products)", () => {
@@ -2954,13 +2918,6 @@ t("round five, lint: honest stand-in captions are not ', not X'; a footnote list
     assert.ok(SNAPSHOT_BRIEFS.length >= 30 && now.filter((x) => x.table).length >= 90);
     assert.equal(now.length, was.length, "snapshot entries");
     for (let i = 0; i < now.length; i++) assert.deepEqual(now[i], was[i], `${was[i].brief}${was[i].variant != null ? ` v${was[i].variant}` : ` (${was[i].direction})`}`);
-  });
-  t("headroom: no picker reads a field engine.js ships without (every field tracked over 63 briefs × 4 variants)", () => {
-    const r = spawnSync(process.execPath, [new URL("./playground-strip.mjs", import.meta.url).pathname, "--track"], { encoding: "utf8" });
-    assert.equal(r.status, 0, r.stderr);
-    const { runs, read, dropped, hit } = JSON.parse(r.stdout);
-    assert.ok(runs >= 250 && read > 200 && dropped > 500, `${runs} runs, ${read} fields read, ${dropped} dropped`);
-    assert.deepEqual(hit, [], "dropped fields a picker reads");
   });
   t("headroom: what the spec names instead of printing is one call away (motion never-do, copy tells, type rules, moment and pattern detail)", () => {
     const { d, dna, spec } = SHOW["hisaab-ai"];

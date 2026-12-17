@@ -1,9 +1,7 @@
-// The Brief Playground's view of one decision: the engine's real output for a one-line brief, flattened into
-// plain data the page can draw (niche, direction and its reasons, every section in order with the recipe picked
-// for it, what was left out, type, colour, motion). It only reads what decide() and composeDNA() return; nothing
-// here decides anything. The same module runs in node (scripts/unit.mjs compares it with the browser bundle) and
-// in the bundle (scripts/build-playground.mjs), so the two can't drift. The full text decide_design answers is in
-// spec.ts, a separate bundle the page loads only when asked.
+// One decision as plain data: the engine's real output for a one-line brief, flattened (niche, direction and its
+// reasons, every section in order with the recipe picked for it, what was left out, type, colour, motion). It only
+// reads what decide() and composeDNA() return; nothing here decides anything. It was the Brief Playground's view;
+// the playground is gone, and scripts/decision-snapshot.mjs and scripts/unit.mjs use it to pin every decision.
 
 import { CONTACT_FAMILIES } from "../data/contact.js";
 import { FAQ_FAMILIES } from "../data/faq.js";

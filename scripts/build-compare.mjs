@@ -194,8 +194,8 @@ ${bar("compare", "..")}
 
   <section class="cmp-end" aria-labelledby="cmp-end-title">
     <h2 id="cmp-end-title">Try it on your own brief.</h2>
-    <p>Add TasteKit to your AI tool and ask for a site in one line, or see what it decides for your brief right here in the browser.</p>
-    <div class="jump"><a class="u" href="../index.html#install">Add it to your AI tool →</a><a class="u" href="../playground/index.html">Try a brief →</a><a class="u" href="../index.html#work">All sites →</a></div>
+    <p>Add TasteKit to your AI tool, then ask for a site in one line. It takes two minutes and nothing to install.</p>
+    <div class="jump"><a class="u" href="../index.html#install">Add it to your AI tool →</a><a class="u" href="../index.html#how">How it works →</a><a class="u" href="../index.html#work">All sites →</a></div>
   </section>
 </main>
 ${foot("..", "compare")}

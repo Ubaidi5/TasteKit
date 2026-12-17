@@ -1,0 +1,208 @@
+---
+// The showroom home page. The top bar, the footer and the base CSS come from scripts/shell.mjs, which the labs and
+// the comparison use too, so every page reads as one site. The sites, labs and counts are read from the repo at build time.
+import { FONTS_HREF, SHELL_CSS, SHELL_JS, bar, foot } from "../../../scripts/shell.mjs";
+import { CLIENTS, FIRST_PROMPT, MCP_URL, WORDS, earlier, hasCompare, hasPreview, labs, recipeCount, showcase, toolCount, work } from "../lib/site-data.mjs";
+import "../styles/home.css";
+import HOME_JS from "../scripts/home.js?raw";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const word = (n: number) => WORDS[n] ?? String(n);
+// Preview widths follow the grids in home.css: showcase 2 / 1 columns, earlier sites 4 / 3 / 2.
+const SIZES = { showcase: "(min-width: 640px) 46vw, 92vw", earlier: "(min-width: 1100px) 22vw, (min-width: 640px) 30vw, 45vw" };
+const groups = [
+  { key: "new", title: "Showcase", sites: showcase, sizes: SIZES.showcase, offset: 0 },
+  { key: "earlier", title: "Earlier demos", sites: earlier, sizes: SIZES.earlier, offset: showcase.length },
+].filter((g) => g.sites.length);
+const description = `${work.length} websites designed by TasteKit from a one-line brief, shown in full; how to add TasteKit to Claude, ChatGPT, Cursor, VS Code, Gemini CLI, Codex and other AI tools; and ${labs.length} labs of section recipes.`;
+const FLOW = [
+  { n: "01", b: "Brief", s: "You say what the business is." },
+  { n: "02", b: "Ask", s: "It asks for what it can't guess." },
+  { n: "03", b: "Decide", s: "Fonts, colours, every section." },
+  { n: "04", b: "Code", s: "Tested section code to build from." },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasteKit by KarachiSol · Designed sites from one sentence</title>
+<meta name="description" content={description}>
+<link rel="canonical" href="https://tastekit.karachisol.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="TasteKit by KarachiSol">
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tastekit.karachisol.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href={FONTS_HREF}>
+<style is:inline set:html={SHELL_CSS}></style>
+</head>
+<body>
+<Fragment set:html={bar("work", ".")} />
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero-k mono">Free MCP server <i aria-hidden="true">·</i> {toolCount} tools <i aria-hidden="true">·</i> by KarachiSol</p>
+    <h1 id="hero-title"><span>One sentence in.</span> <span class="l2">A designed site out.</span></h1>
+    <ol class="flow" aria-label="How TasteKit works, in four steps">
+      {FLOW.map((f, i) => <li class:list={["node", { "is-lead": i < 2 }]}><span class="dot" aria-hidden="true"></span><span class="mono">{f.n}</span><b>{f.b}</b><small>{f.s}</small></li>)}
+    </ol>
+    <p class="hero-p">TasteKit gives the AI you already use a designer's judgement. Describe the business in one line: it asks for the facts it can't guess, decides the fonts, colours and every section, and hands over tested code to build each one. Free and open source.</p>
+    <div class="hero-cta">
+      <a class="btn btn--solid" href="#install">Add it to your AI tool <i aria-hidden="true">↓</i></a>
+      <a class="btn" href="#work">See the {work.length} sites <i aria-hidden="true">→</i></a>
+    </div>
+    <p class="proof mono"><span><b>{work.length}</b>sites</span><span><b>{labs.length}</b>labs</span><span><b>{recipeCount}</b>section recipes</span><span><b>{toolCount}</b>tools</span></p>
+  </section>
+
+  <section class="work-sec" id="work" aria-labelledby="work-title">
+    <div class="sec-head"><p class="mono">Sites · {pad(work.length)}</p><h2 id="work-title">{word(work.length)} sites, <span>each from a one-line brief</span></h2><p>Each preview is the real page. Hover to scroll it; click to open it live.</p></div>
+    {groups.map((g) => (
+      <Fragment>
+        <h3 class="group mono"><span>{g.title}</span><span>{pad(g.sites.length)}</span></h3>
+        <ol class={`works works--${g.key}`}>
+          {g.sites.map((s, i) => {
+            const at = i + g.offset;
+            const webp = hasPreview(`${s.dir}-540.webp`) && hasPreview(`${s.dir}-1080.webp`);
+            return (
+              <li class="work">
+                <a class="frame" href={`${s.dir}/index.html`} aria-label={`Open ${s.name}`} tabindex="-1">
+                  <span class="frame-bar mono" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">{s.dir}</span><span class="frame-go">Open ↗</span></span>
+                  <span class="shot">
+                    {hasPreview(`${s.dir}.jpg`)
+                      ? <picture>{webp && <source type="image/webp" srcset={`previews/${s.dir}-540.webp 540w, previews/${s.dir}-1080.webp 1080w`} sizes={g.sizes} />}<img src={`previews/${s.dir}.jpg`} width="1080" height="2400" loading={at < 3 ? "eager" : "lazy"} fetchpriority={at === 0 ? "high" : undefined} decoding="async" alt="" /></picture>
+                      : <iframe data-src={`${s.dir}/index.html`} title={`${s.name}, live preview`} scrolling="no" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>}
+                  </span>
+                </a>
+                <div class="work-row">
+                  <h4 class="work-name"><a class="u" href={`${s.dir}/index.html`}>{s.name}</a></h4>
+                  {s.palette.length > 0 && <span class="sw" role="img" aria-label={`Colours: ${s.palette.join(", ")}`}>{s.palette.map((c) => <span class="swatch" style={`--c:${c}`} title={c}></span>)}</span>}
+                </div>
+                {s.line && <p class="work-line">{s.line}</p>}
+              </li>
+            );
+          })}
+        </ol>
+      </Fragment>
+    ))}
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="sec-head"><p class="mono">How it works</p><h2 id="how-title">A designer's calls, <span>made before the first line of code</span></h2><p>Your AI calls TasteKit as a tool. These are real answers it gets back.</p></div>
+    <div class="bento">
+      <article class="tile tile--ask">
+        <p class="mono tile-k"><span>01</span> Ask</p>
+        <h3>It asks before it guesses.</h3>
+        <p>A brief rarely says the name, the prices or the opening hours. TasteKit tells your AI to ask, in one short message, and never to invent them.</p>
+        <pre class="code"><code>## Ask the client first
+1. What is the business called, and is there a logo?
+2. Do you have photos: the place, the products, the people?
+3. What do you sell, and at what prices?
+4. Where are you, and what are your opening hours?</code></pre>
+        <details class="acc"><summary>What it never makes up</summary><p>Reviews, figures, team names, client logos, press, awards and prices. If the client says there are none, the section that needs them is left out instead of filled with stand-ins.</p></details>
+      </article>
+      <article class="tile tile--decide">
+        <p class="mono tile-k"><span>02</span> Decide</p>
+        <h3>One spec, every choice made.</h3>
+        <p>Type, colour, spacing, motion, and a pick for each section from {recipeCount} recipes, chosen for this kind of business.</p>
+        <pre class="code code--table" tabindex="0"><code><span class="c"># this page's own spec</span>
+fonts    Newsreader / Inter Tight / Geist Mono
+colours  #ececee  #15171c  #2346e0
+hero     diagram-flow-line
+how      bento-proof-tiles</code></pre>
+        <details class="acc"><summary>Can I change what it picked?</summary><p>Yes, in one sentence: "darker", "less motion", "more playful". Or ask for another take; each brand gets its own combination, so two bakeries don't get the same page.</p></details>
+      </article>
+      <article class="tile tile--code">
+        <p class="mono tile-k"><span>03</span> Section code</p>
+        <h3>Tested code for each section.</h3>
+        <p>The spec names the exact calls. Your AI fetches the working HTML and CSS of each recipe, desktop and phone, then puts in the brand and the content.</p>
+        <pre class="code code--table" tabindex="0"><code>get_section_code({`{`}
+  ids: "diagram-flow-line,bento-proof-tiles"
+{`}`})</code></pre>
+        <details class="acc"><summary>Why not let the AI write it from scratch?</summary><p>Left alone, AI tools reach for the same fonts, the same centred hero and the same three cards. The recipes come from the labs on this site, each one built with a desktop and a phone layout.</p></details>
+      </article>
+      <article class="tile tile--check">
+        <p class="mono tile-k"><span>04</span> Check</p>
+        <h3>It checks the page before you see it.</h3>
+        <p>A lint for the habits that make a page look AI-made, and a browser check at phone, tablet and desktop widths.</p>
+        <pre class="code"><code>audit_ui({`{`} code, fonts, brief {`}`})
+tastekit check index.html</code></pre>
+        <details class="acc"><summary>What does it look for?</summary><p>The lint flags purple gradients, generic fonts, template layouts, buzzword copy, emoji icons, missing reduced motion, basic accessibility gaps, and figures the brief never gave. The browser check opens the page at 320, 768 and 1440 px for sideways scroll, boxes off the screen, broken images and placeholders left in big type.</p></details>
+      </article>
+    </div>
+  </section>
+
+  {hasCompare && (
+    <section class="cmp-band" aria-labelledby="cmp-band-title">
+      <p class="mono">With or without</p>
+      <h2 id="cmp-band-title">Does it help? <span>Judge two builds blind</span></h2>
+      <p>The same brief and the same client facts, built twice by the same AI: once with TasteKit, once without, shown as A and B. Guess which is which.</p>
+      <a class="btn" href="compare/index.html">Compare the builds <i aria-hidden="true">→</i></a>
+    </section>
+  )}
+
+  <section class="install" id="install" aria-labelledby="install-title">
+    <div class="sec-head"><p class="mono">Install · {CLIENTS.length - 1} AI tools</p><h2 id="install-title">Add it to your AI tool <span>in two minutes, with nothing to install</span></h2><p>Pick your tool. Any other MCP client takes the URL: <code>{MCP_URL}</code></p></div>
+    <div class="tabs" data-tabs>
+      <div class="tablist" role="tablist" aria-label="AI tools" hidden>
+        {CLIENTS.map((c, i) => <button class="tab" type="button" role="tab" id={`tab-${c.id}`} aria-controls={`panel-${c.id}`} aria-selected={String(i === 0)} tabindex={i ? "-1" : undefined}><b>{c.name}</b><span class="mono">{c.kind}</span></button>)}
+      </div>
+      <div class="panels">
+        {CLIENTS.map((c) => (
+          <div class="panel" id={`panel-${c.id}`}>
+            <h3 class="panel-h">{c.name} <span class="mono">{c.kind}</span></h3>
+            <ol class="steps">
+              <li class="step">
+                <p class="step-h"><span class="mono">1</span> Add TasteKit</p>
+                <p class="step-p">{c.where}</p>
+                <div class="snip"><pre><code>{c.code}</code></pre><button class="snip-copy" type="button" data-copy hidden data-label={c.copy} aria-label={`${c.copy} for ${c.name}`}>{c.copy}</button></div>
+              </li>
+              <li class="step">
+                <p class="step-h"><span class="mono">2</span> Ask for a site</p>
+                <p class="step-p">{c.id === "groq" ? "Put your own brief in the request's input, like this one:" : "Start a new chat and say what you want, in your own words. For example:"}</p>
+                <div class="snip snip--prompt"><pre><code>{FIRST_PROMPT}</code></pre><button class="snip-copy" type="button" data-copy hidden data-label="Copy prompt" aria-label={`Copy the example prompt for ${c.name}`}>Copy prompt</button></div>
+              </li>
+              <li class="step">
+                <p class="step-h"><span class="mono">3</span> Answer, then get the page</p>
+                <p class="step-p">Your AI asks a few short questions, builds the page from TasteKit's spec and section code, and runs the checks. The HTML is yours.</p>
+              </li>
+            </ol>
+          </div>
+        ))}
+      </div>
+      <p class="sr-only" aria-live="polite" data-copy-status></p>
+    </div>
+    <div class="faq">
+      <h3 class="mono">Questions</h3>
+      <details class="acc"><summary>Is it free?</summary><p>Yes. TasteKit is open source under the MIT licence, and the hosted server costs nothing to use. You only pay for the AI tool you already have.</p></details>
+      <details class="acc"><summary>Hosted or local: which should I use?</summary><p>Hosted, unless your tool can only start local servers. The hosted URL always runs the latest release, so there is nothing to update. Local runs the same engine on your machine with <code>npx -y tastekit-mcp@latest</code> (Node 18 or newer).</p></details>
+      <details class="acc"><summary>What does my AI send to TasteKit?</summary><p>Only what your AI passes to a tool call: the brief and the facts you gave it, and the page's code when it asks for the lint. TasteKit can't open your files or read your chat; the page is built by your AI, on your side.</p></details>
+      <details class="acc"><summary>It isn't working. What do I check?</summary><p>Start a new chat after adding it, and say "use TasteKit" in your request. If the tool still doesn't show, remove it and add it again with the snippet above; some tools only read their MCP list when they start.</p></details>
+    </div>
+  </section>
+
+  {labs.length > 0 && (
+    <section class="labs" id="labs" aria-labelledby="labs-title">
+      <div class="labs-head">
+        <p class="mono">Labs · {pad(labs.length)}</p>
+        <h2 id="labs-title">Every recipe it can pick, <span>built and working</span></h2>
+        <p class="labs-p">{word(labs.length)} labs, one per part of a page. Each shows its recipes at desktop and phone size, with the code your AI builds from.</p>
+        <div class="car-btns" hidden><button class="car-btn" type="button" data-car="-1" aria-controls="labs-track" aria-label="Scroll to earlier labs">←</button><button class="car-btn" type="button" data-car="1" aria-controls="labs-track" aria-label="Scroll to later labs">→</button></div>
+      </div>
+      <ul class="car" id="labs-track" data-carousel-track aria-label={`${word(labs.length)} labs, in page order`}>
+        {labs.map((l) => (
+          <li class="car-item"><a class="car-card" href={`${l.href}/index.html`}>
+            <span class="car-shot">{hasPreview(`${l.href}-top-480.webp`) && <picture><source type="image/webp" srcset={`previews/${l.href}-top-480.webp 480w, previews/${l.href}-top-960.webp 960w`} sizes="(min-width: 1500px) 360px, (min-width: 900px) 24vw, (min-width: 600px) 40vw, 76vw" /><img src={`previews/${l.href}.jpg`} width="1080" height="675" loading="lazy" decoding="async" alt="" /></picture>}</span>
+            <span class="car-meta"><span class="car-name">{l.name}</span><span class="mono car-count">{l.count}</span></span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</main>
+<Fragment set:html={foot(".", "work")} />
+<script is:inline set:html={SHELL_JS}></script>
+<script is:inline set:html={HOME_JS}></script>
+</body>
+</html>
