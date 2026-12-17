@@ -13,7 +13,7 @@ Ask an AI for a page and you usually get the same thing: a purple gradient, the 
 
 Works with any MCP client: Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Codex, Gemini CLI, Antigravity.
 
-**See it:** [gallery and showcase sites](https://tastekit.karachisol.com/) · [Brief Playground](https://tastekit.karachisol.com/playground/) (the engine in your browser) · [repository](https://github.com/Ubaidi5/TasteKit)
+**See it:** [showcase sites and install steps](https://tastekit.karachisol.com/) · [with or without TasteKit](https://tastekit.karachisol.com/compare/) · [repository](https://github.com/Ubaidi5/TasteKit)
 
 ## Install
 
@@ -219,7 +219,7 @@ npm run start:http
 ```
 
 - Library data lives in `library/` (JSON). Raw research → library: `node scripts/import-research.mjs ../research` (validates, normalises, reports gaps).
-- `npm run build` compiles, regenerates the skills from the library (`scripts/build-skills.mjs`) so the MCP server and the skills never drift, and rebuilds the labs and the Brief Playground.
+- `npm run build` compiles, regenerates the skills from the library (`scripts/build-skills.mjs`) so the MCP server and the skills never drift, and rebuilds the labs.
 - Tools are registered in `src/server.ts`. Directions: `src/data/directions.ts`. Section catalogs: one file each in `src/data/` (data) and `src/lib/` (picker and formatter). Motion: `src/data/motion.ts`. Colour moods: `src/lib/color.ts`. Audit rules: `src/lib/audit.ts`.
 
 Changes by release: [CHANGELOG.md](https://github.com/Ubaidi5/TasteKit/blob/main/CHANGELOG.md).

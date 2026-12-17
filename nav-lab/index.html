@@ -7,102 +7,96 @@
 <meta name="description" content="23 header recipes in 8 families, rendered live on desktop over a bit of the hero and on a phone with the menu closed and open: the bar, how it behaves on scroll, what opens from it, and a menu that works for keyboard, screen readers and thumbs.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Pinyon+Script&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
 <style>
 
 :root {
-  --paper: #f1eee7; --paper-2: #e8e3d8; --paper-3: #ddd6c8; --ink: #15130f; --ink-2: #3b372f; --muted: #756e60;
-  --rule: rgba(21, 19, 15, .14); --rule-strong: rgba(21, 19, 15, .32); --accent: #d24f29;
-  --night: #121110; --night-2: #1d1b17; --night-rule: rgba(241, 238, 231, .14); --night-muted: #a59e8f;
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif; --sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --paper: #ececee; --paper-2: #e1e1e5; --paper-3: #d3d3d9; --surface: #f6f6f8; --ink: #15171c; --ink-2: #3f434c; --muted: #5d616b;
+  --rule: rgba(21, 23, 28, .13); --rule-strong: rgba(21, 23, 28, .3); --accent: #2346e0; --sol: #f26a2e;
+  --night: #15171c; --night-2: #20232a; --night-rule: rgba(236, 236, 238, .14); --night-muted: #a4a8b1;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif; --sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gutter: clamp(20px, 4vw, 64px); --ease: cubic-bezier(.22, 1, .36, 1);
   color-scheme: light;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
-::selection { background: var(--accent); color: var(--paper); }
+::selection { background: var(--accent); color: #fff; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; font-feature-settings: "tnum"; }
-.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.grain { display: none; }
 .skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; transform: translateY(-160%); transition: transform .25s var(--ease); }
 .skip-link:focus { transform: none; }
 .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 2px; }
 .u:hover, .u:focus-visible, .u[aria-current="page"] { background-size: 100% 1px; }
 
-/* top bar: one calm row (mark, where you are with previous/next, the labs button), and every lab one click away in a panel */
-.bar { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
-  min-height: 64px; padding: 8px var(--gutter); background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(14px) saturate(1.2);
+/* top bar: the mark, five plain links (Sites, Labs, Compare, Install, GitHub) and one button that says what to do.
+   Labs opens every lab in a panel; on phones one Menu button opens the same panel with the links on top. */
+.bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 12px 28px;
+  min-height: 68px; padding: 10px var(--gutter); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(14px) saturate(1.2);
   border-bottom: 1px solid transparent; transition: border-color .4s var(--ease), background .3s; }
 .bar.is-stuck, .bar.is-open { border-bottom-color: var(--rule); }
 .bar.is-open { background: var(--paper); }
-.mark { justify-self: start; display: inline-flex; align-items: baseline; gap: 10px; font: 400 27px/1 var(--serif); letter-spacing: -.01em; padding-block: 9px; }
-.mark sup { font: 500 10px/1 var(--mono); letter-spacing: .06em; color: var(--muted); }
-.here { display: flex; align-items: center; gap: 4px; min-width: 0; }
-.here-step { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 17px; color: var(--muted); transition: background .3s, color .3s; }
-.here-step:hover, .here-step:focus-visible { background: var(--paper-2); color: var(--ink); }
-.here-step[aria-disabled="true"] { opacity: .3; pointer-events: none; }
-.here-now { display: inline-flex; align-items: baseline; gap: 10px; padding: 0 6px; white-space: nowrap; }
-.here-now span { font: 500 10px/1 var(--mono); color: var(--muted); letter-spacing: .04em; }
-.here-now b { font: 400 22px/1 var(--serif); letter-spacing: -.005em; }
-.here-now i { font: 500 10px/1 var(--mono); color: var(--muted); font-style: normal; letter-spacing: .04em; }
-.bar-end { justify-self: end; display: flex; gap: 8px 20px; align-items: center; }
-.bar-end > a { font-size: 14px; font-weight: 500; padding-block: 12px; }
-.try { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .3s var(--ease); }
+.mark { display: inline-flex; align-items: center; gap: 10px; padding-block: 8px; margin-right: auto; white-space: nowrap; }
+.mark .sun { width: 14px; height: 14px; border-radius: 50%; background: var(--sol); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sol) 18%, transparent); flex: none; }
+.mark b { font: 500 24px/1 var(--serif); letter-spacing: -.015em; }
+.mark small { font: 500 11px/1 var(--mono); color: var(--muted); letter-spacing: .03em; text-transform: uppercase; }
+.bar-nav { display: flex; align-items: center; gap: 4px; }
+.bar-nav > a, .bar-nav > button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font-size: 15px; font-weight: 500; color: var(--ink-2); cursor: pointer; transition: background .25s, color .25s; }
+.bar-nav > a:hover, .bar-nav > button:hover { background: var(--paper-2); color: var(--ink); }
+.bar-nav > a[aria-current="page"], .bar-nav > button.is-here { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+.bar-nav button span { font: 500 10.5px/1 var(--mono); color: var(--muted); padding: 4px 6px; border-radius: 6px; background: var(--paper-2); }
+.bar-nav button svg, .menu-btn svg { width: 10px; height: 10px; transition: transform .4s var(--ease); }
+.bar.is-open .bar-nav button[aria-expanded="true"] { background: var(--ink); color: var(--paper); border-radius: 999px; box-shadow: none; }
+.bar.is-open .bar-nav button[aria-expanded="true"] span { background: rgba(255, 255, 255, .14); color: var(--paper); }
+.bar.is-open [aria-expanded="true"] svg { transform: rotate(180deg); }
+.try { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 14.5px; font-weight: 500; white-space: nowrap; transition: background .3s var(--ease); }
 .try i { font-style: normal; transition: transform .4s var(--ease); }
-.try:hover, .try:focus-visible { background: var(--accent); }
-.try:hover i { transform: translateX(3px); }
-.try[aria-current="page"] { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
-.labs-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 18px; border: 1px solid var(--rule-strong); border-radius: 999px; background: transparent; cursor: pointer; font-size: 14px; font-weight: 500; transition: background .3s, color .3s, border-color .3s; }
-.labs-btn span { font: 500 10px/1 var(--mono); color: var(--muted); }
-.labs-btn svg { width: 12px; height: 12px; transition: transform .45s var(--ease); }
-.labs-btn:hover { border-color: var(--ink); }
-.bar.is-open .labs-btn { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.bar.is-open .labs-btn span { color: var(--paper-3); }
-.bar.is-open .labs-btn svg { transform: rotate(45deg); }
-.labs-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: 0 30px 60px -30px rgba(21, 19, 15, .35);
-  padding: 28px var(--gutter) 34px; max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
+.try:hover, .try:focus-visible { background: var(--ink); }
+.try:hover i { transform: translateY(2px); }
+.menu-btn { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: transparent; font-size: 14.5px; font-weight: 500; cursor: pointer; }
+.bar.is-open .menu-btn { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.labs-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: 0 30px 60px -30px rgba(21, 23, 28, .35);
+  padding: 28px var(--gutter) 34px; max-height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain; }
 .labs-panel[hidden] { display: none; }
 .bar.is-open .labs-panel { animation: labs-in .45s var(--ease); }
 @keyframes labs-in { from { opacity: 0; transform: translateY(-8px); } }
-.labs-in { display: grid; grid-template-columns: 200px repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 44px); }
-.labs-intro { display: flex; flex-direction: column; gap: 14px; }
-.labs-intro p { margin: 0; color: var(--muted); font-size: 14px; max-width: 24ch; }
-.labs-intro a { font-size: 14px; font-weight: 500; padding-block: 6px; align-self: start; }
-.labs-intro a[aria-current="page"] { color: var(--accent); }
-.labs-intro a.labs-try { font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.05; padding: 8px 0 10px; }
-.labs-intro a.labs-try small { display: block; font: 400 10.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; margin-top: 4px; }
-.labs-g h3 { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font: 400 21px/1.1 var(--serif); }
-.labs-g h3 em { color: var(--muted); }
+.panel-main { display: none; }
+.labs-in { display: grid; grid-template-columns: 220px repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 44px); }
+.labs-intro { display: flex; flex-direction: column; gap: 12px; }
+.labs-intro p { margin: 0; color: var(--muted); font-size: 14px; max-width: 26ch; }
+.labs-intro p b { color: var(--ink); font-weight: 500; }
+.labs-g h3 { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font: 500 11px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .labs-g a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-items: baseline; padding: 9px 0; min-height: 44px; }
-.labs-g a span { font: 500 10px/1 var(--mono); color: var(--muted); grid-row: span 2; padding-top: 3px; }
 .labs-g a b { font-weight: 500; font-size: 15px; transition: transform .4s var(--ease); }
 .labs-g a small { font: 400 10.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .02em; }
 .labs-g a:hover b, .labs-g a:focus-visible b { transform: translateX(5px); }
 .labs-g a[aria-current="page"] b { color: var(--accent); }
 .labs-g a[aria-current="page"] small::after { content: " · you are here"; color: var(--accent); }
-.labs-scrim { position: fixed; inset: 0; z-index: 49; background: rgba(21, 19, 15, .28); opacity: 0; pointer-events: none; transition: opacity .35s var(--ease); }
+.labs-scrim { position: fixed; inset: 0; z-index: 49; background: rgba(21, 23, 28, .28); opacity: 0; pointer-events: none; transition: opacity .35s var(--ease); }
 .bar.is-open + .labs-scrim { opacity: 1; pointer-events: auto; }
-@media (max-width: 1100px) { .labs-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; } .labs-intro { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; } .labs-intro p { max-width: none; flex-basis: 100%; } }
+@media (max-width: 1180px) { .labs-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; } .labs-intro { grid-column: 1 / -1; } .labs-intro p { max-width: none; } }
+@media (max-width: 1023px) { .mark { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 10px; row-gap: 4px; } .mark .sun { grid-row: 1 / span 2; } .mark b { font-size: 22px; } .mark small { font-size: 9.5px; } .bar-nav > a, .bar-nav > button { padding: 0 10px; } }
 @media (max-width: 860px) {
-  .bar { grid-template-columns: minmax(0, 1fr) auto; }
-  .here { display: none; }
-  .bar-end > a:not(.try) { display: none; }
-  .bar-end { gap: 8px; }
-  .labs-panel { height: calc(100dvh - 64px); padding-bottom: 48px; }
+  .bar-nav { display: none; }
+  .menu-btn { display: inline-flex; }
+  .bar { gap: 10px; }
+  .labs-panel { height: calc(100dvh - 68px); padding-bottom: 48px; }
+  .panel-main { display: grid; gap: 0; margin-bottom: 28px; border-top: 1px solid var(--rule); }
+  .panel-main a { display: flex; justify-content: space-between; align-items: center; min-height: 56px; border-bottom: 1px solid var(--rule); font: 400 26px/1 var(--serif); }
+  .panel-main a[aria-current="page"] { color: var(--accent); }
+  .panel-main a span { font: 500 11px/1 var(--mono); color: var(--muted); }
   .labs-in { grid-template-columns: minmax(0, 1fr); }
-  .labs-intro > a { display: none; }
-  .labs-intro a.labs-all, .labs-intro a.labs-try { display: block; }
 }
-@media (max-width: 430px) { .mark sup { display: none; } .try { padding: 0 14px; } .labs-btn { padding: 0 14px; } .labs-btn span { display: none; } }
-@media (max-width: 340px) { .try i { display: none; } }
+.try-s { display: none; }
+@media (max-width: 420px) { .try { padding: 0 14px; font-size: 14px; } .try .long { display: none; } .menu-btn { padding: 0 14px; } }
+@media (max-width: 374px) { .bar { gap: 8px; } .try-l { display: none; } .try-s { display: inline; } .try, .menu-btn { padding: 0 12px; } }
 
 /* reveal */
 .rv { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
@@ -115,8 +109,7 @@ button { font: inherit; color: inherit; }
 .foot { background: var(--night); color: var(--paper); padding: clamp(64px, 9vw, 128px) var(--gutter) 0; overflow: hidden; }
 .foot-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) 24px; padding-bottom: clamp(48px, 5vw, 80px); }
 .foot-intro { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 28px; }
-.foot-lede { font: 400 clamp(32px, 3.4vw, 52px)/1.04 var(--serif); letter-spacing: -.012em; margin: 0; max-width: 13ch; }
-.foot-lede em { color: var(--night-muted); }
+.foot-lede { font: 400 clamp(30px, 3vw, 46px)/1.06 var(--serif); letter-spacing: -.012em; margin: 0; max-width: 16ch; }
 .foot-sub { margin: 0; max-width: 36ch; color: var(--night-muted); font-size: 15px; }
 .foot-sub b { color: var(--paper); font-weight: 500; }
 .foot-cmd { display: grid; gap: 10px; max-width: 520px; }
@@ -138,8 +131,7 @@ button { font: inherit; color: inherit; }
 .foot-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); }
 .foot-g { padding-top: 26px; }
 .foot-g + .foot-g { padding-top: 40px; }
-.foot-g h3 { margin: 0 0 6px; font: 400 22px/1.1 var(--serif); }
-.foot-g h3 em { color: var(--night-muted); }
+.foot-g h3 { margin: 0 0 6px; font: 500 11px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--night-muted); }
 .foot-g a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 10px; min-height: 44px; padding-block: 11px; border-bottom: 1px solid var(--night-rule); }
 .foot-g a span:first-child { font: 500 10px/1 var(--mono); color: var(--night-muted); }
 .foot-g a b { font-weight: 500; font-size: 15.5px; transition: transform .45s var(--ease), color .3s; }
@@ -814,16 +806,23 @@ button { font: inherit; color: inherit; }
 <div class="grain" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="bar" id="bar">
-  <a class="mark" href="../index.html" aria-label="TasteKit, all work">TasteKit<sup>INDEX</sup></a>
-  <div class="here"><a class="here-step" href="../index.html#work" aria-label="Previous: all work" title="All work">←</a><p class="here-now" aria-label="You are on Nav Lab"><b>Nav</b><i>LAB</i></p><a class="here-step" href="../hero-lab/index.html" aria-label="Next: Hero Lab" title="Hero Lab">→</a></div>
-  <div class="bar-end"><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source&nbsp;↗</a><a class="try" href="../playground/index.html">Try a brief <i aria-hidden="true">→</i></a><button class="labs-btn" type="button" aria-expanded="false" aria-controls="labs-panel" data-labs>All labs <span>15</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></div>
-  <nav class="labs-panel" id="labs-panel" aria-label="All labs, in page order" hidden>
+  <a class="mark" href="../index.html" aria-label="TasteKit by KarachiSol, home"><span class="sun" aria-hidden="true"></span><b>TasteKit</b><small>by KarachiSol</small></a>
+  <nav class="bar-nav" aria-label="Main">
+    <a href="../index.html#work">Sites</a>
+    <button type="button" class="is-here" aria-expanded="false" aria-controls="labs-panel" data-labs>Labs <span>Nav</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+    <a href="../compare/index.html">Compare</a>
+    <a href="https://github.com/Ubaidi5/TasteKit" rel="noopener">GitHub&nbsp;↗</a>
+  </nav>
+  <a class="try" href="../index.html#install"><span class="try-l">Add to <span class="long">your </span>AI tool</span><span class="try-s">Install</span><i aria-hidden="true">↓</i></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="labs-panel" data-labs>Menu <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+  <nav class="labs-panel" id="labs-panel" aria-label="Every page" hidden>
+    <div class="panel-main"><a href="../index.html#work">Sites<span>17 built from one line</span></a><a href="../compare/index.html">Compare<span>with or without, blind</span></a><a href="../index.html#install">Install<span>10 AI tools</span></a><a href="https://github.com/Ubaidi5/TasteKit" rel="noopener">GitHub ↗<span>source</span></a></div>
     <div class="labs-in">
-      <div class="labs-intro"><a class="labs-try u" href="../playground/index.html">Try a brief →<small>Type one line, see every pick live</small></a><p>Every section of a page, each a catalog of recipes with a desktop and a phone plan. In page order.</p><a class="u labs-all" href="../index.html#work">All work →</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub ↗</a></div>
-      <div class="labs-g"><h3>Top of <em>the page</em></h3><a href="../nav-lab/index.html" aria-current="page"><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html"><b>Hero Lab</b><small>29 heroes</small></a><a href="../motion-stories-lab/index.html"><b>Motion Stories Lab</b><small>21 stories</small></a><a href="../backgrounds-lab/index.html"><b>Backgrounds Lab</b><small>24 surfaces</small></a></div>
-      <div class="labs-g"><h3>What <em>it is</em></h3><a href="../stats-lab/index.html"><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html"><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html"><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html"><b>How It Works Lab</b><small>23 recipes</small></a></div>
-      <div class="labs-g"><h3>Why <em>trust it</em></h3><a href="../team-lab/index.html"><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html"><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html"><b>Testimonials Lab</b><small>23 recipes</small></a></div>
-      <div class="labs-g"><h3>Close <em>the page</em></h3><a href="../faq-lab/index.html"><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html"><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html"><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html"><b>Moments Lab</b><small>8 moments</small></a></div>
+      <div class="labs-intro"><p><b>15 labs, one per part of a page.</b> Each is a catalog of section recipes, drawn at desktop and phone size, with the code your AI builds from. In page order.</p></div>
+      <div class="labs-g"><h3>Top of the page</h3><a href="../nav-lab/index.html" aria-current="page"><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html"><b>Hero Lab</b><small>29 heroes</small></a><a href="../motion-stories-lab/index.html"><b>Motion Stories Lab</b><small>21 stories</small></a><a href="../backgrounds-lab/index.html"><b>Backgrounds Lab</b><small>24 surfaces</small></a></div>
+      <div class="labs-g"><h3>What it is</h3><a href="../stats-lab/index.html"><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html"><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html"><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html"><b>How It Works Lab</b><small>23 recipes</small></a></div>
+      <div class="labs-g"><h3>Why trust it</h3><a href="../team-lab/index.html"><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html"><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html"><b>Testimonials Lab</b><small>23 recipes</small></a></div>
+      <div class="labs-g"><h3>Close the page</h3><a href="../faq-lab/index.html"><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html"><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html"><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html"><b>Moments Lab</b><small>8 moments</small></a></div>
     </div>
   </nav>
 </header>
@@ -2022,27 +2021,27 @@ node engine/cli.js \
 <footer class="foot">
   <div class="foot-top">
     <div class="foot-intro">
-      <p class="foot-lede">One line of brief in, <em>a designed site out.</em></p>
+      <p class="foot-lede">A designer's judgement, inside the AI you already use.</p>
       <div>
         <p class="foot-sub"><b>15 labs, read top to bottom, make one whole page.</b> Each section is a catalog of recipes with a desktop layout and a phone plan, picked for the brief.</p>
       </div>
-      <div class="foot-cmd"><span class="mono">Add it to Claude Code · nothing to install</span><div><code data-cmd>claude mcp add --transport http tastekit https://mcp.karachisol.com/tastekit</code><button type="button" data-foot-copy aria-label="Copy the install command">Copy</button></div><p class="foot-cmd-alt">Other clients: add <code>https://mcp.karachisol.com/tastekit</code> as a custom connector. Prefer it local? <code>npx -y tastekit-mcp@latest</code></p></div>
-      <div class="foot-links"><a class="u" href="../playground/index.html">Try a brief</a><a class="u" href="../index.html#work">All work</a><a class="u" href="../compare/index.html">With or without</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
+      <div class="foot-cmd"><span class="mono">Add it to Claude Code · nothing to install</span><div><code data-cmd>claude mcp add --transport http tastekit https://mcp.karachisol.com/tastekit</code><button type="button" data-foot-copy aria-label="Copy the Claude Code install command">Copy command</button></div><p class="foot-cmd-alt">Other clients: add <code>https://mcp.karachisol.com/tastekit</code> as a custom connector. Prefer it local? <code>npx -y tastekit-mcp@latest</code></p></div>
+      <div class="foot-links"><a class="u" href="../index.html#work">All sites</a><a class="u" href="../index.html#install">Install</a><a class="u" href="../compare/index.html">With or without</a><a class="u" href="https://github.com/Ubaidi5/TasteKit" rel="noopener">Source on GitHub&nbsp;↗</a></div>
       <p class="foot-hire">TasteKit is free. Want the site built for you?<br><a class="u" href="https://karachisol.com/contact?topic=project">Hire KarachiSol&nbsp;↗</a> <a class="u" href="https://karachisol.com/contact?topic=tastekit">Send feedback&nbsp;↗</a></p>
     </div>
     <nav class="foot-map" aria-label="All labs, in page order">
       <p class="mono"><span>The labs, in page order</span><span>15 labs</span></p>
       <div class="foot-page" aria-hidden="true"><i data-k="nav" style="--h:12px" class="on"></i><i data-k="heroes" style="--h:60px"></i><i data-k="stories" style="--h:48px"></i><i data-k="stats" style="--h:18px"></i><i data-k="gallery" style="--h:40px"></i><i data-k="features" style="--h:44px"></i><i data-k="process" style="--h:28px"></i><i data-k="team" style="--h:28px"></i><i data-k="pricing" style="--h:36px"></i><i data-k="testimonials" style="--h:28px"></i><i data-k="faq" style="--h:24px"></i><i data-k="contact" style="--h:28px"></i><i data-k="footers" style="--h:24px"></i></div>
       <div class="foot-groups"><div>
-        <div class="foot-g"><h3>Top of <em>the page</em></h3><a href="../nav-lab/index.html" data-k="nav" aria-current="page"><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html" data-k="heroes"><b>Hero Lab</b><small>29 heroes</small></a><a href="../motion-stories-lab/index.html" data-k="stories"><b>Motion Stories Lab</b><small>21 stories</small></a><a href="../backgrounds-lab/index.html" data-k="backgrounds"><b>Backgrounds Lab</b><small>24 surfaces</small></a></div>
-        <div class="foot-g"><h3>What <em>it is</em></h3><a href="../stats-lab/index.html" data-k="stats"><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html" data-k="gallery"><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html" data-k="features"><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html" data-k="process"><b>How It Works Lab</b><small>23 recipes</small></a></div></div><div>
-        <div class="foot-g"><h3>Why <em>trust it</em></h3><a href="../team-lab/index.html" data-k="team"><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html" data-k="pricing"><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html" data-k="testimonials"><b>Testimonials Lab</b><small>23 recipes</small></a></div>
-        <div class="foot-g"><h3>Close <em>the page</em></h3><a href="../faq-lab/index.html" data-k="faq"><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html" data-k="contact"><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html" data-k="footers"><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html" data-k="moments"><b>Moments Lab</b><small>8 moments</small></a></div></div>
+        <div class="foot-g"><h3>Top of the page</h3><a href="../nav-lab/index.html" data-k="nav" aria-current="page"><b>Nav Lab</b><small>23 headers</small></a><a href="../hero-lab/index.html" data-k="heroes"><b>Hero Lab</b><small>29 heroes</small></a><a href="../motion-stories-lab/index.html" data-k="stories"><b>Motion Stories Lab</b><small>21 stories</small></a><a href="../backgrounds-lab/index.html" data-k="backgrounds"><b>Backgrounds Lab</b><small>24 surfaces</small></a></div>
+        <div class="foot-g"><h3>What it is</h3><a href="../stats-lab/index.html" data-k="stats"><b>Stats Lab</b><small>24 recipes</small></a><a href="../gallery-lab/index.html" data-k="gallery"><b>Gallery Lab</b><small>23 recipes</small></a><a href="../features-lab/index.html" data-k="features"><b>Features Lab</b><small>20 recipes</small></a><a href="../how-it-works-lab/index.html" data-k="process"><b>How It Works Lab</b><small>23 recipes</small></a></div></div><div>
+        <div class="foot-g"><h3>Why trust it</h3><a href="../team-lab/index.html" data-k="team"><b>Team Lab</b><small>23 recipes</small></a><a href="../pricing-lab/index.html" data-k="pricing"><b>Pricing Lab</b><small>24 recipes</small></a><a href="../testimonials-lab/index.html" data-k="testimonials"><b>Testimonials Lab</b><small>23 recipes</small></a></div>
+        <div class="foot-g"><h3>Close the page</h3><a href="../faq-lab/index.html" data-k="faq"><b>FAQ Lab</b><small>23 recipes</small></a><a href="../contact-lab/index.html" data-k="contact"><b>Contact Lab</b><small>23 recipes</small></a><a href="../footer-lab/index.html" data-k="footers"><b>Footer Lab</b><small>16 footers</small></a><a href="../moments-lab/index.html" data-k="moments"><b>Moments Lab</b><small>8 moments</small></a></div></div>
       </div>
     </nav>
   </div>
   <p class="foot-word" aria-hidden="true">TasteKit</p>
-  <div class="foot-meta mono"><span>© 2026 TasteKit by <a class="u" href="https://karachisol.com/products/tastekit">KarachiSol</a></span><span>26 niche studies · 82 measured sites · 30 templates</span><span>Every preview is the live page</span><span>Set in Instrument Serif &amp; Sans</span></div>
+  <div class="foot-meta mono"><span>© 2026 TasteKit by <a class="u" href="https://karachisol.com/products/tastekit">KarachiSol</a></span><span>26 niche studies · 82 measured sites · 30 templates</span><span>Every preview is the live page</span><span>Set in Newsreader &amp; Inter Tight</span></div>
 </footer>
 <script>
 
@@ -2050,16 +2049,18 @@ node engine/cli.js \
   const bar = document.getElementById('bar');
   const onScroll = () => bar && bar.classList.toggle('is-stuck', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  const btn = document.querySelector('[data-labs]'), panel = document.getElementById('labs-panel');
-  if (btn && panel && bar) {
+  const btns = [...document.querySelectorAll('[data-labs]')], panel = document.getElementById('labs-panel');
+  if (btns.length && panel && bar) {
+    let opener = btns[0];
     const set = (open, focusBack) => {
-      btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; bar.classList.toggle('is-open', open);
+      btns.forEach((b) => b.setAttribute('aria-expanded', String(open && b === opener))); panel.hidden = !open; bar.classList.toggle('is-open', open);
       document.documentElement.style.overflow = open && matchMedia('(max-width: 860px)').matches ? 'hidden' : '';
       if (open) { const cur = panel.querySelector('[aria-current="page"]') || panel.querySelector('a'); cur && cur.focus({ preventScroll: true }); }
-      else if (focusBack) btn.focus();
+      else if (focusBack) opener.focus();
     };
-    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    btns.forEach((b) => b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; opener = b; set(open); }));
     document.querySelectorAll('[data-labs-close]').forEach((x) => x.addEventListener('click', () => set(false)));
+    panel.addEventListener('click', (e) => { const a = e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname) set(false); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) set(false, true); });
     bar.addEventListener('focusout', (e) => { if (!panel.hidden && e.relatedTarget && !bar.contains(e.relatedTarget)) set(false); });
   }
@@ -2074,7 +2075,7 @@ node engine/cli.js \
   });
   const copy = document.querySelector('.foot [data-foot-copy]'), cmd = document.querySelector('.foot [data-cmd]');
   if (copy && cmd) copy.addEventListener('click', () => {
-    const done = (t) => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); };
+    const done = (t) => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy command'; }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(cmd.textContent).then(() => done('Copied'), () => done('Select it'));
     else done('Select it');
   });

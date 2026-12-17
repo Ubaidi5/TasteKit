@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/playground", "destination": "/", "permanent": true },
+    { "source": "/playground/:path*", "destination": "/", "permanent": true }
+  ]
+}

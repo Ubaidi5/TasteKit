@@ -2,13 +2,14 @@
 
 The one page to read before working on TasteKit. It covers what TasteKit is, where each part lives, what was decided and **why**, how to release and deploy, the traps already hit, and what is still open.
 
-Last updated: 16 December 2026 (after PR #62, five briefs on the with/without page). When something here changes, update this page in the same PR.
+Last updated: 17 December 2026 (after PR #73, the showroom on Astro). When something here changes, update this page in the same PR.
 
 Older documents give more detail but are snapshots:
 - [`CHANGELOG.md`](../../CHANGELOG.md): every PR, grouped.
 - [`docs/plans/karachisol-tastekit-brand-and-showroom-plan.md`](../plans/karachisol-tastekit-brand-and-showroom-plan.md): the brand plan, with the options that were weighed.
 - [`docs/plans/handoff-tastekit-by-karachisol-december-2026.md`](../plans/handoff-tastekit-by-karachisol-december-2026.md): the handoff before the domains went live.
 - [`docs/qa/site-qa-2026-12.md`](../qa/site-qa-2026-12.md): the site QA report.
+- [`docs/plans/tastekit-showroom-on-astro-and-vercel-plan.md`](../plans/tastekit-showroom-on-astro-and-vercel-plan.md): the Astro showroom and the move to Vercel.
 
 ---
 
@@ -30,7 +31,7 @@ The AI tool the user already uses (Claude, Cursor, ChatGPT and others) calls it 
 
 | Piece | Address | Hosted on | Deploys when |
 |---|---|---|---|
-| Showroom: gallery, 15 labs, Brief Playground, 17 demo sites | https://tastekit.karachisol.com/ (old `ubaidi5.github.io/TasteKit/` redirects) | GitHub Pages, `.github/workflows/pages.yml` | every merge to `main` |
+| Showroom: home page (Astro, `showroom/`), 15 labs, the comparison, 17 demo sites | https://tastekit.karachisol.com/ (old `ubaidi5.github.io/TasteKit/` redirects) | GitHub Pages today: `.github/workflows/pages.yml` builds `showroom/` and uploads `showroom/dist`. Moving to a Vercel project (root `showroom`, the owner creates it; steps in the plan) | every merge to `main` |
 | Hosted MCP server | **https://mcp.karachisol.com/tastekit** (also `https://taste-kit.vercel.app/mcp`, which keeps working) | Vercel project `taste-kit` (team ubaid-hussain-projects, Hobby plan), root dir `tastekit-mcp` | a merge to `main` that changes `tastekit-mcp/` |
 | npm package | `tastekit-mcp` (bin `tastekit`) | npm, published by `.github/workflows/publish-npm.yml` | a GitHub Release tag `vX.Y.Z` |
 | Product page | https://karachisol.com/products/tastekit | KarachiSol site, repo `Ubaidi5/karachisol` (Next.js, bun, Vercel) | merges there; the owner reviews these |
@@ -48,19 +49,37 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
   - `src/data/`, `src/lib/`: catalogs and pickers.
   - `library/`: generated design data.
   - `api/mcp.js`: the Vercel function. `vercel.json`, and `public/index.html` (the landing page at `/`).
-  - `scripts/`: tests, lab builders, playground builder, skill builder.
-- **`scripts/`** (repo root): the showroom.
-  - `build-gallery.mjs` → `_site/`, which holds the `MCP_URL` constant.
-  - `shell.mjs`: the shared top bar, footer and install command for every lab, the Playground and the gallery.
+  - `scripts/`: tests, lab builders, skill builder.
+  - `src/browser/plan.ts`: one decision as plain data. It was the Brief Playground's view; the playground is gone, and the decision snapshot and the unit tests still use it.
+- **`showroom/`**: the home page, in Astro 7 (Node 22.23.4 or newer).
+  - `npm run build` first runs `scripts/sync-static.mjs`, which copies every demo site, lab, the comparison and `previews/` into `public/` as they are, so their addresses don't change. Then Astro builds `src/pages/index.astro` into `dist/`.
+  - `src/lib/site-data.mjs`: what the page shows, read from the repo at build time: sites, palettes, labs, counts, the `MCP_URL` constant and the 10 install snippets (`CLIENTS`).
+  - `src/styles/home.css`, `src/scripts/home.js` (install tabs, copy buttons, labs carousel).
+  - `vercel.json`: framework Astro, and `/playground` redirects home.
+- **`scripts/`** (repo root):
+  - `shell.mjs`: the shared top bar, footer, tokens and install command for the home page, every lab and the comparison.
   - `sites.mjs`: the folder list.
   - `build-previews.mjs` + `preview-variants.py`: preview images, run locally.
-- **Top-level folders with an `index.html`**: demo sites (`attarhouse/`, `smashbros/`…) and labs (`hero-lab/`…). Labs and `playground/` are **generated**: edit the builder, then run `npm run build`, never hand-edit the HTML.
+- **Top-level folders with an `index.html`**: demo sites (`attarhouse/`, `smashbros/`…) and labs (`hero-lab/`…). Labs and `compare/index.html` are **generated**: edit the builder, then run `npm run build` (labs) or `node scripts/build-compare.mjs`, never hand-edit the HTML.
 - **`research/`**: raw niche research.
 - **`docs/`**: plans, QA and this knowledge base.
 
 ## 3. Decisions and the reasons for them
 
 Newest first. Each entry gives the decision, the reason and the PR.
+
+**The showroom on Astro, in the KarachiSol look, with no playground** (#73). Plan: `docs/plans/tastekit-showroom-on-astro-and-vercel-plan.md`.
+- **Why Astro.** The owner wanted the best long-term base that scales and stays fast. Astro ships no JavaScript by default, builds static HTML, has first-class Vercel support, and lets the home page grow into more pages (docs, a blog) without a framework rewrite. The labs and the comparison stay as generated HTML, copied in as they are, so no address changes.
+- **The look was decided by TasteKit itself.** `decide` with the KarachiSol brand (Newsreader, Inter Tight, Geist Mono; `#ececee`, `#15171c`, cobalt `#2346e0`, sol `#f26a2e`) gave Dev Noir, light, with a `diagram-flow-line` hero and `bento-proof-tiles`. The tokens live in `scripts/shell.mjs`, so every lab took the new look on rebuild.
+- **The owner's notes, each answered:**
+  - new top bar: Sites, Labs (a panel with every lab), Compare, GitHub, and one cobalt "Add to your AI tool" button; on phones a Menu button opens the same panel, and below 375px the button reads "Install";
+  - accordions (`<details>`) for the longer text in How it works and the install questions;
+  - copy buttons say what they copy ("Copy command", "Copy URL", "Copy JSON", "Copy prompt"); the footer's says "Copy command";
+  - the install section has three steps per tool (add it, an example prompt to copy, what happens next) and four questions;
+  - site cards: the preview, then the name with the colour dots on the same row, then one line. Type, Colour and Earlier rows are gone; showcase is two columns, older demos four;
+  - the Brief Playground is removed (folder, builder, browser bundles, `esbuild`, 4 unit groups). `/playground` redirects home.
+- **Checked with TasteKit's own tools:** `tastekit check` found the bar 37px too wide at 320px (fixed) and `audit` flagged accent-word headlines and copy tells (fixed: muted second lines, plain lab group names). Final result: no findings, 0 errors, 0 warnings.
+- **Still open, next PR:** the labs' recipe copy buttons (today `id⧉`) get a clear label and a helper, and long lab text goes into accordions.
 
 **TasteKit 0.4.1: the client's answers count** (#71).
 - **Why.** Comparison round 2 showed that 0.4.0 read only part of what the client gave. Photo links, attributed quotes, the phone number, email and Instagram in `content` were all missed. So every spec asked for them again, and the footers said "no phone", "no email" and "no social accounts". It also picked sections whose content the client didn't have: a founder's letter with no letter, press covers with no press, and a directory for a bakery because a quote said "fed 200 people".
@@ -200,7 +219,7 @@ Newest first. Each entry gives the decision, the reason and the PR.
 - Page titles read "X · TasteKit by KarachiSol". The footer reads "© TasteKit by KarachiSol".
 - npm metadata: `homepage` = the product page, `author` = KarachiSol.
 
-**Showroom home order: sites → install → try → labs carousel** (#53).
+**Showroom home order: sites → install → try → labs carousel** (#53). Superseded by #73: hero → sites → how it works → compare → install → labs; there is no "try" band.
 - Visitors want proof first, and people don't read long text. In the owner's words: "Labs mostly user parhy ge hi nahi."
 - The order is: hero → six showcase sites, then the 11 older ones → "Add it to your AI tool" tabs for 10 clients → Try a brief → labs as an image carousel.
 - Lab numbers ("01", "02") were removed everywhere, at the owner's request.
@@ -260,11 +279,13 @@ Newest first. Each entry gives the decision, the reason and the PR.
 cd tastekit-mcp && npm ci && npm run build && node scripts/unit.mjs && node scripts/e2e.mjs
 ```
 
-- Unit: 142 groups.
-- e2e runs stdio, HTTP, and the Vercel handler at `/`, `/mcp`, `/tastekit` and `/api/mcp`, with 28 tools each, plus the browser-redirect check.
-- Guards: the largest spec stays under 60k characters, and the playground engine under 160 KB gzip.
+- Unit: 146 groups.
+- e2e runs stdio, HTTP, and the Vercel handler at `/`, `/mcp`, `/tastekit` and `/api/mcp`, with 29 tools each, plus the browser-redirect check.
+- Guard: the largest spec stays under 60k characters.
 - `scripts/decision-snapshot.json` (172 briefs) must stay byte-identical unless a decision change is intended. If one is intended, say which entries changed in the PR.
-- `npm run build` also regenerates every lab and the Playground. Commit those HTML files.
+- `npm run build` also regenerates every lab. Commit those HTML files.
+
+**Build the showroom:** `cd showroom && npm ci && npm run build`, then `npx astro preview` serves `dist/` on port 4321. Rebuild the labs (`cd tastekit-mcp && npm run build`) and the comparison (`node scripts/build-compare.mjs`) first when `scripts/shell.mjs` changed. Check it with `node tastekit-mcp/dist/cli.js check http://localhost:4321/` and `audit showroom/dist/index.html`.
 
 **Release to npm:**
 1. Run `cd tastekit-mcp && npm version X.Y.Z --no-git-tag-version`, add the release to `CHANGELOG.md`, open a PR and merge it.
@@ -281,7 +302,7 @@ cd tastekit-mcp && npm ci && npm run build && node scripts/unit.mjs && node scri
   - an ignoreCommand skips builds when nothing under `tastekit-mcp/` changed.
 
 **Change an address.** Every place that holds a URL:
-- `MCP_URL` in `scripts/build-gallery.mjs`;
+- `MCP_URL` in `showroom/src/lib/site-data.mjs`;
 - the footer in `scripts/shell.mjs`, then run `npm run build`;
 - both READMEs;
 - `tastekit-mcp/public/index.html`;
@@ -306,6 +327,8 @@ cd tastekit-mcp && npm ci && npm run build && node scripts/unit.mjs && node scri
 - **Vercel's Node runtime may pre-parse `req.body`** and drain the stream. `readJson` in `http-handler.ts` handles both cases.
 - **A text-only fetch of a web page misses visual elements.** The tastekit.dev "Buy me a coffee" button was missed this way. Take a screenshot when the look matters.
 - **Labs are generated.** A hand edit to `hero-lab/index.html` is lost on the next build.
+- **The Vercel MCP connector in Claude sessions is the owner's employer team (Alfred Holdings), not TasteKit's.** Never create or change TasteKit projects through it. The container has no Vercel CLI login either, so Vercel steps for TasteKit are owner-only, from the dashboard.
+- **Astro 7 needs Node 22.23.4 or newer.** `pages.yml` uses Node 24; a Vercel project for the showroom needs Node 24 too.
 - **Vercel Hobby is for non-commercial use.** Move the `taste-kit` project to Vercel Pro before TasteKit Pro charges money.
 
 ## 6. How to work in this repo
@@ -327,7 +350,7 @@ Everything up to 17 December 2026 is done and live:
 - the domains;
 - the Hire and Feedback links;
 - npm 0.4.1 (published 17 December 2026 by the tag `v0.4.1`), with the hosted server on 0.4.1 (29 tools; `/health` says 0.4.1). 0.4.0 was the first 0.4 release; 0.3.3 was merged (#64) but never released: 0.4.0 carries it;
-- the showroom redesign;
+- the showroom redesign, and the showroom on Astro in the KarachiSol look (#73);
 - the with/without comparison page (https://tastekit.karachisol.com/compare/);
 - the KarachiSol product page (karachisol.com/products/tastekit), which shows 0.3.2 and links to both subdomains (KarachiSol PRs #27 and #29);
 - this knowledge base.
@@ -343,14 +366,8 @@ No local state is needed: clone, install and test (section 4) and you have every
 
 ## 8. Open items
 
-- **Optional, KarachiSol look for the showroom.** The tokens, from the KarachiSol codebase:
-  - fonts: Newsreader (display, italic), Inter Tight (text), Geist Mono (labels);
-  - colours: canvas `#ececee`, surface `#f4f4f6`, ink `#15171c`, ink-soft `#4b4f58`, cobalt `#2346e0` (interactive), sol `#f26a2e` (logo sun only);
-  - radii 28/22/20/14px;
-  - the dashed "01 /" section label.
-
-  Today the showroom keeps its own look, with the KarachiSol endorsement in titles and the footer.
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
-- **Next: the showroom on Astro.** 0.4.1 is on npm and the hosted server. The showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
+- **Owner: move the showroom to Vercel.** The Astro showroom is live on GitHub Pages. The steps to serve it from Vercel (new project, root `showroom`, the domain, the Cloudflare CNAME, then retire `pages.yml`) are in `docs/plans/tastekit-showroom-on-astro-and-vercel-plan.md`.
+- **Next: the labs' copy buttons and accordions.** Each recipe's `id⧉` button gets a clear label and helper text saying what it gives the AI, and the long lab text goes into accordions.
 - **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.

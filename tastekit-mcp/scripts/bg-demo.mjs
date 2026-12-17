@@ -1,4 +1,4 @@
-// The backgrounds as live demos, shared by the Backgrounds Lab and the Brief Playground. Each recipe's own HTML,
+// The backgrounds as live demos, used by the Backgrounds Lab. Each recipe's own HTML,
 // CSS and JS from the catalog (dist/data/backgrounds.js), with two things swapped for the demo: the client's photo
 // or film placeholders become verified sample media, and the "…" in .bg-content becomes the demo's copy.
 // Nothing about the recipe itself changes, so what you see is what the engine hands to the builder.
