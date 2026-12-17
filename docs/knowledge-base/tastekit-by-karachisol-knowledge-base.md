@@ -301,10 +301,10 @@ These are the owner's standing preferences:
 
 ## 7. Starting a new chat
 
-Everything up to 16 December 2026 is done and live:
+Everything up to 17 December 2026 is done and live:
 - the domains;
 - the Hire and Feedback links;
-- npm 0.3.2, with the hosted server on `main` (engine round six, #63). 0.4.0 is merged (#68) and waits for the owner's GitHub Release (tag `v0.4.0`);
+- npm 0.4.0 (published 17 December 2026 by the tag `v0.4.0`), with the hosted server on 0.4.0 (29 tools; `/health` says 0.4.0). 0.3.3 was merged (#64) but never released: 0.4.0 carries it;
 - the showroom redesign;
 - the with/without comparison page (https://tastekit.karachisol.com/compare/);
 - the KarachiSol product page (karachisol.com/products/tastekit), which shows 0.3.2 and links to both subdomains (KarachiSol PRs #27 and #29);
@@ -329,7 +329,7 @@ No local state is needed: clone, install and test (section 4) and you have every
 
   Today the showroom keeps its own look, with the KarachiSol endorsement in titles and the footer.
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
-- **TasteKit 0.4 (in progress).** Step 1 (ask first) is #65, step 2 (section code) is #66, step 3 (checks) is #67. Release PR #68. Next, once v0.4.0 is on npm: comparison v2 (the pilot below is the method). See `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After 0.4: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
+- **TasteKit 0.4 (in progress).** Step 1 (ask first) is #65, step 2 (section code) is #66, step 3 (checks) is #67. 0.4.0 is on npm (#68). Next: comparison v2 (the pilot below is the method). See `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After 0.4: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
 - **Release round six, then redo the comparison.** Bump to 0.3.3, the owner publishes the GitHub Release, then rebuild the five briefs on 0.3.3 the same way. Keep the 0.3.2 results and date both.
 - **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.
