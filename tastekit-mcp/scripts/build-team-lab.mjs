@@ -202,18 +202,18 @@ ${families}
     <p class="mono">Using a recipe</p>
     <h2 id="hl-use-title">Let TasteKit choose, <em>or name the one you want.</em></h2>
     <div class="hl-use-body">
-      <div><p>A brief that says who is behind the business (a dentist and her hygienists, two law partners, a chef, a founder, a family since 1987) gets a team section, with a recipe picked for its niche, whether real photos exist and what the people carry, plus two alternatives. No people named, no section.</p><code>decide_design({
+      <details class="hl-use-item"><summary>It picks one from your brief</summary><div><p>A brief that says who is behind the business (a dentist and her hygienists, two law partners, a chef, a founder, a family since 1987) gets a team section, with a recipe picked for its niche, whether real photos exist and what the people carry, plus two alternatives. No people named, no section.</p><code>decide_design({
   request: "dental clinic, 3 dentists"
-})</code></div>
-      <div><p>Ask for a recipe or a whole family by id. The spec then carries its Team block.</p><code>decide_design({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Ask for one by name</summary><div><p>Ask for a recipe or a whole family by id. The spec then carries its Team block.</p><code>decide_design({
   request: "…",
   team: "partner-profiles"
-})</code></div>
-      <div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_team_catalog({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Read the full recipe</summary><div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_team_catalog({
   id: "clinician-cards"
 })
 node engine/cli.js \
-  team clinician-cards</code></div>
+  team clinician-cards</code></div></details>
     </div>
   </section>
 </main>

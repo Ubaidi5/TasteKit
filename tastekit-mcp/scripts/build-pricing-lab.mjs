@@ -192,18 +192,18 @@ ${families}
     <p class="mono">Using a recipe</p>
     <h2 id="hl-use-title">Let TasteKit choose, <em>or name the one you want.</em></h2>
     <div class="hl-use-body">
-      <div><p>Every brief whose page has a pricing slot gets a recipe picked for its niche, its feel and how it really charges (per seat, per size, per project, one plan, tickets, fees), plus two alternatives.</p><code>decide_design({
+      <details class="hl-use-item"><summary>It picks one from your brief</summary><div><p>Every brief whose page has a pricing slot gets a recipe picked for its niche, its feel and how it really charges (per seat, per size, per project, one plan, tickets, fees), plus two alternatives.</p><code>decide_design({
   request: "a gym with three plans"
-})</code></div>
-      <div><p>Ask for a recipe or a whole family by id. The spec then carries its Pricing block.</p><code>decide_design({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Ask for one by name</summary><div><p>Ask for a recipe or a whole family by id. The spec then carries its Pricing block.</p><code>decide_design({
   request: "…",
   pricing: "price-matrix"
-})</code></div>
-      <div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_pricing_catalog({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Read the full recipe</summary><div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_pricing_catalog({
   id: "quote-builder"
 })
 node engine/cli.js \
-  pricing quote-builder</code></div>
+  pricing quote-builder</code></div></details>
     </div>
   </section>
 </main>

@@ -2,7 +2,7 @@
 
 The one page to read before working on TasteKit. It covers what TasteKit is, where each part lives, what was decided and **why**, how to release and deploy, the traps already hit, and what is still open.
 
-Last updated: 17 December 2026 (after PR #74, the labs' Copy for your AI buttons). When something here changes, update this page in the same PR.
+Last updated: 17 December 2026 (after PR #75, the labs' "Using a recipe" band in accordions). When something here changes, update this page in the same PR.
 
 Older documents give more detail but are snapshots:
 - [`CHANGELOG.md`](../../CHANGELOG.md): every PR, grouped.
@@ -77,6 +77,7 @@ Newest first. Each entry gives the decision, the reason and the PR.
   - Moments Lab: `get_motion_recipes`.
 - The id stays on the card as plain text. The intro of each lab says once what the button does and links to the install steps (`#lab-ask-help`, which every button points to with `aria-describedby`).
 - The lab intro keeps its first sentence; the rest is under "More about these recipes".
+- **#75:** the dark "Using a recipe" band at the bottom of 14 labs (not Moments, which has none) is now three accordions, one per way in: "It picks one from your brief", "Ask for one by name" and "Read the full recipe", each with its text and code inside. The unit group checks the three titles and that nothing sits outside them.
 - The helpers (`askPrompt`, `askButton`, `askNote`, `introText`, `ASK_CSS`, `ASK_JS`) live in `tastekit-mcp/scripts/lab-shared.mjs`. The button colour is its own `--ask` (cobalt), because the Backgrounds Lab's palette switcher repaints `--accent`.
 - A unit group checks that every button's prompt resolves: the section id has code, the story and background exist, and the moment is a known motion recipe.
 - `tastekit check` finds nothing on the hero, backgrounds and moments labs at 320, 768 and 1440px. `audit` on a lab still reports the sample content inside the recipe demos, the same as before this change.
@@ -381,6 +382,5 @@ No local state is needed: clone, install and test (section 4) and you have every
 
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
 - **Owner: move the showroom to Vercel.** The Astro showroom is live on GitHub Pages. The steps to serve it from Vercel (new project, root `showroom`, the domain, the Cloudflare CNAME, then retire `pages.yml`) are in `docs/plans/tastekit-showroom-on-astro-and-vercel-plan.md`.
-- **Labs: the "Using a recipe" band** at the bottom of each lab is still three columns of text and code. It could fold into accordions too, if the owner wants the labs shorter still.
 - **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.

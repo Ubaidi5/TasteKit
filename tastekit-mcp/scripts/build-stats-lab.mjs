@@ -196,18 +196,18 @@ ${families}
     <p class="mono">Using a recipe</p>
     <h2 id="hl-use-title">Let TasteKit choose, <em>or name the one you want.</em></h2>
     <div class="hl-use-body">
-      <div><p>A brief with real figures (years, patients, homes, uptime, money raised) gets a stats section, with a recipe picked for its niche, its feel and what the numbers are, plus two alternatives. No figures, no section.</p><code>decide_design({
+      <details class="hl-use-item"><summary>It picks one from your brief</summary><div><p>A brief with real figures (years, patients, homes, uptime, money raised) gets a stats section, with a recipe picked for its niche, its feel and what the numbers are, plus two alternatives. No figures, no section.</p><code>decide_design({
   request: "clinic, 12,000 patients"
-})</code></div>
-      <div><p>Ask for a recipe or a whole family by id. The spec then carries its Stats block.</p><code>decide_design({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Ask for one by name</summary><div><p>Ask for a recipe or a whole family by id. The spec then carries its Stats block.</p><code>decide_design({
   request: "…",
   stats: "ruled-row"
-})</code></div>
-      <div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_stats_catalog({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Read the full recipe</summary><div><p>Read the full recipe, with its wireframe and phone plan, from the tool or the bundled engine.</p><code>get_stats_catalog({
   id: "goal-progress"
 })
 node engine/cli.js \
-  stats goal-progress</code></div>
+  stats goal-progress</code></div></details>
     </div>
   </section>
 </main>

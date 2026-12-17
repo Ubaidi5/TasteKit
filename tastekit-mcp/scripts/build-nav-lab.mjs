@@ -143,7 +143,6 @@ writeFileSync(OUT, `<!DOCTYPE html>
 ${SHELL_CSS}
 ${LAB_CSS}
 ${ASK_CSS}
-.hl-use-body > div { min-width: 0; }
 .hl-dlist.nl-layouts { grid-template-columns: repeat(${Math.min(LAYOUTS.length, 5)}, minmax(0, 1fr)); row-gap: 40px; }
 .nfx-rule { left: 6%; right: 6%; height: 1px; background: var(--ink); opacity: .25; }
 .nfx-pan { position: absolute; background: var(--paper); z-index: 2; box-shadow: 0 6px 14px -6px rgba(21, 19, 15, .45); }
@@ -201,18 +200,18 @@ ${families}
     <p class="mono">Using a recipe</p>
     <h2 id="hl-use-title">Let TasteKit choose, <em>or name the one you want.</em></h2>
     <div class="hl-use-body">
-      <div><p>Every brief gets a header, picked for its niche, its feel, what the visitor has to do (book, buy, search, read) and the hero it sits on, with a phone menu paired to it, the extras the brief needs (bag, call, hours, language, donate) and two alternatives.</p><code>decide_design({
+      <details class="hl-use-item"><summary>It picks one from your brief</summary><div><p>Every brief gets a header, picked for its niche, its feel, what the visitor has to do (book, buy, search, read) and the hero it sits on, with a phone menu paired to it, the extras the brief needs (bag, call, hours, language, donate) and two alternatives.</p><code>decide_design({
   request: "dental clinic, Urdu and English"
-})</code></div>
-      <div><p>Ask for a recipe or a whole family by id. The spec then carries its Nav block.</p><code>decide_design({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Ask for one by name</summary><div><p>Ask for a recipe or a whole family by id. The spec then carries its Nav block.</p><code>decide_design({
   request: "…",
   nav: "utility-strip"
-})</code></div>
-      <div><p>Read the full recipe, with its wireframe, phone menu and the accessibility it owes, from the tool or the bundled engine.</p><code>get_nav_catalog({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Read the full recipe</summary><div><p>Read the full recipe, with its wireframe, phone menu and the accessibility it owes, from the tool or the bundled engine.</p><code>get_nav_catalog({
   id: "mega-columns"
 })
 node engine/cli.js \\
-  nav mega-columns</code></div>
+  nav mega-columns</code></div></details>
     </div>
   </section>
 </main>

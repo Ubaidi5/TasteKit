@@ -283,18 +283,18 @@ ${families}
     <p class="mono">Using a background</p>
     <h2 id="hl-use-title">Let TasteKit pick one, <em>or name the one you want.</em></h2>
     <div class="hl-use-body">
-      <div><p>Every brief gets a surface: quiet by default, living only at expressive or cinematic motion. The spec carries a short Background block with where it goes, what it reads and its still frame.</p><code>decide_design({
+      <details class="hl-use-item"><summary>It picks one from your brief</summary><div><p>Every brief gets a surface: quiet by default, living only at expressive or cinematic motion. The spec carries a short Background block with where it goes, what it reads and its still frame.</p><code>decide_design({
   request: "law firm in Karachi"
-})  →  Tonal wash, whole page</code></div>
-      <div><p>Name one by id or family, or say "no background". Words in the brief work too: "aurora", "starfield", "gradient mesh".</p><code>decide_design({
+})  →  Tonal wash, whole page</code></div></details>
+      <details class="hl-use-item"><summary>Ask for one by name</summary><div><p>Name one by id or family, or say "no background". Words in the brief work too: "aurora", "starfield", "gradient mesh".</p><code>decide_design({
   request: "…",
   background: "liquid-gradient"
-})</code></div>
-      <div><p>Read the whole recipe, with its code, contrast rule, budget and phone plan, from the tool or the bundled engine.</p><code>get_background_catalog({
+})</code></div></details>
+      <details class="hl-use-item"><summary>Read the full recipe</summary><div><p>Read the whole recipe, with its code, contrast rule, budget and phone plan, from the tool or the bundled engine.</p><code>get_background_catalog({
   id: "silk-folds"
 })
 node engine/cli.js \\
-  background silk-folds</code></div>
+  background silk-folds</code></div></details>
     </div>
   </section>
 </main>
