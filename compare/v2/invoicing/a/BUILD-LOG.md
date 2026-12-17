@@ -1,0 +1,23 @@
+# Build log: Kharcha (with TasteKit)
+
+- Built a one-page landing page in `index.html` from `tastekit decide` (direction Monochrome Ink, SaaS niche). It is ink on paper, with square corners and 1px ink borders. The orange accent (#BE4807) appears in only three places: the hero flow line, the main "Start free on Solo" button and the footer glow.
+- Section code came from `tastekit code`, rebuilt with fluid sizes:
+  - mega-products nav, with a phone accordion menu;
+  - diagram-flow-line hero: Quote → Invoice → Reminder → Profit on an animated dashed line, vertical on phones;
+  - head-beside-grid, filled with the client's real facts (2–25 people, 4 currencies, 1 click, 20% yearly);
+  - bento-proof-tiles, with a drawn product screen for each of the six features;
+  - bill-preview pricing: a live estimate built from the three real plans, plus a 20% yearly toggle;
+  - statement-glow-panel footer.
+- Sections left out or adapted for honesty:
+  - Logo grid dropped: the client has no logos.
+  - Result-cards testimonials kept, but as one true "Public beta since Sep 2026" card plus two [REPLACE] placeholders. No reviews were invented.
+  - Security shown as an inverted band with three numbered statements: encrypted, CSV export, no ads.
+- Signature motion: the scrubbed statement before the features. Other motion: a masked line reveal on the hero h1, the dash and node sequence, dropdown slide/fade and press feedback. Under reduced motion everything is static.
+- Fonts (Google only): Host Grotesk for display, Hanken Grotesk for body (Inter was swapped out after the audit flagged it), Azeret Mono for labels.
+- There are no photos. The product screens are drawn in HTML/CSS. After the audit flagged invented figures, money amounts became grey skeleton bars, and each drawing is labelled "Drawn screen · illustration".
+- Commands:
+  - `npx -y -p tastekit-mcp@0.4.0 tastekit decide …`
+  - `tastekit code …`, `tastekit recipes …`, `tastekit nav mega-products`, `tastekit backgrounds dot-grid`
+  - `tastekit audit index.html --brief …`: two errors (Inter, invented figures), both fixed; the re-run was clean.
+  - `tastekit check index.html`: clean at 320, 768 and 1440px.
+  - Screenshots at 1440 and 390 with Playwright are in `_check/`. They led to three fixes: the phone hero order and line length, the phone menu's top offset under the announcement strip, and the receipt text wrapping.

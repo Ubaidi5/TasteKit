@@ -62,6 +62,13 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 
 Newest first. Each entry gives the decision, the reason and the PR.
 
+**With/without, round 2: the client's facts for both** (#70, 17 December 2026).
+- **Setup.** The same five briefs. Each got a made-up client fact sheet (`compare/v2/facts/<brief>.md`: name, prices, hours, contacts, quotes where the client has them, five to eight Unsplash photos checked by eye; the invoicing app has none). Both sides got the same sheet and the same rules as round 1, plus "use only the client's photos" and "[REPLACE] what's missing". New coin flips before the builds (`compare/v2/compare.json`). The TasteKit side ran the published `tastekit-mcp@0.4.0` CLI: `decide --content`, `code`, `audit --brief`, `check`. Prompts: `compare/v2/PROMPTS.md`.
+- **Result.** The sides split more clearly than in round 1. The TasteKit builds used the lab compositions the engine picked (law firm: a flow-line hero with the four booking steps; bakery: the order steps as a WhatsApp chat; gym: pinned numbered steps over photos). Afterwards `tastekit check` and the lint were run on all ten: the TasteKit builds have no errors or warnings; all five builds without TasteKit use AI-default fonts (Fraunces, Manrope, Outfit, Inter) and the one-word accent headline, and physio B is 2px off-screen at 320px. The lint is part of TasteKit, so only one side was fixed against it; the summary on the page says so. The builds without TasteKit are still polished, so the page claims nothing beyond the notes.
+- **0.4.0 bugs it found (for 0.4.1).** (1) Photo links and quotes passed in `--content` are not recognised: every TasteKit spec still asked for photos and reviews, said the client had no photos, and the law firm's said there was no phone or email. (2) The spec's engine line names all the section ids in one `code` call, but `code` answers only the first 4. (3) Specs asked for things the build rules forbid (a CDN library and a QR code for the gym) and for sections that need content the client lacks (a press row and a pinned ingredient story for the bakery). These are noted under the TasteKit builds.
+- **Notes rule, round 2.** Notes are the lint and check results, run the same way on all ten builds, plus TasteKit bugs that hit a TasteKit build (said against ourselves).
+- **Files.** `compare/v2/<brief>/<a|b>/` and stills `compare/v2/<brief>/<a|b>-desktop|phone.webp`. `build-compare.mjs` writes both rounds on one page (`ROUNDS`), round 2 first; `--shots --round v2|v1 [--only …]`.
+
 **0.4 pilot before release** (17 December 2026, not on the site).
 - **Setup.** One brief (the Lahore bakery) with a made-up client fact sheet (`CLIENT.md`: name, prices, hours, WhatsApp, three quotes, eight checked Unsplash photos), built twice by fresh agents with the same prompt. The TasteKit agent used the packed 0.4 build (`decide` with the facts, `code`, `audit --brief`, `check`).
 - **Result.**
@@ -69,7 +76,7 @@ Newest first. Each entry gives the decision, the reason and the PR.
   - **Without:** the build was polished but used the usual AI layout (an arch hero, a bento grid and chat mock-ups), with italic accent words in 8 headlines (`accent-word-headline` error).
   - Both passed `tastekit check`.
 - **Seen in the pilot (for round 7).** The spec chose `founder-letter` though the client gave no letter, so the page carried a large `[REPLACE]` note and a monogram. Recipes that need content the brief lacks should be redrawn, as reviews are.
-- **Comparison v2.** Use this method: the client fact sheet with photos is given to both sides, and the rest of the rules are unchanged.
+- **Comparison v2.** Use this method: the client fact sheet with photos is given to both sides, and the rest of the rules are unchanged. Done as round 2 (#70).
 
 **TasteKit 0.4, step 3: check the built page** (#67).
 - **Why.** Builders say "checked at 320px" and still ship cut-off boxes. Their own scrollWidth checks missed the gym B card and the invoicing A form in the comparison. Invented figures are the other honesty gap.
@@ -266,7 +273,7 @@ cd tastekit-mcp && npm ci && npm run build && node scripts/unit.mjs && node scri
 - the MCP paths in `src/http-handler.ts` and the rewrites in `vercel.json`;
 - in the KarachiSol repo, the two constants at the top of `src/components/products/tastekit.tsx`.
 
-**Rebuild the comparison page:** run `node scripts/build-compare.mjs`. Add `--shots` to re-take the desktop and phone stills (`compare/<brief>/<a|b>-desktop|phone.webp`), which needs Playwright and Pillow. To add a brief:
+**Rebuild the comparison page:** run `node scripts/build-compare.mjs`. Add `--shots --round v2` (or `v1`) to re-take the desktop and phone stills (`compare/v2/<brief>/<a|b>-desktop|phone.webp`, round 1 in `compare/<brief>/`), which needs Playwright and Pillow. For a new round, add a folder and data file like `compare/v2/` and an entry at the front of `ROUNDS`. To add a brief to round 1:
 1. Flip a coin for A/B and add the entry to `compare.json` before the builds are seen.
 2. Run the two builds with the prompts in `compare/PROMPTS.md`, each in its own empty folder outside the repo.
 3. Copy `index.html`, `BUILD-LOG.md` and `tastekit-spec.md` into `compare/<brief>/<a|b>/`.
@@ -329,7 +336,6 @@ No local state is needed: clone, install and test (section 4) and you have every
 
   Today the showroom keeps its own look, with the KarachiSol endorsement in titles and the footer.
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
-- **TasteKit 0.4 (in progress).** Step 1 (ask first) is #65, step 2 (section code) is #66, step 3 (checks) is #67. 0.4.0 is on npm (#68). Next: comparison v2 (the pilot below is the method). See `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After 0.4: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
-- **Release round six, then redo the comparison.** Bump to 0.3.3, the owner publishes the GitHub Release, then rebuild the five briefs on 0.3.3 the same way. Keep the 0.3.2 results and date both.
+- **TasteKit 0.4.1 (next).** Fix the three bugs round 2 found (see its entry in section 3): recognise photo links and quotes in the client's facts, let one `code` call answer every id the spec names, and redraw recipes that need content the client lacks (`founder-letter` with no letter, a press row with no press). Plan: `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After that: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
 - **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.

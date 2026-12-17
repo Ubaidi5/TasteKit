@@ -175,6 +175,12 @@ main { display: block; }
 .pair { padding: clamp(40px, 7vh, 88px) var(--gutter); border-top: 1px solid var(--rule); }
 .pair-head { display: grid; gap: 10px; margin-bottom: clamp(24px, 4vh, 40px); }
 .pair-head .mono { color: var(--muted); margin: 0; }
+.pair-head .pair-facts { margin: 0; font-size: 15px; }
+.pair-head .pair-facts a { padding-block: 8px; display: inline-block; }
+.round { padding: clamp(40px, 7vh, 88px) var(--gutter) clamp(8px, 2vh, 24px); border-top: 2px solid var(--ink); }
+.round .intro-k { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; color: var(--muted); margin: 0 0 18px; }
+.round h2 { margin: 0; font: 400 clamp(34px, 4.6vw, 68px)/1 var(--serif); letter-spacing: -.03em; max-width: 22ch; }
+.round > p:not(.intro-k) { margin: 18px 0 0; max-width: 62ch; color: var(--ink-2); }
 .pair-head h2 { margin: 0; font: 400 clamp(28px, 3.6vw, 52px)/1.04 var(--serif); letter-spacing: -.02em; max-width: 24ch; }
 .sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
 .side { margin: 0; min-width: 0; }
@@ -233,21 +239,206 @@ main { display: block; }
 <div class="labs-scrim" data-labs-close aria-hidden="true"></div>
 <main id="main">
   <section class="cmp-intro" aria-labelledby="cmp-title">
-    <p class="intro-k mono"><span>With or without</span><span>tastekit-mcp@0.3.2 · 16 December 2026</span></p>
+    <p class="intro-k mono"><span>With or without</span><span>2 rounds · latest 17 December 2026</span></p>
     <h1 id="cmp-title">Same brief, same AI. <em>One had TasteKit.</em></h1>
-    <p class="cmp-lede">Each brief below was built twice by the same AI model, under the same written rules. One build first asked TasteKit for a design decision; the other designed on its own. A coin flip decided which build is A and which is B. Look at both, pick the one you think used TasteKit, then see.</p>
+    <p class="cmp-lede">Each brief below was built twice by the same AI model, under the same written rules. One build used TasteKit; the other designed on its own. A coin flip decided which build is A and which is B. Look at both, pick the one you think used TasteKit, then see. There are two rounds: the newest first.</p>
+    <nav class="jump" aria-label="Rounds on this page"><a class="u" href="#round-v2">Round 2: tastekit-mcp@0.4.0 ↓</a><a class="u" href="#round-v1">Round 1: tastekit-mcp@0.3.2 ↓</a></nav>
+  </section>
+
+  <section class="round" id="round-v2" aria-labelledby="round-v2-title">
+    <p class="intro-k mono"><span>Round 2</span><span>tastekit-mcp@0.4.0 · 17 December 2026</span></p>
+    <h2 id="round-v2-title">The brief plus the client's real facts and photos.</h2>
+    <p>Each build got the one-line brief plus the same client fact sheet: name, prices, team, hours and five to eight photos. With real content in hand, the two sides split more clearly than in round 1. The TasteKit builds followed the section designs the engine picked (a flow-line hero for the law firm, a WhatsApp chat for the bakery's order steps, pinned numbered steps for the gym) and finished with no lint errors or warnings (the lint is part of TasteKit, so only those builds were fixed against it). The builds without TasteKit were polished too, but all five used AI-default fonts and the one-word accent headline the lint flags. TasteKit 0.4.0 also got things wrong: it missed the photos and quotes in the facts and still asked the client for them, and its code line named more sections than one call returns. Both are fixes for 0.4.1.</p>
+    <ul class="rules">
+      <li><b>The client's facts, for both</b>Each brief came with a fact sheet from a made-up client: name, prices, hours, contacts, reviews and photos where they had them. Both builds got the same sheet and the same rules: one self-contained page, the client's photos only, nothing invented. <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/PROMPTS.md" rel="noopener">The exact prompts&nbsp;↗</a></li>
+      <li><b>One take each</b>Each build checked its page once at desktop and phone width and stopped. Nothing was edited afterwards. We then ran <code>tastekit check</code> (320, 768 and 1440px) and the <code>audit</code> lint on every build; what they found is noted under the build after you guess.</li>
+      <li><b>Nothing left out</b>Every build made for this round is shown, whichever way it went.</li>
+      <li><b>The only difference</b>The TasteKit build ran tastekit-mcp@0.4.0: <code>decide</code> with the client's facts, the lab code for its sections (<code>code</code>), then <code>audit</code> and <code>check</code>.</li>
+    </ul>
+    <nav class="jump" aria-label="Briefs in Round 2"><a class="u" href="#v2-bakery">Bakery ↓</a><a class="u" href="#v2-physio">Physiotherapy clinic ↓</a><a class="u" href="#v2-invoicing">SaaS app ↓</a><a class="u" href="#v2-lawfirm">Law firm ↓</a><a class="u" href="#v2-gym">Gym ↓</a></nav>
+  </section>
+
+  <section class="pair" id="v2-bakery" aria-labelledby="v2-bakery-title" data-tastekit="b">
+      <header class="pair-head">
+        <p class="mono">Round 2 · Bakery</p>
+        <h2 id="v2-bakery-title">“Neighbourhood bakery in Lahore that takes custom cake orders on WhatsApp”</h2>
+        <p class="pair-facts"><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/facts/bakery.md" rel="noopener">What the client told both builds&nbsp;↗</a></p>
+      </header>
+      <div class="sides">
+        <figure class="side" data-side="a">
+          <figcaption class="side-head"><span class="side-letter">A</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="v2/bakery/a/index.html">Open A live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build A for “Neighbourhood bakery in Lahore that takes custom cake orders on WhatsApp”, desktop, full page (scrolls)"><img src="v2/bakery/a-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build A, phone, full page (scrolls)"><img src="v2/bakery/a-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/bakery/a/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>Lint after the build: 1 error (one word styled differently in 10 headlines) and 2 warnings (AI-default fonts Outfit and Fraunces; copy patterns). Shown as built.</p>
+        </figure>
+        <figure class="side" data-side="b">
+          <figcaption class="side-head"><span class="side-letter">B</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="v2/bakery/b/index.html">Open B live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build B for “Neighbourhood bakery in Lahore that takes custom cake orders on WhatsApp”, desktop, full page (scrolls)"><img src="v2/bakery/b-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build B, phone, full page (scrolls)"><img src="v2/bakery/b-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/bakery/b/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a> · <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/bakery/b/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>Lint after the build: no errors or warnings. TasteKit 0.4.0 missed the photos, quotes and Instagram in the facts and still asked for them. The builder swapped two picked sections that needed things the client doesn't have (a press row, a pinned ingredient story).</p>
+        </figure>
+      </div>
+      <div class="guess" data-guess>
+        <p class="guess-q">Which one used TasteKit?</p>
+        <div class="guess-btns"><button type="button" class="btn" data-pick="a">A</button><button type="button" class="btn" data-pick="b">B</button><button type="button" class="guess-skip u" data-pick="">Just show me</button></div>
+        <p class="guess-out" data-out aria-live="polite"></p>
+      </div>
+    </section>
+
+  <section class="pair" id="v2-physio" aria-labelledby="v2-physio-title" data-tastekit="a">
+      <header class="pair-head">
+        <p class="mono">Round 2 · Physiotherapy clinic</p>
+        <h2 id="v2-physio-title">“Physiotherapy clinic in Karachi that also does home visits”</h2>
+        <p class="pair-facts"><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/facts/physio.md" rel="noopener">What the client told both builds&nbsp;↗</a></p>
+      </header>
+      <div class="sides">
+        <figure class="side" data-side="a">
+          <figcaption class="side-head"><span class="side-letter">A</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="v2/physio/a/index.html">Open A live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build A for “Physiotherapy clinic in Karachi that also does home visits”, desktop, full page (scrolls)"><img src="v2/physio/a-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build A, phone, full page (scrolls)"><img src="v2/physio/a-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/physio/a/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a> · <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/physio/a/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>Lint after the build: no errors or warnings. TasteKit 0.4.0 missed the photos and the patient quotes in the facts and still asked for them.</p>
+        </figure>
+        <figure class="side" data-side="b">
+          <figcaption class="side-head"><span class="side-letter">B</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="v2/physio/b/index.html">Open B live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build B for “Physiotherapy clinic in Karachi that also does home visits”, desktop, full page (scrolls)"><img src="v2/physio/b-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build B, phone, full page (scrolls)"><img src="v2/physio/b-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/physio/b/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>Our check after the build: at 320px the closing call-to-action box runs 2px past the right edge. Lint: 3 warnings (AI-default fonts, accent-word headline, three-card grid). Shown as built.</p>
+        </figure>
+      </div>
+      <div class="guess" data-guess>
+        <p class="guess-q">Which one used TasteKit?</p>
+        <div class="guess-btns"><button type="button" class="btn" data-pick="a">A</button><button type="button" class="btn" data-pick="b">B</button><button type="button" class="guess-skip u" data-pick="">Just show me</button></div>
+        <p class="guess-out" data-out aria-live="polite"></p>
+      </div>
+    </section>
+
+  <section class="pair" id="v2-invoicing" aria-labelledby="v2-invoicing-title" data-tastekit="a">
+      <header class="pair-head">
+        <p class="mono">Round 2 · SaaS app</p>
+        <h2 id="v2-invoicing-title">“Invoicing and expense app for small creative agencies”</h2>
+        <p class="pair-facts"><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/facts/invoicing.md" rel="noopener">What the client told both builds&nbsp;↗</a></p>
+      </header>
+      <div class="sides">
+        <figure class="side" data-side="a">
+          <figcaption class="side-head"><span class="side-letter">A</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="v2/invoicing/a/index.html">Open A live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build A for “Invoicing and expense app for small creative agencies”, desktop, full page (scrolls)"><img src="v2/invoicing/a-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build A, phone, full page (scrolls)"><img src="v2/invoicing/a-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/invoicing/a/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a> · <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/invoicing/a/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>Lint after the build: no errors or warnings.</p>
+        </figure>
+        <figure class="side" data-side="b">
+          <figcaption class="side-head"><span class="side-letter">B</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="v2/invoicing/b/index.html">Open B live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build B for “Invoicing and expense app for small creative agencies”, desktop, full page (scrolls)"><img src="v2/invoicing/b-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build B, phone, full page (scrolls)"><img src="v2/invoicing/b-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/invoicing/b/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>Lint after the build: 2 errors (Inter; accent-word headlines) and 3 warnings. The drawn profit screen shows sample percentages the client never gave. Shown as built.</p>
+        </figure>
+      </div>
+      <div class="guess" data-guess>
+        <p class="guess-q">Which one used TasteKit?</p>
+        <div class="guess-btns"><button type="button" class="btn" data-pick="a">A</button><button type="button" class="btn" data-pick="b">B</button><button type="button" class="guess-skip u" data-pick="">Just show me</button></div>
+        <p class="guess-out" data-out aria-live="polite"></p>
+      </div>
+    </section>
+
+  <section class="pair" id="v2-lawfirm" aria-labelledby="v2-lawfirm-title" data-tastekit="b">
+      <header class="pair-head">
+        <p class="mono">Round 2 · Law firm</p>
+        <h2 id="v2-lawfirm-title">“Family and property law firm in Islamabad, book a consultation online”</h2>
+        <p class="pair-facts"><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/facts/lawfirm.md" rel="noopener">What the client told both builds&nbsp;↗</a></p>
+      </header>
+      <div class="sides">
+        <figure class="side" data-side="a">
+          <figcaption class="side-head"><span class="side-letter">A</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="v2/lawfirm/a/index.html">Open A live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build A for “Family and property law firm in Islamabad, book a consultation online”, desktop, full page (scrolls)"><img src="v2/lawfirm/a-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build A, phone, full page (scrolls)"><img src="v2/lawfirm/a-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/lawfirm/a/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>Lint after the build: 3 warnings (AI-default fonts Manrope and Fraunces, generic copy, accent-word headline). Shown as built.</p>
+        </figure>
+        <figure class="side" data-side="b">
+          <figcaption class="side-head"><span class="side-letter">B</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="v2/lawfirm/b/index.html">Open B live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build B for “Family and property law firm in Islamabad, book a consultation online”, desktop, full page (scrolls)"><img src="v2/lawfirm/b-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build B, phone, full page (scrolls)"><img src="v2/lawfirm/b-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/lawfirm/b/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a> · <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/lawfirm/b/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>Lint after the build: no errors or warnings. TasteKit 0.4.0 missed the photos in the facts and its spec said the client gave no phone or email; the builder used the real ones from the facts.</p>
+        </figure>
+      </div>
+      <div class="guess" data-guess>
+        <p class="guess-q">Which one used TasteKit?</p>
+        <div class="guess-btns"><button type="button" class="btn" data-pick="a">A</button><button type="button" class="btn" data-pick="b">B</button><button type="button" class="guess-skip u" data-pick="">Just show me</button></div>
+        <p class="guess-out" data-out aria-live="polite"></p>
+      </div>
+    </section>
+
+  <section class="pair" id="v2-gym" aria-labelledby="v2-gym-title" data-tastekit="b">
+      <header class="pair-head">
+        <p class="mono">Round 2 · Gym</p>
+        <h2 id="v2-gym-title">“Strength and conditioning gym in Karachi with monthly memberships”</h2>
+        <p class="pair-facts"><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/facts/gym.md" rel="noopener">What the client told both builds&nbsp;↗</a></p>
+      </header>
+      <div class="sides">
+        <figure class="side" data-side="a">
+          <figcaption class="side-head"><span class="side-letter">A</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="v2/gym/a/index.html">Open A live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build A for “Strength and conditioning gym in Karachi with monthly memberships”, desktop, full page (scrolls)"><img src="v2/gym/a-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build A, phone, full page (scrolls)"><img src="v2/gym/a-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/gym/a/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>Lint after the build: 3 warnings (AI-default font Manrope, accent-word headline, three-card grid). Shown as built.</p>
+        </figure>
+        <figure class="side" data-side="b">
+          <figcaption class="side-head"><span class="side-letter">B</span><span class="side-tag mono" data-tag hidden></span><a class="u side-open" href="v2/gym/b/index.html">Open B live&nbsp;↗</a></figcaption>
+          <div class="shots">
+            <div class="shot shot--desk" tabindex="0" role="img" aria-label="Build B for “Strength and conditioning gym in Karachi with monthly memberships”, desktop, full page (scrolls)"><img src="v2/gym/b-desktop.webp" alt="" width="720" loading="lazy" decoding="async"></div>
+            <div class="shot shot--phone" tabindex="0" role="img" aria-label="Build B, phone, full page (scrolls)"><img src="v2/gym/b-phone.webp" alt="" width="390" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="side-files mono" data-files hidden><a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/gym/b/BUILD-LOG.md" rel="noopener">Build log&nbsp;↗</a> · <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/v2/gym/b/tastekit-spec.md" rel="noopener">TasteKit spec it built from&nbsp;↗</a></p>
+          <p class="side-note" data-files hidden>Lint after the build: no errors or warnings. TasteKit 0.4.0 missed the photos and quotes in the facts. Its spec asked for a library from a CDN and a QR code, which the task rules forbid; the builder left both out.</p>
+        </figure>
+      </div>
+      <div class="guess" data-guess>
+        <p class="guess-q">Which one used TasteKit?</p>
+        <div class="guess-btns"><button type="button" class="btn" data-pick="a">A</button><button type="button" class="btn" data-pick="b">B</button><button type="button" class="guess-skip u" data-pick="">Just show me</button></div>
+        <p class="guess-out" data-out aria-live="polite"></p>
+      </div>
+    </section>
+
+  <section class="round" id="round-v1" aria-labelledby="round-v1-title">
+    <p class="intro-k mono"><span>Round 1</span><span>tastekit-mcp@0.3.2 · 16 December 2026</span></p>
+    <h2 id="round-v1-title">A one-line brief, nothing else.</h2>
+    <p>Each build got only the one-line brief: no name, no prices, no photos. Both sides had to fill the gaps with [REPLACE] placeholders and drawings, so the pages came out alike. This round showed what TasteKit was missing, and round 2 is what changed.</p>
     <ul class="rules">
       <li><b>Same model, same rules</b>One self-contained page, no photos for either, no invented reviews, numbers or contacts. <a class="u" href="https://github.com/Ubaidi5/TasteKit/blob/main/compare/PROMPTS.md" rel="noopener">The exact prompts&nbsp;↗</a></li>
       <li><b>One take each</b>Each build checked its page once at desktop and phone width and stopped. Nothing was edited afterwards. We then ran one overflow check on every build at 320, 390 and 1440px; what it found is noted under the build after you guess.</li>
       <li><b>Nothing left out</b>Every build made for this page is shown, whichever way it went.</li>
       <li><b>The only difference</b>The TasteKit build ran <code>tastekit decide</code> (tastekit-mcp@0.3.2) and built from that spec.</li>
     </ul>
-    <nav class="jump" aria-label="Briefs on this page"><a class="u" href="#bakery">Bakery ↓</a><a class="u" href="#physio">Physiotherapy clinic ↓</a><a class="u" href="#invoicing">SaaS app ↓</a><a class="u" href="#lawfirm">Law firm ↓</a><a class="u" href="#gym">Gym ↓</a></nav>
+    <nav class="jump" aria-label="Briefs in Round 1"><a class="u" href="#bakery">Bakery ↓</a><a class="u" href="#physio">Physiotherapy clinic ↓</a><a class="u" href="#invoicing">SaaS app ↓</a><a class="u" href="#lawfirm">Law firm ↓</a><a class="u" href="#gym">Gym ↓</a></nav>
   </section>
 
   <section class="pair" id="bakery" aria-labelledby="bakery-title" data-tastekit="a">
       <header class="pair-head">
-        <p class="mono">Bakery</p>
+        <p class="mono">Round 1 · Bakery</p>
         <h2 id="bakery-title">“Neighbourhood bakery in Lahore that takes custom cake orders on WhatsApp”</h2>
       </header>
       <div class="sides">
@@ -279,7 +470,7 @@ main { display: block; }
 
   <section class="pair" id="physio" aria-labelledby="physio-title" data-tastekit="b">
       <header class="pair-head">
-        <p class="mono">Physiotherapy clinic</p>
+        <p class="mono">Round 1 · Physiotherapy clinic</p>
         <h2 id="physio-title">“Physiotherapy clinic in Karachi that also does home visits”</h2>
       </header>
       <div class="sides">
@@ -311,7 +502,7 @@ main { display: block; }
 
   <section class="pair" id="invoicing" aria-labelledby="invoicing-title" data-tastekit="b">
       <header class="pair-head">
-        <p class="mono">SaaS app</p>
+        <p class="mono">Round 1 · SaaS app</p>
         <h2 id="invoicing-title">“Invoicing and expense app for small creative agencies”</h2>
       </header>
       <div class="sides">
@@ -343,7 +534,7 @@ main { display: block; }
 
   <section class="pair" id="lawfirm" aria-labelledby="lawfirm-title" data-tastekit="a">
       <header class="pair-head">
-        <p class="mono">Law firm</p>
+        <p class="mono">Round 1 · Law firm</p>
         <h2 id="lawfirm-title">“Family and property law firm in Islamabad, book a consultation online”</h2>
       </header>
       <div class="sides">
@@ -375,7 +566,7 @@ main { display: block; }
 
   <section class="pair" id="gym" aria-labelledby="gym-title" data-tastekit="b">
       <header class="pair-head">
-        <p class="mono">Gym</p>
+        <p class="mono">Round 1 · Gym</p>
         <h2 id="gym-title">“Strength and conditioning gym in Karachi with monthly memberships”</h2>
       </header>
       <div class="sides">

@@ -1,0 +1,28 @@
+# Build log: Sheereen Bakers (with TasteKit 0.4.0)
+
+- Built a one-file landing page (`index.html`) from `tastekit decide` (spec in `tastekit-spec.md`). Direction: Warm Organic. Fonts: Young Serif + Figtree. Palette: one terracotta hue ramp with warm neutrals. Background: a tonal wash plus 4% paper grain.
+- Sections built from `tastekit code` (fetched in two calls, because the CLI answers 4 ids at a time):
+  - reserve-header: a live Lahore-time "Open now" chip, the WhatsApp button, and a phone bottom bar with Directions, Hours and Order.
+  - peek-product-row hero: four arch-cropped client photos rising behind a dark counter band that carries the four real prices and the one CTA.
+  - founder-letter, merged with the spec's Since 2011 story and the layered-rise signature motion.
+  - photo-tiles: the daily counter, where each figure sits beside its photo.
+  - object-tiers: drawn cupcake box, cake and tiered cake that grow in size, plus dotted-leader terms.
+  - whatsapp-first: a pre-filled message and a "What to send us" card.
+  - visit-map-hours: a drawn map and the hours table with today's row highlighted.
+- Departures from the spec:
+  - The pinned "ingredient-drop" motion story became a WhatsApp chat-thread "How a cake order works", which uses the client's real 5-step process.
+  - The magazine-cover proof row became three taped quote slips with the client's real quotes, because the client has had no press.
+  - There is no QR code.
+  - There is no Call button, because the client gave only a WhatsApp number.
+- Honesty: every price, hour, name and quote comes from CLIENT.md. Visible [REPLACE] markers: Amna's own words, the reply time, and flavours/eggless/allergens.
+- Motion: products rise in sequence on load, the story photo uses the scroll-scrubbed layered rise, the nav CTA uses the label roll, and buttons scale slightly on press. All of it is off under prefers-reduced-motion.
+- Commands:
+  - `npx -y -p tastekit-mcp@0.4.0 tastekit decide|code|recipes|audit|check`
+  - Playwright scripts for the screenshots in `_check/` (1440, 1024, 390, 320).
+- Fixes after checks:
+  - Normalised the radii and made the quote grid unequal (audit warning: three-card-grid).
+  - Fixed 2px of sideways scroll at 320px from the header.
+  - Fixed the nav wrapping at 1440, and hid the status chip below 1280px.
+  - Shrank the hero headline so the phone CTA sits above the fold.
+  - Resized "Find us".
+- Result: final audit 0 errors / 0 warnings; `tastekit check` clean at 320/768/1440.
