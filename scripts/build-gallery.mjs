@@ -14,7 +14,7 @@ const MCP_URL = "https://mcp.karachisol.com/tastekit";
 // The six showcase sites lead the grid, newest first; every other site follows, A to Z.
 const SHOWCASE = ["attarhouse", "smashbros", "zameen-dha", "qanoon", "hisaab-ai", "parhai"];
 // Tools the MCP server exposes, used when tastekit-mcp/src/server.ts can't be read.
-const TOOLS_FALLBACK = 28;
+const TOOLS_FALLBACK = 29;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, process.argv[2] ?? "_site");
@@ -146,7 +146,7 @@ const card = (sizes, offset = 0) => (s, i) => `<li class="work"${s.hrefs.length 
 //   VS Code      code.visualstudio.com/docs/copilot/reference/mcp-configuration
 //   Windsurf     docs.windsurf.com/plugins/cascade/mcp     Gemini CLI   github.com/google-gemini/gemini-cli docs/tools/mcp-server.md (also run)
 //   Codex        developers.openai.com/codex/mcp (also run) Groq         console.groq.com/docs/tool-use/remote-mcp
-//   Local        `npx -y tastekit-mcp@latest` (run: 28 tools over stdio)
+//   Local        `npx -y tastekit-mcp@latest` (run: 29 tools over stdio)
 const CLIENTS = [
   { id: "claude-code", name: "Claude Code", kind: "CLI", text: "Run this in a terminal. Claude Code connects to the hosted server; nothing is installed.",
     code: `claude mcp add --transport http tastekit ${MCP_URL}` },

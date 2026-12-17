@@ -1,3 +1,4 @@
+import { sectionCodeLine } from "./section-code-ids.js";
 import { MOTION, REDUCED_MOTION_BASE, REVEAL_OBSERVER } from "../data/motion.js";
 import { PAGE_STRUCTURES } from "../data/brief.js";
 import { motionLevel, statedPrices, themeChoice } from "./brief-utils.js";
@@ -572,7 +573,7 @@ ${L.grid ? `- Grid: **${L.grid.name}** — ${L.grid.description}` : ""}
 ${L.rhythm ? `- Rhythm: **${L.rhythm.name}** — ${L.rhythm.description}${L.rhythm.id === "rhythm-sticky-stack" ? stickyStackLine(L.sections.map((x) => x.slot), focusableSlots(dna)) : ""}` : ""}
 
 ${secs}
-${L.leftOut?.length ? `\nLeft out: ${L.leftOut.map((l) => `**${l.slot}** (${l.why})`).join("; ")}.\n` : ""}
+${(() => { const line = sectionCodeLine([dna.nav?.recipe.id, ...L.sections.map((x) => x.pattern.id), dna.footer?.recipe.id]); return line ? `\n${line}\n` : ""; })()}${L.leftOut?.length ? `\nLeft out: ${L.leftOut.map((l) => `**${l.slot}** (${l.why})`).join("; ")}.\n` : ""}
 Each section uses a DIFFERENT pattern on purpose. Don't swap them back to the generic version (centered hero + two buttons, 3 icon cards, testimonial cards, 3 boxed pricing cards with a glowing middle one). Leave out sections the brand has no real content for.
 **Anti-template:** ${structure.antiTemplate}`;
 }

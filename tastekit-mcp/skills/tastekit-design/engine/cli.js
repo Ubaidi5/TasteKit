@@ -11,6 +11,7 @@
 //   tastekit spec      --direction id --product "..." --vibe "..." [--audience --goal --pageType --theme --motion --brand --content --stack --variant]
 //   tastekit recipes   [id id ...]
 //   tastekit audit     <file...> [--direction id] [--fonts "A,B"]
+import { sectionCode } from "./lib/section-code.js";
 import { designAnswer } from "./lib/answer.js";
 import { createRequire } from "node:module";
 import { footerCatalog } from "./lib/footer.js";
@@ -290,6 +291,10 @@ switch (cmd) {
         out(navCatalog(pos.join(" ") || undefined));
         break;
     }
+    case "code": {
+        out(sectionCode(pos.join(",") || flags.ids || flags.id || undefined));
+        break;
+    }
     case "footers":
     case "footer": {
         out(footerCatalog(pos.join(" ") || undefined));
@@ -368,6 +373,7 @@ Section catalogs (no arg: the whole catalog; an id: one full recipe; a family or
   faq [id|family|niche]               FAQ
   contact [id|family|niche]           contact and booking
   footer [id|family|niche]            footers
+  code <id[,id…]>                     the lab's HTML/CSS for up to four section recipes (desktop + phone)
   backgrounds [id|family|niche|kind]  backgrounds catalog (paper grain … living shaders)
 Common: --variant N re-rolls choices for the same brand.`);
 }
