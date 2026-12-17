@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { FONTS_HREF, SHELL_CSS, SHELL_JS, bar, esc, foot } from "../../scripts/shell.mjs";
 import { HEROES, HERO_FAMILIES, HERO_PHONE_RULES, PHONE_LAYOUTS } from "../dist/data/heroes.js";
 import { PHONE_CSS, PHONES } from "./hero-phone-renders.mjs";
-import { LAB_CSS, PREVIEW_JS } from "./lab-shared.mjs";
+import { ASK_CSS, ASK_JS, LAB_CSS, PREVIEW_JS, askButton, askNote, introText } from "./lab-shared.mjs";
 import { BASE_CSS, LAB_FONTS, RENDERS } from "./hero-renders.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -61,11 +61,12 @@ const card = (h) => {
       <div class="hl-shot rv-clip" data-shot aria-hidden="true">${r ? r.html : `<div class="stage"></div>`}</div>
       <div class="hl-pshot" data-pshot aria-hidden="true">${p ? p.html : ""}</div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R${pad(n)}</span><button class="hl-copy" type="button" data-copy='hero: "${h.id}"' aria-label="Copy hero id ${h.id}">${h.id}<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R${pad(n)}</span><code class="hl-id">${h.id}</code></div>
         <h3 class="hl-name">${esc(h.name)}</h3>
         <p class="hl-sum">${esc(h.summary)}</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>${esc(DEPTH[h.depth][0])}</li><li>${esc(ASSETS[h.assets])}</li><li>${esc(nice(h.composition))}</li><li>${h.images ? `${h.images} image${h.images > 1 ? "s" : ""}` : "no photos"}</li><li class="hl-tphone">Phone · ${esc(PHONE_NAME[m.layout])}</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ${h.bestFor.map((b) => esc(nice(b))).join(", ")}</p>
+        ${askButton("hero section", h.id, h.name)}
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="${h.id}">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -126,6 +127,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <style>
 ${SHELL_CSS}
 ${LAB_CSS}
+${ASK_CSS}
 ${BASE_CSS}
 ${PHONE_CSS}
 ${renders.join("\n")}
@@ -138,7 +140,8 @@ ${bar("heroes", "..")}
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Hero Lab</span><span>${HEROES.length} recipes · ${HERO_FAMILIES.length} families · ${DEPTHS.length} depth orders</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[HEROES.length] ?? HEROES.length} ways</span><em>to open a page.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">Each hero is a recipe, not a picture: which layer sits in front, how big the type runs and where its baseline falls, what the image must leave free, the small objects that surround the headline, and how it is rebuilt for a phone. TasteKit picks one for every brief; you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s">${introText("Each hero is a recipe, not a picture: which layer sits in front, how big the type runs and where its baseline falls, what the image must leave free, the small objects that surround the headline, and how it is rebuilt for a phone. TasteKit picks one for every brief; you can also ask for one by name.")}</div>
+    ${askNote("recipe")}
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-depth-title">
@@ -190,6 +193,7 @@ node engine/cli.js heroes dental</code></div>
 ${foot("..", "heroes")}
 <script>
 ${SHELL_JS}
+${ASK_JS}
 (() => {
   // Fit every 1440x900 stage to its frame.
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
@@ -226,10 +230,6 @@ ${PREVIEW_JS}
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  // Copy the hero id as it goes into a brief.
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   // Large view.
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');

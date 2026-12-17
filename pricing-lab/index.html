@@ -246,10 +246,6 @@ button { font: inherit; color: inherit; }
 .hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-.hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
-.hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
-.hl-copy.is-done { color: var(--accent); }
-@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -300,6 +296,29 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
+
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
 
 .hl-dlist.fl-closings { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .df-bar { left: 10%; height: 7%; border-radius: 3px; background: var(--accent); }
@@ -794,7 +813,8 @@ button { font: inherit; color: inherit; }
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Pricing Lab</span><span>24 recipes · 7 families · 5 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-four ways</span><em>to show what it costs.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A pricing section is not three equal cards with the middle one raised. Each recipe here was studied from 792 Dribbble shots (about 190 looked at closely) and shaped by how a business really charges: by the shop or the seat, by the project, by size, by the class, by the ticket window, once a year, or as a list of treatments read like a menu. Each names what it needs from the client and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief that has the section; you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s"><p>A pricing section is not three equal cards with the middle one raised.</p><details class="lab-more"><summary>More about these recipes</summary><p>Each recipe here was studied from 792 Dribbble shots (about 190 looked at closely) and shaped by how a business really charges: by the shop or the seat, by the project, by size, by the class, by the ticket window, once a year, or as a list of treatments read like a menu. Each names what it needs from the client and how it is rebuilt for a thumb at 375px. TasteKit picks one for every brief that has the section; you can also ask for one by name.</p></details></div>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any recipe and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -851,11 +871,12 @@ button { font: inherit; color: inherit; }
   <div class="pl"><h3>Chain</h3><p class="pr"><b>Let's talk</b><span>20+ shops</span></p><span class="full">Call our team</span></div>
   <p class="ft">Every plan: unlimited users, Urdu and English. Prices exclude sales tax.</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R01</span><button class="hl-copy" type="button" data-copy='pricing: "unit-headline"' aria-label="Copy pricing id unit-headline">unit-headline<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R01</span><code class="hl-id">unit-headline</code></div>
         <h3 class="hl-name">The unit as the headline</h3>
         <p class="hl-sum">The head says how you're charged in one sentence ('You pay per shop, and every user on it is free'), and the plans sit under it as one ruled row of columns with the middle one tinted.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type and rules</li><li>Click to choose</li><li>light</li><li>3–4 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, ai product, developer tool, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;unit-headline&quot; pricing section to my site: call get_section_code with ids &quot;unit-headline&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the The unit as the headline pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="unit-headline">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -908,11 +929,12 @@ button { font: inherit; color: inherit; }
     <div class="cl"><p class="lb cap"><span>Reader</span></p><p class="pr"><b class="tn">0</b><span>rupees</span></p><p class="wh">Read, save and follow writers.</p><ul><li>3 drafts</li><li>Highlights and notes</li></ul><span class="full">Start reading</span></div>
   </div><div class="cnt"><span>1 / 3</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div><p class="nt">Every plan: your own domain, no ads on your pages, export any time.</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R02</span><button class="hl-copy" type="button" data-copy='pricing: "ruled-columns"' aria-label="Copy pricing id ruled-columns">ruled-columns<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R02</span><code class="hl-id">ruled-columns</code></div>
         <h3 class="hl-name">Ruled columns</h3>
         <p class="hl-sum">Plans as editorial columns with no boxes: hairline rules between them, the price set huge in the display serif with the old price struck through, and a short list under each.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type and rules</li><li>Still</li><li>light</li><li>2–4 prices</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, edtech, designer portfolio, photographer portfolio, beauty skincare</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;ruled-columns&quot; pricing section to my site: call get_section_code with ids &quot;ruled-columns&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Ruled columns pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="ruled-columns">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -961,11 +983,12 @@ of your writing.               no ads, export any time.
   <div class="pl"><h3>Standard</h3><p class="pr"><b class="tn">Rs 450,000</b><span>a month</span></p><p class="hw">One request at a time</p><ul><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Brand, web and social design</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> A weekly call on Mondays</li></ul><span class="full">Start Standard</span></div>
   <p class="nt">Prices exclude sales tax.</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R03</span><button class="hl-copy" type="button" data-copy='pricing: "split-two"' aria-label="Copy pricing id split-two">split-two<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R03</span><code class="hl-id">split-two</code></div>
         <h3 class="hl-name">Two halves</h3>
         <p class="hl-sum">Exactly two plans as the two halves of the section, one light and one dark, each with its price, what it's for and its own button, so the choice is between two clear ways of working.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Two cards</li><li>Click to choose</li><li>dark</li><li>2 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, designer portfolio, developer tool, saas, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;split-two&quot; pricing section to my site: call get_section_code with ids &quot;split-two&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Two halves pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="split-two">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1021,11 +1044,12 @@ Prices exclude sales tax.</pre></dd></div>
   <div class="hd"><p class="cap">Most clinics</p><p class="pr tn">Rs 14,000<span> /month</span></p><span class="full">Start Practice</span></div>
   <div class="gs"><details class="ac" open><summary>Appointments<i aria-hidden="true"></i></summary><div class="ab"><div><span>Online booking page</span><b>Included</b></div><div><span>Rooms and chairs</span><b class="tn">5</b></div><div><span>SMS and WhatsApp reminders</span><b>Included</b></div></div></details><details class="ac"><summary>Records<i aria-hidden="true"></i></summary><div class="ab"><div><span>Patient history kept</span><b>10 years</b></div><div><span>X-ray storage</span><b class="tn">200 GB</b></div></div></details><details class="ac"><summary>Billing<i aria-hidden="true"></i></summary><div class="ab"><div><span>Invoices and receipts</span><b>Included</b></div></div></details></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R04</span><button class="hl-copy" type="button" data-copy='pricing: "plans-to-table"' aria-label="Copy pricing id plans-to-table">plans-to-table<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R04</span><code class="hl-id">plans-to-table</code></div>
         <h3 class="hl-name">Columns into the table</h3>
         <p class="hl-sum">Each plan's column has its own tint, and the tint carries down into the full comparison table below, so the visitor never loses which column is which; the header with names and prices sticks while the table scrolls.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A table</li><li>Click to choose</li><li>light</li><li>3–4 prices</li><li class="hl-tphone">Phone · Tabs above one plan</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, developer tool, edtech, fintech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;plans-to-table&quot; pricing section to my site: call get_section_code with ids &quot;plans-to-table&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Columns into the table pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="plans-to-table">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1089,11 +1113,12 @@ SMS reminders │ —         │ ✓          │ ✓          │</pre></dd></
   </div>
   <div class="cd" aria-live="polite"><p class="cap">Complete · about 3 hours</p><p class="pr tn">Rs 18,000</p><ul class="ls"><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2f7d57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 42 blood markers</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2f7d57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ECG and ultrasound</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#2f7d57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> A call with a physician</li></ul><span class="full">Book Complete</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R05</span><button class="hl-copy" type="button" data-copy='pricing: "radio-chooser"' aria-label="Copy pricing id radio-chooser">radio-chooser<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R05</span><code class="hl-id">radio-chooser</code></div>
         <h3 class="hl-name">Radio rows and one card</h3>
         <p class="hl-sum">Plans listed as radio rows on the left (name, who it's for, price), and one card on the right showing the chosen plan in full; picking a row swaps the card.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A control you set</li><li>Click to choose</li><li>light</li><li>3–5 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, saas, fintech, ai product, edtech, automotive</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;radio-chooser&quot; pricing section to my site: call get_section_code with ids &quot;radio-chooser&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Radio rows and one card pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="radio-chooser">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1144,11 +1169,12 @@ SMS reminders │ —         │ ✓          │ ✓          │</pre></dd></
   <span class="full">Start the yearly trial</span><p class="gu">A full refund in the first 30 days.</p>
   <ul class="ls"><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Unlimited notes</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Works offline</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sync on 3 devices</li><li><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Urdu and English search</li></ul></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R06</span><button class="hl-copy" type="button" data-copy='pricing: "billing-cards"' aria-label="Copy pricing id billing-cards">billing-cards<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R06</span><code class="hl-id">billing-cards</code></div>
         <h3 class="hl-name">One plan, two ways to pay</h3>
         <p class="hl-sum">There is one plan, so the section is the plan's promise on the left and two radio cards on the right (Yearly with the saving, Monthly with its trial), one big button and a money-back line.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A control you set</li><li>Click to choose</li><li>light</li><li>1–2 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ai product, saas, edtech, beauty skincare, coffee cafe, fitness gym, fashion ecommerce, kids toys</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;billing-cards&quot; pricing section to my site: call get_section_code with ids &quot;billing-cards&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the One plan, two ways to pay pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="billing-cards">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1207,11 +1233,12 @@ one price.                        │     Rs 14,400 billed yearly    │
   <div class="tr" role="slider" aria-valuetext="100 properties, 38,000 rupees a month"><span></span></div><div class="tk cap tn"><span>10</span><span>50</span><span>100</span><span>250</span><span>500+</span></div>
   <div class="rs" aria-live="polite"><p class="cap">Your price</p><p class="pr tn">Rs 38,000<span> /month</span></p><p class="tn">Rs 380 a property · you'd be on <b>Portfolio</b></p><span class="full">Start a 30-day trial</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R07</span><button class="hl-copy" type="button" data-copy='pricing: "usage-slider"' aria-label="Copy pricing id usage-slider">usage-slider<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R07</span><code class="hl-id">usage-slider</code></div>
         <h3 class="hl-name">One slider, one price</h3>
         <p class="hl-sum">One slider for the thing you pay by (properties, seats, orders) with stepped ticks under it; the price, the cost per unit and the plan it lands on change as it moves.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A control you set</li><li>Drag or step</li><li>light</li><li>1 price</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, developer tool, ai product, real estate</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;usage-slider&quot; pricing section to my site: call get_section_code with ids &quot;usage-slider&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the One slider, one price pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="usage-slider">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1264,11 +1291,12 @@ one price.                        │     Rs 14,400 billed yearly    │
   <dl><div><dt>Cabinets, medium</dt><dd class="tn">Rs 620,000</dd></div><div><dt>Granite worktop</dt><dd class="tn">Rs 180,000</dd></div><div><dt>Fitting</dt><dd class="tn">Rs 90,000</dd></div></dl>
   <div class="tbar" aria-live="polite"><span><b class="tn">Rs 890,000</b><small>about 6 weeks</small></span><span class="full">Send this quote</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R08</span><button class="hl-copy" type="button" data-copy='pricing: "quote-builder"' aria-label="Copy pricing id quote-builder">quote-builder<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R08</span><code class="hl-id">quote-builder</code></div>
         <h3 class="hl-name">Build your quote</h3>
         <p class="hl-sum">Three to five questions on the left (size, finish, timing) as segmented choices, and a running estimate on the right with the breakdown and a button that sends exactly this quote.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A control you set</li><li>Click to choose</li><li>light</li><li>3–5 prices</li><li class="hl-tphone">Phone · Total in a bar</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> furniture home, architecture studio, creative agency, automotive, wedding, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;quote-builder&quot; pricing section to my site: call get_section_code with ids &quot;quote-builder&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Build your quote pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="quote-builder">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1324,11 +1352,12 @@ Timing   ( 6 weeks● | 3 weeks +10% )      │ Rs 890,000          │
   <div class="rc"><p class="tp">PIPEYARD</p><table><tr><td>Team plan</td><td class="tn">$20.00</td></tr><tr><td>Build minutes<small>6,000 × $0.003</small></td><td class="tn">$18.00</td></tr><tr><td>Extra seat</td><td class="tn">$5.00</td></tr><tr><td>Cache 40 GB</td><td class="tn">$4.00</td></tr><tr><td>Free minutes</td><td class="tn">−$9.00</td></tr><tr class="hr"><td>Total</td><td class="tn">$38.00</td></tr></table></div>
   <div class="tbar" aria-live="polite"><span><b class="tn">$38</b><small>a month, billed on the 1st</small></span><span class="full">Start free</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R09</span><button class="hl-copy" type="button" data-copy='pricing: "bill-preview"' aria-label="Copy pricing id bill-preview">bill-preview<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R09</span><code class="hl-id">bill-preview</code></div>
         <h3 class="hl-name">Your first bill</h3>
         <p class="hl-sum">A receipt-style card shows what your first month's bill would be (base, usage lines, discount, total), driven by two or three sliders beside it, so usage pricing stops being abstract.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A control you set</li><li>Drag or step</li><li>dark</li><li>1 price</li><li class="hl-tphone">Phone · Total in a bar</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> developer tool, saas, ai product, fintech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;bill-preview&quot; pricing section to my site: call get_section_code with ids &quot;bill-preview&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Your first bill pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="bill-preview">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1381,11 +1410,12 @@ Storage (GB)     ●━━○───── 40   │ Free tier       −$10  �
   <div class="bars"><div class="br"><h3>Bank wire<b class="tn">Rs 1,850</b></h3><div style="width:100%"></div></div><div class="br"><h3>Card transfer<b class="tn">Rs 1,200</b></h3><div style="width:65%"></div></div><div class="br"><h3>Exchange shop<b class="tn">Rs 760</b></h3><div style="width:41%"></div></div><div class="br us"><h3>Sarraf<b class="tn">Rs 290</b></h3><div style="width:16%"></div></div></div>
   <p class="sv tn">You keep Rs 1,560 more</p><span class="full">Send money</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R10</span><button class="hl-copy" type="button" data-copy='pricing: "fee-versus-bars"' aria-label="Copy pricing id fee-versus-bars">fee-versus-bars<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R10</span><code class="hl-id">fee-versus-bars</code></div>
         <h3 class="hl-name">Our fee next to theirs</h3>
         <p class="hl-sum">An amount field on top, and horizontal bars under it showing what that costs with the bank, with a card and with us, in real numbers, so the saving is something you can see.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A control you set</li><li>Drag or step</li><li>brand colour</li><li>3–4 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fintech, saas, real estate, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;fee-versus-bars&quot; pricing section to my site: call get_section_code with ids &quot;fee-versus-bars&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Our fee next to theirs pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="fee-versus-bars">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1445,11 +1475,12 @@ Sarraf         ███                       Rs 290   ← you save Rs 1,560
   <div class="ls2"><details class="ac" open><summary>Facials<i aria-hidden="true"></i></summary><div class="ab"><ul><li><span>Classic facial<small>60 min</small></span><b class="tn">6,500</b></li><li><span>Hydra glow<small>75 min</small></span><b class="tn">9,800</b></li><li><span>Acne clear<small>60 min</small></span><b class="tn">7,200</b></li><li><span>Bridal glow<small>90 min</small></span><b class="tn">14,000</b></li></ul></div></details><details class="ac"><summary>Hands and feet<i aria-hidden="true"></i></summary><div class="ab"><ul><li><span>Manicure<small>40 min</small></span><b class="tn">2,800</b></li><li><span>Pedicure<small>50 min</small></span><b class="tn">3,500</b></li></ul></div></details><details class="ac"><summary>Massage<i aria-hidden="true"></i></summary><div class="ab"><ul><li><span>Full body<small>60 min</small></span><b class="tn">7,500</b></li></ul></div></details><details class="ac"><summary>Brows and lashes<i aria-hidden="true"></i></summary><div class="ab"><ul><li><span>Lash lift<small>45 min</small></span><b class="tn">5,500</b></li></ul></div></details></div>
   <span class="full">Book a treatment</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R11</span><button class="hl-copy" type="button" data-copy='pricing: "service-menu"' aria-label="Copy pricing id service-menu">service-menu<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R11</span><code class="hl-id">service-menu</code></div>
         <h3 class="hl-name">Price list like a menu</h3>
         <p class="hl-sum">Treatments or services listed like a printed menu: centred serif group heads between rules, each item's name, how long it takes, and its price at the right edge.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type and rules</li><li>Still</li><li>light</li><li>8–30 prices</li><li class="hl-tphone">Phone · Accordion</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> beauty skincare, health clinic, fitness gym, automotive, photographer portfolio, coffee cafe</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;service-menu&quot; pricing section to my site: call get_section_code with ids &quot;service-menu&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Price list like a menu pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="service-menu">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1501,11 +1532,12 @@ HYDRA GLOW · 75 min ......... 9,800   GEL MANICURE · 60 min ..... 4,200
   <ul><li><span>Exterior wash<small>Foam, hand wash, dry</small></span><b class="tn">3,200</b></li><li><span>Interior detail<small>Seats, vents, mats</small></span><b class="tn">8,000</b></li><li><span>Full detail<small>Clay bar and wax</small></span><b class="tn">15,000</b></li><li><span>Paint correction<small>Two-stage polish</small></span><b class="tn">34,000</b></li><li><span>Ceramic coat<small>3-year warranty</small></span><b class="tn">55,000</b></li></ul>
   <p class="ad"><span class="cap">Add-ons</span>Pet hair 1,500 · Engine bay 2,000 · Headlights 3,000</p><span class="full">Book a detail</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R12</span><button class="hl-copy" type="button" data-copy='pricing: "price-matrix"' aria-label="Copy pricing id price-matrix">price-matrix<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R12</span><code class="hl-id">price-matrix</code></div>
         <h3 class="hl-name">Size grid</h3>
         <p class="hl-sum">Services down the side, sizes across the top (sedan, SUV, van; short, medium, long; 1, 2, 3 bedrooms), and the price where they meet, so each visitor finds their own row and column.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A table</li><li>Hover</li><li>dark</li><li>4–10 prices</li><li class="hl-tphone">Phone · Tabs above one plan</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> automotive, beauty skincare, furniture home, hotel travel, real estate</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;price-matrix&quot; pricing section to my site: call get_section_code with ids &quot;price-matrix&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Size grid pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="price-matrix">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1559,11 +1591,12 @@ ADD-ONS  Pet hair 1,500 · Engine bay 2,000</pre></dd></div>
   <div class="inc"><div><h3>Included</h3><ul><li>Drafts until you sign</li><li>Calls with your lawyer</li></ul></div><div class="no"><h3>Not included</h3><ul><li>Court fees and stamp duty</li><li>Certified copies</li></ul></div></div>
   <p class="fp">Fees exclude Sindh sales tax on services (13%).</p><span class="full">Book a consultation</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R13</span><button class="hl-copy" type="button" data-copy='pricing: "fee-schedule"' aria-label="Copy pricing id fee-schedule">fee-schedule<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R13</span><code class="hl-id">fee-schedule</code></div>
         <h3 class="hl-name">Fee schedule</h3>
         <p class="hl-sum">Fees set out like a well-made document: each fee as a ruled row with what it is, when you pay it and how much, then two short lists of what's included and what isn't.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type and rules</li><li>Still</li><li>light</li><li>3–8 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> law consulting, fintech, real estate, health clinic, architecture studio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;fee-schedule&quot; pricing section to my site: call get_section_code with ids &quot;fee-schedule&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Fee schedule pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="fee-schedule">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1624,11 +1657,12 @@ Included: drafts, calls, travel in Lahore   Not included: court fees, stamp duty
     <div><figure><img class="" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=72" alt="A reception hall set for dinner" loading="lazy" decoding="async"><div class="tx"><p class="cap">Every event</p><h3>Three days</h3><b class="tn">Rs 950,000</b></div></figure><ul><li>Photographers and a filmmaker</li><li>Two albums</li></ul><span class="full">Book three days</span></div>
   </div><div class="cnt"><span>1 / 3</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R14</span><button class="hl-copy" type="button" data-copy='pricing: "photo-packages"' aria-label="Copy pricing id photo-packages">photo-packages<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R14</span><code class="hl-id">photo-packages</code></div>
         <h3 class="hl-name">Packages as photos</h3>
         <p class="hl-sum">Each package is a tall photo of what you actually get (the session, the room, the day), with its name and price over the lower part and what's included right under the photo.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A photo of each package</li><li>Hover</li><li>light</li><li>2–4 prices</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> photographer portfolio, wedding, hotel travel, fitness gym, beauty skincare, event conference, restaurant</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;photo-packages&quot; pricing section to my site: call get_section_code with ids &quot;photo-packages&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Packages as photos pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="photo-packages">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1678,11 +1712,12 @@ Included: drafts, calls, travel in Lahore   Not included: court fees, stamp duty
   <div class="bd"><h3>THE MEHNDI</h3><i></i><b class="tn"><small>from</small>Rs 2.4M</b><p>Lantern garden · 300 guests · Dinner · Dhol</p><span class="full">Enquire</span></div>
   <div class="bd"><h3>THE BARAAT</h3><i></i><b class="tn"><small>from</small>Rs 4.8M</b><p>The whole haveli · 600 guests · Bridal suite</p><span class="full">Enquire</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R15</span><button class="hl-copy" type="button" data-copy='pricing: "collection-bands"' aria-label="Copy pricing id collection-bands">collection-bands<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R15</span><code class="hl-id">collection-bands</code></div>
         <h3 class="hl-name">Collection bands</h3>
         <p class="hl-sum">Luxury packages as full-width bands: the collection's name in spaced caps, a long rule, the price large at the right, and what's included as one line of spaced caps under it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type and rules</li><li>Still</li><li>dark</li><li>2–4 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> wedding, photographer portfolio, jewelry, hotel travel, architecture studio, event conference, restaurant, music artist</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;collection-bands&quot; pricing section to my site: call get_section_code with ids &quot;collection-bands&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Collection bands pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="collection-bands">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1735,11 +1770,12 @@ TWO DAYS · TWO PHOTOGRAPHERS · FILM · ALBUM           Enquire</pre></dd></div
     <div class="tr"><div class="art"><svg viewBox="0 0 62 100" width="87" height="140" fill="none" stroke="#2a1d14" stroke-width="1.2857142857142858" stroke-linejoin="round" aria-hidden="true"><path d="M8 16h46l4 80H4z" fill="none"/><path d="M8 16l4-10h38l4 10"/><path d="M22 6v10M40 6v10"/><circle cx="31" cy="52" r="11"/><path d="M27 46c6 3 2 9 8 12"/></svg></div><h3>Office</h3><p class="pr tn">Rs 8,800<span> a delivery</span></p><p>2 kg · beans or ground</p><span class="full">Start Office</span></div>
   </div><div class="cnt"><span>1 / 3</span><span class="nv"><span aria-hidden="true">←</span><span aria-hidden="true">→</span></span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R16</span><button class="hl-copy" type="button" data-copy='pricing: "object-tiers"' aria-label="Copy pricing id object-tiers">object-tiers<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R16</span><code class="hl-id">object-tiers</code></div>
         <h3 class="hl-name">Tiers you can see</h3>
         <p class="hl-sum">Each tier is drawn as an object that grows (a small bag, a bigger bag, a crate; a sapling, a tree; a silver ring, a gold one), with its name and price under the drawing.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A drawing</li><li>Hover</li><li>brand colour</li><li>3–4 prices</li><li class="hl-tphone">Phone · Swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> coffee cafe, kids toys, jewelry, nonprofit, edtech, beauty skincare, fashion ecommerce</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;object-tiers&quot; pricing section to my site: call get_section_code with ids &quot;object-tiers&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Tiers you can see pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="object-tiers">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1791,11 +1827,12 @@ TWO DAYS · TWO PHOTOGRAPHERS · FILM · ALBUM           Enquire</pre></dd></div
   <a class="rw"><h3>Online shop</h3><b class="tn"><small>FROM</small>Rs 1.8M</b><div class="du"><i style="width:106px"></i><span class="cap">8 weeks</span></div><p>Catalogue, JazzCash and card payments</p></a></div>
   <p class="nt">Every project starts with a paid two-day workshop (Rs 120,000), credited to the project.</p><span class="full">Book a workshop</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R17</span><button class="hl-copy" type="button" data-copy='pricing: "project-prices"' aria-label="Copy pricing id project-prices">project-prices<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R17</span><code class="hl-id">project-prices</code></div>
         <h3 class="hl-name">Priced projects</h3>
         <p class="hl-sum">The studio's projects priced like products: each row is a kind of project with what you get, how long it takes (as a bar) and its fixed price, set in large type.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type and rules</li><li>Hover</li><li>dark</li><li>3–5 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, designer portfolio, developer tool, architecture studio, photographer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;project-prices&quot; pricing section to my site: call get_section_code with ids &quot;project-prices&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Priced projects pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="project-prices">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1849,11 +1886,12 @@ Every project starts with a paid two-day workshop (Rs 120,000).</pre></dd></div>
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph z18"><p class="pr tn">Rs 69,000<span>a year.</span></p><p class="ln">Everything below is included. No joining fee.</p><span class="full">Become a member</span><p class="cn">Freeze 2 months. Cancel any time after 3.</p>
   <ul><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Unlimited classes</li><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> All 3 branches</li><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Open 5am to midnight</li><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sauna and steam</li><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 2 guest passes a month</li><li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Towels and lockers</li></ul></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R18</span><button class="hl-copy" type="button" data-copy='pricing: "one-price"' aria-label="Copy pricing id one-price">one-price<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R18</span><code class="hl-id">one-price</code></div>
         <h3 class="hl-name">One price, set large</h3>
         <p class="hl-sum">No tiers: one price set very large ('Rs 6,900 a year'), one line that says everything is included, the inclusions in two columns and one button.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type and rules</li><li>Still</li><li>brand colour</li><li>1 price</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fitness gym, health clinic, saas, edtech, coffee cafe, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;one-price&quot; pricing section to my site: call get_section_code with ids &quot;one-price&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the One price, set large pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="one-price">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1900,11 +1938,12 @@ Cancel any time after 3 months.</pre></dd></div>
   <div class="pls"><a class="pl"><h3>Growing <b class="tn">Rs 9,000<small> /mo</small></b></h3><p>Up to 5 companies, payroll and FBR returns</p></a><a class="pl"><h3>Starter <b class="tn">Rs 0</b></h3><p>One company, 300 transactions a month</p></a><a class="pl"><h3>Firm <b class="tn">Rs 24,000<small> /mo</small></b></h3><p>Unlimited companies, for accountants</p></a></div>
   <span class="cmp">Compare every feature</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R19</span><button class="hl-copy" type="button" data-copy='pricing: "philosophy-then-plans"' aria-label="Copy pricing id philosophy-then-plans">philosophy-then-plans<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R19</span><code class="hl-id">philosophy-then-plans</code></div>
         <h3 class="hl-name">How we price, then the plans</h3>
         <p class="hl-sum">A paragraph in the display face says how the company charges and why ('Adding one more person to look at the numbers shouldn't cost you a bigger plan'), and the plans sit small and ruled underneath.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type and rules</li><li>Still</li><li>light</li><li>2–4 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, creative agency, developer tool, law consulting, ai product</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;philosophy-then-plans&quot; pricing section to my site: call get_section_code with ids &quot;philosophy-then-plans&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the How we price, then the plans pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="philosophy-then-plans">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1955,11 +1994,12 @@ Start →             │ Start →              │ Talk to us →</pre></dd></
   <div class="fx"><div><h3>Size of the plot <b>↑ up to 25%</b></h3><p>1 kanal needs more structure than 10 marla.</p></div><div><h3>The finish you pick <b>↑ up to 20%</b></h3><p>Imported stone and joinery move it most.</p></div><div><h3>A plain, level site <b>↓ about 5%</b></h3><p>No basement, no slope.</p></div></div>
   <span class="full">Get a quote for your plot</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R20</span><button class="hl-copy" type="button" data-copy='pricing: "starting-at"' aria-label="Copy pricing id starting-at">starting-at<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R20</span><code class="hl-id">starting-at</code></div>
         <h3 class="hl-name">An honest range</h3>
         <p class="hl-sum">No list: a range bar shows what most projects cost (with where the typical one lands), and three factors underneath say what moves the price up or down.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A drawing</li><li>Hover</li><li>light</li><li>1 price</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> architecture studio, real estate, wedding, law consulting, furniture home, creative agency</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;starting-at&quot; pricing section to my site: call get_section_code with ids &quot;starting-at&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the An honest range pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="starting-at">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2020,11 +2060,12 @@ A plain site        ↓ around 5%
   <li><h3>5-class pass</h3><b class="tn">10,500</b><p>Use within 6 weeks</p><em class="tn">Rs 2,100 a class</em></li>
   <li><h3>One class</h3><b class="tn">2,500</b><p>Any class this week</p><em class="tn">Rs 2,500 a class</em></li></ol></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R21</span><button class="hl-copy" type="button" data-copy='pricing: "pass-ladder"' aria-label="Copy pricing id pass-ladder">pass-ladder<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R21</span><code class="hl-id">pass-ladder</code></div>
         <h3 class="hl-name">Pass ladder</h3>
         <p class="hl-sum">Passes from one class to unlimited, each showing its price and its cost per class falling as you go up, so the better deal reads as numbers instead of a “Save 20%” badge.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type and rules</li><li>Still</li><li>light</li><li>3–5 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fitness gym, edtech, beauty skincare, coffee cafe, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;pass-ladder&quot; pricing section to my site: call get_section_code with ids &quot;pass-ladder&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Pass ladder pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="pass-ladder">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2073,11 +2114,12 @@ A plain site        ↓ around 5%
   <div class="now" aria-current="true"><p class="cap">Regular · on sale now</p><p class="pr tn">Rs 9,000</p><p>Until 14 February · <b>140 left</b></p><span class="full">Buy a ticket</span></div>
   <ol class="ot"><li><span>Final<small>From 15 February</small></span><b class="tn">Rs 12,000</b></li><li class="past"><span>Early bird<small>Sold out</small></span><b class="tn"><s>Rs 6,000</s></b></li></ol></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R22</span><button class="hl-copy" type="button" data-copy='pricing: "ticket-windows"' aria-label="Copy pricing id ticket-windows">ticket-windows<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R22</span><code class="hl-id">ticket-windows</code></div>
         <h3 class="hl-name">Ticket windows</h3>
         <p class="hl-sum">Ticket prices on a timeline of sale windows: early bird (sold out, struck), regular (on sale now, with the end date and seats left), final (from a date), so the visitor sees why to buy today.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A drawing</li><li>Still</li><li>dark</li><li>2–4 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> event conference, nonprofit, edtech, music artist</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;ticket-windows&quot; pricing section to my site: call get_section_code with ids &quot;ticket-windows&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Ticket windows pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="ticket-windows">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2126,11 +2168,12 @@ Sold out            until 14 Feb       from 15 Feb
   <div class="am" role="radiogroup" aria-label="Amount"><span><b class="tn">Rs 2,000</b><small>Books and a uniform</small></span><span class="on"><b class="tn">Rs 5,000</b><small>A month of school</small></span><span><b class="tn">Rs 12,000</b><small>A teacher's training</small></span><span><b>Any</b><small>Every rupee counts</small></span></div>
   <span class="full">Give Rs 5,000 monthly</span><p class="wh">92% goes straight to the schools. Audited yearly.</p></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R23</span><button class="hl-copy" type="button" data-copy='pricing: "donation-amounts"' aria-label="Copy pricing id donation-amounts">donation-amounts<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R23</span><code class="hl-id">donation-amounts</code></div>
         <h3 class="hl-name">What each amount does</h3>
         <p class="hl-sum">Preset amounts as big buttons, each saying what it pays for ('Rs 5,000 keeps a girl in school for a month'), a once/monthly switch and a field for any amount.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A control you set</li><li>Click to choose</li><li>on a photo</li><li>3–5 prices</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;donation-amounts&quot; pricing section to my site: call get_section_code with ids &quot;donation-amounts&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the What each amount does pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="donation-amounts">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2183,11 +2226,12 @@ Sold out            until 14 Feb       from 15 Feb
   <div class="op"><em>Deposit</em><span class="on">10%</span><span>20%</span><span>30%</span></div><div class="op"><em>Months</em><span>6</span><span class="on">12</span><span>24</span></div>
   <p class="fp">Deposit Rs 34,500 · 0% markup · total Rs 345,000</p><span class="full">Apply in 2 minutes</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R24</span><button class="hl-copy" type="button" data-copy='pricing: "buy-or-finance"' aria-label="Copy pricing id buy-or-finance">buy-or-finance<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R24</span><code class="hl-id">buy-or-finance</code></div>
         <h3 class="hl-name">Buy or pay monthly</h3>
         <p class="hl-sum">The full price and the monthly price as two halves of the section, with a small calculator under the monthly half (deposit and term) so the visitor sees both ways to pay in real numbers.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A control you set</li><li>Drag or step</li><li>light</li><li>1–2 prices</li><li class="hl-tphone">Phone · Tabs above one plan</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> automotive, furniture home, real estate, jewelry, fitness gym</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;buy-or-finance&quot; pricing section to my site: call get_section_code with ids &quot;buy-or-finance&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Buy or pay monthly pricing section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="buy-or-finance">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2324,6 +2368,23 @@ node engine/cli.js   pricing quote-builder</code></div>
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
 })();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
+})();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 
@@ -2373,9 +2434,6 @@ node engine/cli.js   pricing quote-builder</code></div>
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

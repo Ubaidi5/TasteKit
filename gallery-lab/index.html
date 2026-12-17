@@ -246,10 +246,6 @@ button { font: inherit; color: inherit; }
 .hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-.hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
-.hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
-.hl-copy.is-done { color: var(--accent); }
-@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -300,6 +296,29 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
+
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
 
 .hl-k { flex-wrap: wrap; gap: 6px 24px; }
 .hl-dlist.fl-closings { grid-template-columns: repeat(8, minmax(0, 1fr)); }
@@ -700,7 +719,8 @@ button { font: inherit; color: inherit; }
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Gallery Lab</span><span>23 recipes · 8 families · 8 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to show the real work.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A work section is not a grid of stock photos with 'Our Portfolio' over it. Each recipe here was studied from 888 Dribbble shots (about 150 looked at closely) and shaped by what the business really has to show: an architect's forty projects by year, an agency's four cases with the client's own figures, a photographer's series, a dealer's cars with their prices, a shop's new collection, a clinic's before and after with the patient's written consent, a restaurant's own plates, a charity's projects on a map. Each names what it needs from the client (real work, real prices, permission to name the client, consent), how it works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px: hover previews become thumbnails, filters a chip row, strips a contained swipe row, never a sideways page. TasteKit adds the section when the brief has work to show, picks one for what it is, and you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s"><p>A work section is not a grid of stock photos with 'Our Portfolio' over it.</p><details class="lab-more"><summary>More about these recipes</summary><p>Each recipe here was studied from 888 Dribbble shots (about 150 looked at closely) and shaped by what the business really has to show: an architect's forty projects by year, an agency's four cases with the client's own figures, a photographer's series, a dealer's cars with their prices, a shop's new collection, a clinic's before and after with the patient's written consent, a restaurant's own plates, a charity's projects on a map. Each names what it needs from the client (real work, real prices, permission to name the client, consent), how it works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px: hover previews become thumbnails, filters a chip row, strips a contained swipe row, never a sideways page. TasteKit adds the section when the brief has work to show, picks one for what it is, and you can also ask for one by name.</p></details></div>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any recipe and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -757,11 +777,12 @@ button { font: inherit; color: inherit; }
   <ul><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1688850771112-57db075cca0c?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Haveli Courtyard House</b><span>Private client · 2024</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1574958269340-fa927503f3dd?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Gulberg Library</b><span>Library board · 2023</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Ravi Riverfront Pavilion</b><span>Parks department · 2022</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Model Town Clinic</b><span>Shifa Trust · 2021</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>F-7 Studio Offices</b><span>Daftar · 2020</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Clifton School Wing</b><span>The Learning Trust · 2019</span></span><i class="wqx-go">→</i></li></ul>
   <span class="wqx-btn">See the full index · 24</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R01</span><button class="hl-copy" type="button" data-copy='work: "index-hover-preview"' aria-label="Copy Work id index-hover-preview">index-hover-preview<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R01</span><code class="hl-id">index-hover-preview</code></div>
         <h3 class="hl-name">Index rows with a preview</h3>
         <p class="hl-sum">A ruled list of projects in large type, with client, service and year in columns; moving to a row (mouse or keyboard focus) shows that project's picture in a frame beside the list, and the row opens the case.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A list</li><li>Hover preview</li><li>light</li><li>Projects · Photos · Films</li><li>6–30 items</li><li class="hl-tphone">Phone · Rows with thumbnails</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> architecture studio, creative agency, designer portfolio, photographer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;index-hover-preview&quot; work section to my site: call get_section_code with ids &quot;index-hover-preview&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Index rows with a preview work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="index-hover-preview">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -810,11 +831,12 @@ Ravi Riverfront Pavilion   Parks dept.      Landscape     2022   └────
   <ul><li><span class="wq-y">2025</span><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1574958269340-fa927503f3dd?auto=format&fit=crop&w=160&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Gulberg Library<span class="wq-c">CASE</span></b><small>Library board · Civic · Lahore</small></span></li><li><span class="wq-y">2024</span><span><b>Textile mill offices</b><small>Private client · Workplace · Faisalabad</small></span></li><li><span class="wq-y">2024</span><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=160&q=72" alt="" loading="lazy" decoding="async"></span><span><b>DHA Phase 6 house<span class="wq-c">CASE</span></b><small>Private client · Residential · Lahore</small></span></li><li><span class="wq-y">2023</span><span><b>Clifton school extension</b><small>The Learning Trust · Education · Karachi</small></span></li><li><span class="wq-y">2023</span><span><b>Blue Area showroom</b><small>Daftar · Retail · Islamabad</small></span></li><li><span class="wq-y">2022</span><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=160&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Haveli courtyard restoration<span class="wq-c">CASE</span></b><small>Heritage trust · Heritage · Lahore</small></span></li></ul>
   <span class="wqx-btn">Show 20 more</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R02</span><button class="hl-copy" type="button" data-copy='work: "archive-table"' aria-label="Copy Work id archive-table">archive-table<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R02</span><code class="hl-id">archive-table</code></div>
         <h3 class="hl-name">Archive table by year, client and service</h3>
         <p class="hl-sum">Every project in one sortable table (year, project, client, service, place), with a small thumbnail per row and a few rows starred as full cases; the honest shape for a firm with decades of work.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A list</li><li>Filter by category</li><li>light</li><li>Projects · Photos</li><li>15–300 items</li><li class="hl-tphone">Phone · Chips over a grid</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> architecture studio, law consulting, designer portfolio, developer tool, creative agency</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;archive-table&quot; work section to my site: call get_section_code with ids &quot;archive-table&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Archive table by year, client and service work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="archive-table">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -869,11 +891,12 @@ YEAR  ·  PROJECT                         CLIENT          SERVICE      CITY
   <div class="wq-g"><a class="wq-t"><span class="wq-l" style="font:800 18px Archivo;font-stretch:125%">NOORI TEX</span><p>Stock counts reconcile daily</p><i>Read the case →</i></a><a class="wq-t"><span class="wq-l" style="font:700 20px 'Bricolage Grotesque'">daftar.</span><p>Month-end close from 9 days to 2</p><i>Read the case →</i></a><a class="wq-t"><span class="wq-l" style="font:italic 600 21px 'Bodoni Moda'">Dawakhana</span><p>Three branches on one ledger</p><i>Read the case →</i></a><a class="wq-t"><span class="wq-l" style="font:700 20px 'Bricolage Grotesque';letter-spacing:-.04em">bakeri.</span><p>GST filing in an afternoon</p><i>Read the case →</i></a></div>
   <div class="wq-pl"><span style="font:300 13px Archivo;letter-spacing:.25em">SAFAR</span><span style="font-weight:700">kitaab.pk</span><span style="font:600 15px Fraunces">Chaiwala</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R03</span><button class="hl-copy" type="button" data-copy='work: "logo-wall-cases"' aria-label="Copy Work id logo-wall-cases">logo-wall-cases<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R03</span><code class="hl-id">logo-wall-cases</code></div>
         <h3 class="hl-name">Client logos that open their cases</h3>
         <p class="hl-sum">A grid of client logos where each tile is a link: focus or hover turns the tile over to the result and 'Read the case', and logos without a case are visibly plain, so the wall never claims more than it can show.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Logos</li><li>Tap to open</li><li>light</li><li>Projects</li><li>6–24 items</li><li class="hl-tphone">Phone · Two across</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, ai product, developer tool, creative agency</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;logo-wall-cases&quot; work section to my site: call get_section_code with ids &quot;logo-wall-cases&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Client logos that open their cases work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="logo-wall-cases">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -931,11 +954,12 @@ YEAR  ·  PROJECT                         CLIENT          SERVICE      CITY
   <article><div class="wq-f"><img class="wqx-cover" src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=700&q=72" alt="The Daftar app" loading="lazy" decoding="async"></div><p class="wqx-cap">Daftar · Product design</p><h3>An accounts app shop owners finish</h3><div class="wq-o"><b class="wqx-tn">71%</b><span>finish setup on day one<br>was 32% · in-app data</span></div></article>
   <span class="wqx-btn">All 18 projects</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R04</span><button class="hl-copy" type="button" data-copy='work: "outcome-cards"' aria-label="Copy Work id outcome-cards">outcome-cards<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R04</span><code class="hl-id">outcome-cards</code></div>
         <h3 class="hl-name">Big cards that lead with the outcome</h3>
         <p class="hl-sum">Two large project cards per row, each a full-bleed picture with the client, what was made and one measured outcome set large under it, so the visitor reads the result before the adjectives.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Cards</li><li>Tap to open</li><li>light</li><li>Projects</li><li>2–6 items</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, designer portfolio, saas, fintech, ai product, nonprofit, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;outcome-cards&quot; work section to my site: call get_section_code with ids &quot;outcome-cards&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Big cards that lead with the outcome work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="outcome-cards">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -982,11 +1006,12 @@ in six months · Shopify data      42 SKUs, one system</pre></dd></div>
 </div></div>
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq05"><a class="wq-p"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=700&q=72" alt="DHA Phase 6 House" loading="lazy" decoding="async"><div class="wq-t"><p class="wqx-cap">Selected work</p><h2>DHA Phase 6 House</h2><div class="wq-m"><span>Private client · Lahore · 2024</span><i>01 / 05</i></div><span class="wqx-btn">View project</span></div></a><a class="wq-p"><img class="wqx-cover" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=72" alt="Haveli Courtyard Restoration" loading="lazy" decoding="async"><div class="wq-t"><p class="wqx-cap">Selected work</p><h2>Haveli Courtyard Restoration</h2><div class="wq-m"><span>Heritage trust · Lahore · 2022</span><i>02 / 05</i></div></div></a><span class="wqx-btn wq-ix">See all 24 projects</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R05</span><button class="hl-copy" type="button" data-copy='work: "fullbleed-stack"' aria-label="Copy Work id fullbleed-stack">fullbleed-stack<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R05</span><code class="hl-id">fullbleed-stack</code></div>
         <h3 class="hl-name">Full-screen projects that stack</h3>
         <p class="hl-sum">Each project fills the screen and sticks while the next one slides over it, with the name lower-left, the counter lower-right and one link; four or five projects told one at a time.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Cards</li><li>Tap to open</li><li>on a photo</li><li>Projects · Photos · Listings</li><li>3–6 items</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> architecture studio, creative agency, real estate, photographer portfolio, hotel travel</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;fullbleed-stack&quot; work section to my site: call get_section_code with ids &quot;fullbleed-stack&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Full-screen projects that stack work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="fullbleed-stack">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1032,11 +1057,12 @@ in six months · Shopify data      42 SKUs, one system</pre></dd></div>
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq06"><p class="wqx-cap">Latest work</p><div class="wq-f"><img class="wqx-cover" src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=72" alt="A canvas tote for Noori Textiles" loading="lazy" decoding="async"></div><span class="wq-tag">NEW · 2025</span><h2>Noori Textiles goes online</h2><p class="wq-s">A Faisalabad mill sold only to wholesalers. We named the retail line, drew the identity and built a shop. Online orders rose 38% in six months.</p>
   <ul><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Bakeri packaging</b><span>Bakeri · 2025</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Daftar app</b><span>Daftar · 2024</span></span><i class="wqx-go">→</i></li><li class="wqx-row"><span class="wqx-th"><img class="wqx-cover" src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><span><b>Ravi FM rebrand</b><span>Ravi FM · 2024</span></span><i class="wqx-go">→</i></li></ul></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R06</span><button class="hl-copy" type="button" data-copy='work: "feature-plus-list"' aria-label="Copy Work id feature-plus-list">feature-plus-list<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R06</span><code class="hl-id">feature-plus-list</code></div>
         <h3 class="hl-name">One featured case, the rest as a list</h3>
         <p class="hl-sum">The newest or strongest project gets a large picture with its story in three lines; beside or under it, the next five projects as a compact list with thumbnails, so one is read and the others are found.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Cards</li><li>Tap to open</li><li>light</li><li>Projects · Films</li><li>4–10 items</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, designer portfolio, saas, ai product, developer tool, music artist, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;feature-plus-list&quot; work section to my site: call get_section_code with ids &quot;feature-plus-list&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the One featured case, the rest as a list work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="feature-plus-list">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1094,11 +1120,12 @@ Three lines: problem, what we made, result.  Read the case →</pre></dd></div>
   <figure><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=72" alt="Model Town living room" loading="lazy" decoding="async"></span><figcaption><b>Model Town living room</b><span>2024</span></figcaption></figure><figure><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=72" alt="Gulberg dining and stair" loading="lazy" decoding="async"></span><figcaption><b>Gulberg dining and stair</b><span>2024</span></figcaption></figure><figure><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=700&q=72" alt="Bahria Town kitchen" loading="lazy" decoding="async"></span><figcaption><b>Bahria Town kitchen</b><span>2023</span></figcaption></figure>
   <span class="wqx-btn">Show 8 more</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R07</span><button class="hl-copy" type="button" data-copy='work: "filter-grid"' aria-label="Copy Work id filter-grid">filter-grid<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R07</span><code class="hl-id">filter-grid</code></div>
         <h3 class="hl-name">Grid filtered by category</h3>
         <p class="hl-sum">A grid of projects in one ratio under a row of category filters with counts ('Residential 14 · Commercial 9 · Interiors 11'); filtering narrows the grid in place and the count says how many are shown.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A grid</li><li>Filter by category</li><li>light</li><li>Projects · Photos · Products</li><li>9–60 items</li><li class="hl-tphone">Phone · Chips over a grid</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> architecture studio, creative agency, fashion ecommerce, kids toys, edtech, developer tool, furniture home</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;filter-grid&quot; work section to my site: call get_section_code with ids &quot;filter-grid&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Grid filtered by category work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="filter-grid">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1146,11 +1173,12 @@ Res · 2024 Com · 2023      Int · 2024</pre></dd></div>
   <span class="wqx-btn">More photographs</span>
   <div class="wq-v" role="dialog" aria-label="Photo viewer"><small>TAP A PHOTO: THE VIEWER</small><span class="wq-x">✕</span><img class="" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=72" alt="Sana and Ali under the balloons at their garden Nikah" loading="lazy" decoding="async"><p><span>Sana &amp; Ali, a garden Nikah</span><span>3 / 64</span></p></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R08</span><button class="hl-copy" type="button" data-copy='work: "masonry-gallery"' aria-label="Copy Work id masonry-gallery">masonry-gallery<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R08</span><code class="hl-id">masonry-gallery</code></div>
         <h3 class="hl-name">Masonry wall of photographs</h3>
         <p class="hl-sum">Photographs at their own ratios in three or four columns, close-packed with thin gutters; any photo opens full screen with its caption, and the wall shows a set number with 'More photographs'.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A grid</li><li>Tap to open</li><li>light</li><li>Photos · Dishes</li><li>8–40 items</li><li class="hl-tphone">Phone · Two-column masonry</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> photographer portfolio, wedding, event conference, hotel travel, restaurant, fitness gym</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;masonry-gallery&quot; work section to my site: call get_section_code with ids &quot;masonry-gallery&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Masonry wall of photographs work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="masonry-gallery">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1200,11 +1228,12 @@ Res · 2024 Com · 2023      Int · 2024</pre></dd></div>
   <div class="wq-g"><a class="lead"><img class="wqx-cover" src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=600&q=72" alt="Ravi FM app · 2025" loading="lazy" decoding="async"><span class="wq-c">Ravi FM app · 2025</span></a><a class=""><img class="wqx-cover" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=72" alt="Daftar identity" loading="lazy" decoding="async"><span class="wq-c">Daftar identity</span></a><a class=""><img class="wqx-cover" src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=72" alt="Safar illustrations" loading="lazy" decoding="async"><span class="wq-c">Safar illustrations</span></a><a class=""><img class="wqx-cover" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=72" alt="Ledgerly · 2023" loading="lazy" decoding="async"><span class="wq-c">Ledgerly · 2023</span></a><a class=""><img class="wqx-cover" src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=72" alt="Bakeri packaging" loading="lazy" decoding="async"><span class="wq-c">Bakeri packaging</span></a></div>
   <span class="wqx-btn">All eight projects</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R09</span><button class="hl-copy" type="button" data-copy='work: "bento-mixed"' aria-label="Copy Work id bento-mixed">bento-mixed<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R09</span><code class="hl-id">bento-mixed</code></div>
         <h3 class="hl-name">Bento of mixed sizes</h3>
         <p class="hl-sum">Six to eight projects in a grid of deliberately different tile sizes (one large, two tall, the rest small), each tile cropped to its slot, so a small body of work looks edited rather than sparse.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A grid</li><li>Tap to open</li><li>light</li><li>Projects · Photos · Products</li><li>5–9 items</li><li class="hl-tphone">Phone · Two across</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> designer portfolio, creative agency, architecture studio, furniture home, ai product</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;bento-mixed&quot; work section to my site: call get_section_code with ids &quot;bento-mixed&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Bento of mixed sizes work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="bento-mixed">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1251,11 +1280,12 @@ Res · 2024 Com · 2023      Int · 2024</pre></dd></div>
   <a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=72" alt="Sana and Ali, a garden Nikah" loading="lazy" decoding="async"></span><h3>Sana &amp; Ali, a garden Nikah</h3><p class="wq-m"><span>Lahore · Mar 2024</span><span>48 photographs</span></p></a><a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=700&q=72" alt="Hunza in October" loading="lazy" decoding="async"></span><h3>Hunza in October</h3><p class="wq-m"><span>Hunza · Oct 2023</span><span>36 photographs</span></p></a>
   <span class="wqx-btn">All 18 stories</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R10</span><button class="hl-copy" type="button" data-copy='work: "series-covers"' aria-label="Copy Work id series-covers">series-covers<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R10</span><code class="hl-id">series-covers</code></div>
         <h3 class="hl-name">Series behind their covers</h3>
         <p class="hl-sum">Each series (a wedding, a trip, an album, a collection) is one cover with its title, place, date and photo count; opening it shows the whole series, so the archive reads as stories rather than a pile of photos.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A grid</li><li>Tap to open</li><li>dark</li><li>Photos · Films · Products</li><li>4–24 items</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> photographer portfolio, wedding, music artist, hotel travel, fashion ecommerce</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;series-covers&quot; work section to my site: call get_section_code with ids &quot;series-covers&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Series behind their covers work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="series-covers">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1312,11 +1342,12 @@ Lahore · Mar 2024 Hunza · Oct 2023  Karachi · Dec 2024
   <div class="wqx-sw" data-swipe><a class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=72" alt="Bahria Town villa" loading="lazy" decoding="async"></span><b>Bahria Town villa</b><i>1 kanal · May 2024</i></a><a class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=72" alt="DHA Phase 7 house" loading="lazy" decoding="async"></span><b>DHA Phase 7 house</b><i>2 kanal · Aug 2024</i></a><a class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=72" alt="Gulberg corner house" loading="lazy" decoding="async"></span><b>Gulberg corner house</b><i>1 kanal · Oct 2024</i></a></div>
   <div class="wqx-cnt"><span>1 / 7</span><span class="wqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div><span class="wqx-btn">All homes we've built</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R11</span><button class="hl-copy" type="button" data-copy='work: "horizontal-strip"' aria-label="Copy Work id horizontal-strip">horizontal-strip<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R11</span><code class="hl-id">horizontal-strip</code></div>
         <h3 class="hl-name">Horizontal strip, pinned on desktop</h3>
         <p class="hl-sum">The section pins while vertical scrolling moves a strip of project cards sideways, with a progress bar and counter; on phones it becomes a contained swipe row, so the page itself never scrolls sideways.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A strip</li><li>Swipe</li><li>dark</li><li>Projects · Photos · Listings · Products</li><li>4–10 items</li><li class="hl-tphone">Phone · Contained swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, real estate, designer portfolio, hotel travel, music artist, event conference, photographer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;horizontal-strip&quot; work section to my site: call get_section_code with ids &quot;horizontal-strip&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Horizontal strip, pinned on desktop work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="horizontal-strip">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1366,11 +1397,12 @@ Lahore · Mar 2024 Hunza · Oct 2023  Karachi · Dec 2024
   <div class="wqx-cnt"><span>4 / 12</span><span class="wqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div><p class="wq-cp">King bed facing the terrace doors, morning light</p>
   <dl><div><dt>Sleeps</dt><dd>2 + 1 child</dd></div><div><dt>From</dt><dd class="wqx-tn">PKR 38,000 / night</dd></div></dl><span class="wqx-btn">Check dates</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R12</span><button class="hl-copy" type="button" data-copy='work: "filmstrip-viewer"' aria-label="Copy Work id filmstrip-viewer">filmstrip-viewer<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R12</span><code class="hl-id">filmstrip-viewer</code></div>
         <h3 class="hl-name">One large image with a filmstrip</h3>
         <p class="hl-sum">One photograph large in a stage, with a strip of thumbnails under it and arrows at its sides; the visitor walks through a set (a room, a car, a venue, a piece of jewellery) without leaving the page.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A strip</li><li>Swipe</li><li>light</li><li>Photos · Listings · Products</li><li>5–20 items</li><li class="hl-tphone">Phone · Contained swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> hotel travel, real estate, automotive, jewelry, photographer portfolio, wedding</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;filmstrip-viewer&quot; work section to my site: call get_section_code with ids &quot;filmstrip-viewer&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the One large image with a filmstrip work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="filmstrip-viewer">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1419,11 +1451,12 @@ Lahore · Mar 2024 Hunza · Oct 2023  Karachi · Dec 2024
   <a class="wq-v"><img class="wqx-cover" src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wq-pl" role="img" aria-label="Play Showreel 2025"></span><span class="wq-d">02:10</span></a><p class="wq-t"><b>Showreel 2025</b><span>Nine clients, two minutes</span></p><a class="wq-v"><img class="wqx-cover" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wq-pl" role="img" aria-label="Play Ravi FM live sessions"></span><span class="wq-d">03:05</span></a><p class="wq-t"><b>Ravi FM live sessions</b><span>Ravi FM · 2025</span></p><a class="wq-v"><img class="wqx-cover" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wq-pl" role="img" aria-label="Play Behind the shoot"></span><span class="wq-d">00:45</span></a><p class="wq-t"><b>Behind the shoot</b><span>Bakeri · 2024</span></p>
   <span class="wqx-btn">All 14 films</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R13</span><button class="hl-copy" type="button" data-copy='work: "reel-grid"' aria-label="Copy Work id reel-grid">reel-grid<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R13</span><code class="hl-id">reel-grid</code></div>
         <h3 class="hl-name">Grid of short films</h3>
         <p class="hl-sum">Poster frames of films or reels in a grid with their length, client and year; a muted loop plays on hover or focus on desktop, and a tap opens the full film with sound and captions.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A grid</li><li>Tap to play</li><li>dark</li><li>Films</li><li>3–12 items</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> music artist, creative agency, event conference, wedding, automotive, edtech, fitness gym</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;reel-grid&quot; work section to my site: call get_section_code with ids &quot;reel-grid&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Grid of short films work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="reel-grid">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1479,11 +1512,12 @@ Lahore · Mar 2024 Hunza · Oct 2023  Karachi · Dec 2024
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph wq14"><h2>Homes for sale in DHA Lahore <span>· 28</span></h2><div class="wq-t"><span>Filters · 2</span><span>Sort: Newest</span></div>
   <article><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wq-st s1">FOR SALE</span><span class="wq-sv">♡</span></div><div class="wq-b"><p class="wq-pr wqx-tn">PKR 9.5 crore</p><p class="wq-fx">5 bd · 6 ba · 1 kanal</p><p class="wq-l">Phase 6, Block C, DHA Lahore</p></div></article><article><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy" decoding="async"><span class="wq-st s2">UNDER OFFER</span><span class="wq-sv">♡</span></div><div class="wq-b"><p class="wq-pr wqx-tn">PKR 6.1 crore</p><p class="wq-fx">4 bd · 5 ba · 1 kanal</p><p class="wq-l">Phase 7, Block U, DHA Lahore</p></div></article></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R14</span><button class="hl-copy" type="button" data-copy='work: "property-listings"' aria-label="Copy Work id property-listings">property-listings<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R14</span><code class="hl-id">property-listings</code></div>
         <h3 class="hl-name">Listing cards with the facts</h3>
         <p class="hl-sum">Homes, plots or cars as cards with the photo, price, status and the facts people filter by (beds, baths, area or year, mileage), over a filter bar; the card is the listing, not a teaser.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Listings</li><li>Filter by category</li><li>light</li><li>Listings</li><li>3–60 items</li><li class="hl-tphone">Phone · Chips over a grid</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> real estate, automotive, hotel travel, furniture home</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;property-listings&quot; work section to my site: call get_section_code with ids &quot;property-listings&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Listing cards with the facts work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="property-listings">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1530,11 +1564,12 @@ Phase 6, Block C        Phase 8, Air Avenue</pre></dd></div>
   <div class="wq-g"><a><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=400&q=72" alt="Gulnar 3-piece" loading="lazy" decoding="async"><span class="wq-bd">NEW</span><span class="wq-bag" role="img" aria-label="Add Gulnar 3-piece to bag">+</span></div><p class="wq-n">Gulnar 3-piece</p><p class="wq-p wqx-tn">Rs 8,950</p><p class="wq-c">+2 colours</p></a><a><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=400&q=72" alt="Zeba printed kurta" loading="lazy" decoding="async"><span class="wq-bag" role="img" aria-label="Add Zeba printed kurta to bag">+</span></div><p class="wq-n">Zeba printed kurta</p><p class="wq-p wqx-tn">Rs 5,450</p><p class="wq-c">+1 colour</p></a><a><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=72" alt="Noor knit dupatta" loading="lazy" decoding="async"><span class="wq-bd">SALE</span><span class="wq-bag" role="img" aria-label="Add Noor knit dupatta to bag">+</span></div><p class="wq-n">Noor knit dupatta</p><p class="wq-p wqx-tn"><s>Rs 4,000</s><span class="sale">Rs 3,200</span></p><p class="wq-c">+2 colours</p></a><a><div class="wq-ph"><img class="wqx-cover" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=400&q=72" alt="Sehar crochet top" loading="lazy" decoding="async"><span class="wq-bd">LOW STOCK</span><span class="wq-bag" role="img" aria-label="Add Sehar crochet top to bag">+</span></div><p class="wq-n">Sehar crochet top</p><p class="wq-p wqx-tn">Rs 4,750</p><p class="wq-c">1 colour</p></a></div>
   <span class="wqx-btn">Shop all 64</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R15</span><button class="hl-copy" type="button" data-copy='work: "product-collection"' aria-label="Copy Work id product-collection">product-collection<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R15</span><code class="hl-id">product-collection</code></div>
         <h3 class="hl-name">Collection grid with tabs and quick add</h3>
         <p class="hl-sum">Products in one ratio on one background, with collection tabs over the grid, price and colour swatches under each, a second photo on hover or focus and a quick-add button, so the visitor can shop from the section.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Listings</li><li>Shop the items</li><li>light</li><li>Products</li><li>4–48 items</li><li class="hl-tphone">Phone · Two across</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fashion ecommerce, jewelry, furniture home, kids toys, beauty skincare, coffee cafe</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;product-collection&quot; work section to my site: call get_section_code with ids &quot;product-collection&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Collection grid with tabs and quick add work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="product-collection">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1584,11 +1619,12 @@ Gulnar 3-pc  Rs 8,950   Zeba kurta Rs 5,450   …
   <ol><li><i>1</i><span>Gul wrap dress</span><span class="wqx-tn">Rs 9,800 →</span></li><li><i>2</i><span>Linen shoulder tie</span><span class="wqx-tn">Rs 1,900 →</span></li><li><i>3</i><span>Woven palm tote</span><span class="wqx-tn">Rs 4,200 →</span></li><li><i>4</i><span>Kolhapuri flats</span><span class="wqx-tn">Rs 5,600 →</span></li></ol>
   <span class="wqx-btn">Shop the look · Rs 21,500</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R16</span><button class="hl-copy" type="button" data-copy='work: "lookbook-shop"' aria-label="Copy Work id lookbook-shop">lookbook-shop<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R16</span><code class="hl-id">lookbook-shop</code></div>
         <h3 class="hl-name">Lookbook that shops its pieces</h3>
         <p class="hl-sum">Large editorial photographs of looks or rooms, each with numbered markers on the pieces and a list beside it that names each piece with its price and a link, so the visitor buys from the picture.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Listings</li><li>Shop the items</li><li>on a photo</li><li>Products</li><li>2–8 items</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fashion ecommerce, furniture home, jewelry, beauty skincare</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;lookbook-shop&quot; work section to my site: call get_section_code with ids &quot;lookbook-shop&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Lookbook that shops its pieces work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="lookbook-shop">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1649,11 +1685,12 @@ Gulnar 3-pc  Rs 8,950   Zeba kurta Rs 5,450   …
   <dl><div><dt>What we did</dt><dd>Stripped to brick, new drainage, walk-in shower, porcelain floor.</dd></div><div><dt>Time · cost band</dt><dd>Six weeks · Rs 9–11 lakh</dd></div></dl>
   <p class="wq-cs">Shown with the owners' written consent. Same corner, same lens, not retouched. Every house is different.</p></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R17</span><button class="hl-copy" type="button" data-copy='work: "before-after-slider"' aria-label="Copy Work id before-after-slider">before-after-slider<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R17</span><code class="hl-id">before-after-slider</code></div>
         <h3 class="hl-name">Before and after slider</h3>
         <p class="hl-sum">One pair of photographs, taken the same way, laid on top of each other with a divider the visitor drags (or moves with the keyboard); beside it, what was done, how long it took and the consent note.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Before and after</li><li>Drag to compare</li><li>light</li><li>Before &amp; after</li><li>1–4 items</li><li class="hl-tphone">Phone · Compare, stacked</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, beauty skincare, furniture home, architecture studio, fitness gym, automotive</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;before-after-slider&quot; work section to my site: call get_section_code with ids &quot;before-after-slider&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Before and after slider work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="before-after-slider">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1701,11 +1738,12 @@ Gulnar 3-pc  Rs 8,950   Zeba kurta Rs 5,450   …
   <figure><div class="wq-pr"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=360&q=72" alt="Before: Living room, Johar Town" loading="lazy" decoding="async"><b>BEFORE</b></span><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=360&q=72" alt="After: Living room, Johar Town" loading="lazy" decoding="async"><b>AFTER</b></span></div><figcaption><strong>Living room, Johar Town</strong><span>4 weeks between photos<span class="wq-ok">✓ consent</span></span></figcaption></figure><figure><div class="wq-pr"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=360&q=72" alt="Before: Kitchen refit, Cantt" loading="lazy" decoding="async"><b>BEFORE</b></span><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=360&q=72" alt="After: Kitchen refit, Cantt" loading="lazy" decoding="async"><b>AFTER</b></span></div><figcaption><strong>Kitchen refit, Cantt</strong><span>8 weeks between photos<span class="wq-ok">✓ consent</span></span></figcaption></figure>
   <span class="wqx-btn">More results</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R18</span><button class="hl-copy" type="button" data-copy='work: "results-pairs"' aria-label="Copy Work id results-pairs">results-pairs<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R18</span><code class="hl-id">results-pairs</code></div>
         <h3 class="hl-name">Pairs of results with what was done</h3>
         <p class="hl-sum">A grid of before-and-after pairs side by side, each with the job or treatment, the time between the photos and a consent tag, filterable by treatment, so the visitor finds a case like theirs.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Before and after</li><li>Filter by category</li><li>light</li><li>Before &amp; after</li><li>3–24 items</li><li class="hl-tphone">Phone · Compare, stacked</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, beauty skincare, fitness gym, furniture home, automotive</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;results-pairs&quot; work section to my site: call get_section_code with ids &quot;results-pairs&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Pairs of results with what was done work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="results-pairs">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1751,11 +1789,12 @@ Kitchen refit  Bathroom       Living room
   <ol><li><time>MAR 2024</time><h3>Site</h3><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=72" alt="Site stage" loading="lazy" decoding="async"></span><p>Slab poured after soil tests.</p></li><li><time>JUN 2024</time><h3>Frame</h3><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=72" alt="Frame stage" loading="lazy" decoding="async"></span><p>Roof on before the monsoon, two weeks late.</p></li><li class="last"><time>FEB 2025</time><h3>Open</h3><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=72" alt="Open stage" loading="lazy" decoding="async"></span><p>320 pupils on the first day.</p></li></ol>
   <span class="wqx-btn">Read the full build</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R19</span><button class="hl-copy" type="button" data-copy='work: "renovation-progress"' aria-label="Copy Work id renovation-progress">renovation-progress<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R19</span><code class="hl-id">renovation-progress</code></div>
         <h3 class="hl-name">A build in stages</h3>
         <p class="hl-sum">One project told in three to five dated stages (site, structure, finishing, handover), each a photo with what happened that week, on a line that runs across the section, so the visitor sees how the work is done.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A strip</li><li>Read only</li><li>light</li><li>Before &amp; after · Projects</li><li>3–5 items</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> architecture studio, nonprofit, real estate, furniture home</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;renovation-progress&quot; work section to my site: call get_section_code with ids &quot;renovation-progress&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the A build in stages work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="renovation-progress">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1811,11 +1850,12 @@ soil tested.       the monsoon.      solar fitted.     first day.</pre></dd></di
   <div class="wq-g"><a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=400&q=72" alt="Chicken karahi" loading="lazy" decoding="async"></span><p class="wq-n">Chicken karahi</p><p class="wq-p wqx-tn">Rs 2,450<span class="wq-m">SPICY</span></p></a><a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=400&q=72" alt="Paneer makhni" loading="lazy" decoding="async"></span><p class="wq-n">Paneer makhni</p><p class="wq-p wqx-tn">Rs 1,650<span class="wq-m">V</span></p></a><a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=400&q=72" alt="Mutton handi" loading="lazy" decoding="async"></span><p class="wq-n">Mutton handi</p><p class="wq-p wqx-tn">Rs 2,950</p></a><a><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=72" alt="Dal and roti thali" loading="lazy" decoding="async"></span><p class="wq-n">Dal and roti thali</p><p class="wq-p wqx-tn">Rs 1,100<span class="wq-m">V</span></p></a></div>
   <span class="wqx-btn">Full menu</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R20</span><button class="hl-copy" type="button" data-copy='work: "dish-gallery"' aria-label="Copy Work id dish-gallery">dish-gallery<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R20</span><code class="hl-id">dish-gallery</code></div>
         <h3 class="hl-name">Dishes by course, with prices</h3>
         <p class="hl-sum">The restaurant's own dish photos in a grid grouped by course (or tabs), each with its name, a one-line description and the price, so the gallery is also the menu people came to see.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A grid</li><li>Filter by category</li><li>dark</li><li>Dishes</li><li>6–40 items</li><li class="hl-tphone">Phone · Chips over a grid</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> restaurant, coffee cafe, hotel travel</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;dish-gallery&quot; work section to my site: call get_section_code with ids &quot;dish-gallery&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Dishes by course, with prices work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="dish-gallery">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1861,11 +1901,12 @@ Tomato, ginger, green chilli  Four skewers, mint chutney</pre></dd></div>
   <div class="wqx-sw" data-swipe><article class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=72" alt="Nihari" loading="lazy" decoding="async"></span><h3>Nihari</h3><p>Slow overnight on a low flame, since 1974.</p><b class="wqx-tn">Rs 1,650</b></article><article class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=500&q=72" alt="Tandoori tikka" loading="lazy" decoding="async"></span><h3>Tandoori tikka</h3><p>Marinated overnight, charred in the tandoor.</p><b class="wqx-tn">Rs 1,450</b></article><article class="wq-c"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&q=72" alt="Seekh kebab" loading="lazy" decoding="async"></span><h3>Seekh kebab</h3><p>Four hand-pressed skewers, mint chutney.</p><b class="wqx-tn">Rs 1,350</b></article></div>
   <div class="wqx-cnt"><span>1 / 3</span><span class="wqx-arr" aria-hidden="true"><i>←</i><i>→</i></span></div><div class="wq-bt"><span class="wqx-btn">Book a table</span><span class="wqx-btn">See the full menu</span></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R21</span><button class="hl-copy" type="button" data-copy='work: "signature-dishes"' aria-label="Copy Work id signature-dishes">signature-dishes<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R21</span><code class="hl-id">signature-dishes</code></div>
         <h3 class="hl-name">Three signature plates, told large</h3>
         <p class="hl-sum">Three dishes the place is known for, each a large photo with the dish's story in two lines (where it comes from, who makes it), its price and a 'Book a table' link; the rest of the menu is a link away.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Cards</li><li>Read only</li><li>dark</li><li>Dishes</li><li>2–4 items</li><li class="hl-tphone">Phone · Contained swipe row</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> restaurant, coffee cafe, hotel travel</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;signature-dishes&quot; work section to my site: call get_section_code with ids &quot;signature-dishes&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Three signature plates, told large work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="signature-dishes">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1933,11 +1974,12 @@ Rs 2,450  bone marrow   Rs 1,350
 <path d="M240 150l60 20 80-10M200 300l90-10 60 30" stroke="currentColor" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="5 6"/>
 </svg><span class="wq-pin" style="left:220px;top:105px"></span><span class="wq-pin" style="left:205px;top:130px"></span><span class="wq-pin on" style="left:235px;top:145px"></span><span class="wq-pin" style="left:190px;top:240px"></span><span class="wq-pin" style="left:175px;top:265px"></span><div class="wq-sh"><span><img class="wqx-cover" src="https://images.unsplash.com/photo-1574958269340-fa927503f3dd?auto=format&fit=crop&w=200&q=72" alt="" loading="lazy" decoding="async"></span><div><b>Gulberg Library</b><small>Lahore · 2023</small></div><i>→</i></div></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R22</span><button class="hl-copy" type="button" data-copy='work: "project-map"' aria-label="Copy Work id project-map">project-map<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R22</span><code class="hl-id">project-map</code></div>
         <h3 class="hl-name">Map of projects with the list beside it</h3>
         <p class="hl-sum">A simple map of the city or country with a pin per project and the list of projects beside it; selecting a pin or a row highlights the other and shows a small card with the photo, year and link.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A map</li><li>Tap to open</li><li>light</li><li>Projects · Listings · Photos</li><li>5–80 items</li><li class="hl-tphone">Phone · List, then map</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> architecture studio, real estate, nonprofit, hotel travel</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;project-map&quot; work section to my site: call get_section_code with ids &quot;project-map&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Map of projects with the list beside it work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="project-map">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1998,11 +2040,12 @@ Rs 2,450  bone marrow   Rs 1,350
   <dl><div><dt>SITE</dt><dd>Gulberg III, Lahore</dd></div><div><dt>AREA</dt><dd class="wqx-tn">520 m² · 5,600 sq ft</dd></div><div><dt>YEAR · STATUS</dt><dd>2023 · Built</dd></div></dl>
   <span class="wqx-btn">Full case</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R23</span><button class="hl-copy" type="button" data-copy='work: "drawing-sheet"' aria-label="Copy Work id drawing-sheet">drawing-sheet<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R23</span><code class="hl-id">drawing-sheet</code></div>
         <h3 class="hl-name">One project as photo, drawing and facts</h3>
         <p class="hl-sum">A project laid out like a drawing sheet: the photograph, the plan or section drawing beside it, and a facts table (site, area, year, team, status), with tabs or arrows to the next project.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Cards</li><li>Tap to open</li><li>light</li><li>Projects</li><li>1–6 items</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> architecture studio, real estate, furniture home</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;drawing-sheet&quot; work section to my site: call get_section_code with ids &quot;drawing-sheet&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the One project as photo, drawing and facts work section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="drawing-sheet">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2140,6 +2183,23 @@ node engine/cli.js   work dish-gallery</code></div>
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
 })();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
+})();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 
@@ -2189,9 +2249,6 @@ node engine/cli.js   work dish-gallery</code></div>
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

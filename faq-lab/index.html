@@ -246,10 +246,6 @@ button { font: inherit; color: inherit; }
 .hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-.hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
-.hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
-.hl-copy.is-done { color: var(--accent); }
-@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -300,6 +296,29 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
+
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
 
 .hl-dlist.fl-closings { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 .df-bar { left: 10%; height: 7%; border-radius: 3px; background: var(--accent); }
@@ -712,7 +731,8 @@ button { font: inherit; color: inherit; }
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>FAQ Lab</span><span>23 recipes · 8 families · 8 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-three ways</span><em>to answer before they ask.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">An FAQ is not a centred 'Frequently Asked Questions' over eight grey boxes of invented questions. Each recipe here was studied from 663 Dribbble shots (about 170 looked at closely) and shaped by how people look for the answer: a short list right under the prices, topics, search, a person who answers, a policy table, a checklist for the visit, a yes/no check of who qualifies. Each names what it needs from the client, how its disclosure works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px. TasteKit only adds the section when there are real questions (a regulated niche, a costly purchase, doubts about the price, a visit with logistics), and picks one; you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s"><p>An FAQ is not a centred 'Frequently Asked Questions' over eight grey boxes of invented questions.</p><details class="lab-more"><summary>More about these recipes</summary><p>Each recipe here was studied from 663 Dribbble shots (about 170 looked at closely) and shaped by how people look for the answer: a short list right under the prices, topics, search, a person who answers, a policy table, a checklist for the visit, a yes/no check of who qualifies. Each names what it needs from the client, how its disclosure works for keyboard and screen readers, and how it is rebuilt for a thumb at 375px. TasteKit only adds the section when there are real questions (a regulated niche, a costly purchase, doubts about the price, a visit with logistics), and picks one; you can also ask for one by name.</p></details></div>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any recipe and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -775,11 +795,12 @@ button { font: inherit; color: inherit; }
   <div class="qp-l"><div class="qpx-r on"><h3 class="qpx-q"><span>Do you take insurance?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a"><b>Yes: Saya Health, Noor Takaful and Indus Care panels.</b> Bring your card; we bill the insurer directly.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>Does a scale and polish hurt?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I bring my child to my own appointment?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>How early should I arrive for the first visit?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>What if I need to cancel?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div>
   <p class="qp-ask">Still unsure? Amna on the front desk answers Mon–Sat, 9–7.</p><span class="qpx-btn">Call 042 3571 8800</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R01</span><button class="hl-copy" type="button" data-copy='faq: "ruled-accordion"' aria-label="Copy FAQ id ruled-accordion">ruled-accordion<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R01</span><code class="hl-id">ruled-accordion</code></div>
         <h3 class="hl-name">Ruled accordion beside a held head</h3>
         <p class="hl-sum">The head (a short title, one line on who answers, a contact link) sits sticky in the left third; on the right, questions as full-width ruled rows with a + that turns to −, one answer open at a time.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>An accordion</li><li>Tap to open</li><li>light</li><li>5–10 questions</li><li class="hl-tphone">Phone · Accordion rows</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, law consulting, architecture studio, real estate, beauty skincare, wedding, photographer portfolio, designer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;ruled-accordion&quot; FAQ section to my site: call get_section_code with ids &quot;ruled-accordion&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Ruled accordion beside a held head FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="ruled-accordion">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -827,11 +848,12 @@ front desk → 042 3571 88  ─────────────────�
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp02"><h2><span>07</span> things people ask before they sign</h2><p class="qp-p">From our last forty first calls at Kaarkhana.</p>
   <ol class="qp-l"><li class="qpx-r"><span class="qp-n">01 / 07</span><h3 class="qpx-q"><span>How long does a brand identity take?</span><i class="qpx-pm" aria-hidden="true"></i></h3></li><li class="qpx-r on"><span class="qp-n">02 / 07</span><h3 class="qpx-q"><span>What do you need from us before we start?</span><i class="qpx-pm" aria-hidden="true"></i></h3><p class="qpx-a">A one-page brief, your current files and one person who can sign off within 48 hours.</p></li><li class="qpx-r"><span class="qp-n">03 / 07</span><h3 class="qpx-q"><span>Can we pay in two parts?</span><i class="qpx-pm" aria-hidden="true"></i></h3></li><li class="qpx-r"><span class="qp-n">04 / 07</span><h3 class="qpx-q"><span>Do you write the copy too?</span><i class="qpx-pm" aria-hidden="true"></i></h3></li><li class="qpx-r"><span class="qp-n">05 / 07</span><h3 class="qpx-q"><span>Who owns the files when we're done?</span><i class="qpx-pm" aria-hidden="true"></i></h3></li></ol></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R02</span><button class="hl-copy" type="button" data-copy='faq: "numbered-index"' aria-label="Copy FAQ id numbered-index">numbered-index<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R02</span><code class="hl-id">numbered-index</code></div>
         <h3 class="hl-name">Numbered questions like an index</h3>
         <p class="hl-sum">Each question carries a large mono number (01, 02 …) set in its own column; rows are ruled like a table of contents, and the open answer sits indented under its number.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>An accordion</li><li>Tap to open</li><li>light</li><li>5–9 questions</li><li class="hl-tphone">Phone · Accordion rows</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, designer portfolio, saas, ai product, architecture studio, law consulting, developer tool</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;numbered-index&quot; FAQ section to my site: call get_section_code with ids &quot;numbered-index&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Numbered questions like an index FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="numbered-index">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -880,11 +902,12 @@ front desk → 042 3571 88  ─────────────────�
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true"><div class="ph qp03"><p class="qpx-cap">Rahnuma · CAT prep</p><h2>Let's clear a few things up.</h2><p class="qp-p">Plain answers, no fine print.</p>
   <div class="qp-l"><div class="qpx-r on"><h3 class="qpx-q"><span>Is this a recorded course?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">No. Every class is live with a mentor; recordings stay up for 30 days.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I actually talk to my mentor?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>How big is each batch?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>What happens if I miss a mock exam?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Who mentors me?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Is it for repeaters too?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R03</span><button class="hl-copy" type="button" data-copy='faq: "two-column-accordion"' aria-label="Copy FAQ id two-column-accordion">two-column-accordion<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R03</span><code class="hl-id">two-column-accordion</code></div>
         <h3 class="hl-name">Two columns of short questions</h3>
         <p class="hl-sum">A short head centred above two columns of rounded question boxes; each box opens on its own, so a column can grow without moving the other.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>An accordion</li><li>Tap to open</li><li>light</li><li>6–12 questions</li><li class="hl-tphone">Phone · Accordion rows</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> edtech, saas, ai product, fitness gym, kids toys, event conference, fintech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;two-column-accordion&quot; FAQ section to my site: call get_section_code with ids &quot;two-column-accordion&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Two columns of short questions FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="two-column-accordion">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -940,11 +963,12 @@ front desk → 042 3571 88  ─────────────────�
   <div class="qp-l"><div class="qpx-r"><h3 class="qpx-q"><span>What's included in the price?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r on"><h3 class="qpx-q"><span>How much is the deposit?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">10% on signing; the rest at transfer, usually 45 days later.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I view it on a Sunday?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Who pays the transfer tax?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div>
   <span class="qpx-btn">Book a viewing</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R04</span><button class="hl-copy" type="button" data-copy='faq: "photo-beside"' aria-label="Copy FAQ id photo-beside">photo-beside<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R04</span><code class="hl-id">photo-beside</code></div>
         <h3 class="hl-name">Accordion beside a photo of the place</h3>
         <p class="hl-sum">A tall photo of the place or the thing (the house, the dining room, the treatment room) fills one side; the questions sit beside it, so the answers feel grounded in somewhere real.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>An accordion</li><li>Tap to open</li><li>with photos</li><li>4–7 questions</li><li class="hl-tphone">Phone · Accordion rows</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> real estate, restaurant, hotel travel, wedding, furniture home, coffee cafe, beauty skincare</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;photo-beside&quot; FAQ section to my site: call get_section_code with ids &quot;photo-beside&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Accordion beside a photo of the place FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="photo-beside">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1009,11 +1033,12 @@ front desk → 042 3571 88  ─────────────────�
   <dl><div><dt>Is there a free trial?</dt><dd>Yes, 14 days on any plan. No card needed.</dd></div><div><dt>Do invoices work with FBR?</dt><dd>Yes, with your NTN, STRN and the FBR invoice number.</dd></div><div><dt>Can I change plans later?</dt><dd>Any time, from Settings. We prorate to the day.</dd></div><div><dt>Who can see my books?</dt><dd>Only people you invite.</dd></div><div><dt>Does it work offline?</dt><dd>The phone app does; it syncs when you're back online.</dd></div><div><dt>What if I stop paying?</dt><dd>Your books stay readable for a year.</dd></div></dl>
   <a class="qpx-link">All 9 answers →</a></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R05</span><button class="hl-copy" type="button" data-copy='faq: "open-two-column"' aria-label="Copy FAQ id open-two-column">open-two-column<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R05</span><code class="hl-id">open-two-column</code></div>
         <h3 class="hl-name">Every answer on the page</h3>
         <p class="hl-sum">No accordion at all: question and answer pairs set in two or three columns of text, each question bold, each answer short, so the visitor reads the whole thing in one sweep.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Answers left open</li><li>All visible</li><li>light</li><li>4–9 questions</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, developer tool, fintech, ai product, nonprofit, music artist, coffee cafe</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;open-two-column&quot; FAQ section to my site: call get_section_code with ids &quot;open-two-column&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Every answer on the page FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="open-two-column">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1062,11 +1087,12 @@ hello@ledgerly.pk →                                     to the day.
   <div class="qp-p"><h3>How are your fees worked out?</h3><p>We quote a fixed fee for each stage after the first meeting: filing, hearings, judgment. You pay stage by stage, never by the hour.</p><p>The first meeting is Rs 15,000 and comes off the first stage's fee.</p></div>
   <div class="qp-p"><h3>What if we lose?</h3><p>You pay for the stages already done, nothing more. No lawyer can honestly promise you an outcome, and we won't.</p></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R06</span><button class="hl-copy" type="button" data-copy='faq: "question-margin"' aria-label="Copy FAQ id question-margin">question-margin<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R06</span><code class="hl-id">question-margin</code></div>
         <h3 class="hl-name">Questions in the margin</h3>
         <p class="hl-sum">Set like a well-made document: each question in the display face in the left margin, its full answer as body text on the right, with a rule between; for answers that need a paragraph.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Answers left open</li><li>All visible</li><li>light</li><li>3–7 questions</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> law consulting, health clinic, fintech, architecture studio, nonprofit, jewelry</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;question-margin&quot; FAQ section to my site: call get_section_code with ids &quot;question-margin&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Questions in the margin FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="question-margin">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1122,11 +1148,12 @@ What if we lose?      You pay for the stages already done, nothing
   <div class="qpx-r on"><h3 class="qpx-q"><span>What if my project doesn't fit a package?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">We quote from one 30-minute call, in writing within two days:<ul><li>what you need live in 8 weeks</li><li>who signs off on your side</li><li>one fixed price</li></ul></div></div><div class="qpx-r"><h3 class="qpx-q"><span>Can you work alongside our in-house team?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Do you work with early-stage startups?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>How do you price a website?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>What happens after launch?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div>
   <span class="qpx-btn">Book the 30-minute call</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R07</span><button class="hl-copy" type="button" data-copy='faq: "master-detail"' aria-label="Copy FAQ id master-detail">master-detail<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R07</span><code class="hl-id">master-detail</code></div>
         <h3 class="hl-name">Question list with one answer panel</h3>
         <p class="hl-sum">The questions are a list on the left; the selected one's answer fills a large panel on the right, with room for a list, a link or a small picture. Like tabs, but for 5–8 questions.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Tabs or a list</li><li>Click to switch</li><li>dark</li><li>4–8 questions</li><li class="hl-tphone">Phone · Accordion rows</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, saas, ai product, developer tool, fintech, automotive</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;master-detail&quot; FAQ section to my site: call get_section_code with ids &quot;master-detail&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Question list with one answer panel FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="master-detail">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1190,11 +1217,12 @@ What if we lose?      You pay for the stages already done, nothing
   <div class="qp-stick"><div class="qpx-chips" role="tablist" aria-label="Topics"><span role="tab" aria-selected="true" class="on">Cards <b>7</b></span><span role="tab" aria-selected="false">Accounts <b>6</b></span><span role="tab" aria-selected="false">Transfers <b>8</b></span><span role="tab" aria-selected="false">Security <b>6</b></span></div></div>
   <div class="qpx-r on"><h3 class="qpx-q"><span>How do I freeze my debit card?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a"><b>In the app: Cards, then Freeze.</b> It takes effect at once. Lost it for good? Call 111 546 272.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I use my card abroad?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>What's the daily ATM limit?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>How long does a new card take to arrive?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Is there a fee for a replacement card?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R08</span><button class="hl-copy" type="button" data-copy='faq: "topic-tabs"' aria-label="Copy FAQ id topic-tabs">topic-tabs<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R08</span><code class="hl-id">topic-tabs</code></div>
         <h3 class="hl-name">Topic tabs over the list</h3>
         <p class="hl-sum">A row of topic tabs (Booking, Payment, Insurance, After treatment) sits above one accordion; picking a topic swaps the list, with a count on each tab.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Tabs or a list</li><li>Click to switch</li><li>light</li><li>10–30 questions</li><li class="hl-tphone">Phone · Sticky chips</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, fintech, edtech, event conference, fashion ecommerce, saas, hotel travel, furniture home</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;topic-tabs&quot; FAQ section to my site: call get_section_code with ids &quot;topic-tabs&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Topic tabs over the list FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="topic-tabs">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1251,11 +1279,12 @@ Do you take cards?                                           +</pre></dd></div>
   <h3 class="qp-g">Delivery</h3><div class="qpx-r on"><h3 class="qpx-q"><span>How long does delivery take to Karachi?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">2–3 working days by courier; Rs 250, free over Rs 6,000.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>Do you deliver outside Pakistan?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I pick up from the Lahore store?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div>
   <h3 class="qp-g">Returns</h3><div class="qpx-r"><h3 class="qpx-q"><span>How do I return something?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I return unstitched fabric?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R09</span><button class="hl-copy" type="button" data-copy='faq: "sidebar-topics"' aria-label="Copy FAQ id sidebar-topics">sidebar-topics<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R09</span><code class="hl-id">sidebar-topics</code></div>
         <h3 class="hl-name">Sticky topic sidebar beside a long page</h3>
         <p class="hl-sum">A long FAQ page: the topics as a sticky sidebar list on the left that tracks where you are, and every topic's questions as open sections on the right, one after another.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Answers left open</li><li>All visible</li><li>light</li><li>15–60 questions</li><li class="hl-tphone">Phone · Sticky chips</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fashion ecommerce, furniture home, saas, developer tool, fintech, edtech, jewelry, kids toys</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;sidebar-topics&quot; FAQ section to my site: call get_section_code with ids &quot;sidebar-topics&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Sticky topic sidebar beside a long page FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="sidebar-topics">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1305,11 +1334,12 @@ Do you take cards?                                           +</pre></dd></div>
   <div class="qp-l"><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>Buying vs renting<b>9</b><i aria-hidden="true">›</i></a><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Fees & tax<b>6</b><i aria-hidden="true">›</i></a><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13l2 2 4-4"/></svg>Paperwork<b>7</b><i aria-hidden="true">›</i></a><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg>Moving in<b>5</b><i aria-hidden="true">›</i></a><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Home loans<b>8</b><i aria-hidden="true">›</i></a><a class="qp-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Landlords<b>6</b><i aria-hidden="true">›</i></a></div>
   <p class="qp-ask">Not here? Our desk answers in under an hour.</p><span class="qpx-btn">WhatsApp Basera Homes</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R10</span><button class="hl-copy" type="button" data-copy='faq: "topic-cards"' aria-label="Copy FAQ id topic-cards">topic-cards<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R10</span><code class="hl-id">topic-cards</code></div>
         <h3 class="hl-name">Topic cards with their top questions</h3>
         <p class="hl-sum">A grid of topic cards (each with a small picture or icon that means something, its name and its three most-asked questions as links), leading to the full answers.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Cards</li><li>All visible</li><li>light</li><li>12–40 questions</li><li class="hl-tphone">Phone · Drill in</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> real estate, fintech, saas, fashion ecommerce, edtech, hotel travel, automotive</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;topic-cards&quot; FAQ section to my site: call get_section_code with ids &quot;topic-cards&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Topic cards with their top questions FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="topic-cards">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1370,11 +1400,12 @@ Do you take cards?                                           +</pre></dd></div>
   <div class="qp-res"><p class="qp-ct" aria-live="polite">3 OF 41 MATCH</p><div class="qpx-r on"><h3 class="qpx-q"><span>How do I get a <mark>refund</mark> for a cancelled order?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">Cancel within 48 hours for a full <mark>refund</mark> in 5–7 working days.</div></div><div class="qpx-r"><h3 class="qpx-q"><span><mark>Refund</mark>s for damaged deliveries: how long?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I get a <mark>refund</mark> instead of a replacement?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div>
   <p class="qp-no">Not what you meant?</p><span class="qpx-btn">Ask the Lakri team</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R11</span><button class="hl-copy" type="button" data-copy='faq: "search-hero"' aria-label="Copy FAQ id search-hero">search-hero<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R11</span><code class="hl-id">search-hero</code></div>
         <h3 class="hl-name">Search with suggested questions</h3>
         <p class="hl-sum">A big search field leads the section ('What do you want to know?'), with three suggested questions as chips under it; typing filters the accordion below live and highlights the match.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A search field</li><li>Type to filter</li><li>brand colour</li><li>12–60 questions</li><li class="hl-tphone">Phone · Search on top</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fashion ecommerce, saas, fintech, hotel travel, edtech, developer tool, kids toys, furniture home</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;search-hero&quot; FAQ section to my site: call get_section_code with ids &quot;search-hero&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Search with suggested questions FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="search-hero">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1428,11 +1459,12 @@ Do you take cards?                                           +</pre></dd></div>
   <div class="qp-ans" aria-live="polite"><p>Yes. Invite them as a <b>Reviewer</b>: they read and comment on every draft, but can't publish, delete or change billing.</p><div class="qp-src"><a>Roles and permissions</a><a>Who can publish?</a></div><a class="qpx-link">Talk to a person →</a></div>
   <h3 class="qp-h">ALL 46 QUESTIONS ↓</h3><div class="qpx-r"><h3 class="qpx-q"><span>Is my writing used to train the model?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I cancel any time?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R12</span><button class="hl-copy" type="button" data-copy='faq: "ask-assistant"' aria-label="Copy FAQ id ask-assistant">ask-assistant<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R12</span><code class="hl-id">ask-assistant</code></div>
         <h3 class="hl-name">Ask box that answers from the FAQ</h3>
         <p class="hl-sum">An ask field answers in a sentence or two drawn from the written FAQ and links the source questions; the full list sits under it, so nothing depends on the assistant.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A search field</li><li>Ask</li><li>dark</li><li>12–80 questions</li><li class="hl-tphone">Phone · Search on top</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ai product, saas, developer tool, fintech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;ask-assistant&quot; FAQ section to my site: call get_section_code with ids &quot;ask-assistant&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Ask box that answers from the FAQ FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="ask-assistant">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1499,11 +1531,12 @@ All questions ↓</pre></dd></div>
   <div class="qp-c"><span>What should we wear?</span><span>Newborns?</span><span>How do we pay?</span></div>
   <span class="qpx-btn">WhatsApp Hina</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R13</span><button class="hl-copy" type="button" data-copy='faq: "chat-bubbles"' aria-label="Copy FAQ id chat-bubbles">chat-bubbles<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R13</span><code class="hl-id">chat-bubbles</code></div>
         <h3 class="hl-name">Questions as a chat</h3>
         <p class="hl-sum">The FAQ is a conversation: the visitor's question in a bubble on the right, the answer from a named person on the left, with their face; more questions are reply chips at the bottom.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A chat</li><li>Tap to open</li><li>light</li><li>4–8 questions</li><li class="hl-tphone">Phone · Chat thread</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> photographer portfolio, wedding, beauty skincare, kids toys, coffee cafe, designer portfolio, fitness gym</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;chat-bubbles&quot; FAQ section to my site: call get_section_code with ids &quot;chat-bubbles&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Questions as a chat FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="chat-bubbles">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1558,11 +1591,12 @@ All questions ↓</pre></dd></div>
   <div class="qp-l"><div class="qpx-r on"><h3 class="qpx-q"><span>Is laser hair removal safe for darker skin?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a"><b>Yes, with the right laser.</b> We use a long-pulse Nd:YAG for skin types IV–VI and test a small patch first.<span class="qp-sig">Dr Omar Farooq · reviewed 12 Mar 2026</span></div></div><div class="qpx-r"><h3 class="qpx-q"><span>How many sessions for acne scars?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can I use retinol while pregnant?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Will a chemical peel make me peel for days?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div>
   <span class="qpx-btn">Book a consultation</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R14</span><button class="hl-copy" type="button" data-copy='faq: "signed-answers"' aria-label="Copy FAQ id signed-answers">signed-answers<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R14</span><code class="hl-id">signed-answers</code></div>
         <h3 class="hl-name">Answers signed by the expert</h3>
         <p class="hl-sum">Each answer carries who wrote it (face, name, credential) and when it was last reviewed, so health, legal and money answers read as advice from a person, not a website.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>An accordion</li><li>Tap to open</li><li>light</li><li>4–10 questions</li><li class="hl-tphone">Phone · Accordion rows</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, law consulting, fintech, beauty skincare, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;signed-answers&quot; FAQ section to my site: call get_section_code with ids &quot;signed-answers&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Answers signed by the expert FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="signed-answers">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1616,11 +1650,12 @@ How long does a root canal take?                    +</pre></dd></div>
   <article><h3>Any paint or accident repair?</h3><p class="qp-m">Sadia · 28 Oct 2026</p><div class="qp-ans"><p>Rear bumper repainted after a parking scrape in 2023; the rest is factory paint.</p><p class="qp-m"><b>◆ Motorhub</b> · 28 Oct</p></div></article>
   <span class="qpx-btn qp-more">Show 12 more questions</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R15</span><button class="hl-copy" type="button" data-copy='faq: "buyer-questions"' aria-label="Copy FAQ id buyer-questions">buyer-questions<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R15</span><code class="hl-id">buyer-questions</code></div>
         <h3 class="hl-name">Buyers' questions, answered by the seller</h3>
         <p class="hl-sum">Questions asked by real buyers about this product, home or car, each with who asked, when, the seller's answer and how many found it useful, plus an 'Ask a question' button.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A form</li><li>Tap to open</li><li>light</li><li>3–12 questions</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> real estate, automotive, furniture home, fashion ecommerce, jewelry, kids toys</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;buyer-questions&quot; FAQ section to my site: call get_section_code with ids &quot;buyer-questions&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Buyers' questions, answered by the seller FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="buyer-questions">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1674,11 +1709,12 @@ Can the basement be rented separately?</pre></dd></div>
   <div class="qp-l"><div class="qpx-r on"><h3 class="qpx-q"><span>Do you work with early-stage startups?</span><i class="qpx-pm" aria-hidden="true"></i></h3><div class="qpx-a">Yes, from the first logo; there's a smaller starter scope.</div></div><div class="qpx-r"><h3 class="qpx-q"><span>How long does a typical website take?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Can you work with our developers?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div><div class="qpx-r"><h3 class="qpx-q"><span>Do you sign an NDA first?</span><i class="qpx-pm" aria-hidden="true"></i></h3></div></div>
   <aside class="qp-pn"><div class="qp-p"><img class="" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=160&q=72&h=160&crop=faces" alt="Sara Ahmed" loading="lazy" decoding="async"><div><h3>Sara Ahmed</h3><small>Client lead, Studio Rang</small></div></div><p class="qp-hr">MON–SAT 10–7 · REPLIES IN 2 HOURS</p><span class="qpx-btn a">Call Sara on 0300 1234567</span><span class="qpx-btn b">WhatsApp Sara</span></aside></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R16</span><button class="hl-copy" type="button" data-copy='faq: "contact-handoff"' aria-label="Copy FAQ id contact-handoff">contact-handoff<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R16</span><code class="hl-id">contact-handoff</code></div>
         <h3 class="hl-name">Short list beside the person to call</h3>
         <p class="hl-sum">Four to six questions on one side and a large contact panel on the other: a real person's face, their name, the hours, the channels and how fast they answer. The hand-off is half the section.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>An accordion</li><li>Tap to open</li><li>light</li><li>3–6 questions</li><li class="hl-tphone">Phone · Accordion rows</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, wedding, law consulting, architecture studio, photographer portfolio, music artist, designer portfolio, hotel travel</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;contact-handoff&quot; FAQ section to my site: call get_section_code with ids &quot;contact-handoff&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Short list beside the person to call FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="contact-handoff">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1749,11 +1785,12 @@ Can you work with our in-house team?   + │ [ Book a 15-min call]│
   <h2>Before you pick a plan</h2>
   <dl><div><dt>Is there a free trial?</dt><dd>Yes, 14 days on any plan. No card needed.</dd></div><div><dt>Any setup fee?</dt><dd>None. 17% GST is added at checkout.</dd></div><div><dt>Can I cancel any time?</dt><dd>Yes, from Settings; you keep access to the end of the month.</dd></div><div><dt>Can I switch plans?</dt><dd>Any time. We prorate to the day.</dd></div></dl></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R17</span><button class="hl-copy" type="button" data-copy='faq: "pricing-objections"' aria-label="Copy FAQ id pricing-objections">pricing-objections<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R17</span><code class="hl-id">pricing-objections</code></div>
         <h3 class="hl-name">Doubts right under the prices</h3>
         <p class="hl-sum">Four to six short questions directly under the plans, set as a compact two-column grid: the real objections (trial, cancel, hidden fees, contract, switching) answered in a line each.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Answers left open</li><li>All visible</li><li>light</li><li>4–6 questions</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, developer tool, fitness gym, edtech, fintech, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;pricing-objections&quot; FAQ section to my site: call get_section_code with ids &quot;pricing-objections&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Doubts right under the prices FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="pricing-objections">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1805,11 +1842,12 @@ access to the end of the month.</pre></dd></div>
   <div class="qp-p"><p class="qp-my"><small>MYTH</small>"Braces hurt the whole time."</p><p class="qp-fa"><small>FACT</small><br><b>Most people are sore for 2–3 days after each adjustment.</b></p></div>
   <span class="qpx-btn">Book a free assessment</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R18</span><button class="hl-copy" type="button" data-copy='faq: "myth-fact"' aria-label="Copy FAQ id myth-fact">myth-fact<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R18</span><code class="hl-id">myth-fact</code></div>
         <h3 class="hl-name">What people think, what's true</h3>
         <p class="hl-sum">The common beliefs that stop people (&quot;Braces are only for children&quot;, &quot;A lawyer costs lakhs just to talk&quot;) set against what's actually true, two columns per row.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Answers left open</li><li>All visible</li><li>brand colour</li><li>3–6 questions</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, law consulting, nonprofit, fintech, beauty skincare, fitness gym</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;myth-fact&quot; FAQ section to my site: call get_section_code with ids &quot;myth-fact&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the What people think, what's true FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="myth-fact">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1858,11 +1896,12 @@ access to the end of the month.</pre></dd></div>
   <section class="qp-c no"><h3>Not the right fit if</h3><ul><li><i aria-hidden="true">–</i>You need a job within a month</li><li><i aria-hidden="true">–</i>You can only study on your phone</li></ul><a class="qpx-link">Try the free intro week →</a></section>
   <span class="qpx-btn">Apply for the March batch</span></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R19</span><button class="hl-copy" type="button" data-copy='faq: "fit-check"' aria-label="Copy FAQ id fit-check">fit-check<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R19</span><code class="hl-id">fit-check</code></div>
         <h3 class="hl-name">Right for you if, not for you if</h3>
         <p class="hl-sum">Two honest lists side by side: who this is for and who should look elsewhere, each point a short sentence; the questions that decide the fit, answered before anyone books.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Answers left open</li><li>All visible</li><li>light</li><li>6–10 questions</li><li class="hl-tphone">Phone · Open stack</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> edtech, creative agency, fitness gym, saas, law consulting, designer portfolio, ai product</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;fit-check&quot; FAQ section to my site: call get_section_code with ids &quot;fit-check&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Right for you if, not for you if FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="fit-check">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1926,11 +1965,12 @@ A good fit if                       Not the right fit if
     <div class="qpx-r"><h3 class="qpx-q"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 21V3h12v18M3 21h18"/><circle cx="14.5" cy="12" r=".8" fill="currentColor"/></svg>AFTER<b>2</b></span><i class="qpx-pm" aria-hidden="true"></i></h3></div>
   </div></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R20</span><button class="hl-copy" type="button" data-copy='faq: "before-you-visit"' aria-label="Copy FAQ id before-you-visit">before-you-visit<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R20</span><code class="hl-id">before-you-visit</code></div>
         <h3 class="hl-name">Before you come, by the moment it matters</h3>
         <p class="hl-sum">Logistics grouped by when they matter (Before, Getting here, On the day, After), each a short column of answers with a small drawn icon; the address and a map link sit in the corner.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Cards</li><li>All visible</li><li>light</li><li>6–14 questions</li><li class="hl-tphone">Phone · Accordion rows</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fitness gym, event conference, health clinic, restaurant, hotel travel, music artist, wedding, coffee cafe</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;before-you-visit&quot; FAQ section to my site: call get_section_code with ids &quot;before-you-visit&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Before you come, by the moment it matters FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="before-you-visit">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1984,11 +2024,12 @@ the coach.       stop, 4 min walk.  Mats provided.    or lose a credit.</pre></d
     <figure><img class="" src="https://images.unsplash.com/photo-1561986810-4f3ba2f46ceb?auto=format&fit=crop&w=600&q=72" alt="Coffee beans in the roaster" loading="lazy" decoding="async"><figcaption><h3>Beans to take home?</h3><p>Roasted Tuesdays. Rs 2,400 for 250g.</p></figcaption></figure>
   </div><div class="qpx-cnt"><span>1 / 4</span><span aria-hidden="true">swipe →</span></div><a class="qpx-link">All answers as a list →</a></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R21</span><button class="hl-copy" type="button" data-copy='faq: "photo-cards"' aria-label="Copy FAQ id photo-cards">photo-cards<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R21</span><code class="hl-id">photo-cards</code></div>
         <h3 class="hl-name">Questions on photos of the place</h3>
         <p class="hl-sum">Each question is a tall card with a photo of what it's about (the queue, the tables, the stage, the car park); the answer is printed on the card over a dark gradient. A swipe row on phones.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Cards</li><li>All visible</li><li>with photos</li><li>3–6 questions</li><li class="hl-tphone">Phone · Swipe cards</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> restaurant, event conference, hotel travel, music artist, wedding, coffee cafe</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;photo-cards&quot; FAQ section to my site: call get_section_code with ids &quot;photo-cards&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Questions on photos of the place FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="photo-cards">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2060,11 +2101,12 @@ the coach.       stop, 4 min walk.  Mats provided.    or lose a credit.</pre></d
   <dl class="qp-r"><dt>Do you see walk-ins?</dt><dd class="s n">No</dd><dd class="c">Emergencies: call 021 3587 4410.</dd></dl>
   <a class="qpx-link">Full policy (PDF, 2 pages)</a></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R22</span><button class="hl-copy" type="button" data-copy='faq: "policy-table"' aria-label="Copy FAQ id policy-table">policy-table<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R22</span><code class="hl-id">policy-table</code></div>
         <h3 class="hl-name">Table with the short answer in its own column</h3>
         <p class="hl-sum">Policy questions as table rows: the question, the short answer in bold in its own column (Covered / Rs 2,000 / 48 hours / No), and the condition in small text, so the visitor scans the answers without opening anything.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A table</li><li>All visible</li><li>light</li><li>6–16 questions</li><li class="hl-tphone">Phone · Stacked rows</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, law consulting, fintech, hotel travel, edtech, automotive, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;policy-table&quot; FAQ section to my site: call get_section_code with ids &quot;policy-table&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Table with the short answer in its own column FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="policy-table">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2120,11 +2162,12 @@ Payment plans?                   3 months      Treatments over Rs 60,000.</pre><
     <span class="qpx-btn">Start my application</span></div>
   <a class="qpx-link">The full rules, in writing ↓</a></div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R23</span><button class="hl-copy" type="button" data-copy='faq: "eligibility-check"' aria-label="Copy FAQ id eligibility-check">eligibility-check<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R23</span><code class="hl-id">eligibility-check</code></div>
         <h3 class="hl-name">Three questions that say whether you qualify</h3>
         <p class="hl-sum">Two to four yes/no questions (age, city, income, documents) the visitor answers in place; the section then says plainly whether they qualify and what to bring, with the full eligibility FAQ under it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>A form</li><li>Answer yes / no</li><li>brand colour</li><li>2–4 questions</li><li class="hl-tphone">Phone · Stacked rows</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fintech, edtech, law consulting, nonprofit, real estate, health clinic</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;eligibility-check&quot; FAQ section to my site: call get_section_code with ids &quot;eligibility-check&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Three questions that say whether you qualify FAQ section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="eligibility-check">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2263,6 +2306,23 @@ node engine/cli.js   faq topic-tabs</code></div>
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
 })();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
+})();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 
@@ -2312,9 +2372,6 @@ node engine/cli.js   faq topic-tabs</code></div>
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

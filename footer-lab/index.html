@@ -245,10 +245,6 @@ button { font: inherit; color: inherit; }
 .hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-.hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
-.hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
-.hl-copy.is-done { color: var(--accent); }
-@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -299,6 +295,29 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
+
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
 
 .hl-dlist.fl-closings { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .df-btn { width: 24%; height: 14px; border-radius: 7px; background: var(--accent); }
@@ -764,7 +783,8 @@ button { font: inherit; color: inherit; }
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Footer Lab</span><span>16 recipes · 8 families · 5 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Sixteen ways</span><em>to close a page.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A footer is not four columns of links. Each recipe is the last thing the page asks for, the stage it sits on, how the links are grouped, what surrounds them, and how all of it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s"><p>A footer is not four columns of links.</p><details class="lab-more"><summary>More about these recipes</summary><p>Each recipe is the last thing the page asks for, the stage it sits on, how the links are grouped, what surrounds them, and how all of it is rebuilt for a thumb at 375px. TasteKit picks one for every brief; you can also ask for one by name.</p></details></div>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any recipe and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -853,11 +873,12 @@ button { font: inherit; color: inherit; }
 </svg>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F01</span><button class="hl-copy" type="button" data-copy='footer: "scene-drawn-horizon"' aria-label="Copy footer id scene-drawn-horizon">scene-drawn-horizon<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F01</span><code class="hl-id">scene-drawn-horizon</code></div>
         <h3 class="hl-name">Drawn horizon</h3>
         <p class="hl-sum">A centred closing headline and two buttons on a soft gradient, four calm link columns, and a drawn landscape (a sun, a skyline, a path with people walking) that fills the bottom of the page under the copyright line.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with a call to action</li><li>on a drawing</li><li>Drawing</li><li class="hl-tphone">Phone · Scene underneath</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, edtech, fintech, developer tool</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;scene-drawn-horizon&quot; footer to my site: call get_section_code with ids &quot;scene-drawn-horizon&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Drawn horizon footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="scene-drawn-horizon">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -907,11 +928,12 @@ button { font: inherit; color: inherit; }
   <p class="cp">© 2026 Sahn Studio</p></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F02</span><button class="hl-copy" type="button" data-copy='footer: "scene-photo-sky"' aria-label="Copy footer id scene-photo-sky">scene-photo-sky<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F02</span><code class="hl-id">scene-photo-sky</code></div>
         <h3 class="hl-name">Links in the sky</h3>
         <p class="hl-sum">A full-bleed landscape photo is the whole footer: logo, a two-line studio statement and three columns of links sit in the plain sky, and the land with one small figure fills the lower two thirds.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with nothing</li><li>on a photo</li><li>Photo</li><li class="hl-tphone">Phone · Scene underneath</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, architecture studio, photographer portfolio, hotel travel, designer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;scene-photo-sky&quot; footer to my site: call get_section_code with ids &quot;scene-photo-sky&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Links in the sky footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="scene-photo-sky">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -964,11 +986,12 @@ button { font: inherit; color: inherit; }
   <div class="low"><img loading="lazy" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=72&h=700" alt=""><div class="gbar"><span>© 2026 Safar Journeys</span><span class="fsoc" style=""><i>f</i><i>ig</i><i>yt</i></span></div></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F03</span><button class="hl-copy" type="button" data-copy='footer: "scene-photo-glass-bar"' aria-label="Copy footer id scene-photo-glass-bar">scene-photo-glass-bar<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F03</span><code class="hl-id">scene-photo-glass-bar</code></div>
         <h3 class="hl-name">Photo that keeps going</h3>
         <p class="hl-sum">The closing call to action sits on a mountain photo, the footer columns continue on a dark gradient over the same scene, the landscape shows again at the bottom, and the copyright and social icons sit in a frosted glass bar.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with a call to action</li><li>on a photo</li><li>Photo</li><li class="hl-tphone">Phone · Scene underneath</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> hotel travel, wedding, real estate, restaurant</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;scene-photo-glass-bar&quot; footer to my site: call get_section_code with ids &quot;scene-photo-glass-bar&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Photo that keeps going footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="scene-photo-glass-bar">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1032,11 +1055,12 @@ button { font: inherit; color: inherit; }
   <div class="bt"><span>© 2026 Brightly Services</span><span>Privacy · Terms · Sitemap</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F04</span><button class="hl-copy" type="button" data-copy='footer: "edge-card-breakout"' aria-label="Copy footer id edge-card-breakout">edge-card-breakout<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F04</span><code class="hl-id">edge-card-breakout</code></div>
         <h3 class="hl-name">Object breaks out of the card</h3>
         <p class="hl-sum">A brand-coloured offer card straddles the line where the page ends and the white footer starts; the product, as a render, leans out of the card's top edge; the footer underneath is simple and clean.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with a newsletter</li><li>light</li><li>Render</li><li class="hl-tphone">Phone · Links two by two</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> kids toys, beauty skincare, furniture home, fashion ecommerce, coffee cafe</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;edge-card-breakout&quot; footer to my site: call get_section_code with ids &quot;edge-card-breakout&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Object breaks out of the card footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="edge-card-breakout">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1098,11 +1122,12 @@ button { font: inherit; color: inherit; }
   <div class="bt"><b>Harf</b><span>Support · FAQ · Privacy · Terms</span><span>© 2026 Harf Agency</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F05</span><button class="hl-copy" type="button" data-copy='footer: "edge-card-collage"' aria-label="Copy footer id edge-card-collage">edge-card-collage<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F05</span><code class="hl-id">edge-card-collage</code></div>
         <h3 class="hl-name">Gradient card with a photo stack</h3>
         <p class="hl-sum">A rounded card with a soft two-colour gradient holds the closing question and one button on the left and two framed photos stacked off-centre on the right; the footer below groups contact, company, services and the newsletter.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with a call to action</li><li>light</li><li>Photo</li><li class="hl-tphone">Phone · Accordions</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, law consulting, saas, edtech, real estate</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;edge-card-collage&quot; footer to my site: call get_section_code with ids &quot;edge-card-collage&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Gradient card with a photo stack footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="edge-card-collage">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1169,11 +1194,12 @@ button { font: inherit; color: inherit; }
   <div class="bt"><span>© 2026 Little Oak Early Years</span><span>Designed with families in Islamabad</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F06</span><button class="hl-copy" type="button" data-copy='footer: "name-band-subject"' aria-label="Copy footer id name-band-subject">name-band-subject<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F06</span><code class="hl-id">name-band-subject</code></div>
         <h3 class="hl-name">Name band with a person in it</h3>
         <p class="hl-sum">The footer card holds the newsletter, links and contact on top; underneath, a brand-colour band carries the name in giant white letters, and a cut-out person stands inside it, in front of most letters and behind one.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with a newsletter</li><li>light</li><li>Cut-out</li><li class="hl-tphone">Phone · Name fits the width</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> kids toys, edtech, fitness gym, coffee cafe, health clinic</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;name-band-subject&quot; footer to my site: call get_section_code with ids &quot;name-band-subject&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Name band with a person in it footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="name-band-subject">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1225,11 +1251,12 @@ button { font: inherit; color: inherit; }
   <p class="word" aria-hidden="true">SAHN</p>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F07</span><button class="hl-copy" type="button" data-copy='footer: "name-cropped-baseline"' aria-label="Copy footer id name-cropped-baseline">name-cropped-baseline<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F07</span><code class="hl-id">name-cropped-baseline</code></div>
         <h3 class="hl-name">Name cut by the page edge</h3>
         <p class="hl-sum">A short row of links and contact sits above the brand name, which spans the full width in the display face and is cut off by the bottom of the page, so the site ends on the letters.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with the contact</li><li>dark</li><li>No image</li><li class="hl-tphone">Phone · Name fits the width</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, designer portfolio, architecture studio, music artist, fashion ecommerce, developer tool</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;name-cropped-baseline&quot; footer to my site: call get_section_code with ids &quot;name-cropped-baseline&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Name cut by the page edge footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="name-cropped-baseline">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1292,11 +1319,12 @@ button { font: inherit; color: inherit; }
   <div class="meta"><span>© 2026 Saya. All rights reserved.</span><span>Site by Harf</span></div></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F08</span><button class="hl-copy" type="button" data-copy='footer: "statement-inline-photos"' aria-label="Copy footer id statement-inline-photos">statement-inline-photos<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F08</span><code class="hl-id">statement-inline-photos</code></div>
         <h3 class="hl-name">Statement with photos in the words</h3>
         <p class="hl-sum">A dark page closes on a two-line statement with two small photo strips set between its words; under it an inset panel holds the logo, a newsletter, two short link groups, a partner logo and a line drawing.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with a statement</li><li>dark</li><li>Photo</li><li class="hl-tphone">Phone · Links two by two</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> nonprofit, health clinic, law consulting, edtech, creative agency</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;statement-inline-photos&quot; footer to my site: call get_section_code with ids &quot;statement-inline-photos&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Statement with photos in the words footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="statement-inline-photos">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1352,11 +1380,12 @@ button { font: inherit; color: inherit; }
   <div class="bt"><span>© 2026 Qaafla Technologies</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F09</span><button class="hl-copy" type="button" data-copy='footer: "statement-glow-panel"' aria-label="Copy footer id statement-glow-panel">statement-glow-panel<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F09</span><code class="hl-id">statement-glow-panel</code></div>
         <h3 class="hl-name">Glow panel</h3>
         <p class="hl-sum">On a dark page, a large rounded panel lit by a soft glow and two thin curved light lines holds a centred two-line question and one bright button; the footer under it is a calm four-column row with contact details beside icons.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with a call to action</li><li>dark</li><li>No image</li><li class="hl-tphone">Phone · Links two by two</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, developer tool, fintech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;statement-glow-panel&quot; footer to my site: call get_section_code with ids &quot;statement-glow-panel&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Glow panel footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="statement-glow-panel">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1431,11 +1460,12 @@ button { font: inherit; color: inherit; }
   <div class="bt"><span>© 2026 Udaan Travel</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F10</span><button class="hl-copy" type="button" data-copy='footer: "app-fan-screens"' aria-label="Copy footer id app-fan-screens">app-fan-screens<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F10</span><code class="hl-id">app-fan-screens</code></div>
         <h3 class="hl-name">App screens in a fan</h3>
         <p class="hl-sum">A serif headline and two store badges sit over a fan of five real app screens, tilted outward and fading into the page colour at the bottom; a plain footer with contact details follows.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with the app</li><li>light</li><li>App screens</li><li class="hl-tphone">Phone · Links two by two</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> hotel travel, fintech, fitness gym, edtech, restaurant, ai product</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;app-fan-screens&quot; footer to my site: call get_section_code with ids &quot;app-fan-screens&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the App screens in a fan footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="app-fan-screens">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1502,11 +1532,12 @@ button { font: inherit; color: inherit; }
   <div class="bt"><span>© 2026 Stillwater School</span><span>Privacy · Terms</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F11</span><button class="hl-copy" type="button" data-copy='footer: "visit-quote-band"' aria-label="Copy footer id visit-quote-band">visit-quote-band<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F11</span><code class="hl-id">visit-quote-band</code></div>
         <h3 class="hl-name">Quote band, then the facts</h3>
         <p class="hl-sum">A wide nature photo band carries one short quote; the dark footer under it puts the phone and email in large type opposite the logo, then four columns: about, opening hours, address and social links.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with a quote</li><li>dark</li><li>Photo</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fitness gym, health clinic, beauty skincare, restaurant, coffee cafe, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;visit-quote-band&quot; footer to my site: call get_section_code with ids &quot;visit-quote-band&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Quote band, then the facts footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="visit-quote-band">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1567,11 +1598,12 @@ button { font: inherit; color: inherit; }
   <div class="bt"><span>© 2026 Goofy Jin Coffee</span><span>Roasted in Lahore</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F12</span><button class="hl-copy" type="button" data-copy='footer: "visit-map-hours"' aria-label="Copy footer id visit-map-hours">visit-map-hours<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F12</span><code class="hl-id">visit-map-hours</code></div>
         <h3 class="hl-name">Drawn map and today's hours</h3>
         <p class="hl-sum">The footer is a visit card: a big 'Find us' with the address beside a simple drawn map with one pin, and an hours table with today's row highlighted, a 'Book a table' button and 'Get directions'.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with the contact</li><li>brand colour</li><li>No image</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> restaurant, coffee cafe, health clinic, fitness gym, beauty skincare, hotel travel</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;visit-map-hours&quot; footer to my site: call get_section_code with ids &quot;visit-map-hours&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Drawn map and today's hours footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="visit-map-hours">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1631,11 +1663,12 @@ button { font: inherit; color: inherit; }
   <div class="bt"><span>Lahore · © 2026 Noorframe</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F13</span><button class="hl-copy" type="button" data-copy='footer: "quiet-email-headline"' aria-label="Copy footer id quiet-email-headline">quiet-email-headline<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F13</span><code class="hl-id">quiet-email-headline</code></div>
         <h3 class="hl-name">The email is the headline</h3>
         <p class="hl-sum">The footer is one huge line: the contact email in the display face at the largest size on the page, with an underline that draws in on hover, and a small row of social links and the copyright under it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with the contact</li><li>light</li><li>No image</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> designer portfolio, photographer portfolio, creative agency, architecture studio, wedding, music artist</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;quiet-email-headline&quot; footer to my site: call get_section_code with ids &quot;quiet-email-headline&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the The email is the headline footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="quiet-email-headline">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1684,11 +1717,12 @@ button { font: inherit; color: inherit; }
   <div class="bt"><span>© 2026 Khaka Architects</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F14</span><button class="hl-copy" type="button" data-copy='footer: "quiet-next-page"' aria-label="Copy footer id quiet-next-page">quiet-next-page<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F14</span><code class="hl-id">quiet-next-page</code></div>
         <h3 class="hl-name">Next page link</h3>
         <p class="hl-sum">The footer mostly is a large link to the next page ('Next: Our process →') that continues the reading, with the email and copyright in one small line under it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with nothing</li><li>light</li><li>No image</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> architecture studio, designer portfolio, creative agency, photographer portfolio, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;quiet-next-page&quot; footer to my site: call get_section_code with ids &quot;quiet-next-page&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Next page link footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="quiet-next-page">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1735,11 +1769,12 @@ button { font: inherit; color: inherit; }
   <div class="bt"><span>BYTEFORGE · © 2026</span><span>Status: all systems normal</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F15</span><button class="hl-copy" type="button" data-copy='footer: "quiet-clock-locations"' aria-label="Copy footer id quiet-clock-locations">quiet-clock-locations<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F15</span><code class="hl-id">quiet-clock-locations</code></div>
         <h3 class="hl-name">Live clocks and places</h3>
         <p class="hl-sum">A large tagline, then the studio's cities side by side, each with its live local time in mono and a contact line, and a row of social links.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with the contact</li><li>dark</li><li>No image</li><li class="hl-tphone">Phone · One column</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> creative agency, developer tool, architecture studio, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;quiet-clock-locations&quot; footer to my site: call get_section_code with ids &quot;quiet-clock-locations&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Live clocks and places footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="quiet-clock-locations">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1797,11 +1832,12 @@ button { font: inherit; color: inherit; }
   <div class="bt"><b>KAARVAN</b><span>© 2026 Kaarvan Clothing (Pvt) Ltd · NTN 1234567-8</span><span>Privacy · Terms · Cookies · Accessibility</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>F16</span><button class="hl-copy" type="button" data-copy='footer: "directory-newsletter"' aria-label="Copy footer id directory-newsletter">directory-newsletter<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>F16</span><code class="hl-id">directory-newsletter</code></div>
         <h3 class="hl-name">Newsletter over a directory</h3>
         <p class="hl-sum">The newsletter with a real reason to join comes first, then five or six named link groups for a large site, a region and currency selector, payment icons and a short legal line.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Closes with a newsletter</li><li>light</li><li>No image</li><li class="hl-tphone">Phone · Accordions</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fashion ecommerce, furniture home, jewelry, beauty skincare, fintech, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;directory-newsletter&quot; footer to my site: call get_section_code with ids &quot;directory-newsletter&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Newsletter over a directory footer"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="directory-newsletter">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1932,6 +1968,23 @@ node engine/cli.js footers restaurant</code></div>
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
 })();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
+})();
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 
@@ -1981,9 +2034,6 @@ node engine/cli.js footers restaurant</code></div>
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { FONTS_HREF, SHELL_CSS, SHELL_JS, bar, esc, foot } from "../../scripts/shell.mjs";
 import { STORY_ASSET_RULES as ASSET_RULES, STORY_CODE as CODE, STORY_FAMILIES as FAMILIES, STORY_PHONE_LAYOUTS as PHONE_LAYOUTS, STORY_PHONE_RULES as PHONE_RULES, STORY_RECIPES as RECIPES, STORY_RULES as RULES } from "../dist/data/stories.js";
 import { LAB_FONTS } from "./hero-renders.mjs";
-import { LAB_CSS } from "./lab-shared.mjs";
+import { ASK_CSS, ASK_JS, LAB_CSS, askButton, askNote, introText } from "./lab-shared.mjs";
 import { DEMOS, SX_BASE_CSS, SX_RUNTIME } from "./story-demos.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -67,12 +67,13 @@ const card = (r) => {
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play ${esc(r.name)}"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub ${esc(r.name)}"></label><span class="mono ms-hint">${DEMOS[r.id].tap ? "Tap the buttons inside the stage" : "Scroll the page, drag the scrub, or press Play"}</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S${pad(n)}</span><button class="hl-copy" type="button" data-copy='story: "${r.id}"' aria-label="Copy story id ${r.id}">${r.id}<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S${pad(n)}</span><code class="hl-id">${r.id}</code></div>
           <h3 class="hl-name">${esc(r.name)}</h3>
           <p class="hl-sum">${esc(r.summary)}</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>${esc(ENGINE[r.engine][0])}</li><li>${r.pins ? `Pins ${r.screens} screens` : "No pin"}</li><li>${esc(LEVEL[r.level])}</li><li>${esc(r.objects.map((o) => OBJECT[o]).join(" · "))}</li><li class="hl-tphone">Phone · ${esc(PHONE_NAME[m.layout])}</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> ${r.bestFor.map((b) => esc(nice(b))).join(", ")}</p>
           <p class="hl-for"><span class="mono">Not for</span> ${esc(r.avoidWhen)}</p>
+          ${askButton("motion story", r.id, r.name, "story")}
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">${r.prompts.length}${r.slice ? " + slicing" : ""}</span></summary>
@@ -144,6 +145,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <style>
 ${SHELL_CSS}
 ${LAB_CSS}
+${ASK_CSS}
 .hl-k { flex-wrap: wrap; gap: 6px 24px; }
 .hl-dlist.ms-engines { grid-template-columns: repeat(${ENGINES.length}, minmax(0, 1fr)); }
 .hl-plist.ms-plist { grid-template-columns: repeat(${LAYOUTS.length}, minmax(0, 1fr)); }
@@ -233,7 +235,8 @@ ${bar("stories", "..")}
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Motion Stories Lab</span><span>${RECIPES.length} stories · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} stories</span><em>the scroll tells.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A motion story is a full section where scrolling shows the product: ingredients fall into a bowl, a burger builds itself, a can turns through its flavours, a villa is walked room by room. Every demo below is working, live, on a desktop stage and a phone stage: scroll past it, drag the scrub, or open it in a page. Each was studied from 790 Dribbble shots in 25 searches (120 looked at closely) and the patterns sold as premium scroll prompts, then rebuilt in plain HTML, CSS and a few lines of JS. TasteKit offers one only when the brief has a real product, dish or place to stage and a niche it suits, puts it right after the hero, keeps it the page's only pin, and plans the assets with prompts you run in your own tools. It never makes them, and every recipe has a version with no AI at all.</p>
+    <div class="hl-side rv" style="--d:.15s">${introText("A motion story is a full section where scrolling shows the product: ingredients fall into a bowl, a burger builds itself, a can turns through its flavours, a villa is walked room by room. Every demo below is working, live, on a desktop stage and a phone stage: scroll past it, drag the scrub, or open it in a page. Each was studied from 790 Dribbble shots in 25 searches (120 looked at closely) and the patterns sold as premium scroll prompts, then rebuilt in plain HTML, CSS and a few lines of JS. TasteKit offers one only when the brief has a real product, dish or place to stage and a niche it suits, puts it right after the hero, keeps it the page's only pin, and plans the assets with prompts you run in your own tools. It never makes them, and every recipe has a version with no AI at all.")}</div>
+    ${askNote("recipe")}
   </section>
 
   <section class="hl-depths" aria-labelledby="ms-eng-title">
@@ -299,6 +302,7 @@ node engine/cli.js \\
 ${foot("..", "stories")}
 <script>
 ${SHELL_JS}
+${ASK_JS}
 ${SX_RUNTIME}
 ${RECIPES.filter((r) => DEMOS[r.id].js).map((r) => `SX.hooks[${JSON.stringify(r.id)}] = ${DEMOS[r.id].js};`).join("\n")}
 (() => {
@@ -350,7 +354,6 @@ ${RECIPES.filter((r) => DEMOS[r.id].js).map((r) => `SX.hooks[${JSON.stringify(r.
   }));
 
   const copy = async (b, text) => { try { await navigator.clipboard.writeText(text); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {} };
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copy(b, b.dataset.copy)));
   document.querySelectorAll('[data-copy-pre]').forEach((b) => b.addEventListener('click', () => copy(b, b.nextElementSibling.textContent)));
 
   // dialog: each demo in a real scrolling page, desktop and phone

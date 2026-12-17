@@ -10,7 +10,7 @@ import { CONTACT_PHONE_CSS, PHONES } from "./contact-phone-renders.mjs";
 import { CONTACT_BASE_CSS, RENDERS } from "./contact-renders.mjs";
 import { PHONE_CSS } from "./hero-phone-renders.mjs";
 import { BASE_CSS, LAB_FONTS } from "./hero-renders.mjs";
-import { LAB_CSS, PREVIEW_JS } from "./lab-shared.mjs";
+import { ASK_CSS, ASK_JS, LAB_CSS, PREVIEW_JS, askButton, askNote, introText } from "./lab-shared.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "../../contact-lab/index.html");
@@ -70,11 +70,12 @@ const card = (f) => {
       <div class="hl-shot rv-clip" data-shot aria-hidden="true">${r ? r.html : `<div class="stage"></div>`}</div>
       <div class="hl-pshot fl-pshot" data-pshot aria-hidden="true">${p ? p.html : ""}</div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R${pad(n)}</span><button class="hl-copy" type="button" data-copy='contact: "${f.id}"' aria-label="Copy Contact id ${f.id}">${f.id}<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R${pad(n)}</span><code class="hl-id">${f.id}</code></div>
         <h3 class="hl-name">${esc(f.name)}</h3>
         <p class="hl-sum">${esc(f.summary)}</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>${esc(CARRIER[f.carrier][0])}</li><li>${esc(f.actions.map((a) => ACTION[a]).join(" · "))}</li><li>${esc(STAGE[f.stage])}</li><li>${f.images ? `${f.images} photo${f.images > 1 ? "s" : ""}` : "No photos"}</li><li class="hl-tphone">Phone · ${esc(PHONE_NAME[m.layout])}</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ${f.bestFor.map((b) => esc(nice(b))).join(", ")}</p>
+        ${askButton("contact section", f.id, f.name)}
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="${f.id}">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -137,6 +138,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <style>
 ${SHELL_CSS}
 ${LAB_CSS}
+${ASK_CSS}
 .hl-k { flex-wrap: wrap; gap: 6px 24px; }
 .hl-dlist.fl-closings { grid-template-columns: repeat(${CARRIERS.length}, minmax(0, 1fr)); }
 .df-bar { position: absolute; border-radius: 3px; background: var(--accent); }
@@ -162,7 +164,8 @@ ${bar("contact", "..")}
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Contact Lab</span><span>${RECIPES.length} recipes · ${FAMILIES.length} families · ${LAYOUTS.length} phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} ways</span><em>to be reached, honestly.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A contact section is not a twelve-field form beside '123 Main Street' and a made-up phone number. Each recipe here was studied from 762 Dribbble shots in 25 searches (175 looked at closely) and shaped by what the visitor has come to do: write, call, chat on WhatsApp, book a time, reserve a table, ask about one house or car, brief a project, find the door, RSVP or give. TasteKit reads that from the brief, along with the channels it really has (email, phone, WhatsApp, address, hours, a booking system, branches) and never invents the rest; with none, it is an honest short form with a reply promise. Every form has real labels, the right keyboard, inline errors and a privacy note, and every recipe is rebuilt for a thumb at 375px: tap-to-call and WhatsApp buttons with the number written out, 44px targets, days as a contained swipe row, a sticky button that names the booking, a static map with Open in Maps. Contact usually sits last, just before the footer.</p>
+    <div class="hl-side rv" style="--d:.15s">${introText("A contact section is not a twelve-field form beside '123 Main Street' and a made-up phone number. Each recipe here was studied from 762 Dribbble shots in 25 searches (175 looked at closely) and shaped by what the visitor has come to do: write, call, chat on WhatsApp, book a time, reserve a table, ask about one house or car, brief a project, find the door, RSVP or give. TasteKit reads that from the brief, along with the channels it really has (email, phone, WhatsApp, address, hours, a booking system, branches) and never invents the rest; with none, it is an honest short form with a reply promise. Every form has real labels, the right keyboard, inline errors and a privacy note, and every recipe is rebuilt for a thumb at 375px: tap-to-call and WhatsApp buttons with the number written out, 44px targets, days as a contained swipe row, a sticky button that names the booking, a static map with Open in Maps. Contact usually sits last, just before the footer.")}</div>
+    ${askNote("recipe")}
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-close-title">
@@ -219,6 +222,7 @@ node engine/cli.js \\
 ${foot("..", "contact")}
 <script>
 ${SHELL_JS}
+${ASK_JS}
 (() => {
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
 ${PREVIEW_JS}
@@ -252,9 +256,6 @@ ${PREVIEW_JS}
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');
   let pick = 'phone';

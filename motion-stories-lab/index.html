@@ -245,10 +245,6 @@ button { font: inherit; color: inherit; }
 .hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-.hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
-.hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
-.hl-copy.is-done { color: var(--accent); }
-@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -299,6 +295,29 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
+
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
 
 .hl-k { flex-wrap: wrap; gap: 6px 24px; }
 .hl-dlist.ms-engines { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -982,7 +1001,8 @@ html.sx-rm .ms-play, html.sx-rm .ms-range { opacity: .4; pointer-events: none; }
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Motion Stories Lab</span><span>21 stories · 8 families · 5 phone plans</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-one stories</span><em>the scroll tells.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">A motion story is a full section where scrolling shows the product: ingredients fall into a bowl, a burger builds itself, a can turns through its flavours, a villa is walked room by room. Every demo below is working, live, on a desktop stage and a phone stage: scroll past it, drag the scrub, or open it in a page. Each was studied from 790 Dribbble shots in 25 searches (120 looked at closely) and the patterns sold as premium scroll prompts, then rebuilt in plain HTML, CSS and a few lines of JS. TasteKit offers one only when the brief has a real product, dish or place to stage and a niche it suits, puts it right after the hero, keeps it the page's only pin, and plans the assets with prompts you run in your own tools. It never makes them, and every recipe has a version with no AI at all.</p>
+    <div class="hl-side rv" style="--d:.15s"><p>A motion story is a full section where scrolling shows the product: ingredients fall into a bowl, a burger builds itself, a can turns through its flavours, a villa is walked room by room.</p><details class="lab-more"><summary>More about these recipes</summary><p>Every demo below is working, live, on a desktop stage and a phone stage: scroll past it, drag the scrub, or open it in a page. Each was studied from 790 Dribbble shots in 25 searches (120 looked at closely) and the patterns sold as premium scroll prompts, then rebuilt in plain HTML, CSS and a few lines of JS. TasteKit offers one only when the brief has a real product, dish or place to stage and a niche it suits, puts it right after the hero, keeps it the page's only pin, and plans the assets with prompts you run in your own tools. It never makes them, and every recipe has a version with no AI at all.</p></details></div>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any recipe and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
 
   <section class="hl-depths" aria-labelledby="ms-eng-title">
@@ -1109,12 +1129,13 @@ function draw(p) { // call from the scroll tick with p = 0…1
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Ingredients into the bowl"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Ingredients into the bowl"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S01</span><button class="hl-copy" type="button" data-copy='story: "ingredient-drop"' aria-label="Copy story id ingredient-drop">ingredient-drop<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S01</span><code class="hl-id">ingredient-drop</code></div>
           <h3 class="hl-name">Ingredients into the bowl</h3>
           <p class="hl-sum">A bowl sits low on a pinned stage; with each chapter one cut-out ingredient falls in from above with a small bounce while the chapter text beside it says what it is and where it comes from, until the finished bake or drink rises out of the bowl.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>CSS on the scroll</li><li>Pins 4 screens</li><li>Expressive and up</li><li>Food · Drinks</li><li class="hl-tphone">Phone · Short pin</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> coffee cafe, restaurant, kids toys</p>
           <p class="hl-for"><span class="mono">Not for</span> The brief names no ingredients or recipe, a restaurant with a long menu and no signature dish, or a quiet fine-dining brand where falling food would feel cheap.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;ingredient-drop&quot; motion story to my site: call get_story_catalog with id &quot;ingredient-drop&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Ingredients into the bowl motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">3</span></summary>
@@ -1205,12 +1226,13 @@ No AI: Photograph the real ingredients one by one on white paper under a window 
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Layers that build it"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Layers that build it"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S02</span><button class="hl-copy" type="button" data-copy='story: "layer-stack"' aria-label="Copy story id layer-stack">layer-stack<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S02</span><code class="hl-id">layer-stack</code></div>
           <h3 class="hl-name">Layers that build it</h3>
           <p class="hl-sum">The product builds itself layer by layer as the visitor scrolls (bun, patty, cheese, sauce, bun; or cake sponge, cream, fruit), each layer dropping onto the last with its name drawn out on a leader line, then the finished stack turns slightly and the price appears.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>CSS on the scroll</li><li>Pins 3 screens</li><li>Expressive and up</li><li>Food</li><li class="hl-tphone">Phone · Short pin</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> restaurant, coffee cafe</p>
           <p class="hl-for"><span class="mono">Not for</span> The menu has no signature item with layers, fine dining, or a brief that wants calm.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;layer-stack&quot; motion story to my site: call get_story_catalog with id &quot;layer-stack&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Layers that build it motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -1291,12 +1313,13 @@ No AI: Shoot the real layers on the pass before service (one plate, one phone, s
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Exploded view with callouts"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Exploded view with callouts"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S03</span><button class="hl-copy" type="button" data-copy='story: "exploded-view"' aria-label="Copy story id exploded-view">exploded-view<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S03</span><code class="hl-id">exploded-view</code></div>
           <h3 class="hl-name">Exploded view with callouts</h3>
           <p class="hl-sum">The product sits whole, then pulls apart along one axis as the visitor scrolls (shell, driver, battery, cushion; case, movement, dial), each part labelled with a callout and one number, then closes back together.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>CSS on the scroll</li><li>Pins 3 screens</li><li>Expressive and up</li><li>Gadgets · Wearables · Shoes · Furniture</li><li class="hl-tphone">Phone · Short pin</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> furniture home, jewelry, fashion ecommerce, automotive</p>
           <p class="hl-for"><span class="mono">Not for</span> The product's insides are boring or secret, there are no real specs, or it is soft goods with no parts (a dress, a candle).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;exploded-view&quot; motion story to my site: call get_story_catalog with id &quot;exploded-view&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Exploded view with callouts motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -1372,12 +1395,13 @@ No AI: Ask the client for their CAD renders or the factory's exploded diagram (m
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play 360° turntable on scroll"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub 360° turntable on scroll"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S04</span><button class="hl-copy" type="button" data-copy='story: "turntable-scrub"' aria-label="Copy story id turntable-scrub">turntable-scrub<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S04</span><code class="hl-id">turntable-scrub</code></div>
           <h3 class="hl-name">360° turntable on scroll</h3>
           <p class="hl-sum">A frame sequence of the real product on a turntable is drawn on a canvas; scrolling turns it through a full rotation while three or four feature notes appear at the angles where their part faces the visitor.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Frames on a canvas</li><li>Pins 3 screens</li><li>Expressive and up</li><li>Shoes · Wearables · Gadgets · Vehicles · Beauty</li><li class="hl-tphone">Phone · Frames, lighter</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> fashion ecommerce, jewelry, automotive, beauty skincare</p>
           <p class="hl-for"><span class="mono">Not for</span> The store has dozens of products and no hero, the product looks the same from every side (a ball, a round candle), or the client can't shoot or source a real turntable clip.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;turntable-scrub&quot; motion story to my site: call get_story_catalog with id &quot;turntable-scrub&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the 360° turntable on scroll motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2 + slicing</span></summary>
@@ -1452,12 +1476,13 @@ No AI: Shoot it for real: a lazy Susan, a phone on a tripod, 36 photos at 10° s
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Can turns through its flavours"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Can turns through its flavours"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S05</span><button class="hl-copy" type="button" data-copy='story: "flavour-spin"' aria-label="Copy story id flavour-spin">flavour-spin<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S05</span><code class="hl-id">flavour-spin</code></div>
           <h3 class="hl-name">Can turns through its flavours</h3>
           <p class="hl-sum">One can or bottle stays centred while the scroll turns it and swaps it to the next flavour: the label, the liquid colour, the background and the giant flavour name all change together, with the ingredients of that flavour drifting past.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>CSS on the scroll</li><li>Pins 3 screens</li><li>Expressive and up</li><li>Drinks · Beauty</li><li class="hl-tphone">Phone · Tap steps</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> coffee cafe, restaurant, beauty skincare, kids toys</p>
           <p class="hl-for"><span class="mono">Not for</span> One flavour only, a calm or premium-quiet brand, or flavours whose label colours clash too hard to sit on one page.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;flavour-spin&quot; motion story to my site: call get_story_catalog with id &quot;flavour-spin&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Can turns through its flavours motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -1529,12 +1554,13 @@ No AI: Use the client's packshots (most drink brands have them) and real fruit p
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Slow tilt with callouts"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Slow tilt with callouts"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S06</span><button class="hl-copy" type="button" data-copy='story: "orbit-callouts"' aria-label="Copy story id orbit-callouts">orbit-callouts<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S06</span><code class="hl-id">orbit-callouts</code></div>
           <h3 class="hl-name">Slow tilt with callouts</h3>
           <p class="hl-sum">The product sits large and still in the centre; the scroll tilts it a few degrees and moves the light across it while callouts appear one by one on thin lines pointing at real details (the clasp, the dial, the nozzle).</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>CSS on the scroll</li><li>Pins 2 screens</li><li>Subtle and up</li><li>Wearables · Beauty · Gadgets · Shoes</li><li class="hl-tphone">Phone · Stacked stills</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> jewelry, beauty skincare, fashion ecommerce, furniture home</p>
           <p class="hl-for"><span class="mono">Not for</span> The product has no visible details worth naming, or the brand sells many items with no hero.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;orbit-callouts&quot; motion story to my site: call get_story_catalog with id &quot;orbit-callouts&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Slow tilt with callouts motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -1614,12 +1640,13 @@ No AI: One good photo of the real product on a plain background is enough; callo
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Colourway that recolours the stage"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Colourway that recolours the stage"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S07</span><button class="hl-copy" type="button" data-copy='story: "colourway-sync"' aria-label="Copy story id colourway-sync">colourway-sync<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S07</span><code class="hl-id">colourway-sync</code></div>
           <h3 class="hl-name">Colourway that recolours the stage</h3>
           <p class="hl-sum">The product and the whole section change colour together: pick (or scroll to) a smoothie flavour, a sneaker colourway or a lipstick shade, and the product photo, the background, the headline colour and the ingredients all switch to that colourway.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Photo swaps</li><li>No pin</li><li>Subtle and up</li><li>Drinks · Shoes · Beauty · Wearables · Food</li><li class="hl-tphone">Phone · Tap steps</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> coffee cafe, beauty skincare, fashion ecommerce, kids toys</p>
           <p class="hl-for"><span class="mono">Not for</span> One colour only, a store with hundreds of SKUs, or a quiet luxury brand where the whole page changing colour feels loud.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;colourway-sync&quot; motion story to my site: call get_story_catalog with id &quot;colourway-sync&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Colourway that recolours the stage motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -1694,12 +1721,13 @@ No AI: Real packshots per colourway are the honest version; for a drink, a glass
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Configurator in steps"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Configurator in steps"></label><span class="mono ms-hint">Tap the buttons inside the stage</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S08</span><button class="hl-copy" type="button" data-copy='story: "configurator-steps"' aria-label="Copy story id configurator-steps">configurator-steps<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S08</span><code class="hl-id">configurator-steps</code></div>
           <h3 class="hl-name">Configurator in steps</h3>
           <p class="hl-sum">The car (or bike, sofa, kitchen) stays large in the centre while the visitor steps through Colour, Wheels, Interior and Summary; each choice swaps the image and updates a running price, and the summary ends with Book a test drive.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Tap steps</li><li>No pin</li><li>Subtle and up</li><li>Vehicles · Furniture · Gadgets</li><li class="hl-tphone">Phone · Tap steps</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> automotive, furniture home</p>
           <p class="hl-for"><span class="mono">Not for</span> Used-car stock (each car is fixed: use a listing), a dealer with no price list, or when the client has photos of only one colour.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;configurator-steps&quot; motion story to my site: call get_story_catalog with id &quot;configurator-steps&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Configurator in steps motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -1776,12 +1804,13 @@ No AI: Use the manufacturer's official media images (dealers are usually allowed
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Product film scrubbed by scroll"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Product film scrubbed by scroll"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S09</span><button class="hl-copy" type="button" data-copy='story: "video-scrub"' aria-label="Copy story id video-scrub">video-scrub<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S09</span><code class="hl-id">video-scrub</code></div>
           <h3 class="hl-name">Product film scrubbed by scroll</h3>
           <p class="hl-sum">A short product film (a pour, a dish being plated, a bottle opening, a car driving into frame) plays forward and back with the scroll on a canvas, with three chapter lines appearing over it as real text.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Frames on a canvas</li><li>Pins 3 screens</li><li>Cinematic only</li><li>Drinks · Food · Vehicles · Beauty · Gadgets</li><li class="hl-tphone">Phone · Frames, lighter</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> coffee cafe, restaurant, automotive, beauty skincare, hotel travel</p>
           <p class="hl-for"><span class="mono">Not for</span> No real footage or budget for a clean clip, a calm brief, or a page that already carries a video hero.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;video-scrub&quot; motion story to my site: call get_story_catalog with id &quot;video-scrub&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Product film scrubbed by scroll motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2 + slicing</span></summary>
@@ -1857,12 +1886,13 @@ No AI: Film the real pour on a phone on a tripod (60 fps, locked focus and expos
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Fill the bottle"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Fill the bottle"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S10</span><button class="hl-copy" type="button" data-copy='story: "pour-fill"' aria-label="Copy story id pour-fill">pour-fill<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S10</span><code class="hl-id">pour-fill</code></div>
           <h3 class="hl-name">Fill the bottle</h3>
           <p class="hl-sum">A clear bottle, glass or cup is drawn in SVG over a real photo or on its own; as the visitor scrolls, the liquid rises inside it with a soft wave on top while the chapter text says what goes in, and it ends full with the size and price.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>An SVG path</li><li>Pins 2 screens</li><li>Subtle and up</li><li>Drinks · Beauty</li><li class="hl-tphone">Phone · Short pin</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> beauty skincare, coffee cafe, restaurant</p>
           <p class="hl-for"><span class="mono">Not for</span> The product isn't a liquid, or the brand wants spectacle (use the film).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;pour-fill&quot; motion story to my site: call get_story_catalog with id &quot;pour-fill&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Fill the bottle motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -1942,12 +1972,13 @@ No AI: Trace the client's bottle or cup photo into an SVG outline (or draw a sim
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Out of the mist"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Out of the mist"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S11</span><button class="hl-copy" type="button" data-copy='story: "mist-reveal"' aria-label="Copy story id mist-reveal">mist-reveal<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S11</span><code class="hl-id">mist-reveal</code></div>
           <h3 class="hl-name">Out of the mist</h3>
           <p class="hl-sum">The product starts hidden in soft smoke or mist (blurred, low contrast); the scroll clears it layer by layer until the bottle or object stands sharp and lit, with the notes or ingredients named as each layer clears.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>CSS on the scroll</li><li>Pins 2 screens</li><li>Expressive and up</li><li>Beauty · Drinks · Wearables</li><li class="hl-tphone">Phone · Short pin</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> beauty skincare, jewelry</p>
           <p class="hl-for"><span class="mono">Not for</span> A bright, playful brand, a product that needs to be seen at once (a sale), or a clinic or pharmacy where mystery reads as hiding something.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;mist-reveal&quot; motion story to my site: call get_story_catalog with id &quot;mist-reveal&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Out of the mist motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -2021,12 +2052,13 @@ No AI: Real smoke photos are easy to shoot (incense on black card) and blend wit
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Unbox it"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Unbox it"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S12</span><button class="hl-copy" type="button" data-copy='story: "unbox-lift"' aria-label="Copy story id unbox-lift">unbox-lift<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S12</span><code class="hl-id">unbox-lift</code></div>
           <h3 class="hl-name">Unbox it</h3>
           <p class="hl-sum">The closed box sits on the stage; scrolling lifts the lid away, the product rises out of the box and what's inside (charger, card, pouch) fans out around it with names, so the visitor knows exactly what arrives.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>CSS on the scroll</li><li>Pins 3 screens</li><li>Expressive and up</li><li>Gadgets · Beauty · Wearables · Food</li><li class="hl-tphone">Phone · Short pin</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> beauty skincare, jewelry, kids toys, fashion ecommerce</p>
           <p class="hl-for"><span class="mono">Not for</span> Plain or no packaging, food that isn't boxed, or services.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;unbox-lift&quot; motion story to my site: call get_story_catalog with id &quot;unbox-lift&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Unbox it motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -2090,12 +2122,13 @@ No AI: A knolling photo of the real box contents (top-down, everything laid flat
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Push into the material"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Push into the material"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S13</span><button class="hl-copy" type="button" data-copy='story: "macro-zoom"' aria-label="Copy story id macro-zoom">macro-zoom<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S13</span><code class="hl-id">macro-zoom</code></div>
           <h3 class="hl-name">Push into the material</h3>
           <p class="hl-sum">The product starts whole; scrolling pushes the camera into one detail (the weave of the fabric, the crumb of the bread, the grain of the leather, the dial's finish) until it fills the screen, with a line about how it's made at each depth.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Photo swaps</li><li>Pins 2 screens</li><li>Expressive and up</li><li>Wearables · Food · Furniture · Shoes · Beauty</li><li class="hl-tphone">Phone · Short pin</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> fashion ecommerce, furniture home, jewelry, coffee cafe, restaurant</p>
           <p class="hl-for"><span class="mono">Not for</span> Mass-produced items where the macro shows nothing special, or no real macro photo can be taken.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;macro-zoom&quot; motion story to my site: call get_story_catalog with id &quot;macro-zoom&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Push into the material motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -2171,12 +2204,13 @@ No AI: A phone with a clip-on macro lens shoots the detail; the product photo is
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Walk through the doors"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Walk through the doors"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S14</span><button class="hl-copy" type="button" data-copy='story: "room-walkthrough"' aria-label="Copy story id room-walkthrough">room-walkthrough<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S14</span><code class="hl-id">room-walkthrough</code></div>
           <h3 class="hl-name">Walk through the doors</h3>
           <p class="hl-sum">The villa or hotel is walked room by room: each room's photo sits inside the doorway of the last, and scrolling pushes through the door into the next room (entrance, living, kitchen, bedroom, terrace), with the room's name and size beside it.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Photo swaps</li><li>Pins 4 screens</li><li>Expressive and up</li><li>Spaces</li><li class="hl-tphone">Phone · Swipe row</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> real estate, hotel travel, architecture studio</p>
           <p class="hl-for"><span class="mono">Not for</span> An agency with many listings (use the listing cards in the work catalog), plots with no building, or rooms the client can't photograph.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;room-walkthrough&quot; motion story to my site: call get_story_catalog with id &quot;room-walkthrough&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Walk through the doors motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -2241,12 +2275,13 @@ No AI: The real photos are required for a listing: shoot each room from the door
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Floor plan beside the rooms"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Floor plan beside the rooms"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S15</span><button class="hl-copy" type="button" data-copy='story: "plan-and-rooms"' aria-label="Copy story id plan-and-rooms">plan-and-rooms<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S15</span><code class="hl-id">plan-and-rooms</code></div>
           <h3 class="hl-name">Floor plan beside the rooms</h3>
           <p class="hl-sum">A floor plan stays pinned on one side while the rooms scroll past on the other; a dot walks through the plan and the current room lights up on it, so the visitor always knows where in the house they are.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>An SVG path</li><li>Pins 3 screens</li><li>Subtle and up</li><li>Spaces</li><li class="hl-tphone">Phone · Stacked stills</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> real estate, hotel travel, architecture studio</p>
           <p class="hl-for"><span class="mono">Not for</span> No floor plan, a plot or land sale, or a hotel with dozens of room types.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;plan-and-rooms&quot; motion story to my site: call get_story_catalog with id &quot;plan-and-rooms&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Floor plan beside the rooms motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -2313,12 +2348,13 @@ No AI: This one is honest by design: the real plan as SVG and the real photos.</
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play From day to dusk"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub From day to dusk"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S16</span><button class="hl-copy" type="button" data-copy='story: "day-to-dusk"' aria-label="Copy story id day-to-dusk">day-to-dusk<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S16</span><code class="hl-id">day-to-dusk</code></div>
           <h3 class="hl-name">From day to dusk</h3>
           <p class="hl-sum">The same view of the villa, hotel or rooftop is shown at noon, golden hour and dusk; the scroll moves the sun: the light warms, the windows light up, and the pool glows, while the text says what the evening is like there.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Photo swaps</li><li>Pins 2 screens</li><li>Expressive and up</li><li>Spaces · Food</li><li class="hl-tphone">Phone · Short pin</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> hotel travel, real estate, restaurant, wedding</p>
           <p class="hl-for"><span class="mono">Not for</span> No view worth watching change, places that close at dusk, or a client who can't shoot the same frame three times.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;day-to-dusk&quot; motion story to my site: call get_story_catalog with id &quot;day-to-dusk&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the From day to dusk motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">1</span></summary>
@@ -2388,12 +2424,13 @@ No AI: Shoot it: a phone on a tripod on the terrace, one photo at noon, one at g
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Pinned product, changing chapters"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Pinned product, changing chapters"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S17</span><button class="hl-copy" type="button" data-copy='story: "pinned-chapters"' aria-label="Copy story id pinned-chapters">pinned-chapters<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S17</span><code class="hl-id">pinned-chapters</code></div>
           <h3 class="hl-name">Pinned product, changing chapters</h3>
           <p class="hl-sum">The product stays pinned on one side, large and still, while the chapters on the other side change one by one (big chapter number, a heading, two lines), and the product makes one small move per chapter (turns a little, steps closer, a detail lights up).</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>CSS on the scroll</li><li>Pins 3 screens</li><li>Subtle and up</li><li>Food · Drinks · Beauty · Shoes · Wearables · Gadgets · Vehicles · Furniture</li><li class="hl-tphone">Phone · Stacked stills</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> coffee cafe, beauty skincare, fashion ecommerce, jewelry, furniture home, kids toys, restaurant</p>
           <p class="hl-for"><span class="mono">Not for</span> No product to show, or the brand has no story beyond the specs (use the features section).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;pinned-chapters&quot; motion story to my site: call get_story_catalog with id &quot;pinned-chapters&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Pinned product, changing chapters motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">1</span></summary>
@@ -2454,12 +2491,13 @@ No AI: Any one good product photo from the client works; this recipe's story is 
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play How it's made, on a path"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub How it's made, on a path"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S18</span><button class="hl-copy" type="button" data-copy='story: "made-journey"' aria-label="Copy story id made-journey">made-journey<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S18</span><code class="hl-id">made-journey</code></div>
           <h3 class="hl-name">How it's made, on a path</h3>
           <p class="hl-sum">A line draws itself down the section as the visitor scrolls, from the farm (or the workshop) to the cup (or the wardrobe), stopping at 4–5 stations with a photo and two lines each, so the making of the product reads as one journey.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>An SVG path</li><li>No pin</li><li>Subtle and up</li><li>Drinks · Food · Wearables · Beauty · Furniture</li><li class="hl-tphone">Phone · Stacked stills</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> coffee cafe, restaurant, fashion ecommerce, beauty skincare, furniture home</p>
           <p class="hl-for"><span class="mono">Not for</span> No real sourcing or making to show, or a generic reseller.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;made-journey&quot; motion story to my site: call get_story_catalog with id &quot;made-journey&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the How it's made, on a path motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -2528,12 +2566,13 @@ No AI: The client's own photos of their suppliers, process and shop are the hone
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Tap-through story cards"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Tap-through story cards"></label><span class="mono ms-hint">Tap the buttons inside the stage</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S19</span><button class="hl-copy" type="button" data-copy='story: "tap-stories"' aria-label="Copy story id tap-stories">tap-stories<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S19</span><code class="hl-id">tap-stories</code></div>
           <h3 class="hl-name">Tap-through story cards</h3>
           <p class="hl-sum">The story is a stack of full-height cards like a phone story: tap or press Next to move through 4–6 chapters, each a composed frame (product, colour, a big line), with a progress bar on top. Made for phones first; on desktop it sits as a tall card beside the text.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>Tap steps</li><li>No pin</li><li>Subtle and up</li><li>Food · Drinks · Beauty · Shoes · Wearables · Gadgets · Spaces · Furniture</li><li class="hl-tphone">Phone · Tap steps</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> coffee cafe, restaurant, fashion ecommerce, beauty skincare, kids toys, hotel travel</p>
           <p class="hl-for"><span class="mono">Not for</span> Long-form or technical stories, or a premium-quiet brand.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;tap-stories&quot; motion story to my site: call get_story_catalog with id &quot;tap-stories&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Tap-through story cards motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">1</span></summary>
@@ -2600,12 +2639,13 @@ No AI: The client's own Instagram stories are often exactly this; pick 4–6 goo
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Product in front of its name"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Product in front of its name"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S20</span><button class="hl-copy" type="button" data-copy='story: "cutout-parallax"' aria-label="Copy story id cutout-parallax">cutout-parallax<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S20</span><code class="hl-id">cutout-parallax</code></div>
           <h3 class="hl-name">Product in front of its name</h3>
           <p class="hl-sum">The product cut-out stands in front of its own name set huge; as the visitor scrolls, the name slides one way, the product rises the other at a different speed, and two foreground props (a leaf, a slice, a bean) pass closer and faster, so the flat page gets depth.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>CSS on the scroll</li><li>No pin</li><li>Subtle and up</li><li>Drinks · Food · Beauty · Shoes · Wearables · Gadgets</li><li class="hl-tphone">Phone · Stacked stills</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> coffee cafe, restaurant, beauty skincare, fashion ecommerce, kids toys</p>
           <p class="hl-for"><span class="mono">Not for</span> A long product name, several hero products, or a calm brand (use the gentle version).</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;cutout-parallax&quot; motion story to my site: call get_story_catalog with id &quot;cutout-parallax&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Product in front of its name motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -2669,12 +2709,13 @@ No AI: The client's packshot plus two real props photographed on white; or the p
       <div class="ms-scrub"><button class="ms-play" type="button" data-play aria-label="Play Ingredients drift in around it"><span aria-hidden="true">▶</span> Play</button><label class="ms-range"><span class="mono">Scrub</span><input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub Ingredients drift in around it"></label><span class="mono ms-hint">Scroll the page, drag the scrub, or press Play</span></div>
       <div class="ms-meta">
         <div>
-          <div class="hl-row mono"><span>S21</span><button class="hl-copy" type="button" data-copy='story: "ingredient-orbit"' aria-label="Copy story id ingredient-orbit">ingredient-orbit<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>S21</span><code class="hl-id">ingredient-orbit</code></div>
           <h3 class="hl-name">Ingredients drift in around it</h3>
           <p class="hl-sum">The product stands in the centre; as the visitor scrolls, its ingredients drift in from the edges at different depths and speeds (small and blurred behind, large and sharp in front) and settle into a ring around it, each one named as it lands.</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>CSS on the scroll</li><li>Pins 2 screens</li><li>Expressive and up</li><li>Drinks · Food · Beauty</li><li class="hl-tphone">Phone · Short pin</li></ul>
           <p class="hl-for"><span class="mono">Best for</span> coffee cafe, restaurant, beauty skincare, kids toys</p>
           <p class="hl-for"><span class="mono">Not for</span> Ingredients that aren't appetising or photogenic, or a regulated product where ingredient claims need approval.</p>
+          <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;ingredient-orbit&quot; motion story to my site: call get_story_catalog with id &quot;ingredient-orbit&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Ingredients drift in around it motion story"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         </div>
         <div class="ms-side">
           <details class="ms-prompts"><summary>Asset prompts <span class="mono">2</span></summary>
@@ -2824,6 +2865,23 @@ node engine/cli.js \
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
+})();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
 })();
 
 const SX = window.SX = { hooks: {}, runs: new Set() };
@@ -3065,7 +3123,6 @@ SX.hooks["tap-stories"] = {
   }));
 
   const copy = async (b, text) => { try { await navigator.clipboard.writeText(text); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {} };
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copy(b, b.dataset.copy)));
   document.querySelectorAll('[data-copy-pre]').forEach((b) => b.addEventListener('click', () => copy(b, b.nextElementSibling.textContent)));
 
   // dialog: each demo in a real scrolling page, desktop and phone

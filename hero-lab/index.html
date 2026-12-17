@@ -245,10 +245,6 @@ button { font: inherit; color: inherit; }
 .hl-tags .hl-tphone { border-color: var(--rule-strong); color: var(--ink); }
 .hl-meta { padding-top: 22px; }
 .hl-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-.hl-copy { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; text-transform: none; letter-spacing: .02em; color: var(--ink-2); }
-.hl-copy:hover { color: var(--accent); } .hl-copy:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
-.hl-copy.is-done { color: var(--accent); }
-@media (max-width: 860px) { .hl-copy { min-height: 44px; padding-block: 0; } }
 .hl-name { font: 400 clamp(30px, 2.8vw, 44px)/1.02 var(--serif); letter-spacing: -.02em; margin: 6px 0 10px; }
 .hl-sum { margin: 0; color: var(--ink-2); max-width: 58ch; }
 .hl-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; }
@@ -299,6 +295,29 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) { .hl-dview { display: inline-flex; } .hl-fold { display: none; } .hl-dhead .mono { display: none; } }
 .hl-dshot { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
 @media (prefers-reduced-motion: reduce) { .hl-dialog[open] { animation: none; } }
+
+
+:root { --ask: #2346e0; }
+.hl-side > p { margin: 0; }
+.lab-ask { grid-column: 1 / -1; margin: clamp(28px, 4vw, 48px) 0 0; padding: 16px 20px; border-radius: 12px; background: var(--surface, #f6f6f8); box-shadow: inset 3px 0 0 var(--ask), 0 0 0 1px var(--rule); color: var(--ink-2); max-width: 980px; font-size: 15.5px; line-height: 1.55; }
+.lab-ask b { color: var(--ink); font-weight: 600; }
+.lab-ask a { color: var(--ask); font-weight: 500; white-space: nowrap; }
+.lab-ask a:hover { text-decoration: underline; }
+.lab-more summary { position: relative; display: flex; align-items: center; min-height: 44px; margin-top: 10px; padding-right: 28px; border-top: 1px solid var(--rule); font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.lab-more summary::-webkit-details-marker { display: none; }
+.lab-more summary::before, .lab-more summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 2px; background: var(--ask); transition: transform .35s var(--ease); }
+.lab-more summary::after { transform: rotate(90deg); }
+.lab-more[open] summary::after { transform: rotate(0deg); }
+.lab-more summary:hover { color: var(--ask); }
+.lab-more p { margin: 6px 0 0; }
+.hl-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; }
+.hl-ask-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ask); color: #fff; font: 500 14.5px/1 var(--sans); cursor: pointer; transition: background .25s var(--ease); }
+.hl-ask-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hl-ask-btn:hover { background: var(--ink); }
+.hl-ask-btn:focus-visible { outline: 2px solid var(--ask); outline-offset: 3px; }
+.hl-ask-btn.is-done { background: #1f7a4d; }
+.hl-ask-hint { font-size: 13.5px; color: var(--muted); }
+.hl-id { font: 400 12px/1 var(--mono); text-transform: none; letter-spacing: .02em; color: var(--ink-2); overflow-wrap: anywhere; }
 
 
 .stage { position: absolute; inset: 0 auto auto 0; width: 1440px; height: 900px; overflow: hidden; transform-origin: 0 0; font-family: "Instrument Sans", sans-serif; color: #15130f; }
@@ -981,7 +1000,8 @@ button { font: inherit; color: inherit; }
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Hero Lab</span><span>29 recipes · 14 families · 6 depth orders</span></p>
     <h1 id="hl-title" class="rv"><span>Twenty-nine ways</span><em>to open a page.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">Each hero is a recipe, not a picture: which layer sits in front, how big the type runs and where its baseline falls, what the image must leave free, the small objects that surround the headline, and how it is rebuilt for a phone. TasteKit picks one for every brief; you can also ask for one by name.</p>
+    <div class="hl-side rv" style="--d:.15s"><p>Each hero is a recipe, not a picture: which layer sits in front, how big the type runs and where its baseline falls, what the image must leave free, the small objects that surround the headline, and how it is rebuilt for a phone.</p><details class="lab-more"><summary>More about these recipes</summary><p>TasteKit picks one for every brief; you can also ask for one by name.</p></details></div>
+    <p class="lab-ask" id="lab-ask-help"><b>Use one in your own site.</b> Press <b>Copy for your AI</b> on any recipe and paste it into Claude, ChatGPT, Cursor or any AI tool with TasteKit added. Your AI fetches that recipe's tested code and builds it with your brand. <a href="../index.html#install">Add TasteKit to your AI tool&nbsp;→</a></p>
   </section>
 
   <section class="hl-depths" aria-labelledby="hl-depth-title">
@@ -1041,11 +1061,12 @@ button { font: inherit; color: inherit; }
   <div class="vid"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=72" alt=""><i>▶</i></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R01</span><button class="hl-copy" type="button" data-copy='hero: "wordmark-subject-front"' aria-label="Copy hero id wordmark-subject-front">wordmark-subject-front<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R01</span><code class="hl-id">wordmark-subject-front</code></div>
         <h3 class="hl-name">Name behind the person</h3>
         <p class="hl-sum">The person's or brand's name runs edge to edge at 18–22vw; the cut-out subject stands in the middle in front of it; a quote and a live widget sit in the corners.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Subject over the type</li><li>Cut-out</li><li>poster</li><li>2 images</li><li class="hl-tphone">Phone · Keeps the overlap</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> music artist, fitness gym, event conference, designer portfolio, photographer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;wordmark-subject-front&quot; hero section to my site: call get_section_code with ids &quot;wordmark-subject-front&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Name behind the person hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="wordmark-subject-front">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1099,11 +1120,12 @@ button { font: inherit; color: inherit; }
   <div class="chips"><span>ROOFTOP POOL</span><span>PARKING</span><span>STUDIOS</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R02</span><button class="hl-copy" type="button" data-copy='hero: "wordmark-two-tone-building"' aria-label="Copy hero id wordmark-two-tone-building">wordmark-two-tone-building<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R02</span><code class="hl-id">wordmark-two-tone-building</code></div>
         <h3 class="hl-name">Two-tone wordmark behind the place</h3>
         <p class="hl-sum">A two-word brand name in two tones spans the page; the building or object rises out of the bottom edge in front of the second word; tagline left, feature chips right.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Subject over the type</li><li>Cut-out</li><li>poster</li><li>1 image</li><li class="hl-tphone">Phone · Keeps the overlap</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> real estate, hotel travel, architecture studio, furniture home, automotive</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;wordmark-two-tone-building&quot; hero section to my site: call get_section_code with ids &quot;wordmark-two-tone-building&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Two-tone wordmark behind the place hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="wordmark-two-tone-building">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1149,11 +1171,12 @@ NOOR HEIGHTS   &lt;- second word in brand colour
   <div class="meta mono"><span>Kaarvan</span><span>Karachi</span><span>12 pieces</span><span>Hand-loomed</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R03</span><button class="hl-copy" type="button" data-copy='hero: "wordmark-stacked-sandwich"' aria-label="Copy hero id wordmark-stacked-sandwich">wordmark-stacked-sandwich<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R03</span><code class="hl-id">wordmark-stacked-sandwich</code></div>
         <h3 class="hl-name">Subject between stacked lines</h3>
         <p class="hl-sum">The wordmark is set on two stacked lines; the cut-out sits between them, in front of the first line and behind the second, so it is literally sandwiched by the name.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Subject over the type</li><li>Cut-out</li><li>stack</li><li>1 image</li><li class="hl-tphone">Phone · Keeps the overlap</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fashion ecommerce, music artist, event conference, coffee cafe, kids toys</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;wordmark-stacked-sandwich&quot; hero section to my site: call get_section_code with ids &quot;wordmark-stacked-sandwich&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Subject between stacked lines hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="wordmark-stacked-sandwich">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1214,11 +1237,12 @@ NOOR HEIGHTS   &lt;- second word in brand colour
   <div class="hours"><span>STUDIO OPEN</span><span>10:00 — 19:00</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R04</span><button class="hl-copy" type="button" data-copy='hero: "poster-serif-around-portrait"' aria-label="Copy hero id poster-serif-around-portrait">poster-serif-around-portrait<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R04</span><code class="hl-id">poster-serif-around-portrait</code></div>
         <h3 class="hl-name">Serif words around a portrait</h3>
         <p class="hl-sum">Huge high-contrast serif caps are placed around one portrait or artwork; one line runs across it in a translucent tint, one script phrase overlaps the last word.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type wraps the subject</li><li>Cut-out</li><li>poster</li><li>2 images</li><li class="hl-tphone">Phone · Keeps the overlap</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> music artist, event conference, creative agency, fashion ecommerce, designer portfolio, jewelry</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;poster-serif-around-portrait&quot; hero section to my site: call get_section_code with ids &quot;poster-serif-around-portrait&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Serif words around a portrait hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="poster-serif-around-portrait">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1267,11 +1291,12 @@ ART   [ portrait ]
   <span class="tl" data-cta>See the farmhouse →</span>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R05</span><button class="hl-copy" type="button" data-copy='hero: "poster-condensed-grid"' aria-label="Copy hero id poster-condensed-grid">poster-condensed-grid<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R05</span><code class="hl-id">poster-condensed-grid</code></div>
         <h3 class="hl-name">Condensed words on a grid</h3>
         <p class="hl-sum">Condensed caps fill a 12-column grid in three rows of different lengths; the subject photo sits in a gap the words leave, and small captions are pinned to grid lines.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type wraps the subject</li><li>Photo</li><li>poster</li><li>1 image</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> architecture studio, creative agency, designer portfolio, event conference, photographer portfolio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;poster-condensed-grid&quot; hero section to my site: call get_section_code with ids &quot;poster-condensed-grid&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Condensed words on a grid hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="poster-condensed-grid">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1330,11 +1355,12 @@ ART   [ portrait ]
   <span class="pb" data-cta>Shop the beans →</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R06</span><button class="hl-copy" type="button" data-copy='hero: "cutout-on-blob"' aria-label="Copy hero id cutout-on-blob">cutout-on-blob<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R06</span><code class="hl-id">cutout-on-blob</code></div>
         <h3 class="hl-name">Cut-out on a soft blob</h3>
         <p class="hl-sum">Headline and one line of copy on the left; on the right, a cut-out subject on one large organic shape in a pale brand tint, with the subject breaking out of the shape's edge.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Side by side</li><li>Cut-out</li><li>split</li><li>1 image</li><li class="hl-tphone">Phone · Picture first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> kids toys, coffee cafe, beauty skincare, restaurant, nonprofit, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;cutout-on-blob&quot; hero section to my site: call get_section_code with ids &quot;cutout-on-blob&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Cut-out on a soft blob hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="cutout-on-blob">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1384,11 +1410,12 @@ line of copy
   <span class="cap mono">Dr. Ayesha Naqvi · 14 years</span>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R07</span><button class="hl-copy" type="button" data-copy='hero: "cutout-arch-window"' aria-label="Copy hero id cutout-arch-window">cutout-arch-window<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R07</span><code class="hl-id">cutout-arch-window</code></div>
         <h3 class="hl-name">Subject through an arch</h3>
         <p class="hl-sum">A tall arch shape holds a photo; the top of the subject (a person's head and shoulders, or a product's neck, cap or stopper) breaks above the arch line; headline on the left in a serif, a tiny caption under the arch.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Side by side</li><li>Cut-out</li><li>split</li><li>1 image</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> beauty skincare, health clinic, wedding, jewelry, fitness gym</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;cutout-arch-window&quot; hero section to my site: call get_section_code with ids &quot;cutout-arch-window&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Subject through an arch hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="cutout-arch-window">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1448,11 +1475,12 @@ line               |photo|
   <div class="stats"><div><span class="big">38K+ <span class="av"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1674932668403-33398b81c92f?auto=format&fit=crop&w=100&q=72&h=100&crop=faces" alt="" style="width:30px;height:30px"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=100&q=72&h=100&crop=faces" alt="" style="width:30px;height:30px"></span></span>Cups poured by monthly subscribers</div><div><span class="big">4.8 <span style="color:#f2701f">★</span></span>From 2,140 reviews in Lahore</div></div></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R08</span><button class="hl-copy" type="button" data-copy='hero: "peek-over-stat-band"' aria-label="Copy hero id peek-over-stat-band">peek-over-stat-band<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R08</span><code class="hl-id">peek-over-stat-band</code></div>
         <h3 class="hl-name">Faces over the proof band</h3>
         <p class="hl-sum">Centred headline; three cut-out subjects (biggest in the middle) lean over the top of a three-panel colour band whose panels carry two proof numbers and the main button.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Subject over the type</li><li>Cut-out</li><li>centered</li><li>5 images</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> kids toys, coffee cafe, restaurant, fitness gym, edtech, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;peek-over-stat-band&quot; hero section to my site: call get_section_code with ids &quot;peek-over-stat-band&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Faces over the proof band hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="peek-over-stat-band">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1500,11 +1528,12 @@ line               |photo|
   <div class="counter"><span class="pb" data-cta>Order for pickup</span><ul><li><b>Oat flat white</b>Rs 690</li><li><b>Chitral dark · 250 g</b>Rs 1,850</li></ul></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R09</span><button class="hl-copy" type="button" data-copy='hero: "peek-product-row"' aria-label="Copy hero id peek-product-row">peek-product-row<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R09</span><code class="hl-id">peek-product-row</code></div>
         <h3 class="hl-name">Products rising from the counter</h3>
         <p class="hl-sum">A headline on top, and a row of product cut-outs rising from behind a wide counter band that holds the price strip and a single button.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Subject over the type</li><li>Cut-out</li><li>centered</li><li>4 images</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> coffee cafe, beauty skincare, restaurant, kids toys, jewelry</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;peek-product-row&quot; hero section to my site: call get_section_code with ids &quot;peek-product-row&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Products rising from the counter hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="peek-product-row">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1565,11 +1594,12 @@ line               |photo|
   <div class="meta pad"><span>Best clinic<br>2026</span><span>DHA, Karachi<br>17:17 PKT</span><span>Painless implants<br>in one visit</span><span>Four dentists,<br>one team</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R10</span><button class="hl-copy" type="button" data-copy='hero: "object-three-zone"' aria-label="Copy hero id object-three-zone">object-three-zone<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R10</span><code class="hl-id">object-three-zone</code></div>
         <h3 class="hl-name">Object with a three-zone spread</h3>
         <p class="hl-sum">Solid saturated brand field; one rendered object in the centre; intro top-left, headline bottom-left in a light weight, people cards top-right, and a meta strip of awards, city and live time along a hairline.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Side by side</li><li>Render</li><li>three zone</li><li>3 images</li><li class="hl-tphone">Phone · Picture first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, beauty skincare, jewelry, automotive, ai product, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;object-three-zone&quot; hero section to my site: call get_section_code with ids &quot;object-three-zone&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Object with a three-zone spread hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="object-three-zone">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1624,11 +1654,12 @@ Care for a Perfect Smile
   <ol><li><span class="mono">03</span>Weight<span>14 oz, laced</span></li><li><span class="mono">04</span>Lining<span>Brushed cotton</span></li><li><span class="mono">05</span>Stitching<span>Double, waxed</span></li></ol></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R11</span><button class="hl-copy" type="button" data-copy='hero: "object-specimen"' aria-label="Copy hero id object-specimen">object-specimen<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R11</span><code class="hl-id">object-specimen</code></div>
         <h3 class="hl-name">Object as a specimen sheet</h3>
         <p class="hl-sum">The object sits on a neutral field like a museum specimen, with thin leader lines to labels around it; the headline is small and the labels do the talking.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Side by side</li><li>Render</li><li>three zone</li><li>1 image</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> furniture home, jewelry, automotive, developer tool, fashion ecommerce</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;object-specimen&quot; hero section to my site: call get_section_code with ids &quot;object-specimen&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Object as a specimen sheet hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="object-specimen">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1686,11 +1717,12 @@ Care for a Perfect Smile
   <p class="note">A private clinic for people who want to look rested, never changed.</p>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R12</span><button class="hl-copy" type="button" data-copy='hero: "photo-annotation-pin"' aria-label="Copy hero id photo-annotation-pin">photo-annotation-pin<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R12</span><code class="hl-id">photo-annotation-pin</code></div>
         <h3 class="hl-name">Photo with a pinned label</h3>
         <p class="hl-sum">One dark, quiet full-bleed portrait; a white label card with a thin frame is pinned over the detail that matters; serif headline with an italic second line sits in the bottom-left shadow.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Text over the image</li><li>Photo</li><li>full bleed</li><li>1 image</li><li class="hl-tphone">Phone · Words on the photo</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> beauty skincare, health clinic, jewelry, fashion ecommerce, photographer portfolio, wedding, hotel travel</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;photo-annotation-pin&quot; hero section to my site: call get_section_code with ids &quot;photo-annotation-pin&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Photo with a pinned label hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="photo-annotation-pin">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1740,11 +1772,12 @@ Proportion (italic)          side note
   <ol><li><span class="mono">01</span>Hunza, apricot orchards<span class="mono">Day 1</span></li><li><span class="mono">02</span>Passu glacier walk<span class="mono">Day 3</span></li><li><span class="mono">03</span>Attabad, by boat<span class="mono">Day 5</span></li></ol>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R13</span><button class="hl-copy" type="button" data-copy='hero: "photo-caption-index"' aria-label="Copy hero id photo-caption-index">photo-caption-index<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R13</span><code class="hl-id">photo-caption-index</code></div>
         <h3 class="hl-name">Photo with a numbered caption index</h3>
         <p class="hl-sum">Full-bleed photo with three small numbered dots on it; a caption index in the corner names each dot (what, where, who); the headline is set large over the quiet sky.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Text over the image</li><li>Photo</li><li>full bleed</li><li>1 image</li><li class="hl-tphone">Phone · Words on the photo</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> hotel travel, real estate, architecture studio, restaurant, event conference</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;photo-caption-index&quot; hero section to my site: call get_section_code with ids &quot;photo-caption-index&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Photo with a numbered caption index hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="photo-caption-index">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1803,11 +1836,12 @@ one slow week
   <div class="proof"><span class="av"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1674932668403-33398b81c92f?auto=format&fit=crop&w=100&q=72&h=100&crop=faces" alt="" style="width:30px;height:30px"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=100&q=72&h=100&crop=faces" alt="" style="width:30px;height:30px"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1738511980236-c670a95a3970?auto=format&fit=crop&w=100&q=72&h=100&crop=faces" alt="" style="width:30px;height:30px"></span><span><b>12K+</b> wearers across nine cities</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R14</span><button class="hl-copy" type="button" data-copy='hero: "photo-product-shelf"' aria-label="Copy hero id photo-product-shelf">photo-product-shelf<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R14</span><code class="hl-id">photo-product-shelf</code></div>
         <h3 class="hl-name">Photo with an overlapping product shelf</h3>
         <p class="hl-sum">A soft lifestyle photo fills the hero inside a rounded frame; three white product cards overlap its lower edge with price and add button; a social-proof cluster sits on the right.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Floating layers</li><li>Photo</li><li>inset card</li><li>4 images</li><li class="hl-tphone">Phone · Photo, then the shop</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> beauty skincare, fashion ecommerce, jewelry, furniture home, coffee cafe</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;photo-product-shelf&quot; hero section to my site: call get_section_code with ids &quot;photo-product-shelf&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Photo with an overlapping product shelf hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="photo-product-shelf">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1854,11 +1888,12 @@ Daily Power  [ model ]  750K+
   <div class="sheet"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=200&q=72" alt=""><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=200&q=72" alt=""><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=200&q=72" alt=""><span class="tot">The look<b>Rs 16,600</b></span><span class="pb" data-cta>Shop the look</span></div></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R15</span><button class="hl-copy" type="button" data-copy='hero: "photo-shop-the-look"' aria-label="Copy hero id photo-shop-the-look">photo-shop-the-look<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R15</span><code class="hl-id">photo-shop-the-look</code></div>
         <h3 class="hl-name">Shop the look with hotspots</h3>
         <p class="hl-sum">A full-bleed campaign photo with small hotspots on each item; a slim shelf on the right lists the items with prices and syncs with the hotspots.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Floating layers</li><li>Photo</li><li>full bleed</li><li>4 images</li><li class="hl-tphone">Phone · Words on the photo</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> fashion ecommerce, furniture home, jewelry, beauty skincare</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;photo-shop-the-look&quot; hero section to my site: call get_section_code with ids &quot;photo-shop-the-look&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Shop the look with hotspots hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="photo-shop-the-look">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1919,11 +1954,12 @@ Autumn edit                | [Shop]   ]</pre></dd></div>
   <div class="tiles"><span>18 h<small>Battery</small></span><span>3<small>Drivers</small></span><span>1.2 kg<small>Weight</small></span><span>IP67<small>Water</small></span><span>30 m<small>Range</small></span><span>2026<small>Year</small></span></div></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R16</span><button class="hl-copy" type="button" data-copy='hero: "product-stage-spec-bar"' aria-label="Copy hero id product-stage-spec-bar">product-stage-spec-bar<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R16</span><code class="hl-id">product-stage-spec-bar</code></div>
         <h3 class="hl-name">Product on stage with a spec bar</h3>
         <p class="hl-sum">The product sits centre on a pale floor ellipse with its siblings cropped at both edges; name top-left with the brand in red, price top-right, arrows under it, and a bento spec bar along the bottom.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Side by side</li><li>Render</li><li>stage</li><li>4 images</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> automotive, furniture home, fashion ecommerce, developer tool</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;product-stage-spec-bar&quot; hero section to my site: call get_section_code with ids &quot;product-stage-spec-bar&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Product on stage with a spec bar hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="product-stage-spec-bar">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -1973,11 +2009,12 @@ Autumn edit                | [Shop]   ]</pre></dd></div>
   <span class="pb" data-cta>Reserve a ride →</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R17</span><button class="hl-copy" type="button" data-copy='hero: "product-turntable-numbers"' aria-label="Copy hero id product-turntable-numbers">product-turntable-numbers<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R17</span><code class="hl-id">product-turntable-numbers</code></div>
         <h3 class="hl-name">Turntable with big numbers</h3>
         <p class="hl-sum">The product centred on a turntable shadow; three huge numbers (range, weight, price) set in the corners as the headline system; a single line of copy.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Side by side</li><li>Render</li><li>stage</li><li>1 image</li><li class="hl-tphone">Phone · Picture first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> automotive, developer tool, ai product, furniture home</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;product-turntable-numbers&quot; hero section to my site: call get_section_code with ids &quot;product-turntable-numbers&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Turntable with big numbers hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="product-turntable-numbers">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2043,11 +2080,12 @@ Autumn edit                | [Shop]   ]</pre></dd></div>
   <div class="bub"><span class="mono" style="color:#7a3bd6">Sana · 05:45</span><br>The only thing left is the final illustration.</div><span class="badge">★ 4.9 · 2,000+ reviews</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R18</span><button class="hl-copy" type="button" data-copy='hero: "theatre-floating-ui"' aria-label="Copy hero id theatre-floating-ui">theatre-floating-ui<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R18</span><code class="hl-id">theatre-floating-ui</code></div>
         <h3 class="hl-name">Live product with floating fragments</h3>
         <p class="hl-sum">Headline and two buttons on the left with three trust ticks; on the right a phone/app screen in the middle, live fragments (transcript bubble, waveform, status) floating off it, and real faces in small video tiles around it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Floating layers</li><li>Interface</li><li>split</li><li>4 images</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ai product, saas, edtech, fintech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;theatre-floating-ui&quot; hero section to my site: call get_section_code with ids &quot;theatre-floating-ui&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Live product with floating fragments hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="theatre-floating-ui">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2104,11 +2142,12 @@ discussions             [face]    [face]
   <span style="position:absolute;right:44px;top:22px;width:44px;height:44px;border-radius:13px;background:#f26b2c;transform:rotate(14deg);box-shadow:0 12px 22px -8px rgba(242,107,44,.6)"></span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R19</span><button class="hl-copy" type="button" data-copy='hero: "theatre-isometric-object"' aria-label="Copy hero id theatre-isometric-object">theatre-isometric-object<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R19</span><code class="hl-id">theatre-isometric-object</code></div>
         <h3 class="hl-name">Isometric object with UI cards</h3>
         <p class="hl-sum">Headline left with a 'New' announcement chip; right, a light isometric 3D object (box, building, device) with two UI cards floating out of it and a brand-coloured badge.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Floating layers</li><li>Render</li><li>split</li><li>1 image</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, developer tool, ai product</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;theatre-isometric-object&quot; hero section to my site: call get_section_code with ids &quot;theatre-isometric-object&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Isometric object with UI cards hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="theatre-isometric-object">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2176,11 +2215,12 @@ B2B business            [  open box  ]
   <span class="pb" data-cta>Request a demo</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R20</span><button class="hl-copy" type="button" data-copy='hero: "diagram-hub-nodes"' aria-label="Copy hero id diagram-hub-nodes">diagram-hub-nodes<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R20</span><code class="hl-id">diagram-hub-nodes</code></div>
         <h3 class="hl-name">Hub and nodes above the headline</h3>
         <p class="hl-sum">A central glossy mark with thin lines branching to icon tiles and real faces sits above a centred headline; the system is the illustration.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Floating layers</li><li>No image</li><li>centered</li><li>2 images</li><li class="hl-tphone">Phone · Picture first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, fintech, edtech, developer tool</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;diagram-hub-nodes&quot; hero section to my site: call get_section_code with ids &quot;diagram-hub-nodes&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Hub and nodes above the headline hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="diagram-hub-nodes">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2232,11 +2272,12 @@ B2B business            [  open box  ]
   <span class="pb" data-cta>Book a demo →</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R21</span><button class="hl-copy" type="button" data-copy='hero: "diagram-flow-line"' aria-label="Copy hero id diagram-flow-line">diagram-flow-line<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R21</span><code class="hl-id">diagram-flow-line</code></div>
         <h3 class="hl-name">Flow line through the headline</h3>
         <p class="hl-sum">One continuous line runs left to right through the headline, passing through 4 step nodes (inputs → product → outputs); the headline sits on the line like a train station.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Floating layers</li><li>No image</li><li>centered</li><li>no photos</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, developer tool, ai product, fintech, law consulting</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;diagram-flow-line&quot; hero section to my site: call get_section_code with ids &quot;diagram-flow-line&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Flow line through the headline hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="diagram-flow-line">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2303,11 +2344,12 @@ B2B business            [  open box  ]
   </div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R22</span><button class="hl-copy" type="button" data-copy='hero: "claim-stat-shelf"' aria-label="Copy hero id claim-stat-shelf">claim-stat-shelf<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R22</span><code class="hl-id">claim-stat-shelf</code></div>
         <h3 class="hl-name">Centred claim over a stat shelf</h3>
         <p class="hl-sum">Centred headline and one button over a warm gradient glow; below, an inset glass shelf with four white stat cards, each with a label, a number, a change and a tiny chart of its own kind.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Floating layers</li><li>Interface</li><li>centered</li><li>no photos</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, ai product, fintech, developer tool, edtech</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;claim-stat-shelf&quot; hero section to my site: call get_section_code with ids &quot;claim-stat-shelf&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Centred claim over a stat shelf hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="claim-stat-shelf">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2354,11 +2396,12 @@ B2B business            [  open box  ]
   <div class="nums"><div><b>412<sup>+</sup></b><span>disputes settled since 2011</span></div><div><b>4.9<sup>/5</sup></b><span>average client rating</span></div><div><b>81<sup>%</sup></b><span>closed without litigation</span></div><div><b>11<sup>d</sup></b><span>median time to first offer</span></div></div></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R23</span><button class="hl-copy" type="button" data-copy='hero: "claim-big-numbers-rule"' aria-label="Copy hero id claim-big-numbers-rule">claim-big-numbers-rule<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R23</span><code class="hl-id">claim-big-numbers-rule</code></div>
         <h3 class="hl-name">Claim with a ruled number row</h3>
         <p class="hl-sum">Headline left-aligned at the top; under a long hairline, three or four huge numbers with superscript units and two-line labels do the convincing.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Type only</li><li>No image</li><li>stack</li><li>no photos</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, law consulting, fintech, creative agency, nonprofit</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;claim-big-numbers-rule&quot; hero section to my site: call get_section_code with ids &quot;claim-big-numbers-rule&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Claim with a ruled number row hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="claim-big-numbers-rule">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2419,11 +2462,12 @@ B2B business            [  open box  ]
   <div class="swipe"><div class="t"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1674932668403-33398b81c92f?auto=format&fit=crop&w=600&q=72" alt=""><span class="tint"></span><span class="rib blur" style="left:55%;right:0"></span><span class="mk">▦ QR</span></div><div class="t"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=600&q=72" alt=""><span class="rib" style="left:0;right:0"></span><span class="mk">▶ Patient R938</span></div><div class="t"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=72" alt=""><span class="tint"></span><span class="mk">BPM 72</span></div></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R24</span><button class="hl-copy" type="button" data-copy='hero: "strip-treated-tiles"' aria-label="Copy hero id strip-treated-tiles">strip-treated-tiles<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R24</span><code class="hl-id">strip-treated-tiles</code></div>
         <h3 class="hl-name">Headline over a treated tile strip</h3>
         <p class="hl-sum">Headline left and a short side paragraph with two buttons right; below, a strip of four tall rounded tiles that bleed off the right edge, all with one treatment (ribbed glass, blur, duotone) and small UI marks on them.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Side by side</li><li>Photo</li><li>split</li><li>4 images</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> health clinic, ai product, beauty skincare, architecture studio, creative agency</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;strip-treated-tiles&quot; hero section to my site: call get_section_code with ids &quot;strip-treated-tiles&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Headline over a treated tile strip hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="strip-treated-tiles">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2469,11 +2513,12 @@ care with intelligence
   <div class="swipe"><figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1688850771112-57db075cca0c?auto=format&fit=crop&w=600&q=72&h=500" alt="" style="width:300px"><figcaption><span class="mono">01</span>Baraat, Androon</figcaption></figure><figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&w=600&q=72&h=500" alt="" style="width:190px"><figcaption><span class="mono">02</span>Hunza, after</figcaption></figure><figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1727430256509-0f897d6f4765?auto=format&fit=crop&w=600&q=72&h=500" alt="" style="width:260px"><figcaption><span class="mono">03</span>Nikah, phool</figcaption></figure><figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1707665231481-f0d3e1fceb0b?auto=format&fit=crop&w=600&q=72&h=500" alt="" style="width:170px"><figcaption><span class="mono">04</span>Mehndi night</figcaption></figure><figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1735052712464-9d24b69be5f5?auto=format&fit=crop&w=600&q=72&h=500" alt="" style="width:270px"><figcaption><span class="mono">05</span>Walima walk</figcaption></figure></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R25</span><button class="hl-copy" type="button" data-copy='hero: "strip-filmstrip-captions"' aria-label="Copy hero id strip-filmstrip-captions">strip-filmstrip-captions<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R25</span><code class="hl-id">strip-filmstrip-captions</code></div>
         <h3 class="hl-name">Filmstrip with captions</h3>
         <p class="hl-sum">Big headline top; a filmstrip of 5 photos of different widths (same height) runs full width under it, each with a number and a caption, like contact sheets.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Side by side</li><li>Photo</li><li>stack</li><li>5 images</li><li class="hl-tphone">Phone · Words first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> photographer portfolio, wedding, hotel travel, restaurant, architecture studio</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;strip-filmstrip-captions&quot; hero section to my site: call get_section_code with ids &quot;strip-filmstrip-captions&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Filmstrip with captions hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="strip-filmstrip-captions">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2535,11 +2580,12 @@ care with intelligence
   <div class="lg3" style="color:#8d877c"><span style="font-family:Archivo;font-weight:800;font-stretch:125%">NORTHWIND</span><span style="font-family:'Bodoni Moda';font-style:italic">Halcyon</span><span style="font-family:'Bricolage Grotesque';font-weight:700">loopwise</span></div></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R26</span><button class="hl-copy" type="button" data-copy='hero: "atmosphere-sky-serif"' aria-label="Copy hero id atmosphere-sky-serif">atmosphere-sky-serif<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R26</span><code class="hl-id">atmosphere-sky-serif</code></div>
         <h3 class="hl-name">Serif in the sky</h3>
         <p class="hl-sum">A soft sky or texture fills the top; a centred condensed serif headline sits in the middle; a tiny toggle/icon above it, feature chips with icons under the button, a logo row at the bottom.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Text over the image</li><li>Photo</li><li>centered</li><li>1 image</li><li class="hl-tphone">Phone · Words on the photo</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> saas, fintech, law consulting, edtech, nonprofit, hotel travel</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;atmosphere-sky-serif&quot; hero section to my site: call get_section_code with ids &quot;atmosphere-sky-serif&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Serif in the sky hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="atmosphere-sky-serif">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2586,11 +2632,12 @@ care with intelligence
   <div class="stick"><span class="pb" data-cta>Reserve a table →</span></div></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R27</span><button class="hl-copy" type="button" data-copy='hero: "atmosphere-dusk-full"' aria-label="Copy hero id atmosphere-dusk-full">atmosphere-dusk-full<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R27</span><code class="hl-id">atmosphere-dusk-full</code></div>
         <h3 class="hl-name">Dusk photo, quiet headline</h3>
         <p class="hl-sum">A full-bleed evening photo (lights on in windows, a lit table) with the headline small and low, like a film title, and one booking bar along the bottom.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Text over the image</li><li>Photo</li><li>full bleed</li><li>1 image</li><li class="hl-tphone">Phone · Words on the photo</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> restaurant, hotel travel, wedding, event conference, real estate</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;atmosphere-dusk-full&quot; hero section to my site: call get_section_code with ids &quot;atmosphere-dusk-full&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Dusk photo, quiet headline hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="atmosphere-dusk-full">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2649,11 +2696,12 @@ by the river (italic)
   <div class="trust"><span class="av"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1674932668403-33398b81c92f?auto=format&fit=crop&w=100&q=72&h=100&crop=faces" alt="" style="width:28px;height:28px"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?auto=format&fit=crop&w=100&q=72&h=100&crop=faces" alt="" style="width:28px;height:28px"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1758612898304-1a6bb546ac44?auto=format&fit=crop&w=100&q=72&h=100&crop=faces" alt="" style="width:28px;height:28px"></span><span>★ 4.8 from 60 clients</span></div></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R28</span><button class="hl-copy" type="button" data-copy='hero: "abstract-glass-column"' aria-label="Copy hero id abstract-glass-column">abstract-glass-column<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R28</span><code class="hl-id">abstract-glass-column</code></div>
         <h3 class="hl-name">Light headline beside glass art</h3>
         <p class="hl-sum">Thin headline with an italic second line on the left over a pale page; on the right, one abstract form (gradient sphere behind vertical glass columns); a button with a hard shadow and a trust score under it.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Side by side</li><li>No image</li><li>split</li><li>no photos</li><li class="hl-tphone">Phone · Picture first</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ai product, creative agency, law consulting, fintech, saas</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;abstract-glass-column&quot; hero section to my site: call get_section_code with ids &quot;abstract-glass-column&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Light headline beside glass art hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="abstract-glass-column">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2700,11 +2748,12 @@ copy
   <span class="tl" data-cta>Read the paper →</span></div>
 </div></div>
       <div class="hl-meta">
-        <div class="hl-row mono"><span>R29</span><button class="hl-copy" type="button" data-copy='hero: "abstract-noise-orb"' aria-label="Copy hero id abstract-noise-orb">abstract-noise-orb<span aria-hidden="true">⧉</span></button></div>
+        <div class="hl-row mono"><span>R29</span><code class="hl-id">abstract-noise-orb</code></div>
         <h3 class="hl-name">Grain orb on dark</h3>
         <p class="hl-sum">Dark page; a soft grainy colour orb slightly off-centre; headline over its edge in paper; small mono meta lines in two corners.</p>
         <ul class="hl-tags mono" aria-label="Traits"><li>Text over the image</li><li>No image</li><li>centered</li><li>no photos</li><li class="hl-tphone">Phone · Keeps the overlap</li></ul>
         <p class="hl-for"><span class="mono">Best for</span> ai product, developer tool, music artist, creative agency</p>
+        <div class="hl-ask"><button class="hl-ask-btn" type="button" data-ask="Use TasteKit to add the &quot;abstract-noise-orb&quot; hero section to my site: call get_section_code with ids &quot;abstract-noise-orb&quot;, build it the way the recipe says, phone version included, and use my brand, fonts and content." aria-describedby="lab-ask-help" aria-label="Copy a prompt for your AI that builds the Grain orb on dark hero section"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy for your AI</span></button><span class="hl-ask-hint">then paste it in your AI chat</span></div>
         <div class="hl-actions"><button class="hl-btn" type="button" data-open="abstract-noise-orb">Desktop + phone <span aria-hidden="true">↗</span></button>
         <details class="hl-rec"><summary>Full recipe</summary>
           <dl>
@@ -2833,6 +2882,23 @@ node engine/cli.js heroes dental</code></div>
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e) => io.observe(e));
 })();
+
+(() => {
+  const say = document.createElement('p'); say.className = 'sr-only'; say.setAttribute('aria-live', 'polite');
+  say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  document.body.append(say);
+  const write = (t) => navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  const fallback = (t) => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const label = b.querySelector('span'), t = b.dataset.ask;
+    const done = (ok) => { label.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('is-done', ok);
+      say.textContent = ok ? 'Prompt copied. Paste it into your AI chat.' : 'Copy failed. Select the recipe id and ask your AI for it by name.';
+      setTimeout(() => { label.textContent = 'Copy for your AI'; b.classList.remove('is-done'); say.textContent = ''; }, 2000); };
+    write(t).then(() => done(true), () => done(fallback(t)));
+  });
+})();
 (() => {
   // Fit every 1440x900 stage to its frame.
   const fit = (box) => { const s = box.querySelector('.stage'); if (s) s.style.transform = 'scale(' + box.clientWidth / 1440 + ')'; };
@@ -2885,10 +2951,6 @@ node engine/cli.js heroes dental</code></div>
     document.querySelector('.hl-filter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
-  // Copy the hero id as it goes into a brief.
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {}
-  }));
 
   // Large view.
   const dlg = document.getElementById('hl-dialog'), dshot = document.getElementById('hl-dshot'), dphone = document.getElementById('hl-dphone'), fold = document.getElementById('hl-fold');

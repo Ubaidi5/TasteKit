@@ -1,6 +1,6 @@
 # The TasteKit showroom on Astro and Vercel
 
-Status: step 1 done (PR #73, the Astro showroom on GitHub Pages). Step 2 is the owner's: serve it from Vercel. Step 3 is the next PR: the labs' copy buttons and accordions.
+Status: step 1 done (PR #73, the Astro showroom on GitHub Pages). Step 3 done (PR #74, the labs' copy buttons and accordions). Step 2 is the owner's: serve it from Vercel.
 
 ## Why
 
@@ -82,7 +82,10 @@ Claude can't do this step. The Vercel connector in Claude sessions belongs to an
 
 Note: Vercel Hobby is for non-commercial use. Move both projects to Pro before TasteKit Pro charges money.
 
-## Step 3: next PR
+## Step 3 (PR #74): done
+
+Shipped as planned, with the button labelled "Copy for your AI" and the Moments Lab included. Planned text, kept for the record:
+
 
 - **Labs' copy buttons:** each recipe's `id⧉` becomes a labelled button, for example "Copy for your AI". It copies a ready prompt ("Use TasteKit's `get_section_code` for `hero: wordmark-subject-front` and build it with my brand"), and a line of helper text says what to do with it.
 - **Long lab text:** goes into accordions.

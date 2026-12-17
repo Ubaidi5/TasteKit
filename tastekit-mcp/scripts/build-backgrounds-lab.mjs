@@ -15,7 +15,7 @@ import { DIRECTIONS } from "../dist/data/directions.js";
 import { composeDNA } from "../dist/lib/compose.js";
 import { checkContrast, paletteVars } from "../dist/lib/backgrounds.js";
 import { BG_BASE, BG_DOC_SRC, BG_RUNTIME, CONTENT_SLOT, DEMO_MEDIA, DEMO_PARTS } from "./bg-demo.mjs";
-import { LAB_CSS } from "./lab-shared.mjs";
+import { ASK_CSS, ASK_JS, LAB_CSS, askButton, askNote, introText } from "./lab-shared.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "../../backgrounds-lab/index.html");
@@ -78,13 +78,14 @@ const card = (r) => {
       </div>
       <div class="bk-meta">
         <div>
-          <div class="hl-row mono"><span>B${pad(n)}</span><button class="hl-copy" type="button" data-copy='background: "${r.id}"' aria-label="Copy background id ${r.id}">${r.id}<span aria-hidden="true">⧉</span></button></div>
+          <div class="hl-row mono"><span>B${pad(n)}</span><code class="hl-id">${r.id}</code></div>
           <h3 class="hl-name">${esc(r.name)}</h3>
           <p class="hl-sum">${esc(r.summary)}</p>
           <ul class="hl-tags mono" aria-label="Traits"><li>${esc(KIND[r.kind])}</li><li>${esc(ENGINE[r.engine] ?? r.engine)}</li><li>${esc(COST[r.cost])}</li><li>${esc(OFFER[r.offer])}</li><li>${esc(r.where.map((w) => w[0].toUpperCase() + w.slice(1)).join(" · "))}</li></ul>
           ${EXTRAS[r.id] ?? ""}
           <p class="hl-for"><span class="mono">Fits</span> ${esc(r.fits)}</p>
           <p class="hl-for"><span class="mono">Wrong</span> ${esc(r.wrong)}</p>
+          ${askButton("background", r.id, r.name, "background")}
           ${media ? `<p class="hl-for bk-credit"><span class="mono">Sample</span> ${esc(media.credit)}: in a build, the client's own.</p>` : ""}
         </div>
         <div class="bk-side">
@@ -143,6 +144,7 @@ writeFileSync(OUT, `<!DOCTYPE html>
 <style>
 ${SHELL_CSS}
 ${LAB_CSS}
+${ASK_CSS}
 .hl-k { flex-wrap: wrap; gap: 6px 24px; }
 .bk-law { padding: 0 var(--gutter) clamp(56px, 8vw, 110px); }
 .bk-law ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-left: 1px solid var(--rule); counter-reset: l; }
@@ -234,7 +236,8 @@ ${bar("backgrounds", "..")}
   <section class="hl-intro" aria-labelledby="hl-title">
     <p class="hl-k mono rv"><span>Backgrounds Lab</span><span>${RECIPES.length} surfaces · ${FAMILIES.length} families · ${living} living</span></p>
     <h1 id="hl-title" class="rv"><span>${WORDS[RECIPES.length] ?? RECIPES.length} surfaces</span><em>a section sits on.</em></h1>
-    <p class="hl-side rv" style="--d:.15s">The background is the surface under the content: a grain you only notice when it is gone, a wash of light, a grid, a sky that follows the clock, or colour that moves on the GPU. Every tile below runs the recipe's own code, coloured only by the palette's tokens: switch the palette and every surface follows. Studied from 731 Dribbble shots in 25 searches (175 looked at closely), then rebuilt in CSS, SVG, canvas and plain WebGL with no library. TasteKit picks a quiet one by default, offers a living one only at expressive or cinematic motion or when the brief asks, puts at most one on a page, and never under a motion story or a pinned moment.</p>
+    <div class="hl-side rv" style="--d:.15s">${introText("The background is the surface under the content: a grain you only notice when it is gone, a wash of light, a grid, a sky that follows the clock, or colour that moves on the GPU. Every tile below runs the recipe's own code, coloured only by the palette's tokens: switch the palette and every surface follows. Studied from 731 Dribbble shots in 25 searches (175 looked at closely), then rebuilt in CSS, SVG, canvas and plain WebGL with no library. TasteKit picks a quiet one by default, offers a living one only at expressive or cinematic motion or when the brief asks, puts at most one on a page, and never under a motion story or a pinned moment.")}</div>
+    ${askNote("recipe")}
   </section>
 
   <section class="bk-law" aria-labelledby="bk-law-title">
@@ -305,6 +308,7 @@ node engine/cli.js \\
 ${foot("..", "backgrounds")}
 <script>
 ${SHELL_JS}
+${ASK_JS}
 ${BG_RUNTIME}
 ${RECIPES.filter((r) => r.js).map((r) => `try {\n${r.js}\n} catch (e) { console.error(${JSON.stringify(r.id)}, e); }`).join("\n")}
 ${BG_DOC_SRC}
@@ -383,7 +387,6 @@ ${BG_DOC_SRC}
 
   // copy
   const copy = async (b, t) => { try { await navigator.clipboard.writeText(t); b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1400); } catch {} };
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copy(b, b.dataset.copy)));
   document.querySelectorAll('[data-copy-code]').forEach((b) => b.addEventListener('click', () => {
     const pre = b.nextElementSibling;
     let t = pre.textContent.replace('<style>\\n', '<style>\\n' + BASE + '\\n\\n');

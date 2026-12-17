@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { FONTS_HREF, SHELL_CSS, SHELL_JS, bar, esc, foot } from "../../scripts/shell.mjs";
+import { ASK_CSS, ASK_JS, askButton, askNote } from "./lab-shared.mjs";
 import { PHOTO } from "./hero-renders.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -82,6 +83,7 @@ const intro = (m, i) => `<header class="ml-head" id="${m.id}">
     <div><dt class="mono">Phone</dt><dd>${esc(m.mobile)}</dd></div>
     <div><dt class="mono">Best for</dt><dd>${m.bestFor.slice(0, 5).map((b) => esc(nice(b))).join(", ")}</dd></div>
   </dl>
+  ${askButton("scroll moment", m.id, m.name, "moment")}
 </header>`;
 
 const html = `<!DOCTYPE html>
@@ -96,6 +98,7 @@ const html = `<!DOCTYPE html>
 <link rel="stylesheet" href="${FONTS_HREF}">
 <style>
 ${SHELL_CSS}
+${ASK_CSS}
 :root { --bg: var(--paper); --surface: var(--paper-2); --text: var(--ink); --border: #d3ccbd; --primary-200: #d9cbb8;
   --neutral-50: #f7f5f0; --neutral-950: var(--night); --radius-image: 4px; }
 /* the bar steps aside while a moment pins the screen, and comes back on the way up */
@@ -148,6 +151,7 @@ ${bar("moments", "..")}
     <p class="ml-k mono rv"><span>Moments Lab</span><span>${MOMENTS.length} moments · ${pinned} pin the screen</span></p>
     <h1 id="ml-title" class="rv"><span>${WORDS[MOMENTS.length] ?? MOMENTS.length} moments</span><em>worth scrolling for.</em></h1>
     <p class="ml-side rv" style="--d:.15s">The memorable part of a page, running on the exact code TasteKit hands to the builder. Scroll slowly, then fast, then back up. Try a phone width and reduced motion too.</p>
+    ${askNote("moment")}
   </section>
   <nav class="ml-index" aria-label="Moments">
     <div class="ml-th mono" aria-hidden="true"><span>No.</span><span>Moment</span><span>Screen</span><span>Motion</span><span>Needs</span><span></span></div>
@@ -160,6 +164,7 @@ ${MOMENTS.map((m, i) => `${intro(m, i)}\n${demos[m.id].replace(/<img(?![^>]*\blo
 ${foot("..", "moments")}
 <script>
 ${SHELL_JS}
+${ASK_JS}
 (() => {
   const bar = document.getElementById('bar'); let last = scrollY;
   addEventListener('scroll', () => { const y = scrollY; bar.classList.toggle('is-away', y > last && y > 400); last = y; }, { passive: true });
