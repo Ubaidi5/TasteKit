@@ -12,6 +12,8 @@ import { buildSpec, motionRecipeDoc, motionRecipesDoc } from "../dist/lib/spec.j
 import { MOTION } from "../dist/data/motion.js";
 import { MOMENTS } from "../dist/data/moments.js";
 import { decide } from "../dist/lib/decide.js";
+import { designAnswer } from "../dist/lib/answer.js";
+import { clientQuestions, namesTheBusiness, questionsBlock } from "../dist/lib/questions.js";
 import { DIRECTIONS } from "../dist/data/directions.js";
 import { pickMoments } from "../dist/lib/motion-pick.js";
 import { copyBlock, detectCopyTells, notXCount, unansweredQuestions } from "../dist/lib/copy.js";
@@ -2070,7 +2072,7 @@ t("backgrounds: the runtime pauses off screen and in a hidden tab, caps the pixe
   t("playground: the full answer built in the browser is decide_design's, word for word", () => {
     for (const b of BRIEFS.slice(0, 6)) for (const v of [0, 1]) {
       const d = decide(b, {}, v);
-      const mcp = `${formatDecisions(d)}\n\n---\n\n${buildSpec(d.direction, d.brief, composeDNA(d.brief, d.direction, v))}`;
+      const mcp = designAnswer(d, v, b);
       assert.equal(specBundle.decideDesignText(b, v), mcp, `${b} v${v}`);
     }
   });
@@ -2195,7 +2197,7 @@ t("niche: a forced niche (brief field / --niche) wins, and an unknown one fails 
   assert.match(bad.stderr + bad.stdout, /Unknown niche[\s\S]*law-consulting/);
   assert.match(decide("Chartered accountants in Lahore").niche && formatDecisionsText("Chartered accountants in Lahore"), /wrong\? pass `niche`/);
 });
-function formatDecisionsText(b) { return spawnSync("node", ["dist/cli.js", "decide", b], { encoding: "utf8" }).stdout.split("---")[0]; }
+function formatDecisionsText(b) { return spawnSync("node", ["dist/cli.js", "decide", b], { encoding: "utf8" }).stdout.split("## What TasteKit decided")[1].split("---")[0]; }
 
 t("palette: the six showcase briefs get six palettes that fit their directions, and the palette tool agrees with decide", () => {
   for (const v of [0, 1, 2]) {
@@ -3071,5 +3073,27 @@ t("round five, lint: honest stand-in captions are not ', not X'; a footnote list
     assert.ok(swap, "no Fontshare pick in 24 tries to test the swap line on");
   });
 }
+
+t("0.4 ask first: the answer opens with the facts the page needs and the brief lacks, at most six, and drops each once given", () => {
+  const ask = (q, given = {}, v = 0) => { const d = decide(q, given, v); return clientQuestions(d.brief, composeDNA(d.brief, d.direction, v).layout.sections.map((s) => s.slot), d.niche?.id, q).map((x) => x.key); };
+  const bare = ask("website for my bakery in Lahore");
+  for (const k of ["name", "photos", "prices", "contact", "place"]) assert.ok(bare.includes(k), `bakery: no ${k} question (${bare})`);
+  assert.ok(bare.length <= 6);
+  assert.ok(!ask("Neighbourhood bakery in Lahore that takes custom cake orders on WhatsApp").includes("contact"), "WhatsApp is a channel already");
+  const full = ask("website for my bakery in Lahore", { brand: "Atta & Co", content: "We have our own photos on Instagram. Menu: chocolate cake Rs 1,800 per kg, brownies Rs 250. WhatsApp +92 300 1234567. Address: 12 Main Boulevard, Gulberg, open daily 9am to 10pm. Reviews: 4.8 on Google from 300 reviews." });
+  assert.deepEqual(full, [], `answered brief still asks ${full}`);
+  const app = decide("Invoicing and expense app for small creative agencies");
+  const appQs = clientQuestions(app.brief, composeDNA(app.brief, app.direction).layout.sections.map((s) => s.slot), app.niche?.id, app.brief.product);
+  assert.match(appQs.find((q) => q.key === "photos")?.ask ?? "", /screenshots/, "software is asked for screenshots, not photos");
+  assert.match(appQs.find((q) => q.key === "contact")?.ask ?? "", /sign-up link/);
+  assert.ok(!ask("Family and property law firm in Islamabad, book a consultation online").includes("work"), "a law firm's cases are confidential");
+  // the name: asked unless the brief already says it
+  for (const q of ["Attar House, hand-blended attar from Lahore", "website for Chai Khana, a coffee shop", "a salon called Noor in DHA"]) assert.ok(namesTheBusiness(q), q);
+  for (const q of ["website for my bakery in Lahore", "Neighbourhood bakery in Lahore", "Lahore, a bakery", "gym for Karachi"]) assert.ok(!namesTheBusiness(q), q);
+  // the block, and the whole answer: questions first, then the table and spec as before
+  assert.equal(questionsBlock([]), "");
+  const answer = designAnswer(decide("website for my bakery in Lahore"), 0, "website for my bakery in Lahore");
+  assert.match(answer, /^## Ask the client first\n[\s\S]*ONE message[\s\S]*\n1\. [\s\S]*## What TasteKit decided/);
+});
 
 console.log(`✔ unit: ${n} regression groups passed`);

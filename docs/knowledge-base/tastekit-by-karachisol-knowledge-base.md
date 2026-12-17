@@ -62,6 +62,26 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 
 Newest first. Each entry gives the decision, the reason and the PR.
 
+**TasteKit 0.4, step 1: ask the client first** (#65). Plan: `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`.
+- **Why.**
+  - The with/without pairs looked alike, and one cause was the brief: it had no real details.
+  - Both builders filled the same `[REPLACE]` slots the same way.
+  - TasteKit used to decide everything itself and say "no interview needed".
+- **What.**
+  - `clientQuestions()` in `src/lib/questions.ts` finds the facts this page needs and the brief lacks, at most six. They are:
+    - the name;
+    - photos (screenshots for software);
+    - prices (when the page has a pricing, menu or product section);
+    - how to reach the business (the sign-up link for software);
+    - address and hours (for places people visit);
+    - reviews (when the page has a proof section);
+    - figures (when it has a stats section);
+    - the team;
+    - past work (not asked of law, health or finance, whose cases are confidential).
+  - `designAnswer()` in `src/lib/answer.ts` builds decide_design's whole answer: "Ask the client first", then the decision table and the spec. The MCP tool, the CLI and the browser bundle all use it.
+  - The builder asks once, in one message, then calls again with the answers in `content` and `brand`. "You decide" means build now with marked placeholders.
+- **Not changed.** The decision table and the spec are the same as before, so the decision snapshot did not change.
+
 **Engine round six: the goal is what the brief says, and fonts load from Google when asked** (#63).
 - Evidence came from the five comparison specs (#61, #62), not from new showcase sites:
   - the gym got "Claim a free first class" and the law firm "Book a free consultation": offers nobody made;
@@ -273,6 +293,7 @@ No local state is needed: clone, install and test (section 4) and you have every
 
   Today the showroom keeps its own look, with the KarachiSol endorsement in titles and the footer.
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
+- **TasteKit 0.4 (in progress).** Step 1 (ask first) is #65. Next: real code per section (`get_section_code`), then the checks (`audit_ui` facts check, `tastekit check`), release 0.4.0, then comparison v2. See `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After 0.4: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
 - **Release round six, then redo the comparison.** Bump to 0.3.3, the owner publishes the GitHub Release, then rebuild the five briefs on 0.3.3 the same way. Keep the 0.3.2 results and date both.
 - **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.

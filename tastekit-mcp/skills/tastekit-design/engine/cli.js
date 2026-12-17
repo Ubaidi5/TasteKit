@@ -11,6 +11,7 @@
 //   tastekit spec      --direction id --product "..." --vibe "..." [--audience --goal --pageType --theme --motion --brand --content --stack --variant]
 //   tastekit recipes   [id id ...]
 //   tastekit audit     <file...> [--direction id] [--fonts "A,B"]
+import { designAnswer } from "./lib/answer.js";
 import { createRequire } from "node:module";
 import { footerCatalog } from "./lib/footer.js";
 import { featuresCatalog } from "./lib/features.js";
@@ -33,7 +34,7 @@ import { buildPalette, MOODS } from "./lib/color.js";
 import { brandHexes, composeDNA, diverseDNAs } from "./lib/compose.js";
 import { detectNiche, getNiche, library, resolveNiche } from "./lib/library.js";
 import { recommend } from "./lib/recommend.js";
-import { decide, focusedDNA, formatDecisions } from "./lib/decide.js";
+import { decide, focusedDNA } from "./lib/decide.js";
 import { layoutReport, nichePlaybook, paletteReport, typographyReport } from "./lib/reports.js";
 import { buildSpec, motionCatalog, motionRecipesDoc } from "./lib/spec.js";
 import { getStyle, styleCatalog, styleDoc, suggestStyles } from "./lib/styles.js";
@@ -193,7 +194,7 @@ switch (cmd) {
             fail(`Unknown niche "${flags.niche}". Valid: ${library().niches.map((n) => n.id).join(", ")}`);
         const given = Object.fromEntries(Object.entries(brief()).filter(([, x]) => x));
         const d = decide(request, given, variant);
-        out(`${formatDecisions(d)}\n\n---\n\n${buildSpec(d.direction, d.brief, composeDNA(d.brief, d.direction, variant))}`);
+        out(designAnswer(d, variant, request));
         break;
     }
     case "spec": {
