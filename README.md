@@ -14,6 +14,7 @@ Ask an AI tool for a website and you usually get the same page: a purple gradien
 
 ## How it works
 
+0. **Ask.** When your one line leaves out facts the page needs (the name, photos, prices, how to reach you, address and hours, reviews), `decide_design` first lists at most six questions. Your AI asks them in one message and calls again with your answers. Say "you decide" to skip: every gap then stays a marked placeholder, never an invented fact.
 1. **Decide.** You describe the business in one line. `decide_design` acts as the creative director: from its niche research it decides the audience, goal, page type, feel, motion level, theme, design direction, the recipe for every section and the background, seeded per brand, and shows the reason for each choice. Anything you already said wins. If you would rather choose yourself, say "ask me first" and it runs a short interview instead.
 2. **Spec.** It returns one build spec: fonts with load links, contrast-checked colour tokens and shade scales, type system, shape and component sizes, page composition with wireframes, the chosen nav, hero, section and footer recipes with their phone plans, motion, imagery plan, background, copy rules and a "never do" list. Full recipe details are fetched on demand with the tool the spec names (for example `get_nav_catalog({ id: "utility-strip" })`), which keeps the spec short.
 3. **Build.** The AI builds strictly from the spec.

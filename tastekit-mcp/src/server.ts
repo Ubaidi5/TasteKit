@@ -1,3 +1,4 @@
+import { designAnswer } from "./lib/answer.js";
 import { createRequire } from "node:module";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { takeUpdateNotice } from "./lib/update-check.js";
@@ -6,7 +7,7 @@ import { BRIEF_QUESTIONS, INTERVIEW_RULES } from "./data/brief.js";
 import { DIRECTIONS, getDirection } from "./data/directions.js";
 import { briefShape, BriefSchema } from "./lib/brief.js";
 import { recommend } from "./lib/recommend.js";
-import { decide, focusedDNA, formatDecisions } from "./lib/decide.js";
+import { decide, focusedDNA } from "./lib/decide.js";
 import { buildSpec, motionCatalog, motionRecipesDoc } from "./lib/spec.js";
 import { audit, formatAudit } from "./lib/audit.js";
 import { composeDNA, brandHexes, diverseDNAs, paletteSummary } from "./lib/compose.js";
@@ -77,7 +78,7 @@ export function createServer(): McpServer {
     {
       title: "Decide the design (creative director)",
       description:
-        "Call this FIRST when the user asks for any UI, page, website, portfolio, store or landing page. Pass their request verbatim. TasteKit decides the whole brief (audience, goal, page type, feel, motion level, signature scroll moments) and the design direction from its niche research, seeded per brand so two similar businesses get different designs, then returns the decision table and the complete build spec. No interview needed. Anything the user already said (pass it in the brief fields) always wins.",
+        "Call this FIRST when the user asks for any UI, page, website, portfolio, store or landing page. Pass their request verbatim. TasteKit decides the whole brief (audience, goal, page type, feel, motion level, signature scroll moments) and the design direction from its niche research, seeded per brand so two similar businesses get different designs, then returns the decision table and the complete build spec. When the brief lacks facts the page needs (the name, photos, prices, how to reach them, address and hours, reviews), the answer opens with 'Ask the client first': ask the user those questions in ONE message, then call again with their answers in `content` (the name in `brand`). If they say 'you decide', build from the spec as it is. Anything the user already said (pass it in the brief fields) always wins.",
       inputSchema: {
         request: z.string().describe("The user's request, verbatim"),
         variant: z.number().int().min(0).optional().describe("0 by default. 1, 2, … gives another take (different feel, direction, fonts, colour) for the same brand"),
@@ -87,7 +88,7 @@ export function createServer(): McpServer {
     async ({ request, variant, ...given }) => {
       const v = variant ?? 0;
       const d = decide(request, given as Record<string, string>, v);
-      return text(`${formatDecisions(d)}\n\n---\n\n${buildSpec(d.direction, d.brief, composeDNA(d.brief, d.direction, v))}`);
+      return text(designAnswer(d, v, request));
     },
   );
 
