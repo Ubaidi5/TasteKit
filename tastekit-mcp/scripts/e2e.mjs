@@ -33,7 +33,7 @@ const GOOD = `<html><head><meta name="viewport" content="width=device-width, ini
 
 async function exercise(client, label) {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_background_catalog", "get_color_palette", "get_contact_catalog", "get_copy_guide", "get_design_spec", "get_faq_catalog", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_nav_catalog", "get_niche_playbook", "get_pricing_catalog", "get_process_catalog", "get_stats_catalog", "get_story_catalog", "get_team_catalog", "get_testimonials_catalog", "get_typography", "get_visual_style", "get_work_catalog", "list_directions", "recommend_directions", "start_design_brief"]);
+  assert.deepEqual(tools, ["audit_ui", "decide_design", "get_background_catalog", "get_color_palette", "get_contact_catalog", "get_copy_guide", "get_design_spec", "get_faq_catalog", "get_features_catalog", "get_footer_catalog", "get_hero_catalog", "get_imagery", "get_layout_patterns", "get_motion_recipes", "get_nav_catalog", "get_niche_playbook", "get_pricing_catalog", "get_process_catalog", "get_section_code", "get_stats_catalog", "get_story_catalog", "get_team_catalog", "get_testimonials_catalog", "get_typography", "get_visual_style", "get_work_catalog", "list_directions", "recommend_directions", "start_design_brief"]);
   const prompts = (await client.listPrompts()).prompts.map((p) => p.name);
   assert.ok(prompts.includes("design"));
 
@@ -47,6 +47,9 @@ async function exercise(client, label) {
   assert.match(decided, /## What TasteKit decided/);
   assert.match(decided, /## Hero — /, "decide_design carries the hero block");
   assert.match(decided, /## Footer — /, "decide_design carries the footer block");
+  assert.match(decided, /get_section_code\(\{ ids: "/, "decide_design names the section code calls");
+  const code = await call("get_section_code", { ids: "wordmark-subject-front,visit-block" });
+  assert.match(code, /## `wordmark-subject-front` \(hero\): desktop[\s\S]*class="stage s1"[\s\S]*### `wordmark-subject-front`: phone[\s\S]*## `visit-block` \(contact\)/, "get_section_code returns desktop and phone HTML/CSS");
   const saas = await call("decide_design", { request: "landing page for an invoicing SaaS for freelancers" });
   assert.match(saas, /## Features — /, "decide_design carries the features block");
   const feats = await call("get_features_catalog", { id: "amenity-ledger" });
@@ -272,7 +275,7 @@ try {
       const c = new Client({ name: "e2e", version: "1" });
       await c.connect(new StreamableHTTPClientTransport(new URL(`http://localhost:${port}${path}`)));
       const { tools } = await c.listTools();
-      assert.equal(tools.length, 28, `vercel ${path}: 28 tools`);
+      assert.equal(tools.length, 29, `vercel ${path}: 29 tools`);
       const r = await c.callTool({ name: "decide_design", arguments: { request: "Smash burger joint in Karachi, order on WhatsApp" } });
       assert.match(r.content[0].text, /Restaurant/, `vercel ${path}: decide_design answers`);
       await c.close();
@@ -282,7 +285,7 @@ try {
     assert.equal(browser.headers.get("location"), "/");
     const sse = await fetch(`http://localhost:${port}/tastekit`, { headers: { accept: "text/event-stream" } });
     assert.equal(sse.status, 405, "an MCP client's GET still gets 405 from the stateless server");
-    console.log("✔ vercel handler: /, /mcp, /tastekit and /api/mcp (28 tools, decide_design); browser GET → landing page");
+    console.log("✔ vercel handler: /, /mcp, /tastekit and /api/mcp (29 tools, decide_design); browser GET → landing page");
   } finally {
     srv.close();
   }

@@ -178,7 +178,7 @@ Ask for UI as you normally would:
 
 The AI calls TasteKit on its own. To make sure it does, say **"use TasteKit"** or use the `design` prompt. Give real details (prices, phone or WhatsApp, real photos, team names): TasteKit only builds sections and channels the brief can back up, and never invents a phone number, address or figure.
 
-## MCP tools (28)
+## MCP tools (29)
 
 Full parameters are in [tastekit-mcp/README.md](tastekit-mcp/README.md#tools).
 
@@ -211,6 +211,7 @@ Full parameters are in [tastekit-mcp/README.md](tastekit-mcp/README.md#tools).
 | `get_footer_catalog` | Footer |
 | `get_story_catalog` | Motion stories: scroll-driven product stories with image and video prompts |
 | `get_background_catalog` | Backgrounds, from paper grain to living WebGL surfaces |
+| `get_section_code` | The lab's working HTML/CSS for any section recipe above, desktop and phone (up to four ids per call) |
 
 **Single layers**
 

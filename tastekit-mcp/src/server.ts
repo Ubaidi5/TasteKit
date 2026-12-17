@@ -1,3 +1,4 @@
+import { sectionCode } from "./lib/section-code.js";
 import { designAnswer } from "./lib/answer.js";
 import { createRequire } from "node:module";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -382,6 +383,20 @@ export function createServer(): McpServer {
       inputSchema: { id: z.string().optional().describe("Recipe id (e.g. 'utility-strip'), family id (e.g. 'thumb') or niche id (e.g. 'restaurant')") },
     },
     async ({ id }) => text(navCatalog(id)),
+  );
+
+  server.registerTool(
+    "get_section_code",
+    {
+      title: "Get section code (lab HTML/CSS)",
+      description:
+        "The TasteKit lab's own working HTML/CSS for section recipes, desktop (1440×900 stage) and phone (375px): hero, nav, features, testimonials, how-it-works, pricing, stats, work, team, FAQ, contact and footer. Call it before building each section the spec names (the spec lists the exact calls). Keep the composition (what sits where, scale, overlaps, the phone order); swap in the spec's tokens and the client's content; rebuild with fluid sizes. Pass up to four recipe ids, comma-separated. No ids lists every recipe that has code.",
+      inputSchema: {
+        ids: z.string().optional().describe("One recipe id or up to four, comma-separated (e.g. 'wordmark-subject-front,visit-block')"),
+        id: z.string().optional().describe("One recipe id (same as ids)"),
+      },
+    },
+    async ({ ids, id }) => text(sectionCode(ids ?? id)),
   );
 
   server.registerTool(

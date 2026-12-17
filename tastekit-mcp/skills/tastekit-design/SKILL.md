@@ -34,6 +34,7 @@ You are building UI that must NOT look AI-generated. The usual AI output is the 
 | Motion story | `get_story_catalog` | `story [id/family/niche/object/engine]` | `tastekit-motion` |
 | Background | `get_background_catalog` | `backgrounds [id/family/niche/kind/engine]` | `tastekit-imagery` |
 | Footer | `get_footer_catalog` | `footers [id/family/niche]` | `tastekit-layout` |
+| Section code (lab HTML/CSS, desktop + phone) | `get_section_code` | `code <id,id…>` | — |
 | Layout | `get_layout_patterns` | `layout --product …` / `layout --section hero` | `tastekit-layout` |
 | Motion | `get_motion_recipes` | `recipes [ids]` | `tastekit-motion` |
 | Copy | `get_copy_guide` | `copy --product … --vibe …` | `tastekit-copy` |
@@ -52,6 +53,7 @@ TasteKit is the creative director. The user describes the business in a line; Ta
    - The spec names the exact call for each recipe's full detail (e.g. `get_nav_catalog({ id: "…" })`, `get_motion_recipes` with its ids). Make those calls before building that part; the spec itself only carries the summary.
 2. **Read the niche playbook** the spec references while writing copy and choosing sections.
 3. **Build strictly from the spec.**
+   - **Build each section from its code.** The spec's **Section code** line names the `get_section_code` calls (engine: `code <ids>`). Fetch the code before building those sections. Keep the composition: what sits where, the scale against the frame, the overlaps and crops, and the phone's own order. Swap in the spec's tokens and the client's content and photos, and rebuild with fluid sizes and real elements. Never ship the lab's sample copy, colours or numbers.
    - Fetch the motion recipes it names with ONE `get_motion_recipes` call (engine: `recipes <ids>`) and use that code as-is. The same call returns each recipe's phone, reduced-motion and "don't use for" notes and the full motion never-do list.
    - The spec names the copy tells to avoid; `get_copy_guide` (engine: `copy --product … --vibe …`) gives each one's real example and fix. The type rules behind the chosen fonts are in `get_typography`.
    - **Signature moments** are the memorable part of the page: build each on the section the spec names, with the real content they need (3+ strong photos for a photo stack, a real point-of-view sentence for a scrubbed statement). Everything around them stays calm. Never more than one section that pins the screen.

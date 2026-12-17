@@ -22,7 +22,7 @@ An MCP server, plus a CLI, that turns a one-line brief ("smash burger joint in K
 
 The AI tool the user already uses (Claude, Cursor, ChatGPT and others) calls it and builds the site from the spec.
 
-- 28 MCP tools, all registered in `tastekit-mcp/src/server.ts`. The main one is `decide_design`.
+- 29 MCP tools, all registered in `tastekit-mcp/src/server.ts`. The main one is `decide_design`.
 - It is a **KarachiSol product**: "TasteKit by KarachiSol". KarachiSol is the owner's product studio (karachisol.com).
 - It is free. Money comes later from a possible TasteKit Pro, and today from client work ("Hire KarachiSol").
 
@@ -61,6 +61,15 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 ## 3. Decisions and the reasons for them
 
 Newest first. Each entry gives the decision, the reason and the PR.
+
+**TasteKit 0.4, step 2: real code per section** (#66).
+- **Why.** The labs draw every section recipe as working HTML/CSS, desktop and phone, but the MCP only sent builders a description. A description gets a builder's usual page back; the code carries the composition that makes a recipe distinctive.
+- **What.**
+  - `scripts/build-section-code.mjs` (first in `npm run build`) collects the 274 renders of the twelve section catalogs, with each catalog's shared CSS and fonts, into `library/renders.json` (about 1.8 MB, 300 KB gzipped).
+  - The file is generated but committed, because the Vercel build only runs `tsc`. Never edit it by hand: change the `*-renders.mjs` lab scripts and rebuild. A unit test fails when it is stale.
+  - `get_section_code({ ids })` is the 29th tool (CLI `tastekit code <ids>`). It takes up to four ids and returns the shared lab CSS once, then each recipe's desktop and phone code, under "Keep the composition, swap the tokens and content, rebuild with fluid sizes".
+  - The spec's page composition ends with a **Section code** line naming the calls for the page's nav, sections and footer. `src/lib/section-code-ids.ts` builds that list from the data modules, so the browser bundle stays free of `node:fs`.
+- **Not added.** Screenshots in tool answers: the code is enough, and images would add about 20 MB.
 
 **TasteKit 0.4, step 1: ask the client first** (#65). Plan: `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`.
 - **Why.**
@@ -293,7 +302,7 @@ No local state is needed: clone, install and test (section 4) and you have every
 
   Today the showroom keeps its own look, with the KarachiSol endorsement in titles and the footer.
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
-- **TasteKit 0.4 (in progress).** Step 1 (ask first) is #65. Next: real code per section (`get_section_code`), then the checks (`audit_ui` facts check, `tastekit check`), release 0.4.0, then comparison v2. See `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After 0.4: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
+- **TasteKit 0.4 (in progress).** Step 1 (ask first) is #65, step 2 (section code) is #66. Next: the checks (`audit_ui` facts check, `tastekit check`), release 0.4.0, then comparison v2. See `docs/plans/tastekit-0-4-ask-build-from-code-check-plan.md`. After 0.4: the showroom moves to Astro on Vercel with the owner's UI notes (copy buttons, accordions, new nav, no playground, fuller install section, compact gallery cards).
 - **Release round six, then redo the comparison.** Bump to 0.3.3, the owner publishes the GitHub Release, then rebuild the five briefs on 0.3.3 the same way. Keep the 0.3.2 results and date both.
 - **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.

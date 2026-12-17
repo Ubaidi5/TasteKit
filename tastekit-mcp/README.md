@@ -68,7 +68,7 @@ Ask for UI as usual: *"Build me a landing page for my bakery."* The AI calls Tas
 
 ## Tools
 
-28 tools. `variant` (integer ≥ 0) re-rolls choices for the same brand wherever it appears; `directionId` makes a single-layer tool give the same answer the spec gives for that direction.
+29 tools. `variant` (integer ≥ 0) re-rolls choices for the same brand wherever it appears; `directionId` makes a single-layer tool give the same answer the spec gives for that direction.
 
 ### Decide and build
 
@@ -101,6 +101,8 @@ Each takes one optional parameter, `id`. No `id` lists every recipe; a recipe id
 | `get_footer_catalog` | Footer | 16 / 8 | | `footer` |
 | `get_story_catalog` | Motion stories: scroll-driven product stories, with image and video prompts for your own tools (TasteKit never generates assets) | 21 / 8 | object (e.g. `drink`), engine (e.g. `canvas-frames`) | `story` |
 | `get_background_catalog` | Backgrounds, from paper grain to living canvas and WebGL surfaces, recoloured from the palette tokens | 24 / 8 | kind (`static`, `reactive`, `living`), engine (`css`, `svg`, `css-js`, `canvas`, `webgl`, `video`) | `background` |
+
+**Section code.** `get_section_code` (`ids`: one recipe id or up to four, comma-separated) returns the lab's own working HTML/CSS for any recipe of the twelve section catalogs above, desktop (a 1440×900 stage) and phone (375px). The spec lists the exact calls for the page's sections. The builder keeps the composition and swaps in the spec's tokens and the client's content. CLI: `tastekit code <id,id>`.
 
 ### Single layers
 

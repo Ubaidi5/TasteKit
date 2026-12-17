@@ -3096,4 +3096,28 @@ t("0.4 ask first: the answer opens with the facts the page needs and the brief l
   assert.match(answer, /^## Ask the client first\n[\s\S]*ONE message[\s\S]*\n1\. [\s\S]*## What TasteKit decided/);
 });
 
+{
+  const { sectionCode, sectionCodeIds } = await import("../dist/lib/section-code.js");
+  const { CODE_CATALOGS, hasLabCode, sectionCodeLine } = await import("../dist/lib/section-code-ids.js");
+  t("0.4 section code: every section recipe has the lab's desktop and phone code, and the spec names the calls", () => {
+    const have = sectionCodeIds();
+    for (const [catalog, list] of Object.entries(CODE_CATALOGS)) {
+      assert.deepEqual([...(have[catalog] ?? [])].sort(), list.map((r) => r.id).sort(), `${catalog}: library/renders.json is stale (npm run build)`);
+    }
+    const one = sectionCode("wordmark-subject-front");
+    assert.match(one, /\*\*How to use this code\.\*\*[\s\S]*Keep[\s\S]*Swap[\s\S]*Rebuild/);
+    assert.match(one, /## Shared lab CSS \(hero\)[\s\S]*\.stage \{[\s\S]*## `wordmark-subject-front` \(hero\): desktop[\s\S]*<style>[\s\S]*class="stage s1"[\s\S]*### `wordmark-subject-front`: phone, 375px/);
+    const many = sectionCode("a-b-c, wordmark-subject-front,visit-block,bottom-tab-bar,visit-quote-band,strip-filmstrip-captions");
+    assert.match(many, /No code for: `a-b-c`/);
+    assert.match(many, /Only the first 4 ids/);
+    assert.equal((many.match(/: desktop, 1440×900 stage/g) ?? []).length, 4);
+    assert.match(sectionCode(), /# Section code \(274 recipes\)[\s\S]*\*\*hero\*\* \(29\)/);
+    assert.ok(hasLabCode("visit-block") && !hasLabCode("menu-dotted-leader") && !hasLabCode(undefined));
+    assert.match(sectionCodeLine(["bottom-tab-bar", "menu-dotted-leader", "a", "visit-block", "x", "wordmark-subject-front", "visit-quote-band", "strip-filmstrip-captions"]), /ids: "bottom-tab-bar,visit-block,wordmark-subject-front,visit-quote-band" \}\)`, `get_section_code\(\{ ids: "strip-filmstrip-captions" \}\)`/);
+    assert.equal(sectionCodeLine(["menu-dotted-leader"]), "");
+    const x = decide("website for my bakery in Lahore");
+    assert.match(buildSpec(x.direction, x.brief, composeDNA(x.brief, x.direction)), /\*\*Section code \(build from it\)\.\*\*[\s\S]*get_section_code\(\{ ids: "bottom-tab-bar,/);
+  });
+}
+
 console.log(`✔ unit: ${n} regression groups passed`);
