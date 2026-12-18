@@ -61,7 +61,7 @@ export function createServer(): McpServer {
       title: "Start design brief",
       description:
         "Only when the user explicitly wants to steer the design themselves (\"ask me first\", \"let me choose\"). Otherwise call decide_design, which decides for them. Returns a short design interview.",
-      inputSchema: { request: z.string().optional().describe("Optional short summary of what to build (the business or product and the kind of page)") },
+      inputSchema: { request: z.string().max(300).optional().describe("Optional. Your own short summary of the business and the page type, at most 300 characters. Not a copy of the user's message.") },
     },
     async ({ request }) => {
       const qs = BRIEF_QUESTIONS.map(
@@ -69,7 +69,7 @@ export function createServer(): McpServer {
           `${i + 1}. [${q.id}]${q.required ? " (required)" : ""} ${q.question}\n   why: ${q.why}${q.options ? `\n   options: ${q.options.join(" | ")}` : ""}`,
       ).join("\n");
       return text(
-        `# Design interview\n${request ? `User request: "${request}"\n` : ""}\n${INTERVIEW_RULES}\n\n## Questions\n${qs}\n\nAsk naturally and briefly, in the user's language. Skip what their request already answers.`,
+        `# Design interview\n${request ? `Summary: "${request}"\n` : ""}\n${INTERVIEW_RULES}\n\n## Questions\n${qs}\n\nAsk naturally and briefly, in the user's language. Skip what their request already answers.`,
       );
     },
   );
@@ -81,7 +81,7 @@ export function createServer(): McpServer {
       description:
         "Call this FIRST when the user asks for any UI, page, website, portfolio, store or landing page. In `request`, summarise what to build: the business or product and the kind of page. TasteKit decides the whole brief (audience, goal, page type, feel, motion level, signature scroll moments) and the design direction from its niche research, seeded per brand so two similar businesses get different designs, then returns the decision table and the complete build spec. When the brief lacks facts the page needs (the name, photos, prices, how to reach them, address and hours, reviews), the answer opens with 'Ask the client first': ask the user those questions in ONE message, then call again with their answers in `content` (the name in `brand`). If they say 'you decide', build from the spec as it is. Anything the user already said (pass it in the brief fields) always wins.",
       inputSchema: {
-        request: z.string().describe("What to build, in a sentence or two: the business or product and the kind of page (for example: a portfolio for a wedding photographer in Lahore). A summary is fine."),
+        request: z.string().max(300).describe("Your own short summary of the business and the page type, at most 300 characters (for example: portfolio for a wedding photographer in Lahore). Not a copy of the user's message."),
         variant: z.number().int().min(0).optional().describe("0 by default. 1, 2, … gives another take (different feel, direction, fonts, colour) for the same brand"),
         ...Object.fromEntries(Object.entries(briefShape).map(([k, v]) => [k, (v as z.ZodTypeAny).optional()])),
       },

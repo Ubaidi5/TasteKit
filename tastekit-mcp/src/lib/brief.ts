@@ -10,7 +10,7 @@ export const briefShape = {
   theme: z.string().optional().describe("light | dark | both | you decide"),
   motion: z.string().optional().describe("none | subtle | expressive | cinematic"),
   brand: z.string().optional().describe("Existing brand colours (hex), logo, fonts"),
-  content: z.string().optional().describe("Real copy / assets the user provided"),
+  content: z.string().optional().describe("Facts the page needs that the user gave: business name, prices, hours, contact links, photo URLs. Only what goes on the page."),
   stack: z.string().optional().describe("Single HTML file, React + Tailwind, Next.js, ..."),
   hero: z.string().optional().describe("Optional hero from the hero catalog: a recipe id (e.g. photo-annotation-pin), a family id (e.g. peek-band) or its name. Leave empty to let TasteKit pick."),
   footer: z.string().optional().describe("Optional footer from the footer catalog: a recipe id (e.g. scene-photo-sky), a family id (e.g. quiet-line) or its name. Leave empty to let TasteKit pick."),
@@ -27,7 +27,7 @@ export const briefShape = {
   story: z.string().optional().describe("Optional motion story (a scroll-driven product story section: ingredients falling into a bowl, layers building a burger, a can turning through its flavours, a colourway or car configurator, a 360° turn, a product film scrubbed by scroll, a villa walked room by room) from the stories catalog: a recipe id (e.g. flavour-spin), a family id (e.g. tour) or its name, or 'none'. Leave empty to let TasteKit decide; it is only offered when there is a real product, dish or place to stage."),
   background: z.string().optional().describe("Optional background (the surface sections sit on: paper grain, a tonal wash, a soft gradient mesh, a sky by the clock, a dot grid, a blueprint, contour lines, a spotlight on the pointer, a glow behind the product, light rays, window light, drifting colour fields (aurora), a liquid shader gradient, silk or metal folds, a starfield, a dithered or ASCII field, a duotone photo, a photo or video under a wash, frosted glass, terrazzo, marble) from the backgrounds catalog: a recipe id (e.g. mesh-gradient), a family id (e.g. living) or its name, or 'none' for a plain page. Leave empty to let TasteKit pick: a quiet surface for most pages, a living one only at expressive or cinematic motion or when asked."),
   niche: z.string().optional().describe("Optional niche to force when TasteKit's guess is wrong: a niche id (saas, ai-product, fintech, law-consulting, restaurant…; get_niche_playbook with no arguments lists them all) or its name. Leave empty to let TasteKit detect it from the request."),
-  style: z.string().optional().describe("Optional visual style the user asked for (glassmorphism, liquid glass, aurora, bento grid, neubrutalism, claymorphism, neumorphism, skeuomorphism, flat, material, minimal) or 'none' / 'you decide'"),
+  style: z.string().optional().describe("Optional visual style (glassmorphism, liquid glass, aurora, bento grid, neubrutalism, claymorphism, neumorphism, skeuomorphism, flat, material, minimal) or 'none' / 'you decide'"),
 };
 
 export const BriefSchema = z.object(briefShape);
