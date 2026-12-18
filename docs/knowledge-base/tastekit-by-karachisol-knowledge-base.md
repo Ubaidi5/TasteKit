@@ -335,6 +335,7 @@ cd tastekit-mcp && npm ci && npm run build && node scripts/unit.mjs && node scri
 ## 5. Traps already hit
 
 - **Claude sessions can't push git tags.** The session's git proxy blocks tag pushes and the refs API. The owner creates tags through GitHub Releases. Triggering a workflow with `gh api .../dispatches` and `rerun-failed-jobs` both work.
+- **No tool field may ask for the user's exact words.** The Claude directory rejected Wizzle (which vendors this engine) because `decide_design`'s `request` said "The user's request, verbatim". Fields must ask only for what the tool needs (a short summary of what to build), never for the user's own messages word for word.
 - **`ENEEDAUTH` on publish** means `registry-url` is missing from `setup-node`, so the OIDC exchange never ran.
 - **`404 package not found` during publish** means the npmjs trusted-publisher fields don't match, or "Allow npm publish" is unchecked.
 - **Vercel `STATIC_BUILD_EMPTY_OUT_DIR`:** Vercel refuses an empty output directory. That is why `public/index.html` exists. Reproduce it locally with `npx vercel build`.
