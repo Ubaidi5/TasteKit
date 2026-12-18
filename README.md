@@ -186,7 +186,7 @@ Full parameters are in [tastekit-mcp/README.md](tastekit-mcp/README.md#tools).
 
 | Tool | What it does |
 |---|---|
-| `decide_design` | Default entry point. Takes the request verbatim (plus any brief fields), decides the whole brief and direction, returns the decision table and the full build spec |
+| `decide_design` | Default entry point. Takes a short summary of what to build (plus any brief fields), decides the whole brief and direction, returns the decision table and the full build spec |
 | `start_design_brief` | The short design interview, only when the user wants to choose themselves |
 | `recommend_directions` | Scores the 14 directions against a brief: the best 2 plus a wildcard |
 | `list_directions` | Every direction with its tagline and best use |
