@@ -68,7 +68,7 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 
 Newest first. Each entry gives the decision, the reason and the PR.
 
-**`audit_ui` checks search basics** (Wizzle SEO plan, step 2).
+**`audit_ui` checks search basics** (Wizzle SEO plan, step 2, #78).
 - **Why.** Wizzle hosts the pages AI builders make with TasteKit, and its SEO plan wants every hosted site to start search-ready. The lint caught phone breakers but not a missing title or description.
 - **Rules** (only on whole pages: the head rules need `<head>`, the h1 rules need `<body>`, so a section or component is not judged):
   - `no-title` (error): no `<title>`, or an empty one. A `<title>` inside an inline `<svg>` is the icon's name and doesn't count.
