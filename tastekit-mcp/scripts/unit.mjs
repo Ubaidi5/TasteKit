@@ -886,6 +886,21 @@ t("audit: phone breakers — no viewport meta, 100vh heroes, fixed display sizes
   assert.ok(rules('<h1 class="text-8xl">a</h1>').includes("fixed-display-size"));
   assert.ok(!rules('<h1 class="text-5xl md:text-8xl">a</h1>').includes("fixed-display-size"));
 });
+t("audit: search basics — lang, title, meta description, one h1 (whole pages only)", () => {
+  const good = '<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Noor Bakery: cakes in Lahore</title><meta name="description" content="Custom cakes baked fresh in Lahore."></head><body><main><h1>Cakes</h1><svg><title>logo</title></svg></main></body></html>';
+  const seo = ["no-html-lang", "no-title", "duplicate-title", "no-meta-description", "no-h1", "multiple-h1"];
+  assert.deepEqual(rules(good).filter((r) => seo.includes(r)), [], "a complete page passes; an svg <title> is not a second page title");
+  const bare = rules("<html><head></head><body><main><p>x</p></main></body></html>");
+  for (const r of ["no-html-lang", "no-title", "no-meta-description", "no-h1"]) assert.ok(bare.includes(r), r);
+  assert.equal(audit("<html><head></head><body></body></html>").issues.find((i) => i.rule === "no-title").severity, "error");
+  assert.ok(rules('<html lang="en"><head><title> </title></head><body></body></html>').includes("no-title"), "empty title");
+  assert.ok(rules("<html><head><title>a</title><title>b</title></head><body></body></html>").includes("duplicate-title"));
+  assert.ok(rules('<html><head><meta name="description" content=""></head><body></body></html>').includes("no-meta-description"), "empty description");
+  assert.ok(rules("<html><body><h1>a</h1><h1>b</h1></body></html>").includes("multiple-h1"));
+  // fragments (a section, a component) are not judged on page-level tags
+  const frag = rules('<section><h2>Menu</h2><img src="a.jpg" alt="cake"></section>');
+  assert.deepEqual(frag.filter((r) => seo.includes(r)), []);
+});
 
 t("footers: catalog is complete and every recipe has a full phone plan", () => {
   const ids = new Set();
