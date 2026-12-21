@@ -68,6 +68,11 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 
 Newest first. Each entry gives the decision, the reason and the PR.
 
+**`audit_ui` checks image sizes and lazy loading** (Wizzle stand-out plan, "image check").
+- **Why.** Wizzle's speed report shows every gallery site's PageSpeed score, and unsized images are a common cause of layout shift (CLS), which PageSpeed scores. The lint only sees code, so file size is checked by Wizzle on preview, not here.
+- **Rules:** `img-size` (warning): an `<img>` without both `width` and `height` attributes (JSX values count) and without an aspect-ratio (`aspect-*` class or `aspect-ratio` style on the tag). `img-lazy` (info): four or more images and none with `loading="lazy"`.
+- The e2e "clean page" image now has width and height.
+
 **`audit_ui` checks search basics** (Wizzle SEO plan, step 2, #78).
 - **Why.** Wizzle hosts the pages AI builders make with TasteKit, and its SEO plan wants every hosted site to start search-ready. The lint caught phone breakers but not a missing title or description.
 - **Rules** (only on whole pages: the head rules need `<head>`, the h1 rules need `<body>`, so a section or component is not judged):

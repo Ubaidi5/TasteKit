@@ -348,6 +348,14 @@ export function audit(rawCode: string, directionId?: string, fonts?: string[], b
   const noAlt = imgTags.filter((t) => !/\salt\s*=/.test(t)).length;
   if (noAlt)
     add({ rule: "img-alt", severity: "warning", message: `${noAlt} <img> without alt.`, fix: 'Add meaningful alt, or alt="" for decorative images.' });
+  // Images without a size make the page jump as they load (Cumulative Layout Shift, a Core Web Vital
+  // that PageSpeed scores). Width/height attributes, or an aspect-ratio, let the browser reserve the box.
+  const hasAttr = (t: string, a: string) => new RegExp(`\\s${a}\\s*=`, "i").test(t);
+  const unsized = imgTags.filter((t) => !(hasAttr(t, "width") && hasAttr(t, "height")) && !/\baspect-|aspect-ratio/.test(t)).length;
+  if (unsized)
+    add({ rule: "img-size", severity: "warning", message: `${unsized} <img> without width and height: the page jumps while images load, which costs Core Web Vitals (CLS) points.`, fix: "Give every <img> width and height attributes with the image's real size (CSS can still resize it), or an aspect-ratio." });
+  if (imgTags.length >= 4 && !imgTags.some((t) => /\sloading\s*=\s*["'{]?\s*["']?lazy/i.test(t)))
+    add({ rule: "img-lazy", severity: "info", message: `${imgTags.length} images and none lazy-loaded: the browser downloads all of them before the page settles.`, fix: 'Add loading="lazy" decoding="async" to images below the first screen; keep the first visible image eager.' });
   if (/<div\b[^>]*\bonClick=/i.test(code))
     add({ rule: "div-button", severity: "warning", message: "Clickable <div>. Not keyboard accessible.", fix: "Use <button> or <a>." });
   if (/outline:\s*none|outline-none/.test(code) && !/focus-visible/.test(code))

@@ -29,7 +29,7 @@ const GOOD = `<html lang="en"><head><meta name="viewport" content="width=device-
 <style>:root{--bg:#08090A;--text:#EDEDEF;--accent:#22C55E;--font-display:"Geist"} body{background:var(--bg);color:var(--text);font-family:"Geist",sans-serif}
 .btn{transition:transform .2s} @media (prefers-reduced-motion: reduce){*{transition:none!important}}</style></head>
 <body><main><h1>Deploy a model to an H100 in 41 seconds.</h1><pre><code>gpu deploy ./model --gpu h100</code></pre>
-<a class="btn" href="/signup">Start free</a><img src="/term.png" alt="Terminal showing a deploy"></main></body></html>`;
+<a class="btn" href="/signup">Start free</a><img src="/term.png" alt="Terminal showing a deploy" width="1200" height="800"></main></body></html>`;
 
 async function exercise(client, label) {
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();

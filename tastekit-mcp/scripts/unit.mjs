@@ -94,6 +94,14 @@ t("audit: motion rule ignores prose, accepts motion-safe", () => {
 t("audit: img alt with JSX arrow fn; emoji vs ™ ©; slop only in visible copy", () => {
   assert.ok(!rules('<img src={a} onLoad={() => f()} alt="" />').includes("img-alt"));
   assert.ok(rules('<img src="a.png">').includes("img-alt"));
+  // img-size: width + height (or an aspect-ratio) reserve the box; img-lazy: 4+ images, none lazy.
+  assert.ok(rules('<img src="a.png" alt="">').includes("img-size"));
+  assert.ok(!rules('<img src="a.png" alt="" width="800" height="600">').includes("img-size"));
+  assert.ok(!rules('<img src={a} alt="" width={800} height={600} />').includes("img-size"));
+  assert.ok(!rules('<img src="a.png" alt="" class="aspect-[4/3] w-full">').includes("img-size"));
+  const four = (lazy) => Array.from({ length: 4 }, (_, i) => `<img src="${i}.jpg" alt="" width="4" height="3"${lazy && i ? ' loading="lazy"' : ""}>`).join("");
+  assert.ok(rules(four(false)).includes("img-lazy"));
+  assert.ok(!rules(four(true)).includes("img-lazy"));
   assert.ok(!rules("<h3>Brand™</h3><h4>© 2025</h4><h2>See work ↗</h2>").includes("emoji-heading"));
   assert.ok(rules("<h1>Hi <span>😀</span></h1>").includes("emoji-heading"));
   assert.ok(!rules("<script>function unlockScroll(){}</script><p>Hello</p>").includes("slop-copy"));
