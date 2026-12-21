@@ -68,6 +68,16 @@ DNS for karachisol.com is on **Cloudflare**. Both subdomains are CNAMEs with the
 
 Newest first. Each entry gives the decision, the reason and the PR.
 
+**`audit_ui` checks search basics** (Wizzle SEO plan, step 2, #78).
+- **Why.** Wizzle hosts the pages AI builders make with TasteKit, and its SEO plan wants every hosted site to start search-ready. The lint caught phone breakers but not a missing title or description.
+- **Rules** (only on whole pages: the head rules need `<head>`, the h1 rules need `<body>`, so a section or component is not judged):
+  - `no-title` (error): no `<title>`, or an empty one. A `<title>` inside an inline `<svg>` is the icon's name and doesn't count.
+  - `duplicate-title` (warning): more than one page `<title>`.
+  - `no-meta-description` (warning): no `<meta name="description">`, or an empty one.
+  - `no-html-lang` (warning): `<html>` without `lang`.
+  - `no-h1` (warning) and `multiple-h1` (info: more than one h1 is valid HTML, so it is only a note).
+- `img-alt` stays a warning. The e2e "clean page" now has a lang, a title and a description.
+
 **Labs: "Copy for your AI" instead of `id⧉`, and the long intro in an accordion** (#74).
 - **Why.** In the owner's words, nobody noticed the old button, and a copied id (`hero: "wordmark-subject-front"`) means nothing to someone who doesn't know the brief fields.
 - Every recipe card in all 15 labs (347 recipes, Moments Lab included) has a cobalt **Copy for your AI** button with "then paste it in your AI chat" beside it. It copies a prompt that names the recipe and the exact call that returns its code:

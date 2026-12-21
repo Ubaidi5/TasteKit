@@ -2,6 +2,8 @@
 
 ## Releases (npm: `tastekit-mcp`)
 
+- **Unreleased**
+  - **Search basics in the lint** (#78): `audit_ui` flags a whole page with no `<title>` (error), two titles, no meta description, no `<html lang>`, no `<h1>` (warnings) or more than one `<h1>` (note). Sections and components are not judged.
 - **0.4.1**
   - **The client's answers count** (#71): photo links and a "Photos:" line count as the client's own photos; attributed quotes and "what patients said" count as reviews; a phone number, email address or @handle in the answers reaches the footer. "Testimonials: none", "no case studies" and "no customer logos" leave those sections and recipes out instead of asking again.
   - **Nothing page-sized left empty** (#71): the founder's letter needs the founder's words; press covers, awards and a rating breakdown need press, awards and reviews. A proof section with nothing true to show is left out.

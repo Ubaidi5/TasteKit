@@ -325,6 +325,30 @@ export function audit(rawCode, directionId, fonts, brief) {
         add({ rule: "no-focus", severity: "warning", message: "Focus outline removed with no focus-visible replacement.", fix: "Add a :focus-visible style using --accent." });
     if (/<html|<body/i.test(code) && !/<main\b/.test(code))
         add({ rule: "no-main", severity: "info", message: "No <main> landmark.", fix: "Wrap the page content in <main>." });
+    // Search basics. Only on whole pages (a fragment has no <head> or <html> to judge).
+    // <title> inside an inline <svg> is the icon's name, not the page title, so svg is cut out first.
+    const noSvg = code.replace(/<svg\b[\s\S]*?<\/svg>/gi, " ");
+    const htmlTag = tags(code, "html")[0];
+    if (htmlTag && !/\slang\s*=\s*["']?[a-z]{2}/i.test(htmlTag))
+        add({ rule: "no-html-lang", severity: "warning", message: "<html> has no lang. Search engines and screen readers have to guess the page's language.", fix: 'Add the page language: <html lang="en"> (or the language the copy is written in).' });
+    if (/<head\b/i.test(code)) {
+        const titles = noSvg.match(/<title\b[^>]*>([\s\S]*?)<\/title>/gi) ?? [];
+        const filled = titles.filter((t) => t.replace(/<[^>]*>/g, "").trim());
+        if (!filled.length)
+            add({ rule: "no-title", severity: "error", message: "The page has no <title> (or it is empty). Search results and browser tabs show the address instead.", fix: "Add <title>Business name: what it does, where</title> to <head>, about 50-60 characters." });
+        else if (titles.length > 1)
+            add({ rule: "duplicate-title", severity: "warning", message: `${titles.length} <title> tags. Browsers and search engines use only one, so the others are ignored or the wrong one is picked.`, fix: "Keep one <title> in <head>." });
+        const desc = (tags(code, "meta").find((t) => /name\s*=\s*["']?description\b/i.test(t)) ?? "").match(/content\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+        if (!desc || !(desc[1] ?? desc[2] ?? "").trim())
+            add({ rule: "no-meta-description", severity: "warning", message: "No meta description. Search engines make up the snippet under the link from whatever text they find.", fix: 'Add <meta name="description" content="…"> to <head>: one sentence of about 120-155 characters on what the business does and for whom.' });
+    }
+    if (/<body\b/i.test(code)) {
+        const h1s = tags(code, "h1").length;
+        if (!h1s)
+            add({ rule: "no-h1", severity: "warning", message: "No <h1>. The page has no main heading for search engines and screen readers.", fix: "Make the hero headline an <h1> (one per page)." });
+        else if (h1s > 1)
+            add({ rule: "multiple-h1", severity: "info", message: `${h1s} <h1> headings. One clear main heading reads better to search engines and screen readers.`, fix: "Keep the hero headline as the only <h1>; make the others <h2>." });
+    }
     // Phones. These are the three ways a hero most often breaks on a 375px screen.
     if (/<head\b/i.test(code) && !/<meta[^>]+name\s*=\s*["']?viewport/i.test(code))
         add({ rule: "no-viewport-meta", severity: "error", message: "No viewport meta tag: phones render the page at 980px wide and shrink it, so every size and breakpoint is wrong.", fix: 'Add <meta name="viewport" content="width=device-width, initial-scale=1"> to <head>.' });
