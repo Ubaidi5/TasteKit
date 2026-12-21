@@ -897,6 +897,13 @@ t("audit: search basics — lang, title, meta description, one h1 (whole pages o
   assert.ok(rules("<html><head><title>a</title><title>b</title></head><body></body></html>").includes("duplicate-title"));
   assert.ok(rules('<html><head><meta name="description" content=""></head><body></body></html>').includes("no-meta-description"), "empty description");
   assert.ok(rules("<html><body><h1>a</h1><h1>b</h1></body></html>").includes("multiple-h1"));
+  // a whole site linted as one string: each page is judged on its own
+  const page = (t, h) => `<!doctype html><html lang="en"><head><title>${t}</title><meta name="description" content="d"></head><body><main>${h}</main></body></html>`;
+  const site = audit(page("Home", "<h1>Home</h1>") + "\n/* about.html */\n" + page("About", "<h1>About</h1>")).issues.map((i) => i.rule);
+  assert.deepEqual(site.filter((r) => seo.includes(r)), [], "two good pages are not a duplicate title or two h1s");
+  const half = audit(page("Home", "<h1>Home</h1>") + page("", "<p>x</p>")).issues;
+  assert.match(half.find((i) => i.rule === "no-title").message, /^1 of 2 pages/);
+  assert.ok(half.some((i) => i.rule === "no-h1"));
   // fragments (a section, a component) are not judged on page-level tags
   const frag = rules('<section><h2>Menu</h2><img src="a.jpg" alt="cake"></section>');
   assert.deepEqual(frag.filter((r) => seo.includes(r)), []);

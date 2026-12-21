@@ -77,6 +77,7 @@ Newest first. Each entry gives the decision, the reason and the PR.
   - `no-html-lang` (warning): `<html>` without `lang`.
   - `no-h1` (warning) and `multiple-h1` (info: more than one h1 is valid HTML, so it is only a note).
 - `img-alt` stays a warning. The e2e "clean page" now has a lang, a title and a description.
+- **Per page** (#79): a host can lint a whole site as one string (Wizzle joins every HTML, CSS and JS file). Each `<!doctype>`/`<html>` starts a page and each page is judged on its own, so two good pages are not a duplicate title or two h1s. With several pages the message says how many: "1 of 3 pages have no <title>".
 
 **Labs: "Copy for your AI" instead of `id⧉`, and the long intro in an accordion** (#74).
 - **Why.** In the owner's words, nobody noticed the old button, and a copied id (`hero: "wordmark-subject-front"`) means nothing to someone who doesn't know the brief fields.
