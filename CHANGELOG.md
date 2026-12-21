@@ -3,6 +3,7 @@
 ## Releases (npm: `tastekit-mcp`)
 
 - **Unreleased**
+  - **Image checks in the lint**: `audit_ui` warns about `<img>` without width and height or an aspect-ratio (`img-size`, layout shift), and notes four or more images with none lazy-loaded (`img-lazy`).
   - **Search basics in the lint** (#78): `audit_ui` flags a whole page with no `<title>` (error), two titles, no meta description, no `<html lang>`, no `<h1>` (warnings) or more than one `<h1>` (note). Sections and components are not judged, and several pages linted together are judged one by one (#79).
 - **0.4.1**
   - **The client's answers count** (#71): photo links and a "Photos:" line count as the client's own photos; attributed quotes and "what patients said" count as reviews; a phone number, email address or @handle in the answers reaches the footer. "Testimonials: none", "no case studies" and "no customer logos" leave those sections and recipes out instead of asking again.
