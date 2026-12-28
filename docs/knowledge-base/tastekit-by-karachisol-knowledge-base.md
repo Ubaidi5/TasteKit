@@ -309,7 +309,7 @@ Newest first. Each entry gives the decision, the reason and the PR.
 cd tastekit-mcp && npm ci && npm run build && node scripts/unit.mjs && node scripts/e2e.mjs
 ```
 
-- Unit: 148 groups.
+- Unit: 149 groups.
 - e2e runs stdio, HTTP, and the Vercel handler at `/`, `/mcp`, `/tastekit` and `/api/mcp`, with 29 tools each, plus the browser-redirect check.
 - Guard: the largest spec stays under 60k characters.
 - `scripts/decision-snapshot.json` (172 briefs) must stay byte-identical unless a decision change is intended. If one is intended, say which entries changed in the PR.
@@ -319,7 +319,7 @@ cd tastekit-mcp && npm ci && npm run build && node scripts/unit.mjs && node scri
 
 **Release to npm:**
 1. Run `cd tastekit-mcp && npm version X.Y.Z --no-git-tag-version`, add the release to `CHANGELOG.md`, open a PR and merge it.
-2. On GitHub, go to Releases → Draft a new release, create tag `vX.Y.Z` on `main`, and publish.
+2. On GitHub, go to Releases → Draft a new release, create tag `vX.Y.Z` on `main`, and publish. Do step 1 first: `v0.4.2` was tagged while `package.json` still said 0.4.1, so the workflow stopped and 0.4.2 never reached npm.
 3. The workflow checks that the tag matches package.json and that the version isn't on npm yet, runs the tests, and publishes.
 4. To verify, run `npx -y -p tastekit-mcp@latest tastekit --version`. To test a release without publishing, run the workflow manually with `dry_run`.
 
@@ -381,6 +381,7 @@ Everything up to 17 December 2026 is done and live:
 - the domains;
 - the Hire and Feedback links;
 - npm 0.4.1 (published 17 December 2026 by the tag `v0.4.1`), with the hosted server on 0.4.1 (29 tools; `/health` says 0.4.1). 0.4.0 was the first 0.4 release; 0.3.3 was merged (#64) but never released: 0.4.0 carries it;
+- npm 0.4.3 is ready on `main` (the search and image checks, and the short-summary request, #76 to #80). It goes to npm when the owner publishes the release `v0.4.3`. 0.4.2 was skipped;
 - the showroom redesign, and the showroom on Astro in the KarachiSol look (#73);
 - the with/without comparison page (https://tastekit.karachisol.com/compare/);
 - the KarachiSol product page (karachisol.com/products/tastekit), which shows 0.3.2 and links to both subdomains (KarachiSol PRs #27 and #29);
