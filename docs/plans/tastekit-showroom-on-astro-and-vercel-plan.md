@@ -1,6 +1,6 @@
 # The TasteKit showroom on Astro and Vercel
 
-Status: step 1 done (PR #73, the Astro showroom on GitHub Pages). Step 3 done (PR #74, the labs' copy buttons and accordions). Step 2 is the owner's: serve it from Vercel.
+Status: step 1 done (PR #73, the Astro showroom on GitHub Pages). Step 3 done (PR #74, the labs' copy buttons and accordions). Step 2 (Vercel) is not planned: on 28 December 2026 the owner chose to stay on GitHub Pages. Its steps are kept in case the showroom ever needs a server.
 
 ## Why
 
@@ -48,7 +48,7 @@ And: "Best possible solution chahiye mujhe, jis ko scale bhi kar sakein, aur wo 
 - Checked with `tastekit check` (no findings at 320, 768 and 1440px) and `audit` (0 errors, 0 warnings).
 - `pages.yml` builds `showroom/` on Node 24 and uploads `showroom/dist`.
 
-## Step 2: owner, move the showroom to Vercel
+## Step 2: move the showroom to Vercel (optional, not planned)
 
 Claude can't do this step. The Vercel connector in Claude sessions belongs to another team, and the container has no Vercel login.
 

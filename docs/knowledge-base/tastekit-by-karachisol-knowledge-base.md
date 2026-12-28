@@ -9,7 +9,7 @@ Older documents give more detail but are snapshots:
 - [`docs/plans/karachisol-tastekit-brand-and-showroom-plan.md`](../plans/karachisol-tastekit-brand-and-showroom-plan.md): the brand plan, with the options that were weighed.
 - [`docs/plans/handoff-tastekit-by-karachisol-december-2026.md`](../plans/handoff-tastekit-by-karachisol-december-2026.md): the handoff before the domains went live.
 - [`docs/qa/site-qa-2026-12.md`](../qa/site-qa-2026-12.md): the site QA report.
-- [`docs/plans/tastekit-showroom-on-astro-and-vercel-plan.md`](../plans/tastekit-showroom-on-astro-and-vercel-plan.md): the Astro showroom and the move to Vercel.
+- [`docs/plans/tastekit-showroom-on-astro-and-vercel-plan.md`](../plans/tastekit-showroom-on-astro-and-vercel-plan.md): the Astro showroom, and the optional move to Vercel (not planned: it stays on GitHub Pages).
 
 ---
 
@@ -31,7 +31,7 @@ The AI tool the user already uses (Claude, Cursor, ChatGPT and others) calls it 
 
 | Piece | Address | Hosted on | Deploys when |
 |---|---|---|---|
-| Showroom: home page (Astro, `showroom/`), 15 labs, the comparison, 17 demo sites | https://tastekit.karachisol.com/ (old `ubaidi5.github.io/TasteKit/` redirects) | GitHub Pages today: `.github/workflows/pages.yml` builds `showroom/` and uploads `showroom/dist`. Moving to a Vercel project (root `showroom`, the owner creates it; steps in the plan) | every merge to `main` |
+| Showroom: home page (Astro, `showroom/`), 15 labs, the comparison, 17 demo sites | https://tastekit.karachisol.com/ (old `ubaidi5.github.io/TasteKit/` redirects) | GitHub Pages, and it stays there: `.github/workflows/pages.yml` builds `showroom/` and uploads `showroom/dist` | every merge to `main` |
 | Hosted MCP server | **https://mcp.karachisol.com/tastekit** (also `https://taste-kit.vercel.app/mcp`, which keeps working) | Vercel project `taste-kit` (team ubaid-hussain-projects, Hobby plan), root dir `tastekit-mcp` | a merge to `main` that changes `tastekit-mcp/` |
 | npm package | `tastekit-mcp` (bin `tastekit`) | npm, published by `.github/workflows/publish-npm.yml` | a GitHub Release tag `vX.Y.Z` |
 | Product page | https://karachisol.com/products/tastekit | KarachiSol site, repo `Ubaidi5/karachisol` (Next.js, bun, Vercel) | merges there; the owner reviews these |
@@ -100,6 +100,7 @@ Newest first. Each entry gives the decision, the reason and the PR.
 
 **The showroom on Astro, in the KarachiSol look, with no playground** (#73). Plan: `docs/plans/tastekit-showroom-on-astro-and-vercel-plan.md`.
 - **Why Astro.** The owner wanted the best long-term base that scales and stays fast. Astro ships no JavaScript by default, builds static HTML, has first-class Vercel support, and lets the home page grow into more pages (docs, a blog) without a framework rewrite. The labs and the comparison stay as generated HTML, copied in as they are, so no address changes.
+- **Why it stays on GitHub Pages** (owner, 28 December 2026). The showroom is static HTML, so Vercel would serve the same files. Pages is free for this public repo, already has the domain and deploys on every merge. Look at hosting again if the showroom needs a server (login, forms, payments) or TasteKit Pro starts selling: Pages is not meant for running an online business, and Vercel Hobby is non-commercial. The steps are kept in the plan. The hosted MCP stays on Vercel because it needs a server.
 - **The look was decided by TasteKit itself.** `decide` with the KarachiSol brand (Newsreader, Inter Tight, Geist Mono; `#ececee`, `#15171c`, cobalt `#2346e0`, sol `#f26a2e`) gave Dev Noir, light, with a `diagram-flow-line` hero and `bento-proof-tiles`. The tokens live in `scripts/shell.mjs`, so every lab took the new look on rebuild.
 - **The owner's notes, each answered:**
   - new top bar: Sites, Labs (a panel with every lab), Compare, GitHub, and one cobalt "Add to your AI tool" button; on phones a Menu button opens the same panel, and below 375px the button reads "Install";
@@ -399,6 +400,5 @@ No local state is needed: clone, install and test (section 4) and you have every
 ## 8. Open items
 
 - **More comparisons (optional):** add briefs to the with/without page, or redo it after the next big engine change. The method is in section 3.
-- **Owner: move the showroom to Vercel.** The Astro showroom is live on GitHub Pages. The steps to serve it from Vercel (new project, root `showroom`, the domain, the Cloudflare CNAME, then retire `pages.yml`) are in `docs/plans/tastekit-showroom-on-astro-and-vercel-plan.md`.
 - **Engine round seven (only when the owner asks).** Still open from the showcase `NOTES.md` files: imagery counts that follow the fallbacks, the `whatsapp-topics` light-green bubble and question headline, and the `reserve-header` nav mentioning Instagram. From the comparison: the gym B build's last membership card is clipped at 1440px and the invoicing A sign-up form is 10px off-screen at 320px (builder issues, noted, not engine bugs yet).
 - **Optional, move the repo to a KarachiSol GitHub organisation.** After a move, update the npm trusted publisher owner and check the Pages domain.
